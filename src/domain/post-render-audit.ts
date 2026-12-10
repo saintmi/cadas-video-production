@@ -1,4 +1,4 @@
-import type { Finding, ValidationReport } from "./manifest";
+import type { Finding, ValidationReport } from "./manifest.js";
 
 export type ProbeStream = {
   codec_type?: string;
