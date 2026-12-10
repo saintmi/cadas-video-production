@@ -3,7 +3,7 @@
 Migrations are versioned SQL files under `db/migrations`. CI must not apply them to a live database.
 
 - `0001_initial_schema.sql`: project, video, manifest, asset, validation, render job, artifact, approval, and audit foundation.
-- `0002_control_plane_runtime.sql`: external identity mapping, project roles, worker heartbeat/attempts, transactional outbox, and immutable release records.
+- `0002_control_plane_runtime.sql`: external identity mapping, project roles, worker heartbeat/attempts, transactional outbox, and immutable release records.\n- `0003_durable_queue_functions.sql`: atomic worker claim, lease heartbeat, retry, and completion functions.\n- `0004_project_rls.sql`: forced project-scoped row-level security policies and verified identity context.
 
 ## Required migration procedure
 
@@ -14,11 +14,11 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Therefore migration 0002 is committed as reviewed source only and has not been applied anywhere.
+The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Migrations 0002–0004 are committed as source and CI-tested on disposable PostgreSQL only; none has been applied to a persistent database.
 
 ## Runtime identity
 
-The application expects an OIDC-compatible identity provider to authenticate users. The `users` table maps a trusted issuer + subject pair to a stable internal user ID. Project roles are scoped through `project_members`. Do not trust role claims supplied by browser request bodies.
+The application expects an OIDC-compatible identity provider to authenticate users. `OIDC_ISSUER`, `OIDC_AUDIENCE`, and `OIDC_JWKS_URL` configure JWT verification. Each verified `(issuer, subject)` must be provisioned in `cadas_video.users` before API access; platform administrators are allowlisted with `PLATFORM_ADMIN_IDENTITIES` using exact `issuer|subject` entries. The API sets transaction-local identity context before querying, and PostgreSQL RLS is forced on user/project/video/media/release tables. The `users` table maps a trusted issuer + subject pair to a stable internal user ID. Project roles are scoped through `project_members`. Do not trust role claims supplied by browser request bodies.
 
 ## Queue guarantees
 
