@@ -8,7 +8,15 @@
     "skipLibCheck": true,
     "outDir": "dist-worker",
     "rootDir": ".",
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["worker/**/*.ts", "src/domain/**/*.ts"]
+  "include": [
+    "worker/**/*.ts",
+    "src/domain/**/*.ts"
+  ],
+  "exclude": [
+    "worker/**/*.test.ts"
+  ]
 }
