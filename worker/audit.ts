@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import { resolve } from "node:path";
 
 export type MediaAuditEvidence = {
@@ -66,7 +66,7 @@ export async function auditMediaFile(filePath: string): Promise<MediaAuditEviden
 
   const detection = await run("ffmpeg", [
     "-hide_banner", "-nostats", "-i", absolutePath, "-vf",
-    "blackdetect=d=0.1:pix_th=0.10,freezedetect=n=-50dB:d=1",
+    "blackdetect=d=0.1:pix_th=0.10",
     "-af", "silencedetect=noise=-50dB:d=0.1,volumedetect",
     "-f", "null", "-"
   ]).catch((error: unknown) => {
@@ -74,8 +74,7 @@ export async function auditMediaFile(filePath: string): Promise<MediaAuditEviden
     return { stdout: "", stderr: "" };
   });
   const metrics = parseDetectionEvidence(detection.stderr, durationSeconds);
-  const bytes = await readFile(absolutePath);
-  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const sha256 = await hashFile(absolutePath);
   return {
     filePath: absolutePath,
     sha256,
@@ -84,4 +83,15 @@ export async function auditMediaFile(filePath: string): Promise<MediaAuditEviden
     ...metrics,
     diagnostics
   };
+}
+
+async function hashFile(filePath: string): Promise<string> {
+  const hash = createHash("sha256");
+  await new Promise<void>((resolvePromise, reject) => {
+    const stream = createReadStream(filePath);
+    stream.on("data", (chunk) => hash.update(chunk));
+    stream.once("error", reject);
+    stream.once("end", resolvePromise);
+  });
+  return hash.digest("hex");
 }
