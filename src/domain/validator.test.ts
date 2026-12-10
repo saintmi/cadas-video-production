@@ -18,7 +18,7 @@ const base: ProductionManifest = {
   scenes: [{
     id: "s1", title: "Contoh", learningObjective: "Mengenali variabel",
     startMs: 0, endMs: 12000, narrationText: "Perhatikan bentuk aljabar berikut.",
-    expectedWordsPerMinute: 125, canvaPage: 1, audioAssetId: "a1"
+    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], canvaPage: 1, audioAssetId: "a1"
   }]
 };
 
