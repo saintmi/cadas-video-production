@@ -19,3 +19,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run worker:build
+
+  renderer-container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated FFmpeg worker image
+        run: docker build -f worker/Dockerfile -t cadas-video-renderer .
+      - name: Render synthetic slide and narration
+        run: |
+          mkdir -p /tmp/cadas-video-work
+          docker run --rm -v /tmp/cadas-video-work:/work --entrypoint bash cadas-video-renderer /app/worker/smoke.sh
