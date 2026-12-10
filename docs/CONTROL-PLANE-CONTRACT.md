@@ -24,15 +24,17 @@
 | Method | Route | Role | Contract |
 |---|---|---|---|
 | GET | /api/health/ready | public | readiness without secrets; dependency state only |
-| GET/POST | /api/projects | producer/admin | list and create projects |
-| GET/PATCH | /api/projects/:projectId | producer/admin | scoped project detail/update |
-| GET/POST | /api/projects/:projectId/videos | producer/admin | list/create video records |
-| GET/PUT | /api/videos/:videoId/manifest | producer/admin | read current manifest; create immutable revision |
-| GET/POST | /api/videos/:videoId/validations | producer/reviewer | run server-side deterministic validation for the current manifest hash |
-| GET/POST | /api/videos/:videoId/render-jobs | producer/admin | enqueue idempotent preview/full render with transactional outbox and current-manifest validation gate |
-| GET/POST | /api/videos/:videoId/approvals | reviewer | artifact-bound preview/academic/production decisions; DB trigger enforces reviewer separation |
-| GET | /api/releases/:releaseId | consumer/authorized producer | fetch released package metadata; signed storage URLs await object-storage integration |
-| POST | /api/videos/:videoId/releases | administrator | release only after distinct academic/production approvals for the exact MP4 and manifest hashes |
+| GET/POST | /api/projects | member/platform admin | list assigned projects and create a project for a configured platform admin |
+| POST | /api/users | platform admin | provision an OIDC identity from the configured issuer |
+| GET/POST | /api/projects/:projectId/members | project administrator | list memberships and grant scoped roles |
+| DELETE | /api/projects/:projectId/members/:userId/:role | project administrator | revoke a scoped role assignment |
+| GET/POST | /api/projects/:projectId/videos | project producer/admin | list and create video records |
+| GET/PUT | /api/videos/:videoId/manifest | project producer/admin | read current manifest; create immutable revision |
+| GET/POST | /api/videos/:videoId/validations | producer/reviewer | read validation evidence or run server-side deterministic validation |
+| GET/POST | /api/videos/:videoId/render-jobs | producer/admin | list jobs or enqueue idempotent preview/full render with transactional outbox |
+| GET/POST | /api/videos/:videoId/approvals | authorized reviewer | read or record artifact-bound preview/academic/production decisions |
+| GET | /api/releases/:releaseId | project member | fetch released package metadata; signed storage URLs await object-storage integration |
+| POST | /api/videos/:videoId/releases | administrator | release only after distinct academic/production approvals for exact MP4 and manifest hashes |
 
 The API uses bearer-token authentication rather than cookies, so cookie CSRF controls are not applicable. All write routes require request schema validation, signed actor identity, project-scoped authorization, and audit logging. Error bodies must be stable, non-sensitive and correlation-ID tagged.
 
@@ -42,6 +44,13 @@ The API uses bearer-token authentication rather than cookies, so cookie CSRF con
 - production_reviewer: inspect preview/MP4 and approve/reject production quality only.
 - administrator: manage accounts, roles and integrations; elevated actions remain audited.
 - consumer: read only released packages within assigned scope.
+
+## Student player package
+- `npm run player:build` compiles the standalone package builder.
+- `node dist-player/src/player/cli.js <manifest.json> <video.mp4|video.webm> <output-dir> [parent-origin]` creates a self-contained student package.
+- The public lesson payload includes only title, video filename/hash and checkpoint prompts; internal academic evidence and answer keys are excluded.
+- Checkpoints pause playback until a response is entered. Progress is local per learner name/class, reset affects only the active key, and parent messages require an explicit HTTP(S) origin.
+- Chromium CI covers pause/resume, local storage, reset and postMessage. LMS release delivery and server-side gradebook sync remain unconnected.
 
 ## Required persistence entities
 The initial database migration/schema must be reviewed and extended to represent users/sessions, project membership, source and manifest revisions, assets, validation evidence, outbox/jobs/attempts/leases, worker heartbeats, render artifacts, audit events, approvals, releases and access scopes. Every immutable media record must be hash-bound. Do not point this application at another CADAS application's production database.
@@ -59,7 +68,7 @@ The initial database migration/schema must be reviewed and extended to represent
 - Add audit events for auth failures, permission denials, manifest changes, approvals, queue actions and releases.
 
 ## Acceptance tests before calling this operational
-- Authenticated and unauthenticated API tests for every role and route.
+- Authenticated and unauthenticated API tests for every role and route (core CRUD, identity provisioning, membership, validation, render enqueue and idempotency currently run against disposable PostgreSQL).
 - Cross-project IDOR tests for every resource operation.
 - CSRF, session expiry, replay/idempotency and rate-limit tests.
 - Database migration from empty schema and migration replay safety.

@@ -1,49 +1,49 @@
-# CADAS Video — Blocker Register and Audit
+# CADAS Video — Blocker Register and Release Audit
 
 **Last reviewed:** 2026-12-11  
-**Branch:** main only  
-**Acceptance policy:** no claimed integration or release without executable evidence from the real service/artifact.
+**Repository:** `saintmi/cadas-video-production`  
+**Branch policy:** `main` only; no feature branches  
+**Latest verified commit:** `3b01850ae91ce53951a8c02a7a9b824651452ed4`  
+**Latest CI:** [#147 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48659370760)
 
-## Verified repository state
-- GitHub repository: `saintmi/cadas-video-production`.
-- Default branch: `main`; branch inventory contains exactly one branch.
-- HEAD before this audit: `4fa548b9d82577346e0b8b13ee93c46e16ce6ed6`.
-- CI run 48574843937 completed successfully for that HEAD.
-- Vercel project exists and a deployment is READY; this alone does not prove a persistent backend or production service readiness.
-- No Neon project named CADAS Video was found in the connected Neon account. Existing CADAS/APPMI projects were not modified.
+## Verified release foundation
+
+CI #147 completed all five jobs successfully:
+
+1. `verify`: npm install, blocking high/critical audit, TypeScript typecheck, unit/contract tests, lint, production build, renderer build, student player build, and API build.
+2. `api-container-smoke`: standalone control-plane API container builds.
+3. `database-migration-smoke`: migrations 0001–0007 apply and replay on disposable PostgreSQL; signed RLS, queue lifecycle, API CRUD, idempotency, user provisioning, project-admin grant/revoke and cross-project isolation pass.
+4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
+5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
+
+The repository still has exactly one branch: `main`.
 
 ## Current blocker register
-| ID | Severity | Area | Evidence / remaining work | Can repository work proceed? |
-|---|---|---|---|---|
-| B-01 | P0 | Control-plane API, authentication, RBAC, persistent CRUD | OIDC/JWKS API now provides scoped projects/videos/manifests, server-side validations, idempotent render enqueue/outbox, artifact-bound approvals, and release creation; HMAC-signed RLS context added. Live IdP/DB provisioning and E2E remain | Yes |
-| B-02 | P0 | Canva page export | Metadata and thumbnail contract only; immutable export ingestion absent | Yes, pending provider capability/credentials for E2E |
-| B-03 | P0 | CADAS Audio E2E | WAV inspector exists; live authenticated Charon generate/retrieve not evidenced | Yes, pending service credentials |
-| B-04 | P0 | Academic evidence | Structural checks exist; source-grounded deterministic checks and human approval workflow still need runtime implementation | Yes |
-| B-05 | P0 | Visual/OCR | Page-level export/OCR/layout and math diagram review not implemented | Yes, some semantic sign-off inherently needs reviewer |
-| B-06 | P0 | Durable worker queue | SQL claim/heartbeat/retry/finish plus transactional outbox enqueue are tested; separate outbox publisher and FFmpeg worker consumer still need runtime integration | Yes |
-| B-07 | P0 | Actual MP4 audit | Worker now probes real MP4 bytes, full-decodes, detects black frames/audio silence/peak, and streams SHA-256; scene-aware visual/OCR review and production evidence persistence remain absent | Yes |
-| B-08 | P0 | Immutable object storage | Storage adapter/private bucket and checksum enforcement absent | Yes, pending storage credentials/provisioning |
-| B-09 | P1 | Approval workflow | API records artifact-bound preview/academic/production approvals; DB trigger enforces reviewer separation and exact manifest/artifact; review UI and live E2E remain | Yes |
-| B-10 | P1 | CADAS HTML Player | Release package/checkpoint integration and browser E2E absent | Yes |
-| B-11 | P1 | Batch/reliability | Batch UI, dead-letter queue, metrics and fault-injection absent | Yes |
-| B-12 | P1 | Operational deployment | Vercel frontend deployment exists; production DB/worker/storage/provider integration not verified | Yes, pending safe provisioning |
 
-## Findings from this review
-1. Dashboard uses a sample manifest, sample post-render metrics, and hard-coded project/provider cards. Local storage saves only the JSON draft; it is not multi-user persistence.
-2. `src/server/env.ts` validates environment variables but no HTTP server/API, database repository, session auth, or RBAC implementation is present.
-3. CI's former dependency audit was report-only (it used `|| true`) and used `npm install`; this review changes it to `npm ci` and a blocking high/critical audit, plus lint.
-4. A Vercel deployment marked READY is not evidence that API routes, DB migrations, queue, asset storage, or provider transactions work.
-5. A Neon inventory search found no dedicated CADAS Video project. No other product's DB has been adopted as an implicit substitute.
-6. A browser fixture returning PASS must not be interpreted as production validation, post-render audit, or approval.
+| ID | Priority | Area | Current evidence and remaining work |
+|---|---|---|---|
+| B-01 | P0 | Persistent control plane | OIDC/JWKS API, signed database identity context, project/video/manifest/validation/render/approval/release routes, user provisioning and membership APIs are implemented. A dedicated persistent database and real OIDC provider are not provisioned or connected. |
+| B-02 | P0 | Canva page export | Canva design page metadata and thumbnails can be read. Immutable page export/download, ingestion, OCR and asset registration are not complete. |
+| B-03 | P0 | CADAS Audio | WAV/media inspection exists. Live Charon generation, authenticated retrieval, retry and real asset registration have not been verified. |
+| B-04 | P0 | Academic evidence | Manifest rules and artifact-bound approval APIs exist. Real lesson claims still need source evidence, reviewer decisions and evidence persisted against the final manifest. |
+| B-05 | P0 | Visual/OCR audit | Actual MP4 probe/decode, black-frame and audio metrics exist. OCR, math/layout inspection and scene-by-scene comparison against the Canva source remain. |
+| B-06 | P0 | Durable worker runtime | SQL claim/heartbeat/retry/finish functions and transactional outbox enqueue are tested. A long-running outbox publisher and FFmpeg queue consumer are not yet connected to the API. |
+| B-07 | P0 | Object storage | Private immutable S3-compatible storage, upload intents, checksum verification, retention and signed downloads are not implemented or provisioned. |
+| B-08 | P0 | Two G07-M04 pilot videos | No real Canva exports, Charon narration, final MP4s, academic/production approvals or release packages have been verified. Synthetic CI media is not a pilot deliverable. |
+| B-09 | P1 | Approval UI | Artifact-bound approval routes and database reviewer-separation triggers exist. A reviewer-facing UI and live authenticated workflow remain. |
+| B-10 | P1 | HTML Player release integration | Standalone player package and Chromium checkpoint tests pass. The release API/storage pipeline does not yet publish the generated package or connect student progress to the LMS backend. |
+| B-11 | P1 | Batch/reliability operations | Dead-letter operations UI, worker fleet metrics, alerting, fault injection and batch controls remain. |
+| B-12 | P0 | Production provisioning | No dedicated CADAS Video database, OIDC secrets, private storage, production worker or production deployment has been provisioned. |
 
-## Latest verified additions (2026-12-11)
-- CI #118 PASS on commit `1a406b1`: verify, Docker render+actual MP4 audit, and PostgreSQL migration/RLS smoke passed.
-- API route set now includes server-side validation, render-job enqueue/outbox, artifact-bound approvals/releases, platform-admin user provisioning, and project-admin membership grant/revoke; CI tests project-admin actions with a non-platform-admin identity.
-- Migration 0005 adds database-level approval separation and release checksum triggers. Migration 0006 replaces forgeable identity GUCs with HMAC-signed context verified by PostgreSQL.
-- API is packaged as a standalone container; no persistent database, OIDC provider, object storage, or production deployment was provisioned.\n- CI #102 PASS on commit `18fd099`: verify, Docker render+actual MP4 audit smoke, and PostgreSQL migrations/queue lifecycle smoke all passed.\n- Standalone OIDC-authenticated API routes added for readiness, projects, project videos, and immutable manifest revisions; API compilation and route boundary tests are now CI gates.\n- Migration 0004 adds forced RLS policies for identity, project, video, media, approval, audit, and release tables. CI tests cross-project isolation with a non-BYPASSRLS runtime role.\n- Worker artifact audit command added: `worker/audit-cli.ts` + `worker/audit.ts`; reads actual MP4 with FFprobe/FFmpeg, full decode, black-frame/audio detection and SHA-256.\n- Docker smoke now renders and audits an actual synthetic MP4; this is a technical smoke, not a lesson-quality sign-off.\n- Static-slide lessons intentionally do not use generic frozen-frame detection because a still slide is expected to remain static.\n\n## Safe repository work performed in this iteration
-- CI is hardened to deterministic lockfile install and fail on high/critical dependency vulnerabilities.
-- CI now executes lint, typecheck, tests, app build, worker build and Docker renderer smoke.
-- Added explicit control-plane API/RBAC/persistence/queue/storage contract and acceptance tests to prevent implementation scope drift.
+## Important boundaries
+
+- CI uses disposable PostgreSQL only. Migrations 0001–0007 have **not** been applied to a persistent database.
+- No CADAS learning-platform or APPMI database has been reused.
+- No new Neon project/branch has been created.
+- No production deployment or public release has been made.
+- A synthetic MP4 passing FFmpeg audit is technical evidence only; it is not a lesson-quality or academic sign-off.
+- The standalone HTML Player currently stores progress locally per learner name/class. It does not claim server-side gradebook persistence.
 
 ## Exit criteria
-Each blocker closes only with code, automated regression tests, successful CI for the exact commit, and real integration evidence where applicable. External dependencies are explicit blockers only for their own E2E checks; they do not stop independent repository implementation.
+
+A blocker closes only when implementation, regression tests, CI for the exact commit, and required real-service evidence all exist. Provider credentials/provisioning are dependencies only for their respective E2E steps; repository implementation should continue independently.
