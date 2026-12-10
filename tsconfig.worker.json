@@ -13,10 +13,6 @@
     ]
   },
   "include": [
-    "worker/**/*.ts",
-    "src/domain/**/*.ts"
-  ],
-  "exclude": [
-    "worker/**/*.test.ts"
+    "worker/render.ts"
   ]
 }
