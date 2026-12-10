@@ -14,15 +14,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - name: Dependency security audit (report only)
-        run: |
-          npm audit --json > /tmp/npm-audit.json || true
-          node -e 'const r=require("/tmp/npm-audit.json"); console.log(JSON.stringify({vulnerabilities:r.metadata?.vulnerabilities, packages:Object.entries(r.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm run worker:build
+          cache: npm
+      - run: npm ci
+      - name: Dependency security audit (block high and critical)
+        run: npm audit --audit-level=high
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Unit and contract tests
+        run: npm test
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Renderer worker compilation
+        run: npm run worker:build
 
   renderer-container-smoke:
     runs-on: ubuntu-latest
