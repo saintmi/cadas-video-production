@@ -87,4 +87,14 @@ describe("pre-render deterministic validator", () => {
     manifest.scenes[0].requiredVisualTerms = ["variabel"];
     expect(validateManifest(manifest).status).toBe("FAIL");
   });
+
+  it("blocks checkpoint answer text leaked into narration, slide OCR, or transcript", () => {
+    const manifest = structuredClone(base);
+    manifest.assets[0].transcript = "Jawabannya adalah 6a.";
+    manifest.assets.push({ id: "page-1", kind: "canva_page", uri: "blob://page-1", pageNumber: 1, extractedText: "Contoh jawaban 6a" });
+    manifest.scenes[0].canvaAssetId = "page-1";
+    manifest.scenes[0].checkpoint = { id: "cp-leak", prompt: "Sederhanakan bentuk aljabar.", answerMustRemainHidden: true, forbiddenAnswerTerms: ["6a"] };
+    const result = validateManifest(manifest);
+    expect(result.findings.some((finding) => finding.code === "CHECKPOINT_ANSWER_LEAK_DETECTED" && finding.severity === "P0")).toBe(true);
+  });
 });
