@@ -14,11 +14,11 @@ const base: ProductionManifest = {
   sourceRevision: "s1",
   scriptRevision: "t1",
   targetDurationMs: 12000,
-  assets: [{ id: "a1", kind: "audio", uri: "blob://a1", durationMs: 9000, transcript: "Perhatikan bentuk aljabar berikut." }],
+  assets: [{ id: "a1", kind: "audio", uri: "blob://a1", durationMs: 9000, transcript: "Perhatikan bentuk aljabar berikut." }],\n  academicChecks: [{ id: "check-1", claim: "Variabel menyatakan nilai yang belum diketahui.", sourceReference: "lesson-source#concept-1", category: "definition", decision: "verified", verificationMethod: "human", evidence: "Ditinjau terhadap sumber pembelajaran.", reviewerId: "academic-reviewer-1" }],
   scenes: [{
     id: "s1", title: "Contoh", learningObjective: "Mengenali variabel",
     startMs: 0, endMs: 12000, narrationText: "Perhatikan bentuk aljabar berikut.",
-    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], canvaPage: 1, audioAssetId: "a1"
+    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], academicCheckIds: ["check-1"], canvaPage: 1, audioAssetId: "a1"
   }]
 };
 
