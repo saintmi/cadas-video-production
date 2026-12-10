@@ -45,3 +45,44 @@ jobs:
         run: |
           mkdir -p /tmp/cadas-video-work
           docker run --rm -v /tmp/cadas-video-work:/work --entrypoint bash cadas-video-renderer /app/worker/smoke.sh
+
+  database-migration-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cadas_video_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cadas_video_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migrations to disposable PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
+      - name: Verify schema contract and migration replay safety
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN
+            IF to_regclass('cadas_video.users') IS NULL OR to_regclass('cadas_video.project_members') IS NULL OR to_regclass('cadas_video.render_job_attempts') IS NULL OR to_regclass('cadas_video.worker_heartbeats') IS NULL OR to_regclass('cadas_video.outbox_events') IS NULL OR to_regclass('cadas_video.releases') IS NULL THEN
+              RAISE EXCEPTION 'Required control-plane tables are missing';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
+              RAISE EXCEPTION 'Render job heartbeat column is missing';
+            END IF;
+          END \$\$;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
