@@ -21,7 +21,7 @@
 | B-04 | P0 | Academic evidence | Structural checks exist; source-grounded deterministic checks and human approval workflow still need runtime implementation | Yes |
 | B-05 | P0 | Visual/OCR | Page-level export/OCR/layout and math diagram review not implemented | Yes, some semantic sign-off inherently needs reviewer |
 | B-06 | P0 | Durable worker queue | FFmpeg renderer exists; queue leases/outbox/retry/worker persistence absent | Yes |
-| B-07 | P0 | Actual MP4 audit | Rule engine accepts probe metrics; actual FFprobe/decode/frame/audio extraction pipeline absent | Yes |
+| B-07 | P0 | Actual MP4 audit | Worker now probes real MP4 bytes, full-decodes, detects black frames/audio silence/peak, and streams SHA-256; scene-aware visual/OCR review and production evidence persistence remain absent | Yes |
 | B-08 | P0 | Immutable object storage | Storage adapter/private bucket and checksum enforcement absent | Yes, pending storage credentials/provisioning |
 | B-09 | P1 | Approval workflow | Schema/validator rules exist; authenticated review UI/API not implemented | Yes |
 | B-10 | P1 | CADAS HTML Player | Release package/checkpoint integration and browser E2E absent | Yes |
@@ -36,7 +36,7 @@
 5. A Neon inventory search found no dedicated CADAS Video project. No other product's DB has been adopted as an implicit substitute.
 6. A browser fixture returning PASS must not be interpreted as production validation, post-render audit, or approval.
 
-## Safe repository work performed in this iteration
+## Latest verified additions (2026-12-11)\n- Worker artifact audit command added: `worker/audit-cli.ts` + `worker/audit.ts`; reads actual MP4 with FFprobe/FFmpeg, full decode, black-frame/audio detection and SHA-256.\n- Docker smoke now renders and audits an actual synthetic MP4; this is a technical smoke, not a lesson-quality sign-off.\n- Static-slide lessons intentionally do not use generic frozen-frame detection because a still slide is expected to remain static.\n\n## Safe repository work performed in this iteration
 - CI is hardened to deterministic lockfile install and fail on high/critical dependency vulnerabilities.
 - CI now executes lint, typecheck, tests, app build, worker build and Docker renderer smoke.
 - Added explicit control-plane API/RBAC/persistence/queue/storage contract and acceptance tests to prevent implementation scope drift.
