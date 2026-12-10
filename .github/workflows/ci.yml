@@ -76,6 +76,8 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0005_approval_release_integrity.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -92,10 +94,40 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0005_approval_release_integrity.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime NOLOGIN NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email) VALUES ('https://issuer.test','user-a','a@example.test'),('https://issuer.test','user-b','b@example.test'); INSERT INTO cadas_video.projects(code,title) VALUES ('RLS-A','Project A'),('RLS-B','Project B');"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.project_members(project_id,user_id,role) SELECT p.id,u.id,'producer' FROM cadas_video.projects p CROSS JOIN cadas_video.users u WHERE (p.code='RLS-A' AND u.identity_subject='user-a') OR (p.code='RLS-B' AND u.identity_subject='user-b');"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$\$ DECLARE
+            v_project uuid; v_video uuid; v_manifest uuid; v_artifact uuid; v_user_a uuid; v_user_b uuid; v_release uuid;
+          BEGIN
+            SELECT id INTO v_user_a FROM cadas_video.users WHERE identity_subject='user-a';
+            SELECT id INTO v_user_b FROM cadas_video.users WHERE identity_subject='user-b';
+            SELECT id INTO v_project FROM cadas_video.projects WHERE code='RLS-A';
+            INSERT INTO cadas_video.videos(project_id,code,title,learner_level) VALUES(v_project,'RLS-VIDEO','Approval integrity test','SMP') RETURNING id INTO v_video;
+            INSERT INTO cadas_video.manifest_versions(video_id,revision,manifest,manifest_sha256,created_by) VALUES(v_video,1,'{}'::jsonb,repeat('a',64),'ci') RETURNING id INTO v_manifest;
+            INSERT INTO cadas_video.artifacts(video_id,manifest_version_id,kind,object_uri,sha256,mime_type,byte_size) VALUES(v_video,v_manifest,'mp4','private://ci/test.mp4',repeat('b',64),'video/mp4',1) RETURNING id INTO v_artifact;
+            INSERT INTO cadas_video.approvals(video_id,manifest_version_id,artifact_id,approval_type,decision,reviewer_id) VALUES(v_video,v_manifest,v_artifact,'academic','approved',v_user_a::text);
+            BEGIN
+              INSERT INTO cadas_video.approvals(video_id,manifest_version_id,artifact_id,approval_type,decision,reviewer_id) VALUES(v_video,v_manifest,v_artifact,'production','approved',v_user_a::text);
+              RAISE EXCEPTION 'same reviewer dual approval unexpectedly succeeded';
+            EXCEPTION WHEN raise_exception THEN
+              IF SQLERRM='same reviewer dual approval unexpectedly succeeded' THEN RAISE; END IF;
+            END;
+            INSERT INTO cadas_video.approvals(video_id,manifest_version_id,artifact_id,approval_type,decision,reviewer_id) VALUES(v_video,v_manifest,v_artifact,'production','approved',v_user_b::text);
+            INSERT INTO cadas_video.releases(video_id,manifest_version_id,artifact_id,manifest_sha256,artifact_sha256,package_manifest,released_by)
+              VALUES(v_video,v_manifest,v_artifact,repeat('a',64),repeat('b',64),'{}'::jsonb,v_user_a) RETURNING id INTO v_release;
+            BEGIN
+              INSERT INTO cadas_video.releases(video_id,manifest_version_id,artifact_id,manifest_sha256,artifact_sha256,package_manifest,released_by)
+                VALUES(v_video,v_manifest,v_artifact,repeat('c',64),repeat('b',64),'{}'::jsonb,v_user_a);
+              RAISE EXCEPTION 'incorrect release hash unexpectedly succeeded';
+            EXCEPTION WHEN raise_exception THEN
+              IF SQLERRM='incorrect release hash unexpectedly succeeded' THEN RAISE; END IF;
+            END;
+            IF v_release IS NULL THEN RAISE EXCEPTION 'valid release was not created'; END IF;
+          END \$\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SET ROLE cadas_video_runtime; SELECT set_config('app.identity_issuer','https://issuer.test',false); SELECT set_config('app.identity_subject','user-a',false); SELECT set_config('app.user_id',(SELECT id::text FROM cadas_video.users WHERE identity_subject='user-a'),false); DO \$\$ BEGIN IF (SELECT count(*) FROM cadas_video.projects) <> 1 THEN RAISE EXCEPTION 'RLS project isolation failed'; END IF; IF EXISTS (SELECT 1 FROM cadas_video.projects WHERE code='RLS-B') THEN RAISE EXCEPTION 'Cross-project project read was not blocked'; END IF; END \$\$; RESET ROLE;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$\$ DECLARE
             v_project uuid; v_video uuid; v_manifest uuid; v_validation uuid; v_job uuid; v_claim cadas_video.render_jobs%ROWTYPE; v_result text;
