@@ -1,8 +1,189 @@
 import { productionManifestSchema, type Finding, type ProductionManifest, type ValidationReport } from "./manifest";
-const blocking = new Set(["P0","P1","P2"]);
-export function validateManifest(input:unknown):ValidationReport { const parsed=productionManifestSchema.safeParse(input); if(!parsed.success){const finding:Finding={code:"MANIFEST_SCHEMA_INVALID",severity:"P1",message:parsed.error.issues.map(i=>i.path.join(".")+": "+i.message).join("; ")};return report([finding]);} return validateProductionManifest(parsed.data); }
-export function validateProductionManifest(m:ProductionManifest):ValidationReport { const f:Finding[]=[]; const scenes=[...m.scenes].sort((a,b)=>a.startMs-b.startMs); const ids=new Set<string>(); const pages=new Set<number>(); const assets=new Set(m.assets.map(a=>a.id)); const ratio=m.aspectRatio==="16:9"?16/9:m.aspectRatio==="9:16"?9/16:1;
-if(Math.abs(m.width/m.height-ratio)>0.002) f.push({code:"OUTPUT_ASPECT_RATIO_MISMATCH",severity:"P1",message:"Resolusi output tidak sesuai aspect ratio."});
-for(const s of scenes){if(ids.has(s.id))f.push({code:"DUPLICATE_SCENE_ID",severity:"P1",message:"ID adegan duplikat.",sceneId:s.id});ids.add(s.id);if(s.endMs<=s.startMs){f.push({code:"INVALID_SCENE_DURATION",severity:"P1",message:"Waktu akhir harus setelah waktu awal.",sceneId:s.id});continue;}const duration=s.endMs-s.startMs;const words=s.narrationText.trim()?s.narrationText.trim().split(/\s+/u).length:0;const speech=words/s.expectedWordsPerMinute*60000;if(speech>duration)f.push({code:"NARRATION_EXCEEDS_SCENE_SLOT",severity:"P1",message:"Estimasi durasi narasi melampaui slot adegan.",sceneId:s.id,evidence:{words,estimatedSpeechMs:Math.round(speech),availableMs:duration}});if(s.canvaPage===undefined)f.push({code:"SCENE_MISSING_CANVA_PAGE",severity:"P1",message:"Adegan belum dipetakan ke halaman Canva.",sceneId:s.id});else{if(pages.has(s.canvaPage))f.push({code:"DUPLICATE_CANVA_PAGE_MAPPING",severity:"P2",message:"Halaman Canva dipakai lebih dari sekali tanpa relasi eksplisit.",sceneId:s.id});pages.add(s.canvaPage);}if(s.narrationText.trim()&&!s.audioAssetId)f.push({code:"SCENE_MISSING_AUDIO_ASSET",severity:"P2",message:"Narasi belum memiliki asset audio.",sceneId:s.id});if(s.audioAssetId&&!assets.has(s.audioAssetId))f.push({code:"UNKNOWN_AUDIO_ASSET",severity:"P1",message:"Audio asset tidak ditemukan di registry.",sceneId:s.id});if(s.checkpoint&&!s.checkpoint.answerMustRemainHidden)f.push({code:"CHECKPOINT_ANSWER_POLICY_INVALID",severity:"P0",message:"Jawaban checkpoint tidak boleh disisipkan ke video.",sceneId:s.id});}
-for(let i=1;i<scenes.length;i++)if(scenes[i].startMs<scenes[i-1].endMs)f.push({code:"SCENE_TIME_OVERLAP",severity:"P1",message:"Dua adegan memiliki rentang waktu yang tumpang tindih.",sceneId:scenes[i].id});if(m.targetDurationMs&&scenes.length&&Math.abs(scenes[scenes.length-1].endMs-m.targetDurationMs)>1000)f.push({code:"TARGET_DURATION_MISMATCH",severity:"P2",message:"Durasi scene tidak sesuai target video."});return report(f);}
-function report(findings:Finding[]):ValidationReport{const summary={p0:findings.filter(x=>x.severity==="P0").length,p1:findings.filter(x=>x.severity==="P1").length,p2:findings.filter(x=>x.severity==="P2").length,p3:findings.filter(x=>x.severity==="P3").length};return{status:findings.some(x=>blocking.has(x.severity))?"FAIL":findings.length?"REVIEW":"PASS",findings,summary};}
+
+const blocking = new Set(["P0", "P1", "P2"]);
+
+export function validateManifest(input: unknown): ValidationReport {
+  const parsed = productionManifestSchema.safeParse(input);
+  if (!parsed.success) {
+    return report([{
+      code: "MANIFEST_SCHEMA_INVALID",
+      severity: "P1",
+      message: parsed.error.issues.map((issue) => issue.path.join(".") + ": " + issue.message).join("; ")
+    }]);
+  }
+  return validateProductionManifest(parsed.data);
+}
+
+export function validateProductionManifest(manifest: ProductionManifest): ValidationReport {
+  const findings: Finding[] = [];
+  const scenes = [...manifest.scenes].sort((a, b) => a.startMs - b.startMs);
+  const sceneIds = new Set<string>();
+  const assetIds = new Set<string>();
+  const assetsById = new Map(manifest.assets.map((asset) => [asset.id, asset]));
+  const ratio = manifest.aspectRatio === "16:9" ? 16 / 9 : manifest.aspectRatio === "9:16" ? 9 / 16 : 1;
+
+  if (Math.abs(manifest.width / manifest.height - ratio) > 0.002) {
+    findings.push({ code: "OUTPUT_ASPECT_RATIO_MISMATCH", severity: "P1", message: "Resolusi output tidak sesuai aspect ratio." });
+  }
+
+  for (const asset of manifest.assets) {
+    if (assetIds.has(asset.id)) {
+      findings.push({ code: "DUPLICATE_ASSET_ID", severity: "P1", message: "ID asset duplikat: " + asset.id });
+    }
+    assetIds.add(asset.id);
+  }
+
+  for (const scene of scenes) {
+    if (sceneIds.has(scene.id)) {
+      findings.push({ code: "DUPLICATE_SCENE_ID", severity: "P1", message: "ID adegan duplikat.", sceneId: scene.id });
+    }
+    sceneIds.add(scene.id);
+
+    if (scene.endMs <= scene.startMs) {
+      findings.push({ code: "INVALID_SCENE_DURATION", severity: "P1", message: "Waktu akhir harus setelah waktu awal.", sceneId: scene.id });
+      continue;
+    }
+
+    const durationMs = scene.endMs - scene.startMs;
+    const words = countWords(scene.narrationText);
+    const estimatedSpeechMs = words / scene.expectedWordsPerMinute * 60_000;
+    const estimatedTotalMs = estimatedSpeechMs + scene.pauseMs;
+
+    if (estimatedTotalMs > durationMs) {
+      findings.push({
+        code: "NARRATION_EXCEEDS_SCENE_SLOT",
+        severity: "P1",
+        message: "Estimasi narasi dan jeda melampaui slot adegan.",
+        sceneId: scene.id,
+        evidence: { words, estimatedSpeechMs: Math.round(estimatedSpeechMs), pauseMs: scene.pauseMs, availableMs: durationMs }
+      });
+    }
+
+    if (scene.canvaPage === undefined) {
+      findings.push({ code: "SCENE_MISSING_CANVA_PAGE", severity: "P1", message: "Adegan belum dipetakan ke halaman Canva.", sceneId: scene.id });
+    }
+
+    if (scene.canvaAssetId) {
+      const pageAsset = assetsById.get(scene.canvaAssetId);
+      if (!pageAsset || pageAsset.kind !== "canva_page") {
+        findings.push({ code: "INVALID_CANVA_ASSET_REFERENCE", severity: "P1", message: "Referensi halaman Canva tidak ditemukan atau jenis asset salah.", sceneId: scene.id });
+      } else {
+        if (pageAsset.pageNumber !== undefined && scene.canvaPage !== pageAsset.pageNumber) {
+          findings.push({ code: "CANVA_PAGE_NUMBER_MISMATCH", severity: "P1", message: "Nomor halaman asset Canva tidak cocok dengan mapping adegan.", sceneId: scene.id });
+        }
+        if (scene.requiredVisualTerms.length && pageAsset.extractedText !== undefined) {
+          const extracted = normalizeText(pageAsset.extractedText);
+          const missing = scene.requiredVisualTerms.filter((term) => !extracted.includes(normalizeText(term)));
+          if (missing.length) {
+            findings.push({
+              code: "CANVA_REQUIRED_TERMS_MISSING",
+              severity: "P1",
+              message: "Teks hasil ekstraksi halaman Canva tidak memuat seluruh istilah wajib.",
+              sceneId: scene.id,
+              evidence: { missingTerms: missing.join(", ") }
+            });
+          }
+        } else if (scene.requiredVisualTerms.length) {
+          findings.push({
+            code: "CANVA_TEXT_EXTRACTION_REQUIRED",
+            severity: "P2",
+            message: "Istilah wajib telah ditentukan, tetapi teks halaman Canva belum diekstrak untuk dibandingkan.",
+            sceneId: scene.id,
+            requiresHumanReview: true
+          });
+        }
+      }
+    } else if (scene.requiredVisualTerms.length) {
+      findings.push({
+        code: "CANVA_ASSET_SNAPSHOT_REQUIRED",
+        severity: "P2",
+        message: "Pemeriksaan isi visual memerlukan snapshot asset Canva yang immutable.",
+        sceneId: scene.id,
+        requiresHumanReview: true
+      });
+    }
+
+    if (scene.narrationText.trim() && !scene.audioAssetId) {
+      findings.push({ code: "SCENE_MISSING_AUDIO_ASSET", severity: "P2", message: "Narasi belum memiliki asset audio.", sceneId: scene.id });
+    }
+
+    if (scene.audioAssetId) {
+      const audio = assetsById.get(scene.audioAssetId);
+      if (!audio || audio.kind !== "audio") {
+        findings.push({ code: "UNKNOWN_AUDIO_ASSET", severity: "P1", message: "Audio asset tidak ditemukan atau jenis asset salah.", sceneId: scene.id });
+      } else {
+        if (audio.durationMs !== undefined && audio.durationMs > durationMs) {
+          findings.push({
+            code: "AUDIO_EXCEEDS_SCENE_SLOT",
+            severity: "P1",
+            message: "Durasi audio aktual melampaui slot adegan.",
+            sceneId: scene.id,
+            evidence: { audioDurationMs: audio.durationMs, availableMs: durationMs }
+          });
+        }
+        if (audio.transcript !== undefined && scene.narrationText.trim()) {
+          const coverage = tokenCoverage(scene.narrationText, audio.transcript);
+          if (coverage < 0.8) {
+            findings.push({
+              code: "AUDIO_SCRIPT_MISMATCH",
+              severity: "P1",
+              message: "Transkrip audio berbeda secara material dari naskah sumber; perlu pemeriksaan pengucapan/transkripsi.",
+              sceneId: scene.id,
+              evidence: { scriptTokenCoverage: Math.round(coverage * 100) }
+            });
+          }
+        }
+      }
+    }
+
+    if (scene.checkpoint && !scene.checkpoint.answerMustRemainHidden) {
+      findings.push({ code: "CHECKPOINT_ANSWER_POLICY_INVALID", severity: "P0", message: "Jawaban checkpoint tidak boleh disisipkan ke video.", sceneId: scene.id });
+    }
+  }
+
+  for (let index = 1; index < scenes.length; index += 1) {
+    const previous = scenes[index - 1];
+    const current = scenes[index];
+    if (current.startMs < previous.endMs) {
+      findings.push({ code: "SCENE_TIME_OVERLAP", severity: "P1", message: "Dua adegan memiliki rentang waktu yang tumpang tindih.", sceneId: current.id });
+    }
+  }
+
+  if (manifest.targetDurationMs && scenes.length) {
+    const finalEnd = Math.max(...scenes.map((scene) => scene.endMs));
+    if (Math.abs(finalEnd - manifest.targetDurationMs) > 1000) {
+      findings.push({ code: "TARGET_DURATION_MISMATCH", severity: "P2", message: "Durasi scene tidak sesuai target video." });
+    }
+  }
+
+  return report(findings);
+}
+
+function countWords(value: string): number {
+  return value.trim() ? value.trim().split(/\s+/u).length : 0;
+}
+
+function normalizeText(value: string): string {
+  return value.toLocaleLowerCase("id-ID").normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function tokenCoverage(script: string, transcript: string): number {
+  const expected = normalizeText(script).split(/\s+/u).filter(Boolean);
+  if (!expected.length) return 1;
+  const actual = new Set(normalizeText(transcript).split(/\s+/u).filter(Boolean));
+  return expected.filter((token) => actual.has(token)).length / expected.length;
+}
+
+function report(findings: Finding[]): ValidationReport {
+  const summary = {
+    p0: findings.filter((finding) => finding.severity === "P0").length,
+    p1: findings.filter((finding) => finding.severity === "P1").length,
+    p2: findings.filter((finding) => finding.severity === "P2").length,
+    p3: findings.filter((finding) => finding.severity === "P3").length
+  };
+  return {
+    status: findings.some((finding) => blocking.has(finding.severity)) ? "FAIL" : findings.length ? "REVIEW" : "PASS",
+    findings,
+    summary
+  };
+}
