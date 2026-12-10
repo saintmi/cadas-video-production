@@ -48,12 +48,20 @@ async function main() {
     await writeFile(path.join(outputDir,"parent.html"), '<!doctype html><meta charset="utf-8"><script>window.cadasMessages=[];window.addEventListener("message",e=>{if(e.origin===location.origin)window.cadasMessages.push(e.data)});</script><iframe id="player" src="/index.html" style="width:100%;height:900px;border:0"></iframe>');
     browser = await chromium.launch({ headless:true, args:["--no-sandbox"] });
     const page = await browser.newPage();
+    page.on("console", (message) => { if (message.type() === "error") process.stderr.write("BROWSER CONSOLE: " + message.text() + "\n"); });
+    page.on("pageerror", (error) => process.stderr.write("BROWSER PAGE ERROR: " + error.message + "\n"));
     await page.goto(origin + "/parent.html");
     const frame = page.frameLocator("#player");
     await frame.locator("#student-name").fill("Siswa Uji");
     await frame.locator("#student-class").fill("7A");
     await frame.locator("#start-button").click();
-    await frame.locator("#checkpoint-panel").waitFor({ state:"visible", timeout:15000 });
+    try {
+      await frame.locator("#checkpoint-panel").waitFor({ state:"visible", timeout:15000 });
+    } catch (error) {
+      const debug = await frame.locator("body").evaluate(() => ({ lesson: window.CADAS_LESSON, status: document.getElementById("status")?.textContent, video: (() => { const v = document.getElementById("lesson-video"); return v ? { src: v.getAttribute("src"), currentSrc: v.currentSrc, readyState: v.readyState, networkState: v.networkState, paused: v.paused, currentTime: v.currentTime, duration: v.duration, error: v.error?.message } : null; })() }));
+      process.stderr.write("PLAYER DEBUG: " + JSON.stringify(debug) + "\n");
+      throw error;
+    }
     const paused = await frame.locator("#lesson-video").evaluate((element) => element.paused);
     ensure(paused, "Video must pause at the checkpoint.");
     await frame.locator("#checkpoint-answer").fill("Variabel adalah lambang untuk nilai yang belum diketahui.");
