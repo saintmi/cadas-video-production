@@ -1,3 +1,83 @@
-import {useMemo,useState} from "react";import{Activity,AudioLines,CheckCircle2,Clapperboard,FileCheck2,Film,Palette,ShieldCheck,AlertCircle}from"lucide-react";import{validateManifest}from"./domain/validator";
-const sample={schemaVersion:"1.0.0",projectId:"G07-M04",videoId:"VIDEO-01",title:"Bentuk Aljabar",learnerLevel:"SMP Kelas 7 Semester 1",aspectRatio:"16:9",width:1920,height:1080,sourceRevision:"source-v1",scriptRevision:"script-v1",targetDurationMs:135000,assets:[{id:"audio-01",kind:"audio",uri:"blob://audio-01"}],scenes:[{id:"scene-01",title:"Pembukaan dan tujuan belajar",learningObjective:"Memahami variabel, koefisien, dan konstanta",startMs:0,endMs:135000,narrationText:"Pada video ini kita akan mengenali bentuk aljabar, memahami variabel, koefisien, dan konstanta, kemudian berlatih menyederhanakan suku sejenis.",expectedWordsPerMinute:125,canvaPage:1,audioAssetId:"audio-01"}]};
-export default function App(){const[page,setPage]=useState<"overview"|"backtest">("overview");const[raw,setRaw]=useState(JSON.stringify(sample,null,2));const report=useMemo(()=>{try{return validateManifest(JSON.parse(raw));}catch{return validateManifest(null);}},[raw]);return <div className="shell"><aside><div className="brand"><span><Clapperboard/></span><b>CADAS VIDEO<small>PRODUCTION STUDIO</small></b></div><label>WORKSPACE</label><button className={page==="overview"?"active":""} onClick={()=>setPage("overview")}><Activity/> Overview</button><button className={page==="backtest"?"active":""} onClick={()=>setPage("backtest")}><ShieldCheck/> Pre-render Backtest</button><hr/><label>CONNECTED SERVICES</label><p><Palette/> Canva <em>Belum diverifikasi</em></p><p><AudioLines/> CADAS Audio <em>Belum diverifikasi</em></p><footer>P0 FOUNDATION · DEVELOPMENT</footer></aside><main><header><div><small>LEARNING VIDEO PRODUCTION</small><h1>{page==="overview"?"Production overview":"Pre-render backtest"}</h1></div><span>DEVELOPMENT</span></header>{page==="overview"?<><section className="intro"><div><h2>Quality before volume.</h2><p>Setiap video harus lolos pemeriksaan isi, visual, narasi, dan timing sebelum full render.</p></div><button className="gold" onClick={()=>setPage("backtest")}><FileCheck2/> Jalankan backtest</button></section><section className="metrics"><article><Activity/><small>Active projects</small><strong>1</strong><p>Pilot G07-M04</p></article><article><Palette/><small>Visual assets</small><strong>Canva</strong><p>Adapter belum diverifikasi</p></article><article><AudioLines/><small>Narration</small><strong>Charon</strong><p>CADAS Audio · belum E2E</p></article><article><CheckCircle2/><small>Release-ready</small><strong>0</strong><p>Belum ada MP4 terverifikasi</p></article></section><section className="panel"><small>PILOT PROJECT</small><h3>G07-M04 · Bentuk Aljabar dan Persamaan Linear</h3><div className="video"><Film/><div><b>Video 1 — Bentuk Aljabar</b><p>Source prepared · asset needs verification</p></div></div><div className="video"><Film/><div><b>Video 2 — Persamaan Linear</b><p>Script and scene mapping pending</p></div></div></section><section className="panel"><small>PRODUCTION PIPELINE</small><h3>Quality gates</h3><div className="steps">{["Academic","Script & timing","Canva visual","Audio","Pre-render","Render","Post-render","Approval"].map((x,i)=><span key={x}><i>{i+1}</i>{x}</span>)}</div></section></>:<section className="panel"><div className="heading"><div><small>DETERMINISTIC RULE ENGINE</small><h3>Manifest validation</h3><p>Validasi struktur, mapping, kebijakan checkpoint, dan estimasi durasi.</p></div><b className={report.status==="PASS"?"pass":"fail"}>{report.status}</b></div><label htmlFor="manifest">Production manifest JSON</label><textarea id="manifest" value={raw} onChange={e=>setRaw(e.target.value)} spellCheck={false}/><div className="heading"><b>Validation findings</b><small>{report.findings.length} finding(s)</small></div>{report.findings.length===0?<div className="success"><CheckCircle2/> Manifest checks passed. Ini belum merupakan persetujuan akademik maupun izin full render.</div>:report.findings.map((f,i)=><div className="finding" key={f.code+i}><AlertCircle/><div><b>{f.code} · {f.severity}</b><p>{f.message}</p>{f.sceneId&&<small>Scene: {f.sceneId}</small>}</div></div>)}<div className="notice"><ShieldCheck/> Full render belum tersedia pada fondasi P0. Lolos pemeriksaan manifest tidak membuktikan kebenaran materi atau kualitas Canva/audio.</div></section>}<footer>CADAS VIDEO · PRODUCTION SOURCE OF TRUTH · 2026</footer></main></div>}
+import { useEffect, useMemo, useState } from "react";
+import { Activity, AudioLines, CheckCircle2, Clapperboard, FileCheck2, Film, Palette, ShieldCheck, AlertCircle, ScanEye } from "lucide-react";
+import { validateManifest } from "./domain/validator";
+import { auditRenderedMedia, type PostRenderAuditInput } from "./domain/post-render-audit";
+
+const sampleManifest = {
+  schemaVersion: "1.0.0", projectId: "G07-M04", videoId: "VIDEO-01", title: "Bentuk Aljabar",
+  learnerLevel: "SMP Kelas 7 Semester 1", aspectRatio: "16:9", width: 1920, height: 1080,
+  sourceRevision: "source-v1", scriptRevision: "script-v1", targetDurationMs: 135000,
+  assets: [{ id: "audio-01", kind: "audio", uri: "blob://audio-01" }],
+  scenes: [{ id: "scene-01", title: "Pembukaan dan tujuan belajar", learningObjective: "Memahami variabel, koefisien, dan konstanta",
+    startMs: 0, endMs: 135000, narrationText: "Pada video ini kita akan mengenali bentuk aljabar, memahami variabel, koefisien, dan konstanta, kemudian berlatih menyederhanakan suku sejenis.",
+    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], canvaPage: 1, audioAssetId: "audio-01" }]
+};
+
+const samplePostRender: PostRenderAuditInput = {
+  expectedWidth: 1920, expectedHeight: 1080, expectedDurationMs: 135000,
+  probe: { format: { duration: "135.0" }, streams: [
+    { codec_type: "video", codec_name: "h264", width: 1920, height: 1080 },
+    { codec_type: "audio", codec_name: "aac", sample_rate: "48000", channels: 2 }
+  ] },
+  fullDecodeSucceeded: true, blackFrameCount: 0, frozenFrameCount: 0, audioPeakDbfs: -1.2, audioSilenceRatio: 0.02
+};
+
+type Page = "overview" | "backtest" | "postrender";
+export default function App() {
+  const [page, setPage] = useState<Page>("overview");
+  const [raw, setRaw] = useState(() => {
+    try { return localStorage.getItem("cadas-video-manifest-draft") ?? JSON.stringify(sampleManifest, null, 2); }
+    catch { return JSON.stringify(sampleManifest, null, 2); }
+  });
+  const [postRaw, setPostRaw] = useState(JSON.stringify(samplePostRender, null, 2));
+  useEffect(() => { try { localStorage.setItem("cadas-video-manifest-draft", raw); } catch { /* storage may be unavailable */ } }, [raw]);
+  const report = useMemo(() => { try { return validateManifest(JSON.parse(raw)); } catch { return validateManifest(null); } }, [raw]);
+  const postReport = useMemo(() => {
+    try { return auditRenderedMedia(JSON.parse(postRaw) as PostRenderAuditInput); }
+    catch { return auditRenderedMedia({ ...samplePostRender, fullDecodeSucceeded: false }); }
+  }, [postRaw]);
+
+  return <div className="shell">
+    <aside>
+      <div className="brand"><span><Clapperboard/></span><b>CADAS VIDEO<small>PRODUCTION STUDIO</small></b></div>
+      <label>WORKSPACE</label>
+      <button className={page === "overview" ? "active" : ""} onClick={() => setPage("overview")}><Activity/> Overview</button>
+      <button className={page === "backtest" ? "active" : ""} onClick={() => setPage("backtest")}><ShieldCheck/> Pre-render Backtest</button>
+      <button className={page === "postrender" ? "active" : ""} onClick={() => setPage("postrender")}><ScanEye/> Post-render Audit</button>
+      <hr/><label>CONNECTED SERVICES</label>
+      <p><Palette/> Canva <em>Adapter contract tested</em></p>
+      <p><AudioLines/> CADAS Audio <em>WAV inspector tested</em></p>
+      <footer>P0–P4 FOUNDATION · DEVELOPMENT</footer>
+    </aside>
+    <main>
+      <header><div><small>LEARNING VIDEO PRODUCTION</small><h1>{page === "overview" ? "Production overview" : page === "backtest" ? "Pre-render backtest" : "Post-render audit"}</h1></div><span>DEVELOPMENT</span></header>
+      {page === "overview" ? <>
+        <section className="intro"><div><h2>Quality before volume.</h2><p>Setiap video harus lolos pemeriksaan isi, visual, narasi, dan timing sebelum full render.</p></div><button className="gold" onClick={() => setPage("backtest")}><FileCheck2/> Jalankan backtest</button></section>
+        <section className="metrics">
+          <article><Activity/><small>Active projects</small><strong>1</strong><p>Pilot G07-M04</p></article>
+          <article><Palette/><small>Canva ingestion</small><strong>9 pages</strong><p>Metadata tersedia; export belum terverifikasi</p></article>
+          <article><AudioLines/><small>Narration</small><strong>Charon</strong><p>WAV inspector tersedia; E2E belum dilakukan</p></article>
+          <article><CheckCircle2/><small>Release-ready</small><strong>0</strong><p>Belum ada MP4 terverifikasi</p></article>
+        </section>
+        <section className="panel"><small>PILOT PROJECT</small><h3>G07-M04 · Bentuk Aljabar dan Persamaan Linear</h3>
+          <div className="video"><Film/><div><b>Video 1 — Bentuk Aljabar</b><p>Canva design DAHdPUEymow · 9 pages · 1920×1080</p></div></div>
+          <div className="video"><Film/><div><b>Video 2 — Persamaan Linear</b><p>Script, design, and scene mapping pending verification</p></div></div>
+        </section>
+        <section className="panel"><small>QUALITY GATES</small><h3>Production lifecycle</h3><div className="steps">{["Academic","Script & timing","Canva visual","Audio","Pre-render","Preview","Full render","Post-render","Approval"].map((x,i)=><span key={x}><i>{i+1}</i>{x}</span>)}</div></section>
+      </> : page === "backtest" ? <section className="panel">
+        <div className="heading"><div><small>DETERMINISTIC PRE-RENDER ENGINE</small><h3>Source manifest validation</h3><p>Validasi struktur, timing narasi, Canva evidence, audio duration/transcript, dan checkpoint policy.</p></div><b className={report.status === "PASS" ? "pass" : "fail"}>{report.status}</b></div>
+        <label htmlFor="manifest">Production manifest JSON</label><textarea id="manifest" value={raw} onChange={event => setRaw(event.target.value)} spellCheck={false}/>
+        <div className="heading"><b>Validation findings</b><small>{report.findings.length} finding(s) · P0 {report.summary.p0} / P1 {report.summary.p1} / P2 {report.summary.p2}</small></div>
+        {report.findings.length === 0 ? <div className="success"><CheckCircle2/> Manifest checks passed. Ini belum merupakan persetujuan akademik atau izin full render.</div> : report.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p>{finding.sceneId&&<small>Scene: {finding.sceneId}</small>}</div></div>)}
+        <div className="notice"><ShieldCheck/> Pemeriksaan isi visual memerlukan export/OCR per halaman. Lolos manifest tidak membuktikan kebenaran rumus, diagram, atau kecocokan semantik Canva.</div>
+      </section> : <section className="panel">
+        <div className="heading"><div><small>ACTUAL ARTIFACT AUDIT RULES</small><h3>MP4 audit evidence</h3><p>Uji metadata FFprobe, decode penuh, frame sampling, dan metrik audio.</p></div><b className={postReport.status === "PASS" ? "pass" : "fail"}>{postReport.status}</b></div>
+        <label htmlFor="postrender">Post-render audit input JSON</label><textarea id="postrender" value={postRaw} onChange={event => setPostRaw(event.target.value)} spellCheck={false}/>
+        <div className="heading"><b>Audit findings</b><small>{postReport.findings.length} finding(s) · P0 {postReport.summary.p0} / P1 {postReport.summary.p1} / P2 {postReport.summary.p2}</small></div>
+        {postReport.findings.length === 0 ? <div className="success"><CheckCircle2/> Probe fixture passed. Ini belum membuktikan MP4 nyata telah diperiksa.</div> : postReport.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p></div></div>)}
+        <div className="notice"><ScanEye/> Saat ini engine memvalidasi data probe dan metrik yang diberikan. Pengambilan MP4, FFprobe, full decode, frame/audio sampling otomatis melalui worker masih harus dibangun.</div>
+      </section>}
+      <footer>CADAS VIDEO · PRODUCTION SOURCE OF TRUTH · 2026</footer>
+    </main>
+  </div>;
+}
