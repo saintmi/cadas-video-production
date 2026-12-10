@@ -1,5 +1,90 @@
-import {describe,it,expect} from "vitest";
-import {validateManifest} from "./validator";
-import type {ProductionManifest} from "./manifest";
-const base:ProductionManifest={schemaVersion:"1.0.0",projectId:"pilot",videoId:"v1",title:"Bentuk Aljabar",learnerLevel:"SMP 7",aspectRatio:"16:9",width:1920,height:1080,sourceRevision:"s1",scriptRevision:"t1",targetDurationMs:2000,assets:[{id:"a1",kind:"audio",uri:"blob://a1"}],scenes:[{id:"s1",title:"Contoh",learningObjective:"Mengenali variabel",startMs:0,endMs:2000,narrationText:"Perhatikan bentuk aljabar berikut.",expectedWordsPerMinute:125,canvaPage:1,audioAssetId:"a1"}]};
-describe("pre-render deterministic validator",()=>{it("passes a valid manifest",()=>expect(validateManifest(base).status).toBe("PASS"));it("blocks narration exceeding scene duration",()=>{const m:ProductionManifest=structuredClone(base);m.scenes[0].narrationText=Array(100).fill("narasi").join(" ");const r=validateManifest(m);expect(r.status).toBe("FAIL");expect(r.findings.some(x=>x.code==="NARRATION_EXCEEDS_SCENE_SLOT")).toBe(true);});it("blocks missing Canva mapping",()=>{const m:ProductionManifest=structuredClone(base);m.scenes[0].canvaPage=undefined;expect(validateManifest(m).findings.some(x=>x.code==="SCENE_MISSING_CANVA_PAGE")).toBe(true);});it("blocks checkpoint answer leakage policy",()=>{const m:ProductionManifest=structuredClone(base);m.scenes[0].checkpoint={id:"cp1",prompt:"Sederhanakan",answerMustRemainHidden:false};const r=validateManifest(m);expect(r.status).toBe("FAIL");expect(r.findings.some(x=>x.severity==="P0")).toBe(true);});it("blocks overlapping scenes",()=>{const m:ProductionManifest=structuredClone(base);m.targetDurationMs=20000;m.scenes.push({...base.scenes[0],id:"s2",title:"Lanjutan",canvaPage:2,startMs:1000,endMs:20000});expect(validateManifest(m).findings.some(x=>x.code==="SCENE_TIME_OVERLAP")).toBe(true);});it("blocks output ratio mismatch",()=>expect(validateManifest({...base,width:1080,height:1920}).findings.some(x=>x.code==="OUTPUT_ASPECT_RATIO_MISMATCH")).toBe(true));it("blocks malformed input",()=>expect(validateManifest({title:"broken"}).status).toBe("FAIL"));});
+import { describe, expect, it } from "vitest";
+import { validateManifest } from "./validator";
+import type { ProductionManifest } from "./manifest";
+
+const base: ProductionManifest = {
+  schemaVersion: "1.0.0",
+  projectId: "pilot",
+  videoId: "v1",
+  title: "Bentuk Aljabar",
+  learnerLevel: "SMP 7",
+  aspectRatio: "16:9",
+  width: 1920,
+  height: 1080,
+  sourceRevision: "s1",
+  scriptRevision: "t1",
+  targetDurationMs: 12000,
+  assets: [{ id: "a1", kind: "audio", uri: "blob://a1", durationMs: 9000, transcript: "Perhatikan bentuk aljabar berikut." }],
+  scenes: [{
+    id: "s1", title: "Contoh", learningObjective: "Mengenali variabel",
+    startMs: 0, endMs: 12000, narrationText: "Perhatikan bentuk aljabar berikut.",
+    expectedWordsPerMinute: 125, canvaPage: 1, audioAssetId: "a1"
+  }]
+};
+
+describe("pre-render deterministic validator", () => {
+  it("passes a valid manifest", () => expect(validateManifest(base).status).toBe("PASS"));
+
+  it("blocks narration exceeding scene duration", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].endMs = 2000;
+    manifest.targetDurationMs = 2000;
+    manifest.scenes[0].narrationText = Array(100).fill("narasi").join(" ");
+    const result = validateManifest(manifest);
+    expect(result.status).toBe("FAIL");
+    expect(result.findings.some((finding) => finding.code === "NARRATION_EXCEEDS_SCENE_SLOT")).toBe(true);
+  });
+
+  it("blocks missing Canva mapping", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].canvaPage = undefined;
+    expect(validateManifest(manifest).findings.some((finding) => finding.code === "SCENE_MISSING_CANVA_PAGE")).toBe(true);
+  });
+
+  it("blocks checkpoint answer leakage policy", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].checkpoint = { id: "cp1", prompt: "Sederhanakan", answerMustRemainHidden: false };
+    const result = validateManifest(manifest);
+    expect(result.status).toBe("FAIL");
+    expect(result.findings.some((finding) => finding.severity === "P0")).toBe(true);
+  });
+
+  it("blocks overlapping scenes", () => {
+    const manifest = structuredClone(base);
+    manifest.targetDurationMs = 20000;
+    manifest.scenes.push({ ...base.scenes[0], id: "s2", title: "Lanjutan", canvaPage: 2, startMs: 1000, endMs: 20000 });
+    expect(validateManifest(manifest).findings.some((finding) => finding.code === "SCENE_TIME_OVERLAP")).toBe(true);
+  });
+
+  it("blocks output ratio mismatch", () => {
+    expect(validateManifest({ ...base, width: 1080, height: 1920 }).findings.some((finding) => finding.code === "OUTPUT_ASPECT_RATIO_MISMATCH")).toBe(true);
+  });
+
+  it("blocks malformed input", () => expect(validateManifest({ title: "broken" }).status).toBe("FAIL"));
+
+  it("blocks actual audio duration exceeding scene slot", () => {
+    const manifest = structuredClone(base);
+    manifest.assets[0].durationMs = 15000;
+    expect(validateManifest(manifest).findings.some((finding) => finding.code === "AUDIO_EXCEEDS_SCENE_SLOT")).toBe(true);
+  });
+
+  it("blocks audio transcript materially diverging from script", () => {
+    const manifest = structuredClone(base);
+    manifest.assets[0].transcript = "Hari ini kita belajar pecahan sederhana";
+    expect(validateManifest(manifest).findings.some((finding) => finding.code === "AUDIO_SCRIPT_MISMATCH")).toBe(true);
+  });
+
+  it("blocks Canva page content missing required visual terms", () => {
+    const manifest = structuredClone(base);
+    manifest.assets.push({ id: "page-1", kind: "canva_page", uri: "blob://page-1", pageNumber: 1, extractedText: "Variabel dan konstanta" });
+    manifest.scenes[0].canvaAssetId = "page-1";
+    manifest.scenes[0].requiredVisualTerms = ["koefisien", "konstanta"];
+    expect(validateManifest(manifest).findings.some((finding) => finding.code === "CANVA_REQUIRED_TERMS_MISSING")).toBe(true);
+  });
+
+  it("requires review when Canva OCR evidence is missing", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].requiredVisualTerms = ["variabel"];
+    expect(validateManifest(manifest).status).toBe("FAIL");
+  });
+});
