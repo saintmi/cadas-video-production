@@ -1,6 +1,8 @@
-node_modules
-dist
-coverage
+node_modules/
+dist/
+dist-worker/
+coverage/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example
