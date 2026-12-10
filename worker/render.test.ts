@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSceneArgs } from "./render";
+import { buildSceneArgs, validateRenderJob } from "./render";
 import type { RenderJobInput } from "./render";
 
 const job: RenderJobInput = {
