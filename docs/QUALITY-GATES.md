@@ -36,6 +36,21 @@ P3: minor editorial issue.
 
 A semantic AI reviewer cannot autonomously certify high-stakes correctness from confidence alone. For quantitative content, deterministic recomputation or human academic approval is required.
 
+
+## 3A. Source-linked academic evidence manifest
+
+Every scene must reference one or more academic checks. Each check records:
+- exact claim being taught;
+- source reference/revision;
+- claim category (definition, concept, worked example, calculation, notation, checkpoint);
+- decision (pending, verified, rejected);
+- verification method (deterministic, human, AI-assisted);
+- evidence and reviewer identity where required.
+
+Rejected claims are P0. Pending claims are P1. An AI-assisted result without human confirmation is P1. A human verification without reviewer identity or without evidence is P1. A scene without a valid academic-check reference is P1.
+
+A `verified` value in a demo fixture is not a production approval. Production approvals must be recorded through authenticated reviewer actions and bound to the immutable manifest hash.
+
 ## 4. Script and duration gate
 
 Per-scene timing model should use measured audio duration when available. Before audio exists, estimate using configurable speech-rate ranges and preserve explicit pauses. Record:
