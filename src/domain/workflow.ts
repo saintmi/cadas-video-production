@@ -67,6 +67,9 @@ export function transitionVideo(status: VideoLifecycle, action: WorkflowAction, 
       const nextEvidence = action === "approve_academic" ? { ...evidence, academicApproval: decision } : { ...evidence, productionApproval: decision };
       const academicOk = nextEvidence.academicApproval?.decision === "approved" && nextEvidence.academicApproval.artifactHash === evidence.artifactHash;
       const productionOk = nextEvidence.productionApproval?.decision === "approved" && nextEvidence.productionApproval.artifactHash === evidence.artifactHash;
+      if (academicOk && productionOk && nextEvidence.academicApproval?.reviewerId === nextEvidence.productionApproval?.reviewerId) {
+        return fail("Academic and production approvals must be performed by different reviewers.");
+      }
       return ok(academicOk && productionOk ? "approved" : "awaiting_approval", nextEvidence);
     }
     case "release":
