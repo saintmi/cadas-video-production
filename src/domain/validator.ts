@@ -1,4 +1,4 @@
-import { productionManifestSchema, type Finding, type ProductionManifest, type ValidationReport } from "./manifest";
+import { productionManifestSchema, type Finding, type ProductionManifest, type ValidationReport } from "./manifest.js";
 
 const blocking = new Set(["P0", "P1", "P2"]);
 
