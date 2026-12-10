@@ -35,6 +35,17 @@ export const assetSchema = z.object({
   transcript: z.string().optional()
 });
 
+export const academicCheckSchema = z.object({
+  id: z.string().min(1),
+  claim: z.string().min(1),
+  sourceReference: z.string().min(1),
+  category: z.enum(["definition", "concept", "worked_example", "calculation", "notation", "checkpoint"]),
+  decision: z.enum(["pending", "verified", "rejected"]),
+  verificationMethod: z.enum(["deterministic", "human", "ai_assisted"]),
+  evidence: z.string().optional(),
+  reviewerId: z.string().optional()
+});
+
 export const productionManifestSchema = z.object({
   schemaVersion: z.literal("1.0.0"),
   projectId: z.string().min(1),
@@ -46,7 +57,8 @@ export const productionManifestSchema = z.object({
   height: z.number().int().positive(),
   sourceRevision: z.string().min(1),
   scriptRevision: z.string().min(1),
-  scenes: z.array(sceneSchema).min(1),
+  scenes: z.array(sceneSchema.extend({ academicCheckIds: z.array(z.string().min(1)).min(1) })).min(1),
+  academicChecks: z.array(academicCheckSchema).min(1),
   assets: z.array(assetSchema).default([]),
   targetDurationMs: z.number().int().positive().optional()
 });
