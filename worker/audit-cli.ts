@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { auditRenderedMedia } from "../src/domain/post-render-audit.js";
 import { auditMediaFile } from "./audit.js";
 
@@ -9,8 +8,6 @@ async function main() {
   if (!jobPath) throw new Error("Usage: node audit-cli.js <audit-job.json>");
   const job = JSON.parse(await readFile(jobPath, "utf8")) as AuditJob;
   const evidence = await auditMediaFile(job.filePath);
-  const bytes = await readFile(evidence.filePath);
-  const sha256 = createHash("sha256").update(bytes).digest("hex");
   const report = auditRenderedMedia({
     expectedWidth: job.expectedWidth,
     expectedHeight: job.expectedHeight,
@@ -22,7 +19,7 @@ async function main() {
     audioPeakDbfs: evidence.audioPeakDbfs,
     audioSilenceRatio: evidence.audioSilenceRatio
   });
-  process.stdout.write(JSON.stringify({ sha256, evidence: { ...evidence, sha256 }, report }, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({ evidence, report }, null, 2) + "\n");
   if (report.status !== "PASS") process.exitCode = 2;
 }
 main().catch((error: unknown) => {
