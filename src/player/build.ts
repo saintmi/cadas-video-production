@@ -67,6 +67,7 @@ export async function buildPlayerPackage(options: PlayerPackageOptions): Promise
   await copyFile(options.videoPath, path.join(outputDir, "lesson.mp4"));
   await writeFile(path.join(outputDir, "lesson.json"), JSON.stringify(publicManifest, null, 2) + "\n", "utf8");
   await writeFile(path.join(outputDir, "player-config.json"), JSON.stringify({ parentOrigin }, null, 2) + "\n", "utf8");
+  await writeFile(path.join(outputDir, "player-data.js"), "window.CADAS_LESSON = " + JSON.stringify(publicManifest) + ";\\nwindow.CADAS_PLAYER_CONFIG = " + JSON.stringify({ parentOrigin }) + ";\\n", "utf8");
   await writeFile(path.join(outputDir, "index.html"), indexHtml, "utf8");
   await writeFile(path.join(outputDir, "player.css"), playerCss, "utf8");
   await writeFile(path.join(outputDir, "player.js"), playerJs, "utf8");

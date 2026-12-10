@@ -43,12 +43,14 @@ describe("standalone student player package", () => {
     const lesson = JSON.parse(await readFile(path.join(outputDir, "lesson.json"), "utf8")) as Record<string, unknown>;
     const html = await readFile(path.join(outputDir, "index.html"), "utf8");
     const js = await readFile(path.join(outputDir, "player.js"), "utf8");
+    const playerData = await readFile(path.join(outputDir, "player-data.js"), "utf8");
     expect(result.checkpointCount).toBe(1);
     expect(lesson.checkpoints).toEqual([{ id: "cp-1", prompt: "Apa arti variabel?", atMs: 5000, maxResponseChars: 300 }]);
     expect(JSON.stringify(lesson)).not.toContain("secret-answer");
     expect(JSON.stringify(lesson)).not.toContain("private-bucket");
     expect(JSON.stringify(lesson)).not.toContain("reviewer-secret");
     expect(html).toContain("lesson-video");
+    expect(playerData).toContain("window.CADAS_LESSON");
     expect(js).toContain("localStorage");
     expect(js).toContain("postMessage");
     expect(js).not.toContain("correctAnswer");

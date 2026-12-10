@@ -39,6 +39,24 @@ jobs:
       - name: Control-plane API compilation
         run: npm run server:build
 
+  player-browser-smoke:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          npm run player:build
+          apt-get update && apt-get install -y ffmpeg
+      - name: Exercise checkpoint player in Chromium
+        run: npm run player:browser-smoke
+
   api-container-smoke:
     runs-on: ubuntu-latest
     steps:

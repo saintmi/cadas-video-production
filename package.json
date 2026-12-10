@@ -14,7 +14,8 @@
     "worker:audit": "node dist-worker/worker/audit-cli.js",
     "server:build": "tsc -p tsconfig.server.json",
     "server:start": "node dist-server/src/server/main.js",
-    "player:build": "tsc -p tsconfig.player.json"
+    "player:build": "tsc -p tsconfig.player.json",
+    "player:browser-smoke": "node scripts/player-browser-smoke.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -36,6 +37,7 @@
     "typescript": "~5.7.2",
     "vite": "^7.3.1",
     "vitest": "^5.1.2",
-    "@types/pg": "^8.15.5"
+    "@types/pg": "^8.15.5",
+    "playwright": "^1.56.1"
   }
 }

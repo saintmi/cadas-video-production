@@ -23,7 +23,7 @@ A successful render is not evidence of instructional quality. Academic accuracy,
 - [Application reference](docs/PRODUCT-REFERENCE.md)
 - [Delivery plan P0–finalization](docs/DELIVERY-PLAN.md)
 - [Quality gates](docs/QUALITY-GATES.md)\n- [Integration contracts](docs/INTEGRATION-CONTRACTS.md)\n- [Blocker register and audit](docs/BLOCKER-REGISTER.md)\n- [Control-plane implementation boundary](docs/CONTROL-PLANE-CONTRACT.md)\n- [Pilot Canva audit — Video 1](docs/pilot/G07-M04-VIDEO-1-CANVA-AUDIT.md)\n- [FFmpeg worker](worker/README.md)
-- Student HTML Player package: `npm run player:build`, then `node dist-player/src/player/cli.js <manifest.json> <video.mp4> <output-dir> [parent-origin]`.
+- Student HTML Player package: `npm run player:build`, then `node dist-player/src/player/cli.js <manifest.json> <video.mp4> <output-dir> [parent-origin]`. The package includes `player-data.js`, so the static HTML can be opened without fetching its manifest; for LMS embedding, set an explicit parent origin and serve from HTTPS. `npm run player:browser-smoke` exercises checkpoint pause, local progress, reset, and parent messaging in Chromium.
 - [Architecture](docs/ARCHITECTURE.md)
 
 ## Initial status
