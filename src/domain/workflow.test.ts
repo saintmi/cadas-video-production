@@ -35,7 +35,9 @@ describe("video lifecycle gate enforcement", () => {
     expect(second.ok).toBe(true);
     if (!second.ok) return;
     expect(second.status).toBe("approved");
-    expect(transitionVideo(second.status, "release", second.evidence).status).toBe("released");
+    const released = transitionVideo(second.status, "release", second.evidence);
+    expect(released.ok).toBe(true);
+    if (released.ok) expect(released.status).toBe("released");
   });
   it("rejects reviewer approval for a different MP4 checksum", () => {
     expect(transitionVideo("awaiting_approval", "approve_academic", validEvidence, { ...academic, artifactHash: "c".repeat(64) }).ok).toBe(false);
