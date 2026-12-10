@@ -64,15 +64,16 @@ export async function auditMediaFile(filePath: string): Promise<MediaAuditEviden
     diagnostics.push(error instanceof Error ? error.message : String(error));
   }
 
-  const detection = await run("ffmpeg", [
+  const detectionArgs = [
     "-hide_banner", "-nostats", "-i", absolutePath, "-vf",
-    "blackdetect=d=0.1:pix_th=0.10",
-    "-af", "silencedetect=noise=-50dB:d=0.1,volumedetect",
-    "-f", "null", "-"
-  ]).catch((error: unknown) => {
-    diagnostics.push(error instanceof Error ? error.message : String(error));
-    return { stdout: "", stderr: "" };
-  });
+    "blackdetect=d=0.1:pix_th=0.10"
+  ];
+  if (probe.streams?.some((stream) => stream.codec_type === "audio")) {
+    detectionArgs.push("-af", "silencedetect=noise=-50dB:d=0.1,volumedetect");
+  }
+  detectionArgs.push("-f", "null", "-");
+  // Detection failure is fail-closed: never publish an incomplete audit as PASS.
+  const detection = await run("ffmpeg", detectionArgs);
   const metrics = parseDetectionEvidence(detection.stderr, durationSeconds);
   const sha256 = await hashFile(absolutePath);
   return {
