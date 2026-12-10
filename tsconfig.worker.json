@@ -13,6 +13,8 @@
     ]
   },
   "include": [
-    "worker/render.ts"
+    "worker/render.ts",
+    "worker/audit.ts",
+    "worker/audit-cli.ts"
   ]
 }
