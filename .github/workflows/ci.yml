@@ -34,6 +34,8 @@ jobs:
         run: npm run build
       - name: Renderer worker compilation
         run: npm run worker:build
+      - name: Control-plane API compilation
+        run: npm run server:build
 
   renderer-container-smoke:
     runs-on: ubuntu-latest
