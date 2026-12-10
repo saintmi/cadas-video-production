@@ -27,3 +27,13 @@ describe("FFmpeg renderer command builder", () => {
     expect(args.some((value) => value.includes("&&"))).toBe(false);
   });
 });
+
+describe("FFmpeg render job input validation", () => {
+  it("accepts a valid local render job", () => {
+    expect(validateRenderJob(job)).toEqual(job);
+  });
+  it("rejects remote URLs for render input paths", () => {
+    expect(() => validateRenderJob({ ...job, outputPath: "https://example.com/out.mp4" })).toThrow();
+    expect(() => validateRenderJob({ ...job, scenes: [{ ...job.scenes[0], imagePath: "https://example.com/slide.png" }] })).toThrow();
+  });
+});
