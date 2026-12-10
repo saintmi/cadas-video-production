@@ -1,0 +1,30 @@
+# CADAS Video Production
+
+CADAS Video is the production control plane for high-quality instructional videos in the CADAS ecosystem.
+
+It orchestrates Canva (visual design) and CADAS Audio (narration/TTS), validates lesson content and timing before full rendering, renders deterministic video artifacts, then independently audits the rendered output before release.
+
+## Product boundary
+
+- **ChatGPT**: conversational control surface used by the operator and AI assistant to plan, create, inspect, and orchestrate production through connected services.
+- **CADAS Video**: primary application and source of truth for projects, assets, versions, validations, render jobs, audit evidence, approvals, and releases.
+- **Canva**: visual authoring service; CADAS Video stores design references and immutable snapshots/exports used for production.
+- **CADAS Audio**: narration service; CADAS Video requests audio generation and stores immutable audio artifacts and metadata.
+- **CADAS learning application**: downstream consumer of approved video packages and learning checkpoints.
+
+The production system must remain usable without an open ChatGPT conversation. ChatGPT is an operator interface, not the runtime or job queue.
+
+## Non-negotiable quality principle
+
+A successful render is not evidence of instructional quality. Academic accuracy, learning design, visual correctness, narration correctness, timing, accessibility, technical playback, and human approvals are separate gates. A failed hard gate blocks full rendering or release as appropriate.
+
+## Documentation
+
+- [Application reference](docs/PRODUCT-REFERENCE.md)
+- [Delivery plan P0–finalization](docs/DELIVERY-PLAN.md)
+- [Quality gates](docs/QUALITY-GATES.md)
+- [Architecture](docs/ARCHITECTURE.md)
+
+## Initial status
+
+This repository was initialized with the product reference, implementation plan, quality gates, architecture, and initial executable foundation. Features are considered implemented only when code and automated tests exist; integrations are not considered operational until end-to-end verified against their real services.
