@@ -42,4 +42,11 @@ describe("video lifecycle gate enforcement", () => {
   it("rejects reviewer approval for a different MP4 checksum", () => {
     expect(transitionVideo("awaiting_approval", "approve_academic", validEvidence, { ...academic, artifactHash: "c".repeat(64) }).ok).toBe(false);
   });
+
+  it("does not allow one reviewer to satisfy both approval gates", () => {
+    const first = transitionVideo("awaiting_approval", "approve_academic", validEvidence, academic);
+    if (!first.ok) throw new Error(first.error);
+    const sameReviewer = transitionVideo(first.status, "approve_production", first.evidence, { ...production, reviewerId: academic.reviewerId });
+    expect(sameReviewer.ok).toBe(false);
+  });
 });
