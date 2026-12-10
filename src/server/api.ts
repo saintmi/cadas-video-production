@@ -139,7 +139,7 @@ export function createApiServer(deps: ApiDependencies): Server {
           const parsed = videoInput.safeParse(await readJson(request));
           if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
           const created = await client.query<{ id: string }>("INSERT INTO cadas_video.videos(project_id,code,title,learner_level) VALUES($1,$2,$3,$4) RETURNING id", [projectId, parsed.data.code, parsed.data.title, parsed.data.learnerLevel]);
-          await client.query("INSERT INTO cadas_video.audit_events(video_id,actor_id,event_type,entity_type,entity_id,details) VALUES($1,$2,'video.created','video',$1,$3::jsonb)", [created.rows[0].id, actor.id, JSON.stringify({ projectId, code: parsed.data.code })]);
+          await client.query("INSERT INTO cadas_video.audit_events(video_id,actor_id,event_type,entity_type,entity_id,details) VALUES($1,$2,'video.created','video',$3,$4::jsonb)", [created.rows[0].id, actor.id, created.rows[0].id, JSON.stringify({ projectId, code: parsed.data.code })]);
           return { status: 201, body: { id: created.rows[0].id } };
         }
         const validationRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/validations$/i);
