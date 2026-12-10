@@ -6,8 +6,9 @@
 - Manifest validation and post-render rules run in-process in the browser application.
 - The UI persists only a local draft in browser storage.
 - The dashboard counts and provider states are demo fixtures, not database-backed metrics.
-- `src/server/env.ts` validates server environment configuration; it is not an HTTP API, authentication system, or persistence adapter.
-- The repository does not currently provide API route handlers, database client/repository, session authentication, role authorization, or durable queue implementation.
+- A standalone Node control-plane API verifies OIDC JWTs through remote JWKS, maps provisioned issuer/subject identities, and provides scoped project/video/manifest/validation/render-job/approval/release routes.
+- API database operations run in transactions with HMAC-signed identity context; PostgreSQL RLS rejects unsigned or forged custom settings.
+- The API writes render jobs and transactional outbox events atomically. A live worker/outbox publisher and persistent provider/storage services remain unconnected.
 
 ## Runtime architecture contract
 1. Browser requests a control-plane API; it never receives provider credentials or database connection strings.
@@ -19,7 +20,7 @@
 7. Render worker consumes a leased job, fetches immutable inputs, renders to a temporary key, probes and fully decodes the MP4, then publishes a new immutable artifact record.
 8. Release requires academic and production approval by distinct reviewer identities, bound to the same manifest hash and MP4 SHA-256.
 
-## API contract to implement
+## Implemented API routes and remaining integration gaps
 | Method | Route | Role | Contract |
 |---|---|---|---|
 | GET | /api/health/ready | public | readiness without secrets; dependency state only |
@@ -27,12 +28,13 @@
 | GET/PATCH | /api/projects/:projectId | producer/admin | scoped project detail/update |
 | GET/POST | /api/projects/:projectId/videos | producer/admin | list/create video records |
 | GET/PUT | /api/videos/:videoId/manifest | producer/admin | read current manifest; create immutable revision |
-| GET/POST | /api/videos/:videoId/validations | producer/reviewer | run and persist report for exact manifest hash |
-| GET/POST | /api/videos/:videoId/render-jobs | producer/admin | enqueue preview/full render only when gates permit |
-| GET/POST | /api/videos/:videoId/approvals | reviewer | separate academic/production decisions |
-| GET | /api/releases/:releaseId | consumer/authorized producer | fetch release metadata and signed asset references |
+| GET/POST | /api/videos/:videoId/validations | producer/reviewer | run server-side deterministic validation for the current manifest hash |
+| GET/POST | /api/videos/:videoId/render-jobs | producer/admin | enqueue idempotent preview/full render with transactional outbox and current-manifest validation gate |
+| GET/POST | /api/videos/:videoId/approvals | reviewer | artifact-bound preview/academic/production decisions; DB trigger enforces reviewer separation |
+| GET | /api/releases/:releaseId | consumer/authorized producer | fetch released package metadata; signed storage URLs await object-storage integration |
+| POST | /api/videos/:videoId/releases | administrator | release only after distinct academic/production approvals for the exact MP4 and manifest hashes |
 
-All write routes require CSRF protection for cookie sessions, request schema validation, actor identity, authorization, and audit logging. Error bodies must be stable, non-sensitive and correlation-ID tagged.
+The API uses bearer-token authentication rather than cookies, so cookie CSRF controls are not applicable. All write routes require request schema validation, signed actor identity, project-scoped authorization, and audit logging. Error bodies must be stable, non-sensitive and correlation-ID tagged.
 
 ## Authorization matrix
 - producer: manage projects/assets/manifests and enqueue preview; cannot approve own release.
@@ -45,6 +47,7 @@ All write routes require CSRF protection for cookie sessions, request schema val
 The initial database migration/schema must be reviewed and extended to represent users/sessions, project membership, source and manifest revisions, assets, validation evidence, outbox/jobs/attempts/leases, worker heartbeats, render artifacts, audit events, approvals, releases and access scopes. Every immutable media record must be hash-bound. Do not point this application at another CADAS application's production database.
 
 ## Security invariants
+- PostgreSQL identity context is HMAC-signed; custom GUCs alone are never trusted. Runtime roles cannot read the signing-key table.
 - Provider secrets and DATABASE_URL are server-only and must never be prefixed with VITE_.
 - Never return token values, raw connection strings, signed storage credentials, or internal stack traces from API routes.
 - Every resource lookup must enforce project-level authorization; opaque IDs are not authorization.

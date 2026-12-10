@@ -1,4 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { createHmac } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { z } from "zod";
 import { bearerToken, type VerifiedIdentity } from "./auth.js";
@@ -9,6 +10,7 @@ type ApiDependencies = {
   pool: Pool;
   authenticate: (token: string) => Promise<VerifiedIdentity>;
   bootstrapAdmins?: ReadonlySet<string>;
+  contextSecret?: string;
 };
 type Actor = { id: string; identity: VerifiedIdentity };
 const projectInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-Za-z0-9_-]+$/), title: z.string().trim().min(2).max(160), description: z.string().max(2000).optional() });
@@ -45,15 +47,25 @@ async function actorFor(client: PoolClient, identity: VerifiedIdentity): Promise
   );
   return result.rows[0] ? { id: result.rows[0].id, identity } : null;
 }
-async function withActor<T>(pool: Pool, identity: VerifiedIdentity, isPlatformAdmin: boolean, operation: (client: PoolClient, actor: Actor) => Promise<T>): Promise<T | null> {
+function signedContext(identity: VerifiedIdentity, userId: string | null, isPlatformAdmin: boolean, secret: string): { payload: string; signature: string } {
+  if (!/^(?:[a-f0-9]{2}){32,}$/i.test(secret)) throw new Error("API_CONTEXT_SECRET must be at least 32 bytes encoded as hex.");
+  const payload = JSON.stringify({ issuer: identity.issuer, subject: identity.subject, userId, platformAdmin: isPlatformAdmin });
+  const signature = createHmac("sha256", Buffer.from(secret, "hex")).update(payload).digest("hex");
+  return { payload, signature };
+}
+async function setSignedContext(client: PoolClient, identity: VerifiedIdentity, userId: string | null, isPlatformAdmin: boolean, secret: string): Promise<void> {
+  const context = signedContext(identity, userId, isPlatformAdmin, secret);
+  await client.query("SELECT set_config('app.context_payload', $1, true), set_config('app.context_signature', $2, true)", [context.payload, context.signature]);
+}
+async function withActor<T>(pool: Pool, identity: VerifiedIdentity, isPlatformAdmin: boolean, contextSecret: string | undefined, operation: (client: PoolClient, actor: Actor) => Promise<T>): Promise<T | null> {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    await client.query("SELECT set_config('app.identity_issuer', $1, true), set_config('app.identity_subject', $2, true)", [identity.issuer, identity.subject]);
+    if (!contextSecret) throw new Error("Signed database identity context is not configured.");
+    await setSignedContext(client, identity, null, isPlatformAdmin, contextSecret);
     const actor = await actorFor(client, identity);
     if (!actor) { await client.query("ROLLBACK"); return null; }
-    await client.query("SELECT set_config('app.user_id', $1, true)", [actor.id]);
-    await client.query("SELECT set_config('app.platform_admin', $1, true)", [isPlatformAdmin ? "true" : "false"]);
+    await setSignedContext(client, identity, actor.id, isPlatformAdmin, contextSecret);
     const result = await operation(client, actor);
     await client.query("COMMIT");
     return result;
@@ -98,7 +110,7 @@ export function createApiServer(deps: ApiDependencies): Server {
 
     try {
       const identityKey = identity.issuer + "|" + identity.subject;
-      const result = await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, async (client, actor) => {
+      const result = await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, deps.contextSecret, async (client, actor) => {
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
           return { status: 200, body: { items: rows.rows } };
@@ -132,7 +144,7 @@ export function createApiServer(deps: ApiDependencies): Server {
         const validationRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/validations$/i);
         if (validationRoute && (method === "GET" || method === "POST")) {
           const videoId = validationRoute[1];
-          const video = await client.query<{ project_id: string; current_manifest_version_id: string | null }>("SELECT project_id,current_manifest_version_id FROM cadas_video.videos WHERE id=$1" + (method === "PUT" ? " FOR UPDATE" : ""), [videoId]);
+          const video = await client.query<{ project_id: string; current_manifest_version_id: string | null }>("SELECT project_id,current_manifest_version_id FROM cadas_video.videos WHERE id=$1", [videoId]);
           if (!video.rows[0]) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };
           const roles = method === "GET" ? ["producer","administrator","academic_reviewer","production_reviewer"] : ["producer","administrator"];
           if (!await requireRole(client, video.rows[0].project_id, actor.id, roles)) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };

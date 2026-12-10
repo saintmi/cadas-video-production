@@ -5,6 +5,10 @@ const envSchema = z.object({
   CADAS_AUDIO_BASE_URL: z.string().url().optional().or(z.literal("")),
   CADAS_AUDIO_TOKEN: z.string().optional(),
   DATABASE_URL: z.string().optional(),
+  OIDC_ISSUER: z.string().url().optional(),
+  OIDC_AUDIENCE: z.string().optional(),
+  OIDC_JWKS_URL: z.string().url().optional(),
+  API_CONTEXT_SECRET: z.string().regex(/^(?:[a-f0-9]{2}){32,}$/i).optional(),
   OBJECT_STORAGE_ENDPOINT: z.string().url().optional().or(z.literal("")),
   OBJECT_STORAGE_ACCESS_KEY: z.string().optional(),
   OBJECT_STORAGE_SECRET_KEY: z.string().optional()

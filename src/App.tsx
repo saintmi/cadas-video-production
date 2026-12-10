@@ -76,7 +76,7 @@ export default function App() {
         <label htmlFor="postrender">Post-render audit input JSON</label><textarea id="postrender" value={postRaw} onChange={event => setPostRaw(event.target.value)} spellCheck={false}/>
         <div className="heading"><b>Audit findings</b><small>{postReport.findings.length} finding(s) · P0 {postReport.summary.p0} / P1 {postReport.summary.p1} / P2 {postReport.summary.p2}</small></div>
         {postReport.findings.length === 0 ? <div className="success"><CheckCircle2/> Probe fixture passed. Ini belum membuktikan MP4 nyata telah diperiksa.</div> : postReport.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p></div></div>)}
-        <div className="notice"><ScanEye/> Saat ini engine memvalidasi data probe dan metrik yang diberikan. Pengambilan MP4, FFprobe, full decode, frame/audio sampling otomatis melalui worker masih harus dibangun.</div>
+        <div className="notice"><ScanEye/> Worker sudah dapat memeriksa MP4 aktual melalui FFprobe/FFmpeg dan menghitung SHA-256. Halaman UI ini masih memakai fixture JSON dan belum terhubung ke API/worker; status PASS di sini bukan hasil audit berkas nyata.</div>
       </section>}
       <footer>CADAS VIDEO · PRODUCTION SOURCE OF TRUTH · 2026</footer>
     </main>
