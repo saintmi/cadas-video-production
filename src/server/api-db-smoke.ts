@@ -46,6 +46,20 @@ async function main(): Promise<void> {
 
     const createdProject = await call("POST", "/api/projects", { code: "API-CI-PROJECT", title: "API integration smoke" });
     ensure(createdProject.status === 201, "Allowlisted platform admin should create a project.");
+    const provisionedUser = await call("POST", "/api/users", {
+      issuer: identity.issuer, subject: "user-c", email: "user-c@example.test", displayName: "CI Consumer"
+    });
+    ensure(provisionedUser.status === 201, "Platform admin should provision a user identity.");
+    const createdProjectId = String(createdProject.body.id);
+    const assignedMember = await call("POST", "/api/projects/" + createdProjectId + "/members", {
+      userId: String(provisionedUser.body.id), role: "consumer"
+    });
+    ensure(assignedMember.status === 201, "Project administrator should assign a consumer membership.");
+    const memberList = await call("GET", "/api/projects/" + createdProjectId + "/members");
+    const memberItems = memberList.body.items as Array<{ user_id: string; role: string }>;
+    ensure(memberList.status === 200 && memberItems.some((item) => item.user_id === provisionedUser.body.id && item.role === "consumer"), "Project admin should read assigned memberships.");
+    const removedMember = await call("DELETE", "/api/projects/" + createdProjectId + "/members/" + String(provisionedUser.body.id) + "/consumer");
+    ensure(removedMember.status === 200, "Project administrator should remove a membership.");
     const createdVideo = await call("POST", "/api/projects/" + project.id + "/videos", {
       code: "API-CI-VIDEO", title: "API database smoke", learnerLevel: "SMP Kelas 7"
     });

@@ -47,6 +47,7 @@ The API uses bearer-token authentication rather than cookies, so cookie CSRF con
 The initial database migration/schema must be reviewed and extended to represent users/sessions, project membership, source and manifest revisions, assets, validation evidence, outbox/jobs/attempts/leases, worker heartbeats, render artifacts, audit events, approvals, releases and access scopes. Every immutable media record must be hash-bound. Do not point this application at another CADAS application's production database.
 
 ## Security invariants
+- User provisioning is restricted to the configured platform-admin allowlist; project roles can only be granted/revoked by project administrators or platform administrators.
 - PostgreSQL identity context is HMAC-signed; custom GUCs alone are never trusted. Runtime roles cannot read the signing-key table.
 - Provider secrets and DATABASE_URL are server-only and must never be prefixed with VITE_.
 - Never return token values, raw connection strings, signed storage credentials, or internal stack traces from API routes.

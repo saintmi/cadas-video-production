@@ -93,6 +93,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0005_approval_release_integrity.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0006_signed_rls_context.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0007_membership_management.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -111,8 +112,9 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0005_approval_release_integrity.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0006_signed_rls_context.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0007_membership_management.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT DELETE ON cadas_video.project_members TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret) VALUES(true,decode(repeat('ab',32),'hex'));"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email) VALUES ('https://issuer.test','user-a','a@example.test'),('https://issuer.test','user-b','b@example.test'); INSERT INTO cadas_video.projects(code,title) VALUES ('RLS-A','Project A'),('RLS-B','Project B');"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.project_members(project_id,user_id,role) SELECT p.id,u.id,'producer' FROM cadas_video.projects p CROSS JOIN cadas_video.users u WHERE (p.code='RLS-A' AND u.identity_subject='user-a') OR (p.code='RLS-B' AND u.identity_subject='user-b');"

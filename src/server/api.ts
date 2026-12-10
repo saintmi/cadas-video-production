@@ -19,6 +19,8 @@ const manifestInput = z.object({ manifest: z.record(z.string(), z.unknown()), re
 const validationInput = z.object({ phase: z.literal("pre_render") });
 const renderJobInput = z.object({ jobType: z.enum(["scene_preview","sequence_preview","full_render"]), validationRunId: z.string().uuid(), idempotencyKey: z.string().trim().min(8).max(128) });
 const approvalInput = z.object({ approvalType: z.enum(["preview","academic","production"]), decision: z.enum(["approved","rejected"]), artifactId: z.string().uuid(), rationale: z.string().trim().max(2000).optional() });
+const userProvisionInput = z.object({ issuer: z.string().url(), subject: z.string().trim().min(1).max(255), email: z.string().email().optional(), displayName: z.string().trim().max(160).optional() });
+const memberInput = z.object({ userId: z.string().uuid(), role: z.enum(["producer","academic_reviewer","production_reviewer","administrator","consumer"]) });
 const MAX_BODY_BYTES = 1_000_000;
 
 function send(response: ServerResponse, status: number, payload: unknown): void {
@@ -126,6 +128,46 @@ export function createApiServer(deps: ApiDependencies): Server {
           await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.created','project',$2,$3::jsonb)", [actor.id, projectId, JSON.stringify({ code: parsed.data.code })]);
           return { status: 201, body: { id: projectId } };
         }
+        if (method === "POST" && url.pathname === "/api/users") {
+          const identityKey = actor.identity.issuer + "|" + actor.identity.subject;
+          if (!deps.bootstrapAdmins?.has(identityKey)) return { status: 403, body: { error: { code: "FORBIDDEN", message: "User provisioning requires a configured platform administrator." } } };
+          const parsed = userProvisionInput.safeParse(await readJson(request));
+          if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
+          if (parsed.data.issuer !== actor.identity.issuer) return { status: 400, body: { error: { code: "UNTRUSTED_ISSUER", message: "Only identities from the configured OIDC issuer can be provisioned." } } };
+          const created = await client.query<{ id: string }>(
+            "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email,display_name) VALUES($1,$2,$3,$4) ON CONFLICT(identity_issuer,identity_subject) DO UPDATE SET email=COALESCE(EXCLUDED.email,cadas_video.users.email),display_name=COALESCE(EXCLUDED.display_name,cadas_video.users.display_name),status='active' RETURNING id",
+            [parsed.data.issuer, parsed.data.subject, parsed.data.email ?? null, parsed.data.displayName ?? null]
+          );
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'user.provisioned','user',$2,$3::jsonb)", [actor.id, created.rows[0].id, JSON.stringify({ issuer: parsed.data.issuer, subject: parsed.data.subject })]);
+          return { status: 201, body: { id: created.rows[0].id } };
+        }
+
+        const membersRoute = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/members$/i);
+        if (membersRoute && (method === "GET" || method === "POST")) {
+          const projectId = membersRoute[1];
+          if (!await requireRole(client, projectId, actor.id, ["administrator"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Project not found." } } };
+          if (method === "GET") {
+            const rows = await client.query("SELECT user_id,role,granted_by,created_at FROM cadas_video.project_members WHERE project_id=$1 ORDER BY created_at,user_id,role", [projectId]);
+            return { status: 200, body: { items: rows.rows } };
+          }
+          const parsed = memberInput.safeParse(await readJson(request));
+          if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
+          const inserted = await client.query("INSERT INTO cadas_video.project_members(project_id,user_id,role,granted_by) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING", [projectId, parsed.data.userId, parsed.data.role, actor.id]);
+          if (inserted.rowCount) {
+            await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_added','project_member',$2,$3::jsonb)", [actor.id, parsed.data.userId + ":" + parsed.data.role, JSON.stringify({ projectId, userId: parsed.data.userId, role: parsed.data.role })]);
+          }
+          return { status: inserted.rowCount ? 201 : 200, body: { userId: parsed.data.userId, role: parsed.data.role, alreadyAssigned: !inserted.rowCount } };
+        }
+        const memberDeleteRoute = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/members\/([0-9a-f-]{36})\/(producer|academic_reviewer|production_reviewer|administrator|consumer)$/i);
+        if (memberDeleteRoute && method === "DELETE") {
+          const [, projectId, userId, role] = memberDeleteRoute;
+          if (!await requireRole(client, projectId, actor.id, ["administrator"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Project not found." } } };
+          const deleted = await client.query("DELETE FROM cadas_video.project_members WHERE project_id=$1 AND user_id=$2 AND role=$3", [projectId, userId, role]);
+          if (!deleted.rowCount) return { status: 404, body: { error: { code: "MEMBERSHIP_NOT_FOUND", message: "Project membership not found." } } };
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_removed','project_member',$2,$3::jsonb)", [actor.id, userId + ":" + role, JSON.stringify({ projectId, userId, role })]);
+          return { status: 200, body: { userId, role, removed: true } };
+        }
+
         const projectVideos = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/videos$/i);
         if (projectVideos && method === "GET") {
           const projectId = projectVideos[1];

@@ -6,6 +6,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0002_control_plane_runtime.sql`: external identity mapping, project roles, worker heartbeat/attempts, transactional outbox, and immutable release records.\n- `0003_durable_queue_functions.sql`: atomic worker claim, lease heartbeat, retry, and completion functions.\n- `0004_project_rls.sql`: forced project-scoped row-level security policies.
 - `0005_approval_release_integrity.sql`: database triggers bind approvals to artifacts, require distinct reviewers, and verify release hashes.
 - `0006_signed_rls_context.sql`: HMAC-signed identity context; arbitrary custom PostgreSQL settings cannot impersonate users.
+- `0007_membership_management.sql`: platform-admin user provisioning and project-admin membership read/grant/revoke policies.
 
 ## Required migration procedure
 
@@ -16,7 +17,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Migrations 0002–0006 are committed as source and CI-tested on disposable PostgreSQL only; none has been applied to a persistent database.
+The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Migrations 0002–0007 are committed as source and CI-tested on disposable PostgreSQL only; none has been applied to a persistent database.
 
 ## Runtime identity
 
