@@ -247,7 +247,7 @@ export function createApiServer(deps: ApiDependencies): Server {
         const manifestRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/manifest$/i);
         if (manifestRoute && (method === "GET" || method === "PUT")) {
           const videoId = manifestRoute[1];
-          const video = await client.query<{ project_id: string; current_manifest_version_id: string | null }>("SELECT project_id,current_manifest_version_id FROM cadas_video.videos WHERE id=$1", [videoId]);
+          const video = await client.query<{ project_id: string; current_manifest_version_id: string | null }>("SELECT project_id,current_manifest_version_id FROM cadas_video.videos WHERE id=$1" + (method === "PUT" ? " FOR UPDATE" : ""), [videoId]);
           if (!video.rows[0]) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };
           const roles = method === "GET" ? ["producer","administrator","academic_reviewer","production_reviewer","consumer"] : ["producer","administrator"];
           if (!await requireRole(client, video.rows[0].project_id, actor.id, roles)) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };
