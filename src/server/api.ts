@@ -39,7 +39,7 @@ async function actorFor(client: PoolClient, identity: VerifiedIdentity): Promise
   );
   return result.rows[0] ? { id: result.rows[0].id, identity } : null;
 }
-async function withActor<T>(pool: Pool, identity: VerifiedIdentity, operation: (client: PoolClient, actor: Actor) => Promise<T>): Promise<T | null> {
+async function withActor<T>(pool: Pool, identity: VerifiedIdentity, isPlatformAdmin: boolean, operation: (client: PoolClient, actor: Actor) => Promise<T>): Promise<T | null> {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -47,8 +47,7 @@ async function withActor<T>(pool: Pool, identity: VerifiedIdentity, operation: (
     const actor = await actorFor(client, identity);
     if (!actor) { await client.query("ROLLBACK"); return null; }
     await client.query("SELECT set_config('app.user_id', $1, true)", [actor.id]);
-    const identityKey = actor.identity.issuer + "|" + actor.identity.subject;
-    await client.query("SELECT set_config('app.platform_admin', $1, true)", [deps.bootstrapAdmins?.has(identityKey) ? "true" : "false"]);
+    await client.query("SELECT set_config('app.platform_admin', $1, true)", [isPlatformAdmin ? "true" : "false"]);
     const result = await operation(client, actor);
     await client.query("COMMIT");
     return result;
@@ -92,7 +91,8 @@ export function createApiServer(deps: ApiDependencies): Server {
     catch { send(response, 401, { error: { code: "INVALID_TOKEN", message: "Authentication failed." } }); return; }
 
     try {
-      const result = await withActor(deps.pool, identity, async (client, actor) => {
+      const identityKey = identity.issuer + "|" + identity.subject;
+      const result = await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, async (client, actor) => {
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
           return { status: 200, body: { items: rows.rows } };
