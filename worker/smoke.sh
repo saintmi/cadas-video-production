@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p /work/assets /work/output
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x101827:s=1920x1080:d=2" -frames:v 1 /work/assets/slide.png
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:duration=1.5" -c:a pcm_s16le /work/assets/narration.wav
+cat > /work/job.json <<'JSON'
+{
+  "outputPath": "/work/output/smoke.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "smoke-scene-01",
+      "imagePath": "/work/assets/slide.png",
+      "audioPath": "/work/assets/narration.wav",
+      "durationMs": 2000
+    }
+  ]
+}
+JSON
+node /app/dist-worker/worker/render.js /work/job.json
+ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json /work/output/smoke.mp4 > /work/output/probe.json
+node -e 'const p=require("/work/output/probe.json");const v=p.streams.find(s=>s.codec_type==="video");const a=p.streams.find(s=>s.codec_type==="audio");const d=Number(p.format.duration);if(!v||!a||v.width!==1920||v.height!==1080||Math.abs(d-2)>.3)process.exit(1);console.log(JSON.stringify({video:v,audio:a,duration:d}));'
