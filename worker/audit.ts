@@ -33,7 +33,7 @@ function run(binary: string, args: string[]): Promise<ProcessResult> {
 
 export function parseDetectionEvidence(stderr: string, durationSeconds: number) {
   const count = (pattern: RegExp) => [...stderr.matchAll(pattern)].length;
-  const silenceSeconds = [...stderr.matchAll(/silence_duration:\\s*([0-9.]+)/g)]
+  const silenceSeconds = [...stderr.matchAll(/silence_duration:\s*([0-9.]+)/g)]
     .reduce((sum, match) => sum + Number(match[1]), 0);
   const peakMatch = stderr.match(/max_volume:\s*(-?[0-9.]+)\s*dB/);
   return {
