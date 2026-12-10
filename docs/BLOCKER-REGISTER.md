@@ -15,12 +15,12 @@
 ## Current blocker register
 | ID | Severity | Area | Evidence / remaining work | Can repository work proceed? |
 |---|---|---|---|---|
-| B-01 | P0 | Control-plane API, authentication, RBAC, persistent CRUD | Not implemented; server env parser only | Yes |
+| B-01 | P0 | Control-plane API, authentication, RBAC, persistent CRUD | Standalone Node API now verifies OIDC JWKS bearer tokens, maps provisioned identities, supports scoped project/video/manifest routes and audit writes; still needs live IdP/DB E2E and route-complete approvals/jobs/releases | Yes |
 | B-02 | P0 | Canva page export | Metadata and thumbnail contract only; immutable export ingestion absent | Yes, pending provider capability/credentials for E2E |
 | B-03 | P0 | CADAS Audio E2E | WAV inspector exists; live authenticated Charon generate/retrieve not evidenced | Yes, pending service credentials |
 | B-04 | P0 | Academic evidence | Structural checks exist; source-grounded deterministic checks and human approval workflow still need runtime implementation | Yes |
 | B-05 | P0 | Visual/OCR | Page-level export/OCR/layout and math diagram review not implemented | Yes, some semantic sign-off inherently needs reviewer |
-| B-06 | P0 | Durable worker queue | FFmpeg renderer exists; queue leases/outbox/retry/worker persistence absent | Yes |
+| B-06 | P0 | Durable worker queue | SQL claim/heartbeat/retry/finish functions and disposable-Postgres lifecycle test now pass; worker process still needs to consume jobs and publish transactional outbox events | Yes |
 | B-07 | P0 | Actual MP4 audit | Worker now probes real MP4 bytes, full-decodes, detects black frames/audio silence/peak, and streams SHA-256; scene-aware visual/OCR review and production evidence persistence remain absent | Yes |
 | B-08 | P0 | Immutable object storage | Storage adapter/private bucket and checksum enforcement absent | Yes, pending storage credentials/provisioning |
 | B-09 | P1 | Approval workflow | Schema/validator rules exist; authenticated review UI/API not implemented | Yes |
@@ -36,7 +36,7 @@
 5. A Neon inventory search found no dedicated CADAS Video project. No other product's DB has been adopted as an implicit substitute.
 6. A browser fixture returning PASS must not be interpreted as production validation, post-render audit, or approval.
 
-## Latest verified additions (2026-12-11)\n- Worker artifact audit command added: `worker/audit-cli.ts` + `worker/audit.ts`; reads actual MP4 with FFprobe/FFmpeg, full decode, black-frame/audio detection and SHA-256.\n- Docker smoke now renders and audits an actual synthetic MP4; this is a technical smoke, not a lesson-quality sign-off.\n- Static-slide lessons intentionally do not use generic frozen-frame detection because a still slide is expected to remain static.\n\n## Safe repository work performed in this iteration
+## Latest verified additions (2026-12-11)\n- CI #102 PASS on commit `18fd099`: verify, Docker render+actual MP4 audit smoke, and PostgreSQL migrations/queue lifecycle smoke all passed.\n- Standalone OIDC-authenticated API routes added for readiness, projects, project videos, and immutable manifest revisions; API compilation and route boundary tests are now CI gates.\n- Migration 0004 adds forced RLS policies for identity, project, video, media, approval, audit, and release tables. CI tests cross-project isolation with a non-BYPASSRLS runtime role.\n- Worker artifact audit command added: `worker/audit-cli.ts` + `worker/audit.ts`; reads actual MP4 with FFprobe/FFmpeg, full decode, black-frame/audio detection and SHA-256.\n- Docker smoke now renders and audits an actual synthetic MP4; this is a technical smoke, not a lesson-quality sign-off.\n- Static-slide lessons intentionally do not use generic frozen-frame detection because a still slide is expected to remain static.\n\n## Safe repository work performed in this iteration
 - CI is hardened to deterministic lockfile install and fail on high/critical dependency vulnerabilities.
 - CI now executes lint, typecheck, tests, app build, worker build and Docker renderer smoke.
 - Added explicit control-plane API/RBAC/persistence/queue/storage contract and acceptance tests to prevent implementation scope drift.
