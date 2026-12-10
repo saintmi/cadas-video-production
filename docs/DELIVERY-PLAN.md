@@ -128,14 +128,14 @@ This file must be updated as each phase becomes evidenced by merged code/tests a
 |---|---|---|
 | P0 product contract and documentation | VERIFIED | Product reference, architecture, quality gates, delivery plan, blocker register committed |
 | P0 React application shell | IMPLEMENTED_UNVERIFIED | Dashboard and editable manifest backtest screen; requires browser test and persistence |
-| P0 manifest schema and deterministic validator | IMPLEMENTED_UNVERIFIED | Scene timing, page references, audio duration/transcript coverage, checkpoint policy; latest CI required |
+| P0 manifest schema and deterministic validator | IMPLEMENTED_UNVERIFIED | Scene timing, page references, WAV duration/transcript coverage, Canva OCR evidence checks, checkpoint answer leakage; latest CI required |
 | P0 CI | VERIFIED for commit 6df8cab | Install, typecheck, tests, build passed; newer commits must pass again |
 | P1 relational schema | IMPLEMENTED_UNVERIFIED | `db/migrations/0001_initial_schema.sql`; not applied to any database |
 | P1 API/auth/persistence | NOT_STARTED | B-01 |
 | P2 Canva/CADAS Audio adapters | NOT_STARTED | B-02/B-03 |
-| P2 semantic/visual academic backtest | IN_PROGRESS | Basic evidence hooks exist; OCR/semantic engine and reviewer workflow remain |
-| P3 preview/full renderer | NOT_STARTED | B-06 |
-| P4 post-render audit/approval | NOT_STARTED | B-07/B-09 |
+| P2 semantic/visual academic backtest | IN_PROGRESS | Evidence-based rule hooks exist; page export/OCR, math semantic verification, and reviewer workflow remain |
+| P3 preview/full renderer | IN_PROGRESS | FFmpeg image+narration worker and Docker smoke workflow committed; durable queue, subtitle composition, object storage, and actual asset integration remain |
+| P4 post-render audit/approval | IN_PROGRESS | MP4 audit rules and fixtures committed; automatic FFprobe/decode/frame/audio extraction and approval API remain |
 | P5 CADAS HTML integration | NOT_STARTED | B-10 |
 | P6 batch operations | NOT_STARTED | B-11 |
 
