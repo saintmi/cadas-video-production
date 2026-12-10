@@ -1,5 +1,5 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { createHmac } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { z } from "zod";
 import { bearerToken, type VerifiedIdentity } from "./auth.js";
@@ -120,10 +120,11 @@ export function createApiServer(deps: ApiDependencies): Server {
           if (!deps.bootstrapAdmins?.has(identityKey)) return { status: 403, body: { error: { code: "FORBIDDEN", message: "Project creation requires a configured platform administrator." } } };
           const parsed = projectInput.safeParse(await readJson(request));
           if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
-          const created = await client.query<{ id: string }>("INSERT INTO cadas_video.projects(code,title,description) VALUES($1,$2,$3) RETURNING id", [parsed.data.code, parsed.data.title, parsed.data.description ?? null]);
-          await client.query("INSERT INTO cadas_video.project_members(project_id,user_id,role,granted_by) VALUES($1,$2,'administrator',$2)", [created.rows[0].id, actor.id]);
-          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.created','project',$2,$3::jsonb)", [actor.id, created.rows[0].id, JSON.stringify({ code: parsed.data.code })]);
-          return { status: 201, body: { id: created.rows[0].id } };
+          const projectId = randomUUID();
+          await client.query("INSERT INTO cadas_video.projects(id,code,title,description) VALUES($1,$2,$3,$4)", [projectId, parsed.data.code, parsed.data.title, parsed.data.description ?? null]);
+          await client.query("INSERT INTO cadas_video.project_members(project_id,user_id,role,granted_by) VALUES($1,$2,'administrator',$2)", [projectId, actor.id]);
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.created','project',$2,$3::jsonb)", [actor.id, projectId, JSON.stringify({ code: parsed.data.code })]);
+          return { status: 201, body: { id: projectId } };
         }
         const projectVideos = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/videos$/i);
         if (projectVideos && method === "GET") {
