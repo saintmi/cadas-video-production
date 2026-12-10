@@ -16,7 +16,8 @@ export const sceneSchema = z.object({
   checkpoint: z.object({
     id: z.string().min(1),
     prompt: z.string().min(1),
-    answerMustRemainHidden: z.boolean().default(true)
+    answerMustRemainHidden: z.boolean().default(true),
+    forbiddenAnswerTerms: z.array(z.string().min(1)).default([])
   }).optional()
 });
 
