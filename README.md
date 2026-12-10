@@ -22,9 +22,9 @@ A successful render is not evidence of instructional quality. Academic accuracy,
 
 - [Application reference](docs/PRODUCT-REFERENCE.md)
 - [Delivery plan P0–finalization](docs/DELIVERY-PLAN.md)
-- [Quality gates](docs/QUALITY-GATES.md)
+- [Quality gates](docs/QUALITY-GATES.md)\n- [Integration contracts](docs/INTEGRATION-CONTRACTS.md)\n- [Blocker register and audit](docs/BLOCKER-REGISTER.md)\n- [Pilot Canva audit — Video 1](docs/pilot/G07-M04-VIDEO-1-CANVA-AUDIT.md)\n- [FFmpeg worker](worker/README.md)
 - [Architecture](docs/ARCHITECTURE.md)
 
 ## Initial status
 
-This repository was initialized with the product reference, implementation plan, quality gates, architecture, and initial executable foundation. Features are considered implemented only when code and automated tests exist; integrations are not considered operational until end-to-end verified against their real services.
+This repository contains the product reference, implementation plan, quality gates, architecture, initial manifest backtest, Canva/Audio adapters, post-render audit rules, and an isolated FFmpeg worker foundation. Check the blocker register and latest CI before treating any phase as verified. Features are considered implemented only when code and automated tests exist; integrations are not considered operational until end-to-end verified against their real services.
