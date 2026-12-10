@@ -50,6 +50,16 @@ The repository now has a documented product contract, a React application shell,
 ### D. Quality risk
 The highest-risk failure is a false PASS: an incorrect formula, misleading diagram, wrong narration, or leaked checkpoint answer reaches students. The design therefore keeps deterministic checks, semantic evidence, human academic review, production review, and post-render audit as separate gates. No aggregate score may override a P0/P1/P2 finding.
 
-## Current implementation evidence update (2026-12-10)\n\n- Pre-render validator now checks measured WAV duration, transcript token coverage, Canva page metadata/text evidence, scene timing, and checkpoint answer-term leakage.\n- Canva adapter is deliberately limited to metadata and temporary thumbnails; it does not claim page export capability.\n- CADAS Audio WAV inspector derives playback duration from RIFF data bytes, not generation latency headers.\n- Post-render audit rule engine has regression fixtures for missing streams, failed decode, wrong resolution/duration, black frames, clipping, and excessive silence.\n- FFmpeg worker renders still-image scenes with narration into H.264/AAC MP4; Docker-based synthetic render smoke has passed in run 48574016437.\n- Dependency audit identified seven advisories in the original Vite/Vitest/Zod versions. These were upgraded; latest dependency audit on run 48574250962 reports zero vulnerabilities.\n- Database migration is committed but not applied. No database, object storage, Canva export, real Gemini WAV, or student-ready MP4 has been provisioned/verified.\n\n## Exit criteria for all P0 blockers
+## Current implementation evidence update (2026-12-10)
+
+- Pre-render validator now checks measured WAV duration, transcript token coverage, Canva page metadata/text evidence, scene timing, and checkpoint answer-term leakage.
+- Canva adapter is deliberately limited to metadata and temporary thumbnails; it does not claim page export capability.
+- CADAS Audio WAV inspector derives playback duration from RIFF data bytes, not generation latency headers.
+- Post-render audit rule engine has regression fixtures for missing streams, failed decode, wrong resolution/duration, black frames, clipping, and excessive silence.
+- FFmpeg worker renders still-image scenes with narration into H.264/AAC MP4; Docker-based synthetic render smoke has passed in run 48574016437.
+- Dependency audit identified seven advisories in the original Vite/Vitest/Zod versions. These were upgraded; latest dependency audit on run 48574250962 reports zero vulnerabilities.
+- Database migration is committed but not applied. No database, object storage, Canva export, real Gemini WAV, or student-ready MP4 has been provisioned/verified.
+
+## Exit criteria for all P0 blockers
 
 P0 is closed only when each workstream has executable tests and a real integration/artifact test where applicable. A UI indicator, environment variable, mock response, or successful render process alone is insufficient evidence.
