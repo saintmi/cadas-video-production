@@ -7,10 +7,10 @@ const sampleManifest = {
   schemaVersion: "1.0.0", projectId: "G07-M04", videoId: "VIDEO-01", title: "Bentuk Aljabar",
   learnerLevel: "SMP Kelas 7 Semester 1", aspectRatio: "16:9", width: 1920, height: 1080,
   sourceRevision: "source-v1", scriptRevision: "script-v1", targetDurationMs: 135000,
-  assets: [{ id: "audio-01", kind: "audio", uri: "blob://audio-01" }],
+  assets: [{ id: "audio-01", kind: "audio", uri: "blob://audio-01" }],\n  academicChecks: [{ id: "claim-01", claim: "Variabel menyatakan nilai yang belum diketahui.", sourceReference: "pilot-source#concept-1", category: "definition", decision: "verified", verificationMethod: "human", evidence: "Contoh fixture UI, bukan approval produksi.", reviewerId: "demo-reviewer" }],
   scenes: [{ id: "scene-01", title: "Pembukaan dan tujuan belajar", learningObjective: "Memahami variabel, koefisien, dan konstanta",
     startMs: 0, endMs: 135000, narrationText: "Pada video ini kita akan mengenali bentuk aljabar, memahami variabel, koefisien, dan konstanta, kemudian berlatih menyederhanakan suku sejenis.",
-    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], canvaPage: 1, audioAssetId: "audio-01" }]
+    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], academicCheckIds: ["claim-01"], canvaPage: 1, audioAssetId: "audio-01" }]
 };
 
 const samplePostRender: PostRenderAuditInput = {
