@@ -17,7 +17,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Migrations 0002–0007 are committed as source and CI-tested on disposable PostgreSQL only; none has been applied to a persistent database.
+The current connected Neon account did not expose a dedicated CADAS Video database during the repository audit. Migrations 0002–0007 are committed as source and CI-tested on disposable PostgreSQL only; none has been applied to a persistent database. The API smoke also verifies platform-admin identity provisioning and project-admin membership grants/revocations using a non-platform-admin actor.
 
 ## Runtime identity
 

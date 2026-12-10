@@ -28,3 +28,25 @@ cat > /work/audit-job.json <<'JSON'
 JSON
 node /app/dist-worker/worker/audit-cli.js /work/audit-job.json > /work/output/audit.json
 node -e 'const r=require("/work/output/audit.json");if(!r.evidence.fullDecodeSucceeded||!r.evidence.sha256||r.report.status!=="PASS")process.exit(1);console.log(JSON.stringify({audit:r.report.status,sha256:r.evidence.sha256,fullDecode:r.evidence.fullDecodeSucceeded}));'
+
+# Prove lexical-in-root paths cannot escape through symlinked inputs or outputs.
+rm -f /work/escape-input /work/escape-output
+ln -s /etc /work/escape-input
+cat > /work/escape-input-job.json <<'JSON'
+{"outputPath":"/work/output/escape-input.mp4","width":1920,"height":1080,"fps":30,"scenes":[{"id":"escape-input","imagePath":"/work/escape-input/passwd","durationMs":1000}]}
+JSON
+if node /app/dist-worker/worker/render.js /work/escape-input-job.json; then
+  echo "Symlink input escape unexpectedly succeeded" >&2
+  exit 1
+fi
+rm -f /work/escape-input
+ln -s /etc /work/escape-output
+cat > /work/escape-output-job.json <<'JSON'
+{"outputPath":"/work/escape-output/escape.mp4","width":1920,"height":1080,"fps":30,"scenes":[{"id":"escape-output","imagePath":"/work/assets/slide.png","durationMs":1000}]}
+JSON
+if node /app/dist-worker/worker/render.js /work/escape-output-job.json; then
+  echo "Symlink output escape unexpectedly succeeded" >&2
+  exit 1
+fi
+rm -f /work/escape-output
+echo "Filesystem symlink isolation PASS"

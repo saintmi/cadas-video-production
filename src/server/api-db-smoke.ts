@@ -17,8 +17,9 @@ async function main(): Promise<void> {
     contextSecret,
     bootstrapAdmins: new Set([identity.issuer + "|" + identity.subject]),
     authenticate: async (token) => {
-      if (token !== "ci-api-smoke-token") throw new Error("Invalid CI test token.");
-      return identity;
+      if (token === "ci-api-smoke-token") return identity;
+      if (token === "ci-project-admin-token") return { issuer: identity.issuer, subject: "user-d" };
+      throw new Error("Invalid CI test token.");
     }
   });
   try {
@@ -26,10 +27,10 @@ async function main(): Promise<void> {
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("API smoke server did not bind.");
     const baseUrl = "http://127.0.0.1:" + address.port;
-    async function call(method: string, route: string, body?: unknown): Promise<ApiResponse> {
+    async function call(method: string, route: string, body?: unknown, token = "ci-api-smoke-token"): Promise<ApiResponse> {
       const response = await fetch(baseUrl + route, {
         method,
-        headers: { authorization: "Bearer ci-api-smoke-token", "content-type": "application/json" },
+        headers: { authorization: "Bearer " + token, "content-type": "application/json" },
         body: body === undefined ? undefined : JSON.stringify(body)
       });
       return { status: response.status, body: await response.json() as Record<string, unknown> };
@@ -49,17 +50,33 @@ async function main(): Promise<void> {
     const provisionedUser = await call("POST", "/api/users", {
       issuer: identity.issuer, subject: "user-c", email: "user-c@example.test", displayName: "CI Consumer"
     });
-    ensure(provisionedUser.status === 201, "Platform admin should provision a user identity.");
+    const provisionedProjectAdmin = await call("POST", "/api/users", {
+      issuer: identity.issuer, subject: "user-d", email: "user-d@example.test", displayName: "CI Project Admin"
+    });
+    ensure(provisionedUser.status === 201 && provisionedProjectAdmin.status === 201, "Platform admin should provision OIDC identities.");
     const createdProjectId = String(createdProject.body.id);
+    const grantProjectAdmin = await call("POST", "/api/projects/" + createdProjectId + "/members", {
+      userId: String(provisionedProjectAdmin.body.id), role: "administrator"
+    });
+    ensure(grantProjectAdmin.status === 201, "Platform admin should grant the initial project administrator role.");
+    const forbiddenProvision = await call("POST", "/api/users", {
+      issuer: identity.issuer, subject: "user-e", email: "user-e@example.test"
+    }, "ci-project-admin-token");
+    ensure(forbiddenProvision.status === 403, "Project administrator must not provision global identities.");
+    const deniedOtherProject = await call("POST", "/api/projects/" + project.id + "/members", {
+      userId: String(provisionedUser.body.id), role: "consumer"
+    }, "ci-project-admin-token");
+    ensure(deniedOtherProject.status === 404, "Project administrator must not manage memberships in another project.");
     const assignedMember = await call("POST", "/api/projects/" + createdProjectId + "/members", {
       userId: String(provisionedUser.body.id), role: "consumer"
-    });
-    ensure(assignedMember.status === 201, "Project administrator should assign a consumer membership.");
-    const memberList = await call("GET", "/api/projects/" + createdProjectId + "/members");
+    }, "ci-project-admin-token");
+    ensure(assignedMember.status === 201, "Project administrator should assign a consumer membership without platform-admin privileges.");
+    const memberList = await call("GET", "/api/projects/" + createdProjectId + "/members", undefined, "ci-project-admin-token");
     const memberItems = memberList.body.items as Array<{ user_id: string; role: string }>;
     ensure(memberList.status === 200 && memberItems.some((item) => item.user_id === provisionedUser.body.id && item.role === "consumer"), "Project admin should read assigned memberships.");
-    const removedMember = await call("DELETE", "/api/projects/" + createdProjectId + "/members/" + String(provisionedUser.body.id) + "/consumer");
+    const removedMember = await call("DELETE", "/api/projects/" + createdProjectId + "/members/" + String(provisionedUser.body.id) + "/consumer", undefined, "ci-project-admin-token");
     ensure(removedMember.status === 200, "Project administrator should remove a membership.");
+
     const createdVideo = await call("POST", "/api/projects/" + project.id + "/videos", {
       code: "API-CI-VIDEO", title: "API database smoke", learnerLevel: "SMP Kelas 7"
     });

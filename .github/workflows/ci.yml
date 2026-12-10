@@ -53,6 +53,7 @@ jobs:
       - name: Render synthetic slide and narration
         run: |
           mkdir -p /tmp/cadas-video-work
+          chmod 777 /tmp/cadas-video-work
           docker run --rm -v /tmp/cadas-video-work:/work --entrypoint bash cadas-video-renderer /app/worker/smoke.sh
 
   database-migration-smoke:

@@ -8,7 +8,7 @@
 - The dashboard counts and provider states are demo fixtures, not database-backed metrics.
 - A standalone Node control-plane API verifies OIDC JWTs through remote JWKS, maps provisioned issuer/subject identities, and provides scoped project/video/manifest/validation/render-job/approval/release routes.
 - API database operations run in transactions with HMAC-signed identity context; PostgreSQL RLS rejects unsigned or forged custom settings.
-- The API writes render jobs and transactional outbox events atomically. A live worker/outbox publisher and persistent provider/storage services remain unconnected.
+- The API supports platform-admin OIDC identity provisioning and project-admin role grant/revoke, writes render jobs and transactional outbox events atomically, and is exercised against disposable PostgreSQL. A live worker/outbox publisher and persistent provider/storage services remain unconnected.
 
 ## Runtime architecture contract
 1. Browser requests a control-plane API; it never receives provider credentials or database connection strings.
