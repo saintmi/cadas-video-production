@@ -18,6 +18,7 @@ const jobSchema = z.object({
 });
 function isLocalPath(value: string): boolean { return !/^[a-z][a-z0-9+.-]*:\/\//i.test(value); }
 export type RenderJobInput = z.infer<typeof jobSchema>;
+export function validateRenderJob(input: unknown): RenderJobInput { return jobSchema.parse(input); }
 
 export function buildSceneArgs(input: RenderJobInput, scene: RenderJobInput["scenes"][number], segmentPath: string): string[] {
   const duration = (scene.durationMs / 1000).toFixed(3);
@@ -43,7 +44,7 @@ async function run(binary: string, args: string[]): Promise<void> {
 }
 
 export async function renderVideo(jobInput: unknown): Promise<{ outputPath: string; sceneCount: number }> {
-  const job = jobSchema.parse(jobInput);
+  const job = validateRenderJob(jobInput);
   const workDir = await mkdtemp(path.join(os.tmpdir(), "cadas-video-"));
   try {
     const segments: string[] = [];
