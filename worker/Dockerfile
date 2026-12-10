@@ -7,5 +7,7 @@ COPY tsconfig*.json ./
 COPY src ./src
 COPY worker ./worker
 RUN npx tsc -p tsconfig.worker.json
+COPY worker/smoke.sh ./worker/smoke.sh
+RUN chmod +x ./worker/smoke.sh
 ENV NODE_ENV=production
 CMD ["node", "dist-worker/render.js", "/work/job.json"]
