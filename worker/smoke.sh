@@ -22,3 +22,9 @@ JSON
 node /app/dist-worker/worker/render.js /work/job.json
 ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json /work/output/smoke.mp4 > /work/output/probe.json
 node -e 'const p=require("/work/output/probe.json");const v=p.streams.find(s=>s.codec_type==="video");const a=p.streams.find(s=>s.codec_type==="audio");const d=Number(p.format.duration);if(!v||!a||v.width!==1920||v.height!==1080||Math.abs(d-2)>.3)process.exit(1);console.log(JSON.stringify({video:v,audio:a,duration:d}));'
+
+cat > /work/audit-job.json <<'JSON'
+{"filePath":"/work/output/smoke.mp4","expectedWidth":1920,"expectedHeight":1080,"expectedDurationMs":2000}
+JSON
+node /app/dist-worker/worker/audit-cli.js /work/audit-job.json > /work/output/audit.json
+node -e 'const r=require("/work/output/audit.json");if(!r.evidence.fullDecodeSucceeded||!r.evidence.sha256||r.report.status!=="PASS")process.exit(1);console.log(JSON.stringify({audit:r.report.status,sha256:r.evidence.sha256,fullDecode:r.evidence.fullDecodeSucceeded}));'
