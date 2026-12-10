@@ -41,3 +41,6 @@ docker run --rm -v "$PWD/work:/work" cadas-video-renderer
 ```
 
 The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. The worker now includes an artifact-level audit command that probes the actual MP4, performs a full decode, detects black frames and audio silence/peak metrics, and computes a streaming SHA-256 checksum. Frozen-frame detection is intentionally not enabled for static-slide lessons because static slides are expected; motion-specific freeze checks require an explicit scene expectation. The worker is still not connected to the durable job queue, object storage, subtitle compositor, or release approval workflow.
+
+## Filesystem isolation
+Render job image, audio, and output paths must be absolute paths contained within `CADAS_VIDEO_WORK_ROOT` (default `/work`). Before FFmpeg runs, the worker resolves real paths, rejects symlink inputs/outputs, and refuses parent-directory escapes. Mount only the per-job working directory into the container.

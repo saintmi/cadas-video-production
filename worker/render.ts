@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { lstat, mkdtemp, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { z } from "zod";
@@ -16,7 +16,44 @@ const jobSchema = z.object({
     durationMs: z.number().int().positive()
   })).min(1)
 });
-function isLocalPath(value: string): boolean { return !/^[a-z][a-z0-9+.-]*:\/\//i.test(value); }
+function isLocalPath(value: string): boolean {
+  if (!path.isAbsolute(value) || /^[a-z][a-z0-9+.-]*:\/\//i.test(value) || value.includes("\0")) return false;
+  const root = path.resolve(process.env.CADAS_VIDEO_WORK_ROOT ?? "/work");
+  const relative = path.relative(root, path.resolve(value));
+  return relative.length > 0 && relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
+}
+
+function assertInsideRoot(root: string, candidate: string, allowRoot = false): void {
+  const relative = path.relative(root, candidate);
+  if ((!allowRoot && relative === "") || relative === ".." || relative.startsWith(".." + path.sep) || path.isAbsolute(relative)) {
+    throw new Error("Worker path escapes the configured work root.");
+  }
+}
+
+async function safeInputPath(root: string, filePath: string): Promise<string> {
+  const info = await lstat(filePath);
+  if (info.isSymbolicLink() || !info.isFile()) throw new Error("Worker input must be a regular non-symlink file.");
+  const actual = await realpath(filePath);
+  assertInsideRoot(root, actual);
+  return actual;
+}
+
+async function safeOutputPath(root: string, filePath: string): Promise<string> {
+  const resolved = path.resolve(filePath);
+  const parent = path.dirname(resolved);
+  await mkdir(parent, { recursive: true });
+  const actualParent = await realpath(parent);
+  assertInsideRoot(root, actualParent, true);
+  try {
+    const info = await lstat(resolved);
+    if (info.isSymbolicLink()) throw new Error("Worker output must not overwrite a symlink.");
+    const actualOutput = await realpath(resolved);
+    assertInsideRoot(root, actualOutput);
+  } catch (error) {
+    if (!(error instanceof Error) || !("code" in error) || (error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  return path.join(actualParent, path.basename(resolved));
+}
 export type RenderJobInput = z.infer<typeof jobSchema>;
 export function validateRenderJob(input: unknown): RenderJobInput { return jobSchema.parse(input); }
 
@@ -45,21 +82,32 @@ async function run(binary: string, args: string[]): Promise<void> {
 
 export async function renderVideo(jobInput: unknown): Promise<{ outputPath: string; sceneCount: number }> {
   const job = validateRenderJob(jobInput);
+  const workRoot = await realpath(path.resolve(process.env.CADAS_VIDEO_WORK_ROOT ?? "/work"));
+  const scenes = await Promise.all(job.scenes.map(async (scene) => ({
+    ...scene,
+    imagePath: await safeInputPath(workRoot, scene.imagePath),
+    audioPath: scene.audioPath ? await safeInputPath(workRoot, scene.audioPath) : undefined
+  })));
+  const safeJob: RenderJobInput = {
+    ...job,
+    scenes,
+    outputPath: await safeOutputPath(workRoot, job.outputPath)
+  };
   const workDir = await mkdtemp(path.join(os.tmpdir(), "cadas-video-"));
   try {
     const segments: string[] = [];
-    for (let index = 0; index < job.scenes.length; index += 1) {
-      const scene = job.scenes[index];
+    for (let index = 0; index < safeJob.scenes.length; index += 1) {
+      const scene = safeJob.scenes[index];
       const segmentPath = path.join(workDir, `scene-${String(index + 1).padStart(4, "0")}.mp4`);
-      await run("ffmpeg", buildSceneArgs(job, scene, segmentPath));
+      await run("ffmpeg", buildSceneArgs(safeJob, scene, segmentPath));
       segments.push(segmentPath);
     }
     const concatPath = path.join(workDir, "concat.txt");
     const concatText = ["ffconcat version 1.0", ...segments.map((file) => "file '" + file.replace(/\\/g, "/").replace(/'/g, "'\\''") + "'")].join("\n");
     await writeFile(concatPath, concatText, "utf8");
-    await mkdir(path.dirname(path.resolve(job.outputPath)), { recursive: true });
-    await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", concatPath, "-c", "copy", "-movflags", "+faststart", path.resolve(job.outputPath)]);
-    return { outputPath: path.resolve(job.outputPath), sceneCount: job.scenes.length };
+    await mkdir(path.dirname(safeJob.outputPath), { recursive: true });
+    await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", concatPath, "-c", "copy", "-movflags", "+faststart", safeJob.outputPath]);
+    return { outputPath: path.resolve(job.outputPath), sceneCount: safeJob.scenes.length };
   } finally {
     await rm(workDir, { recursive: true, force: true });
   }
