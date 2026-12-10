@@ -139,6 +139,21 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
     if (scene.checkpoint && !scene.checkpoint.answerMustRemainHidden) {
       findings.push({ code: "CHECKPOINT_ANSWER_POLICY_INVALID", severity: "P0", message: "Jawaban checkpoint tidak boleh disisipkan ke video.", sceneId: scene.id });
     }
+    if (scene.checkpoint?.forbiddenAnswerTerms.length) {
+      const pageText = scene.canvaAssetId ? assetsById.get(scene.canvaAssetId)?.extractedText ?? "" : "";
+      const audioText = scene.audioAssetId ? assetsById.get(scene.audioAssetId)?.transcript ?? "" : "";
+      const searchableContent = normalizeText([scene.narrationText, pageText, audioText].join(" "));
+      const leakedTerms = scene.checkpoint.forbiddenAnswerTerms.filter((term) => searchableContent.includes(normalizeText(term)));
+      if (leakedTerms.length) {
+        findings.push({
+          code: "CHECKPOINT_ANSWER_LEAK_DETECTED",
+          severity: "P0",
+          message: "Konten jawaban checkpoint ditemukan dalam narasi, teks slide, atau transkrip audio.",
+          sceneId: scene.id,
+          evidence: { matchedTerms: leakedTerms.join(", ") }
+        });
+      }
+    }
   }
 
   for (let index = 1; index < scenes.length; index += 1) {
