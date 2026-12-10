@@ -5,17 +5,18 @@ import os from "node:os";
 import { z } from "zod";
 
 const jobSchema = z.object({
-  outputPath: z.string().min(1),
+  outputPath: z.string().min(1).refine(isLocalPath, "Only local filesystem paths are allowed."),
   width: z.number().int().positive().default(1920),
   height: z.number().int().positive().default(1080),
   fps: z.number().int().min(24).max(60).default(30),
   scenes: z.array(z.object({
     id: z.string().min(1),
-    imagePath: z.string().min(1),
-    audioPath: z.string().optional(),
+    imagePath: z.string().min(1).refine(isLocalPath, "Only local filesystem paths are allowed."),
+    audioPath: z.string().refine(isLocalPath, "Only local filesystem paths are allowed.").optional(),
     durationMs: z.number().int().positive()
   })).min(1)
 });
+function isLocalPath(value: string): boolean { return !/^[a-z][a-z0-9+.-]*:\/\//i.test(value); }
 export type RenderJobInput = z.infer<typeof jobSchema>;
 
 export function buildSceneArgs(input: RenderJobInput, scene: RenderJobInput["scenes"][number], segmentPath: string): string[] {
