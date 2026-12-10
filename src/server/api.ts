@@ -63,6 +63,14 @@ async function requireRole(client: PoolClient, projectId: string, userId: string
   );
   return result.rowCount === 1;
 }
+
+function canonicalJson(value: unknown): string {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  const record = value as Record<string, unknown>;
+  return "{" + Object.keys(record).sort().map((key) => JSON.stringify(key) + ":" + canonicalJson(record[key])).join(",") + "}";
+}
+
 function routeMatch(path: string, pattern: RegExp): RegExpMatchArray | null { return path.match(pattern); }
 
 export function createApiServer(deps: ApiDependencies): Server {
@@ -126,9 +134,9 @@ export function createApiServer(deps: ApiDependencies): Server {
           }
           const parsed = manifestInput.safeParse(await readJson(request));
           if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
-          const crypto = await import("node:crypto");
-          const canonical = JSON.stringify(parsed.data.manifest, Object.keys(parsed.data.manifest).sort());
-          const hash = crypto.createHash("sha256").update(canonical).digest("hex");
+          const { createHash } = await import("node:crypto");
+          const canonical = canonicalJson(parsed.data.manifest);
+          const hash = createHash("sha256").update(canonical).digest("hex");
           const latest = await client.query<{ revision: number }>("SELECT COALESCE(MAX(revision),0)+1 AS revision FROM cadas_video.manifest_versions WHERE video_id=$1", [videoId]);
           const created = await client.query<{ id: string }>("INSERT INTO cadas_video.manifest_versions(video_id,revision,manifest,manifest_sha256,created_by) VALUES($1,$2,$3::jsonb,$4,$5) RETURNING id", [videoId, latest.rows[0].revision, JSON.stringify(parsed.data.manifest), hash, actor.id]);
           await client.query("UPDATE cadas_video.videos SET current_manifest_version_id=$1,updated_at=now() WHERE id=$2", [created.rows[0].id, videoId]);
