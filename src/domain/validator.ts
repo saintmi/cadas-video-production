@@ -26,6 +26,21 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
     findings.push({ code: "OUTPUT_ASPECT_RATIO_MISMATCH", severity: "P1", message: "Resolusi output tidak sesuai aspect ratio." });
   }
 
+  const academicChecks = new Map(manifest.academicChecks.map((check) => [check.id, check]));
+  for (const check of manifest.academicChecks) {
+    if (check.decision === "rejected") {
+      findings.push({ code: "ACADEMIC_CLAIM_REJECTED", severity: "P0", message: "Klaim akademik ditolak reviewer.", evidence: { checkId: check.id, claim: check.claim } });
+    } else if (check.decision === "pending") {
+      findings.push({ code: "ACADEMIC_CLAIM_UNVERIFIED", severity: "P1", message: "Klaim akademik belum diverifikasi.", evidence: { checkId: check.id } });
+    } else if (check.verificationMethod === "human" && !check.reviewerId) {
+      findings.push({ code: "ACADEMIC_REVIEWER_MISSING", severity: "P1", message: "Identitas reviewer manusia belum tercatat.", evidence: { checkId: check.id } });
+    } else if (check.verificationMethod === "ai_assisted" && !check.reviewerId) {
+      findings.push({ code: "AI_REVIEW_REQUIRES_HUMAN_CONFIRMATION", severity: "P1", message: "Hasil pemeriksaan AI belum dikonfirmasi reviewer manusia.", evidence: { checkId: check.id } });
+    } else if (!check.evidence?.trim()) {
+      findings.push({ code: "ACADEMIC_EVIDENCE_MISSING", severity: "P1", message: "Klaim akademik belum memiliki bukti pemeriksaan.", evidence: { checkId: check.id } });
+    }
+  }
+
   for (const asset of manifest.assets) {
     if (assetIds.has(asset.id)) {
       findings.push({ code: "DUPLICATE_ASSET_ID", severity: "P1", message: "ID asset duplikat: " + asset.id });
@@ -38,6 +53,11 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
       findings.push({ code: "DUPLICATE_SCENE_ID", severity: "P1", message: "ID adegan duplikat.", sceneId: scene.id });
     }
     sceneIds.add(scene.id);
+    for (const checkId of scene.academicCheckIds) {
+      if (!academicChecks.has(checkId)) {
+        findings.push({ code: "SCENE_ACADEMIC_CHECK_MISSING", severity: "P1", message: "Adegan merujuk pemeriksaan akademik yang tidak ditemukan.", sceneId: scene.id, evidence: { checkId } });
+      }
+    }
 
     if (scene.endMs <= scene.startMs) {
       findings.push({ code: "INVALID_SCENE_DURATION", severity: "P1", message: "Waktu akhir harus setelah waktu awal.", sceneId: scene.id });
