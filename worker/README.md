@@ -29,6 +29,8 @@ For scenes with no narration, omit `audioPath`; the worker adds a silent audio s
 npm ci
 npx tsc -p tsconfig.worker.json
 node dist-worker/worker/render.js ./job.json
+# Then audit the resulting MP4 with the expected profile
+node dist-worker/worker/audit-cli.js ./audit-job.json
 ```
 
 ## Container
@@ -38,4 +40,4 @@ docker build -f worker/Dockerfile -t cadas-video-renderer .
 docker run --rm -v "$PWD/work:/work" cadas-video-renderer
 ```
 
-The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. It is not yet connected to the durable job queue, object storage, subtitle compositor, or post-render auditor. Do not treat this renderer as release-ready until those components and artifact-level tests are integrated.
+The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. The worker now includes an artifact-level audit command that probes the actual MP4, performs a full decode, detects black frames and audio silence/peak metrics, and computes a streaming SHA-256 checksum. Frozen-frame detection is intentionally not enabled for static-slide lessons because static slides are expected; motion-specific freeze checks require an explicit scene expectation. The worker is still not connected to the durable job queue, object storage, subtitle compositor, or release approval workflow.
