@@ -13,7 +13,8 @@
     "test:ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run worker:build",
     "worker:audit": "node dist-worker/worker/audit-cli.js",
     "server:build": "tsc -p tsconfig.server.json",
-    "server:start": "node dist-server/src/server/main.js"
+    "server:start": "node dist-server/src/server/main.js",
+    "player:build": "tsc -p tsconfig.player.json"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -19,6 +19,7 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
   const scenes = [...manifest.scenes].sort((a, b) => a.startMs - b.startMs);
   const sceneIds = new Set<string>();
   const assetIds = new Set<string>();
+  const checkpointIds = new Set<string>();
   const assetsById = new Map(manifest.assets.map((asset) => [asset.id, asset]));
   const ratio = manifest.aspectRatio === "16:9" ? 16 / 9 : manifest.aspectRatio === "9:16" ? 9 / 16 : 1;
 
@@ -56,6 +57,20 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
     for (const checkId of scene.academicCheckIds) {
       if (!academicChecks.has(checkId)) {
         findings.push({ code: "SCENE_ACADEMIC_CHECK_MISSING", severity: "P1", message: "Adegan merujuk pemeriksaan akademik yang tidak ditemukan.", sceneId: scene.id, evidence: { checkId } });
+      }
+    }
+
+    if (scene.checkpoint) {
+      const checkpointAt = scene.checkpoint.atMs ?? scene.endMs;
+      if (checkpointIds.has(scene.checkpoint.id)) {
+        findings.push({ code: "DUPLICATE_CHECKPOINT_ID", severity: "P1", message: "ID checkpoint duplikat.", sceneId: scene.id });
+      }
+      checkpointIds.add(scene.checkpoint.id);
+      if (checkpointAt < scene.startMs || checkpointAt > scene.endMs) {
+        findings.push({ code: "CHECKPOINT_OUTSIDE_SCENE", severity: "P1", message: "Checkpoint harus berada di dalam rentang adegan.", sceneId: scene.id, evidence: { checkpointAt, startMs: scene.startMs, endMs: scene.endMs } });
+      }
+      if (!scene.checkpoint.answerMustRemainHidden) {
+        findings.push({ code: "CHECKPOINT_ANSWER_EXPOSURE_RISK", severity: "P1", message: "Jawaban checkpoint tidak boleh disertakan dalam paket siswa.", sceneId: scene.id });
       }
     }
 
