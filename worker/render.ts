@@ -38,21 +38,45 @@ async function safeInputPath(root: string, filePath: string): Promise<string> {
   return actual;
 }
 
+async function safeDirectory(root: string, requestedPath: string): Promise<string> {
+  const resolved = path.resolve(requestedPath);
+  assertInsideRoot(root, resolved, true);
+  const relative = path.relative(root, resolved);
+  let current = root;
+  for (const part of relative.split(path.sep).filter(Boolean)) {
+    current = path.join(current, part);
+    try {
+      const info = await lstat(current);
+      if (info.isSymbolicLink() || !info.isDirectory()) throw new Error("Worker output directory contains a symlink or non-directory component.");
+    } catch (error) {
+      if (!(error instanceof Error) || !("code" in error) || (error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      try { await mkdir(current); }
+      catch (mkdirError) {
+        if (!(mkdirError instanceof Error) || !("code" in mkdirError) || (mkdirError as NodeJS.ErrnoException).code !== "EEXIST") throw mkdirError;
+      }
+      const info = await lstat(current);
+      if (info.isSymbolicLink() || !info.isDirectory()) throw new Error("Worker output directory contains a symlink or non-directory component.");
+    }
+    const actual = await realpath(current);
+    assertInsideRoot(root, actual, true);
+    current = actual;
+  }
+  return current;
+}
+
 async function safeOutputPath(root: string, filePath: string): Promise<string> {
   const resolved = path.resolve(filePath);
-  const parent = path.dirname(resolved);
-  await mkdir(parent, { recursive: true });
-  const actualParent = await realpath(parent);
-  assertInsideRoot(root, actualParent, true);
+  const actualParent = await safeDirectory(root, path.dirname(resolved));
+  const candidate = path.join(actualParent, path.basename(resolved));
   try {
-    const info = await lstat(resolved);
+    const info = await lstat(candidate);
     if (info.isSymbolicLink()) throw new Error("Worker output must not overwrite a symlink.");
-    const actualOutput = await realpath(resolved);
+    const actualOutput = await realpath(candidate);
     assertInsideRoot(root, actualOutput);
   } catch (error) {
     if (!(error instanceof Error) || !("code" in error) || (error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
-  return path.join(actualParent, path.basename(resolved));
+  return candidate;
 }
 export type RenderJobInput = z.infer<typeof jobSchema>;
 export function validateRenderJob(input: unknown): RenderJobInput { return jobSchema.parse(input); }
@@ -105,7 +129,6 @@ export async function renderVideo(jobInput: unknown): Promise<{ outputPath: stri
     const concatPath = path.join(workDir, "concat.txt");
     const concatText = ["ffconcat version 1.0", ...segments.map((file) => "file '" + file.replace(/\\/g, "/").replace(/'/g, "'\\''") + "'")].join("\n");
     await writeFile(concatPath, concatText, "utf8");
-    await mkdir(path.dirname(safeJob.outputPath), { recursive: true });
     await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", concatPath, "-c", "copy", "-movflags", "+faststart", safeJob.outputPath]);
     return { outputPath: path.resolve(job.outputPath), sceneCount: safeJob.scenes.length };
   } finally {
