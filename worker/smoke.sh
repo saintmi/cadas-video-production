@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p /work/assets /work/output
-ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x101827:s=1920x1080:d=2" -frames:v 1 /work/assets/slide.png
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x26384F:s=1920x1080:d=2" -frames:v 1 /work/assets/slide.png
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=440:duration=1.5" -c:a pcm_s16le /work/assets/narration.wav
 cat > /work/job.json <<'JSON'
 {
