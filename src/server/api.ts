@@ -43,9 +43,12 @@ async function withActor<T>(pool: Pool, identity: VerifiedIdentity, operation: (
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+    await client.query("SELECT set_config('app.identity_issuer', $1, true), set_config('app.identity_subject', $2, true)", [identity.issuer, identity.subject]);
     const actor = await actorFor(client, identity);
     if (!actor) { await client.query("ROLLBACK"); return null; }
     await client.query("SELECT set_config('app.user_id', $1, true)", [actor.id]);
+    const identityKey = actor.identity.issuer + "|" + actor.identity.subject;
+    await client.query("SELECT set_config('app.platform_admin', $1, true)", [deps.bootstrapAdmins?.has(identityKey) ? "true" : "false"]);
     const result = await operation(client, actor);
     await client.query("COMMIT");
     return result;
