@@ -10,7 +10,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "worker:build": "tsc -p tsconfig.worker.json",
-    "test:ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run worker:build"
+    "test:ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run worker:build",
+    "worker:audit": "node dist-worker/worker/audit-cli.js"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
