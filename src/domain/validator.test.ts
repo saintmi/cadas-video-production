@@ -43,7 +43,7 @@ describe("pre-render deterministic validator", () => {
 
   it("blocks checkpoint answer leakage policy", () => {
     const manifest = structuredClone(base);
-    manifest.scenes[0].checkpoint = { id: "cp1", prompt: "Sederhanakan", answerMustRemainHidden: false };
+    manifest.scenes[0].checkpoint = { id: "cp1", prompt: "Sederhanakan", answerMustRemainHidden: false, forbiddenAnswerTerms: [] };
     const result = validateManifest(manifest);
     expect(result.status).toBe("FAIL");
     expect(result.findings.some((finding) => finding.severity === "P0")).toBe(true);
