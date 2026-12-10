@@ -75,6 +75,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API test dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          npm run server:build
+      - name: Exercise API with PostgreSQL RLS and transactional outbox
+        env:
+          PGPASSWORD: postgres
+        run: |
+          OTHER_PROJECT_ID=$(psql -h localhost -U postgres -d cadas_video_test -Atc "SELECT id FROM cadas_video.projects WHERE code='RLS-B'")
+          API_CONTEXT_SECRET=$(printf 'ab%.0s' {1..32})
+          DATABASE_URL="postgres://cadas_video_runtime:runtime-test-password@localhost:5432/cadas_video_test" API_CONTEXT_SECRET="$API_CONTEXT_SECRET" API_TEST_OTHER_PROJECT_ID="$OTHER_PROJECT_ID" node dist-server/src/server/api-db-smoke.js
       - name: Apply migrations to disposable PostgreSQL
         env:
           PGPASSWORD: postgres
@@ -103,7 +118,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0004_project_rls.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0005_approval_release_integrity.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0006_signed_rls_context.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime NOLOGIN NOBYPASSRLS;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret) VALUES(true,decode(repeat('ab',32),'hex'));"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email) VALUES ('https://issuer.test','user-a','a@example.test'),('https://issuer.test','user-b','b@example.test'); INSERT INTO cadas_video.projects(code,title) VALUES ('RLS-A','Project A'),('RLS-B','Project B');"
