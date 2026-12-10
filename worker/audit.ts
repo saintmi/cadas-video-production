@@ -1,4 +1,6 @@
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 export type MediaAuditEvidence = {
@@ -72,8 +74,11 @@ export async function auditMediaFile(filePath: string): Promise<MediaAuditEviden
     return { stdout: "", stderr: "" };
   });
   const metrics = parseDetectionEvidence(detection.stderr, durationSeconds);
+  const bytes = await readFile(absolutePath);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
   return {
     filePath: absolutePath,
+    sha256,
     probe,
     fullDecodeSucceeded,
     ...metrics,
