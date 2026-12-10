@@ -120,3 +120,33 @@ Operator-owned actions only when technically necessary: granting/approving exter
 ## Status ledger
 
 This file must be updated as each phase becomes evidenced by merged code/tests and actual artifacts. Use `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED_EXTERNAL_ACCESS`, `IMPLEMENTED_UNVERIFIED`, and `VERIFIED`; do not use ambiguous "done".
+
+
+## Current execution ledger (2026-12-10)
+
+| Area | Status | Evidence / next action |
+|---|---|---|
+| P0 product contract and documentation | VERIFIED | Product reference, architecture, quality gates, delivery plan, blocker register committed |
+| P0 React application shell | IMPLEMENTED_UNVERIFIED | Dashboard and editable manifest backtest screen; requires browser test and persistence |
+| P0 manifest schema and deterministic validator | IMPLEMENTED_UNVERIFIED | Scene timing, page references, audio duration/transcript coverage, checkpoint policy; latest CI required |
+| P0 CI | VERIFIED for commit 6df8cab | Install, typecheck, tests, build passed; newer commits must pass again |
+| P1 relational schema | IMPLEMENTED_UNVERIFIED | `db/migrations/0001_initial_schema.sql`; not applied to any database |
+| P1 API/auth/persistence | NOT_STARTED | B-01 |
+| P2 Canva/CADAS Audio adapters | NOT_STARTED | B-02/B-03 |
+| P2 semantic/visual academic backtest | IN_PROGRESS | Basic evidence hooks exist; OCR/semantic engine and reviewer workflow remain |
+| P3 preview/full renderer | NOT_STARTED | B-06 |
+| P4 post-render audit/approval | NOT_STARTED | B-07/B-09 |
+| P5 CADAS HTML integration | NOT_STARTED | B-10 |
+| P6 batch operations | NOT_STARTED | B-11 |
+
+## Revised execution order (parallel workstreams)
+
+1. **Foundation hardening (parallel):** CI for all latest commits; validator edge-case suite; database migration review; browser smoke tests.
+2. **Control plane:** API, identity/RBAC, project/video CRUD, immutable manifest versioning, asset registry, validation report persistence and audit trail.
+3. **Provider adapters (parallel):** Canva metadata/export and CADAS Audio generate/retrieve/verify contracts. Both adapters must use mock contract tests plus real E2E once credentials/access are configured.
+4. **Pre-render backtest:** academic source mapping, script timing, Canva OCR/text extraction and visual evidence, audio duration/transcript alignment, checkpoint leak detection, preview approval gate.
+5. **Worker/rendering:** durable queue, containerized FFmpeg worker, preview first, then full render only after exact-manifest approval.
+6. **Post-render auditor:** inspect the actual MP4 and bind audit/approvals to checksum.
+7. **CADAS integration and scale:** release package, HTML/browser E2E, batch orchestration, fault injection, monitoring and runbooks.
+
+No full render or release is enabled until the preceding gates are implemented and tested.
