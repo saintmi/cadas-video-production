@@ -73,11 +73,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
-      - name: Verify schema contract and migration replay safety
+      - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
         run: |
@@ -91,3 +87,24 @@ jobs:
           END \$\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$\$ DECLARE
+            v_project uuid; v_video uuid; v_manifest uuid; v_validation uuid; v_job uuid; v_claim cadas_video.render_jobs%ROWTYPE; v_result text;
+          BEGIN
+            INSERT INTO cadas_video.projects(code,title) VALUES ('CI-QUEUE','CI Queue Test') RETURNING id INTO v_project;
+            INSERT INTO cadas_video.videos(project_id,code,title,learner_level) VALUES (v_project,'VIDEO-1','Queue test','SMP') RETURNING id INTO v_video;
+            INSERT INTO cadas_video.manifest_versions(video_id,revision,manifest,manifest_sha256,created_by) VALUES (v_video,1,'{}'::jsonb,repeat('a',64),'ci') RETURNING id INTO v_manifest;
+            UPDATE cadas_video.videos SET current_manifest_version_id=v_manifest WHERE id=v_video;
+            INSERT INTO cadas_video.validation_runs(video_id,manifest_version_id,phase,validator_version,status,input_sha256) VALUES (v_video,v_manifest,'pre_render','ci','pass',repeat('a',64)) RETURNING id INTO v_validation;
+            INSERT INTO cadas_video.render_jobs(video_id,manifest_version_id,validation_run_id,job_type,idempotency_key) VALUES (v_video,v_manifest,v_validation,'full_render','ci-queue-job') RETURNING id INTO v_job;
+            SELECT * INTO v_claim FROM cadas_video.claim_render_job('worker-ci',10);
+            IF v_claim.id IS DISTINCT FROM v_job OR v_claim.attempt <> 1 THEN RAISE EXCEPTION 'Initial queue claim failed'; END IF;
+            IF NOT cadas_video.heartbeat_render_job(v_job,'worker-ci',10) THEN RAISE EXCEPTION 'Worker heartbeat failed'; END IF;
+            v_result := cadas_video.finish_render_job(v_job,'worker-ci',false,'{\"reason\":\"retry-test\"}'::jsonb,0);
+            IF v_result <> 'failed' THEN RAISE EXCEPTION 'Expected retryable failure, got %',v_result; END IF;
+            SELECT * INTO v_claim FROM cadas_video.claim_render_job('worker-ci-2',10);
+            IF v_claim.id IS DISTINCT FROM v_job OR v_claim.attempt <> 2 THEN RAISE EXCEPTION 'Retry claim failed'; END IF;
+            v_result := cadas_video.finish_render_job(v_job,'worker-ci-2',true,NULL,0);
+            IF v_result <> 'succeeded' THEN RAISE EXCEPTION 'Expected succeeded, got %',v_result; END IF;
+            IF (SELECT count(*) FROM cadas_video.render_job_attempts WHERE render_job_id=v_job AND status='succeeded') <> 1 THEN RAISE EXCEPTION 'Attempt history missing success'; END IF;
+          END \$\$;"
