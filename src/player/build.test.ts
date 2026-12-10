@@ -45,6 +45,7 @@ describe("standalone student player package", () => {
     const js = await readFile(path.join(outputDir, "player.js"), "utf8");
     const playerData = await readFile(path.join(outputDir, "player-data.js"), "utf8");
     expect(result.checkpointCount).toBe(1);
+    expect(lesson.videoFileName).toBe("lesson.mp4");
     expect(lesson.checkpoints).toEqual([{ id: "cp-1", prompt: "Apa arti variabel?", atMs: 5000, maxResponseChars: 300 }]);
     expect(JSON.stringify(lesson)).not.toContain("secret-answer");
     expect(JSON.stringify(lesson)).not.toContain("private-bucket");

@@ -11,21 +11,21 @@ function ensure(condition, message) { if (!condition) throw new Error(message); 
 async function main() {
   const root = await mkdtemp(path.join(os.tmpdir(), "cadas-player-browser-"));
   const outputDir = path.join(root, "package");
-  const videoPath = path.join(root, "source.mp4");
+  const videoPath = path.join(root, "source.webm");
   let browser;
   let server;
   try {
     const ffmpeg = spawnSync("ffmpeg", [
       "-hide_banner","-loglevel","error","-f","lavfi","-i","color=c=blue:s=640x360:d=3",
-      "-an","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart","-y",videoPath
+      "-an","-c:v","libvpx","-deadline","realtime","-cpu-used","8","-b:v","300k","-y",videoPath
     ], { encoding: "utf8" });
     ensure(ffmpeg.status === 0, "FFmpeg could not create the browser fixture: " + ffmpeg.stderr);
     server = createServer((request, response) => {
       const pathname = new URL(request.url || "/", "http://127.0.0.1").pathname;
       const name = pathname === "/" ? "parent.html" : path.basename(pathname);
-      const allowed = new Set(["parent.html","index.html","player.js","player-data.js","player.css","lesson.json","player-config.json","lesson.mp4"]);
+      const allowed = new Set(["parent.html","index.html","player.js","player-data.js","player.css","lesson.json","player-config.json","lesson.mp4","lesson.webm"]);
       if (!allowed.has(name)) { response.writeHead(404).end(); return; }
-      const types = { "html":"text/html","js":"text/javascript","css":"text/css","json":"application/json","mp4":"video/mp4" };
+      const types = { "html":"text/html","js":"text/javascript","css":"text/css","json":"application/json","mp4":"video/mp4","webm":"video/webm" };
       const extension = name.split(".").pop();
       response.setHeader("content-type", types[extension] || "application/octet-stream");
       const stream = createReadStream(path.join(outputDir, name));
