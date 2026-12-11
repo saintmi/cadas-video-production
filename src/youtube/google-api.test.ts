@@ -24,7 +24,7 @@ describe("Google YouTube OAuth adapter", () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ access_token: "access", refresh_token: "refresh", expires_in: 3600, token_type: "Bearer" }), { status: 200 }));
     const result = await exchangeGoogleAuthorizationCode(config, "one-time-code", fetcher);
     expect(result.refresh_token).toBe("refresh");
-    expect(String(fetcher.mock.calls[0][1]?.body)).toContain(config.redirectUri);
+    expect(new URLSearchParams(String(fetcher.mock.calls[0][1]?.body)).get("redirect_uri")).toBe(config.redirectUri);
   });
   it("refreshes an access token through Google OAuth", async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ access_token: "new-access", expires_in: 3600, token_type: "Bearer" }), { status: 200 }));
