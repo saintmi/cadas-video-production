@@ -36,13 +36,13 @@ jobs:
         run: npm run worker:build
       - name: Local YouTube thumbnail and metadata package
         run: |
-          npm run youtube:build -- examples/youtube-g07-m04.json /tmp/cadas-youtube-package
-          node -e "const p=require('/tmp/cadas-youtube-package/youtube-package-report.json'); if(p.status!=='prepared_not_published'||p.thumbnail.width!==1280||p.thumbnail.height!==720) process.exit(1)"
+          npm run youtube:build -- examples/youtube-g07-m04.json
+          node -e "const p=require('production/chapters/mathematics/smp/g07-m04/outputs/youtube-package/youtube-package-report.json'); if(p.status!=='prepared_not_published'||p.chapterCode!=='G07-M04'||p.thumbnail.width!==1280||p.thumbnail.height!==720) process.exit(1)"
       - name: Retain generated YouTube sample package
         uses: actions/upload-artifact@v4
         with:
           name: cadas-youtube-sample-${{ github.sha }}
-          path: /tmp/cadas-youtube-package/
+          path: production/chapters/mathematics/smp/g07-m04/outputs/youtube-package/
           if-no-files-found: error
           retention-days: 14
       - name: Student HTML player compilation
