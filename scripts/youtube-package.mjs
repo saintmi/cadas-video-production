@@ -1,0 +1,77 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const [inputArgument, outputArgument] = process.argv.slice(2);
+if (!inputArgument || !outputArgument) {
+  process.stderr.write("Usage: npm run youtube:build -- <input.json> <output-directory>\n");
+  process.exit(2);
+}
+const inputPath = path.resolve(inputArgument);
+const outputDir = path.resolve(outputArgument);
+const input = JSON.parse(await readFile(inputPath, "utf8"));
+const presets = {
+  "math-chalkboard": { bg: "#101b2a", panel: "#1b2b40", accent: "#f2c94c", text: "#f7f4e9", label: "MATEMATIKA" },
+  "concept-spotlight": { bg: "#101f35", panel: "#173b53", accent: "#62d5c3", text: "#f4f7fb", label: "KONSEP INTI" },
+  "practice-challenge": { bg: "#251a36", panel: "#402650", accent: "#ffba69", text: "#fff5e9", label: "LATIHAN SOAL" },
+  "general-learning": { bg: "#13263b", panel: "#1e4052", accent: "#8ac6ff", text: "#f7fbff", label: "CADAS BELAJAR" }
+};
+const themeId = input.theme ?? "math-chalkboard";
+const theme = presets[themeId];
+if (!theme) throw new Error("Unknown theme preset: " + themeId);
+const clean = (value) => String(value ?? "").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+const escapeXml = (value) => clean(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+const title = clean(input.title);
+const subject = clean(input.subject).toUpperCase();
+const grade = clean(input.grade).toUpperCase();
+if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.length > 80 || grade.length > 80) throw new Error("Title, subject or grade is outside its accepted length.");
+await mkdir(outputDir,{recursive:true});
+const titleFontSize = title.length > 46 ? 43 : title.length > 32 ? 52 : 66;
+const chapterData = [...(input.chapters ?? [])].sort((a,b)=>a.seconds-b.seconds);
+const svg = `<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${theme.bg}"/><stop offset="1" stop-color="#07111f"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern></defs>
+<rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+<path d="M0 530 Q320 455 610 555 T1280 500 V720 H0Z" fill="${theme.panel}" opacity=".42"/>
+<rect x="72" y="64" width="1136" height="592" rx="34" fill="${theme.panel}" opacity=".34" stroke="#ffffff" stroke-opacity=".2"/>
+<rect x="106" y="102" width="310" height="50" rx="25" fill="${theme.accent}"/>
+<text x="261" y="135" font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#101827">${escapeXml(theme.label)}</text>
+<text x="106" y="230" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="${theme.text}" opacity=".85">${escapeXml(subject)} · ${escapeXml(grade)}</text>
+<text x="106" y="345" font-family="Arial,sans-serif" font-weight="800" font-size="${titleFontSize}" fill="${theme.text}"><tspan x="106" dy="0">${escapeXml(title.slice(0,47))}</tspan>${title.length>47 ? `<tspan x="106" dy="66">${escapeXml(title.slice(47,94))}</tspan>` : ""}</text>
+<rect x="106" y="568" width="380" height="5" rx="2" fill="${theme.accent}"/>
+<text x="106" y="620" font-family="Arial,sans-serif" font-size="23" letter-spacing="4" fill="${theme.text}" opacity=".86">BELAJAR CERDAS · BERSAMA CADAS</text></svg>`;
+const logoPath = path.join(root,"assets/branding/cadas-logo.png");
+const logo = await sharp(logoPath).resize({width:180,height:180,fit:"inside"}).png().toBuffer();
+const thumbnailBuffer = await sharp(Buffer.from(svg)).composite([{input:logo,left:1010,top:100}]).png().toBuffer();
+const thumbnailPath = path.join(outputDir,"youtube-thumbnail.png");
+await writeFile(thumbnailPath,thumbnailBuffer);
+const cleanTitle = clean(input.title);
+const tagSlug = (value) => clean(value).replace(/[^\p{L}\p{N}]+/gu,"");
+const timecode = (seconds) => {
+  const value=Math.max(0,Math.floor(seconds)), h=Math.floor(value/3600), m=Math.floor(value%3600/60), s=value%60;
+  return h ? [h,m,s].map(part=>String(part).padStart(2,"0")).join(":") : [m,s].map(part=>String(part).padStart(2,"0")).join(":");
+};
+const tags=[...new Set(["CADAS","belajar "+clean(input.subject),clean(input.subject),clean(input.grade),clean(input.series ?? "CADAS Belajar"),cleanTitle,...(input.keywords ?? []).map(clean),"video pembelajaran","pendidikan Indonesia"].filter(Boolean))].slice(0,30);
+const hashtags=[...new Set(["#CADAS","#Pendidikan","#"+tagSlug(input.subject),...(input.keywords ?? []).slice(0,5).map(item=>"#"+tagSlug(item))])].filter(item=>item!=="#").slice(0,10);
+const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembelajaran:\n"+input.learningObjectives.map(item=>"• "+clean(item)).join("\n") : "";
+const chapterText=chapterData.length ? "\n\n"+chapterData.map(item=>timecode(item.seconds)+" "+clean(item.title)).join("\n") : "";
+const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
+const description=[cleanTitle,"",String(input.videoDescription ?? "").trim(),objectiveText,chapterText,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
+const metadata={
+  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+" | CADAS").slice(0,100),
+  description,tags,hashtags,categoryId:"27",language:"id",
+  playlistTitle:clean(input.series ?? "CADAS Belajar"),
+  chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
+};
+const sha256=createHash("sha256").update(thumbnailBuffer).digest("hex");
+await writeFile(path.join(outputDir,"youtube-metadata.json"),JSON.stringify(metadata,null,2)+"\n");
+await writeFile(path.join(outputDir,"youtube-title.txt"),metadata.title+"\n");
+await writeFile(path.join(outputDir,"youtube-description.txt"),metadata.description+"\n");
+await writeFile(path.join(outputDir,"youtube-tags.csv"),"tag\n"+tags.map(tag=>'"'+tag.replace(/"/g,'""')+'"').join("\n")+"\n");
+await writeFile(path.join(outputDir,"youtube-package-report.json"),JSON.stringify({
+ status:"prepared_not_published",theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
+ metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv"]
+},null,2)+"\n");
+process.stdout.write(JSON.stringify({outputDir,thumbnailPath,sha256,title:metadata.title,tagCount:tags.length,chapters:metadata.chapters.length})+"\n");
