@@ -7,6 +7,7 @@ CADAS Video produces a local upload-ready publishing pack alongside each reviewe
 - `youtube-metadata.json`: title, description, tags, hashtags, category, language, suggested playlist and chapter timestamps.
 - `youtube-title.txt`, `youtube-description.txt`, `youtube-tags.csv`: copy/paste/import helpers.
 - `youtube-package-report.json`: dimensions, MIME type, thumbnail SHA-256, theme and explicit `prepared_not_published` state.
+- `youtube-upload-checklist.json`: operator decisions for audience/Made for Kids, visibility, altered/synthetic content, paid promotion, license, captions, playlist and human review.
 
 ## Visual themes
 - `math-chalkboard`: dark chalkboard, subtle grid, warm yellow emphasis; mathematics.
@@ -26,6 +27,7 @@ Theme changes visual art direction, not content truth. The official logo is bund
 - No keyword stuffing, misleading claims, irrelevant tags or guaranteed-score promises.
 - The operator must proofread title, description, spelling, thumbnail readability, logo placement, content accuracy and rights before uploading.
 - Playlist title is a suggestion; it does not create a YouTube playlist.
+- Audience classification is left blank for an explicit operator decision; the school grade alone is not used to decide Made for Kids. Visibility defaults to private until reviewed. Altered/synthetic-content disclosure, paid promotion and license also require operator decisions.
 
 ## Usage
 `npm run youtube:build -- <input.json> <output-directory>`
