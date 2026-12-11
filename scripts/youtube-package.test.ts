@@ -90,6 +90,32 @@ describe("YouTube publishing CLI artifacts", () => {
     }
   );
 
+  it("rejects malformed public metadata and invalid chapter timestamps", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-invalid-input-"));
+    const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+    input.sourceVideo = "javascript:alert(1)";
+    const inputPath = path.join(output, "input.json");
+    await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath, path.join(output, "package")], {
+      cwd: root, encoding: "utf8"
+    });
+    expect(run.status).not.toBe(0);
+    expect(run.stderr).toContain("sourceVideo must use HTTP(S)");
+  });
+
+  it("rejects chapter entries with invalid seconds or missing titles", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-invalid-chapters-"));
+    const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+    input.chapters = [{ seconds: -1, title: "Invalid" }];
+    const inputPath = path.join(output, "input.json");
+    await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath, path.join(output, "package")], {
+      cwd: root, encoding: "utf8"
+    });
+    expect(run.status).not.toBe(0);
+    expect(run.stderr).toContain("Each chapter needs");
+  });
+
   it("rejects an unknown theme instead of silently falling back", async () => {
     output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-invalid-"));
     const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
