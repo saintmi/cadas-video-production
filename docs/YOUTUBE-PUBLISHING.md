@@ -30,9 +30,9 @@ Theme changes visual art direction, not content truth. The official logo is bund
 - Audience classification is left blank for an explicit operator decision; the school grade alone is not used to decide Made for Kids. Visibility defaults to private until reviewed. Altered/synthetic-content disclosure, paid promotion and license also require operator decisions.
 
 ## Usage
-`npm run youtube:build -- <input.json> <output-directory>`
+`npm run youtube:build -- <input.json> [output-directory]`
 
-An example input is provided in `examples/youtube-g07-m04.json`. The renderer uses Sharp and the locally bundled CADAS logo, and can run without internet access. CI also retains the generated sample package as a downloadable workflow artifact for 14 days, including the thumbnail PNG and upload checklist.
+An example input is provided in `examples/youtube-g07-m04.json`. When `chapterCode` is registered and no output directory is passed, the package is written to that chapter dossier under `production/chapters/.../outputs/`. The package contains an input snapshot, source provenance and reusable theme reference. The renderer uses Sharp and the locally bundled CADAS logo, and can run without internet access. CI retains the chapter-scoped generated package as a downloadable workflow artifact for 14 days.
 
 ## Explicit boundary
 This step does not upload or publish to YouTube, schedule videos, create playlists, upload captions or set monetization. Those actions require YouTube OAuth consent, a selected channel, quota handling and explicit operator action.
@@ -45,6 +45,18 @@ For a curriculum chapter with a registered theme, add `chapterCode` to the input
 - `lesson-storyboard.json` — six-beat engagement arc (hook, discover, explain, guided mission, challenge, reflect) plus the session arc;
 - thematic YouTube title and description with the academic topic still explicit.
 
-The G07-M04 pilot uses **Laboratorium Kode Aljabar** as the story title and **Bentuk Aljabar dan Persamaan Linear** as the academic subtitle. The story attracts attention, but the student must still learn the actual mathematical concept. The generator requires explicit learning objectives and keeps the existing operator review and academic approval gates.
+G07-M04 has the canonical academic title **Bentuk Aljabar dan Persamaan Linear**. **Laboratorium Kode Aljabar** is a proposed story wrapper, not yet curriculum/editorial approved. Its reusable theme reference is `mission-lab-investigation`. The story attracts attention, but the student must still learn the actual mathematical concept. The generator requires explicit learning objectives and keeps the existing operator review and academic approval gates.
 
 Current registry coverage is an initial pilot, not yet the complete class 4–9 thematic curriculum. Add chapter entries only from an approved curriculum theme source; do not invent a title or silently substitute a generic theme for an unknown chapter code.
+
+
+## Chapter-scoped storage and provenance
+
+Each chapter has its own permanent folder under `production/chapters/`. Do not use a shared temporary output folder for official chapter deliverables. Registered chapter runs automatically route their output to the chapter dossier and record:
+- canonical chapter code/title and proposed/approved theme status;
+- pinned curriculum repository ref and source paths;
+- reusable cross-subject theme ID and a copy of the exact theme reference used;
+- input JSON snapshot and generated creative brief/storyboard;
+- thumbnail, metadata, tags, upload checklist and package report.
+
+Use a new artifact/version folder for new video/HTML iterations. Keep prior approved/released artifacts immutable. The GitHub Actions artifact is a convenient retained copy; for durable repository history, reviewed chapter outputs must be committed to their dossier. A CI pass is not academic approval.
