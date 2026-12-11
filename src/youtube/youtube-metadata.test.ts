@@ -30,7 +30,7 @@ describe("YouTube metadata", () => {
     expect(() => buildYouTubeMetadata({ ...sample, subject: "M".repeat(81) })).toThrow();
   });
   it("caps public description and tag list", () => {
-    const result = buildYouTubeMetadata({ ...sample, videoDescription: "Belajar. ".repeat(4000) });
+    const result = buildYouTubeMetadata({ ...sample, videoDescription: "Belajar. ".repeat(600) });
     expect(result.title.length).toBeLessThanOrEqual(100);
     expect(result.description.length).toBeLessThanOrEqual(5000);
     expect(result.tags.length).toBeLessThanOrEqual(30);
