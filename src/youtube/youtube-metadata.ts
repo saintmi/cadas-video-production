@@ -5,7 +5,7 @@ export const youtubeThemeIds = ["math-chalkboard", "concept-spotlight", "practic
 export const youtubeMetadataSchema = z.object({
   title: z.string().trim().min(1).max(100),
   description: z.string().max(5000),
-  tags: z.array(z.string().trim().min(1).max(30)).max(30),
+  tags: z.array(z.string().trim().min(1).max(100)).max(30),
   hashtags: z.array(z.string().regex(/^#[\p{L}\p{N}_]+$/u)).max(15),
   categoryId: z.string().regex(/^\d{1,3}$/),
   language: z.string().default("id"),
