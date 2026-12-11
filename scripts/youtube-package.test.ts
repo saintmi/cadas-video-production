@@ -14,6 +14,8 @@ describe("YouTube publishing CLI artifacts", () => {
   afterEach(async () => {
     if (output) await rm(output, { recursive: true, force: true });
     output = "";
+    if (autoOutput) await rm(autoOutput, { recursive: true, force: true });
+    autoOutput = "";
   });
 
   it("creates branded 1280x720 PNG and complete metadata package offline", async () => {
