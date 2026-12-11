@@ -3,12 +3,12 @@
 **Last reviewed:** 2026-12-11  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest verified commit:** `3b01850ae91ce53951a8c02a7a9b824651452ed4`  
-**Latest CI:** [#147 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48659370760)
+**Latest verified commit:** `d45e6910930ab2bd1e2d37f7a87d8ec383825721`  
+**Latest CI:** [#148 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48659712135)
 
 ## Verified release foundation
 
-CI #147 completed all five jobs successfully:
+CI #148 completed all five jobs successfully:
 
 1. `verify`: npm install, blocking high/critical audit, TypeScript typecheck, unit/contract tests, lint, production build, renderer build, student player build, and API build.
 2. `api-container-smoke`: standalone control-plane API container builds.
@@ -16,7 +16,7 @@ CI #147 completed all five jobs successfully:
 4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
 5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
 
-The repository still has exactly one branch: `main`.
+The repository still has exactly one branch: `main`. The latest commit and workflow run above were independently re-queried from GitHub before this register was updated.
 
 ## Current blocker register
 
