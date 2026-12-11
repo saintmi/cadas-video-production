@@ -122,22 +122,30 @@ Operator-owned actions only when technically necessary: granting/approving exter
 This file must be updated as each phase becomes evidenced by merged code/tests and actual artifacts. Use `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED_EXTERNAL_ACCESS`, `IMPLEMENTED_UNVERIFIED`, and `VERIFIED`; do not use ambiguous "done".
 
 
-## Current execution ledger (2026-12-10)
+## Current execution ledger (reconciled 2026-12-11; latest CI #148)
 
 | Area | Status | Evidence / next action |
 |---|---|---|
-| P0 product contract and documentation | VERIFIED | Product reference, architecture, quality gates, delivery plan, blocker register committed |
-| P0 React application shell | IMPLEMENTED_UNVERIFIED | Dashboard and editable manifest backtest screen; requires browser test and persistence |
-| P0 manifest schema and deterministic validator | IMPLEMENTED_UNVERIFIED | Scene timing, page references, WAV duration/transcript coverage, Canva OCR evidence checks, checkpoint answer leakage; latest CI required |
-| P0 CI | VERIFIED for commit 6df8cab | Install, typecheck, tests, build passed; newer commits must pass again |
-| P1 relational schema | IMPLEMENTED_UNVERIFIED | `db/migrations/0001_initial_schema.sql`; not applied to any database |
-| P1 API/auth/persistence | NOT_STARTED | B-01 |
-| P2 Canva/CADAS Audio adapters | NOT_STARTED | B-02/B-03 |
-| P2 semantic/visual academic backtest | IN_PROGRESS | Evidence-based rule hooks exist; page export/OCR, math semantic verification, and reviewer workflow remain |
-| P3 preview/full renderer | IN_PROGRESS | FFmpeg image+narration worker and Docker smoke workflow committed; durable queue, subtitle composition, object storage, and actual asset integration remain |
-| P4 post-render audit/approval | IN_PROGRESS | MP4 audit rules and fixtures committed; automatic FFprobe/decode/frame/audio extraction and approval API remain |
-| P5 CADAS HTML integration | NOT_STARTED | B-10 |
-| P6 batch operations | NOT_STARTED | B-11 |
+| P0 product contract, architecture and documentation | VERIFIED | Product reference, architecture, quality gates, delivery plan and blocker register committed. |
+| P0 application shell and build pipeline | VERIFIED for CI scope | React/Vite production build, strict typecheck and lint pass in CI #148; this does not imply a production deployment. |
+| P0 manifest schema and deterministic validator | VERIFIED for automated contract scope | Manifest schema and validator are included in the CI typecheck/test/build path. Real pilot evidence still requires source assets and human academic review. |
+| P0 CI | VERIFIED | CI #148 on `d45e6910930ab2bd1e2d37f7a87d8ec383825721`; all five jobs passed. |
+| P1 database schema, migrations and RLS | VERIFIED on disposable PostgreSQL only | Migrations 0001–0007 apply and replay in CI; signed identity context, project isolation, membership policies and queue lifecycle tests pass. No persistent DB has been migrated. |
+| P1 API/authentication/RBAC and immutable manifests | VERIFIED on disposable PostgreSQL only | OIDC/JWKS validation, signed DB context, project/video/manifest/validation/render/approval/release routes, provisioning and membership operations are covered by API integration tests. Real issuer and persistent DB are not configured. |
+| P1 private object storage and asset lifecycle | NOT_STARTED | B-07. Implement S3-compatible private immutable object storage, upload intents, checksum verification and signed retrieval before claiming asset lifecycle complete. |
+| P2 Canva adapter | IMPLEMENTED_UNVERIFIED | Design/page metadata and thumbnails are available; export/download, ingestion, OCR and immutable asset registration remain B-02. |
+| P2 CADAS Audio adapter | IMPLEMENTED_UNVERIFIED | Audio metadata/inspection foundation exists; live Charon generation, authenticated retrieval, retry and real asset registration remain B-03. |
+| P2 academic/source and visual evidence | IN_PROGRESS | Manifest checks and approval contracts exist; real source mapping, OCR/math/layout inspection and scene-by-scene review remain B-04/B-05. |
+| P3 FFmpeg renderer and technical audit | VERIFIED for synthetic CI fixture | Non-root container renders a synthetic MP4; FFprobe/full decode, black-frame/audio metrics and symlink escape tests pass. Not evidence of lesson quality. |
+| P3 durable outbox publisher and queue consumer | IMPLEMENTED_UNVERIFIED | SQL claim/heartbeat/retry/finish and transactional outbox enqueue are tested; long-running publisher/consumer and storage-backed asset retrieval remain B-06. |
+| P4 artifact-bound approval and release API | VERIFIED on disposable PostgreSQL only | Approval/release API and DB integrity gates are tested; reviewer-facing UI and real authenticated human review remain B-09. |
+| P5 standalone HTML Player | VERIFIED for standalone browser contract | MP4/WebM package builder and Chromium checkpoint, response capture, local progress, parent messaging and active-learner reset tests pass. |
+| P5 release publication and LMS progress sync | NOT_STARTED | B-10. Release API/storage pipeline does not yet publish the package or persist student progress to CADAS LMS. |
+| P6 batch operations and production operations | NOT_STARTED | B-11. Dead-letter UI, fleet metrics, alerts, fault injection, batch controls, retention and recovery remain. |
+| Finalization: two G07-M04 pilot videos | BLOCKED_EXTERNAL_ACCESS | B-02/B-03/B-04/B-05/B-07/B-08. Real Canva exports, Charon narration, final MP4s, independent academic/production approvals and release packages are not yet present. |
+| Production provisioning/deployment | BLOCKED_EXTERNAL_ACCESS | B-01/B-12. No dedicated persistent DB, OIDC secrets, private storage or production worker has been provisioned; no production deployment was performed. |
+
+**Evidence boundary:** CI #148 is a repository/contract verification result. It does not verify live OIDC, Canva export, Charon TTS, persistent storage, production DB migration, or the two real pilot videos.
 
 ## Revised execution order (parallel workstreams)
 
