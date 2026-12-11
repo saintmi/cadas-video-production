@@ -51,9 +51,11 @@ describe("YouTube publishing CLI artifacts", () => {
     };
     expect(metadata.title).toContain("Laboratorium Kode Aljabar");
     expect(metadata.description).toContain("Misi cerita:");
-    expect(metadata.description).toContain("Bentuk Aljabar dan Persamaan Linear");\n    const creativeBrief = JSON.parse(await readFile(path.join(output, "creative-brief.json"), "utf8")) as { thematicTitle: string; engagementArc: { stage: string }[] };
+    expect(metadata.description).toContain("Bentuk Aljabar dan Persamaan Linear");
+    const creativeBrief = JSON.parse(await readFile(path.join(output, "creative-brief.json"), "utf8")) as { thematicTitle: string; engagementArc: { stage: string }[] };
     expect(creativeBrief.thematicTitle).toBe("Laboratorium Kode Aljabar");
-    expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");\n    const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };
+    expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");
+    const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };
     expect(storyboard.sessionArc.O1).toContain("ajarkan");
     expect(storyboard.sessionArc.O2).toContain("hint");
     expect(storyboard.sessionArc.O3).toContain("tantangan");
