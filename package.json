@@ -17,7 +17,8 @@
     "player:build": "tsc -p tsconfig.player.json",
     "player:browser-smoke": "node scripts/player-browser-smoke.mjs",
     "youtube:build": "node scripts/youtube-package.mjs",
-    "chapter:youtube": "node scripts/youtube-package.mjs"
+    "chapter:youtube": "node scripts/youtube-package.mjs",
+    "chapters:validate": "node scripts/validate-chapter-dossiers.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
