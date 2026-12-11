@@ -6,6 +6,7 @@ import sharp from "sharp";
 import { buildLessonExperience } from "../src/creative/lesson-experience.mjs";
 import { thematicChapterCatalog } from "../src/creative/thematic-chapters.mjs";
 import { resolveChapterOutputPath } from "../src/creative/chapter-storage.mjs";
+import { reusableThemeLibrary } from "../src/creative/theme-library.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [inputArgument, outputArgument] = process.argv.slice(2);
@@ -55,6 +56,8 @@ const chapterBrief = input.creativeBrief ?? registeredChapter;
 const outputDir = outputArgument ? path.resolve(outputArgument) : registeredChapter ? resolveChapterOutputPath(root, { code: registeredChapter.chapterCode, directory: registeredChapter.directory }, input.outputArtifactId ?? "youtube-package") : null;
 if (!outputDir) throw new Error("An output directory is required when no registered chapterCode is provided.");
 const experience = chapterBrief ? buildLessonExperience({ ...chapterBrief, learningObjectives: input.learningObjectives }) : null;
+const themeReference = registeredChapter?.reusableThemeId ? reusableThemeLibrary[registeredChapter.reusableThemeId] : null;
+if (registeredChapter?.reusableThemeId && !themeReference) throw new Error("Unknown reusableThemeId in chapter registry.");
 const themeId = input.theme ?? chapterBrief?.visualPreset ?? "math-chalkboard";
 const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
@@ -216,6 +219,6 @@ await writeFile(path.join(outputDir,"youtube-package-report.json"),JSON.stringif
  reusableThemeId: registeredChapter?.reusableThemeId ?? null,
  sourceOfTruth: registeredChapter?.sourceOfTruth ?? null,
  theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
- metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json","input-snapshot.json",...(registeredChapter?["chapter-provenance.json"]:[]),...(experience?["creative-brief.json","lesson-storyboard.json"]:[])]
+ metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json","input-snapshot.json",...(themeReference?["theme-reference.json"]:[]),...(registeredChapter?["chapter-provenance.json"]:[]),...(experience?["creative-brief.json","lesson-storyboard.json"]:[])]
 },null,2)+"\n");
 process.stdout.write(JSON.stringify({outputDir,thumbnailPath,sha256,title:metadata.title,tagCount:tags.length,chapters:metadata.chapters.length})+"\n");
