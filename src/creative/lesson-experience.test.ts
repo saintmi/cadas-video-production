@@ -13,6 +13,8 @@ describe("thematic lesson experience", () => {
       ]
     });
     expect(result.thematicTitle).toBe("Laboratorium Kode Aljabar");
+    expect(result.reusableThemeId).toBe("mission-lab-investigation");
+    expect(result.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(result.academicSubtitle).toBe("Bentuk Aljabar dan Persamaan Linear");
     expect(result.engagementArc.map((item) => item.stage)).toEqual([
       "HOOK", "DISCOVER", "EXPLAIN", "GUIDED_MISSION", "CHALLENGE", "REFLECT"
