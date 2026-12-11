@@ -3,8 +3,9 @@
 **Last reviewed:** 2026-12-11  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest verified commit:** `91d6085cf48ece03be322257bbaa4dd8cc08d42a`  
-**Latest CI:** [#206 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687710302)
+**Latest baseline verified commit:** `80cfe2e53aae91dcc24e107c6ecc3f104ac427ee`  
+**Latest baseline CI:** [#207 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687900246)  
+**Current thematic-generator work:** in progress on main; CI validation pending for the current commit.
 
 ## Verified release foundation
 
@@ -16,7 +17,7 @@ CI #206 completed all five jobs successfully:
 4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
 5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
 
-The repository still has exactly one branch: `main`. CI #206 verifies YouTube input validation, metadata limits, real 1280×720 Sharp thumbnail generation, and the workflow artifact step; the remaining four jobs also passed. The generated sample artifact from CI #204 was downloaded and visually inspected.
+The repository still has exactly one branch: main. Baseline CI #207 verifies the pre-existing control-plane, renderer, player, and YouTube package contracts. The generated sample artifact from CI #204 was downloaded and visually inspected. New thematic experience and manifest support are not marked verified until the latest CI completes.
 
 ## Current blocker register
 
@@ -50,3 +51,17 @@ The repository still has exactly one branch: `main`. CI #206 verifies YouTube in
 ## Exit criteria
 
 A blocker closes only when implementation, regression tests, CI for the exact commit, and required real-service evidence all exist. Provider credentials/provisioning are dependencies only for their respective E2E steps; repository implementation should continue independently.
+
+
+## Thematic learning experience handoff (current implementation; CI pending)
+
+The approved curriculum theme for G07-M04 is **Laboratorium Kode Aljabar** with the academic subtitle **Bentuk Aljabar dan Persamaan Linear**. CADAS Video now has:
+- a typed thematic chapter catalog entry for the pilot;
+- a validated creative brief with story premise, student role, world, hook question, visual motifs, and learning objectives;
+- a six-stage engagement arc (HOOK, DISCOVER, EXPLAIN, GUIDED_MISSION, CHALLENGE, REFLECT);
+- explicit O1/O2/O3/Teacher Clinic intent;
+- creative-brief.json and lesson-storyboard.json outputs in the publishing package;
+- a thematic YouTube title/description and an adventure visual preset;
+- optional lessonExperience in the production manifest and storyBeat on each scene.
+
+This is an initial G07-M04 integration, not yet the complete class 4–9 theme catalog. It does not claim live Canva illustration generation or final lesson-video E2E. Mathematical examples, answer keys, and diagrams remain subject to source-linked academic validation and human approval.
