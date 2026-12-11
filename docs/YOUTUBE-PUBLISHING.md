@@ -36,3 +36,15 @@ An example input is provided in `examples/youtube-g07-m04.json`. The renderer us
 
 ## Explicit boundary
 This step does not upload or publish to YouTube, schedule videos, create playlists, upload captions or set monetization. Those actions require YouTube OAuth consent, a selected channel, quota handling and explicit operator action.
+
+
+## Thematic lesson experience
+
+For a curriculum chapter with a registered theme, add `chapterCode` to the input. The generator resolves the chapter's thematic title, academic subtitle, story premise, learner role, visual motifs, and O1/O2/O3/Teacher Clinic arc. It then emits:
+- `creative-brief.json` — learner-facing creative and instructional contract;
+- `lesson-storyboard.json` — six-beat engagement arc (hook, discover, explain, guided mission, challenge, reflect) plus the session arc;
+- thematic YouTube title and description with the academic topic still explicit.
+
+The G07-M04 pilot uses **Laboratorium Kode Aljabar** as the story title and **Bentuk Aljabar dan Persamaan Linear** as the academic subtitle. The story attracts attention, but the student must still learn the actual mathematical concept. The generator requires explicit learning objectives and keeps the existing operator review and academic approval gates.
+
+Current registry coverage is an initial pilot, not yet the complete class 4–9 thematic curriculum. Add chapter entries only from an approved curriculum theme source; do not invent a title or silently substitute a generic theme for an unknown chapter code.
