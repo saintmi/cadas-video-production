@@ -24,3 +24,8 @@ Record chapter code, artifact ID/version, academic source commit/paths, generato
 ## Status vocabulary
 
 `draft`, `in_review`, `approved`, `released`, `superseded`, `needs_revalidation`. Only a human academic/production approval can move a lesson artifact to approved/released.
+
+
+## New chapter setup
+
+Start from [the chapter dossier template](_template/README.md). Do not add a chapter to the generator registry until its canonical source and dossier exist.
