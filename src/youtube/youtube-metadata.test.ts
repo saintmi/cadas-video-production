@@ -35,4 +35,26 @@ describe("YouTube metadata", () => {
     expect(result.description.length).toBeLessThanOrEqual(5000);
     expect(result.tags.length).toBeLessThanOrEqual(30);
   });
+  it("keeps YouTube tags inside the 500-character weighted budget", () => {
+    const result = buildYouTubeMetadata({
+      ...sample,
+      keywords: Array.from({ length: 20 }, (_, index) => "kata kunci pendidikan " + index)
+    });
+    const weightedLength = result.tags.reduce((total, tag) => total + tag.length + (tag.includes(" ") ? 2 : 0), 0) + Math.max(0, result.tags.length - 1);
+    expect(weightedLength).toBeLessThanOrEqual(500);
+    expect(result.tags.every((tag) => tag.length <= 100)).toBe(true);
+  });
+  it("removes invalid angle brackets from public metadata without corrupting line breaks", () => {
+    const result = buildYouTubeMetadata({
+      ...sample,
+      title: "Bentuk <Aljabar>",
+      videoDescription: "Pelajari <variabel> dan koefisien.\\nContoh kedua ada di bawah."
+    });
+    expect(result.title).not.toMatch(/[<>]/);
+    expect(result.description).not.toMatch(/[<>]/);
+    expect(result.description).toContain("Contoh kedua");
+  });
+  it("rejects manual chapters that do not satisfy YouTube chapter requirements", () => {
+    expect(() => buildYouTubeMetadata({ ...sample, chapters: [{ seconds: 10, title: "Awal" }, { seconds: 30, title: "Lanjut" }] })).toThrow();
+  });
 });
