@@ -3,6 +3,7 @@ import { z } from "zod";
 export const sceneSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
+  storyBeat: z.enum(["HOOK", "DISCOVER", "EXPLAIN", "GUIDED_MISSION", "CHALLENGE", "REFLECT"]).optional(),
   learningObjective: z.string().min(1),
   startMs: z.number().int().nonnegative(),
   endMs: z.number().int().positive(),
@@ -72,6 +73,7 @@ export const productionManifestSchema = z.object({
   projectId: z.string().min(1),
   videoId: z.string().min(1),
   title: z.string().min(1),
+  lessonExperience: lessonExperienceSchema.optional(),
   learnerLevel: z.string().min(1),
   aspectRatio: z.enum(["16:9", "9:16", "1:1"]),
   width: z.number().int().positive(),
