@@ -14,6 +14,11 @@ export const youtubeMetadataSchema = z.object({
     time: z.string().regex(/^\d{2}:\d{2}(?::\d{2})?$/),
     title: z.string().min(1).max(120)
   })).default([])
+}).superRefine((value, context) => {
+  const totalCharacters = value.tags.reduce((total, tag) => total + tag.length + (tag.includes(" ") ? 2 : 0), 0) + Math.max(0, value.tags.length - 1);
+  if (totalCharacters > 500) {
+    context.addIssue({ code: "custom", path: ["tags"], message: "YouTube tags must fit within 500 characters including separators and quoted multi-word tags." });
+  }
 });
 export type YouTubeMetadata = z.infer<typeof youtubeMetadataSchema>;
 
@@ -58,8 +63,28 @@ export type YouTubePackageInput = z.infer<typeof youtubePackageInputSchema>;
 export function normalizeYouTubeText(value: string): string {
   return value.normalize("NFKC").split("").map((character) => {
     const code = character.codePointAt(0) ?? 0;
-    return code <= 0x1f || code === 0x7f ? " " : character;
-  }).join("").replace(/\\s+/g, " ").trim();
+    return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
+  }).join("").replace(/\s+/g, " ").trim();
+}
+function normalizeYouTubeDescription(value: string): string {
+  return value.normalize("NFKC").split("").map((character) => {
+    const code = character.codePointAt(0) ?? 0;
+    if (character === "\n" || character === "\r" || character === "\t") return character;
+    return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
+  }).join("").replaceAll("\r\n", "\n").replaceAll("\r", "\n");
+}
+function buildYouTubeTags(values: string[]): string[] {
+  const candidates = unique(values.map(normalizeYouTubeText)).filter((tag) => tag.length <= 100);
+  const tags: string[] = [];
+  let total = 0;
+  for (const tag of candidates) {
+    const next = total + (tags.length ? 1 : 0) + tag.length + (tag.includes(" ") ? 2 : 0);
+    if (next > 500) continue;
+    tags.push(tag);
+    total = next;
+    if (tags.length === 30) break;
+  }
+  return tags;
 }
 function slug(value: string): string {
   return normalizeYouTubeText(value).replace(/[^\p{L}\p{N}]+/gu, "");
@@ -97,12 +122,12 @@ export function buildYouTubeMetadata(inputValue: unknown): YouTubeMetadata {
     ...input.keywords.slice(0, 5).map((keyword) => "#" + slug(keyword))
   ]).filter((tag) => tag !== "#").slice(0, 10);
   const description = [
-    cleanTitle, "", input.videoDescription.trim(), objectives, chapterText, source, website, "", hashtags.join(" ")
+    cleanTitle, "", normalizeYouTubeDescription(input.videoDescription.trim()), objectives, chapterText, source, website, "", hashtags.join(" ")
   ].join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 5000);
-  const tags = unique([
+  const tags = buildYouTubeTags([
     "CADAS", "belajar " + input.subject, input.subject, input.grade, input.series, cleanTitle,
     ...input.keywords, "video pembelajaran", "pendidikan Indonesia"
-  ].map(normalizeYouTubeText)).slice(0, 30);
+  ]);
   return youtubeMetadataSchema.parse({
     title, description, tags, hashtags, categoryId: "27", language: "id",
     playlistTitle: input.series,
