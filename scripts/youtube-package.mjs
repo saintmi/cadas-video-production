@@ -99,7 +99,7 @@ for(const tag of tagCandidates){
 const hashtags=[...new Set(["#CADAS","#Pendidikan","#"+tagSlug(input.subject),...(input.keywords ?? []).slice(0,5).map(item=>"#"+tagSlug(item))])].filter(item=>item!=="#").slice(0,10);
 const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembelajaran:\n"+input.learningObjectives.map(item=>"• "+clean(item)).join("\n") : "";
 const chapterText=chapterData.length ? "\n\n"+chapterData.map(item=>timecode(item.seconds)+" "+clean(item.title)).join("\n") : "";
-const source=input.sourceVideo ? "\\n\\nVideo pembelajaran: "+clean(input.sourceVideo) : "";
+const source=input.sourceVideo ? "\n\nVideo pembelajaran: "+clean(input.sourceVideo) : "";
 const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
 const description=[cleanTitle,"",cleanDescription(input.videoDescription).trim(),objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
 const metadata={
