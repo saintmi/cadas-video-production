@@ -139,6 +139,7 @@ This file must be updated as each phase becomes evidenced by merged code/tests a
 | P3 FFmpeg renderer and technical audit | VERIFIED for synthetic CI fixture | Non-root container renders a synthetic MP4; FFprobe/full decode, black-frame/audio metrics and symlink escape tests pass. Not evidence of lesson quality. |
 | P3 durable outbox publisher and queue consumer | IMPLEMENTED_UNVERIFIED | SQL claim/heartbeat/retry/finish and transactional outbox enqueue are tested; long-running publisher/consumer and storage-backed asset retrieval remain B-06. |
 | P4 artifact-bound approval and release API | VERIFIED on disposable PostgreSQL only | Approval/release API and DB integrity gates are tested; reviewer-facing UI and real authenticated human review remain B-09. |
+| YouTube metadata and thumbnail pack | IMPLEMENTED_UNVERIFIED | `scripts/youtube-package.mjs`, metadata schema/tests and four theme presets added. Official logo bundled locally. Pending CI test and visual review of actual PNG. |
 | P5 standalone HTML Player | VERIFIED for standalone browser contract | MP4/WebM package builder and Chromium checkpoint, response capture, local progress, parent messaging and active-learner reset tests pass. |
 | P5 release publication and LMS progress sync | NOT_STARTED | B-10. Release API/storage pipeline does not yet publish the package or persist student progress to CADAS LMS. |
 | P6 batch operations and production operations | NOT_STARTED | B-11. Dead-letter UI, fleet metrics, alerts, fault injection, batch controls, retention and recovery remain. |
