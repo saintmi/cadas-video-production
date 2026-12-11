@@ -156,3 +156,41 @@ Skor dan event antarjenis paket tidak boleh dicampur seolah berasal dari instrum
 ## 10. Status dan catatan kerja
 
 Dokumen ini adalah satu-satunya raw-material source untuk G07-M04 di repository produksi. Lengkapi bagian PENDING secara bertahap setelah audit terhadap sumber kanonis. Jangan menyalin materi asumtif menjadi status approved. Catat revisi material dan output terdampak di bagian keputusan pada `references.md`.
+
+## 11. Cara Cepat CADAS — analisis wajib dan status metode
+
+**Status saat ini: CANDIDATE_METHODS_NOT_APPROVED.** Sumber akademik G07-M04 secara eksplisit menyatakan bahwa prosedur berikut adalah kandidat efisien, bukan metode resmi yang sudah disahkan. Tidak boleh dipasarkan sebagai shortcut resmi sebelum validasi dan persetujuan.
+
+### Kandidat A — Kelompokkan suku sejenis, lalu operasikan koefisien
+- **Tipe soal:** menyederhanakan ekspresi dengan beberapa suku sejenis.
+- **Langkah siswa:** tandai bagian variabel/pangkat yang identik → kelompokkan suku tersebut → jumlah/kurangi koefisien → pertahankan bagian variabel → tulis konstanta terpisah.
+- **Alasan:** sifat komutatif/asosiatif penjumlahan dan distributif memungkinkan pengelompokan ulang suku sejenis.
+- **Potensi efisiensi:** mengurangi penulisan ulang suku satu per satu dan memudahkan pemeriksaan koefisien.
+- **Uji wajib:** urutan suku acak, beberapa variabel, pangkat berbeda, koefisien nol/satu/negatif, konstanta, dan suku yang tidak sejenis.
+- **Status:** PENDING_VALIDATION_AND_APPROVAL.
+
+### Kandidat B — Distributif sistematis
+- **Tipe soal:** mengembangkan faktor di luar kurung ke setiap suku.
+- **Langkah siswa:** tandai semua suku di dalam kurung → kalikan faktor ke setiap suku satu per satu → pertahankan tanda → gabungkan suku sejenis hanya setelah distribusi lengkap.
+- **Alasan:** sifat distributif perkalian terhadap penjumlahan/pengurangan.
+- **Potensi efisiensi:** urutan kerja konsisten menghindari pengembangan parsial dan kesalahan mengalikan suku pertama saja.
+- **Uji wajib:** faktor positif/negatif, isi kurung dengan tanda campuran, koefisien negatif, konstanta dan beberapa suku.
+- **Status:** PENDING_VALIDATION_AND_APPROVAL.
+
+### Kandidat C — Langkah PLSV ringkas dengan operasi ekuivalen
+- **Tipe soal:** PLSV sesuai cakupan bab.
+- **Langkah siswa:** identifikasi operasi yang melekat pada variabel → lakukan operasi invers yang sama pada kedua ruas → sederhanakan → substitusi ke persamaan awal.
+- **Alasan:** sifat kesetaraan; operasi yang sama pada kedua ruas mempertahankan himpunan solusi.
+- **Potensi efisiensi:** notasi dapat diringkas tanpa menulis transformasi yang tidak perlu, tetapi tidak boleh melompati alasan atau mengajarkan “pindah ruas ganti tanda” tanpa dasar.
+- **Uji wajib:** konstanta dan koefisien positif/negatif, variabel di kedua ruas bila diizinkan sumber, solusi bilangan bulat/non-bulat yang sesuai level, dan verifikasi.
+- **Status:** PENDING_VALIDATION_AND_APPROVAL.
+
+### Perbandingan dan syarat menjadi shortcut siswa
+Setiap kandidat harus dibandingkan dengan prosedur standar pada butir setara. Reviewer perlu mencatat jumlah langkah, waktu pengerjaan beberapa percobaan yang representatif, akurasi, serta apakah siswa tetap mampu menjelaskan alasan utama. Shortcut hanya layak dipilih jika benar pada seluruh domain yang diklaim dan secara nyata lebih efisien untuk siswa kelas 7.
+
+Siswa tetap boleh menggunakan metode lain yang benar. Penilaian akurasi jawaban dipisahkan dari bukti penguasaan metode inti CADAS.
+
+### Rujukan metode
+- `00-KONSEP-AKADEMIK-G07-M04.md`, terutama bagian 3 dan 6, pada source commit yang tercatat di `references.md`.
+- `01-RANCANGAN-VIDEO-DAN-HTML.md`, terutama tujuan video dan rancangan H05.
+- Persetujuan metode: BELUM ADA.

@@ -1,33 +1,35 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "chapterCode": "{{CHAPTER_CODE}}",
   "subject": "{{SUBJECT}}",
   "program": "{{PROGRAM}}",
   "level": "{{LEVEL}}",
-  "grade": 0,
-  "semester": 0,
-  "canonicalTitle": "{{CANONICAL_ACADEMIC_TITLE}}",
-  "thematicTitleProposal": "{{THEMATIC_TITLE_PROPOSAL}}",
+  "grade": "{{GRADE}}",
+  "semester": "{{SEMESTER}}",
+  "canonicalTitle": "{{CANONICAL_TITLE}}",
+  "thematicTitleProposal": "{{THEMATIC_TITLE}}",
   "thematicTitleStatus": "PROPOSED",
-  "reusableThemeId": "{{REUSABLE_THEME_ID}}",
   "productionStatus": "DRAFT",
   "sourceOfTruth": {
     "repository": "{{SOURCE_REPOSITORY}}",
     "ref": "{{SOURCE_COMMIT}}",
-    "paths": ["{{SOURCE_PATH}}"]
+    "paths": [
+      "{{SOURCE_PATH}}"
+    ]
   },
   "scope": {
-    "onlineSessions": 0,
-    "manualSessions": 0,
-    "videos": 0,
-    "htmlUnits": 0,
     "academicFocus": [],
+    "prerequisites": [],
     "exclusions": []
   },
-  "outputs": {
-    "creativeBrief": "outputs/creative-brief.json",
-    "storyboard": "outputs/lesson-storyboard.json",
-    "youtubePackage": "outputs/youtube-package/",
-    "qa": "qa/"
+  "workingDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
+  },
+  "designDecisions": {
+    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
+    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
   }
 }

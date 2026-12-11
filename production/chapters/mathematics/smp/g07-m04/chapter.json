@@ -61,5 +61,10 @@
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
+  },
+  "mathFastMethod": {
+    "required": true,
+    "status": "CANDIDATE_METHODS_NOT_APPROVED",
+    "approvalRequired": true
   }
 }

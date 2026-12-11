@@ -1,52 +1,24 @@
 # Production chapter dossiers
 
-Each chapter is an independently traceable production record. Use the chapter code as the stable key; never rely on a display title or a temporary output path.
+Gunakan [CHAPTER-REGISTRY.md](CHAPTER-REGISTRY.md) sebagai inventaris seluruh bab/domain yang terpetakan.
 
-## Required dossier structure
+## Standar setiap dossier: tepat tiga dokumen kerja
+- `references.md`: sumber akademik, pin commit, cakupan, prasyarat, pengecualian dan keputusan.
+- `raw-materials.md`: konsep, metode inti, contoh, soal/kunci, validator, miskonsepsi dan feedback.
+- `thematic-concept.md`: tema, delivery kepada siswa, jumlah video/sesi, teknik latihan, checkpoint, visual dan pengalaman belajar.
 
-```text
-<subject>/<level>/<chapter-code>/
-  chapter.json
-  README.md
-  references/
-    source-index.md
-    decisions.md
-    theme-adaptation.md
-  outputs/
-    creative-brief.json
-    lesson-storyboard.json
-    youtube-package/
-    video-01/
-    video-02/
-    H01/ ... Hnn/
-  qa/
-  versions/
-    CHANGELOG.md
-```
+`README.md` adalah pintu masuk; `chapter.json` adalah metadata mesin. Keduanya bukan dokumen sumber keempat/kelima. File video, HTML, subtitle, audio, manifest dan QA adalah deliverables yang disimpan dalam folder bab.
 
-## Artifact provenance contract
+## Aturan metode inti Matematika
+Setiap bab Matematika wajib menganalisis dan menetapkan satu metode inti CADAS yang sahih dan efisien bila tersedia. Cara Cepat harus:
+1. menyelesaikan tipe soal yang jelas;
+2. mempunyai alasan/bukti matematis;
+3. lebih ringkas/cepat daripada prosedur pembanding pada domain yang dinyatakan;
+4. diuji pada variasi representatif dan kasus batas;
+5. menyertakan contoh cocok, non-contoh, syarat dan risiko salah pakai;
+6. mendapat persetujuan reviewer/owner sebelum status APPROVED.
 
-Every generated artifact must be traceable to:
-- chapter code and canonical academic source ref/commit;
-- source paths and source snapshot hash where applicable;
-- thematic title and approval status (creative proposal is not curriculum approval);
-- reusable theme ID plus chapter-specific adaptation;
-- generator, template and prompt versions;
-- input manifest/snapshot and parent artifact IDs;
-- output checksum, creation time, QA result and approval state.
+Jika tidak ada shortcut yang benar-benar valid, dokumentasikan keputusan `NO_VALID_SHORTCUT` dan alasan. Jangan mengarang trik demi memenuhi label. Jawaban benar dengan cara lain tetap diterima, tetapi penguasaan metode inti dicatat terpisah dari akurasi jawaban.
 
-Keep generated artifacts in their chapter dossier. A shared cache or CI artifact may accelerate work, but it is not the permanent chapter archive. Never overwrite an approved/released artifact; create a new version and record impact/revalidation.
-
-## Cross-subject theme reuse
-
-Use `production/theme-library/` as a catalog of narrative mechanics. Reuse the structure, not subject content. Each chapter must have a local `references/theme-adaptation.md` that explains how the theme was translated into that discipline and which subject-specific evidence, representations, vocabulary and misconceptions must remain accurate.
-
-## New chapter checklist
-
-1. Confirm source curriculum mapping and pin the source commit.
-2. Create a dossier from `_template/`.
-3. Register the chapter in the thematic catalog and link a reusable theme.
-4. Generate the creative brief and storyboard into the dossier.
-5. Produce video, HTML, YouTube package and source assets into separate child folders.
-6. Run academic, visual, audio, technical and browser QA.
-7. Record review/approval decisions and append the version changelog.
+## Source authority and release
+Academic source repository is authoritative. Dossier production never silently replaces it. Green CI/rendered media is not academic approval. Keep Reguler and TKA separate; version every output and mark affected outputs `NEEDS_REVALIDATION` when any source document changes.

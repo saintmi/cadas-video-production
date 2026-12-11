@@ -1,118 +1,120 @@
 # CADAS Academic Material Pipeline — Chapter Workflow
 
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Date:** 11 December 2026  
 **Status:** Production standard; academic approval is required before release.
 
 ## 1. Satu bab, tiga dokumen kerja
 
-Setiap bab memiliki tepat tiga dokumen kerja yang dipelihara. Ketiganya memiliki fungsi berbeda dan tidak saling menggantikan:
+Setiap bab memiliki tepat tiga dokumen kerja yang dipelihara:
 
 1. `references.md` — sumber kanonis dan immutable source pin, identitas bab, mapping, kompetensi, prasyarat, batas/pengecualian, keputusan akademik, status persetujuan dan riwayat sinkronisasi.
-2. `raw-materials.md` — isi akademik: konsep, istilah, metode dan batas penggunaannya, contoh kerja, soal/kunci, validator, miskonsepsi/feedback, serta bahan untuk guru.
-3. `thematic-concept.md` — konsep presentasi kepada siswa: tema dan judul pemikat, premis/alur cerita, jumlah video dan sesi, delivery tiap video, pembagian segmen, visual, teknik latihan, checkpoint, feedback, tantangan, dan pengalaman siswa per sesi.
+2. `raw-materials.md` — isi akademik: konsep, istilah, metode inti, contoh kerja, soal/kunci, validator, miskonsepsi/feedback, serta bahan untuk guru.
+3. `thematic-concept.md` — konsep presentasi kepada siswa: tema/judul pemikat, premis/alur cerita, jumlah video dan sesi, delivery tiap video, visual, teknik latihan, checkpoint, feedback, tantangan dan pengalaman siswa per sesi.
 
-Jangan memecah isi tersebut menjadi banyak dokumen kecil seperti file konsep, metode, bank soal, miskonsepsi, storyboard, atau daftar tema terpisah. Perbarui tiga dokumen kerja ini pada tempatnya. File output produksi tetap boleh dipisahkan per sesi/video karena merupakan hasil kerja, bukan dokumen sumber akademik tambahan.
+Pemisahan tanggung jawab: references = dari mana materi berasal dan apa batasnya; raw materials = apa yang diajarkan dan apa yang benar; thematic concept = bagaimana materi disajikan agar siswa tertarik, memahami, berlatih dan menguasai.
 
-**Pemisahan tanggung jawab:**
-- `references.md` menjawab: dari mana materi berasal dan apa batas yang wajib dijaga?
-- `raw-materials.md` menjawab: apa yang diajarkan dan apa jawaban/penalaran yang benar?
-- `thematic-concept.md` menjawab: bagaimana materi dan latihan disajikan kepada siswa agar menarik, jelas, aktif, dan terarah?
+Jangan memecah isi tersebut menjadi banyak dokumen kecil. Output produksi boleh dipisahkan per sesi/video karena merupakan hasil kerja, bukan dokumen sumber tambahan.
 
-Konsep tematik tidak boleh menciptakan kompetensi, mengubah urutan akademik, mengesahkan metode yang masih pending, atau mengubah kunci. Jika terjadi konflik, referensi akademik dan raw materials yang telah disetujui menjadi pengendali.
-
-## 2. Struktur dossier dan output
+## 2. Struktur dossier
 
 ```text
-production/chapters/<subject>/<level>/<grade>-<chapter-code>/
+production/chapters/<subject>/<level>/<chapter-code>/
   chapter.json
   README.md
   references.md
   raw-materials.md
   thematic-concept.md
   outputs/
-    H01/index.html
-    H02/index.html
-    H03/index.html
-    ...
-    video-01/ (script, Canva handoff, voice/audio, subtitle, MP4, manifest)
+    H01/index.html ... Hnn/index.html
+    video-01/ (script, Canva handoff, audio, subtitle, MP4, manifest)
     video-02/
-    youtube-package/ (only if publishing is required)
-    teacher-test/ (if specified)
-    mastery/ (if specified)
-    bridge-reinforcement/ (if specified)
+    game-practice/
+    teacher-test/
+    mastery/
+    bridge-reinforcement/
+    youtube-package/
   qa/
   versions/CHANGELOG.md
 ```
 
-`chapter.json` adalah metadata mesin untuk identitas, routing, jumlah output, dan path tiga dokumen. `README.md` hanya pintu masuk singkat. Keduanya bukan dokumen sumber akademik atau tematik keempat/kelima. HTML, script, media, subtitle, manifest dan paket publikasi adalah deliverables.
+`chapter.json` adalah metadata mesin. `README.md` hanya pintu masuk. Keduanya bukan dokumen sumber akademik/tematik keempat atau kelima. Tidak semua bab harus memiliki semua jenis output; buat sesuai mapping dan kebutuhan.
 
-## 3. Isi minimum tiap dokumen
+## 3. Isi minimum dokumen
 
 ### references.md
-- repository sumber, exact paths, immutable ref/commit dan otoritas sumber;
+- repository, exact paths, immutable ref/commit dan otoritas sumber;
 - identitas mata pelajaran/program/kelas/semester/bab dan mapping;
-- kompetensi, prasyarat, cakupan, pengecualian dan ketergantungan urutan;
-- alokasi sesi yang didukung sumber;
-- keputusan dengan ID, status, alasan dan output terdampak;
-- status persetujuan dan riwayat perubahan/revalidasi.
+- kompetensi, prasyarat, cakupan, pengecualian dan urutan;
+- alokasi sesi yang benar-benar didukung sumber;
+- keputusan, status persetujuan, riwayat perubahan dan output terdampak.
 
 ### raw-materials.md
-- penjelasan konsep untuk siswa dan istilah penting;
-- metode beserta alasan, langkah, syarat, batas, alternatif dan status persetujuan;
+- penjelasan konsep siswa dan istilah;
+- metode inti beserta alasan, langkah, syarat, batas, alternatif dan status;
 - contoh kerja lengkap dan verifikasi;
-- tujuan serta bahan per sesi;
-- bank soal ber-ID stabil, stimulus, kunci, validator deterministik, alternatif benar dan tingkat kesulitan;
-- miskonsepsi, bukti, hint dan feedback korektif;
-- bahan Teacher Clinic, asesmen terpisah dan diferensiasi;
-- checklist akademik dan daftar hal yang masih pending.
+- tujuan dan bahan per sesi;
+- soal ber-ID stabil, stimulus, kunci, validator, alternatif benar dan kesulitan;
+- miskonsepsi, bukti, hint dan feedback;
+- bahan guru, asesmen dan diferensiasi;
+- checklist akademik dan hal pending.
 
 ### thematic-concept.md
-- tema induk, judul pemikat dan status persetujuannya;
-- premis cerita/peran siswa serta alasan tema cocok dengan bab;
-- jumlah video, jumlah sesi online/manual, siklus dan relasi video-HTML;
-- tujuan, segmen, narasi, visual, transisi dan checkpoint untuk setiap video;
-- peta delivery per sesi: hook, explain, guided practice, independent practice, feedback, reflection;
-- teknik latihan yang cocok untuk tiap kompetensi, variasi tantangan dan pola hint/feedback;
-- gaya visual, bahasa, interaksi, motivasi dan aksesibilitas;
-- pola yang dapat dipakai ulang lintas bab serta elemen yang harus dirancang ulang;
-- status produksi, gerbang persetujuan dan checklist sebelum rilis.
+- tema/judul pemikat, premis dan alasan kecocokan;
+- jumlah video, sesi online/manual dan siklus;
+- tujuan, segmen, narasi, visual, transisi dan checkpoint setiap video;
+- peta delivery tiap sesi: hook, explain, guided practice, independent practice, feedback, reflection;
+- teknik latihan, variasi tantangan, hint dan feedback;
+- gaya visual/bahasa, motivasi dan aksesibilitas;
+- pola yang bisa dipakai ulang dan elemen yang harus dirancang ulang;
+- status produksi, approval dan checklist rilis.
 
-Jaga agar isi akademik rinci dan kunci tetap berada di `raw-materials.md`; dokumen tematik cukup merujuk ID materi/soal jika diperlukan. Jangan menduplikasi bank soal di dalamnya.
+Field yang tidak didukung sumber harus ditandai `PENDING`; jangan mengisi kekosongan dengan asumsi. Jangan menebak jumlah video/sesi. Tetapkan setelah analisis beban materi dan teknik. Reguler dan TKA tetap terpisah.
 
-Field yang belum didukung sumber atau belum direview harus ditandai `PENDING`/status yang sesuai. Jangan mengisi kekosongan dengan asumsi. Reguler dan TKA adalah track terpisah.
+## 4. Kebijakan wajib Cara Cepat CADAS untuk Matematika
 
-## 4. Aturan sesi dan media
+Fokus utama pembelajaran Matematika CADAS adalah penguasaan cara cepat atau teknik efisien yang sahih. Karena itu **setiap dossier bab Matematika wajib memiliki analisis Cara Cepat CADAS di raw-materials.md dan delivery-nya di thematic-concept.md**.
 
-Ikuti rencana akademik CADAS yang disetujui: satu pertemuan guru 60 menit dan tiga sesi HTML online per siklus operasional, kecuali mapping bab menetapkan alokasi lain. Jumlah siklus/sesi tiap bab harus mengikuti sumber. HTML pertama pada topik baru wajib mengajarkan konsep/teknik baru secara eksplisit; sesi berikutnya dapat membimbing latihan atau penerapan. Teknik baru harus dijelaskan sebelum siswa diminta menggunakannya.
+Untuk setiap bab:
+1. Temukan tipe soal/kompetensi yang benar-benar dapat dipercepat.
+2. Pilih satu metode inti CADAS paling relevan; jangan menumpuk trik yang tumpang tindih.
+3. Jelaskan langkah shortcut kepada siswa dalam bentuk operasional, bukan sekadar nama trik.
+4. Buktikan dasar matematisnya dan nyatakan domain/syarat penggunaan.
+5. Uji variasi representatif, kasus batas, angka nol/negatif/pecahan/koefisien/satuan/bentuk khusus sesuai topik.
+6. Bandingkan dengan metode standar pada soal setara. Tunjukkan penghematan langkah atau waktu tanpa mengorbankan akurasi, alasan dan pemahaman.
+7. Sertakan contoh cocok, non-contoh, kapan tidak boleh dipakai, risiko miskonsepsi dan alternatif benar.
+8. Latihan HTML harus membuat siswa dapat memilih dan menerapkan shortcut secara konsisten; timer baru digunakan setelah akurasi stabil.
+9. Catat validasi, reviewer/owner, tanggal, versi dan keputusan approval.
 
-Video ditanamkan pada HTML yang relevan, bukan tugas terpisah. Pola prosedural: segmen video → checkpoint → tindakan siswa → feedback → segmen berikutnya. Jika pause/resume video tidak andal, pecah menjadi segmen dan letakkan checkpoint HTML di antaranya. Soal checkpoint harus menguji transfer, bukan mengulang persis contoh video.
+Status metode: `NEEDS_METHOD_DISCOVERY` → `VALIDATION` → `ACADEMIC_APPROVAL` → `APPROVED`. Jangan menyebut shortcut resmi sebelum persetujuan.
 
-Setiap HTML harus memiliki pola interaksi yang sesuai tujuan sesi, bukan satu template soal generik. Progress save/resume, event, submission, security dan perilaku mobile/browser harus mengikuti kontrak Learning Player terkini.
+Jika setelah analisis tidak ada shortcut yang lebih benar/efisien, catat `NO_VALID_SHORTCUT` dengan alasan dan strategi paling efisien yang tetap sahih. Ini bukan alasan untuk mengarang trik. Jawaban benar dengan metode lain tetap diterima; akurasi jawaban dan penguasaan metode inti dinilai terpisah.
 
-## 5. Guardrail per mata pelajaran
+Untuk Matematika, guru memeriksa sendiri notasi, angka, tanda, diagram dan solusi resmi. AI dapat membantu storyboard/visual pendukung, tetapi bukan otoritas matematika.
 
-Matematika: guru membuat/memeriksa whiteboard Canva untuk notasi, angka, tanda, diagram dan solusi resmi; validator deterministik digunakan bila sesuai; setiap langkah diberi alasan; metode alternatif yang valid diterima kecuali metode tertentu sedang dinilai secara eksplisit.
+## 5. Aturan sesi dan media
 
-Mata pelajaran lain memakai struktur tiga dokumen dan gerbang mutu yang sama, bukan menyalin pedagogi Matematika. Representasi, bukti, pertanyaan, validator dan tema harus sesuai disiplin.
+Ikuti rencana CADAS yang disetujui dan mapping bab. HTML pertama pada topik baru harus mengajarkan konsep/teknik baru; teknik baru dijelaskan sebelum latihan. Video ditanamkan pada HTML, bukan tugas terpisah. Pola: segmen video → checkpoint soal baru → tindakan siswa → feedback → segmen berikutnya. Jika pause/resume tidak stabil, gunakan segmen video terpisah dengan checkpoint HTML di antaranya.
+
+Setiap HTML memiliki interaksi yang sesuai tujuan, bukan template soal generik. Progress save/resume, event, submission, security dan mobile/browser mengikuti kontrak Learning Player terkini.
 
 ## 6. Gerbang produksi
 
 | Gate | Bukti |
 |---|---|
-| G0 Source | Referensi dipin; cakupan, prasyarat dan pengecualian dikonfirmasi |
-| G1 Academic | Raw materials, metode, contoh, kunci dan feedback direview |
-| G2 Thematic/Learning Design | Tema, delivery, sesi, video, latihan dan HTML selaras dengan sumber akademik |
-| G3 Production | Script, media dan HTML dibuat dari bahan yang disetujui |
-| G4 Technical | Package, security, mobile/browser, progress/resume dan submit lulus tes |
-| G5 Release | Persetujuan akademik dan teknis terikat pada versi output yang tepat |
+| G0 Source | Referensi dipin; cakupan/prasyarat/pengecualian dikonfirmasi |
+| G1 Academic | Konsep, metode/Cara Cepat, contoh, kunci, validator dan feedback direview |
+| G2 Thematic/Learning Design | Tema, delivery, sesi, video, latihan dan HTML selaras |
+| G3 Production | Script, media dan HTML dari bahan yang disetujui |
+| G4 Technical | Security, mobile/browser, progress/resume dan submit lulus |
+| G5 Release | Approval akademik dan teknis terikat versi output |
 
-CI hijau atau video berhasil dirender bukan bukti persetujuan akademik atau bukti hasil belajar siswa.
+CI hijau atau video berhasil dirender bukan persetujuan akademik atau bukti hasil belajar.
 
 ## 7. Perubahan sumber dan versioning
 
-Setiap output mencatat kode bab, versi references, raw materials dan thematic concept, source commit, generator/template version, serta output version. Jika salah satu dokumen kerja berubah, petakan dependensi dan tandai output terdampak `NEEDS_REVALIDATION`. Jangan menimpa output approved/released tanpa riwayat versi.
+Setiap output mencatat kode bab, versi tiga dokumen kerja, source commit, generator/template dan output version. Jika sumber berubah, tandai output terdampak `NEEDS_REVALIDATION`. Jangan menimpa output approved/released tanpa riwayat versi.
 
-## 8. Aturan pilot
+## 8. Pilot dan replikasi
 
-Gunakan G07-M04 untuk membuktikan alur tiga dokumen: sinkronkan references, lengkapi raw materials, setujui thematic concept, lalu produksi satu vertical slice video-to-HTML dan validasi dengan Learning Player. Setelah pola terbukti, replikasi per bab. Jangan menyatakan seluruh katalog siap sebelum setiap bab dipin sumbernya dan diaudit.
+G07-M04 adalah pilot tiga dokumen dengan 2 video, 6 HTML dan 2 Teacher Clinic sesuai sumbernya. Bab lain tidak otomatis menyalin alokasi tersebut. Gunakan [CHAPTER-REGISTRY.md](../production/chapters/CHAPTER-REGISTRY.md) sebagai daftar kerja dan lengkapi dossier berdasarkan sumber tiap bab.
