@@ -159,3 +159,16 @@ This file must be updated as each phase becomes evidenced by merged code/tests a
 7. **CADAS integration and scale:** release package, HTML/browser E2E, batch orchestration, fault injection, monitoring and runbooks.
 
 No full render or release is enabled until the preceding gates are implemented and tested.
+
+
+## Thematic learning design workstream (added 2026-12-11)
+
+| Area | Status | Evidence / next action |
+|---|---|---|
+| G07-M04 thematic chapter identity | IMPLEMENTED_UNVERIFIED | Laboratorium Kode Aljabar / Bentuk Aljabar dan Persamaan Linear registered from the approved CADAS chapter-planning document. |
+| Learner engagement brief and storyboard | IMPLEMENTED_UNVERIFIED | Hook → discover → explain → guided mission → challenge → reflect, with explicit O1/O2/O3/Teacher Clinic guidance; automated tests added. |
+| Production manifest thematic contract | IMPLEMENTED_UNVERIFIED | Optional lessonExperience and per-scene storyBeat fields with schema tests. |
+| YouTube thematic metadata/thumbnail | IMPLEMENTED_UNVERIFIED | Thematic title, academic subtitle, story premise/hook in description, academic tags and adventure-quest visual preset. |
+| Full class 4–9 thematic catalog | NOT_STARTED | Import all approved chapter titles and story contexts from CADAS curriculum source; reject unknown chapter codes rather than invent themes. |
+| Canva lesson artwork and scene-by-scene visual storytelling | NOT_STARTED | Convert the creative brief into Canva page prompts/layouts and verify actual page exports; no live export E2E is claimed. |
+| Learning-content engagement validation | NOT_STARTED | Pilot with students/teachers; evaluate title appeal, concept comprehension, persistence, hint usefulness and attitude toward mathematics without substituting engagement metrics for mastery. |
