@@ -18,6 +18,17 @@ The production system must remain usable without an open ChatGPT conversation. C
 
 A successful render is not evidence of instructional quality. Academic accuracy, learning design, visual correctness, narration correctness, timing, accessibility, technical playback, and human approvals are separate gates. A failed hard gate blocks full rendering or release as appropriate.
 
+## YouTube publishing package
+
+CADAS Video can generate an offline upload-ready package alongside an audited lesson video. It produces a 1280×720 PNG thumbnail with the official locally bundled CADAS logo, Indonesian title/description, tags, hashtags, Education category suggestion, playlist suggestion and optional chapter timecodes.
+
+```bash
+npm install
+npm run youtube:build -- examples/youtube-g07-m04.json output/youtube/g07-m04
+```
+
+Thumbnail themes: `math-chalkboard`, `concept-spotlight`, `practice-challenge`, and `general-learning`. Generated material is a draft for editorial review; the command does not upload or publish on YouTube. See [YouTube publishing guide](docs/YOUTUBE-PUBLISHING.md).
+
 ## Documentation
 
 - [Application reference](docs/PRODUCT-REFERENCE.md)
