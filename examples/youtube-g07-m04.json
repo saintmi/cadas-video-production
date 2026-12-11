@@ -7,8 +7,9 @@
   "theme": "adventure-quest",
   "videoDescription": "Bantu tim teknisi memulihkan sistem energi laboratorium. Pelajari variabel, koefisien, konstanta, suku sejenis, dan persamaan linear melalui misi kode yang bertahap.",
   "learningObjectives": [
-    "Mengidentifikasi variabel, koefisien, dan konstanta",
-    "Mengenali suku sejenis dalam bentuk aljabar"
+    "Mengelompokkan suku sejenis dengan benar.",
+    "Menyederhanakan ekspresi dengan menggabungkan suku sejenis.",
+    "Menggunakan sifat distributif untuk membentuk ekspresi ekuivalen."
   ],
   "keywords": [
     "bentuk aljabar",
