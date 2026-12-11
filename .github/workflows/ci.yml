@@ -38,6 +38,13 @@ jobs:
         run: |
           npm run youtube:build -- examples/youtube-g07-m04.json /tmp/cadas-youtube-package
           node -e "const p=require('/tmp/cadas-youtube-package/youtube-package-report.json'); if(p.status!=='prepared_not_published'||p.thumbnail.width!==1280||p.thumbnail.height!==720) process.exit(1)"
+      - name: Retain generated YouTube sample package
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-youtube-sample-${{ github.sha }}
+          path: /tmp/cadas-youtube-package/
+          if-no-files-found: error
+          retention-days: 14
       - name: Student HTML player compilation
         run: npm run player:build
       - name: Control-plane API compilation
