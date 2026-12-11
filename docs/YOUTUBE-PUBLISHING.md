@@ -19,9 +19,10 @@ Theme changes visual art direction, not content truth. The official logo is bund
 ## Metadata constraints and policy
 - Indonesian is the default language.
 - Education category 27 is a suggestion that operators may change.
-- Title is capped at 100 characters, description at 5,000 characters and tags at 30.
-- Chapters are created only from supplied timestamps, sorted chronologically.
+- Title is capped at 100 characters, description at 5,000 characters and tags at 30. The tag list is also capped at 500 weighted characters total (including inter-tag separators and quoting overhead for multi-word tags). Each tag is capped at 100 characters.
+- Chapters are created only from supplied timestamps, sorted chronologically. When supplied, manual chapters must start at 00:00, include at least three timestamps, have at least 10 seconds per chapter, and remain inside the video duration.
 - Do not include student identity, private links, checkpoint answers or reviewer notes.
+- Public title/description text is sanitized for invalid angle brackets and control characters while preserving paragraph breaks.
 - No keyword stuffing, misleading claims, irrelevant tags or guaranteed-score promises.
 - The operator must proofread title, description, spelling, thumbnail readability, logo placement, content accuracy and rights before uploading.
 - Playlist title is a suggestion; it does not create a YouTube playlist.
