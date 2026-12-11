@@ -130,14 +130,14 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: |
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \\$\\$ BEGIN
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$do\$ BEGIN
             IF to_regclass('cadas_video.users') IS NULL OR to_regclass('cadas_video.project_members') IS NULL OR to_regclass('cadas_video.render_job_attempts') IS NULL OR to_regclass('cadas_video.worker_heartbeats') IS NULL OR to_regclass('cadas_video.outbox_events') IS NULL OR to_regclass('cadas_video.releases') IS NULL THEN
               RAISE EXCEPTION 'Required control-plane tables are missing';
             END IF;
             IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
               RAISE EXCEPTION 'Render job heartbeat column is missing';
             END IF;
-          END \\$\\$;"
+          END \$do\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
@@ -150,7 +150,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret) VALUES(true,decode(repeat('ab',32),'hex'));"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email) VALUES ('https://issuer.test','user-a','a@example.test'),('https://issuer.test','user-b','b@example.test'); INSERT INTO cadas_video.projects(code,title) VALUES ('RLS-A','Project A'),('RLS-B','Project B');"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.project_members(project_id,user_id,role) SELECT p.id,u.id,'producer' FROM cadas_video.projects p CROSS JOIN cadas_video.users u WHERE (p.code='RLS-A' AND u.identity_subject='user-a') OR (p.code='RLS-B' AND u.identity_subject='user-b');"
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \\$\\$ DECLARE
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$do\$ DECLARE
             v_project uuid; v_video uuid; v_manifest uuid; v_artifact uuid; v_user_a uuid; v_user_b uuid; v_release uuid;
           BEGIN
             SELECT id INTO v_user_a FROM cadas_video.users WHERE identity_subject='user-a';
@@ -177,9 +177,9 @@ jobs:
               IF SQLERRM='incorrect release hash unexpectedly succeeded' THEN RAISE; END IF;
             END;
             IF v_release IS NULL THEN RAISE EXCEPTION 'valid release was not created'; END IF;
-          END \\$\\$;"
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SET ROLE cadas_video_runtime; SELECT set_config('app.context_payload',json_build_object('issuer','https://issuer.test','subject','user-a','userId',NULL,'platformAdmin',false)::text,false); SELECT set_config('app.context_signature',encode(public.hmac(convert_to(current_setting('app.context_payload',false),'UTF8'),decode(repeat('ab',32),'hex'),'sha256'),'hex'),false); SELECT set_config('app.context_payload',json_build_object('issuer','https://issuer.test','subject','user-a','userId',(SELECT id::text FROM cadas_video.users WHERE identity_subject='user-a'),'platformAdmin',false)::text,false); SELECT set_config('app.context_signature',encode(public.hmac(convert_to(current_setting('app.context_payload',false),'UTF8'),decode(repeat('ab',32),'hex'),'sha256'),'hex'),false); DO \\$\\$ BEGIN IF (SELECT count(*) FROM cadas_video.projects) <> 1 THEN RAISE EXCEPTION 'RLS project isolation failed'; END IF; IF EXISTS (SELECT 1 FROM cadas_video.projects WHERE code='RLS-B') THEN RAISE EXCEPTION 'Cross-project project read was not blocked'; END IF; END \\$\\$; RESET ROLE;"
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \\$\\$ DECLARE
+          END \$do\$;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SET ROLE cadas_video_runtime; SELECT set_config('app.context_payload',json_build_object('issuer','https://issuer.test','subject','user-a','userId',NULL,'platformAdmin',false)::text,false); SELECT set_config('app.context_signature',encode(public.hmac(convert_to(current_setting('app.context_payload',false),'UTF8'),decode(repeat('ab',32),'hex'),'sha256'),'hex'),false); SELECT set_config('app.context_payload',json_build_object('issuer','https://issuer.test','subject','user-a','userId',(SELECT id::text FROM cadas_video.users WHERE identity_subject='user-a'),'platformAdmin',false)::text,false); SELECT set_config('app.context_signature',encode(public.hmac(convert_to(current_setting('app.context_payload',false),'UTF8'),decode(repeat('ab',32),'hex'),'sha256'),'hex'),false); DO \$do\$ BEGIN IF (SELECT count(*) FROM cadas_video.projects) <> 1 THEN RAISE EXCEPTION 'RLS project isolation failed'; END IF; IF EXISTS (SELECT 1 FROM cadas_video.projects WHERE code='RLS-B') THEN RAISE EXCEPTION 'Cross-project project read was not blocked'; END IF; END \$do\$; RESET ROLE;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$do\$ DECLARE
             v_project uuid; v_video uuid; v_manifest uuid; v_validation uuid; v_job uuid; v_claim cadas_video.render_jobs%ROWTYPE; v_result text;
           BEGIN
             INSERT INTO cadas_video.projects(code,title) VALUES ('CI-QUEUE','CI Queue Test') RETURNING id INTO v_project;
@@ -198,7 +198,7 @@ jobs:
             v_result := cadas_video.finish_render_job(v_job,'worker-ci-2',true,NULL,0);
             IF v_result <> 'succeeded' THEN RAISE EXCEPTION 'Expected succeeded, got %',v_result; END IF;
             IF (SELECT count(*) FROM cadas_video.render_job_attempts WHERE render_job_id=v_job AND status='succeeded') <> 1 THEN RAISE EXCEPTION 'Attempt history missing success'; END IF;
-          END \\$\\$;"
+          END \$do\$;"
       - name: Exercise API with PostgreSQL RLS and transactional outbox
         env:
           PGPASSWORD: postgres
