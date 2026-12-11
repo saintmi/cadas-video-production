@@ -56,7 +56,7 @@ export const youtubePackageInputSchema = z.object({
 export type YouTubePackageInput = z.infer<typeof youtubePackageInputSchema>;
 
 export function normalizeYouTubeText(value: string): string {
-  return value.normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  return value.normalize("NFKC").replace(/[\x00-\x1f\x7f]/g, " ").replace(/\s+/g, " ").trim();
 }
 function slug(value: string): string {
   return normalizeYouTubeText(value).replace(/[^\p{L}\p{N}]+/gu, "");
