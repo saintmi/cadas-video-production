@@ -34,6 +34,10 @@ jobs:
         run: npm run build
       - name: Renderer worker compilation
         run: npm run worker:build
+      - name: Local YouTube thumbnail and metadata package
+        run: |
+          npm run youtube:build -- examples/youtube-g07-m04.json /tmp/cadas-youtube-package
+          node -e "const p=require('/tmp/cadas-youtube-package/youtube-package-report.json'); if(p.status!=='prepared_not_published'||p.thumbnail.width!==1280||p.thumbnail.height!==720) process.exit(1)"
       - name: Student HTML player compilation
         run: npm run player:build
       - name: Control-plane API compilation
