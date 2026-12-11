@@ -49,7 +49,14 @@ describe("YouTube publishing CLI artifacts", () => {
     const metadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as {
       title: string; description: string; tags: string[]; chapters: { time: string }[];
     };
-    expect(metadata.title).toContain("Laboratorium Kode Aljabar");\n    expect(metadata.description).toContain("Misi cerita:");\n    expect(metadata.description).toContain("Bentuk Aljabar dan Persamaan Linear");\n    const creativeBrief = JSON.parse(await readFile(path.join(output, "creative-brief.json"), "utf8")) as { thematicTitle: string; engagementArc: { stage: string }[] };\n    expect(creativeBrief.thematicTitle).toBe("Laboratorium Kode Aljabar");\n    expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");\n    const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };\n    expect(storyboard.sessionArc.O1).toContain("ajarkan");\n    expect(storyboard.sessionArc.O2).toContain("hint");\n    expect(storyboard.sessionArc.O3).toContain("tantangan");
+    expect(metadata.title).toContain("Laboratorium Kode Aljabar");
+    expect(metadata.description).toContain("Misi cerita:");
+    expect(metadata.description).toContain("Bentuk Aljabar dan Persamaan Linear");\n    const creativeBrief = JSON.parse(await readFile(path.join(output, "creative-brief.json"), "utf8")) as { thematicTitle: string; engagementArc: { stage: string }[] };
+    expect(creativeBrief.thematicTitle).toBe("Laboratorium Kode Aljabar");
+    expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");\n    const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };
+    expect(storyboard.sessionArc.O1).toContain("ajarkan");
+    expect(storyboard.sessionArc.O2).toContain("hint");
+    expect(storyboard.sessionArc.O3).toContain("tantangan");
     expect(metadata.description).toContain("Tujuan pembelajaran");
     expect(metadata.tags).toContain("Matematika");
     expect(metadata.chapters[1]?.time).toBe("00:18");
