@@ -74,7 +74,8 @@ describe("pre-render deterministic validator", () => {
     } as never;
     expect(validateManifest(manifest).status).toBe("FAIL");
   });
-\n  it("blocks narration exceeding scene duration", () => {
+
+  it("blocks narration exceeding scene duration", () => {
     const manifest = structuredClone(base);
     manifest.scenes[0].endMs = 2000;
     manifest.targetDurationMs = 2000;
