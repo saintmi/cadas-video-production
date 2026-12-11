@@ -197,3 +197,10 @@ For the G07-M04 pilot:
 - Story world: **Laboratorium teknologi CADAS**
 
 The story must never hide mathematical information, introduce an untaught concept as a surprise, or override verified values. All numbers, diagrams, worked examples, and keys remain tied to source evidence and academic checks. Game mechanics use retry, progressive hints, and optional timing; no compulsory timer, punitive scoring, or humiliating feedback.
+
+
+## 13. Chapter dossier and cross-subject theme reuse
+
+Each chapter owns a permanent dossier under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`. The dossier keeps its canonical source references, chapter brief, creative decisions, generated assets, versions, QA evidence and approvals. Generated packages include the exact input snapshot and pinned source provenance so a later revision can determine what produced an asset.
+
+Reusable narrative patterns live separately under `production/theme-library/`. A chapter selects a stable theme ID, then records its own adaptation. Reuse the story structure, not the academic content: Mathematics uses quantities/models/equations; Science uses observations/data/variables; language uses text evidence and communication. Every subject adaptation requires its own academic review. Official chapter titles and objectives remain controlled by the curriculum source.
