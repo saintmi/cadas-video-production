@@ -24,7 +24,7 @@ export const youtubePackageInputSchema = z.object({
   series: z.string().trim().min(1).max(100).default("CADAS Belajar"),
   lessonNumber: z.string().max(30).optional(),
   theme: z.enum(youtubeThemeIds).default("math-chalkboard"),
-  videoDescription: z.string().trim().min(20).max(4000),
+  videoDescription: z.string().trim().min(20).max(10000),
   learningObjectives: z.array(z.string().trim().min(3).max(200)).max(8).default([]),
   keywords: z.array(z.string().trim().min(2).max(40)).max(20).default([]),
   sourceVideo: z.string().optional(),
