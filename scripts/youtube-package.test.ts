@@ -29,13 +29,22 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(image.height).toBe(720);
 
     const report = JSON.parse(await readFile(path.join(output, "youtube-package-report.json"), "utf8")) as {
-      status: string; theme: string; thumbnail: { sha256: string; width: number; height: number };
+      status: string; theme: string; thumbnail: { sha256: string; width: number; height: number }; metadataFiles: string[];
     };
     expect(report.status).toBe("prepared_not_published");
     expect(report.theme).toBe("math-chalkboard");
     expect(report.thumbnail.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(report.thumbnail.width).toBe(1280);
     expect(report.thumbnail.height).toBe(720);
+    expect(report.metadataFiles).toContain("youtube-upload-checklist.json");
+    const checklist = JSON.parse(await readFile(path.join(output, "youtube-upload-checklist.json"), "utf8")) as {
+      status: string; audience: { selected: string | null }; visibility: { selected: string };
+      alteredOrSyntheticContentDisclosure: { selected: string | null };
+    };
+    expect(checklist.status).toBe("requires_operator_review");
+    expect(checklist.audience.selected).toBeNull();
+    expect(checklist.visibility.selected).toBe("private");
+    expect(checklist.alteredOrSyntheticContentDisclosure.selected).toBeNull();
 
     const metadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as {
       title: string; description: string; tags: string[]; chapters: { time: string }[];
