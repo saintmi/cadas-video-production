@@ -9,8 +9,8 @@ import { resolveChapterOutputPath } from "../src/creative/chapter-storage.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [inputArgument, outputArgument] = process.argv.slice(2);
-if (!inputArgument || !outputArgument) {
-  process.stderr.write("Usage: npm run youtube:build -- <input.json> <output-directory>\n");
+if (!inputArgument) {
+  process.stderr.write("Usage: npm run youtube:build -- <input.json> [output-directory]\n");
   process.exit(2);
 }
 const inputPath = path.resolve(inputArgument);
