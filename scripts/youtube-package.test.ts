@@ -80,7 +80,8 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(run.status, run.stderr).toBe(0);
     const themeReference = JSON.parse(await readFile(path.join(autoOutput, "theme-reference.json"), "utf8")) as { id: string; adaptationBySubject: { mathematics: string } };
     expect(themeReference.id).toBe("mission-lab-investigation");
-    expect(themeReference.adaptationBySubject.mathematics).toContain("persamaan");\n    const provenance = JSON.parse(await readFile(path.join(autoOutput, "chapter-provenance.json"), "utf8")) as {
+    expect(themeReference.adaptationBySubject.mathematics).toContain("persamaan");
+    const provenance = JSON.parse(await readFile(path.join(autoOutput, "chapter-provenance.json"), "utf8")) as {
       chapterCode: string; canonicalTitle: string; thematicTitleStatus: string; reusableThemeId: string;
     };
     expect(provenance.chapterCode).toBe("G07-M04");
