@@ -32,7 +32,7 @@ describe("YouTube publishing CLI artifacts", () => {
       status: string; theme: string; thumbnail: { sha256: string; width: number; height: number }; metadataFiles: string[];
     };
     expect(report.status).toBe("prepared_not_published");
-    expect(report.theme).toBe("math-chalkboard");
+    expect(report.theme).toBe("adventure-quest");
     expect(report.thumbnail.sha256).toMatch(/^[a-f0-9]{64}$/);
     expect(report.thumbnail.width).toBe(1280);
     expect(report.thumbnail.height).toBe(720);
@@ -49,7 +49,7 @@ describe("YouTube publishing CLI artifacts", () => {
     const metadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as {
       title: string; description: string; tags: string[]; chapters: { time: string }[];
     };
-    expect(metadata.title).toContain("Bentuk Aljabar");
+    expect(metadata.title).toContain("Laboratorium Kode Aljabar");\n    expect(metadata.description).toContain("Misi cerita:");\n    expect(metadata.description).toContain("Bentuk Aljabar dan Persamaan Linear");\n    const creativeBrief = JSON.parse(await readFile(path.join(output, "creative-brief.json"), "utf8")) as { thematicTitle: string; engagementArc: { stage: string }[] };\n    expect(creativeBrief.thematicTitle).toBe("Laboratorium Kode Aljabar");\n    expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");\n    const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };\n    expect(storyboard.sessionArc.O1).toContain("ajarkan");\n    expect(storyboard.sessionArc.O2).toContain("hint");\n    expect(storyboard.sessionArc.O3).toContain("tantangan");
     expect(metadata.description).toContain("Tujuan pembelajaran");
     expect(metadata.tags).toContain("Matematika");
     expect(metadata.chapters[1]?.time).toBe("00:18");
