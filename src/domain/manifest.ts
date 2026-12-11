@@ -48,6 +48,25 @@ export const academicCheckSchema = z.object({
   reviewerId: z.string().optional()
 });
 
+export const lessonExperienceSchema = z.object({
+  schemaVersion: z.literal("1.0.0"),
+  chapterCode: z.string().min(4).max(20),
+  thematicTitle: z.string().min(4).max(64),
+  academicSubtitle: z.string().min(5).max(120),
+  premise: z.string().min(20).max(320),
+  studentRole: z.string().min(3).max(60),
+  world: z.string().min(3).max(100),
+  hookQuestion: z.string().min(10).max(180),
+  visualMotifs: z.array(z.string().min(2).max(48)).min(2).max(8),
+  learningObjectives: z.array(z.string().min(3).max(200)).min(1).max(8),
+  engagementArc: z.array(z.object({
+    stage: z.enum(["HOOK", "DISCOVER", "EXPLAIN", "GUIDED_MISSION", "CHALLENGE", "REFLECT"]),
+    purpose: z.string().min(8),
+    studentAction: z.string().min(5)
+  })).length(6),
+  learningDesignRules: z.array(z.string().min(8)).min(5).max(12)
+});
+
 export const productionManifestSchema = z.object({
   schemaVersion: z.literal("1.0.0"),
   projectId: z.string().min(1),
