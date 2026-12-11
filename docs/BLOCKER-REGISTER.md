@@ -3,9 +3,9 @@
 **Last reviewed:** 2026-12-11  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest baseline verified commit:** `80cfe2e53aae91dcc24e107c6ecc3f104ac427ee`  
-**Latest baseline CI:** [#207 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687900246)  
-**Current thematic-generator work:** in progress on main; CI validation pending for the current commit.
+**Latest verified commit:** `264985354ed67fa0ac69fbbe6362b5c3e52716c9`  
+**Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
+**Branch policy:** main only; one branch.
 
 ## Verified release foundation
 
@@ -17,7 +17,7 @@ CI #206 completed all five jobs successfully:
 4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
 5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
 
-The repository still has exactly one branch: main. Baseline CI #207 verifies the pre-existing control-plane, renderer, player, and YouTube package contracts. The generated sample artifact from CI #204 was downloaded and visually inspected. New thematic experience and manifest support are not marked verified until the latest CI completes.
+The repository still has exactly one branch: main. CI #231 completed all five jobs successfully on the thematic-generator commit. Its verify job passed typecheck, lint, production build, 69 automated tests, thumbnail/package generation and artifact upload; API container, disposable database migration, FFmpeg renderer and Chromium player smoke jobs also passed. The new generated thematic package artifact is retained for 14 days.
 
 ## Current blocker register
 
@@ -65,3 +65,23 @@ The approved curriculum theme for G07-M04 is **Laboratorium Kode Aljabar** with 
 - optional lessonExperience in the production manifest and storyBeat on each scene.
 
 This is an initial G07-M04 integration, not yet the complete class 4–9 theme catalog. It does not claim live Canva illustration generation or final lesson-video E2E. Mathematical examples, answer keys, and diagrams remain subject to source-linked academic validation and human approval.
+
+
+## Thematic learning experience handoff — verified CI scope
+
+CI #231 on commit 264985354ed67fa0ac69fbbe6362b5c3e52716c9 passed all five jobs. The verify job passed 69 tests across 13 test files, including the new creative-brief, storyboard, production-manifest theme fields, and YouTube package tests. The workflow uploaded artifact **cadas-youtube-sample-264985354ed67fa0ac69fbbe6362b5c3e52716c9** (157,132 bytes; expires 2026-12-25).
+
+Verified implementation scope:
+- G07-M04 chapter identity: Laboratorium Kode Aljabar / Bentuk Aljabar dan Persamaan Linear.
+- Story premise, learner role, world, hook question, visual motifs and explicit objectives.
+- Six-stage engagement arc and O1/O2/O3/Teacher Clinic session arc.
+- Creative brief and lesson storyboard JSON outputs.
+- Story-led YouTube metadata and adventure-quest thumbnail generation.
+- Optional lessonExperience and per-scene storyBeat in production manifest schema.
+- Existing control-plane, database smoke, renderer and player checks remained green.
+
+Not verified by this CI:
+- Full class 4–9 plus TKA theme catalog import.
+- Live Canva page creation/export and real illustration review.
+- Live Charon TTS production and final MP4 pilot acceptance.
+- Student/teacher usability evidence that the new stories improve interest and understanding.
