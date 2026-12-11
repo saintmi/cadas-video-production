@@ -162,6 +162,17 @@ const metadata={
   chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
 };
 const sha256=createHash("sha256").update(thumbnailBuffer).digest("hex");
+if (experience) {
+  await writeFile(path.join(outputDir,"creative-brief.json"),JSON.stringify(experience,null,2)+"\n");
+  await writeFile(path.join(outputDir,"lesson-storyboard.json"),JSON.stringify({
+    chapterCode: experience.chapterCode,
+    title: experience.thematicTitle,
+    academicSubtitle: experience.academicSubtitle,
+    beats: experience.engagementArc,
+    sessionArc: chapterBrief.sessionArc,
+    visualMotifs: experience.visualMotifs
+  },null,2)+"\n");
+}
 await writeFile(path.join(outputDir,"youtube-metadata.json"),JSON.stringify(metadata,null,2)+"\n");
 await writeFile(path.join(outputDir,"youtube-title.txt"),metadata.title+"\n");
 await writeFile(path.join(outputDir,"youtube-description.txt"),metadata.description+"\n");
