@@ -26,7 +26,55 @@ const base: ProductionManifest = {
 describe("pre-render deterministic validator", () => {
   it("passes a valid manifest", () => expect(validateManifest(base).status).toBe("PASS"));
 
-  it("blocks narration exceeding scene duration", () => {
+
+  it("accepts a complete thematic learning experience attached to the production manifest", () => {
+    const manifest = structuredClone(base);
+    manifest.lessonExperience = {
+      schemaVersion: "1.0.0",
+      chapterCode: "G07-M04",
+      thematicTitle: "Laboratorium Kode Aljabar",
+      academicSubtitle: "Bentuk Aljabar dan Persamaan Linear",
+      premise: "Siswa membantu teknisi memperbaiki kode sistem energi yang rusak.",
+      studentRole: "Analis Kode Junior",
+      world: "Laboratorium teknologi CADAS",
+      hookQuestion: "Bagaimana dua kode berbeda dapat memiliki nilai yang sama?",
+      visualMotifs: ["panel kode", "kartu variabel", "timbangan persamaan"],
+      learningObjectives: ["Mengidentifikasi variabel dan koefisien"],
+      engagementArc: ["HOOK", "DISCOVER", "EXPLAIN", "GUIDED_MISSION", "CHALLENGE", "REFLECT"].map(stage => ({
+        stage: stage as "HOOK" | "DISCOVER" | "EXPLAIN" | "GUIDED_MISSION" | "CHALLENGE" | "REFLECT",
+        purpose: "Membangun pemahaman matematika secara bertahap.",
+        studentAction: "Mencoba dan menjelaskan strategi."
+      })),
+      learningDesignRules: [
+        "Cerita membuka rasa ingin tahu dan matematika tetap menjadi pusat.",
+        "Konsep dijelaskan secara eksplisit sebelum tantangan.",
+        "Setiap angka berasal dari sumber soal tervalidasi.",
+        "Hint menjelaskan langkah berpikir siswa.",
+        "Kesulitan meningkat secara bertahap dan memberi kesempatan mencoba ulang."
+      ]
+    };
+    manifest.scenes[0].storyBeat = "EXPLAIN";
+    expect(validateManifest(manifest).status).toBe("PASS");
+  });
+
+  it("rejects a thematic brief that omits the academic subtitle", () => {
+    const manifest = structuredClone(base);
+    manifest.lessonExperience = {
+      schemaVersion: "1.0.0",
+      chapterCode: "G07-M04",
+      thematicTitle: "Laboratorium Kode Aljabar",
+      premise: "Siswa membantu teknisi memperbaiki kode sistem energi yang rusak.",
+      studentRole: "Analis Kode Junior",
+      world: "Laboratorium teknologi CADAS",
+      hookQuestion: "Bagaimana dua kode berbeda dapat memiliki nilai yang sama?",
+      visualMotifs: ["panel kode", "kartu variabel"],
+      learningObjectives: ["Mengidentifikasi variabel dan koefisien"],
+      engagementArc: [],
+      learningDesignRules: []
+    } as never;
+    expect(validateManifest(manifest).status).toBe("FAIL");
+  });
+\n  it("blocks narration exceeding scene duration", () => {
     const manifest = structuredClone(base);
     manifest.scenes[0].endMs = 2000;
     manifest.targetDurationMs = 2000;
