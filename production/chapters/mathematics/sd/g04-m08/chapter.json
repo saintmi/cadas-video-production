@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G04-M08",
+  "subject": "mathematics",
+  "program": "Reguler",
+  "level": "sd",
+  "grade": "Kelas 4 SD",
+  "canonicalTitle": "Data dan representasi",
+  "thematicTitleProposal": "Misi Data dan representasi",
+  "thematicTitleStatus": "PROPOSED",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md"
+  },
+  "scope": {
+    "mappingStatement": "Mengurutkan, membandingkan, menyajikan, menganalisis, dan menginterpretasi tabel, diagram gambar, piktogram, diagram batang skala satu satuan.",
+    "prerequisites": "Membaca judul, label, skala; kesimpulan harus didukung data."
+  },
+  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "workingDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
+  },
+  "designDecisions": {
+    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
+    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+  },
+  "mathFastMethod": {
+    "required": true,
+    "status": "NEEDS_METHOD_DISCOVERY",
+    "approvalRequired": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G06R-M05",
+  "subject": "mathematics",
+  "program": "Reguler",
+  "level": "sd",
+  "grade": "Kelas 6 SD",
+  "canonicalTitle": "Pengukuran dan geometri datar",
+  "thematicTitleProposal": "Misi Pengukuran dan geometri datar",
+  "thematicTitleStatus": "PROPOSED",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md"
+  },
+  "scope": {
+    "mappingStatement": "Keliling/luas poligon dan gabungannya; durasi waktu; besar sudut pada bangun dan dua garis berpotongan; satuan panjang, berat, luas, volume dan konversi.",
+    "prerequisites": "Satuan kuadrat/kubik; sudut; komposisi bangun."
+  },
+  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "workingDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
+  },
+  "designDecisions": {
+    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
+    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+  },
+  "mathFastMethod": {
+    "required": true,
+    "status": "NEEDS_METHOD_DISCOVERY",
+    "approvalRequired": true
+  }
+}

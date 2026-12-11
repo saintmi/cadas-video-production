@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G08-M09",
+  "subject": "mathematics",
+  "program": "Reguler",
+  "level": "smp",
+  "grade": "Kelas 8 SMP",
+  "canonicalTitle": "Pengukuran dan bangun ruang",
+  "thematicTitleProposal": "Misi Pengukuran dan bangun ruang",
+  "thematicTitleStatus": "PROPOSED",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "mappingPath": "docs/materi/reguler/matematika/SMP/Kelas 8/MATERIAL-MAPPING-KELAS-8.md"
+  },
+  "scope": {
+    "mappingStatement": "Lingkaran pengantar, jaring-jaring prisma/tabung/limas/kerucut, luas permukaan dan volume sesuai bangun; perubahan ukuran secara proporsional.",
+    "prerequisites": "Luas/keliling, rasio, visualisasi ruang."
+  },
+  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "workingDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
+  },
+  "designDecisions": {
+    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
+    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+  },
+  "mathFastMethod": {
+    "required": true,
+    "status": "NEEDS_METHOD_DISCOVERY",
+    "approvalRequired": true
+  }
+}

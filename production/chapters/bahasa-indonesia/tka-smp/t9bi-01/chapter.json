@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "T9BI-01",
+  "subject": "bahasa-indonesia",
+  "program": "TKA",
+  "level": "tka-smp",
+  "grade": "TKA SMP Kelas 9",
+  "canonicalTitle": "Pemahaman tekstual",
+  "thematicTitleProposal": "Misi Pemahaman tekstual",
+  "thematicTitleStatus": "PROPOSED",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "mappingPath": "docs/materi/TKA/bindo/SMP/Kelas 9/MATERIAL-MAPPING-TKA-BAHASA-INDONESIA-KELAS-9.md"
+  },
+  "scope": {
+    "mappingStatement": "Istilah, objek/latar, informasi penting tersurat, kerangka/bagan",
+    "prerequisites": "Seleksi informasi penting dalam teks padat/jamak"
+  },
+  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "workingDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
+  },
+  "designDecisions": {
+    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
+    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+  }
+}
