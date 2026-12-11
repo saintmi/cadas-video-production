@@ -132,7 +132,7 @@ const logo = await sharp(logoPath).resize({width:180,height:180,fit:"inside"}).p
 const thumbnailBuffer = await sharp(Buffer.from(svg)).composite([{input:logo,left:1010,top:100}]).png().toBuffer();
 const thumbnailPath = path.join(outputDir,"youtube-thumbnail.png");
 await writeFile(thumbnailPath,thumbnailBuffer);
-const cleanTitle = clean(input.title);
+const cleanTitle = clean(experience?.thematicTitle ?? input.title);
 const tagSlug = (value) => clean(value).replace(/[^\p{L}\p{N}]+/gu,"");
 const timecode = (seconds) => {
   const value=Math.max(0,Math.floor(seconds)), h=Math.floor(value/3600), m=Math.floor(value%3600/60), s=value%60;
@@ -153,7 +153,8 @@ const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembel
 const chapterText=chapterData.length ? "\n\n"+chapterData.map(item=>timecode(item.seconds)+" "+clean(item.title)).join("\n") : "";
 const source=input.sourceVideo ? "\n\nVideo pembelajaran: "+clean(input.sourceVideo) : "";
 const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
-const description=[cleanTitle,"",cleanDescription(input.videoDescription).trim(),objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
+const storyText=experience ? "\n\nMisi cerita: "+experience.premise+"\nPeranmu: "+experience.studentRole+". Dunia misi: "+experience.world+".\nPertanyaan pembuka: "+experience.hookQuestion+"\n\nMateri matematika: "+experience.academicSubtitle : "";
+const description=[cleanTitle,experience ? experience.academicSubtitle : "",cleanDescription(input.videoDescription).trim(),storyText,objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
 const metadata={
   title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+" | CADAS").slice(0,100),
   description,tags,hashtags,categoryId:"27",language:"id",
