@@ -57,7 +57,7 @@ Jika `chapterCode` terdaftar, output otomatis diarahkan ke dossier bab pada `out
 
 ## Referensi tema lintas mata pelajaran
 
-Tema induk: [mission-based discovery / investigation lab](../../../theme-library/mission-based-discovery.md). Gunakan pola naratifnya sebagai referensi saja; untuk mata pelajaran lain, ganti petunjuk, alat, representasi dan bukti akademik sesuai disiplin.
+Tema induk: [mission-based discovery / investigation lab](../../../../theme-library/mission-based-discovery.md). Gunakan pola naratifnya sebagai referensi saja; untuk mata pelajaran lain, ganti petunjuk, alat, representasi dan bukti akademik sesuai disiplin.
 
 ## Referensi pengembangan selanjutnya
 
