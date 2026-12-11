@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { buildLessonExperience } from "../src/creative/lesson-experience.mjs";
 import { thematicChapterCatalog } from "../src/creative/thematic-chapters.mjs";
+import { resolveChapterOutputPath } from "../src/creative/chapter-storage.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [inputArgument, outputArgument] = process.argv.slice(2);
@@ -13,7 +14,6 @@ if (!inputArgument || !outputArgument) {
   process.exit(2);
 }
 const inputPath = path.resolve(inputArgument);
-const outputDir = path.resolve(outputArgument);
 const input = JSON.parse(await readFile(inputPath, "utf8"));
 if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("YouTube input must be a JSON object.");
 const requireText = (value, label, min, max) => {
@@ -49,7 +49,11 @@ const presets = {
   "practice-challenge": { bg: "#251a36", panel: "#402650", accent: "#ffba69", text: "#fff5e9", label: "LATIHAN SOAL" },
   "general-learning": { bg: "#13263b", panel: "#1e4052", accent: "#8ac6ff", text: "#f7fbff", label: "CADAS BELAJAR" }
 };
-const chapterBrief = input.creativeBrief ?? (input.chapterCode ? thematicChapterCatalog[input.chapterCode] : undefined);
+const registeredChapter = input.chapterCode ? thematicChapterCatalog[input.chapterCode] : undefined;
+if (input.chapterCode && !registeredChapter) throw new Error("Unknown chapterCode; register its chapter dossier before generating official chapter outputs.");
+const chapterBrief = input.creativeBrief ?? registeredChapter;
+const outputDir = outputArgument ? path.resolve(outputArgument) : registeredChapter ? resolveChapterOutputPath(root, { code: registeredChapter.chapterCode, directory: registeredChapter.directory }, input.outputArtifactId ?? "youtube-package") : null;
+if (!outputDir) throw new Error("An output directory is required when no registered chapterCode is provided.");
 const experience = chapterBrief ? buildLessonExperience({ ...chapterBrief, learningObjectives: input.learningObjectives }) : null;
 const themeId = input.theme ?? chapterBrief?.visualPreset ?? "math-chalkboard";
 const theme = presets[themeId];
@@ -156,7 +160,7 @@ const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latiha
 const storyText=experience ? "\n\nMisi cerita: "+experience.premise+"\nPeranmu: "+experience.studentRole+". Dunia misi: "+experience.world+".\nPertanyaan pembuka: "+experience.hookQuestion+"\n\nMateri matematika: "+experience.academicSubtitle : "";
 const description=[cleanTitle,experience ? experience.academicSubtitle : "",cleanDescription(input.videoDescription).trim(),storyText,objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
 const metadata={
-  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+" | CADAS").slice(0,100),
+  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+(experience?.academicSubtitle ? " — "+clean(experience.academicSubtitle) : "")+" | CADAS").slice(0,100),
   description,tags,hashtags,categoryId:"27",language:"id",
   playlistTitle:clean(input.series ?? "CADAS Belajar"),
   chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
@@ -191,8 +195,27 @@ const uploadChecklist = {
   playlist: { suggestion: metadata.playlistTitle, action: "select_existing_or_create_manually" }
 };
 await writeFile(path.join(outputDir,"youtube-upload-checklist.json"),JSON.stringify(uploadChecklist,null,2)+"\n");
+await writeFile(path.join(outputDir,"input-snapshot.json"),JSON.stringify(input,null,2)+"\n");
+if (registeredChapter) {
+  await writeFile(path.join(outputDir,"chapter-provenance.json"),JSON.stringify({
+    chapterCode: registeredChapter.chapterCode,
+    canonicalTitle: registeredChapter.canonicalTitle,
+    thematicTitle: registeredChapter.thematicTitle,
+    thematicTitleStatus: registeredChapter.thematicTitleStatus,
+    reusableThemeId: registeredChapter.reusableThemeId,
+    sourceOfTruth: registeredChapter.sourceOfTruth,
+    generator: "scripts/youtube-package.mjs",
+    generatedAt: new Date().toISOString(),
+    inputSnapshot: "input-snapshot.json"
+  },null,2)+"\n");
+}
 await writeFile(path.join(outputDir,"youtube-package-report.json"),JSON.stringify({
- status:"prepared_not_published",theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
- metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json",...(experience?["creative-brief.json","lesson-storyboard.json"]:[])]
+ status:"prepared_not_published",chapterCode: registeredChapter?.chapterCode ?? null,
+ canonicalTitle: registeredChapter?.canonicalTitle ?? null,
+ thematicTitleStatus: registeredChapter?.thematicTitleStatus ?? null,
+ reusableThemeId: registeredChapter?.reusableThemeId ?? null,
+ sourceOfTruth: registeredChapter?.sourceOfTruth ?? null,
+ theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
+ metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json","input-snapshot.json",...(registeredChapter?["chapter-provenance.json"]:[]),...(experience?["creative-brief.json","lesson-storyboard.json"]:[])]
 },null,2)+"\n");
 process.stdout.write(JSON.stringify({outputDir,thumbnailPath,sha256,title:metadata.title,tagCount:tags.length,chapters:metadata.chapters.length})+"\n");
