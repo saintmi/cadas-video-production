@@ -48,13 +48,17 @@
     "video1": "outputs/video-01/",
     "video2": "outputs/video-02/",
     "html": [
-      "outputs/H01/",
-      "outputs/H02/",
-      "outputs/H03/",
-      "outputs/H04/",
-      "outputs/H05/",
-      "outputs/H06/"
+      "outputs/H01/index.html",
+      "outputs/H02/index.html",
+      "outputs/H03/index.html",
+      "outputs/H04/index.html",
+      "outputs/H05/index.html",
+      "outputs/H06/index.html"
     ],
     "qa": "qa/"
+  },
+  "academicDocuments": {
+    "references": "references.md",
+    "rawMaterials": "raw-materials.md"
   }
 }
