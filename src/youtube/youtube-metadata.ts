@@ -34,6 +34,24 @@ export const youtubePackageInputSchema = z.object({
     title: z.string().min(1).max(120)
   })).default([]),
   includeWebsite: z.boolean().default(true)
+}).superRefine((value, context) => {
+  if (value.chapters.length > 0) {
+    const ordered = [...value.chapters].sort((a, b) => a.seconds - b.seconds);
+    if (ordered.length < 3) {
+      context.addIssue({ code: "custom", path: ["chapters"], message: "YouTube chapters require at least three timestamps." });
+    }
+    if (ordered[0]?.seconds !== 0) {
+      context.addIssue({ code: "custom", path: ["chapters"], message: "The first YouTube chapter must begin at 00:00." });
+    }
+    for (let index = 1; index < ordered.length; index += 1) {
+      if (ordered[index].seconds - ordered[index - 1].seconds < 10) {
+        context.addIssue({ code: "custom", path: ["chapters", index], message: "YouTube chapters must be at least 10 seconds apart." });
+      }
+    }
+    if (value.durationSeconds && ordered.some((chapter) => chapter.seconds >= value.durationSeconds!)) {
+      context.addIssue({ code: "custom", path: ["chapters"], message: "Chapter timestamps must be inside the video duration." });
+    }
+  }
 });
 export type YouTubePackageInput = z.infer<typeof youtubePackageInputSchema>;
 
