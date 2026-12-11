@@ -165,13 +165,13 @@ No full render or release is enabled until the preceding gates are implemented a
 
 | Area | Status | Evidence / next action |
 |---|---|---|
-| G07-M04 thematic chapter identity | VERIFIED for source-linked pilot brief | Laboratorium Kode Aljabar / Bentuk Aljabar dan Persamaan Linear registered from the approved CADAS chapter-planning document. |
+| G07-M04 thematic chapter identity | VERIFIED for source-linked pilot brief | Canonical source title: Bentuk Aljabar dan Persamaan Linear. “Laboratorium Kode Aljabar” is a proposed story wrapper, not an approved curriculum title. |
 | Learner engagement brief and storyboard | VERIFIED for automated contract scope (CI #231) | Hook → discover → explain → guided mission → challenge → reflect, with explicit O1/O2/O3/Teacher Clinic guidance; automated tests added. |
 | Production manifest thematic contract | VERIFIED for schema/test scope (CI #231) | Optional lessonExperience and per-scene storyBeat fields with schema tests. |
 | YouTube thematic metadata/thumbnail | VERIFIED for automated package scope (CI #231) | Thematic title, academic subtitle, story premise/hook in description, academic tags and adventure-quest visual preset. |
-| Full class 4–9 thematic catalog | NOT_STARTED | Import all approved chapter titles and story contexts from CADAS curriculum source; reject unknown chapter codes rather than invent themes. |
+| Per-chapter production archive and source provenance | IMPLEMENTED_UNVERIFIED | G07-M04 dossier, chapter registry, input snapshot, source pin and chapter-scoped output routing added; CI validation pending. |\n| Reusable cross-subject theme library | IMPLEMENTED_UNVERIFIED | Mission-based investigation theme family documented separately from chapter content; chapter-specific adaptation and approval remain required. |\n| Full class 4–9 thematic catalog | NOT_STARTED | Import approved chapter identities from CADAS curriculum sources; propose story wrappers separately and reject unknown chapter codes rather than invent themes. |
 | Canva lesson artwork and scene-by-scene visual storytelling | NOT_STARTED | Convert the creative brief into Canva page prompts/layouts and verify actual page exports; no live export E2E is claimed. |
 | Learning-content engagement validation | NOT_STARTED | Pilot with students/teachers; evaluate title appeal, concept comprehension, persistence, hint usefulness and attitude toward mathematics without substituting engagement metrics for mastery. |
 
 
-**Thematic pilot CI evidence:** CI #231 on commit 264985354ed67fa0ac69fbbe6362b5c3e52716c9 passed all five jobs. The verify job passed 69 tests and uploaded the G07-M04 thematic YouTube sample artifact. This verifies code and generated package contracts only; it is not a student pilot or approval of real Canva artwork, narration, or final lesson videos.
+**Thematic pilot CI evidence:** CI #231 on commit 264985354ed67fa0ac69fbbe6362b5c3e52716c9 passed all five jobs for the creative brief/storyboard and manifest contracts. Chapter dossier storage, automatic output routing, source provenance and reusable cross-subject theme library are newer work and remain pending their own CI run.
