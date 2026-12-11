@@ -24,7 +24,7 @@ const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
 const clean = (value) => String(value ?? "").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
 function wrapTitle(value) {
-  const words = value.split(/\\s+/);
+  const words = value.split(/\s+/);
   const lines = [];
   let line = "";
   for (const word of words) {
@@ -45,7 +45,8 @@ const subject = clean(input.subject).toUpperCase();
 const grade = clean(input.grade).toUpperCase();
 if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.length > 80 || grade.length > 80) throw new Error("Title, subject or grade is outside its accepted length.");
 await mkdir(outputDir,{recursive:true});
-const titleFontSize = 58;\nconst titleLines = wrapTitle(title);
+const titleFontSize = 58;
+const titleLines = wrapTitle(title);
 const chapterData = [...(input.chapters ?? [])].sort((a,b)=>a.seconds-b.seconds);
 if (chapterData.length > 0) {
   if (chapterData.length < 3) throw new Error("YouTube chapters require at least three timestamps.");
