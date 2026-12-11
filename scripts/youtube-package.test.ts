@@ -59,9 +59,9 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(creativeBrief.thematicTitle).toBe("Laboratorium Kode Aljabar");
     expect(creativeBrief.engagementArc.map((item) => item.stage)).toContain("GUIDED_MISSION");
     const storyboard = JSON.parse(await readFile(path.join(output, "lesson-storyboard.json"), "utf8")) as { sessionArc: { O1: string; O2: string; O3: string } };
-    expect(storyboard.sessionArc.O1).toContain("ajarkan");
-    expect(storyboard.sessionArc.O2).toContain("hint");
-    expect(storyboard.sessionArc.O3).toContain("tantangan");
+    expect(storyboard.sessionArc.O1).toContain("Bentuk aljabar");
+    expect(storyboard.sessionArc.O2).toContain("Guided Practice");
+    expect(storyboard.sessionArc.O3).toContain("Apply & Reason");
     expect(metadata.description).toContain("Tujuan pembelajaran");
     expect(metadata.tags).toContain("Matematika");
     expect(metadata.chapters[1]?.time).toBe("00:18");
