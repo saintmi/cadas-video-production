@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G07-M04",
+  "reusableThemeId": "mission-lab-investigation",
+  "thematicTitleStatus": "PROPOSED_NOT_CURRICULUM_APPROVED",
+  "thematicTitle": "Laboratorium Kode Aljabar",
+  "academicSubtitle": "Bentuk Aljabar dan Persamaan Linear",
+  "premise": "Sistem energi di laboratorium berhenti karena kode ekspresi belum tersusun benar. Siswa membantu tim teknisi membaca simbol, menggabungkan suku sejenis, dan menjaga persamaan tetap seimbang.",
+  "studentRole": "Analis Kode Junior",
+  "world": "Laboratorium teknologi CADAS",
+  "hookQuestion": "Bagaimana jika dua kode terlihat berbeda, tetapi sebenarnya memiliki nilai yang sama?",
+  "visualMotifs": [
+    "panel kode bercahaya",
+    "kartu variabel x",
+    "ubin suku sejenis",
+    "timbangan persamaan",
+    "robot asisten ramah"
+  ],
+  "learningObjectives": [
+    "Mengelompokkan suku sejenis dengan benar.",
+    "Menyederhanakan ekspresi dengan menggabungkan suku sejenis.",
+    "Menggunakan sifat distributif untuk membentuk ekspresi ekuivalen.",
+    "Memahami PLSV sebagai kesetaraan dua ruas.",
+    "Menyelesaikan PLSV dan memeriksa solusi melalui substitusi kembali."
+  ],
+  "engagementArc": [
+    {
+      "stage": "HOOK",
+      "purpose": "Bangkitkan rasa ingin tahu melalui masalah cerita; jangan mulai dengan definisi panjang.",
+      "studentAction": "Memprediksi dan menyampaikan dugaan."
+    },
+    {
+      "stage": "DISCOVER",
+      "purpose": "Hubungkan pengalaman konkret dengan konsep matematika.",
+      "studentAction": "Mengamati pola, objek, atau situasi."
+    },
+    {
+      "stage": "EXPLAIN",
+      "purpose": "Ajarkan konsep secara eksplisit dengan contoh bertahap dan strategi yang benar.",
+      "studentAction": "Mengikuti model konkret → visual → simbol."
+    },
+    {
+      "stage": "GUIDED_MISSION",
+      "purpose": "Berikan latihan bertingkat dengan petunjuk dan umpan balik yang menjelaskan.",
+      "studentAction": "Mencoba, menerima hint, lalu memperbaiki strategi."
+    },
+    {
+      "stage": "CHALLENGE",
+      "purpose": "Uji transfer ke situasi baru tanpa menyelipkan konsep yang belum diajarkan.",
+      "studentAction": "Memilih strategi dan menjelaskan alasan."
+    },
+    {
+      "stage": "REFLECT",
+      "purpose": "Tunjukkan bahwa matematika adalah alat yang membantu memecahkan masalah.",
+      "studentAction": "Menyebutkan strategi yang dipelajari dan kapan menggunakannya."
+    }
+  ],
+  "learningDesignRules": [
+    "Cerita membuka rasa ingin tahu; konsep matematika tetap menjadi pusat penyelesaian.",
+    "Setiap istilah dan strategi matematika dijelaskan eksplisit, bukan disamarkan sebagai permainan.",
+    "Setiap contoh dan jawaban harus terhubung ke data soal yang tervalidasi.",
+    "Hint menjelaskan langkah berpikir; jangan hanya memberi penalti atau menyatakan salah.",
+    "Kesulitan meningkat bertahap dan memberi kesempatan mencoba ulang.",
+    "Tidak menggunakan timer wajib, hukuman skor, hadiah acak berbayar, atau mekanisme mempermalukan siswa.",
+    "Akhiri dengan refleksi singkat tentang kegunaan konsep matematika."
+  ]
+}
