@@ -169,6 +169,7 @@ const metadata={
   chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
 };
 const sha256=createHash("sha256").update(thumbnailBuffer).digest("hex");
+if (themeReference) await writeFile(path.join(outputDir,"theme-reference.json"),JSON.stringify(themeReference,null,2)+"\n");
 if (experience) {
   await writeFile(path.join(outputDir,"creative-brief.json"),JSON.stringify(experience,null,2)+"\n");
   await writeFile(path.join(outputDir,"lesson-storyboard.json"),JSON.stringify({
@@ -177,7 +178,9 @@ if (experience) {
     academicSubtitle: experience.academicSubtitle,
     beats: experience.engagementArc,
     sessionArc: chapterBrief.sessionArc,
-    visualMotifs: experience.visualMotifs
+    visualMotifs: experience.visualMotifs,
+    reusableThemeId: experience.reusableThemeId,
+    themeReference
   },null,2)+"\n");
 }
 await writeFile(path.join(outputDir,"youtube-metadata.json"),JSON.stringify(metadata,null,2)+"\n");
