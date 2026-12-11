@@ -31,7 +31,7 @@ The G07-M04 creative proposal uses the thematic title **Laboratorium Kode Aljaba
 
 ## Chapter-scoped production archive
 
-Every chapter has a permanent dossier under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`. Official generator runs with a registered `chapterCode` and no explicit output path are automatically stored in that chapter's `outputs/` directory, together with the input snapshot and source provenance. Cross-subject reusable theme patterns live separately in `production/theme-library/`; each chapter records its own adaptation and approval status. See [chapter archive rules](production/chapters/README.md), [shared theme library](production/theme-library/README.md), and the [G07-M04 dossier](production/chapters/mathematics/smp/g07-m04/README.md).
+Every chapter has a permanent dossier under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`. Official generator runs with a registered `chapterCode` and no explicit output path are automatically stored in that chapter's `outputs/` directory, together with the input snapshot and source provenance. Cross-subject reusable theme patterns live separately in `production/theme-library/`; each chapter records its own adaptation and approval status. Start new chapters from the [chapter dossier template](production/chapters/_template/README.md). See [chapter archive rules](production/chapters/README.md), [shared theme library](production/theme-library/README.md), and the [G07-M04 dossier](production/chapters/mathematics/smp/g07-m04/README.md).
 
 ## Documentation
 
