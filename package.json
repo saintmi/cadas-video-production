@@ -16,7 +16,8 @@
     "server:start": "node dist-server/src/server/main.js",
     "player:build": "tsc -p tsconfig.player.json",
     "player:browser-smoke": "node scripts/player-browser-smoke.mjs",
-    "youtube:build": "node scripts/youtube-package.mjs"
+    "youtube:build": "node scripts/youtube-package.mjs",
+    "chapter:youtube": "node scripts/youtube-package.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
