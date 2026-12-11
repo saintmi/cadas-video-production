@@ -43,12 +43,15 @@ if (input.keywords !== undefined && (!Array.isArray(input.keywords) || input.key
 }
 if (input.chapters !== undefined && !Array.isArray(input.chapters)) throw new Error("chapters must be an array.");
 const presets = {
+  "adventure-quest": { bg: "#0b2c58", panel: "#124a82", accent: "#ffd43b", text: "#ffffff", label: "MISI MATEMATIKA" },
   "math-chalkboard": { bg: "#101b2a", panel: "#1b2b40", accent: "#f2c94c", text: "#f7f4e9", label: "MATEMATIKA" },
   "concept-spotlight": { bg: "#101f35", panel: "#173b53", accent: "#62d5c3", text: "#f4f7fb", label: "KONSEP INTI" },
   "practice-challenge": { bg: "#251a36", panel: "#402650", accent: "#ffba69", text: "#fff5e9", label: "LATIHAN SOAL" },
   "general-learning": { bg: "#13263b", panel: "#1e4052", accent: "#8ac6ff", text: "#f7fbff", label: "CADAS BELAJAR" }
 };
-const themeId = input.theme ?? "math-chalkboard";
+const chapterBrief = input.creativeBrief ?? (input.chapterCode ? thematicChapterCatalog[input.chapterCode] : undefined);
+const experience = chapterBrief ? buildLessonExperience({ ...chapterBrief, learningObjectives: input.learningObjectives }) : null;
+const themeId = input.theme ?? chapterBrief?.visualPreset ?? "math-chalkboard";
 const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
 const clean = (value) => String(value ?? "").normalize("NFKC").split("").map((character) => {
@@ -77,7 +80,8 @@ function wrapTitle(value) {
   return lines;
 }
 const escapeXml = (value) => clean(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
-const title = clean(input.title);
+const title = clean(experience?.thematicTitle ?? input.title);
+const academicSubtitle = clean(experience?.academicSubtitle ?? input.academicSubtitle ?? input.title);
 const subject = clean(input.subject).toUpperCase();
 const grade = clean(input.grade).toUpperCase();
 if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.length > 80 || grade.length > 80) throw new Error("Title, subject or grade is outside its accepted length.");
