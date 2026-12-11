@@ -13,6 +13,33 @@ if (!inputArgument || !outputArgument) {
 const inputPath = path.resolve(inputArgument);
 const outputDir = path.resolve(outputArgument);
 const input = JSON.parse(await readFile(inputPath, "utf8"));
+if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("YouTube input must be a JSON object.");
+const requireText = (value, label, min, max) => {
+  if (typeof value !== "string" || value.trim().length < min || value.trim().length > max) {
+    throw new Error(label + " must be " + min + "–" + max + " characters.");
+  }
+};
+requireText(input.title, "title", 2, 120);
+requireText(input.subject, "subject", 2, 80);
+requireText(input.grade, "grade", 1, 80);
+requireText(input.videoDescription, "videoDescription", 20, 10000);
+if (input.series !== undefined) requireText(input.series, "series", 1, 150);
+if (input.lessonNumber !== undefined) requireText(input.lessonNumber, "lessonNumber", 1, 30);
+if (input.durationSeconds !== undefined && (!Number.isSafeInteger(input.durationSeconds) || input.durationSeconds <= 0)) {
+  throw new Error("durationSeconds must be a positive integer.");
+}
+if (input.sourceVideo !== undefined) {
+  let source;
+  try { source = new URL(input.sourceVideo); } catch { throw new Error("sourceVideo must be a valid public HTTP(S) URL."); }
+  if (!["http:", "https:"].includes(source.protocol)) throw new Error("sourceVideo must use HTTP(S).");
+}
+if (input.learningObjectives !== undefined && (!Array.isArray(input.learningObjectives) || input.learningObjectives.length > 8 || input.learningObjectives.some((item) => typeof item !== "string" || item.trim().length < 3 || item.trim().length > 200))) {
+  throw new Error("learningObjectives must contain at most 8 strings of 3–200 characters.");
+}
+if (input.keywords !== undefined && (!Array.isArray(input.keywords) || input.keywords.length > 20 || input.keywords.some((item) => typeof item !== "string" || item.trim().length < 2 || item.trim().length > 40))) {
+  throw new Error("keywords must contain at most 20 strings of 2–40 characters.");
+}
+if (input.chapters !== undefined && !Array.isArray(input.chapters)) throw new Error("chapters must be an array.");
 const presets = {
   "math-chalkboard": { bg: "#101b2a", panel: "#1b2b40", accent: "#f2c94c", text: "#f7f4e9", label: "MATEMATIKA" },
   "concept-spotlight": { bg: "#101f35", panel: "#173b53", accent: "#62d5c3", text: "#f4f7fb", label: "KONSEP INTI" },
@@ -55,7 +82,11 @@ if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.leng
 await mkdir(outputDir,{recursive:true});
 const titleFontSize = 58;
 const titleLines = wrapTitle(title);
-const chapterData = [...(input.chapters ?? [])].sort((a,b)=>a.seconds-b.seconds);
+const rawChapters = input.chapters ?? [];
+if (rawChapters.some((chapter) => !chapter || !Number.isSafeInteger(chapter.seconds) || chapter.seconds < 0 || typeof chapter.title !== "string" || chapter.title.trim().length < 1 || chapter.title.trim().length > 120)) {
+  throw new Error("Each chapter needs a non-negative integer seconds value and a 1–120 character title.");
+}
+const chapterData = [...rawChapters].sort((a,b)=>a.seconds-b.seconds);
 if (chapterData.length > 0) {
   if (chapterData.length < 3) throw new Error("YouTube chapters require at least three timestamps.");
   if (chapterData[0].seconds !== 0) throw new Error("The first YouTube chapter must begin at 00:00.");
