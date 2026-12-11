@@ -10,6 +10,7 @@ const sample = path.join(root, "examples/youtube-g07-m04.json");
 
 describe("YouTube publishing CLI artifacts", () => {
   let output = "";
+  let autoOutput = "";
   afterEach(async () => {
     if (output) await rm(output, { recursive: true, force: true });
     output = "";
@@ -64,6 +65,30 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(metadata.chapters[1]?.time).toBe("00:18");
     const weightedTagLength = metadata.tags.reduce((total, tag) => total + tag.length + (tag.includes(" ") ? 2 : 0), 0) + Math.max(0, metadata.tags.length - 1);
     expect(weightedTagLength).toBeLessThanOrEqual(500);
+  });
+
+
+  it("routes official chapter packages into the permanent chapter dossier by default", async () => {
+    const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+    input.outputArtifactId = "ci-test";
+    const inputPath = path.join(os.tmpdir(), "cadas-g07-m04-ci-test.json");
+    await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+    autoOutput = path.join(root, "production/chapters/mathematics/smp/g07-m04/outputs/ci-test");
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath], { cwd: root, encoding: "utf8" });
+    expect(run.status, run.stderr).toBe(0);
+    const provenance = JSON.parse(await readFile(path.join(autoOutput, "chapter-provenance.json"), "utf8")) as {
+      chapterCode: string; canonicalTitle: string; thematicTitleStatus: string; reusableThemeId: string;
+    };
+    expect(provenance.chapterCode).toBe("G07-M04");
+    expect(provenance.canonicalTitle).toBe("Bentuk Aljabar dan Persamaan Linear");
+    expect(provenance.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
+    expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
+    const report = JSON.parse(await readFile(path.join(autoOutput, "youtube-package-report.json"), "utf8")) as {
+      chapterCode: string; sourceOfTruth: { repository: string; ref: string };
+    };
+    expect(report.chapterCode).toBe("G07-M04");
+    expect(report.sourceOfTruth.repository).toBe("saintmi/cadas-cara-cerdas");
+    expect(await readFile(path.join(autoOutput, "input-snapshot.json"), "utf8")).toContain("G07-M04");
   });
 
   it("sanitizes public description and includes a source video link safely", async () => {
