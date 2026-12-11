@@ -55,6 +55,6 @@ npm run youtube:build -- examples/youtube-g07-m04.json
 
 Jika `chapterCode` terdaftar, output otomatis diarahkan ke dossier bab pada `outputs/youtube-package/`. Untuk eksperimen, output directory eksplisit tetap dapat diberikan, tetapi paket resmi bab harus disimpan di folder dossier.
 
-## Referensi pengembangan selanjutnya
+## Referensi tema lintas mata pelajaran\n\nTema induk: [mission-based discovery / investigation lab](../../../theme-library/mission-based-discovery.md). Gunakan pola naratifnya sebagai referensi saja; untuk mata pelajaran lain, ganti petunjuk, alat, representasi dan bukti akademik sesuai disiplin.\n\n## Referensi pengembangan selanjutnya
 
 Sebelum membuat video/HTML baru untuk bab ini, baca README, chapter.json, source-index, decisions, creative brief, storyboard, manifest dan changelog. Periksa status approval dan QA. Jangan mengulang keputusan yang telah dibuat tanpa alasan; bila mengubahnya, tambahkan catatan keputusan baru.
