@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G07-M04",
+  "subject": "Matematika",
+  "program": "Reguler",
+  "level": "SMP",
+  "grade": 7,
+  "semester": 1,
+  "canonicalTitle": "Bentuk Aljabar dan Persamaan Linear",
+  "thematicTitleProposal": "Laboratorium Kode Aljabar",
+  "thematicTitleStatus": "PROPOSED_NOT_CURRICULUM_APPROVED",
+  "reusableThemeId": "mission-lab-investigation",
+  "productionStatus": "CREATIVE_BRIEF_AND_YOUTUBE_PACKAGE_CI_VERIFIED",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "main",
+    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "paths": [
+      "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/00-KONSEP-AKADEMIK-G07-M04.md",
+      "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/01-RANCANGAN-VIDEO-DAN-HTML.md",
+      "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/02-RANCANGAN-ENAM-SESI.md",
+      "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/02-Video/video-1-bentuk-aljabar/NASKAH-NARASI-VIDEO-1.md",
+      "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/02-Video/video-1-bentuk-aljabar/PRODUCTION-MANIFEST.json"
+    ]
+  },
+  "scope": {
+    "onlineSessions": 6,
+    "manualSessions": 2,
+    "videos": 2,
+    "htmlUnits": 6,
+    "academicFocus": [
+      "suku sejenis",
+      "sifat distributif",
+      "ekspresi ekuivalen",
+      "Persamaan Linear Satu Variabel (PLSV) sebagai keseimbangan"
+    ],
+    "exclusions": [
+      "SPLDV",
+      "fungsi dan grafik fungsi",
+      "pertidaksamaan",
+      "ekspansi/faktorisasi tingkat lanjut tanpa dukungan mapping"
+    ]
+  },
+  "outputs": {
+    "creativeBrief": "outputs/creative-brief.json",
+    "storyboard": "outputs/lesson-storyboard.json",
+    "youtubePackage": "outputs/youtube-package/",
+    "video1": "outputs/video-01/",
+    "video2": "outputs/video-02/",
+    "html": [
+      "outputs/H01/",
+      "outputs/H02/",
+      "outputs/H03/",
+      "outputs/H04/",
+      "outputs/H05/",
+      "outputs/H06/"
+    ],
+    "qa": "qa/"
+  }
+}
