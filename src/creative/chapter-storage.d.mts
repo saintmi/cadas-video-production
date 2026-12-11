@@ -1,1 +1,1 @@
-export function resolveChapterOutputPath(repositoryRoot: string, chapter: { code: string; directory: string }, artifactId?: string): string;
+export function resolveChapterOutputPath(repositoryRoot: string, chapter: { code: string; directory: string } | null, artifactId?: string): string;

@@ -1,31 +1,52 @@
-# Chapter production archive
+# Production chapter dossiers
 
-Every curriculum chapter produced by CADAS Video has its own permanent dossier. Do not save final outputs only in a shared `output/` folder or temporary CI workspace.
+Each chapter is an independently traceable production record. Use the chapter code as the stable key; never rely on a display title or a temporary output path.
 
-## Directory convention
+## Required dossier structure
 
-`production/chapters/<subject>/<level>/<grade>-<chapter-code>/`
+```text
+<subject>/<level>/<chapter-code>/
+  chapter.json
+  README.md
+  references/
+    source-index.md
+    decisions.md
+    theme-adaptation.md
+  outputs/
+    creative-brief.json
+    lesson-storyboard.json
+    youtube-package/
+    video-01/
+    video-02/
+    H01/ ... Hnn/
+  qa/
+  versions/
+    CHANGELOG.md
+```
 
-Examples:
-- `mathematics/smp/g07-m04/`
-- `science/smp/g07-s01/`
-- `bahasa-indonesia/smp/g09-bi01/`
+## Artifact provenance contract
 
-Each dossier contains `chapter.json`, `README.md`, `references/`, `outputs/`, `qa/`, and `versions/`. Generated videos, HTML, narration, subtitles, Canva exports, YouTube packages, metadata, prompts and test evidence are stored under the matching chapter. Use immutable versioned subfolders for approved/released assets.
+Every generated artifact must be traceable to:
+- chapter code and canonical academic source ref/commit;
+- source paths and source snapshot hash where applicable;
+- thematic title and approval status (creative proposal is not curriculum approval);
+- reusable theme ID plus chapter-specific adaptation;
+- generator, template and prompt versions;
+- input manifest/snapshot and parent artifact IDs;
+- output checksum, creation time, QA result and approval state.
 
-## Shared theme references
+Keep generated artifacts in their chapter dossier. A shared cache or CI artifact may accelerate work, but it is not the permanent chapter archive. Never overwrite an approved/released artifact; create a new version and record impact/revalidation.
 
-Cross-subject theme families live in `production/theme-library/`. A chapter references a stable `reusableThemeId` and stores its own adapted brief/storyboard. Do not copy a theme master into every chapter or overwrite it with chapter-specific content.
+## Cross-subject theme reuse
 
-## Required provenance on every artifact
+Use `production/theme-library/` as a catalog of narrative mechanics. Reuse the structure, not subject content. Each chapter must have a local `references/theme-adaptation.md` that explains how the theme was translated into that discipline and which subject-specific evidence, representations, vocabulary and misconceptions must remain accurate.
 
-Record chapter code, artifact ID/version, academic source commit/paths, generator version, input snapshot/hash, theme ID/version, prompt/template version, creation date, status, checksum for binary files, and QA/approval references.
+## New chapter checklist
 
-## Status vocabulary
-
-`draft`, `in_review`, `approved`, `released`, `superseded`, `needs_revalidation`. Only a human academic/production approval can move a lesson artifact to approved/released.
-
-
-## New chapter setup
-
-Start from [the chapter dossier template](_template/README.md). Do not add a chapter to the generator registry until its canonical source and dossier exist.
+1. Confirm source curriculum mapping and pin the source commit.
+2. Create a dossier from `_template/`.
+3. Register the chapter in the thematic catalog and link a reusable theme.
+4. Generate the creative brief and storyboard into the dossier.
+5. Produce video, HTML, YouTube package and source assets into separate child folders.
+6. Run academic, visual, audio, technical and browser QA.
+7. Record review/approval decisions and append the version changelog.
