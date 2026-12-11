@@ -13,7 +13,7 @@
   "productionStatus": "CREATIVE_BRIEF_AND_YOUTUBE_PACKAGE_CI_VERIFIED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
-    "ref": "main",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
     "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
     "paths": [
       "docs/materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/00-KONSEP-AKADEMIK-G07-M04.md",
