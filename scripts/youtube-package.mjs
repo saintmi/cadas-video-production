@@ -24,8 +24,13 @@ const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
 const clean = (value) => String(value ?? "").normalize("NFKC").split("").map((character) => {
   const code = character.codePointAt(0) ?? 0;
-  return code <= 0x1f || code === 0x7f ? " " : character;
-}).join("").replace(/\\s+/g, " ").trim();
+  return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
+}).join("").replace(/\s+/g, " ").trim();
+const cleanDescription = (value) => String(value ?? "").normalize("NFKC").split("").map((character) => {
+  const code = character.codePointAt(0) ?? 0;
+  if (character === "\n" || character === "\r" || character === "\t") return character;
+  return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
+}).join("").replaceAll("\r\n", "\n").replaceAll("\r", "\n");
 function wrapTitle(value) {
   const words = value.split(/\s+/);
   const lines = [];
@@ -81,12 +86,22 @@ const timecode = (seconds) => {
   const value=Math.max(0,Math.floor(seconds)), h=Math.floor(value/3600), m=Math.floor(value%3600/60), s=value%60;
   return h ? [h,m,s].map(part=>String(part).padStart(2,"0")).join(":") : [m,s].map(part=>String(part).padStart(2,"0")).join(":");
 };
-const tags=[...new Set(["CADAS","belajar "+clean(input.subject),clean(input.subject),clean(input.grade),clean(input.series ?? "CADAS Belajar"),cleanTitle,...(input.keywords ?? []).map(clean),"video pembelajaran","pendidikan Indonesia"].map(tag=>tag.slice(0,30)).filter(Boolean))].slice(0,30);
+const tagCandidates=[...new Set(["CADAS","belajar "+clean(input.subject),clean(input.subject),clean(input.grade),clean(input.series ?? "CADAS Belajar"),cleanTitle,...(input.keywords ?? []).map(clean),"video pembelajaran","pendidikan Indonesia"].map(tag=>tag.slice(0,100)).filter(Boolean))];
+const tags=[];
+let tagCharacters=0;
+for(const tag of tagCandidates){
+ const next=tagCharacters+(tags.length?1:0)+tag.length+(tag.includes(" ")?2:0);
+ if(next>500) continue;
+ tags.push(tag);
+ tagCharacters=next;
+ if(tags.length===30) break;
+}
 const hashtags=[...new Set(["#CADAS","#Pendidikan","#"+tagSlug(input.subject),...(input.keywords ?? []).slice(0,5).map(item=>"#"+tagSlug(item))])].filter(item=>item!=="#").slice(0,10);
 const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembelajaran:\n"+input.learningObjectives.map(item=>"• "+clean(item)).join("\n") : "";
 const chapterText=chapterData.length ? "\n\n"+chapterData.map(item=>timecode(item.seconds)+" "+clean(item.title)).join("\n") : "";
+const source=input.sourceVideo ? "\\n\\nVideo pembelajaran: "+clean(input.sourceVideo) : "";
 const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
-const description=[cleanTitle,"",String(input.videoDescription ?? "").trim(),objectiveText,chapterText,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
+const description=[cleanTitle,"",cleanDescription(input.videoDescription).trim(),objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
 const metadata={
   title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+" | CADAS").slice(0,100),
   description,tags,hashtags,categoryId:"27",language:"id",
