@@ -7,7 +7,7 @@ const sample = {
   videoDescription: "Pelajari variabel, koefisien, konstanta, dan cara mengenali bentuk aljabar melalui contoh sederhana.",
   learningObjectives: ["Mengidentifikasi variabel", "Membedakan koefisien dan konstanta"],
   keywords: ["variabel", "koefisien", "konstanta"],
-  chapters: [{ seconds: 0, title: "Pembukaan" }, { seconds: 93, title: "Mengenal variabel" }],
+  chapters: [{ seconds: 0, title: "Pembukaan" }, { seconds: 93, title: "Mengenal variabel" }, { seconds: 180, title: "Contoh bentuk aljabar" }],
   includeWebsite: true
 };
 describe("YouTube metadata", () => {
