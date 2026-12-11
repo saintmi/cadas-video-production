@@ -26,6 +26,8 @@ export function buildLessonExperience(input) {
   const experience = {
     schemaVersion: "1.0.0",
     chapterCode,
+    reusableThemeId: input.reusableThemeId ?? null,
+    thematicTitleStatus: input.thematicTitleStatus ?? "PROPOSED",
     thematicTitle,
     academicSubtitle,
     premise,
