@@ -23,6 +23,22 @@ const themeId = input.theme ?? "math-chalkboard";
 const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
 const clean = (value) => String(value ?? "").normalize("NFKC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+function wrapTitle(value) {
+  const words = value.split(/\\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const next = line ? line + " " + word : word;
+    if (next.length > 29 && line) { lines.push(line); line = word; }
+    else line = next;
+  }
+  if (line) lines.push(line);
+  if (lines.length > 3) {
+    lines.length = 3;
+    lines[2] = lines[2].slice(0, 26).trimEnd() + "…";
+  }
+  return lines;
+}
 const escapeXml = (value) => clean(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 const title = clean(input.title);
 const subject = clean(input.subject).toUpperCase();
@@ -31,6 +47,14 @@ if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.leng
 await mkdir(outputDir,{recursive:true});
 const titleFontSize = 58;\nconst titleLines = wrapTitle(title);
 const chapterData = [...(input.chapters ?? [])].sort((a,b)=>a.seconds-b.seconds);
+if (chapterData.length > 0) {
+  if (chapterData.length < 3) throw new Error("YouTube chapters require at least three timestamps.");
+  if (chapterData[0].seconds !== 0) throw new Error("The first YouTube chapter must begin at 00:00.");
+  for (let index = 1; index < chapterData.length; index += 1) {
+    if (chapterData[index].seconds - chapterData[index - 1].seconds < 10) throw new Error("YouTube chapters must be at least 10 seconds apart.");
+  }
+  if (input.durationSeconds && chapterData.some((chapter) => chapter.seconds >= input.durationSeconds)) throw new Error("Chapter timestamps must be inside the video duration.");
+}
 const svg = `<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${theme.bg}"/><stop offset="1" stop-color="#07111f"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern></defs>
 <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
