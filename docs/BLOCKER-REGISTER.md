@@ -3,12 +3,12 @@
 **Last reviewed:** 2026-12-11  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest verified commit:** `9bd8491339eaff474b8bc86c4737d80bbfb9f4fa`  
-**Latest CI:** [#204 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687471000)
+**Latest verified commit:** `91d6085cf48ece03be322257bbaa4dd8cc08d42a`  
+**Latest CI:** [#206 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687710302)
 
 ## Verified release foundation
 
-CI #204 completed all five jobs successfully:
+CI #206 completed all five jobs successfully:
 
 1. `verify`: npm install, blocking high/critical audit, TypeScript typecheck, unit/contract tests, lint, production build, renderer build, student player build, and API build.
 2. `api-container-smoke`: standalone control-plane API container builds.
@@ -16,7 +16,7 @@ CI #204 completed all five jobs successfully:
 4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
 5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
 
-The repository still has exactly one branch: `main`. CI #204 verifies YouTube input validation, metadata limits, real 1280×720 Sharp thumbnail generation, and uploads the generated sample package as a 14-day workflow artifact; the remaining four jobs also passed.
+The repository still has exactly one branch: `main`. CI #206 verifies YouTube input validation, metadata limits, real 1280×720 Sharp thumbnail generation, and the workflow artifact step; the remaining four jobs also passed. The generated sample artifact from CI #204 was downloaded and visually inspected.
 
 ## Current blocker register
 
