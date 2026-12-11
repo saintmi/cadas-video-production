@@ -180,3 +180,20 @@ CADAS Video baru layak disebut siap produksi jika:
 ## 12. Batasan dokumen
 
 Dokumen ini mendefinisikan perilaku produk, bukan klaim bahwa seluruh fitur telah tersedia. Status implementasi harus dirujuk pada delivery plan, test report, dan source code. Jangan menyatakan layanan terintegrasi atau video selesai tanpa bukti transaksi dan artefak yang dapat diperiksa.
+
+
+## 12. Thematic learning experience
+
+Every lesson has two linked identities:
+1. **Thematic invitation** — a short, memorable mission title and a story world that makes the student curious.
+2. **Academic promise** — a clear subtitle that names the actual mathematics being learned.
+
+The creative layer must serve the academic layer. A lesson should move from a curiosity hook to concrete discovery, explicit concept teaching, guided practice with useful hints, a transfer challenge, and reflection on how mathematics solved the problem. Students should feel capable and increasingly interested in mathematics, not merely entertained by a video.
+
+For the G07-M04 pilot:
+- Theme: **Laboratorium Kode Aljabar**
+- Academic subtitle: **Bentuk Aljabar dan Persamaan Linear**
+- Learner role: **Analis Kode Junior**
+- Story world: **Laboratorium teknologi CADAS**
+
+The story must never hide mathematical information, introduce an untaught concept as a surprise, or override verified values. All numbers, diagrams, worked examples, and keys remain tied to source evidence and academic checks. Game mechanics use retry, progressive hints, and optional timing; no compulsory timer, punitive scoring, or humiliating feedback.
