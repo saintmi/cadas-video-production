@@ -27,7 +27,7 @@ npm install
 npm run youtube:build -- examples/youtube-g07-m04.json output/youtube/g07-m04
 ```
 
-Thumbnail themes: `math-chalkboard`, `concept-spotlight`, `practice-challenge`, and `general-learning`. Generated material is a draft for editorial review; the command does not upload or publish on YouTube. See [YouTube publishing guide](docs/YOUTUBE-PUBLISHING.md).
+Thumbnail themes: `math-chalkboard`, `concept-spotlight`, `practice-challenge`, and `general-learning`. CI retains a sample generated package as a downloadable workflow artifact for 14 days. Generated material is a draft for editorial review; the command does not upload or publish on YouTube. See [YouTube publishing guide](docs/YOUTUBE-PUBLISHING.md).
 
 ## Documentation
 
