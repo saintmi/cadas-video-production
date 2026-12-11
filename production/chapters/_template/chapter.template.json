@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "<CHAPTER-CODE>",
+  "subject": "<SUBJECT>",
+  "program": "<PROGRAM>",
+  "level": "<LEVEL>",
+  "grade": 0,
+  "semester": 0,
+  "canonicalTitle": "<OFFICIAL ACADEMIC TITLE>",
+  "thematicTitleProposal": null,
+  "thematicTitleStatus": "NOT_PROPOSED",
+  "reusableThemeId": null,
+  "sourceOfTruth": {
+    "repository": "<OWNER/REPO>",
+    "ref": "<IMMUTABLE-COMMIT>",
+    "paths": []
+  },
+  "learningObjectives": [],
+  "scopeExclusions": [],
+  "outputs": {},
+  "status": "draft"
+}
