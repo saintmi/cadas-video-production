@@ -1,5 +1,6 @@
 export const reusableThemeLibrary = {
   "mission-lab-investigation": {
+    version: "1.0.0",
     id: "mission-lab-investigation",
     family: "mission-based discovery",
     status: "reusable_reference",
