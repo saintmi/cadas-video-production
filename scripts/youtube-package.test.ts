@@ -1,0 +1,77 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import sharp from "sharp";
+
+const root = process.cwd();
+const sample = path.join(root, "examples/youtube-g07-m04.json");
+
+describe("YouTube publishing CLI artifacts", () => {
+  let output = "";
+  afterEach(async () => {
+    if (output) await rm(output, { recursive: true, force: true });
+    output = "";
+  });
+
+  it("creates branded 1280x720 PNG and complete metadata package offline", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-"));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", sample, output], {
+      cwd: root, encoding: "utf8"
+    });
+    expect(run.status, run.stderr).toBe(0);
+
+    const imagePath = path.join(output, "youtube-thumbnail.png");
+    const image = await sharp(imagePath).metadata();
+    expect(image.format).toBe("png");
+    expect(image.width).toBe(1280);
+    expect(image.height).toBe(720);
+
+    const report = JSON.parse(await readFile(path.join(output, "youtube-package-report.json"), "utf8")) as {
+      status: string; theme: string; thumbnail: { sha256: string; width: number; height: number };
+    };
+    expect(report.status).toBe("prepared_not_published");
+    expect(report.theme).toBe("math-chalkboard");
+    expect(report.thumbnail.sha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(report.thumbnail.width).toBe(1280);
+    expect(report.thumbnail.height).toBe(720);
+
+    const metadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as {
+      title: string; description: string; tags: string[]; chapters: { time: string }[];
+    };
+    expect(metadata.title).toContain("Bentuk Aljabar");
+    expect(metadata.description).toContain("Tujuan pembelajaran");
+    expect(metadata.tags).toContain("Matematika");
+    expect(metadata.chapters[1]?.time).toBe("00:18");
+  });
+
+  it.each(["concept-spotlight", "practice-challenge", "general-learning"])(
+    "generates the %s visual preset", async (theme) => {
+      output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-theme-"));
+      const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+      input.theme = theme;
+      const inputPath = path.join(output, "input.json");
+      await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+      const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath, path.join(output, "package")], {
+        cwd: root, encoding: "utf8"
+      });
+      expect(run.status, run.stderr).toBe(0);
+      const report = JSON.parse(await readFile(path.join(output, "package/youtube-package-report.json"), "utf8")) as { theme: string };
+      expect(report.theme).toBe(theme);
+    }
+  });
+
+  it("rejects an unknown theme instead of silently falling back", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-invalid-"));
+    const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+    input.theme = "unapproved-brand";
+    const inputPath = path.join(output, "input.json");
+    await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath, path.join(output, "package")], {
+      cwd: root, encoding: "utf8"
+    });
+    expect(run.status).not.toBe(0);
+    expect(run.stderr).toContain("Unknown theme preset");
+  });
+});
