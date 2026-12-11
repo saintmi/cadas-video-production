@@ -1,6 +1,8 @@
 export type LessonExperience = {
   schemaVersion: "1.0.0";
   chapterCode: string;
+  reusableThemeId?: string | null;
+  thematicTitleStatus?: string;
   thematicTitle: string;
   academicSubtitle: string;
   premise: string;
