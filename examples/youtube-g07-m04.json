@@ -1,0 +1,44 @@
+{
+  "title": "Bentuk Aljabar",
+  "subject": "Matematika",
+  "grade": "SMP Kelas 7",
+  "series": "CADAS Matematika SMP",
+  "lessonNumber": "G07-M04 · Video 1",
+  "theme": "math-chalkboard",
+  "videoDescription": "Kenali variabel, koefisien, konstanta, dan suku sejenis. Video ini membahas pengertian bentuk aljabar dan contoh sederhana untuk siswa SMP Kelas 7.",
+  "learningObjectives": [
+    "Mengidentifikasi variabel, koefisien, dan konstanta",
+    "Mengenali suku sejenis dalam bentuk aljabar"
+  ],
+  "keywords": [
+    "bentuk aljabar",
+    "variabel",
+    "koefisien",
+    "konstanta",
+    "suku sejenis",
+    "matematika SMP"
+  ],
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Pembukaan"
+    },
+    {
+      "seconds": 18,
+      "title": "Apa itu bentuk aljabar?"
+    },
+    {
+      "seconds": 75,
+      "title": "Variabel, koefisien, dan konstanta"
+    },
+    {
+      "seconds": 185,
+      "title": "Contoh suku sejenis"
+    },
+    {
+      "seconds": 270,
+      "title": "Rangkuman"
+    }
+  ],
+  "includeWebsite": true
+}
