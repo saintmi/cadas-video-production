@@ -60,7 +60,7 @@ describe("YouTube publishing CLI artifacts", () => {
       const report = JSON.parse(await readFile(path.join(output, "package/youtube-package-report.json"), "utf8")) as { theme: string };
       expect(report.theme).toBe(theme);
     }
-  });
+  );
 
   it("rejects an unknown theme instead of silently falling back", async () => {
     output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-invalid-"));
