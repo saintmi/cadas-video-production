@@ -3,12 +3,12 @@
 **Last reviewed:** 2026-12-11  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest verified commit:** `c1d122f9526595f132eaebd140d9a90df5b498a2`  
-**Latest CI:** [#187 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48685344483)
+**Latest verified commit:** `9bd8491339eaff474b8bc86c4737d80bbfb9f4fa`  
+**Latest CI:** [#204 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48687471000)
 
 ## Verified release foundation
 
-CI #187 completed all five jobs successfully:
+CI #204 completed all five jobs successfully:
 
 1. `verify`: npm install, blocking high/critical audit, TypeScript typecheck, unit/contract tests, lint, production build, renderer build, student player build, and API build.
 2. `api-container-smoke`: standalone control-plane API container builds.
@@ -16,7 +16,7 @@ CI #187 completed all five jobs successfully:
 4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
 5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
 
-The repository still has exactly one branch: `main`. CI #187 verifies the YouTube thumbnail/metadata package as part of the `verify` job; the remaining four jobs also passed.
+The repository still has exactly one branch: `main`. CI #204 verifies YouTube input validation, metadata limits, real 1280×720 Sharp thumbnail generation, and uploads the generated sample package as a 14-day workflow artifact; the remaining four jobs also passed.
 
 ## Current blocker register
 
@@ -33,7 +33,7 @@ The repository still has exactly one branch: `main`. CI #187 verifies the YouTub
 | B-09 | P1 | Approval UI | Artifact-bound approval routes and database reviewer-separation triggers exist. A reviewer-facing UI and live authenticated workflow remain. |
 | B-10 | P1 | HTML Player release integration | Standalone player package and Chromium checkpoint tests pass. The release API/storage pipeline does not yet publish the generated package or connect student progress to the LMS backend. |
 | B-11 | P1 | Batch/reliability operations | Dead-letter operations UI, worker fleet metrics, alerting, fault injection and batch controls remain. |
-| B-13 | P1 | YouTube publishing assets | Local offline pack generator implemented and CI verified: official CADAS logo bundled, four brand themes, 1280×720 PNG, title/description/tags/hashtags/category/playlist suggestion/chapter timecodes, JSON/TXT/CSV reports and thumbnail SHA-256. Human review of typography/layout for real lesson examples remains; YouTube OAuth upload/scheduling/playlist creation not implemented. |
+| B-13 | P1 | YouTube publishing assets | Local offline pack generator CI verified: official CADAS logo bundled, four themes, 1280×720 PNG, title/description/tags/hashtags/category/playlist suggestion/validated chapter timecodes, public-text sanitization, 500-character weighted tag budget, upload decision checklist, JSON/TXT/CSV reports and thumbnail SHA-256. CI #204 retains a downloadable example package for 14 days. Actual example PNG was visually inspected. Human review for each real lesson remains; YouTube OAuth upload/scheduling/playlist creation not implemented. |
 | B-12 | P0 | Production provisioning | No dedicated CADAS Video database, OIDC secrets, private storage, production worker or production deployment has been provisioned. |
 
 ## Important boundaries
