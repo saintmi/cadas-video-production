@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "chapterCode": "G07-M04",
   "subject": "Matematika",
   "program": "Reguler",
@@ -57,8 +57,9 @@
     ],
     "qa": "qa/"
   },
-  "academicDocuments": {
+  "workingDocuments": {
     "references": "references.md",
-    "rawMaterials": "raw-materials.md"
+    "rawMaterials": "raw-materials.md",
+    "thematicConcept": "thematic-concept.md"
   }
 }
