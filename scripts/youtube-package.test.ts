@@ -78,7 +78,9 @@ describe("YouTube publishing CLI artifacts", () => {
     autoOutput = path.join(root, "production/chapters/mathematics/smp/g07-m04/outputs/ci-test");
     const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath], { cwd: root, encoding: "utf8" });
     expect(run.status, run.stderr).toBe(0);
-    const themeReference = JSON.parse(await readFile(path.join(autoOutput, "theme-reference.json"), "utf8")) as { id: string; adaptationBySubject: { mathematics: string } };\n    expect(themeReference.id).toBe("mission-lab-investigation");\n    expect(themeReference.adaptationBySubject.mathematics).toContain("persamaan");\n    const provenance = JSON.parse(await readFile(path.join(autoOutput, "chapter-provenance.json"), "utf8")) as {
+    const themeReference = JSON.parse(await readFile(path.join(autoOutput, "theme-reference.json"), "utf8")) as { id: string; adaptationBySubject: { mathematics: string } };
+    expect(themeReference.id).toBe("mission-lab-investigation");
+    expect(themeReference.adaptationBySubject.mathematics).toContain("persamaan");\n    const provenance = JSON.parse(await readFile(path.join(autoOutput, "chapter-provenance.json"), "utf8")) as {
       chapterCode: string; canonicalTitle: string; thematicTitleStatus: string; reusableThemeId: string;
     };
     expect(provenance.chapterCode).toBe("G07-M04");
