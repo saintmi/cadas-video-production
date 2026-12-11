@@ -29,6 +29,10 @@ npm run youtube:build -- examples/youtube-g07-m04.json output/youtube/g07-m04
 
 The G07-M04 pilot uses the thematic title **Laboratorium Kode Aljabar** with the academic subtitle **Bentuk Aljabar dan Persamaan Linear**. Its package includes a learner-engagement brief and storyboard: hook → discover → explain → guided mission → challenge → reflect. The production manifest can carry the same lesson experience and assign story beats to scenes. The story is the invitation; explicit mathematical teaching, verified examples, helpful feedback, and learner confidence are the learning outcome. Visual presets include adventure-quest, math-chalkboard, concept-spotlight, practice-challenge, and general-learning. CI retains a sample generated package as a downloadable workflow artifact for 14 days. Generated material is a draft for editorial review; the command does not upload or publish on YouTube. See [YouTube publishing guide](docs/YOUTUBE-PUBLISHING.md).
 
+## Chapter-scoped production archive
+
+Every chapter has a permanent dossier under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`. Official generator runs with a registered `chapterCode` and no explicit output path are automatically stored in that chapter's `outputs/` directory, together with the input snapshot and source provenance. Cross-subject reusable theme patterns live separately in `production/theme-library/`; each chapter records its own adaptation and approval status. See [chapter archive rules](production/chapters/README.md), [shared theme library](production/theme-library/README.md), and the [G07-M04 dossier](production/chapters/mathematics/smp/g07-m04/README.md).
+
 ## Documentation
 
 - [Application reference](docs/PRODUCT-REFERENCE.md)
