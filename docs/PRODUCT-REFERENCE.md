@@ -151,6 +151,17 @@ Standar visual pilot yang sudah disepakati:
 - brand CADAS dan alamat situs sesuai aset resmi;
 - checkpoint dijawab melalui HTML player, bukan ditampilkan jawabannya di video.
 
+## 10A. YouTube publishing package
+
+Untuk setiap video pembelajaran yang lolos audit produksi, CADAS Video menyiapkan paket publikasi YouTube secara lokal:
+- Thumbnail PNG 1280×720, 16:9, dengan logo CADAS resmi yang dibundel di repository.
+- Preset identitas visual: math chalkboard, concept spotlight, practice challenge, general learning.
+- Judul, deskripsi Indonesia, tujuan belajar, tags, hashtags, kategori Education, playlist suggestion dan chapter timecodes apabila data waktu tersedia.
+- Berkas JSON, TXT, CSV dan laporan checksum thumbnail.
+- Semua output berstatus draft/prepared dan tidak otomatis diunggah atau dipublikasikan.
+
+Metadata publik tidak boleh menyertakan identitas siswa, tautan sumber privat, jawaban checkpoint, atau catatan reviewer. Producer wajib memeriksa ejaan, kebenaran materi, keterbacaan thumbnail, hak aset, serta kesesuaian judul/deskripsi sebelum mengunggah. Logo resmi berada pada `assets/branding/cadas-logo.png`; runtime generator tidak mengambil logo dari jaringan.
+
 ## 11. Kriteria keberhasilan produk
 
 CADAS Video baru layak disebut siap produksi jika:
