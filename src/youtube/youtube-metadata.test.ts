@@ -22,7 +22,7 @@ describe("YouTube metadata", () => {
     expect(result.description).toContain("lescadas.site");
   });
   it("normalizes untrusted whitespace and de-duplicates tags", () => {
-    const result = buildYouTubeMetadata({ ...sample, title: "  Bentuk\\nAljabar ", keywords: ["variabel", "variabel"] });
+    const result = buildYouTubeMetadata({ ...sample, title: "  Bentuk\nAljabar ", keywords: ["variabel", "variabel"] });
     expect(result.title).toBe("G07-M04 · Bentuk Aljabar | CADAS");
     expect(result.tags.filter((tag) => tag === "variabel")).toHaveLength(1);
   });
