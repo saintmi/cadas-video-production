@@ -113,8 +113,22 @@ await writeFile(path.join(outputDir,"youtube-metadata.json"),JSON.stringify(meta
 await writeFile(path.join(outputDir,"youtube-title.txt"),metadata.title+"\n");
 await writeFile(path.join(outputDir,"youtube-description.txt"),metadata.description+"\n");
 await writeFile(path.join(outputDir,"youtube-tags.csv"),"tag\n"+tags.map(tag=>'"'+tag.replace(/"/g,'""')+'"').join("\n")+"\n");
+const uploadChecklist = {
+  status: "requires_operator_review",
+  audience: { selected: null, allowed: ["made_for_kids", "not_made_for_kids"], required: true, note: "Choose based on the intended audience and applicable policy; do not infer solely from school grade." },
+  visibility: { selected: "private", requiredReviewBeforePublic: true },
+  alteredOrSyntheticContentDisclosure: { selected: null, allowed: ["yes", "no"], required: true, note: "Review whether realistic altered or synthetic content requires disclosure." },
+  paidPromotionDisclosure: { selected: null, allowed: ["yes", "no"], required: true },
+  license: { selected: null, allowed: ["standard_youtube_license", "creative_commons"], required: true, note: "Confirm ownership and permission for all visual, audio and third-party assets." },
+  captions: { status: "verify_indonesian_captions" },
+  thumbnail: { status: "review_readability_and_branding" },
+  academicAccuracy: { status: "human_approval_required" },
+  linksAndDescription: { status: "review_all_public_links_and_claims" },
+  playlist: { suggestion: metadata.playlistTitle, action: "select_existing_or_create_manually" }
+};
+await writeFile(path.join(outputDir,"youtube-upload-checklist.json"),JSON.stringify(uploadChecklist,null,2)+"\n");
 await writeFile(path.join(outputDir,"youtube-package-report.json"),JSON.stringify({
  status:"prepared_not_published",theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
- metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv"]
+ metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json"]
 },null,2)+"\n");
 process.stdout.write(JSON.stringify({outputDir,thumbnailPath,sha256,title:metadata.title,tagCount:tags.length,chapters:metadata.chapters.length})+"\n");
