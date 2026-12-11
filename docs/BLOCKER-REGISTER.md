@@ -55,7 +55,7 @@ A blocker closes only when implementation, regression tests, CI for the exact co
 
 ## Thematic learning experience handoff (current implementation; CI pending)
 
-The approved curriculum theme for G07-M04 is **Laboratorium Kode Aljabar** with the academic subtitle **Bentuk Aljabar dan Persamaan Linear**. CADAS Video now has:
+The canonical curriculum title for G07-M04 is **Bentuk Aljabar dan Persamaan Linear**. **Laboratorium Kode Aljabar** is a proposed creative story wrapper only; the source curriculum does not approve this as the official theme. CADAS Video now has:
 - a typed thematic chapter catalog entry for the pilot;
 - a validated creative brief with story premise, student role, world, hook question, visual motifs, and learning objectives;
 - a six-stage engagement arc (HOOK, DISCOVER, EXPLAIN, GUIDED_MISSION, CHALLENGE, REFLECT);
@@ -85,3 +85,8 @@ Not verified by this CI:
 - Live Canva page creation/export and real illustration review.
 - Live Charon TTS production and final MP4 pilot acceptance.
 - Student/teacher usability evidence that the new stories improve interest and understanding.
+
+
+## Chapter dossier and reusable theme storage (CI pending)
+
+New implementation work adds a permanent chapter folder convention under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`, with a G07-M04 dossier, pinned curriculum source references, decision log, output map, QA folder and changelog. The generator can route registered chapter packages into that folder and writes input snapshot, source provenance and reusable theme reference alongside the generated assets. A separate shared theme library allows narrative patterns to be reused across Mathematics, Science, languages and Social Studies without copying subject content. This work is not marked verified until CI passes.
