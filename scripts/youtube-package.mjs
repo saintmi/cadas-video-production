@@ -22,7 +22,10 @@ const presets = {
 const themeId = input.theme ?? "math-chalkboard";
 const theme = presets[themeId];
 if (!theme) throw new Error("Unknown theme preset: " + themeId);
-const clean = (value) => String(value ?? "").normalize("NFKC").replace(/[\x00-\x1f\x7f]/g, " ").replace(/\s+/g, " ").trim();
+const clean = (value) => String(value ?? "").normalize("NFKC").split("").filter((character) => {
+  const code = character.codePointAt(0) ?? 0;
+  return !(code <= 0x1f || code === 0x7f);
+}).join("").replace(/\\s+/g, " ").trim();
 function wrapTitle(value) {
   const words = value.split(/\s+/);
   const lines = [];
