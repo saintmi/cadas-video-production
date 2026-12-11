@@ -2,63 +2,31 @@
 
 **Mata pelajaran:** Matematika · **Program:** Reguler · **Jenjang:** SMP · **Kelas:** 7 · **Semester:** 1
 
-Folder ini adalah dossier produksi CADAS Video untuk satu bab. Semua hasil, versi, keputusan, dan bukti QA yang dibuat CADAS Video untuk G07-M04 harus disimpan di sini agar pengembangan berikutnya dapat membaca riwayat bab tanpa menebak dari percakapan atau folder sementara.
+Folder ini adalah dossier produksi satu bab. Semua hasil video, HTML, QA dan versinya berada di sini.
 
-## Identitas dan batas sumber
+## Dua dokumen akademik utama
 
-- Judul akademik kanonis: **Bentuk Aljabar dan Persamaan Linear**.
-- Judul tematik **Laboratorium Kode Aljabar** masih proposal kreatif, bukan judul atau tema yang telah disahkan oleh dokumen kurikulum.
-- Fokus sumber: suku sejenis, sifat distributif, ekspresi ekuivalen, dan PLSV sebagai keseimbangan.
-- Alokasi sumber: 2 siklus = 8 sesi (6 online + 2 manual); rancangan dua video dan enam HTML.
-- Batas cakupan: jangan memasukkan SPLDV, fungsi/grafik fungsi, pertidaksamaan, atau materi lanjutan tanpa bukti mapping.
+- [references.md](references.md) — sumber kanonis, mapping, cakupan, prasyarat, keputusan dan tema.
+- [raw-materials.md](raw-materials.md) — konsep, metode, contoh, soal/kunci, miskonsepsi, naskah video dan peta interaksi HTML seluruh sesi.
 
-## Sumber kanonis
+Keduanya adalah satu-satunya dokumen akademik kerja bab ini. Jangan memecahnya menjadi file konsep, metode, bank soal, miskonsepsi, storyboard, atau referensi tambahan. Jika perlu memperbarui materi, edit `raw-materials.md`; jika sumber, batas, keputusan atau tema berubah, edit `references.md`.
 
-Sumber utama tetap berada di repositori kurikulum [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas). CADAS Video menyimpan referensi path, ref/commit, dan salinan produksi yang dihasilkan; jangan mengedit ulang sumber akademik di sini tanpa sinkronisasi dan review.
+## Output produksi
 
-- [Konsep akademik G07-M04](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/Semester%201/Aljabar/00-KONSEP-AKADEMIK-G07-M04.md)
-- [Rancangan dua video dan enam HTML](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/Semester%201/Aljabar/01-RANCANGAN-VIDEO-DAN-HTML.md)
-- [Rancangan enam sesi](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/Semester%201/Aljabar/02-RANCANGAN-ENAM-SESI.md)
-- [Naskah narasi Video 1](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/Semester%201/Aljabar/02-Video/video-1-bentuk-aljabar/NASKAH-NARASI-VIDEO-1.md)
-- [Manifest produksi Video 1](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/Semester%201/Aljabar/02-Video/video-1-bentuk-aljabar/PRODUCTION-MANIFEST.json)
+- `outputs/H01/` sampai `outputs/H06/` — satu HTML terpadu untuk setiap sesi online; video ditanamkan pada sesi yang relevan.
+- `outputs/video-01/` dan `outputs/video-02/` — script final bila perlu, Canva handoff, audio/voice, subtitle, MP4 dan manifest.
+- `outputs/youtube-package/` — hanya jika bab disiapkan untuk publikasi.
+- `qa/` — bukti audit akademik dan teknis.
+- `versions/CHANGELOG.md` — ringkasan revisi output.
 
-## Struktur dossier
+`chapter.json` adalah metadata mesin untuk identitas dan routing. `README.md` hanya pintu masuk. Keduanya bukan sumber materi akademik ketiga.
 
-- `chapter.json` — identitas bab, sumber kanonis, cakupan, status dan peta output.
-- `references/source-index.md` — daftar sumber eksternal dan aturan sinkronisasi.
-- `references/decisions.md` — keputusan kreatif/akademik, status, alasan, dan dampaknya.
-- `outputs/creative-brief.json`, `outputs/lesson-storyboard.json` — hasil generator tematik.
-- `outputs/youtube-package/` — thumbnail, metadata, tags, deskripsi, checklist dan report.
-- `outputs/video-01/`, `outputs/video-02/` — deck export, naskah, audio, subtitle, manifest, MP4 dan checksum per video.
-- `outputs/H01`–`outputs/H06` — HTML, aset, checkpoint, dan hasil uji per unit.
-- `qa/` — audit akademik, visual, audio, render, browser, approval, dan regression.
-- `versions/CHANGELOG.md` — jejak setiap iterasi produksi.
+## Batas bab
 
-## Aturan produksi
+Fokus: suku sejenis, sifat distributif, ekspresi ekuivalen, dan PLSV. Prasyarat berasal dari G07-M03. Jangan memasukkan SPLDV, fungsi/grafik fungsi, pertidaksamaan, atau faktorisasi tingkat lanjut tanpa dukungan mapping.
 
-1. Setiap bab memiliki folder sendiri dan `chapterCode` unik.
-2. Semua artefak harus punya versi, status (draft/review/approved/released), tanggal, checksum bila berupa binary, dan hubungan ke input/sumbernya.
-3. Jangan menimpa hasil approved/released. Simpan revisi sebagai versi baru; catat alasan dan apa yang berubah.
-4. Hasil yang dibuat ulang harus merekam generator version, input snapshot, themeId, prompt/template version, serta sumber kurikulum.
-5. Tema yang dipakai harus merujuk `reusableThemeId` dari `production/theme-library/`; setiap bab boleh menurunkan adaptasi sendiri tanpa mengubah master theme.
-6. Jika sumber kurikulum berubah, tandai output yang bergantung padanya sebagai `needs_revalidation`; jangan diam-diam mengubah materi yang telah disetujui.
-7. Judul tematik adalah lapisan kreatif. Judul akademik, kompetensi, contoh, notasi dan kunci tetap mengikuti sumber akademik.
-8. Dilarang mengarang status approval atau menyebut proposal sebagai tema resmi.
+Judul tematik “Laboratorium Kode Aljabar” masih proposal kreatif. Status metode efisien dan materi yang belum diaudit tetap pending; lihat dua dokumen utama.
 
-## Perintah membuat paket
+## Aturan rilis
 
-Dari root repo:
-
-```bash
-npm run youtube:build -- examples/youtube-g07-m04.json
-```
-
-Jika `chapterCode` terdaftar, output otomatis diarahkan ke dossier bab pada `outputs/youtube-package/`. Untuk eksperimen, output directory eksplisit tetap dapat diberikan, tetapi paket resmi bab harus disimpan di folder dossier.
-
-## Referensi tema lintas mata pelajaran
-
-Tema induk: [mission-based discovery / investigation lab](../../../../theme-library/mission-based-discovery.md). Gunakan pola naratifnya sebagai referensi saja; untuk mata pelajaran lain, ganti petunjuk, alat, representasi dan bukti akademik sesuai disiplin.
-
-## Referensi pengembangan selanjutnya
-
-Sebelum membuat video/HTML baru untuk bab ini, baca README, chapter.json, source-index, decisions, creative brief, storyboard, manifest dan changelog. Periksa status approval dan QA. Jangan mengulang keputusan yang telah dibuat tanpa alasan; bila mengubahnya, tambahkan catatan keputusan baru.
+Output harus merekam versi `references.md`, `raw-materials.md`, source commit, generator/template dan output. Jika salah satu sumber berubah, output terdampak perlu revalidasi. Jangan menimpa hasil approved/released tanpa versi baru.
