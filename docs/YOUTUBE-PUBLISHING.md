@@ -1,0 +1,35 @@
+# YouTube Publishing Package
+
+CADAS Video produces a local upload-ready publishing pack alongside each reviewed final video. This package is separate from the immutable learning-video artifact.
+
+## Files
+- `youtube-thumbnail.png`: branded 1280×720 PNG thumbnail.
+- `youtube-metadata.json`: title, description, tags, hashtags, category, language, suggested playlist and chapter timestamps.
+- `youtube-title.txt`, `youtube-description.txt`, `youtube-tags.csv`: copy/paste/import helpers.
+- `youtube-package-report.json`: dimensions, MIME type, thumbnail SHA-256, theme and explicit `prepared_not_published` state.
+
+## Visual themes
+- `math-chalkboard`: dark chalkboard, subtle grid, warm yellow emphasis; mathematics.
+- `concept-spotlight`: blue/teal treatment; definitions and concept explanations.
+- `practice-challenge`: plum and orange treatment; exercises, worked examples and challenges.
+- `general-learning`: calm blue learning identity for other subjects.
+
+Theme changes visual art direction, not content truth. The official logo is bundled locally from `saintmi/cadas-cara-cerdas/docs/cadas-logo.png`; thumbnail generation does not make a runtime network request.
+
+## Metadata constraints and policy
+- Indonesian is the default language.
+- Education category 27 is a suggestion that operators may change.
+- Title is capped at 100 characters, description at 5,000 characters and tags at 30.
+- Chapters are created only from supplied timestamps, sorted chronologically.
+- Do not include student identity, private links, checkpoint answers or reviewer notes.
+- No keyword stuffing, misleading claims, irrelevant tags or guaranteed-score promises.
+- The operator must proofread title, description, spelling, thumbnail readability, logo placement, content accuracy and rights before uploading.
+- Playlist title is a suggestion; it does not create a YouTube playlist.
+
+## Usage
+`npm run youtube:build -- <input.json> <output-directory>`
+
+An example input is provided in `examples/youtube-g07-m04.json`. The renderer uses Sharp and the locally bundled CADAS logo, and can run without internet access.
+
+## Explicit boundary
+This step does not upload or publish to YouTube, schedule videos, create playlists, upload captions or set monetization. Those actions require YouTube OAuth consent, a selected channel, quota handling and explicit operator action.
