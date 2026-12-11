@@ -1,15 +1,10 @@
 export type ThematicChapter = {
-  chapterCode: string;
-  thematicTitle: string;
-  academicSubtitle: string;
-  premise: string;
-  studentRole: string;
-  world: string;
-  hookQuestion: string;
-  visualMotifs: string[];
-  visualPreset: string;
-  thumbnailTitle: string;
-  academicFocus: string[];
-  sessionArc: { O1: string; O2: string; O3: string; Manual: string };
+  chapterCode: string; directory: string; subject: string; program: string; level: string;
+  grade: number; semester: number; canonicalTitle: string; thematicTitle: string;
+  thematicTitleStatus: string; academicSubtitle: string; reusableThemeId: string;
+  premise: string; studentRole: string; world: string; hookQuestion: string;
+  visualMotifs: string[]; visualPreset: string; thumbnailTitle: string;
+  academicFocus: string[]; sourceOfTruth: { repository: string; ref: string; paths: string[] };
+  sessionArc: Record<string, string>; scopeExclusions: string[];
 };
 export const thematicChapterCatalog: Record<string, ThematicChapter>;
