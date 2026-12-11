@@ -12,7 +12,9 @@ describe("thematic lesson experience", () => {
         "Mengenali dan menyederhanakan suku sejenis"
       ]
     });
-    expect(result.thematicTitle).toBe("Laboratorium Kode Aljabar");\n    expect(result.reusableThemeId).toBe("mission-lab-investigation");\n    expect(result.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
+    expect(result.thematicTitle).toBe("Laboratorium Kode Aljabar");
+    expect(result.reusableThemeId).toBe("mission-lab-investigation");
+    expect(result.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(result.reusableThemeId).toBe("mission-lab-investigation");
     expect(result.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(result.academicSubtitle).toBe("Bentuk Aljabar dan Persamaan Linear");
