@@ -3,6 +3,8 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { buildLessonExperience } from "../src/creative/lesson-experience.mjs";
+import { thematicChapterCatalog } from "../src/creative/thematic-chapters.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [inputArgument, outputArgument] = process.argv.slice(2);
@@ -64,13 +66,13 @@ function wrapTitle(value) {
   let line = "";
   for (const word of words) {
     const next = line ? line + " " + word : word;
-    if (next.length > 29 && line) { lines.push(line); line = word; }
+    if (next.length > 22 && line) { lines.push(line); line = word; }
     else line = next;
   }
   if (line) lines.push(line);
   if (lines.length > 3) {
     lines.length = 3;
-    lines[2] = lines[2].slice(0, 26).trimEnd() + "…";
+    lines[2] = lines[2].slice(0, 19).trimEnd() + "…";
   }
   return lines;
 }
@@ -104,8 +106,23 @@ const svg = `<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http:/
 <text x="261" y="135" font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#101827">${escapeXml(theme.label)}</text>
 <text x="106" y="230" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="${theme.text}" opacity=".85">${escapeXml(subject)} · ${escapeXml(grade)}</text>
 <text x="106" y="320" font-family="Arial,sans-serif" font-weight="800" font-size="${titleFontSize}" fill="${theme.text}">${titleLines.map((line,index)=>`<tspan x="106" dy="${index===0?0:64}">${escapeXml(line)}</tspan>`).join("")}</text>
-<rect x="106" y="568" width="380" height="5" rx="2" fill="${theme.accent}"/>
-<text x="106" y="620" font-family="Arial,sans-serif" font-size="23" letter-spacing="4" fill="${theme.text}" opacity=".86">BELAJAR CERDAS · BERSAMA CADAS</text></svg>`;
+<text x="106" y="500" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="${theme.accent}">${escapeXml(academicSubtitle)}</text>
+<rect x="106" y="568" width="500" height="5" rx="2" fill="${theme.accent}"/>
+<text x="106" y="620" font-family="Arial,sans-serif" font-size="23" letter-spacing="4" fill="${theme.text}" opacity=".86">BELAJAR CERDAS · BERSAMA CADAS</text>
+<g transform="translate(820 290)">
+ <circle cx="170" cy="150" r="145" fill="${theme.accent}" opacity=".13"/>
+ <rect x="62" y="42" width="235" height="190" rx="26" fill="#09213e" stroke="${theme.accent}" stroke-width="8"/>
+ <rect x="84" y="65" width="190" height="142" rx="16" fill="#0e3d70"/>
+ <text x="179" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">3x + 2x</text>
+ <text x="179" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="800" fill="${theme.accent}">= 5x</text>
+ <circle cx="179" cy="18" r="22" fill="${theme.accent}"/>
+ <path d="M179 0V-28 M150 244h58" stroke="${theme.accent}" stroke-width="12" stroke-linecap="round"/>
+ <rect x="0" y="270" width="112" height="70" rx="18" fill="#ef476f" stroke="#ffffff" stroke-width="5"/>
+ <text x="56" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">x</text>
+ <rect x="220" y="270" width="112" height="70" rx="18" fill="#12b8d5" stroke="#ffffff" stroke-width="5"/>
+ <text x="276" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">2x</text>
+ <path d="M112 305h108" stroke="#ffffff" stroke-width="8" stroke-dasharray="12 10"/>
+</g></svg>`;
 const logoPath = path.join(root,"assets/branding/cadas-logo.png");
 const logo = await sharp(logoPath).resize({width:180,height:180,fit:"inside"}).png().toBuffer();
 const thumbnailBuffer = await sharp(Buffer.from(svg)).composite([{input:logo,left:1010,top:100}]).png().toBuffer();
@@ -117,7 +134,7 @@ const timecode = (seconds) => {
   const value=Math.max(0,Math.floor(seconds)), h=Math.floor(value/3600), m=Math.floor(value%3600/60), s=value%60;
   return h ? [h,m,s].map(part=>String(part).padStart(2,"0")).join(":") : [m,s].map(part=>String(part).padStart(2,"0")).join(":");
 };
-const tagCandidates=[...new Set(["CADAS","belajar "+clean(input.subject),clean(input.subject),clean(input.grade),clean(input.series ?? "CADAS Belajar"),cleanTitle,...(input.keywords ?? []).map(clean),"video pembelajaran","pendidikan Indonesia"].map(tag=>tag.slice(0,100)).filter(Boolean))];
+const tagCandidates=[...new Set(["CADAS","belajar "+clean(input.subject),clean(input.subject),clean(input.grade),clean(input.series ?? "CADAS Belajar"),cleanTitle,academicSubtitle,...(experience?.academicFocus ?? []),...(input.keywords ?? []).map(clean),"video pembelajaran","pendidikan Indonesia"].map(tag=>tag.slice(0,100)).filter(Boolean))];
 const tags=[];
 let tagCharacters=0;
 for(const tag of tagCandidates){
@@ -160,6 +177,6 @@ const uploadChecklist = {
 await writeFile(path.join(outputDir,"youtube-upload-checklist.json"),JSON.stringify(uploadChecklist,null,2)+"\n");
 await writeFile(path.join(outputDir,"youtube-package-report.json"),JSON.stringify({
  status:"prepared_not_published",theme:themeId,thumbnail:{file:"youtube-thumbnail.png",width:1280,height:720,mimeType:"image/png",sha256},
- metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json"]
+ metadataFiles:["youtube-metadata.json","youtube-title.txt","youtube-description.txt","youtube-tags.csv","youtube-upload-checklist.json",...(experience?["creative-brief.json","lesson-storyboard.json"]:[])]
 },null,2)+"\n");
 process.stdout.write(JSON.stringify({outputDir,thumbnailPath,sha256,title:metadata.title,tagCount:tags.length,chapters:metadata.chapters.length})+"\n");
