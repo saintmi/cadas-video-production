@@ -1,11 +1,11 @@
 {
-  "title": "Bentuk Aljabar",
+  "title": "Laboratorium Kode Aljabar",
   "subject": "Matematika",
   "grade": "SMP Kelas 7",
   "series": "CADAS Matematika SMP",
   "lessonNumber": "G07-M04 · Video 1",
-  "theme": "math-chalkboard",
-  "videoDescription": "Kenali variabel, koefisien, konstanta, dan suku sejenis. Video ini membahas pengertian bentuk aljabar dan contoh sederhana untuk siswa SMP Kelas 7.",
+  "theme": "adventure-quest",
+  "videoDescription": "Bantu tim teknisi memulihkan sistem energi laboratorium. Pelajari variabel, koefisien, konstanta, suku sejenis, dan persamaan linear melalui misi kode yang bertahap.",
   "learningObjectives": [
     "Mengidentifikasi variabel, koefisien, dan konstanta",
     "Mengenali suku sejenis dalam bentuk aljabar"
@@ -40,5 +40,7 @@
       "title": "Rangkuman"
     }
   ],
-  "includeWebsite": true
-}
+  "includeWebsite": true,
+  "academicSubtitle": "Bentuk Aljabar dan Persamaan Linear",
+  "chapterCode": "G07-M04"
+}\n
