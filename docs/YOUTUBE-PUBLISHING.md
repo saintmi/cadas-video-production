@@ -32,7 +32,7 @@ Theme changes visual art direction, not content truth. The official logo is bund
 ## Usage
 `npm run youtube:build -- <input.json> <output-directory>`
 
-An example input is provided in `examples/youtube-g07-m04.json`. The renderer uses Sharp and the locally bundled CADAS logo, and can run without internet access.
+An example input is provided in `examples/youtube-g07-m04.json`. The renderer uses Sharp and the locally bundled CADAS logo, and can run without internet access. CI also retains the generated sample package as a downloadable workflow artifact for 14 days, including the thumbnail PNG and upload checklist.
 
 ## Explicit boundary
 This step does not upload or publish to YouTube, schedule videos, create playlists, upload captions or set monetization. Those actions require YouTube OAuth consent, a selected channel, quota handling and explicit operator action.
