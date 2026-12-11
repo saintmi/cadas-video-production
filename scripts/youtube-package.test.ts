@@ -44,6 +44,25 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(metadata.description).toContain("Tujuan pembelajaran");
     expect(metadata.tags).toContain("Matematika");
     expect(metadata.chapters[1]?.time).toBe("00:18");
+    const weightedTagLength = metadata.tags.reduce((total, tag) => total + tag.length + (tag.includes(" ") ? 2 : 0), 0) + Math.max(0, metadata.tags.length - 1);
+    expect(weightedTagLength).toBeLessThanOrEqual(500);
+  });
+
+  it("sanitizes public description and includes a source video link safely", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-public-text-"));
+    const input = JSON.parse(await readFile(sample, "utf8")) as Record<string, unknown>;
+    input.videoDescription = "Pelajari <variabel> dan koefisien.\\nPerhatikan contoh berikut.";
+    input.sourceVideo = "https://lescadas.site/lessons/bentuk-aljabar";
+    const inputPath = path.join(output, "input.json");
+    await (await import("node:fs/promises")).writeFile(inputPath, JSON.stringify(input));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", inputPath, path.join(output, "package")], {
+      cwd: root, encoding: "utf8"
+    });
+    expect(run.status, run.stderr).toBe(0);
+    const metadata = JSON.parse(await readFile(path.join(output, "package/youtube-metadata.json"), "utf8")) as { description: string };
+    expect(metadata.description).not.toMatch(/[<>]/);
+    expect(metadata.description).toContain("Video pembelajaran: https://lescadas.site/lessons/bentuk-aljabar");
+    expect(metadata.description).toContain("Perhatikan contoh berikut.");
   });
 
   it.each(["concept-spotlight", "practice-challenge", "general-learning"])(
