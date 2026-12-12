@@ -106,6 +106,7 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - [x] README pointers added to app and Voice Studio repositories.
 - [ ] Full per-file content reconciliation of 71 app documents (archive copy is not content approval).
 - [ ] Reconcile G04 Bab 1 and G07-M04 unique content into current chapter dossiers.
+- [x] Retire five duplicate root-level G04 session/contract files after canonical SHA verification and code/backtest path audit.
 - [ ] Reconcile Voice Studio/API policy conflicts against implementation and live tests.
 - [ ] Exhaustive link/reference scan and source path dependency verification.
 - [x] Replace legacy source docs with README-only pointers in app and Voice Studio repositories.
