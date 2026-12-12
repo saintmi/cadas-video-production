@@ -50,3 +50,14 @@ Peta ekspedisi cerah, alat ukur jelas, satuan tertulis besar. Animasi harus menj
 
 ## 8. Gate
 Pastikan alat ukur/objek aman, konversi tepat, visual luas-volume tidak tertukar, dan penilaian estimasi menggunakan data pengukuran aktual. Tema PROPOSED.
+
+
+## 9. Revisi choreography video → HTML
+
+Bagi video menjadi demonstrasi pendek yang mengikuti kebutuhan konsep, bukan jeda penjelasan panjang:
+- **Panjang:** tampilkan soal 3 m menjadi cm; minta siswa memprediksi; langsung tunjukkan meteran/100 cm per meter; hasil 300 cm. HTML memberi 5 m.
+- **Massa:** tampilkan 2 kg 300 g; demonstrasikan 2×1.000 g + 300 g; hasil 2.300 g. HTML memberi 1 kg 450 g.
+- **Luas:** tutupi bidang dengan ubin persegi sama ukuran; jelaskan luas sebagai banyak unit persegi. HTML memberi bidang baru berisi 15 ubin.
+- **Volume:** isi kotak dengan kubus satuan dan perlihatkan lapisan tersembunyi. HTML memberi dua lapisan berisi enam kubus per lapisan.
+
+Pada tiap adegan, jawaban ditampilkan setelah proses, disertai cek dan kesalahan umum. Tidak ada layar soal yang dibiarkan diam lama. HTML harus memberi tugas berbeda dari video, hint bertahap, dan feedback penalaran. Aktivitas ukur nyata meminta objek dan alat aktual; toleransi ditentukan sebelumnya oleh guru, bukan dibuat otomatis.
