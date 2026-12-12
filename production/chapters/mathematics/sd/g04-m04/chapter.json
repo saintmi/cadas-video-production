@@ -32,8 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "CANDIDATE_NEEDS_VALIDATION",
-    "approvalRequired": true,
-    "methodId": "FACTOR_PAIR_MEET",
-    "summary": "Kandidat pasangan faktor berhenti saat pasangan bertemu; kandidat pola aditif tetap diklasifikasikan sebagai strategi penjelasan, bukan Cara Cepat."
+    "approvalRequired": true
   }
 }
