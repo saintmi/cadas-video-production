@@ -18,7 +18,8 @@
     "player:browser-smoke": "node scripts/player-browser-smoke.mjs",
     "youtube:build": "node scripts/youtube-package.mjs",
     "chapter:youtube": "node scripts/youtube-package.mjs",
-    "chapters:validate": "node scripts/validate-chapter-dossiers.mjs"
+    "chapters:validate": "node scripts/validate-chapter-dossiers.mjs",
+    "html:g04:build": "node scripts/build-g04-student-html.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
