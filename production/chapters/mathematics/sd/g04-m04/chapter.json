@@ -18,7 +18,7 @@
     "mappingStatement": "Faktor dan kelipatan sederhana; pola gambar/objek dan pola bilangan membesar/mengecil berbasis tambah-kurang; nilai yang belum diketahui dalam kalimat matematika.",
     "prerequisites": "Hubungan perkalian-pembagian; membedakan pola aditif dari pola visual."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -33,5 +33,15 @@
     "required": true,
     "status": "CANDIDATE_NEEDS_VALIDATION",
     "approvalRequired": true
+  },
+  "ownerReview": {
+    "status": "APPROVED_FOR_PRODUCTION",
+    "reviewedDocuments": [
+      "raw-materials.md",
+      "thematic-concept.md"
+    ],
+    "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
+    "decisionDate": "2026-12-12",
+    "reviewerRole": "teacher_and_application_owner"
   }
 }
