@@ -12,7 +12,7 @@
 | Bahasa Indonesia TKA | T6BI, T9BI | 8 |
 | **Total** | | **78** |
 
-> **Audit inventaris:** registry mencantumkan 78 chapter. Audit tree repository pada 12 Desember 2026 menemukan 79 folder chapter berkode dengan dokumen references/raw-materials/thematic-concept. Selisih satu folder harus direkonsiliasi sebelum audit dinyatakan lengkap; jangan menghapus atau mengabaikan entri tanpa penelusuran.
+**Hasil rekonsiliasi inventaris 2026-12-12:** 78 dossier chapter aktual. Hitungan 79 sebelumnya memasukkan `_template`; template bukan chapter dan dikecualikan dari jumlah. Registry 78 cocok dengan 54 Matematika Reguler + 16 Matematika TKA + 8 Bahasa Indonesia TKA.
 
 ## Daftar dossier
 
