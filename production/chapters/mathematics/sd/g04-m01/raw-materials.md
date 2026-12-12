@@ -51,7 +51,7 @@ Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
 ### E. Estimasi dan kewajaran
 Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks.
 
-## 3. Strategi efisien standar — status kandidat
+## 3. Strategi efisien standar (analisis Cara Cepat CADAS) — status kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 
