@@ -19,6 +19,8 @@ Vercel project dashboards:
 
 ## YouTube destination
 
+**Requested future handle:** `@cadascaracerdas` (not yet changed/verified as available). YouTube handle changes must be confirmed by the channel owner in YouTube Studio → Customization → Profile → Handle → Publish. After confirmation, update all public links/metadata to `https://www.youtube.com/@cadascaracerdas`.
+
 - Connected channel: **MathMastery RPG**
 - Channel: https://www.youtube.com/@mathmasteryrpg
 - Channel ID: `UC2og7gtOGHFXm7rpSGpljLQ`
@@ -43,6 +45,15 @@ Vercel project dashboards:
 ### Owner verification record to complete
 
 For each source, record: `source_id`, version/date, pages/sections checked, exact claim or mapping checked, outcome (`VERIFIED` / `CORRECTED` / `UNVERIFIED`), correction/reference note, verifier (owner/teacher), and date. Do not mark a source VERIFIED merely because the repository record opens; inspect the PDF pages themselves.
+
+## G04 production status — 2026-12-12
+
+- Owner review of all nine G04 raw-materials and thematic-concept dossiers was recorded in [G04 owner approval](../production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md). This is approval to produce drafts, not a public release or YouTube publication authorization.
+- Nine chapter-specific production packages (video narration/storyboard outline, student HTML learning path, three checkpoint prompts and asset gates) are stored in each chapter's `outputs/production/PRODUCTION-PACKAGE.md`.
+- The CI build now generates nine student HTML draft modules with reviewed lesson material, three open-response checkpoints each, per-student/per-class localStorage, and active-student-only reset. These are not auto-graded, and answer keys/rubrics are not embedded.
+- **HTML build:** [CI #462 — all five jobs PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484). The artifact `cadas-g04-student-html-cac0f4d4a5b8d239c825e2d55a151cec93a60a6d` contains the nine HTML files (retained for 30 days). A copy was downloaded and statically checked: 9/9 files, 3 checkpoints each, lesson content present, local progress save and active-student reset present.
+- Canva slide-generation jobs were started for all nine chapters. G04-M01 deck is ready as an editable draft: [Operasi Arsip Rahasia](https://www.canva.com/d/W4AfyexFIF9noOV). Its decomposition slide needs visual/text cleanup before export approval; do not treat the deck as final visual assets yet. Other chapter designs are still generating/reviewing.
+- Final MP4 rendering remains blocked on actual Canva page export/immutable asset ingestion, Charon WAV generation and durable asset registration, subtitle timing, and production worker/storage connection. The current HTML draft therefore has a video placeholder; it is not yet a complete video-embedded lesson.
 
 ## Production chain and readiness
 
