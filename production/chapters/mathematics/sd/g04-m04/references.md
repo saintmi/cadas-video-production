@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Faktor, kelipatan, pola bilangan
-- Tema/judul siswa usulan: Misi Faktor, kelipatan, pola bilangan (PROPOSED)
+- Tema/judul siswa: Kota Numeria: Festival Pola dan Mesin Kelipatan (PROPOSED)Misi Faktor, kelipatan, pola bilangan (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
@@ -24,7 +24,8 @@
 
 Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
 
-## Guardrail\n- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
+## Guardrail
+- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA.
 - Jangan menambah kompetensi di luar mapping.
 - Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
 - Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
