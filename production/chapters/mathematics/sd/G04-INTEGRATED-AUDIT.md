@@ -2,7 +2,7 @@
 
 **Scope:** G04-M01–M09, Mathematics Regular Grade 4, Fase B.
 **Canonical chapter files:** each chapter's `raw-materials.md`, `thematic-concept.md`, and `references.md`.
-**Canonical session sources:** `docs/G04-SESSION-ARCHITECTURE.md`, `docs/G04-SESSION-DELIVERY-MAP.md`, and the student-safe delivery map.
+**Canonical session sources:** `production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md`, `production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md`, and the student-safe delivery map.
 
 ## Internal audit disposition
 
