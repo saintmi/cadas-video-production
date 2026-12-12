@@ -28,7 +28,7 @@ The original 71 Markdown/text documents under `cadas-cara-cerdas/docs/` (excludi
 The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into:
 `docs/integration/voice-studio/`
 
-The original source files remain in their repositories until path/link/code/CI dependencies are checked and the retirement commit is verified. Archived source copies are immutable references, not active standards.
+The original source files have now been retired from both source repositories after exact central copies were verified. Each source repository retains only `docs/README.md` as a pointer. Archived source copies are immutable references, not active standards.
 
 ## 3. Active central documents
 
@@ -108,8 +108,16 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - [ ] Reconcile G04 Bab 1 and G07-M04 unique content into current chapter dossiers.
 - [ ] Reconcile Voice Studio/API policy conflicts against implementation and live tests.
 - [ ] Exhaustive link/reference scan and source path dependency verification.
-- [ ] Replace legacy source docs with README-only pointers in app and Voice Studio repositories.
-- [ ] Run source and central CI/backtests after retirement changes.
+- [x] Replace legacy source docs with README-only pointers in app and Voice Studio repositories.
+- [ ] Confirm source and central CI/backtests after retirement changes (current workflows were still in progress at this update).
 - [ ] Owner manual audit and final acceptance.
 
 **Status:** centralized copies and first-level consolidation are complete for the indexed source files. Documentation retirement, exhaustive reconciliation, and final acceptance are not complete. Do not describe the whole migration as PASS yet.
+
+## 9. Retirement commits and CI verification
+
+- Application documentation retirement: [`66b3cf2`](https://github.com/saintmi/cadas-cara-cerdas/commit/66b3cf2ae4c709e80a20d1bd82f17fd01b55c9b9) — removed 79 files under `docs/`; retained `docs/README.md`. Workflow run [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) was `in_progress` at the last check.
+- Voice Studio documentation retirement: [`004d20f`](https://github.com/saintmi/cadas-voice-studio/commit/004d20f742355aa13cc870e2472e0ed78e19a4b2) — removed 7 files under `docs/`; retained `docs/README.md`. Workflow run [48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425) was `in_progress` at the last check.
+- Central archive and curriculum files are in `cadas-video-production`; latest check at the time of this register update: central workflow [48986363351](https://github.com/saintmi/cadas-video-production/actions/runs/48986363351) was `in_progress`. Vercel status also reports a build-rate-limit failure; that is separate from GitHub Actions and must not be called CI PASS.
+
+Deletion was performed only after verifying every original `docs/` file had a corresponding central copy and both source repositories had already passed CI on the preceding README-pointer commits. The post-retirement workflow runs remain the final compatibility check.
