@@ -24,7 +24,7 @@ Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yan
 
 ## 3. Teknik efisien / Cara Cepat CADAS — kandidat terbatas
 
-Evaluasi efisiensi dan persetujuan strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+Evaluasi efisiensi dan persetujuan strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Keputusan: NO_VALID_SHORTCUT.** Konversi melalui unit acuan 100 cm per meter dan 1.000 g per kilogram dipertahankan sebagai strategi konsep/representasi, bukan shortcut khas.
 - Contoh 4 m = 4×100 cm = 400 cm; 2.500 g = 2 kg 500 g.
 - Alasan: setiap satuan besar terdiri dari jumlah tetap satuan kecil.
