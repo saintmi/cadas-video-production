@@ -165,3 +165,7 @@ The seven originals are retained in `docs/integration/voice-studio/archive/sourc
 
 ### Finalized G04 path validation
 The G04 relocation and metadata path changes passed central CI in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859). The old root-level G04 documents have been retired; the canonical records live under `production/chapters/mathematics/sd/g04-shared/`. The original long-form session architecture is in its `archive/` subfolder.
+
+## 11. File-by-file manual review index
+
+Use [FILE-LEVEL-MIGRATION-INVENTORY.md](FILE-LEVEL-MIGRATION-INVENTORY.md) to review every one of the 79 archived application files and 7 Voice Studio source documents. It records source blob SHAs, categories, active destinations, and pending reconciliation decisions. Owner comments should reference the original relative path shown in that inventory.
