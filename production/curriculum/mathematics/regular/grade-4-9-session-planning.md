@@ -439,6 +439,4 @@ Tambahkan pemeriksaan berikut pada quality gate Bab 12:
 - [ ] Tema sesuai usia dan tidak mengandalkan stereotip atau tekanan timer.
 
 
----
-
-> Migration note (12 December 2026): imported from `saintmi/cadas-cara-cerdas/docs/materi/reguler/matematika/CHAPTER-SESSION-PLANNING-MATEMATIKA-KELAS-4-9.md` at application main commit `cfd5aedd94476c491748a7e391342fe54757540e`. This is a preserved source snapshot, not automatic academic approval. Apply the conflict policy in [Migration Register](../../migration/ACADEMIC-DOCUMENT-MIGRATION.md). Chapter dossiers and newer approved sources take precedence.
+> Migrated from `cadas-cara-cerdas` main (12 Dec 2026). Snapshot preservation only; validate against newer chapter dossiers and migration policy before treating as current.
