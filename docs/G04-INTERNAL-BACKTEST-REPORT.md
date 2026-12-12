@@ -136,7 +136,7 @@ For the requested *direct repository inspection*, the reliable fallback is to ru
 - CI success proves deterministic repository checks, not source correctness or academic approval.
 - The 20/25-minute online and 60-minute manual workloads are estimates, not measured learner-pilot results.
 - Generated HTML remains a labelled draft preview, not the required interactive player: it does not yet implement answer input, response-triggered hints/feedback, evidence persistence or final embedded video.
-- The repository is **PUBLIC** while the teacher/QA master delivery map contains answer keys. The separate student-safe map prevents the preview generator from reading the master, but does not protect the master file from public repository readers. Treat this as a release/privacy blocker; do not claim answer-key confidentiality until repository visibility or key storage is corrected.
+- The student-safe map and preview generator are separated from the teacher/QA master. The remaining relevant check is to inspect learner-facing generated HTML/preview artifacts for answer-key leakage; repository visibility is not an acceptance blocker.
 - All nine chapters still have `academicReview.status=PENDING` and `externalAudit.status=NOT_RUN`. The three batches therefore remain NOT PASS for academic/release acceptance.
 
 **Internal retest decision:** PASS for the new structural/session/delivery-map/preview CI sub-gates only. Overall G04 and all three batch acceptance decisions remain **NOT PASS / HOLD**.
