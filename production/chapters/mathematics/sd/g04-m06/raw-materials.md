@@ -23,12 +23,24 @@ Estimasi bukan tebak acak. Pilih benda acuan (misalnya panjang penggaris 30 cm, 
 Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yang menutupi bidang. Volume ruang dapat diperkirakan dengan banyak kubus satuan yang mengisi ruang. Perhatikan bahwa luas menghitung penutupan bidang (dua dimensi), sedangkan volume menghitung pengisian ruang (tiga dimensi). Kapasitas wadah dapat didemonstrasikan dengan satuan isi yang sama.
 
 ## 3. Teknik efisien / Cara Cepat CADAS — kandidat terbatas
+
+Evaluasi efisiensi dan persetujuan strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Keputusan: NO_VALID_SHORTCUT.** Konversi melalui unit acuan 100 cm per meter dan 1.000 g per kilogram dipertahankan sebagai strategi konsep/representasi, bukan shortcut khas.
 - Contoh 4 m = 4×100 cm = 400 cm; 2.500 g = 2 kg 500 g.
 - Alasan: setiap satuan besar terdiri dari jumlah tetap satuan kecil.
 - Efisiensi: gunakan tabel dua kolom (satuan besar/satuan kecil) agar perpindahan unit tidak mengubah besaran.
 - Batas: bukan trik untuk semua pengukuran; estimasi tetap membutuhkan acuan benda dan pengukuran nyata. Jangan mengajarkan “geser koma” sebagai aturan tanpa makna.
 - Status: **NO_VALID_SHORTCUT** untuk shortcut komputasional khusus. Strategi tabel dua kolom tetap diajarkan sebagai strategi inti; jangan diberi label Cara Cepat sampai ada bukti bahwa ia benar-benar mengurangi langkah.
+
+### Teacher Test — panduan toleransi pengukuran (khusus guru, bukan kunci angka siswa)
+
+Toleransi tidak boleh dipatok sama untuk semua benda. Sebelum menilai, guru mencatat objek, alat, satuan, resolusi skala terkecil, kondisi pengukuran, dan nilai acuan hasil ukur berulang. Untuk tugas membaca alat, nilai diterima bila sesuai ketelitian alat (misalnya alat berskala 1 cm tidak mendukung klaim presisi milimeter). Untuk tugas estimasi, guru menetapkan rentang terima berdasarkan objek dan tujuan estimasi sebelum siswa menjawab; tulis batas bawah/atas serta alasan. Bila variasi objek atau alat membuat rentang tidak stabil, nilai alasan pemilihan satuan dan proses ukur, bukan kedekatan angka semata.
+
+| Jenis tugas | Yang wajib dicatat guru | Aturan penilaian |
+|---|---|---|
+| Membaca penggaris/meteran | Resolusi skala terkecil dan hasil ukur acuan | Jawaban tidak boleh dituntut lebih presisi daripada skala alat; toleransi mengikuti resolusi dan cara pembacaan yang diajarkan. |
+| Mengukur objek nyata | Objek, titik awal/akhir, alat, hasil ukur berulang | Terima rentang yang ditetapkan dari variasi pengukuran wajar sebelum asesmen; dokumentasikan batasnya. |
+| Estimasi sebelum ukur | Nilai ukur acuan, tujuan estimasi, rentang terima yang disepakati | Tetapkan rentang untuk tiap objek sebelum siswa mengerjakan; jangan mengubahnya setelah melihat jawaban. |
 
 ## 4. Contoh soal draft
 | ID | Soal | Kunci dan alasan | Validator |
