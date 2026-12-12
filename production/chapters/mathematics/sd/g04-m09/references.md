@@ -56,6 +56,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS untuk konsistensi integrasi. Delapan item masing-masing memetakan minimal dua bab terdahulu; operasi, konversi, pecahan dari keseluruhan yang dinyatakan, sisa, luas, dan batas data konsisten. Syarat satu pilihan per responden dipertahankan. Rubrik 0–3 tetap usulan, bukan kebijakan nilai final. EXTERNAL REVIEW REQUIRED: persetujuan kebijakan asesmen dan uji reliabilitas penilai.
+**Internal integration spot-check: PARTIAL PASS — 2026-12-12.** Delapan contoh integrasi yang ditelusuri konsisten; audit item-level, diagram, kunci, dan validitas transfer belum selesai. Rubrik 0–3 tetap usulan dan memerlukan kebijakan asesmen serta uji reliabilitas penilai. Academic approval dan pilot siswa masih PENDING.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
