@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
+      - name: Backtest G04 session map and raw/theme synchronization
+        run: node scripts/backtest-g04-session-map.mjs
       - name: Regenerate lockfile from package manifest and install cleanly
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
