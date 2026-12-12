@@ -23,7 +23,7 @@ The video must not be a passive explanation followed by a quiz. HTML is the inte
 - Strong raw-material content: internal/terminal zero, place value, comparison, equivalent decomposition and rounding example.
 - Theme/video proposal currently presents concept explanation but does not explicitly storyboard the question → think → immediate worked technique → error → variation loop for each key technique.
 - H01–H03 have no minute-by-minute time budgets or separate new HTML item IDs.
-- Comparison shortcut remains a candidate, not validated.
+- Left-to-right place-value comparison is the standard comparison routine, not a separate shortcut; edge cases with internal/final zero and equal leading places still require item-level checks.
 - Result: NOT PASS pending source-page verification and instructional choreography.
 
 ### M02 — Penjumlahan dan pengurangan sampai 1.000
@@ -41,3 +41,8 @@ The video must not be a passive explanation followed by a quiz. HTML is the inte
 
 ## Acceptance retest
 Retest after source crosswalk and dossier revision. Check raw/thematic parity, all session IDs, unique video-example and HTML-practice IDs, accessibility, private answer keys, and a full student journey. Do not treat existing generated HTML/Canva as valid output.
+
+
+## Retest addendum — video packaging (2026-12-12)
+
+The earlier chapter-wide 4–6 minute video proposal is superseded. M01 now has three session-level video segments (O1/O2/O3) with 17 planned minutes total, aligned to the canonical delivery map. The segments are embedded in their corresponding HTML sessions; they may also be compiled into one chapter playlist/master. This resolves the media-count/duration mismatch at the planning level only; final scripts, assets, captions and rendered player tests remain outstanding.

@@ -59,3 +59,13 @@ The official PDF is the 2022 Matematika untuk SD/MI Kelas IV, Hobri dkk. The che
 - Independent external LLM audit and named human academic approval remain **NOT RUN / PENDING**.
 
 **Overall Batch 1: NOT PASS / HOLD.** Do not retain the obsolete claim that M02/M03 have no chapter-level source crosswalk. Do not promote the batch to PASS on the basis of page-range verification or arithmetic regression alone.
+
+
+## Retest addendum — method terminology and video plan (2026-12-12)
+
+- M01's left-to-right place-value comparison is now classified as the **standard comparison routine**, not a separate Cara Cepat shortcut. The mathematical justification was corrected: one unit at the first differing place exceeds the maximum combined value of all lower places. No special shortcut is approved for M01.
+- The M01/M02/M03 theme video packaging now reconciles with the canonical delivery map: M01 = 3 session segments / 17 planned video minutes; M02 and M03 = 6 segments / 34 planned video minutes each. These are planning estimates, not finished assets.
+- The crosswalk page-range findings for M01–M03 are closed as documented in the source-reconciliation addendum. Item-level source traceability remains open.
+- A CI regression now checks video IDs, segment counts and planned durations across all nine chapters. Latest run #574 on commit eb2fd05824109a727b028577ae44e6ce70d215bb passed the new video/session-plan step; final overall run status must be checked on the latest main commit.
+
+Batch 1 remains **NOT PASS / HOLD** pending item-level academic review, learner-pilot validation, full storyboard/HTML traceability, independent external review and human academic approval.

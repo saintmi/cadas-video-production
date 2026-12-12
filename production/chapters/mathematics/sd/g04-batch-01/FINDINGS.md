@@ -52,3 +52,8 @@ The corresponding missing-crosswalk findings are closed as written. Item-level s
 The delivery map now supplies per-session workload estimates (online O1/O2 20 min, O3 25 min; manual 60 min), so the finding is no longer “no time budgets”; the unresolved condition is learner-pilot validation and confirmation that all activity loads are realistic.
 
 Arithmetic regression remains 14/14 PASS. It is not an academic PASS. Batch 1 overall remains **NOT PASS / HOLD** pending item-level review, full traceability, pilot validation where required, independent review and human academic approval.
+
+
+## Retest addendum — corrected M01 method and media allocation (2026-12-12)
+
+M01's comparison routine is a standard place-value procedure, not a separate Cara Cepat shortcut. Its proof was corrected and the raw-material status now matches the thematic concept. The three M01 session videos are planned as 6/5/6-minute segments (17 minutes per cycle). The same session-level video packaging reconciliation has been applied to M02/M03 and the other six chapters. This does not authorize media production or mark Batch 1 academically PASS.
