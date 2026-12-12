@@ -22,6 +22,8 @@ Estimasi bukan tebak acak. Pilih benda acuan (misalnya panjang penggaris 30 cm, 
 ### Luas dan volume melalui satuan
 Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yang menutupi bidang. Volume ruang dapat diperkirakan dengan banyak kubus satuan yang mengisi ruang. Perhatikan bahwa luas menghitung penutupan bidang (dua dimensi), sedangkan volume menghitung pengisian ruang (tiga dimensi). Kapasitas wadah dapat didemonstrasikan dengan satuan isi yang sama.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Teknik efisien / Cara Cepat CADAS — kandidat terbatas
 
 Evaluasi efisiensi dan persetujuan strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -73,3 +75,12 @@ Toleransi tidak boleh dipatok sama untuk semua benda. Sebelum menilai, guru menc
 
 ## 7. Review
 Mapping tersedia. Pastikan istilah dan kedalaman satuan baku sesuai sumber buku/ATP. Nilai hasil ukur kontekstual tidak boleh dikunci sebelum pengukuran. Teknik konversi bukan APPROVED. Belum academic lock.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
