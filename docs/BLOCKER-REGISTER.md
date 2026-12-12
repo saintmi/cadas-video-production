@@ -92,3 +92,15 @@ Not verified by this CI:
 ## Chapter dossier and reusable theme storage (CI pending)
 
 New implementation work adds a permanent chapter folder convention under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`, with a G07-M04 dossier, pinned curriculum source references, decision log, output map, QA folder and changelog. The generator can route registered chapter packages into that folder and writes input snapshot, source provenance and reusable theme reference alongside the generated assets. A separate shared theme library allows narrative patterns to be reused across Mathematics, Science, languages and Social Studies without copying subject content. This work is not marked verified until CI passes.
+
+
+## Academic and thematic dossier revision — 2026-12-12
+
+New governing standards and expanded chapter templates have been committed:
+- `docs/RAW-MATERIALS-GENERATION-STANDARD.md`
+- `docs/THEMATIC-CONCEPT-GENERATION-STANDARD.md`
+- `docs/G04-REVISION-AND-AUDIT-PLAN.md`
+
+**Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. The chapter registry reports 78 dossier codes, while recursive tree inventory returned 79 chapter directories; reconcile the discrepancy before declaring complete coverage.
+
+The CADAS application guide establishes human-led learning, a single integrated HTML learning experience, embedded YouTube video, AI as assessment/analysis support rather than student teacher, distinct mastery dimensions, and package/teacher-configured timers. These are authoring constraints, not an excuse to invent missing academic source content.
