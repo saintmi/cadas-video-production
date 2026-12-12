@@ -30,6 +30,8 @@ Jika 4×6=24, maka 24÷4=6 dan 24÷6=4. Periksa pembagian dengan perkalian. Jang
 ### Sisa
 Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan sisa 2. Apakah sisa dapat diabaikan, dibagikan lagi, atau memerlukan kantong tambahan bergantung pada pertanyaan. Siswa wajib menyatakan arti sisa dalam konteks.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Metode inti CADAS
 **Status: NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED.** Belum ada bukti sumber rinci atau hasil pilot yang cukup untuk menyebut satu trik perkalian/pembagian sebagai Cara Cepat CADAS.
 - Kandidat pedagogis (bukan shortcut yang disetujui): model array/kelompok untuk memahami struktur; gunakan hubungan fakta perkalian yang sudah dikuasai untuk memeriksa pembagian.
@@ -84,3 +86,12 @@ Tiga sesi online + satu klinik adalah baseline CADAS, bukan keputusan final. Uji
 
 ## 8. Status
 Mapping: tersedia. Materi: draft berbasis mapping. Metode inti: belum ditemukan/diuji. Item: draft. Academic approval: PENDING.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
