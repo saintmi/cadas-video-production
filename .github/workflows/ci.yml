@@ -24,6 +24,8 @@ jobs:
         run: node scripts/backtest-g04-session-map.mjs
       - name: Backtest G04 arithmetic and worked-example fixtures
         run: node scripts/backtest-g04-arithmetic.mjs
+      - name: Backtest G04-M09 cross-domain integration
+        run: node scripts/backtest-g04-m09-domain-integration.mjs
       - name: Regenerate lockfile from package manifest and install cleanly
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
