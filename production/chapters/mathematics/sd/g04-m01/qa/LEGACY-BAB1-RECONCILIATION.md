@@ -2,7 +2,7 @@
 
 **Audit date:** 12 December 2026  
 **Decision:** Legacy package is preserved as history; it is not the active source of truth for G04-M01.  
-**Source inventory:** [File-Level Migration Inventory](../../../../../../migration/FILE-LEVEL-MIGRATION-INVENTORY.md).
+**Source inventory:** [File-Level Migration Inventory](../../../../../migration/FILE-LEVEL-MIGRATION-INVENTORY.md).
 
 ## 1. Why the legacy package is not copied into the active source documents
 
@@ -37,7 +37,7 @@ The current `g04-m01/raw-materials.md` limits M01 to whole numbers up to 10,000:
 - `thematic-concept.md` — current Numeria learning design and session/video structure.
 - `chapter.json` — metadata only.
 - `outputs/production/PRODUCTION-PACKAGE.md` — explicitly HOLD; it is not authorized for final production.
-- [G04 shared program records](../g04-shared/README.md) — 48-session allocation and teacher/student delivery maps.
+- [G04 shared program records](../../g04-shared/README.md) — 48-session allocation and teacher/student delivery maps.
 - [Academic Content Standard](../../../../../../production/standards/ACADEMIC-CONTENT-STANDARD.md) and [Production Workflow](../../../../../../production/standards/PRODUCTION-WORKFLOW.md).
 
 ## 4. Required next work before M01 production
