@@ -281,7 +281,7 @@ Dokumen konsolidasi berstatus working draft. Owner dapat memberi komentar per do
 - `production/standards/PRODUCTION-WORKFLOW.md`
 - `production/standards/VIDEO-FACTORY-QA.md`
 
-Tiga panduan monolit aplikasi/produksi/matematika disimpan sebagai snapshot historis, bukan sumber aktif. Isi yang perlu dipertahankan diringkas ke kontrak yang sesuai domainnya. Isi Bab 1 G04 dan G07-M04 lama masih perlu direkonsiliasi satu per satu terhadap dossier bab aktif sebelum arsipnya dapat ditutup.
+Tiga panduan monolit aplikasi/produksi/matematika disimpan sebagai snapshot historis, bukan sumber aktif. Isi yang perlu dipertahankan diringkas ke kontrak yang sesuai domainnya. Rekonsiliasi struktur dan disposisi Bab 1 G04 serta G07-M04 sudah dicatat dalam laporan chapter-local; promosi konten unik ke materi aktif tetap menunggu keputusan reviewer akademik/owner.
 
 ### G04 shared records
 Lima dokumen G04 lintas bab dipindahkan dari root `docs/` ke `production/chapters/mathematics/sd/g04-shared/`. Arsitektur sesi panjang disederhanakan menjadi satu allocation summary; versi panjang dipertahankan di folder archive. Teacher master map dan student-safe map tetap dua file terpisah. Path pada builder, backtests, metadata chapter, raw/theme, integrated audit, dan operations handoff sudah diperbarui. Root-level files belum dihapus sampai CI/backtests membuktikan jalur baru.
