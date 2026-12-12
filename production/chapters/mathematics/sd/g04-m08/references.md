@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Data dan representasi
-- Tema/judul siswa: Detektif Data Numeria: Pecahkan Misteri dari Angka! (PROPOSED)Misi Data dan representasi (PROPOSED)
+- Tema/judul siswa: Detektif Data Numeria: Pecahkan Misteri dari Angka! (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
