@@ -262,3 +262,42 @@ Script `build-g04-student-html.mjs` membaca student-safe delivery map. Backtest 
 
 ### Status review owner
 Dokumen konsolidasi berstatus working draft. Owner dapat memberi komentar per dokumen; perubahan berikutnya harus diterapkan pada sumber kanonis, lalu dokumen pembanding disinkronkan atau ditutup setelah persetujuan.
+
+## 9. Pelaksanaan lintas repository — 12 Desember 2026
+
+### Pemusatan dokumen aplikasi dan Voice Studio
+- 79/79 file di `cadas-cara-cerdas/docs/` (71 Markdown/teks + 8 JSON/HTML/SRT/PNG) disalin ke `docs/legacy-source/cadas-cara-cerdas/` dengan blob SHA yang sama.
+- 7/7 dokumen teknis di `cadas-voice-studio/docs/` disalin ke `docs/integration/voice-studio/`.
+- Kedua repo sumber sekarang hanya menyisakan `docs/README.md` sebagai pointer. File duplikat dipensiunkan setelah verifikasi salinan pusat.
+- Backup Git awal ketiga repo tetap menjadi titik pemulihan sebelum restrukturisasi.
+
+### Dokumen aktif hasil penyederhanaan
+- `docs/architecture/PRODUCT-AND-LEARNING-PLATFORM.md`
+- `docs/architecture/HTML-LEARNING-PLAYER-CONTRACT.md`
+- `docs/assessment/ASSESSMENT-AND-EVALUATOR-GOVERNANCE.md`
+- `docs/assessment/FREE-ESSAY-BENCHMARK.md`
+- `docs/operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md`
+- `production/standards/ACADEMIC-CONTENT-STANDARD.md`
+- `production/standards/PRODUCTION-WORKFLOW.md`
+- `production/standards/VIDEO-FACTORY-QA.md`
+
+Tiga panduan monolit aplikasi/produksi/matematika disimpan sebagai snapshot historis, bukan sumber aktif. Isi yang perlu dipertahankan diringkas ke kontrak yang sesuai domainnya. Isi Bab 1 G04 dan G07-M04 lama masih perlu direkonsiliasi satu per satu terhadap dossier bab aktif sebelum arsipnya dapat ditutup.
+
+### G04 shared records
+Lima dokumen G04 lintas bab dipindahkan dari root `docs/` ke `production/chapters/mathematics/sd/g04-shared/`. Arsitektur sesi panjang disederhanakan menjadi satu allocation summary; versi panjang dipertahankan di folder archive. Teacher master map dan student-safe map tetap dua file terpisah. Path pada builder, backtests, metadata chapter, raw/theme, integrated audit, dan operations handoff sudah diperbarui. Root-level files belum dihapus sampai CI/backtests membuktikan jalur baru.
+
+### Konflik yang terdeteksi saat audit isi
+1. Gemini 50-key legacy setup menganjurkan rotasi key ketika 429, sementara Voice Studio security melarang perpindahan project untuk melewati kuota. Kebijakan fail-closed yang lebih ketat berlaku.
+2. Dokumen Gemini/Voice Studio tidak konsisten mengenai bukti persetujuan Google; flag environment bukan bukti eksternal.
+3. CADAS app integration plan menyebut Blob/Neon persistence implemented tetapi tidak memiliki live end-to-end smoke test; Voice Studio API mengembalikan WAV dan tidak menyimpan aset secara durable. Persistence end-to-end tetap UNVERIFIED.
+4. Preview readiness plan berisi branch/Hobby policy historis yang tidak boleh menjadi instruksi aktif.
+5. G04 student HTML harus membaca student-safe map saja; teacher master map memuat answer key.
+
+### Verifikasi
+- App source CI pada pointer commit: PASS; Voice Studio source CI pada pointer commit: PASS.
+- Post-retirement source workflows dan central G04 relocation workflow masih perlu final confirmation pada commit terbaru.
+- Vercel check pernah melaporkan build-rate-limit failure; itu status deployment, bukan hasil GitHub Actions.
+- Tidak ada klaim bahwa audit akademik eksternal, learner pilot, atau final media release telah PASS.
+
+### Status berikutnya
+Audit struktur dan konsolidasi tingkat pertama sudah diterapkan. Yang masih terbuka adalah pemeriksaan isi unik Bab 1/G07-M04, penyelesaian konflik integrasi TTS, pemeriksaan semua link lama, penghapusan root-level G04 copies setelah CI, dan final CI/backtests. Audit manual owner tetap menjadi gate penerimaan akhir.
