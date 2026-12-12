@@ -301,3 +301,8 @@ Lima dokumen G04 lintas bab dipindahkan dari root `docs/` ke `production/chapter
 
 ### Status berikutnya
 Audit struktur dan konsolidasi tingkat pertama sudah diterapkan. Yang masih terbuka adalah pemeriksaan isi unik Bab 1/G07-M04, penyelesaian konflik integrasi TTS, pemeriksaan semua link lama, penghapusan root-level G04 copies setelah CI, dan final CI/backtests. Audit manual owner tetap menjadi gate penerimaan akhir.
+
+### Dependency discovered during post-retirement CI
+App CI exposed that `docs/produksi/CANONICAL_LESSON_DATA.template.json` was not merely documentation: the workflow consumed it as a generator fixture. It was restored as `templates/CANONICAL_LESSON_DATA.template.json` outside the documentation tree, and the workflow path was updated. The failed run [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) passed the learning API, browser E2E, and learning-intelligence jobs; the validate job failed only when it could not open that template. The correction is in commit [a76ddfd](https://github.com/saintmi/cadas-cara-cerdas/commit/a76ddfd956064d3ededbc5e7736e5cd3deee3379). The latest app workflow [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) was queued, so application retirement is not yet declared PASS.
+
+Voice Studio post-retirement CI [48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425) passed. Central G04 path-change CI [48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859) passed. Newer central docs workflow runs are still queued.
