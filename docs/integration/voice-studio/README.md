@@ -19,4 +19,4 @@ Dokumentasi teknis CADAS Voice Studio dipusatkan di repository `saintmi/cadas-vi
 3. Voice Studio harus tetap menjadi production service internal; CADAS tetap system of record untuk materi, approval, dan published assets.
 4. API keys, automation token, dan Vercel bypass secret tidak boleh masuk browser, student HTML, log, atau repository.
 
-Dokumen hasil salin pusat ini mempertahankan konten sumber untuk audit. Perubahan kebijakan berikutnya hanya dilakukan di lokasi pusat setelah konflik di atas ditutup. File sumber lama belum dihapus.
+Dokumen hasil salin pusat ini mempertahankan konten sumber untuk audit. Perubahan kebijakan berikutnya hanya dilakukan di lokasi pusat setelah konflik di atas ditutup. File sumber lama telah dipindahkan dari folder `docs/` di repo Voice Studio setelah salinan pusat diverifikasi; backup pre-migration tetap tersedia pada commit baseline di migration register.
