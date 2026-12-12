@@ -37,7 +37,7 @@ for (const code of chapterCodes) {
   const metadata = JSON.parse(fs.readFileSync(path.join(chapterDir, "chapter.json"), "utf8"));
   const raw = fs.readFileSync(path.join(chapterDir, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(chapterDir, "thematic-concept.md"), "utf8");
-  const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
+  const deliveryText = fs.readFileSync(path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
   const deliveryBySession = parseDeliveryMap(deliveryText);
   const studentTitle = studentTitleFrom(theme, metadata.thematicTitleProposal ?? metadata.canonicalTitle);
   const premise = theme.match(/^- \*\*Premis:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
