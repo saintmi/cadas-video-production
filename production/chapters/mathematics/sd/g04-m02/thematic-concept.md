@@ -92,3 +92,9 @@ Status: choreography sudah diperinci sebagai rancangan, tetapi sumber primer, al
 | M02-C2-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, transfer konteks baru dan alasan pemilihan operasi. | Tidak ada video wajib. | Kasus gudang baru dengan satu informasi tidak relevan. | Guru menilai model, prosedur, satuan dan pemeriksaan; tetapkan penguatan bila perlu. | Keputusan mastery/bridge dan catatan tindak lanjut. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+
+## Numeria continuity bridge — Gudang bersama Nara dan Danu
+
+Nara opens the mission with a dispatch from the city archive: the Numeria warehouse needs an accurate stock report before supplies are sent to the factory. **Danu**, the warehouse coordinator, is the local specialist who explains the stock board and the meaning of incoming/outgoing goods. Nara appears briefly at the opening/closing as the recurring city guide; Danu remains the chapter specialist. The student models each quantity change before choosing an operation. The closing report is handed to the factory district, creating a natural lead-in to M03 without adding a new operation or changing the chapter scope.

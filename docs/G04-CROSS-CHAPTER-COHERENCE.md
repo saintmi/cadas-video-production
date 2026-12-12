@@ -34,20 +34,20 @@
 | Chapter | Student-facing title | World / mission | Character evidence in current concept |
 |---|---|---|---|
 | M01 | Operasi Arsip Rahasia: Buka Kode Kota Numeria | Arsip dan kode pengiriman | Nara, penjaga arsip |
-| M02 | Misi Gudang Numeria: Selamatkan Persediaan Kota! | Gudang, stok masuk/keluar | Petugas gudang dan kurir; specialist not yet named |
-| M03 | Pabrik Paket Numeria: Susun, Bagi, Kirim! | Pabrik dan lini paket | Perancang lini produksi dan kurir; specialist not yet named |
+| M02 | Misi Gudang Numeria: Selamatkan Persediaan Kota! | Gudang, stok masuk/keluar | Danu, koordinator gudang; Nara cameo as city guide |
+| M03 | Pabrik Paket Numeria: Susun, Bagi, Kirim! | Pabrik dan lini paket | Dira, perancang lini produksi; Nara cameo as city guide |
 | M04 | Kota Numeria: Festival Pola dan Mesin Kelipatan | Persiapan festival dan pola | Bima, teknisi festival |
 | M05 | Studio Rasa Numeria: Resep, Potongan, dan 100 Kotak | Studio kuliner dan model bagian | Lila, penjaga studio |
 | M06 | Ekspedisi Kota Presisi: Ukur, Timbang, Bangun! | Jalur, logistik, ruang penyimpanan | Raka, ketua ekspedisi |
 | M07 | Studio Desain Numeria: Bangun Kota dari Bentuk! | Taman, fasad, miniatur kota | Timo, arsitek kota |
 | M08 | Detektif Data Numeria: Pecahkan Misteri dari Angka! | Ruang redaksi/laporan kota | Sita, reporter muda |
-| M09 | Misi Besar Numeria: Selamatkan Festival Kota! | Festival kota menggabungkan semua distrik | Siswa sebagai Mission Planner; coordinator/returning character needs explicit bridge |
+| M09 | Misi Besar Numeria: Selamatkan Festival Kota! | Festival kota menggabungkan semua distrik | Nara returns as city coordinator; student is Mission Planner; district specialists report in |
 
 ### Theme continuity decisions
 
 - Numeria is the shared city; each chapter is a different district/mission. Do not force identical game mechanics across different concepts.
 - M04's festival-pattern mission is a preparation-stage event; M09's festival mission is the integrated culmination. Keep the distinction explicit so the stories do not repeat.
-- M01's Nara can be the recurring city guide/coordinator. M02 and M03 should identify their local specialist characters and may show Nara as a brief continuity cameo. M04–M08 retain their own specialist guides. M09 should make the return/continuity role explicit.
+- M01's Nara is the recurring city guide/coordinator. M02 uses Danu as warehouse specialist; M03 uses Dira as factory specialist; both include Nara as a brief continuity cameo. M04–M08 retain their own specialist guides. M09 brings Nara back as city coordinator and the student as Mission Planner.
 - Keep student-facing title, academic title, chapter code and competence boundary visible together in production metadata. A catchy title may not replace the academic title.
 - Game rewards, story progress, score and timers are motivational/interface signals only; mastery remains based on mathematical evidence.
 

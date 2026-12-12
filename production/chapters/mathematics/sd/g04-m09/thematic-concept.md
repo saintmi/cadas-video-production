@@ -66,3 +66,9 @@ HTML menjadi pelatih penerapan: stok 315−128+47=234 dibanding target 250 (kura
 | M09-C1-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, komunikasi, pemeriksaan dan kebutuhan bridge pada prasyarat yang belum dikuasai. | Tidak ada video wajib. | Guru mengubah satu data/kondisi dari kasus integratif dan meminta siswa menjelaskan dampaknya. | Nilai rencana, prosedur, pemeriksaan dan komunikasi; bukan jawaban akhir saja. | Rubrik proses, keputusan mastery/bridge. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+
+## Numeria continuity bridge — Nara returns for the final mission
+
+Nara returns as the city coordinator and appoints the student **Mission Planner** for the Numeria festival. The student receives short reports from the established district specialists: Danu (warehouse), Dira (factory), Bima (pattern/festival systems), Lila (fraction studio), Raka (measurement expedition), Timo (shape studio), and Sita (data newsroom). The final mission is the culmination of M04's festival preparation, not a repeat of that chapter. Every task must be solvable using competencies already taught in M01–M08; the story must not introduce a new formula, operation, measurement rule or geometric property. Character dialogue may frame the context but may never change the quantities or mathematical conditions.
