@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Pecahan awal, desimal, persen
-- Tema/judul siswa: Studio Rasa Numeria: Resep, Potongan, dan 100 Kotak (PROPOSED)Misi Pecahan awal, desimal, persen (PROPOSED)
+- Tema/judul siswa: Studio Rasa Numeria: Resep, Potongan, dan 100 Kotak (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
