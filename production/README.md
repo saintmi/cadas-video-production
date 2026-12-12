@@ -8,7 +8,8 @@ Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, 
 
 | Kebutuhan | Lokasi kanonis |
 |---|---|
-| Standar umum raw materials dan thematic concepts | [standards/](standards/) |
+| Standar akademik tunggal (raw materials + thematic concept) | [ACADEMIC-CONTENT-STANDARD.md](standards/ACADEMIC-CONTENT-STANDARD.md) |
+| Workflow produksi tunggal | [PRODUCTION-WORKFLOW.md](standards/PRODUCTION-WORKFLOW.md) |
 | Acuan dan dossier setiap bab | [chapters/](chapters/) |
 | Daftar bab dan status registrasi | [chapters/CHAPTER-REGISTRY.md](chapters/CHAPTER-REGISTRY.md) |
 | Aturan dossier dan template bab | [chapters/README.md](chapters/README.md) dan [chapters/_template/](chapters/_template/) |
@@ -60,3 +61,10 @@ See [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) for the autho
 ## 8. Audit dan penyederhanaan dokumen
 
 Lihat [Audit Dokumentasi dan Rekomendasi Penyederhanaan](migration/DOCUMENTATION-AUDIT-AND-SIMPLIFICATION.md) sebelum memindahkan, menggabungkan, mengarsipkan, atau menghapus dokumen. Migration register hanya mencatat sumber dan tujuan; audit ini menetapkan keputusan konsolidasi.
+
+## 9. Dokumen konsolidasi dan backup
+
+- [CADAS Academic Content Standard](standards/ACADEMIC-CONTENT-STANDARD.md) adalah draft konsolidasi tunggal untuk aturan raw materials dan thematic concept; menunggu review owner.
+- [CADAS Production Workflow](standards/PRODUCTION-WORKFLOW.md) adalah draft workflow ringkas; menunggu review owner.
+- [Backup baseline 12 Desember 2026](migration/BACKUP-BASELINE-2026-12-12.md) mencatat commit snapshot ketiga repository sebelum penyederhanaan.
+- Dokumen sumber lama tetap dipertahankan sebagai pembanding selama review; jangan mengeditnya paralel sebagai standar baru.
