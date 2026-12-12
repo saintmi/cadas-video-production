@@ -32,7 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "NO_VALID_SHORTCUT",
-    "approvalRequired": true,
-    "decisionNote": "Tidak ada satu shortcut lintas-domain yang berlaku universal; metode bab sebelumnya hanya dipakai bila domainnya cocok."
+    "approvalRequired": true
   }
 }
