@@ -81,3 +81,19 @@ Setiap item harus dipetakan ke bab prasyarat, diverifikasi hitungannya, dan dice
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Kontrak demonstrasi video → latihan HTML
+
+Bab ini menguji transfer, bukan mengajarkan kompetensi baru. Tiap soal memadukan minimal dua domain secara alami; video dan HTML menggunakan angka/konteks berbeda.
+
+| Cluster | Soal video dan demonstrasi | Kesalahan umum | Soal HTML transfer baru | Hint/feedback |
+|---|---|---|---|---|
+| Operasi stok | Video: 248 buku + 175 − 96. Baca urutan perubahan; 423−96=327. | Menggunakan kata kunci tanpa memodelkan perubahan. | HTML-M09-STOCK-01: 315 masuk, 128 terjual, lalu 47 dikembalikan. Berapa stok bersih bertambah? | Hint: penjualan mengurangi, pengembalian menambah. Feedback: 315−128+47=234. |
+| Ukuran dan pembagian | Video: pita 2 m dipotong 25 cm; ubah 2 m=200 cm; 200÷25=8 potong. | Membagi sebelum menyamakan satuan. | HTML-M09-MEASURE-01: pita 3 m dipotong 40 cm; berapa potong penuh dan sisa? | Hint: ubah ke cm dahulu. Feedback: 300=7×40+20; 7 potong, sisa 20 cm. |
+| Pecahan dan data | Video: 1/2 dari 20 siswa =10; cocokkan hasil dengan tabel. | Menganggap setengah berarti membagi angka apa pun tanpa identifikasi keseluruhan. | HTML-M09-FRACDATA-01: 3/4 dari 24 pengunjung memilih stan A; berapa orang? | Hint: bagi 24 menjadi 4 bagian sama, ambil 3. Feedback: 6×3=18 orang. |
+| Geometri dan luas unit | Video: tutupi bidang dengan 18 ubin persegi satuan; jelaskan apa yang dihitung. | Menyamakan luas dengan panjang tepi. | HTML-M09-GEOM-01: bidang baru ditutupi 12 ubin persegi satuan sama ukuran. Apa bukti luasnya? | Hint: hitung ubin yang menutup seluruh bidang tanpa celah. Feedback: 12 satuan persegi. |
+
+**Koreksi item:** Q08 210 cm ÷ 25 cm = 8 potong penuh sisa 10 cm; verifikasi 8×25+10=210 dan 10<25. Q01=327; Q02=8; Q03=18 satuan persegi; Q04=10 siswa; Q05=6 kg; Q06=4 paket sisa 5.
+
+Video tidak boleh hanya briefing pasif. Minimal satu worked example tiap cluster: soal lengkap → prompt pikir singkat → demonstrasi berurutan → alasan → jawaban dan pemeriksaan → miskonsepsi → variasi. HTML memberikan item berbeda, hint bertahap, feedback, dan ruang penjelasan terbuka. Tidak ada jeda diam panjang.
