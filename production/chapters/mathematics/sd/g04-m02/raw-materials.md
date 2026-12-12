@@ -76,6 +76,9 @@ Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 pa
 
 Item dan kunci ini dikembangkan sebagai draft, bukan kutipan buku; wajib dicek independen dan kunci tetap privat.
 
+| G04-M02-T02 | Hitung 700−299 dengan strategi mental dan jelaskan koreksinya. | 401; 700−300+1. | Transfer |
+| G04-M02-T03 | Gudang memiliki 385 paket, menerima 168 paket, lalu mengirim 219. Berapa sisa paket? | 334; 385+168−219. | Transfer |
+
 ## 5. Miskonsepsi, hint, feedback
 | Error ID | Pola salah | Penyebab yang diuji | Hint | Feedback |
 |---|---|---|---|---|
