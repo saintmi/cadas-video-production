@@ -56,6 +56,6 @@ Crosswalk halaman cetak buku resmi telah diperiksa ulang pada 2026-12-12 melalui
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Pemeriksaan batas bilangan sampai 10.000, nilai tempat termasuk nol internal/akhir, perbandingan kiri-ke-kanan, dekomposisi ekuivalen, dan contoh estimasi tidak menemukan kesalahan hitung pada kasus yang ditelusuri. CI memverifikasi sesi dan fixture aritmetika. EXTERNAL REVIEW REQUIRED: item-to-source traceability dan persetujuan akademik; beban belajar belum diuji dengan siswa. Tidak ada shortcut khusus yang disetujui.
+**Internal arithmetic/logic spot-check: PARTIAL PASS — 2026-12-12.** Kasus contoh yang ditelusuri tidak menunjukkan kesalahan hitung; ini bukan audit item-level penuh. Matriks `NEEDS_TEST` pada raw materials tetap terbuka sampai seluruh kasus batas, item, kunci, dan miskonsepsi diuji satu per satu. Academic lock, traceability semua item ke sumber, workload/pilot siswa, dan persetujuan akademik masih PENDING. Tidak ada shortcut khusus yang disetujui.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
