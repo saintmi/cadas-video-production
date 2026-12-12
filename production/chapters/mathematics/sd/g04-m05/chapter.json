@@ -29,7 +29,7 @@
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
-    "sessionPlanSource": "docs/G04-SESSION-ARCHITECTURE.md"
+    "sessionPlanSource": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
   },
   "mathFastMethod": {
     "required": true,
@@ -57,7 +57,7 @@
     "manualSessions": 2,
     "totalSessions": 8,
     "status": "BASELINE_RECONCILED_PENDING_WORKLOAD_VALIDATION",
-    "source": "docs/G04-SESSION-ARCHITECTURE.md"
+    "source": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
   },
   "academicReview": {
     "status": "PENDING",
