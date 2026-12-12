@@ -24,7 +24,11 @@
 
 Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
 
-## Guardrail\n- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
+## Keputusan interpretasi mapping (menunggu reviewer)
+Frasa mapping “pecahan pembilang satu dan penyebut sama” dioperasionalkan sementara dalam dossier sebagai: pecahan satuan, perbandingan pecahan berpenyebut sama, dan pecahan senilai melalui model konkret. Ini adalah interpretasi kerja CADAS, bukan kutipan tambahan dari buku; perlu konfirmasi reviewer sebelum academic lock.
+
+## Guardrail
+- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
 - Jangan menambah kompetensi di luar mapping.
 - Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
 - Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
