@@ -12,7 +12,7 @@ The application blueprint, production guide, and mathematics development guide w
 
 ## Migrated source inventories
 
-- `cadas-cara-cerdas/docs/`: 79 files copied byte-for-byte (71 Markdown/text + 8 JSON/HTML/SRT/PNG) under `legacy-source/cadas-cara-cerdas/`.
+- `cadas-cara-cerdas/docs/`: 79 files preserved byte-for-byte centrally (71 Markdown/text + 8 JSON/HTML/SRT/PNG). 46 remain under `legacy-source/cadas-cara-cerdas/`; 22 G04 Bab 1 files and 11 G07-M04 files are in their chapter-local `production/chapters/.../archive/legacy-source/` folders.
 - `cadas-video-production` former overlapping standards/pipeline: 4 source documents archived under `legacy-source/cadas-video-production/`; old paths now point to active consolidated standards.
 - `cadas-video-production/docs/DELIVERY-PLAN.md`: archived as `DELIVERY-PLAN-HISTORICAL.md`; it contains dated execution ledgers and must not be treated as the current plan.
 - `cadas-voice-studio/docs/`: 7 documents copied byte-for-byte to `docs/integration/voice-studio/`; the source repo now contains only a pointer.
