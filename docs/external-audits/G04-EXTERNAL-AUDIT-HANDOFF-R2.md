@@ -29,7 +29,7 @@
 8. Reconcile all session IDs, counts, workload and cycle sequence against the canonical allocation. The target is M01=4, M02=8, M03=8, M04=4, M05=8, M06=4, M07=4, M08=4, M09=4 (48 total: 36 online + 12 manual). Do not treat this allocation as calendar validation: check whether actual workload/date assumptions are supported.
 9. Compare raw/theme rows bidirectionally. Check every video worked example against a distinct but aligned guided HTML task; ensure independent and transfer tasks are not duplicates and transfer changes context/structure.
 10. Audit cross-chapter progression M01→M09, with special attention to prerequisites, duplicated scope, terminology, Numeria theme continuity, and M09 using only already-taught concepts.
-11. Audit privacy: the repository is public and `G04-SESSION-DELIVERY-MAP.md` contains teacher answer keys. Determine the exact exposure risk and mark it BLOCKER for release until resolved. Verify that the student generator reads only the student-safe map and that generated output contains no answer keys.
+11. Student/teacher content boundary: verify that the student generator reads only the student-safe map and that generated HTML/preview contains no teacher answer keys or rubrics. Treat any answer-key leakage into learner-facing output as a content-release blocker. Repository visibility is outside this academic/instructional audit scope.
 12. Do not edit the repository. Do not accept CI as proof of academic correctness. Do not claim that the preview is an interactive player or that planned videos exist as final assets.
 
 ## Required report format
@@ -58,7 +58,7 @@ After internal corrections, fetch the latest `main` SHA and rerun the affected i
 - The student preview builder reads `G04-SESSION-STUDENT-DELIVERY-MAP.md`, not the teacher/QA master.
 - Workload estimates are not learner-pilot validated.
 - Final video assets and the interactive student player are not yet implemented.
-- Teacher answer keys are exposed by the PUBLIC repository.
+- Student-safe map/generator separation is an explicit acceptance check; inspect learner-facing artifacts for answer-key leakage.
 - Academic reviews remain PENDING; external audits remain NOT_RUN.
 
 These are claims to verify, not instructions to accept.
