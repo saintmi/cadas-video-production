@@ -45,9 +45,7 @@ Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak ha
 
 ## 5. Penggabungan CADAS Voice Studio
 
-CADAS Voice Studio menjadi bagian dari CADAS Video Production. Integrasi kode harus ditempatkan sebagai aplikasi/layanan audio terpisah di dalam repo ini, dengan batas runtime dan dependensi yang jelas. Kontrak API, model/voice yang disetujui, keamanan key, deployment, dan hasil uji audio dikelola dari satu dokumentasi audio di bawah `production/audio/`.
-
-Repo Voice Studio lama tidak dihapus atau diarsipkan sebelum seluruh source, environment contract, tests, deployment, dan integrasi berhasil dipindahkan serta diverifikasi. Sampai saat itu repo lama adalah sumber rollback, bukan lokasi acuan kerja baru.
+CADAS Voice Studio tetap merupakan layanan kode terpisah. Seluruh dokumentasi arsitektur, API, integrasi, TTS, keamanan key, dan deployment dipusatkan di [docs/integration/voice-studio/](../docs/integration/voice-studio/README.md). Repository Voice Studio hanya menyimpan kode dan README pointer; migrasi kode/hosting adalah pekerjaan terpisah dan tidak dilakukan oleh konsolidasi dokumen ini.
 
 ## 6. Status restrukturisasi
 
