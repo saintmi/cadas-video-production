@@ -1,0 +1,53 @@
+# CADAS Production Workflow
+
+**Version:** 1.0.0  
+**Status:** CONSOLIDATED WORKING WORKFLOW — pending owner review
+
+Dokumen ini hanya mengatur urutan kerja dan gerbang produksi. Standar isi akademik berada di [CADAS Academic Content Standard](ACADEMIC-CONTENT-STANDARD.md). Kontrak teknis aplikasi/player berada di `docs/integration/`.
+
+## 1. Sumber kerja per bab
+
+Satu bab menggunakan tiga sumber: `references.md`, `raw-materials.md`, dan `thematic-concept.md`, ditambah metadata mesin `chapter.json`. Output produksi dan bukti QA berada di subfolder bab; bukan dokumen kebijakan tambahan.
+
+Jangan membuat jumlah sesi/video berdasarkan template bab lain. Tetapkan setelah source mapping, kompetensi, prasyarat, kompleksitas, beban latihan, kalender, dan pola tatap muka/online dianalisis. Regular dan TKA tetap memiliki mapping dan scope terpisah.
+
+## 2. Alur kerja
+
+1. **Source lock** — pin sumber resmi, identitas bab, mapping, batas, prasyarat, dan keputusan yang sudah disetujui.
+2. **Academic authoring** — susun raw materials; validasi konsep, metode, contoh, item, kunci, rubrik, feedback, dan Cara Cepat/NO_VALID_SHORTCUT.
+3. **Academic review** — reviewer manusia mencatat temuan, revisi, versi, dan keputusan. Status belum approved tidak boleh diperlakukan sebagai release-ready.
+4. **Learning design** — susun thematic concept dari raw materials yang telah direview; tetapkan sesi, video, visual, latihan, transfer, dan feedback.
+5. **Production** — hasilkan storyboard, script, audio, video, subtitle, HTML, dan aset turunan dengan versi sumber yang tercatat.
+6. **Technical QA** — uji HTML/player, browser/mobile, aksesibilitas, save/resume, event, submission, keamanan, serta integritas aset.
+7. **Academic acceptance** — cocokkan output dengan sumber akademik yang disetujui; periksa angka, simbol, diagram, narasi, soal, dan kunci.
+8. **Release** — pin versi dokumen dan output, catat reviewer/owner, bukti tes, blocker, dan status rilis.
+
+## 3. Gerbang dan status
+
+| Gate | Syarat minimum | Status bila belum lengkap |
+|---|---|---|
+| G0 Source | Sumber, pin, mapping, scope, prasyarat, pengecualian | `SOURCE_PENDING` |
+| G1 Academic | Konsep, metode, contoh, kunci, validator, feedback direview | `ACADEMIC_REVIEW_PENDING` |
+| G2 Learning design | Tema, sesi, video, latihan, transfer selaras | `DESIGN_PENDING` |
+| G3 Production | Aset diproduksi dari versi sumber yang benar | `PRODUCTION_PENDING` |
+| G4 Technical | Player, browser, mobile, progress, submit, security lulus | `TECHNICAL_QA_PENDING` |
+| G5 Release | Academic dan technical acceptance; artefak/version dipin | `RELEASE_BLOCKED` |
+
+PASS hanya berlaku untuk gate yang benar-benar diuji. Contoh: `BACKTEST_PASS; SOURCE_REVIEW_PENDING` bukan PASS keseluruhan. CI hijau tidak membuktikan validitas akademik.
+
+## 4. Versioning dan dampak perubahan
+
+Setiap output mencatat chapter ID, versi tiga dokumen sumber, source commit, generator/template, asset IDs, dan hash. Jika salah satu sumber berubah, tandai output terdampak `NEEDS_REVALIDATION`. Jangan menimpa output approved/released tanpa riwayat versi dan bukti pengganti.
+
+## 5. Struktur output
+
+Simpan output berdasarkan bab dan jenis artefak, misalnya `outputs/video-01/`, `outputs/session-01/`, `outputs/html/`, `outputs/audio/`, dan `qa/`. Storyboard, narration, timecode, SRT, HTML, manifest, hasil backtest, dan laporan QA tetap dipertahankan jika merupakan artefak aktual atau bukti. Hapus hanya setelah dipastikan duplikat identik dan tidak dirujuk.
+
+## 6. Prinsip pengendalian perubahan
+
+- Satu sumber aktif per fungsi; jangan pelihara salinan editable paralel.
+- Dokumen draft terbaru tidak mengalahkan sumber approved.
+- Jangan gabungkan data teacher-master dengan student-safe jika dapat membocorkan kunci.
+- Jangan pindahkan file yang dibaca script/test sebelum path, fixture, dan semua referensi diperbarui.
+- Jangan menghapus dokumen lama sebelum pengganti, referensi, generator, validator, dan CI terverifikasi.
+- Setiap perubahan lintas path dilakukan atomik dan dibuktikan dengan backtest yang relevan.
