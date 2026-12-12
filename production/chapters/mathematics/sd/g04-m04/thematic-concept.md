@@ -15,9 +15,14 @@ Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS
 - H01: Peta Pasangan — faktor.
 - H02: Jadwal Lampu — kelipatan dan pola berulang.
 - H03: Kode Festival — pola aditif dan nilai hilang.
+- Pemetaan lencana → sesi: Detektif Faktor → H01; Penjelajah Kelipatan → H02; Pembaca Pola → H03; Pemecah Kode Kosong → H03 (checkpoint persamaan) dan klinik transfer.
+
+**Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.
 - Klinik: transfer lintas representasi.
 
-**Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.\n\n## 4. Video utama
+**Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.
+
+## 4. Video utama
 **“Mengapa Lampu Festival Menyala Bersamaan?”**
 1. Hook: dua lampu berkedip tiap 3 dan 4 langkah; kapan keduanya menyala pada langkah yang sama? (Gunakan ini sebagai pengantar pola kelipatan, jangan memperluas ke KPK formal).
 2. Demonstrasi array 12 kursi: susun baris dan kolom untuk menemukan pasangan faktor.
