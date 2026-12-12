@@ -56,6 +56,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Dataset simulasi, urutan/nilai, legenda piktogram, skala diagram batang satu satuan, dan batas kesimpulan telah diperiksa; perbedaan 6 dan 4 adalah 2, dan dataset berjumlah 23 respons. EXTERNAL REVIEW REQUIRED: validasi terminologi terhadap sumber dan review guru atas representasi grafik/aksesibilitas.
+**Internal data/logic spot-check: PARTIAL PASS — 2026-12-12.** Dataset simulasi, total, urutan, legenda, dan selisih yang ditelusuri konsisten; audit setiap visual/diagram, aksesibilitas, dan seluruh item belum selesai. Terminologi dan representasi grafik memerlukan review guru/sumber. Academic approval masih PENDING.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
