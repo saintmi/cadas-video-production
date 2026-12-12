@@ -41,5 +41,8 @@ Studio arsitektur mini dengan papan gambar, potongan karton, dan miniatur. Gunak
 | H03 | “Benda mana yang menyimpan ruang?” | Video 2 segmen 3D | Galeri benda | Identifikasi bangun ruang dan ciri |
 | Klinik | Desain miniatur | Tanpa video wajib | Siswa menggambar dan menjelaskan | Bukti penalaran |
 
+### Refleksi/debrief penutup
+Siswa menjelaskan sifat yang dipakai untuk mengklasifikasikan bentuk, membandingkan hasil pada orientasi berbeda, lalu menyebut bukti yang membedakan bangun datar dan bangun ruang. Guru mencatat miskonsepsi klasifikasi untuk tindak lanjut.
+
 ## 8. Gate
 Validasi istilah dan daftar bangun ruang terhadap sumber kelas 4; uji bahwa variasi orientasi tidak mengubah label; pastikan alternatif susunan benar diterima. Tema PROPOSED.
