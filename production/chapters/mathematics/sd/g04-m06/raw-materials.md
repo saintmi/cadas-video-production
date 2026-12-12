@@ -39,7 +39,8 @@ Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yan
 | G04-M06-Q04 | Mana lebih berat: 1.250 g atau 1 kg 200 g? | 1.250 g | 1.200 g vs 1.250 g |
 | G04-M06-Q05 | Perkirakan panjang meja kelas; pilih 1 cm, 1 m, atau 10 m sebagai satuan yang paling masuk akal, lalu ukur. | Umumnya m; hasil ukur harus dicatat aktual | Tidak ada satu angka tanpa pengukuran |
 | G04-M06-Q06 | Sebuah bidang ditutupi 12 ubin persegi sama ukuran. Apa yang dihitung? | Luas dalam 12 satuan persegi | Unit harus sama dan tanpa tumpang tindih |
-| G04-M06-Q07 | Ruang kecil terisi 8 kubus satuan. Apa yang dihitung? | Volume 8 kubus satuan | Kubus mengisi ruang, bukan menutup permukaan |\n| G04-M06-Q08 | Panjang meja diukur dengan rentang tangan yang sama dan hasilnya 6 rentang. Apa satuan yang digunakan, dan mengapa hasil bisa berbeda jika rentang tangan pengukur berbeda? | Satuan tidak baku (rentang tangan); hasil bergantung pada ukuran rentang sehingga satuan harus konsisten. | Ulangi dengan satuan nonbaku yang sama ukuran atau bandingkan dengan penggaris/meteran. | Dasar |
+| G04-M06-Q07 | Ruang kecil terisi 8 kubus satuan. Apa yang dihitung? | Volume 8 kubus satuan | Kubus mengisi ruang, bukan menutup permukaan |
+| G04-M06-Q08 | Panjang meja diukur dengan rentang tangan yang sama dan hasilnya 6 rentang. Apa satuan yang digunakan, dan mengapa hasil bisa berbeda jika rentang tangan pengukur berbeda? | Satuan tidak baku (rentang tangan); hasil bergantung pada ukuran rentang sehingga satuan harus konsisten. | Ulangi dengan satuan nonbaku yang sama ukuran atau bandingkan dengan penggaris/meteran. | Dasar |
 
 ## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
