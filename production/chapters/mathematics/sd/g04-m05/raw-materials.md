@@ -30,7 +30,11 @@ Pada keseluruhan yang dibagi 10 atau 100 bagian sama:
 Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen sebagai “per seratus”. Jangan menyatakan semua pecahan mudah diubah menjadi desimal berhenti.
 
 ## 3. Cara Cepat CADAS — keputusan kandidat
-**Strategi efisien yang layak diuji:** untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
+
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+**Langkah 0 — periksa penyebut dan keseluruhan terlebih dahulu:** pastikan kedua pecahan mempunyai penyebut sama dan merujuk pada keseluruhan yang sama. Jika berbeda, JANGAN membandingkan pembilang secara langsung; gunakan model/representasi dan samakan unit secara sah sebelum membandingkan.
+
+**Strategi efisien yang layak diuji:** hanya setelah langkah 0 lolos, untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
 - Alasan: unit bagian (1/n) sama besar pada kedua pecahan; lebih banyak unit berarti nilai lebih besar.
 - Contoh: 5/8 > 3/8.
 - Non-contoh: 2/3 dan 3/5 tidak boleh diputuskan hanya dari pembilang; ukuran unit berbeda.
