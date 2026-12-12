@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Pemecahan masalah terpadu
-- Tema/judul siswa usulan: Misi Pemecahan masalah terpadu (PROPOSED)
+- Tema/judul siswa: Misi Besar Numeria: Selamatkan Festival Kota! (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
