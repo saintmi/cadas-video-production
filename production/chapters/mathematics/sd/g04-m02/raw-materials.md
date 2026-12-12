@@ -116,3 +116,19 @@ Mapping: tersedia. Materi rinci: draft berbasis mapping. Metode kompensasi: kand
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 7A. Revisi cluster topik dan kontrak pembelajaran
+
+H03 lama terlalu padat karena menggabungkan strategi mental/kompensasi, estimasi, serta soal cerita 1–2 langkah. Revisi berikut memecahnya menjadi cluster topik yang terpisah. Ini **bukan penetapan jumlah sesi final**; alokasi sesi ditentukan setelah kalender dan beban belajar diverifikasi.
+
+| Cluster | Tujuan terukur | Contoh video (ID) | Praktik HTML berbeda (ID) | Bukti |
+|---|---|---|---|---|
+| H03A — Strategi Cerdas | Memilih strategi mental/kompensasi dan memeriksa hasil dengan estimasi | VID-M02-H03A: 199+36; 602−298 | HTML-M02-H03A: 298+47; 701−398 | Jawaban, langkah kompensasi, alasan pilihan |
+| H03B — Cerita Gudang | Memodelkan relasi kuantitas dan menyelesaikan soal satu/dua langkah | VID-M02-H03B: 286+147−95 | HTML-M02-H03B: stok awal 425, masuk 138, keluar 267; jelaskan urutan operasi | Model, urutan operasi, satuan dan cek kewajaran |
+
+**Urutan demonstrasi wajib untuk tiap teknik:** tampilkan soal utuh → prompt pikir singkat → guru langsung memperagakan langkah → jelaskan alasan matematis → nyatakan dan cek jawaban → tunjukkan kesalahan umum → variasikan angka/konteks → berikan tugas HTML baru dengan hint bertahap dan feedback. Tidak ada jeda kosong panjang.
+
+**Contoh hitung HTML retest:** 298+47=345; 701−398=303; 425+138−267=296. Kunci tetap di dokumen privat guru, bukan HTML siswa.
+
+Setiap cluster harus dipecah menjadi sesi aktual hanya jika kalender dan estimasi durasi menunjukkan kebutuhan. Untuk setiap sesi aktual, lengkapi estimasi menit per aktivitas, jumlah item, prasyarat, dependensi, kriteria selesai dan bukti mastery. H03A/H03B saat ini hanya ID cluster sementara.
