@@ -39,6 +39,7 @@ for (const line of online) {
   const theme = fs.readFileSync(themePath, "utf8");
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
+  if (!raw.includes("G04-SESSION-DELIVERY-MAP.md") || !theme.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push(`${sessionId}: raw/theme must link to the canonical delivery map`);
 }
 for (const line of manual) {
   const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
