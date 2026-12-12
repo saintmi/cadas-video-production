@@ -31,3 +31,7 @@ Tema “Laboratorium Kode Aljabar” masih proposal kreatif. Metode efisien dan 
 ## Aturan rilis
 
 Setiap output harus merekam versi ketiga dokumen kerja, source commit, generator/template, dan output. Jika salah satu sumber berubah, output terdampak perlu revalidasi. Jangan menimpa hasil approved/released tanpa versi baru.
+
+## Legacy reconciliation
+- [G07-M04 Legacy Reconciliation](qa/LEGACY-G07-M04-RECONCILIATION.md) — status dan keputusan untuk dokumen konsep, storyboard, naskah, timecode, manifest, subtitle, quality gate, dan status produksi lama.
+- [Legacy source archive](archive/legacy-source/README.md) — snapshot lama yang dipertahankan khusus di dossier bab ini.
