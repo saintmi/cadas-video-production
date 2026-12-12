@@ -160,3 +160,8 @@ Setiap cluster harus dipecah menjadi sesi aktual hanya jika kalender dan estimas
 - Edge cases to backtest: 500−499; 999+1; 400−198; 700−399; values near 0 and 1.000; cases where the correction adds more work than the standard algorithm.
 - Student rule: state what was adjusted and how it is corrected; never use a compensation result without the correction.
 - Benchmark/approval: compare steps and error rate against the standard algorithm across easy and regrouping cases. No human/pilot approval is recorded; do not label this an approved CADAS shortcut yet.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

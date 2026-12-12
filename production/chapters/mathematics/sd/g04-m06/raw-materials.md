@@ -123,3 +123,8 @@ Urutan setiap adegan: soal → prompt pikir singkat → demonstrasi alat/model �
 - Standard routine: choose a suitable tool/unit; express the equivalence (1 m=100 cm; 1 kg=1.000 g); convert each component; keep units attached; estimate before measuring; tile/fill with equal units for area/volume.
 - Edge cases: mixed units (1 kg 450 g), measurements not exactly divisible by the unit, and distinguishing square units from cubic units.
 - Benchmark/approval: no shortcut candidate to benchmark; practical measurement and unit-consistency checks are required.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

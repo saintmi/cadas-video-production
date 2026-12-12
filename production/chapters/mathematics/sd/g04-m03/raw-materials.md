@@ -122,3 +122,8 @@ Mapping: tersedia. Materi: draft berbasis mapping. Metode inti: belum ditemukan/
 - Standard routine: model equal groups/array; write the multiplication sentence; for division identify whether group count or group size is known; verify quotient × divisor + remainder = dividend.
 - Edge cases: zero remainder, nonzero remainder, remainder just below divisor, and contexts requiring an extra bus/package rather than leaving people/items unserved.
 - Benchmark/approval: no shortcut candidate to benchmark; use conceptual-model evidence and inverse-operation checks.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

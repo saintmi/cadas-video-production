@@ -120,3 +120,8 @@ Video tidak boleh hanya briefing pasif. Minimal satu worked example tiap cluster
 - Standard routine: Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan. Identify at least two previously taught domains for every integrated item.
 - Edge cases: irrelevant information, mixed units, remainder interpretation, target comparison, and more than one valid geometric composition.
 - Benchmark/approval: no shortcut candidate to benchmark; score the model, operation/representation, unit, verification and explanation.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

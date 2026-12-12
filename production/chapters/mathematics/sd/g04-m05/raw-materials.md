@@ -134,3 +134,8 @@ Setiap adegan: soal → prompt pikir singkat → demonstrasi langsung → alasan
 - Standard routine: identify the whole; verify equal parts; count selected parts; compare only when the whole and unit fraction are compatible; use a model for equivalence and concrete decimal/percent examples.
 - Edge cases: unequal wholes, unequal partition sizes, same denominator, equivalent fractions, and decimal/percent representations only when the model supports them.
 - Benchmark/approval: no shortcut candidate to benchmark; use model accuracy and explanation as the evidence.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

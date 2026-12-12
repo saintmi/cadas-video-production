@@ -115,3 +115,8 @@ Semua grafik harus memiliki tabel/deskripsi tekstual setara, label/satuan jelas,
 - Standard routine: read title → row/column labels → units → legend → scale from zero → compare values → make a claim bounded by respondents.
 - Edge cases: pictogram icon worth more than one; partial/whole icons only if the legend permits; bar scale starts at zero; avoid generalizing beyond the surveyed group.
 - Benchmark/approval: no shortcut candidate to benchmark; use correct category/value pairing and evidence-bounded interpretation.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

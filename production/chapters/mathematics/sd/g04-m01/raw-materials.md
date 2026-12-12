@@ -160,3 +160,8 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 - Standard routine: align digits by place; read the highest place first; preserve internal/final zero; accept any mathematically equivalent decomposition.
 - Edge cases: 7.003, 4.052, 10.000 boundary, and two numbers with equal leading places but different later digits.
 - Benchmark/approval: no shortcut candidate to benchmark; no shortcut is approved. Any future candidate must show fewer steps without weakening place-value reasoning.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

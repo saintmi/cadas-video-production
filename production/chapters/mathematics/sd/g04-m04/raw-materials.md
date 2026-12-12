@@ -130,3 +130,8 @@ Setiap teknik utama harus memakai urutan yang sama, tanpa jeda kosong panjang:
 - Proof: each accepted pair must multiply exactly to the target; examples include 12 = 1×12 = 2×6 = 3×4 and 30 = 1×30 = 2×15 = 3×10 = 5×6.
 - Edge cases: prime target (only 1 and itself), square target (central pair repeats), target 1, and stopping before duplicate/reversed pairs. Do not introduce square roots or formal prime factorization.
 - Benchmark/approval: compare pair-scan steps with a complete multiplication table for small targets; check omissions and duplicates. No student pilot or human approval is recorded; keep as candidate only.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
