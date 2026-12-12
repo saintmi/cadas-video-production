@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve("production/chapters/mathematics/sd");
-const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
+const studentMap = fs.readFileSync(path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
 const safeRows = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 const failures = [];
 let totalOnline = 0;
