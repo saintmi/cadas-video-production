@@ -54,22 +54,39 @@ for (const code of chapterCodes) {
   const bannerText = releaseApproved
     ? "RELEASE APPROVAL RECORDED — FINAL MEDIA ASSET QA STILL REQUIRED"
     : "DRAFT PREVIEW — NOT FOR STUDENT RELEASE";
-  const sessionCards = rows.map((row) => {
-    const [sessionId, type, objective, videoPlan, htmlTask, hintFeedback, evidence] = row;
-    const isOnline = type.startsWith("Online");
+  const sessionCards = onlineRows.map((row) => {
+    const [sessionId, type, objective, videoPlan, htmlTask] = row;
     const delivery = deliveryBySession.get(sessionId);
-    if (isOnline && (!delivery || !videoPlan.includes(delivery.videoId) || !htmlTask.includes(delivery.guidedId))) {
+    if (!delivery || !videoPlan.includes(delivery.videoId) || !htmlTask.includes(delivery.guidedId)) {
       throw new Error(`${code}/${sessionId}: delivery map video/guided IDs do not match raw-materials`);
     }
-    return `<article class="session">
+    const videoDescription = videoPlan.replace(/^V-[^:]+:\s*/, "");
+    const hintParts = [...delivery.hints.matchAll(/H([123]):\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g)];
+    const feedback = delivery.hints.split("Feedback:")[1]?.trim() ?? "Periksa kembali alasan dan satuan jawabanmu.";
+    const hintMarkup = hintParts.map((match, index) => `<button type="button" class="hint-button" data-hint-index="${index}">Petunjuk ${index + 1}</button><p class="hint-text" data-hint-text="${index}" hidden>${escapeHtml(match[2].trim())}</p>`).join("");
+    return `<article class="session" data-session="${escapeHtml(sessionId)}">
       <div class="session-head"><span class="session-id">${escapeHtml(sessionId)}</span><span class="session-type">${escapeHtml(type)}</span></div>
-      <p><strong>Tujuan:</strong> ${escapeHtml(objective)}</p>
-      ${isOnline ? `<div class="stage"><strong>Video terencana</strong><p>${escapeHtml(videoPlan)}</p><p class="muted">Aset video final belum tersedia. Ini hanya rencana demonstrasi, bukan video yang dapat diputar.</p></div>
-      <div class="stage"><strong>Latihan HTML terbimbing</strong><p>${escapeHtml(htmlTask)}</p></div>
-      <div class="stage"><strong>Latihan mandiri — ${escapeHtml(delivery.independentId)}</strong><p>${escapeHtml(delivery.independentPrompt)}</p></div>
-      <div class="stage"><strong>Transfer — ${escapeHtml(delivery.transferId)}</strong><p>${escapeHtml(delivery.transferPrompt)}</p></div>
-      <details class="stage"><summary>Hint bertahap dan feedback</summary><p>${escapeHtml(delivery.hints)}</p><p class="muted">Estimasi sesi: ${escapeHtml(delivery.workload)}</p></details>` : `<div class="stage"><strong>Teacher Clinic</strong><p>${escapeHtml(htmlTask)}</p><p><strong>Catatan guru:</strong> ${escapeHtml(hintFeedback)}</p></div>`}
-      <p class="evidence"><strong>Bukti belajar:</strong> ${escapeHtml(evidence)}</p>
+      <p><strong>Tujuan belajar:</strong> ${escapeHtml(objective)}</p>
+      <section class="stage video-stage"><h3>Video pembelajaran · ${escapeHtml(delivery.videoId)}</h3><p class="video-note">${escapeHtml(videoDescription)}</p>
+        <video class="lesson-video" controls playsinline preload="none" aria-label="Video pembelajaran ${escapeHtml(sessionId)}"><source src="./media/${escapeHtml(delivery.videoId)}.mp4" type="video/mp4">Browser tidak mendukung pemutar video.</video>
+        <p class="video-status" role="status">Aset video final belum tersedia. Video akan aktif setelah MP4 sesi ini ditempatkan di folder media.</p>
+        <button type="button" class="preview-unlock" hidden>Buka aktivitas preview untuk QA (tanpa video)</button>
+      </section>
+      <section class="activities" hidden>
+        <div class="stage"><h3>Latihan terbimbing · ${escapeHtml(delivery.guidedId)}</h3><p>${escapeHtml(htmlTask)}</p>
+          <label>Jawaban dan langkah berpikirmu<textarea class="response" data-field="guided" rows="3" maxlength="1200"></textarea></label>
+          <div class="hint-controls">${hintMarkup}</div><p class="feedback" hidden>${escapeHtml(feedback)}</p>
+        </div>
+        <div class="stage"><h3>Latihan mandiri · ${escapeHtml(delivery.independentId)}</h3><p>${escapeHtml(delivery.independentPrompt)}</p>
+          <label>Jawaban dan cara kerja<textarea class="response" data-field="independent" rows="3" maxlength="1200"></textarea></label>
+        </div>
+        <div class="stage"><h3>Tantangan transfer · ${escapeHtml(delivery.transferId)}</h3><p>${escapeHtml(delivery.transferPrompt)}</p>
+          <label>Jawaban, alasan, dan satuan bila diperlukan<textarea class="response" data-field="transfer" rows="3" maxlength="1200"></textarea></label>
+        </div>
+        <div class="session-actions"><button type="button" class="submit-response">Simpan respons sesi</button><button type="button" class="reset-session secondary">Reset sesi siswa ini</button></div>
+        <p class="evidence"><strong>Bukti belajar:</strong> ${escapeHtml(evidence)}</p>
+        <p class="meta">Estimasi belajar: ${escapeHtml(delivery.workload)}. Ini estimasi rencana, bukan hasil uji waktu siswa.</p>
+      </section>
     </article>`;
   }).join("\n");
   const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
@@ -93,6 +110,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 .session-id{font-weight:800;color:#17547c}.session-type{color:#526577}
 .stage{background:#f5f8fa;border-radius:10px;padding:12px;margin:10px 0}
 .evidence{font-size:14px;color:#43576a}.meta{font-size:14px;color:#526577}
+.identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video{display:block;width:100%;max-height:62vh;background:#101820;border-radius:12px;margin:12px 0}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
 </style></head>
 <body><div class="wrap">
 <header><span class="brand">CADAS · MATEMATIKA REGULER</span><span class="meta">${escapeHtml(code)} · Kelas 4 SD</span></header>
@@ -104,9 +122,86 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 <section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
 <section class="panel"><h2>Materi inti — preview</h2><pre class="material">${escapeHtml(learningText || "Bagian materi inti belum ditemukan.")}</pre></section>
 <section class="panel"><h2>Rencana alur video → latihan langsung</h2>
-<p class="muted">Tampilan ini dibuat dari raw materials dan thematic concept terbaru untuk audit sinkronisasi. Belum merupakan player final: belum ada aset video final, interaksi hint/feedback yang dapat dipicu jawaban siswa, mesin penilaian, penyimpanan jawaban/progress siswa, atau release approval. Preview hanya menampilkan prompt; teacher keys tidak dimasukkan.</p>
+<p class="muted">Player HTML terpadu: video sesi, latihan terbimbing, latihan mandiri, transfer, hint bertahap, feedback, dan penyimpanan progres lokal berada dalam satu pengalaman belajar. Slot video mengikuti Video ID kanonis. File MP4 final masih harus diproduksi dan ditempatkan pada folder media. Kunci jawaban guru tidak dibaca atau dipublikasikan.</p>
 <p class="meta">${onlineRows.length} sesi online · ${manualRows.length} sesi manual</p>
+<section class="panel"><h2>Identitas siswa</h2><div class="identity-grid"><label>Nama<input id="student-name" maxlength="100" autocomplete="name" required></label><label>Kelas<input id="student-class" maxlength="60" required></label></div><p class="hint">Progres tersimpan di perangkat ini berdasarkan nama, kelas, bab, dan sesi. Gunakan nama dan kelas yang sama untuk melanjutkan.</p><button id="start-learning" type="button">Mulai / lanjutkan belajar</button><p id="learner-status" class="meta" role="status"></p></section>
+<section id="lesson-content" class="panel" hidden><h2>Sesi pembelajaran online</h2><p class="meta">Setiap video langsung diikuti latihan terbimbing, latihan mandiri, dan tantangan transfer. Sesi manual dilakukan bersama guru dan tidak ditampilkan sebagai video siswa.</p>
 ${sessionCards}
+</section>
+<script>
+(() => {
+  const chapter = document.querySelector("body").innerText.match(/G04-M\d{2}/)?.[0] || "G04";
+  const previewMode = new URLSearchParams(location.search).get("preview") === "1";
+  const cards = [...document.querySelectorAll(".session[data-session]")];
+  const nameInput = document.getElementById("student-name");
+  const classInput = document.getElementById("student-class");
+  const status = document.getElementById("learner-status");
+  const content = document.getElementById("lesson-content");
+  let learner = null;
+  const parentOrigin = (() => { try { return document.referrer ? new URL(document.referrer).origin : ""; } catch { return ""; } })();
+  const notify = (type, payload) => { if (parentOrigin && window.parent !== window) window.parent.postMessage({ type, payload }, parentOrigin); };
+  const keyFor = (card) => "cadas-g04-progress:" + chapter + ":" + card.dataset.session + ":" + encodeURIComponent(learner.name) + ":" + encodeURIComponent(learner.className);
+  const read = (card) => { try { return JSON.parse(localStorage.getItem(keyFor(card)) || "null") || {}; } catch { return {}; } };
+  const save = (card, extra = {}) => {
+    if (!learner) return;
+    const video = card.querySelector(".lesson-video");
+    const state = { answers: {}, hints: Number(card.dataset.hints || 0), videoTime: video.currentTime || 0, videoCompleted: card.dataset.videoCompleted === "true", updatedAt: new Date().toISOString(), ...extra };
+    card.querySelectorAll("textarea[data-field]").forEach((field) => { state.answers[field.dataset.field] = field.value; });
+    try { localStorage.setItem(keyFor(card), JSON.stringify(state)); } catch { status.textContent = "Penyimpanan lokal tidak tersedia pada perangkat ini."; }
+    notify("CADAS_VIDEO_PROGRESS", { chapter, sessionId: card.dataset.session, videoCompleted: state.videoCompleted, answeredFields: Object.keys(state.answers).filter((field) => state.answers[field].trim()).length });
+  };
+  const unlock = (card, completed) => { card.querySelector(".activities").hidden = false; if (completed) { card.dataset.videoCompleted = "true"; save(card); } };
+  const restore = (card) => {
+    const state = read(card);
+    card.querySelectorAll("textarea[data-field]").forEach((field) => { field.value = state.answers?.[field.dataset.field] || ""; });
+    card.dataset.hints = String(state.hints || 0); card.dataset.videoCompleted = String(Boolean(state.videoCompleted));
+    card.querySelectorAll(".hint-text").forEach((hint, index) => { hint.hidden = index >= Number(card.dataset.hints); });
+    card.querySelectorAll(".hint-button").forEach((button, index) => { button.disabled = index < Number(card.dataset.hints); });
+    if (state.videoCompleted) unlock(card, false);
+    if (state.submitted) card.querySelector(".feedback").hidden = false;
+    const video = card.querySelector(".lesson-video");
+    if (state.videoTime > 0) video.addEventListener("loadedmetadata", () => { video.currentTime = Math.min(state.videoTime, video.duration || state.videoTime); }, { once: true });
+  };
+  document.getElementById("start-learning").addEventListener("click", () => {
+    const name = nameInput.value.trim(); const className = classInput.value.trim();
+    if (!name || !className) { status.textContent = "Nama dan kelas wajib diisi."; return; }
+    learner = { name, className }; content.hidden = false;
+    cards.forEach(restore); status.textContent = "Progres dimuat untuk " + name + " · " + className + ".";
+    notify("CADAS_VIDEO_STARTED", { chapter, learnerClass: className });
+  });
+  cards.forEach((card) => {
+    const video = card.querySelector(".lesson-video"); const videoStatus = card.querySelector(".video-status");
+    const preview = card.querySelector(".preview-unlock");
+    if (previewMode) preview.hidden = false;
+    video.addEventListener("error", () => { videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Aktivitas hanya dapat dibuka dalam mode QA preview."; });
+    video.addEventListener("ended", () => { unlock(card, true); videoStatus.textContent = "Video selesai. Lanjutkan latihan dan tantangan transfer."; notify("CADAS_VIDEO_COMPLETED", { chapter, sessionId: card.dataset.session, videoCompleted: true }); });
+    video.addEventListener("timeupdate", () => { if (learner && Math.floor(video.currentTime) > 0 && Math.floor(video.currentTime) % 5 === 0 && card.dataset.lastSavedSecond !== String(Math.floor(video.currentTime))) { card.dataset.lastSavedSecond = String(Math.floor(video.currentTime)); save(card); } });
+    preview.addEventListener("click", () => { unlock(card, false); videoStatus.textContent = "Mode QA preview aktif; video belum dianggap selesai."; });
+    card.querySelectorAll(".hint-button").forEach((button) => button.addEventListener("click", () => {
+      const index = Number(button.dataset.hintIndex); if (index !== Number(card.dataset.hints || 0)) return;
+      card.querySelector("[data-hint-text=\"" + index + "\"]").hidden = false; button.disabled = true; card.dataset.hints = String(index + 1); save(card);
+    }));
+    card.querySelector(".submit-response").addEventListener("click", () => {
+      if (!learner) { status.textContent = "Mulai belajar dengan mengisi nama dan kelas terlebih dahulu."; return; }
+      card.querySelector(".feedback").hidden = false; save(card, { submitted: true });
+      const responses = Object.fromEntries([...card.querySelectorAll("textarea[data-field]")].map((field) => [field.dataset.field, field.value]));
+      notify("CADAS_VIDEO_CHECKPOINT_ANSWER", { chapter, sessionId: card.dataset.session, responses });
+      status.textContent = "Respons " + card.dataset.session + " tersimpan. Preview ini tidak memberikan skor otomatis; penguasaan perlu dinilai dari bukti jawaban."; 
+    });
+    card.querySelector(".reset-session").addEventListener("click", () => {
+      if (!learner || !confirm("Reset hanya progres sesi " + card.dataset.session + " untuk siswa aktif?")) return;
+      try { localStorage.removeItem(keyFor(card)); } catch {}
+      card.querySelectorAll("textarea[data-field]").forEach((field) => { field.value = ""; });
+      card.querySelectorAll(".hint-text").forEach((hint) => { hint.hidden = true; });
+      card.querySelectorAll(".hint-button").forEach((button) => { button.disabled = false; });
+      card.querySelector(".feedback").hidden = true; card.querySelector(".activities").hidden = true;
+      card.dataset.hints = "0"; card.dataset.videoCompleted = "false"; video.pause(); video.currentTime = 0;
+      videoStatus.textContent = "Progres sesi ini telah direset untuk siswa aktif.";
+    });
+    card.querySelectorAll("textarea[data-field]").forEach((field) => field.addEventListener("input", () => save(card)));
+  });
+})();
+</script>
 </section>
 </main></div></body></html>`;
   fs.writeFileSync(htmlPath, html, "utf8");
