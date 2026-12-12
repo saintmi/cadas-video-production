@@ -79,7 +79,7 @@ Dokumen lintas bab kini berada di [G04 shared program records](../chapters/mathe
 
 ## 6. CI dan backtest
 
-<badge color="success">Verified code/path checks</badge>
+**Verified code/path checks**
 
 - App `cadas-cara-cerdas`: **4/4 jobs PASS** pada [run 48988376234](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48988376234) — validate, learning HTTP API, browser E2E, learning intelligence.
 - Voice Studio: **1/1 job PASS** pada [run 48988391502](https://github.com/saintmi/cadas-voice-studio/actions/runs/48988391502).
