@@ -67,4 +67,4 @@ A second conflict exists in the Voice Studio compliance record: some docs state 
 - production smoke test with non-sensitive data;
 - explicit academic and product-owner release approval.
 
-**Source basis:** CADAS application blueprint, AI Free Essay Benchmark, Gemini key-pool setup, and Voice Studio security/TTS documents. Original files are retained in the source repositories during migration.
+**Source basis:** CADAS application blueprint, AI Free Essay Benchmark, Gemini key-pool setup, and Voice Studio security/TTS documents. Original source files are preserved in the central legacy archive under `docs/legacy-source/cadas-cara-cerdas/` and `docs/integration/voice-studio/archive/source/`.
