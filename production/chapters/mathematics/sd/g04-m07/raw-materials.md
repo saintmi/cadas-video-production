@@ -21,6 +21,8 @@ Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai 
 ### Pengenalan bangun ruang
 Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, kerucut, dan bola melalui benda nyata/model sesuai daftar dalam sumber buku. Fokus pada ciri visual: sisi/bidang, rusuk, titik sudut bila sesuai tingkat kelas; benda nyata dapat memiliki permukaan lengkung. Jangan menyamakan gambar 2D dengan objek 3D yang diwakilinya.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Strategi efisien / Cara Cepat CADAS
 
 Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -70,3 +72,12 @@ Q07 `[HOLD-SOURCE-CHECK]` — hanya digunakan setelah daftar ciri kubus dikonfir
 
 ## 7. Review
 Mapping tersedia. Contoh bersifat draft; daftar bangun ruang dan terminologi harus dicrosswalk ke buku/ATP. Jangan memasukkan rumus luas/keliling atau sudut formal. Belum academic approval.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
