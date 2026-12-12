@@ -63,3 +63,10 @@ G04-M01 receives full mathematical and item-level worked example review before o
 `NEEDS_SOURCE_AUDIT`, `DRAFT_REVISED`, `ACADEMIC_REVIEW`, `APPROVED`, `NEEDS_REVALIDATION`, `BLOCKED_SOURCE`, `NO_VALID_SHORTCUT`.
 
 Do not mark all chapters PASS merely because standard templates are complete. Each chapter passes only on evidence specific to its source, content and outputs.
+
+
+## Session count and batch execution controls
+- [G04 Session Count Audit](G04-SESSION-COUNT-AUDIT.md)
+- [G04 Batch Execution Plan](G04-BATCH-PLAN.md)
+- Existing three H-sessions per chapter are proposals, not fixed allocation. Session count is decided by verified learning objectives, scope, practice workload and evidence. Teacher Clinic is counted separately.
+- Three batches are mandatory: M01–M03, M04–M06, M07–M09. Each batch receives separate academic and instructional audits and correction/retest. All nine must pass before video/HTML/Canva generation.
