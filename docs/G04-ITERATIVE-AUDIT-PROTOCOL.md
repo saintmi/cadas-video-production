@@ -9,6 +9,7 @@
 - `docs/G04-REVISION-AND-AUDIT-PLAN.md`
 - `docs/G04-SESSION-COUNT-AUDIT.md`
 - `docs/G04-SESSION-ARCHITECTURE.md`
+- `docs/G04-CROSS-CHAPTER-COHERENCE.md`
 
 ## 1. Authority and precedence
 
