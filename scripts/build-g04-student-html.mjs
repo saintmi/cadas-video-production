@@ -130,7 +130,7 @@ ${sessionCards}
 </section>
 <script>
 (() => {
-  const chapter = document.querySelector("body").innerText.match(/G04-M\d{2}/)?.[0] || "G04";
+  const chapter = document.querySelector("body").innerText.match(/G04-M\\d{2}/)?.[0] || "G04";
   const previewMode = new URLSearchParams(location.search).get("preview") === "1";
   const cards = [...document.querySelectorAll(".session[data-session]")];
   const nameInput = document.getElementById("student-name");
@@ -179,7 +179,7 @@ ${sessionCards}
     preview.addEventListener("click", () => { unlock(card, false); videoStatus.textContent = "Mode QA preview aktif; video belum dianggap selesai."; });
     card.querySelectorAll(".hint-button").forEach((button) => button.addEventListener("click", () => {
       const index = Number(button.dataset.hintIndex); if (index !== Number(card.dataset.hints || 0)) return;
-      card.querySelector("[data-hint-text=\"" + index + "\"]").hidden = false; button.disabled = true; card.dataset.hints = String(index + 1); save(card);
+      card.querySelector('[data-hint-text="' + index + '"]').hidden = false; button.disabled = true; card.dataset.hints = String(index + 1); save(card);
     }));
     card.querySelector(".submit-response").addEventListener("click", () => {
       if (!learner) { status.textContent = "Mulai belajar dengan mengisi nama dan kelas terlebih dahulu."; return; }
