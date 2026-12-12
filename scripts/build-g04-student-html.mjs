@@ -55,7 +55,7 @@ for (const code of chapterCodes) {
     ? "RELEASE APPROVAL RECORDED — FINAL MEDIA ASSET QA STILL REQUIRED"
     : "DRAFT PREVIEW — NOT FOR STUDENT RELEASE";
   const sessionCards = onlineRows.map((row) => {
-    const [sessionId, type, objective, videoPlan, htmlTask] = row;
+    const [sessionId, type, objective, videoPlan, htmlTask, hintFeedback, evidence] = row;
     const delivery = deliveryBySession.get(sessionId);
     if (!delivery || !videoPlan.includes(delivery.videoId) || !htmlTask.includes(delivery.guidedId)) {
       throw new Error(`${code}/${sessionId}: delivery map video/guided IDs do not match raw-materials`);
