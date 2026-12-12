@@ -48,4 +48,4 @@ The current `g04-m01/raw-materials.md` limits M01 to whole numbers up to 10,000:
 4. Generate the integrated HTML/video experience from the current raw/theme source, not the legacy five-master design.
 5. Validate final video/audio/HTML against the current Video Factory QA standard and preserve exact hashes.
 
-**Conclusion:** No legacy Bab 1 source is promoted to active M01 authority. This is a deliberate scope and version decision, not a loss of source material. The original files remain available in the central legacy archive and are enumerated in the file-level inventory.
+**Conclusion:** No legacy Bab 1 source is promoted to active M01 authority. This is a deliberate scope and version decision, not a loss of source material. The original files remain available in the chapter-local [legacy archive](../archive/legacy-source/README.md) and are enumerated in the file-level inventory.
