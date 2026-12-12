@@ -19,7 +19,7 @@
     "mappingStatement": "Membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.",
     "prerequisites": "Membaca bilangan sampai 1.000; urutan nilai tempat; nol pada posisi tengah/akhir."
   },
-  "productionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
+  "productionStatus": "HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -27,8 +27,10 @@
   },
   "designDecisions": {
     "videoCount": "PROPOSED_1",
-    "onlineSessionCount": "PROPOSED_3",
-    "manualSessionCount": "PROPOSED_1"
+    "onlineSessionCount": "ALLOCATED_3",
+    "manualSessionCount": "ALLOCATED_1",
+    "sessionCycleCount": 1,
+    "sessionPlanSource": "docs/G04-SESSION-ARCHITECTURE.md"
   },
   "mathFastMethod": {
     "required": true,
@@ -36,13 +38,34 @@
     "approvalRequired": true
   },
   "ownerReview": {
-    "status": "APPROVED_FOR_PRODUCTION",
+    "status": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
     "reviewedDocuments": [
       "raw-materials.md",
       "thematic-concept.md"
     ],
     "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
     "decisionDate": "2026-12-12",
-    "reviewerRole": "teacher_and_application_owner"
+    "reviewerRole": "teacher_and_application_owner",
+    "previousStatus": "APPROVED_FOR_PRODUCTION",
+    "invalidatedDate": "2026-12-12",
+    "invalidatedReason": "The raw-materials and thematic-concept dossiers now contain revised session architecture and transfer-task mappings; the prior approval does not cover these revisions."
+  },
+  "productionStatusReason": "Previous owner production approval is invalidated by the revised raw-materials, thematic-concept and canonical session maps. Source verification, full instructional backtest, integrated video/HTML implementation, external LLM audit and renewed human approval are required before final production.",
+  "previousProductionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
+  "sessionArchitecture": {
+    "cycles": 1,
+    "onlineSessions": 3,
+    "manualSessions": 1,
+    "totalSessions": 4,
+    "status": "BASELINE_RECONCILED_PENDING_WORKLOAD_VALIDATION",
+    "source": "docs/G04-SESSION-ARCHITECTURE.md"
+  },
+  "academicReview": {
+    "status": "PENDING",
+    "required": true
+  },
+  "externalAudit": {
+    "status": "NOT_RUN",
+    "required": true
   }
 }
