@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Pengukuran baku dan estimasi
-- Tema/judul siswa: Ekspedisi Kota Presisi: Ukur, Timbang, Bangun! (PROPOSED)Misi Pengukuran baku dan estimasi (PROPOSED)
+- Tema/judul siswa: Ekspedisi Kota Presisi: Ukur, Timbang, Bangun! (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
