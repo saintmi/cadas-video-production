@@ -20,7 +20,6 @@ Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS
 **Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.
 - Klinik: transfer lintas representasi.
 
-**Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.
 
 ## 4. Video utama
 **“Mengapa Lampu Festival Menyala Bersamaan?”**
