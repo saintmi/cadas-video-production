@@ -56,6 +56,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Batch 3 (M07–M09): NOT PASS / HOLD.** M09 is an integration chapter only. Every task must map back to already taught M01–M08 objectives and must not introduce a new formula, algorithm or prerequisite. The one-choice-per-respondent condition is required anywhere category totals are compared. The assessment rubric remains pending academic-policy approval.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS untuk konsistensi integrasi. Delapan item masing-masing memetakan minimal dua bab terdahulu; operasi, konversi, pecahan dari keseluruhan yang dinyatakan, sisa, luas, dan batas data konsisten. Syarat satu pilihan per responden dipertahankan. Rubrik 0–3 tetap usulan, bukan kebijakan nilai final. EXTERNAL REVIEW REQUIRED: persetujuan kebijakan asesmen dan uji reliabilitas penilai.
 
-Instructional rule: one cycle; each task must show the information-selection/model/solve/check/explain process. Require open explanation where the objective assesses reasoning, not only automatic correctness.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
