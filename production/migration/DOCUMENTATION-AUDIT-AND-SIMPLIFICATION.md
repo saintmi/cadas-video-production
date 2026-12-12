@@ -309,3 +309,9 @@ Voice Studio post-retirement CI [48986407425](https://github.com/saintmi/cadas-v
 
 ### Voice Studio document simplification
 Seven source documents are now consolidated into three active contracts: service/integration, Gemini TTS provider/voice policy, and credential/data security. The originals are preserved under `docs/integration/voice-studio/archive/source/`; old filenames are compatibility pointers. The audit made two explicit fail-closed decisions: no automatic cross-project quota rotation, and no Gemini production activation until the written external policy approval is evidenced. Durable audio storage and later asset retrieval remain unverified.
+
+### CI verification update
+- App template relocation fix commit [a76ddfd](https://github.com/saintmi/cadas-cara-cerdas/commit/a76ddfd956064d3ededbc5e7736e5cd3deee3379) passed all four CI jobs in [run 48987677227](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987677227). The original missing-template failure is corrected.
+- Voice Studio documentation retirement passed [run 48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425).
+- G04 relocation and backtests passed [central run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859). Root-level G04 files have been retired; canonical shared records and historical source now live under the G04 chapter folder.
+- App's subsequent README-only pointer commit run [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) and newer central documentation-only runs were still in progress/queued at the time of the check. The code/template compatibility fix itself is verified.
