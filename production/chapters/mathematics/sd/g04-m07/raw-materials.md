@@ -44,7 +44,12 @@ Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, keruc
 
 Q07 `[HOLD-SOURCE-CHECK]` — hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik. Penyebutan keluarga belah ketupat adalah catatan guru/lanjutan, bukan target materi siswa pada bab ini.
 
-### Rubrik mini Q04 (0–2)\n- 0: tidak menghasilkan bentuk rumah yang tersusun dari komponen yang diminta.\n- 1: satu susunan valid dari satu persegi panjang dan satu segitiga.\n- 2: dua susunan valid yang berbeda dan siswa menjelaskan komponen pembentuknya.\n\n## 5. Miskonsepsi dan feedback
+### Rubrik mini Q04 (0–2)
+- 0: tidak menghasilkan bentuk rumah yang tersusun dari komponen yang diminta.
+- 1: satu susunan valid dari satu persegi panjang dan satu segitiga.
+- 2: dua susunan valid yang berbeda dan siswa menjelaskan komponen pembentuknya.
+
+## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
 |---|---|---|---|
 | E01 | Segitiga miring tidak dikenali | Putar gambar lalu hitung sisi | Orientasi tidak mengubah jumlah sisi dan titik sudut. |
