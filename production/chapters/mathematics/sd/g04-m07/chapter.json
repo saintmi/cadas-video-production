@@ -32,7 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "NO_VALID_SHORTCUT",
-    "approvalRequired": true,
-    "decisionNote": "Kartu sifat → klasifikasi → uji orientasi adalah prosedur klasifikasi inti, bukan pengurang langkah matematis."
+    "approvalRequired": true
   }
 }
