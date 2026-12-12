@@ -22,7 +22,7 @@
 | Video utama | 1 video 4–6 menit | Model kelompok/array dan dua makna pembagian perlu demonstrasi visual |
 | Core Learning HTML | 1 modul, 3 checkpoint | Kelompok, pembagian, sisa |
 | Game Practice | 1 paket, 3 misi | Susun paket, bagi pesanan, audit sisa |
-| Teacher Clinic | 1 baseline | Periksa kemampuan siswa menggambar dan menjelaskan model |
+| Teacher Clinic | 2 manual sessions (one per cycle) | Periksa kemampuan siswa menggambar dan menjelaskan model pada akhir tiap siklus |
 | Teacher Test | Terpisah | Asesmen privat |
 | Mastery/Bridge | Adaptif | Berdasar evidence |
 

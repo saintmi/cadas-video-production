@@ -82,7 +82,7 @@ Core Learning: kelompok sama banyak, array, dua makna pembagian, hubungan kali-b
 | H03 — Audit Sisa | Hubungan kali-bagi dan sisa | Paket tidak habis dibagi, cek konteks | Interpretasi sisa |
 | Teacher Clinic | Transfer | Masalah paket baru dan penjelasan model | Bukti lisan/tulisan |
 
-Tiga sesi online + satu klinik adalah baseline CADAS, bukan keputusan final. Uji beban dan review guru diperlukan.
+H01–H03 adalah cluster topik, bukan hitungan sesi final. Alokasi kanonik M03 adalah 2 siklus: 6 sesi online (C1-O1/O2/O3 dan C2-O1/O2/O3) + 2 Teacher Clinic = 8 sesi. Durasi aktivitas tetap menunggu uji beban dan review guru.
 
 ## 8. Status
 Mapping: tersedia. Materi: draft berbasis mapping. Metode inti: belum ditemukan/diuji. Item: draft. Academic approval: PENDING.

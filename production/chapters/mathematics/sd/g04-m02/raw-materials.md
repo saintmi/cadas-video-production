@@ -103,7 +103,7 @@ Core Learning: makna operasi, model nilai tempat, regrouping dan kompensasi. Gam
 | H03 — Jalur Pintas Aman | Strategi mental, kompensasi, estimasi, soal 1–2 langkah | Tantangan strategi dan cek kewajaran | Strategi benar + alasan kompensasi |
 | Teacher Clinic | Transfer | Soal konteks baru, siswa menjelaskan | Bukti lisan/tulisan |
 
-Tiga sesi online + satu klinik adalah baseline CADAS; perlu uji beban dan review sumber sebelum dikunci.
+H01–H03 dan H03A/H03B adalah cluster topik, bukan hitungan sesi final. Alokasi kanonik M02 adalah 2 siklus: 6 sesi online (C1-O1/O2/O3 dan C2-O1/O2/O3) + 2 Teacher Clinic = 8 sesi. Durasi aktivitas tetap menunggu uji beban.
 
 ## 8. Status
 Mapping: tersedia. Materi rinci: draft berbasis mapping. Metode kompensasi: kandidat belum disetujui. Item: draft. Academic approval: PENDING.

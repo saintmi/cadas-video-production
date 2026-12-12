@@ -27,7 +27,7 @@
 
 **Angka kanonik untuk produksi baru:** 3.286, 7.003, dan 2.150 adalah contoh yang direncanakan pada materi ini. Jangan mengambil tantangan akhir 5.074, 5.608, atau 5.091 dari artefak H01 lama karena versi sumber berbeda; tantangan akhir harus dibuat baru dan diselaraskan antara video, HTML, serta kunci privat.
 
-Jumlah ini masih PROPOSED. Bila uji beban menunjukkan tiga sesi mandiri tidak cukup, pecah materi; jangan memadatkan konten demi jumlah pertemuan.
+Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic. H01–H03 adalah cluster topik, bukan label sesi final. Durasi aktivitas tetap menunggu uji beban; perubahan hanya boleh dilakukan berdasarkan bukti dan harus memperbarui raw/theme bersama.
 
 ## 4. Alur pengalaman siswa
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”

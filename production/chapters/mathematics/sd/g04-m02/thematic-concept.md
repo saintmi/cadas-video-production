@@ -20,7 +20,7 @@
 | Video utama | 1 video 4–6 menit | Makna perubahan stok dan regrouping perlu demonstrasi visual |
 | Core Learning HTML | 1 modul, 3 checkpoint | Makna operasi, regrouping, strategi mental |
 | Game Practice | 1 paket, 3 misi | Simulasi stok masuk, stok keluar, audit akhir |
-| Teacher Clinic | 1 baseline | Siswa menjelaskan strategi dan transfer |
+| Teacher Clinic | 2 manual sessions (one per cycle) | Siswa menjelaskan strategi dan transfer pada akhir tiap siklus |
 | Teacher Test | Terpisah | Asesmen guru dengan kunci privat |
 | Mastery/Bridge | Adaptif | Pengayaan atau penguatan berdasarkan bukti |
 
@@ -56,7 +56,7 @@ Tema, media, metode, dan sesi masih DRAFT. Perlu sumber bab rinci, review guru, 
 
 ## 7A. Revisi choreography video → HTML (wajib sebelum produksi)
 
-H03 lama tidak lagi diperlakukan sebagai satu video/aktivitas tunggal. Tema gudang tetap dipertahankan, tetapi cluster belajar dipisah:
+H03 lama tidak lagi diperlakukan sebagai satu video/aktivitas tunggal. Tema gudang tetap dipertahankan, tetapi cluster belajar dipisah. Alokasi kanonik adalah 2 siklus (6 online + 2 manual = 8 sesi); H01–H03 tetap cluster topik, bukan sesi final:
 
 ### H03A — Bengkel Strategi
 - Video worked example: 199+36. Tampilkan soal; beri prompt “bilangan mana yang dekat dengan 200?”; langsung demonstrasikan 200+36−1; jelaskan mengapa koreksi −1 wajib; cek hasil 235.

@@ -11,7 +11,7 @@
 Siswa adalah *Recipe Designer*. Pemandu: Lila, penjaga studio. Misi: potong kue sama besar, samakan tampilan resep, lalu hias kisi 100 kotak. Lencana: Pemotong Adil, Pembanding Pecahan, Penemu Pecahan Senilai, Penerjemah 100 Kotak. Reward visual tidak menjadi nilai mastery.
 
 ## 3. Arsitektur pembelajaran
-Usulan 3 sesi online + 1 klinik manual mengikuti ritme kalender CADAS. Satu video utama 5–6 menit dapat mengikat model strip pecahan dan kisi 100 kotak; checkpoint dipisah dalam HTML agar siswa wajib merespons. Video tambahan hanya jika uji beban membuktikan perlu.
+Alokasi kanonik M05 adalah 2 siklus: 6 sesi online (C1-O1/O2/O3 dan C2-O1/O2/O3) + 2 Teacher Clinic = 8 sesi. H01–H03 adalah cluster topik, bukan sesi final. Satu video utama dapat mengikat model strip pecahan dan kisi 100 kotak, tetapi setiap sesi tetap memiliki alur video/HTML sendiri sesuai session map. Durasi aktivitas menunggu uji beban.
 - H01: Studio Potong Sama.
 - H02: Cermin Pecahan.
 - H03: Jembatan 100 Kotak.
