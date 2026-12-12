@@ -4,7 +4,7 @@
 - Judul akademik: Perkalian dan pembagian sampai 100.
 - Jalur: Matematika Reguler · Kelas 4 SD · Fase B.
 - Mapping pengendali: array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, sisa.
-- Status: SOURCE MAPPED; spesifikasi rinci per bab belum ditemukan pada commit sumber yang dipin.
+- Status: SOURCE CROSSWALK VERIFIED — Buku Siswa Bab 1 G–H (pp. 39–47) dan CP Fase B 2025 telah dipetakan; ada perbedaan redaksi batas 100 vs 1.000 pada uraian materi esensial 2025; keputusan sementara tetap 100; audit item-level pending.
 
 ## Sumber CADAS
 - Repository: [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas)

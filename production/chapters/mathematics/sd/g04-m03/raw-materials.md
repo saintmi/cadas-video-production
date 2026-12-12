@@ -1,7 +1,7 @@
 # RAW MATERIALS — G04-M03
 
 **Judul akademik:** Perkalian dan pembagian sampai 100  
-**Status:** DRAFT AKADEMIK BERBASIS MAPPING — spesifikasi bab rinci belum ditemukan pada sumber yang dipin.  
+**Status:** DRAFT AKADEMIK — crosswalk sumber resmi Bab 1 G–H (pp. 39–47) sudah diverifikasi; batas 100 dipertahankan sesuai CP/buku siswa sambil mencatat redaksi berbeda pada uraian materi esensial 2025; audit item-level dan academic lock masih pending.  
 **Sumber pengendali:** `references.md`
 
 ## 1. Batas dan kompetensi

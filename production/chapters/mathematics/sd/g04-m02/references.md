@@ -4,7 +4,7 @@
 - Judul akademik: Penjumlahan dan pengurangan sampai 1.000.
 - Jalur: Matematika Reguler · Kelas 4 SD · Fase B.
 - Mapping pengendali: makna operasi, strategi mental, algoritma, regrouping, estimasi, soal cerita satu dan dua langkah.
-- Status: SOURCE MAPPED; spesifikasi rinci per bab belum ditemukan pada commit sumber yang dipin.
+- Status: SOURCE CROSSWALK VERIFIED — Buku Siswa Bab 1 E–F (pp. 28–38) dan CP Fase B 2025 telah dipetakan; spesifikasi CADAS terpisah tidak ditemukan pada commit mapping yang dipin; audit item-level pending.
 
 ## Sumber CADAS
 - Repository: [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas)

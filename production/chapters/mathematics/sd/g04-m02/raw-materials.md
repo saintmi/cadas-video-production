@@ -1,7 +1,7 @@
 # RAW MATERIALS — G04-M02
 
 **Judul akademik:** Penjumlahan dan pengurangan sampai 1.000  
-**Status:** DRAFT AKADEMIK BERBASIS MAPPING — spesifikasi bab rinci belum ditemukan pada sumber yang dipin.  
+**Status:** DRAFT AKADEMIK — crosswalk sumber resmi Bab 1 E–F (pp. 28–38) sudah diverifikasi; tidak ditemukan spesifikasi CADAS terpisah pada commit mapping yang dipin; audit item-level dan academic lock masih pending.  
 **Sumber pengendali:** `references.md`
 
 ## 1. Batas dan kompetensi

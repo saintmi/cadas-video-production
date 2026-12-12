@@ -4,7 +4,7 @@
 - Judul akademik: Bilangan cacah sampai 10.000.
 - Jalur: Matematika Reguler · Kelas 4 SD · Fase B.
 - Mapping pengendali: membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi, estimasi dan kewajaran.
-- Status: mapping dipin; spesifikasi sumber ditemukan; crosswalk pembagian A–D vs bagian buku A–I masih perlu review akademik.
+- Status: mapping dipin; crosswalk buku resmi Bab 1 A–I telah diverifikasi pada TOC/PDF dan dipartisi CADAS: A–D ke M01, E–F ke M02, G–H ke M03, I ke M04. Audit item-level masih pending.
 
 ## Sumber CADAS yang dipin
 - Repository: [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas)
