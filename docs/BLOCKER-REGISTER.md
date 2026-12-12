@@ -3,8 +3,8 @@
 **Last reviewed:** 2026-12-12  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest CI-verified baseline commit:** `d196a654d2a3aa7641f1563f5621d75d666ffb51`  
-**Verification note:** CI 5/5 PASS pada baseline tersebut. Perubahan setelah baseline ini sedang menunggu CI; jangan menafsirkan SHA baseline sebagai HEAD `main`.  
+**Latest CI-verified baseline commit:** `96e2a01158f9c4679c354f788731a03dd63c2942`  
+**Verification note:** CI 5/5 PASS pada baseline `96e2a01` (run [48928261356](https://github.com/saintmi/cadas-video-production/actions/runs/48928261356)). Commit yang lebih baru pada `main` harus diverifikasi dengan run CI-nya sendiri; baseline ini bukan klaim bahwa HEAD `main` sama dengan SHA tersebut.  
 **Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
 **Branch policy:** main only; one branch.
 
