@@ -119,8 +119,8 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 
 ## 9. Retirement commits and CI verification
 
-- Application documentation retirement: [`66b3cf2`](https://github.com/saintmi/cadas-cara-cerdas/commit/66b3cf2ae4c709e80a20d1bd82f17fd01b55c9b9) — removed 79 files under `docs/`; retained `docs/README.md`. Workflow run [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) was `in_progress` at the last check.
-- Voice Studio documentation retirement: [`004d20f`](https://github.com/saintmi/cadas-voice-studio/commit/004d20f742355aa13cc870e2472e0ed78e19a4b2) — removed 7 files under `docs/`; retained `docs/README.md`. Workflow run [48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425) was `in_progress` at the last check.
+- Application documentation retirement: [`66b3cf2`](https://github.com/saintmi/cadas-cara-cerdas/commit/66b3cf2ae4c709e80a20d1bd82f17fd01b55c9b9) — removed 79 files under `docs/`; retained `docs/README.md`. Workflow run [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) completed FAILURE because CI still consumed `docs/produksi/CANONICAL_LESSON_DATA.template.json`.
+- Voice Studio documentation retirement: [`004d20f`](https://github.com/saintmi/cadas-voice-studio/commit/004d20f742355aa13cc870e2472e0ed78e19a4b2) — removed 7 files under `docs/`; retained `docs/README.md`. Workflow run [48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425) completed SUCCESS.
 - Central archive and curriculum files are in `cadas-video-production`; latest check at the time of this register update: central workflow [48986363351](https://github.com/saintmi/cadas-video-production/actions/runs/48986363351) was `in_progress`. Vercel status also reports a build-rate-limit failure; that is separate from GitHub Actions and must not be called CI PASS.
 
 Deletion was performed only after verifying every original `docs/` file had a corresponding central copy and both source repositories had already passed CI on the preceding README-pointer commits. The post-retirement workflow runs remain the final compatibility check.
@@ -147,3 +147,11 @@ The former raw-materials standard, thematic-concept standard, academic pipeline,
 - Central workflow run [48987127344](https://github.com/saintmi/cadas-video-production/actions/runs/48987127344) was queued at the time of this update.
 - Vercel status previously showed build-rate-limit failure. This is not a substitute for GitHub Actions CI and does not establish a production deployment.
 - Root-level G04 files remain until the central CI/backtests pass on the new paths. They will then be removed or retained as short pointers only if a compatibility need is proven.
+
+### App CI dependency discovered and corrected
+
+The post-retirement app CI exposed one machine-readable template still consumed by `.github/workflows/ci.yml`: `docs/produksi/CANONICAL_LESSON_DATA.template.json`. The file was already preserved in the central archive, but removing its old path broke the synthetic HTML generator. It is not a policy document; it is a runtime fixture/template. It has been restored outside the docs tree at `templates/CANONICAL_LESSON_DATA.template.json`, and the workflow now reads that path. The app docs README explains this exception.
+
+- Failing post-retirement run: [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) — failure isolated to missing template path; other learning API/browser/intelligence jobs passed.
+- Fix commit: [a76ddfd](https://github.com/saintmi/cadas-cara-cerdas/commit/a76ddfd956064d3ededbc5e7736e5cd3deee3379).
+- Latest app README/fix workflow run: [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) — queued at update time. Do not mark app retirement PASS until it completes successfully.
