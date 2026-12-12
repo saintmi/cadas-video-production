@@ -22,27 +22,27 @@ Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai 
 Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, kerucut, dan bola melalui benda nyata/model sesuai daftar dalam sumber buku. Fokus pada ciri visual: sisi/bidang, rusuk, titik sudut bila sesuai tingkat kelas; benda nyata dapat memiliki permukaan lengkung. Jangan menyamakan gambar 2D dengan objek 3D yang diwakilinya.
 
 ## 3. Strategi efisien / Cara Cepat CADAS
-**Strategi inti yang diusulkan: Kartu Sifat → Klasifikasi → Uji Orientasi.**
+**Keputusan: NO_VALID_SHORTCUT.** Kartu Sifat → Klasifikasi → Uji Orientasi adalah prosedur klasifikasi inti, bukan shortcut komputasional.
 - Baca jumlah sisi lurus dan titik sudut terlebih dahulu.
 - Kelompokkan bentuk berdasarkan sifat itu, bukan kemiripan visual.
 - Putar atau balik gambar untuk menguji apakah klasifikasi tetap.
 - Ini adalah prosedur klasifikasi yang efisien, bukan shortcut komputasional.
 - Contoh: segitiga yang diputar 90° tetap segitiga karena tetap memiliki tiga sisi lurus dan tiga titik sudut.
 - Non-contoh: bentuk lengkung tertutup tidak menjadi segi banyak hanya karena tampak “hampir bersudut”.
-- Status: CANDIDATE PEDAGOGICAL ROUTINE; jangan memasarkan sebagai Cara Cepat yang mengurangi langkah matematis sebelum ada pembanding dan uji siswa. Jika tidak ditemukan shortcut yang sahih, tetapkan `NO_VALID_SHORTCUT` dan pertahankan strategi klasifikasi standar.
+- Status: **NO_VALID_SHORTCUT**. Pertahankan prosedur klasifikasi sebagai metode inti; jangan memasarkan sebagai Cara Cepat.
 
 ## 4. Contoh soal draft dan validator
 | ID | Soal | Kunci/alasan | Validator |
 |---|---|---|---|
 | G04-M07-Q01 | Sebuah bangun tertutup memiliki 3 sisi lurus. Termasuk apa? | Segitiga | Harus tertutup dan tiga sisi lurus |
-| G04-M07-Q02 | Apakah persegi yang diputar berubah menjadi bangun lain? | Tidak; tetap persegi (dan persegi juga termasuk keluarga belah ketupat) | Orientasi tidak mengubah sifat sisi dan sudut |
+| G04-M07-Q02 | Apakah persegi yang diputar berubah menjadi bangun lain? | Tidak; tetap persegi | Orientasi tidak mengubah sifat sisi dan sudut |
 | G04-M07-Q03 | Mengapa lingkaran bukan segi banyak? | Batasnya lengkung, bukan ruas garis lurus | Definisi segi banyak |
 | G04-M07-Q04 | Susun bentuk rumah dari satu persegi panjang dan satu segitiga. | Banyak susunan posisi mungkin | Nilai bentuk komponen dan gabungan |
 | G04-M07-Q05 | Sebutkan satu cara mengurai persegi panjang menjadi dua bagian. | Diagonal menjadi dua segitiga atau garis tengah menjadi dua persegi panjang | Uraian harus menutup bentuk tanpa tumpang tindih |
 | G04-M07-Q06 | Benda mana yang menyerupai tabung: kaleng, bola, atau dadu? | Kaleng | Bentuk permukaan dan dua bidang lingkaran |
 | G04-M07-Q07 | Sebuah bangun ruang memiliki 6 bidang persegi sama besar. | Kubus | Keenam bidang persegi kongruen |
 
-Q07 hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik.
+Q07 `[HOLD-SOURCE-CHECK]` — hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik. Penyebutan keluarga belah ketupat adalah catatan guru/lanjutan, bukan target materi siswa pada bab ini.
 
 ## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
