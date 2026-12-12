@@ -19,7 +19,7 @@
     "mappingStatement": "Membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.",
     "prerequisites": "Membaca bilangan sampai 1.000; urutan nilai tempat; nol pada posisi tengah/akhir."
   },
-  "productionStatus": "ACADEMIC_DRAFT_NEEDS_REVIEW",
+  "productionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -34,5 +34,15 @@
     "required": true,
     "status": "CANDIDATE_NEEDS_VALIDATION",
     "approvalRequired": true
+  },
+  "ownerReview": {
+    "status": "APPROVED_FOR_PRODUCTION",
+    "reviewedDocuments": [
+      "raw-materials.md",
+      "thematic-concept.md"
+    ],
+    "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
+    "decisionDate": "2026-12-12",
+    "reviewerRole": "teacher_and_application_owner"
   }
 }
