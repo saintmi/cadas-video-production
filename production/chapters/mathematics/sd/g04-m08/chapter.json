@@ -32,7 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "NO_VALID_SHORTCUT",
-    "approvalRequired": true,
-    "decisionNote": "Judul → legenda/skala → nilai adalah prosedur membaca data, bukan shortcut hitung khusus."
+    "approvalRequired": true
   }
 }
