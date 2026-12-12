@@ -22,13 +22,13 @@ The central repository has two distinct domains:
 
 Pre-simplification Git baselines are recorded in [BACKUP-BASELINE-2026-12-12.md](BACKUP-BASELINE-2026-12-12.md). No original files have been deleted from either source repository.
 
-The original 71 Markdown/text documents under `cadas-cara-cerdas/docs/` (excluding the pointer `docs/README.md`) have been copied byte-for-byte into:
+The original 79 non-pointer files under `cadas-cara-cerdas/docs/` have been copied byte-for-byte into (71 Markdown files, 2 PNG assets, 4 JSON files, 1 HTML preview, and 1 SRT file):
 `docs/legacy-source/cadas-cara-cerdas/`
 
 The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into:
 `docs/integration/voice-studio/`
 
-The original source files have now been retired from both source repositories after exact central copies were verified. Each source repository retains only `docs/README.md` as a pointer. Archived source copies are immutable references, not active standards.
+The original source files have now been retired from both source repositories after exact central copies were verified against the pre-change Git baseline. Each source repository retains only `docs/README.md` as a pointer. Archived source copies are immutable references, not active standards.
 
 ## 3. Active central documents
 
@@ -68,7 +68,7 @@ Mapping content was copied from the source documents. This is a location/ownersh
 | Mathematics development guide (58 KB) | Full source archived; curriculum maps/planning placed under curriculum; global academic rules distilled | Draft-only discussion and superseded decisions are not active |
 | Free Essay benchmark | Source archived | Benchmark thresholds require expert-gold dataset and academic approval; migrate/verify active benchmark procedure before feature activation |
 | Gemini 50-key setup | Source archived | Conflicts with strict no-quota-evasion/no-cross-project auto-rotation policy; do not use as production policy |
-| G04 Bab 1 legacy package | All 71 source docs include the old Bab 1 files in archive | Reconcile unique academic evidence against current G04-M01 dossier before retiring source |
+| G04 Bab 1 legacy package | The 79 archived source files include the old Bab 1 package | Reconcile unique academic evidence against current G04-M01 dossier before retiring source |
 | G07-M04 Aljabar legacy package | Source documents archived | Reconcile unique academic decisions and production assets against current G07-M04 dossier before retiring source |
 | Preview readiness plan | Source archived | Historical branch/Hobby plan; not current release policy |
 | Voice Studio docs | Seven docs copied to central integration folder | Reconcile provider policy and CADAS-side persistence claims; do not assume external Google approval or durable storage without evidence |
@@ -98,7 +98,7 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 ## 8. Current migration status
 
 - [x] Backup baseline recorded for all three repositories.
-- [x] 71/71 app repository Markdown/text documents copied to central legacy archive.
+- [x] 79/79 non-pointer app `docs/` files copied to central legacy archive (71 Markdown, 8 non-Markdown assets/data).
 - [x] 7/7 Voice Studio technical documents copied to central integration folder.
 - [x] Main application blueprint, production guide, and mathematics development guide archived byte-for-byte.
 - [x] Active product/platform, Learning Player, assessment governance, production/release governance documents created.
@@ -112,7 +112,7 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - [ ] Confirm source and central CI/backtests after retirement changes (current workflows were still in progress at this update).
 - [ ] Owner manual audit and final acceptance.
 
-**Status:** centralized copies and first-level consolidation are complete for the indexed source files. Documentation retirement, exhaustive reconciliation, and final acceptance are not complete. Do not describe the whole migration as PASS yet.
+**Status:** source snapshots and README-only pointers are in place; exact path/blob checks confirm all 79 app files and all 7 Voice Studio files exist in the central repository. This confirms preservation and relocation, not line-by-line content approval. Full reconciliation, link/dependency audit, central CI, academic review, and final acceptance remain open. Do not describe the whole migration as PASS yet.
 
 ## 9. Retirement commits and CI verification
 
