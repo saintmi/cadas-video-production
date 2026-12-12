@@ -39,7 +39,7 @@ Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan s
 
 ### Rencana penemuan dan validasi
 
-Evaluasi kandidat baru wajib mengikuti protokol di [production/chapters/README.md](../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); status NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED tidak berarti trik harus dipaksakan.
+Evaluasi kandidat baru wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); status NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED tidak berarti trik harus dipaksakan.
 | Uji | Bukti wajib | Status |
 |---|---|---|
 | Domain | Fakta perkalian, array, pembagian partitif/quotitif, sisa | NEEDS_TEST |
