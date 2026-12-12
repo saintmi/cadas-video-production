@@ -34,7 +34,7 @@ Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen
 ## 3. Cara Cepat CADAS — keputusan kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
-**Langkah 0 — periksa penyebut dan keseluruhan terlebih dahulu:** pastikan kedua pecahan mempunyai penyebut sama dan merujuk pada keseluruhan yang sama. Jika berbeda, JANGAN membandingkan pembilang secara langsung; gunakan model/representasi dan samakan unit secara sah sebelum membandingkan.
+**Langkah 0 — periksa penyebut dan keseluruhan terlebih dahulu:** aturan membandingkan pembilang hanya digunakan jika penyebut dan keseluruhan sama. Jika penyebut atau keseluruhan berbeda, jangan menerapkan aturan pembilang dan jangan mengajarkan algoritma penyamaan penyebut pada bab ini. Gunakan gambar/strip hanya untuk menunjukkan bahwa ukuran unitnya berbeda; tandai perbandingan algoritmik beda penyebut sebagai di luar target bab.
 
 **Strategi efisien yang layak diuji:** hanya setelah langkah 0 lolos, untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
 - Alasan: unit bagian (1/n) sama besar pada kedua pecahan; lebih banyak unit berarti nilai lebih besar.
