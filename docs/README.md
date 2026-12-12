@@ -42,4 +42,4 @@ Long-form source blueprints are preserved under [legacy-source](legacy-source/RE
 - [G04 shared program records](../production/chapters/mathematics/sd/g04-shared/README.md) — session architecture, separate teacher/student delivery maps, HTML/video contract, and cross-chapter QA.
 - [G04 integrated audit](../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md) — internal audit disposition and external/release gates.
 
-The previous root-level G04 session documents are being retired after script and dossier references move to the shared chapter folder. Do not add new G04 session records at the root of `docs/`.
+The five previous root-level G04 session documents have been retired from active use. Their maintained versions now live in `production/chapters/mathematics/sd/g04-shared/`; scripts and backtests read those canonical paths. Do not add new G04 session records at the root of `docs/`.
