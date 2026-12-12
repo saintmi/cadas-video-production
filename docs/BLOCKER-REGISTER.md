@@ -4,8 +4,8 @@
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
-**Latest CI-verified baseline commit:** `96e2a01158f9c4679c354f788731a03dd63c2942`  
-**Verification note:** CI 5/5 PASS pada baseline `96e2a01` (run [48928261356](https://github.com/saintmi/cadas-video-production/actions/runs/48928261356)). Commit yang lebih baru pada `main` harus diverifikasi dengan run CI-nya sendiri; baseline ini bukan klaim bahwa HEAD `main` sama dengan SHA tersebut.  
+**Latest CI-verified baseline commit:** `cac0f4d4a5b8d239c825e2d55a151cec93a60a6d`  
+**Verification note:** CI 5/5 PASS pada baseline `cac0f4d` (run [48933408484](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484)); run tersebut juga membangun dan menyimpan sembilan HTML draft G04. Commit dokumentasi setelah baseline ini tetap harus diverifikasi dengan run CI-nya sendiri.  
 **Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
 **Branch policy:** main only; one branch.
 
@@ -32,7 +32,7 @@ The repository still has exactly one branch: main. CI #231 completed all five jo
 | B-05 | P0 | Visual/OCR audit | Actual MP4 probe/decode, black-frame and audio metrics exist. OCR, math/layout inspection and scene-by-scene comparison against the Canva source remain. |
 | B-06 | P0 | Durable worker runtime | SQL claim/heartbeat/retry/finish functions and transactional outbox enqueue are tested. A long-running outbox publisher and FFmpeg queue consumer are not yet connected to the API. |
 | B-07 | P0 | Object storage | Private immutable S3-compatible storage, upload intents, checksum verification, retention and signed downloads are not implemented or provisioned. |
-| B-08 | P0 | Two G07-M04 pilot videos | No real Canva exports, Charon narration, final MP4s, academic/production approvals or release packages have been verified. Synthetic CI media is not a pilot deliverable. |
+| B-08 | P0 | Two G07-M04 pilot videos | No real Canva exports, Charon narration, final MP4s, production approvals or release packages have been verified. Synthetic CI media is not a pilot deliverable. |
 | B-09 | P1 | Approval UI | Artifact-bound approval routes and database reviewer-separation triggers exist. A reviewer-facing UI and live authenticated workflow remain. |
 | B-10 | P1 | HTML Player release integration | Standalone player package and Chromium checkpoint tests pass. The release API/storage pipeline does not yet publish the generated package or connect student progress to the LMS backend. |
 | B-11 | P1 | Batch/reliability operations | Dead-letter operations UI, worker fleet metrics, alerting, fault injection and batch controls remain. |
