@@ -32,8 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "CANDIDATE_NEEDS_VALIDATION",
-    "approvalRequired": true,
-    "methodId": "SAME_DENOMINATOR_NUMERATOR_COMPARE",
-    "summary": "Bandingkan pembilang hanya bila penyebut dan keseluruhan sama; kandidat belum diuji pilot."
+    "approvalRequired": true
   }
 }
