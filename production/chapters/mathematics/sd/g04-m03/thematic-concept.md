@@ -53,3 +53,21 @@ Pabrik mini warna cerah, mesin sederhana, kotak paket, papan array. Gunakan obje
 
 ## 8. Gate
 Tema dan alur merupakan DRAFT. Butuh sumber akademik bab rinci, review guru, uji item, keputusan metode, dan QA sebelum produksi video/HTML.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M03-C1-O1 | Online O1 — Explain | Memaknai perkalian sebagai kelompok sama banyak dan array. | V-G04-M03-C1-O1: 4 kelompok berisi 6 benda; 4×6=24. | H-G04-M03-C1-O1: G04-M03-D01 (3 kelompok × 8 benda). | Hint: hitung banyak kelompok dan isi tiap kelompok. Feedback: 3×8=24. | Model konkret, array dan kalimat perkalian. |
+| M03-C1-O2 | Online O2 — Guided Practice | Menghubungkan array, penjumlahan berulang dan fakta perkalian. | V-G04-M03-C1-O2: 5 kelompok berisi 4; 4+4+4+4+4=20. | H-G04-M03-C1-O2: G04-M03-M01 (dua array berbeda untuk 24). | Hint: hitung baris dan kolom. Feedback: susunan berbeda dapat menunjukkan hasil kali yang sama. | Representasi dan penjelasan hubungan. |
+| M03-C1-O3 | Online O3 — Apply & Reason | Memilih model perkalian untuk masalah kelompok baru dan menjelaskan satuan hasil. | V-G04-M03-C1-O3: 7 meja × 6 kursi = 42 kursi. | H-G04-M03-C1-O3: 6 baki berisi 7 penanda; tentukan total dan gambar array. | Hint: apa yang diulang dan berapa banyak tiap kelompok? Feedback: 6×7=42 benda. | Transfer model perkalian. |
+| M03-C1-MANUAL | Manual — Teacher Clinic | Memeriksa apakah siswa memahami kelompok/array, bukan hanya menghafal fakta. | Tidak ada video wajib. | Guru meminta siswa menggambar cerita baru sebagai array dan menjelaskan kalimat perkalian. | Bandingkan representasi konkret, gambar dan simbol. | Diagnosis prasyarat untuk pembagian. |
+| M03-C2-O1 | Online O1 — Explain | Membedakan pembagian partitif (berapa tiap kelompok) dan quotitif (berapa kelompok). | V-G04-M03-C2-O1: 24 benda dibagi rata ke 4 anak; bandingkan 24 benda ke kantong isi 6. | H-G04-M03-C2-O1: G04-M03-D02 (28 benda dibagi rata ke 4 anak). | Hint: apakah jumlah kelompok diketahui atau isi tiap kelompok diketahui? Feedback: satuan jawaban mengikuti pertanyaan. | Makna hasil bagi dan satuannya. |
+| M03-C2-O2 | Online O2 — Guided Practice | Menghubungkan kali-bagi dan menghitung sisa secara terstruktur. | V-G04-M03-C2-O2: 26÷6 = 4 sisa 2; verifikasi 4×6+2=26. | H-G04-M03-C2-O2: G04-M03-T02 (45÷6 = 7 bus penuh sisa 3). | Hint: cari kelipatan 6 terbesar yang tidak melebihi 45. Feedback: 7×6=42, sisa 3. | Operasi balik dan interpretasi sisa. |
+| M03-C2-O3 | Online O3 — Apply & Reason | Menafsirkan sisa dan mengambil keputusan sesuai konteks. | V-G04-M03-C2-O3: 45 peserta, 7 meja × 6 kursi = 42; 3 peserta belum mendapat kursi. | H-G04-M03-C2-O3: 38 siswa, bus maksimal 6 siswa; berapa bus yang diperlukan agar semua ikut? | Hint: 6 bus hanya memuat 36 siswa. Feedback: 2 siswa tersisa, sehingga perlu bus ke-7. | Keputusan kontekstual dan alasan. |
+| M03-C2-MANUAL | Manual — Teacher Clinic | Menilai pemilihan model, satuan hasil bagi, operasi balik dan keputusan atas sisa. | Tidak ada video wajib. | Masalah pembagian baru dengan sisa dan konteks yang berbeda. | Guru menilai model, bukan hanya angka hasil. | Keputusan mastery/bridge. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

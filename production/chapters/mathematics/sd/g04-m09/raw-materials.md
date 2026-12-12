@@ -97,3 +97,17 @@ Bab ini menguji transfer, bukan mengajarkan kompetensi baru. Tiap soal memadukan
 **Koreksi item:** Q08 210 cm ÷ 25 cm = 8 potong penuh sisa 10 cm; verifikasi 8×25+10=210 dan 10<25. Q01=327; Q02=8; Q03=18 satuan persegi; Q04=10 siswa; Q05=6 kg; Q06=4 paket sisa 5.
 
 Video tidak boleh hanya briefing pasif. Minimal satu worked example tiap cluster: soal lengkap → prompt pikir singkat → demonstrasi berurutan → alasan → jawaban dan pemeriksaan → miskonsepsi → variasi. HTML memberikan item berbeda, hint bertahap, feedback, dan ruang penjelasan terbuka. Tidak ada jeda diam panjang.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M09-C1-O1 | Online O1 — Explain | Menggunakan alur Baca → Pilah → Rencanakan untuk memilih informasi dan operasi yang sesuai. | V-G04-M09-C1-O1: 248 buku Senin +175 Selasa −96 dikirim =327; tandai perubahan dan pertanyaan akhir. | H-G04-M09-C1-O1: HTML-M09-STOCK-01, 315 masuk, 128 terjual, 47 dikembalikan; perubahan bersih +234. | Hint: tandai stok awal, masuk dan keluar. Feedback: 315−128+47=234. | Pemilahan data, model dan urutan operasi. |
+| M09-C1-O2 | Online O2 — Guided Practice | Menyelesaikan masalah ukuran/pembagian dengan menyamakan satuan sebelum menghitung. | V-G04-M09-C1-O2: pita 2 m dipotong 25 cm; ubah 200 cm lalu 8 potong penuh. | H-G04-M09-C1-O2: HTML-M09-MEASURE-01, pita 3 m dipotong 40 cm; 7 potong penuh sisa 20 cm. | Hint: ubah 3 m menjadi 300 cm. Feedback: 300=7×40+20; sisa 20 cm kurang dari 40 cm. | Prosedur, satuan dan pemeriksaan sisa. |
+| M09-C1-O3 | Online O3 — Apply & Reason | Mentransfer kompetensi pecahan/data/geometri yang sudah dipelajari; tidak memperkenalkan konsep baru. | V-G04-M09-C1-O3: 1/2 dari 20 siswa =10 dan bidang ditutupi 18 ubin persegi satuan. | H-G04-M09-C1-O3: HTML-M09-FRACDATA-01 (3/4 dari 24=18) dan HTML-M09-GEOM-01 (12 ubin persegi satuan). | Hint: identifikasi keseluruhan sebelum mengambil bagian; untuk luas, hitung ubin sama ukuran tanpa celah. Feedback: 18 orang; 12 satuan persegi. | Transfer lintas domain dan alasan. |
+| M09-C1-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, komunikasi, pemeriksaan dan kebutuhan bridge pada prasyarat yang belum dikuasai. | Tidak ada video wajib. | Guru mengubah satu data/kondisi dari kasus integratif dan meminta siswa menjelaskan dampaknya. | Nilai rencana, prosedur, pemeriksaan dan komunikasi; bukan jawaban akhir saja. | Rubrik proses, keputusan mastery/bridge. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

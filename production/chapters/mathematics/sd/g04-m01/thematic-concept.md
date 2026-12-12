@@ -84,3 +84,17 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 - [ ] Teknik banding nilai tempat lolos uji item dan efisiensi.
 - [ ] Tidak ada kunci/rubrik privat pada HTML publik.
 - [ ] QA mobile, keyboard, touch, reduced-motion, resume dan evidence lulus.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (7.003); siswa menulis nama bilangan dan menjelaskan nol. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
+| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
+| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
+| M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

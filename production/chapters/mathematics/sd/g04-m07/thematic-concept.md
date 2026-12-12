@@ -55,3 +55,17 @@ Validasi istilah dan daftar bangun ruang terhadap sumber kelas 4; uji bahwa vari
 **Video 2 — Arsitek Potongan dan Galeri 3D:** demonstrasikan dua susunan valid dari komponen yang sama, lalu bandingkan benda nyata dengan model ruang. Tunjukkan mengapa kotak sepatu lebih sesuai dengan balok daripada kubus. HTML meminta dua susunan lain dan klasifikasi kotak sepatu.
 
 Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah demonstrasi; HTML meminta transfer baru, hint bertahap, serta penjelasan. Jangan buka kunci guru pada tampilan siswa.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M07-C1-O1 | Online O1 — Explain | Mengklasifikasi segitiga, segiempat dan segi banyak berdasarkan sifat, bukan orientasi. | V-G04-M07-C1-O1: bandingkan segitiga tegak dan segitiga yang diputar; hitung sisi lurus/titik sudut. | H-G04-M07-C1-O1: HTML-M07-CLASS-01, bentuk tertutup dengan 4 sisi lurus yang tidak memiliki empat sisi sama panjang. | Hint: hitung sisi lurus dan periksa sifatnya. Feedback: segiempat; tidak semua segiempat adalah persegi. | Klasifikasi dan alasan berbasis sifat. |
+| M07-C1-O2 | Online O2 — Guided Practice | Menyusun dan mengurai bangun dengan lebih dari satu cara yang valid. | V-G04-M07-C1-O2: bentuk rumah dari satu persegi panjang dan satu segitiga; tunjukkan dua posisi. | H-G04-M07-C1-O2: HTML-M07-COMP-01, susun dua segitiga dan satu persegi panjang dengan dua cara. | Hint: putar atau ubah posisi komponen. Feedback menerima lebih dari satu susunan yang memenuhi syarat. | Dua komposisi/dekomposisi valid. |
+| M07-C1-O3 | Online O3 — Apply & Reason | Mengenali bangun ruang dari benda/model dan menjelaskan ciri yang tampak. | V-G04-M07-C1-O3: cocokkan kaleng, kotak, dadu dan bola dengan model tabung, balok/kubus dan bola. | H-G04-M07-C1-O3: HTML-M07-3D-01, pilih model paling sesuai untuk kotak sepatu dan jelaskan cirinya. | Hint: bandingkan bentuk keseluruhan dan bidangnya. Feedback: kotak sepatu menyerupai balok. | Identifikasi bangun ruang dan penjelasan. |
+| M07-C1-MANUAL | Manual — Teacher Clinic | Menguji klasifikasi pada orientasi/bentuk baru dan memeriksa dua cara komposisi. | Tidak ada video wajib. | Guru memberi bentuk asing dan meminta siswa mengurai atau mengelompokkan. | Guru menerima alternatif yang memenuhi sifat, bukan hanya posisi gambar. | Catatan klasifikasi, representasi dan tindak lanjut. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

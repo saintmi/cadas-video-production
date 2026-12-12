@@ -55,3 +55,17 @@ Audit seluruh dataset dan skala, cek aksesibilitas grafik, pastikan klaim tidak 
 - **Klaim:** tunjukkan batas kesimpulan dari 23 respons; HTML meminta siswa menilai klaim dari 25 responden.
 
 Setiap adegan mengikuti soal → prompt singkat → demonstrasi langsung → alasan → jawaban/cek → kesalahan → variasi. Tidak ada jeda diam panjang. Sediakan versi tabel/deskripsi untuk setiap grafik, dan HTML memberi hint serta feedback berbasis bukti.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M08-C1-O1 | Online O1 — Explain | Membaca judul, kategori, label dan nilai pada tabel; mengurutkan serta membandingkan data. | V-G04-M08-C1-O1: data buku favorit Cerita 8, Sains 5, Komik 7, Puisi 3. | H-G04-M08-C1-O1: HTML-M08-TABLE-01, klub musik 6, sains 9, seni 4, olahraga 7; urutkan. | Hint: pasangkan setiap nilai dengan label. Feedback: seni 4, musik 6, olahraga 7, sains 9. | Nilai, label dan kesimpulan dengan angka. |
+| M08-C1-O2 | Online O2 — Guided Practice | Membaca diagram gambar/piktogram dengan menerapkan legenda sebelum menghitung. | V-G04-M08-C1-O2: satu ikon = 2 siswa; tiga ikon = 6 siswa. | H-G04-M08-C1-O2: HTML-M08-PICTO-01, satu ikon = 3 buku; empat ikon mewakili 12 buku. | Hint: baca legenda dahulu. Feedback: 4×3=12 buku. | Interpretasi simbol dan satuan. |
+| M08-C1-O3 | Online O3 — Apply & Reason | Membaca diagram batang skala satu satuan dan membatasi klaim sesuai data. | V-G04-M08-C1-O3: batang 8 dibanding 5; klaim hanya pada 23 responden survei latihan. | H-G04-M08-C1-O3: HTML-M08-BAR-01 (batang 6 dibanding 4) dan HTML-M08-CLAIM-01 (12 dari 25 siswa). | Hint: hitung interval dari nol dan tanyakan siapa respondennya. Feedback: selisih 2; 25 responden tidak membuktikan seluruh sekolah. | Baca skala dan klaim berbukti. |
+| M08-C1-MANUAL | Manual — Teacher Clinic | Menguji pembacaan tabel/grafik dan ketepatan batas kesimpulan. | Tidak ada video wajib. | Siswa mempresentasikan satu klaim dan menunjukkan data pendukung serta batasnya. | Guru meminta siswa menyebutkan populasi yang benar-benar disurvei. | Interpretasi dan komunikasi berbasis data. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

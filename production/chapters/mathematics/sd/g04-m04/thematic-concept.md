@@ -62,3 +62,17 @@ Video bukan penjelasan satu arah. Untuk tiap teknik, tampilkan soal lengkap, aju
 - **Nilai hilang:** video menyelesaikan 38+□=60 dengan cek substitusi; HTML menyelesaikan □−9=17.
 
 Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji pembagian tepat, atau menganggap faktor sama dengan kelipatan), bukan sekadar menampilkan jawaban benar. Jangan tampilkan kunci guru pada layar siswa.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M04-C1-O1 | Online O1 — Explain | Memaknai faktor sebagai pembagi tepat dan membedakannya dari kelipatan. | V-G04-M04-C1-O1: apakah 6 faktor dari 30? Tunjukkan 6×5=30 dan 30÷6=5. | H-G04-M04-C1-O1: HTML-M04-FAC-01, apakah 4 faktor dari 28? | Hint: cari hasil perkalian dengan 4. Feedback: 4×7=28, jadi 4 faktor dari 28. | Alasan faktor/bukan faktor. |
+| M04-C1-O2 | Online O2 — Guided Practice | Menentukan kelipatan sebagai hasil penjumlahan berulang/lompatan sama. | V-G04-M04-C1-O2: lampu tiap 4 langkah; tunjukkan 4,8,12,16,20. | H-G04-M04-C1-O2: HTML-M04-MUL-01, lima kelipatan positif pertama dari 6. | Hint: mulai dari 6 dan tambah 6. Feedback: 6,12,18,24,30. | Membedakan faktor dan kelipatan. |
+| M04-C1-O3 | Online O3 — Apply & Reason | Menemukan pola aditif dan nilai hilang, lalu memverifikasi aturan. | V-G04-M04-C1-O3: 4,9,14,... dan 38+□=60. | H-G04-M04-C1-O3: HTML-M04-PAT-01 (7,11,15,...) dan HTML-M04-UNK-01 (□−9=17). | Hint: uji selisih tetap dan substitusi kembali. Feedback: pola +4 menghasilkan 19,23; kotak bernilai 26. | Aturan pola dan verifikasi nilai. |
+| M04-C1-MANUAL | Manual — Teacher Clinic | Menilai pembedaan faktor/kelipatan dan kemampuan menjelaskan aturan pola. | Tidak ada video wajib. | Guru memberi bilangan dan pola baru tanpa memberi tahu jenis strategi. | Hint tidak diberikan di awal; guru meminta siswa menjelaskan bukti. Feedback menanggapi alasan, bukan kecepatan. | Transfer dan keputusan penguatan. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.

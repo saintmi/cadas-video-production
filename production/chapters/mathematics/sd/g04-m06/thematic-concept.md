@@ -61,3 +61,17 @@ Bagi video menjadi demonstrasi pendek yang mengikuti kebutuhan konsep, bukan jed
 - **Volume:** isi kotak dengan kubus satuan dan perlihatkan lapisan tersembunyi. HTML memberi dua lapisan berisi enam kubus per lapisan.
 
 Pada tiap adegan, jawaban ditampilkan setelah proses, disertai cek dan kesalahan umum. Tidak ada layar soal yang dibiarkan diam lama. HTML harus memberi tugas berbeda dari video, hint bertahap, dan feedback penalaran. Aktivitas ukur nyata meminta objek dan alat aktual; toleransi ditentukan sebelumnya oleh guru, bukan dibuat otomatis.
+
+
+## Canonical session map — authoritative 48-session allocation
+
+**This addendum supersedes earlier statements that treated H01–H03 as the final session count.** H01–H03 are topic clusters only. The authoritative allocation is [G04 Session Architecture](https://github.com/saintmi/cadas-video-production/blob/main/docs/G04-SESSION-ARCHITECTURE.md). Video and HTML IDs below are planned content IDs, not claims that final media has been produced. Activity-level minutes remain `PENDING_WORKLOAD_VALIDATION`; do not declare instructional workload PASS until timed and checked.
+
+| Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
+|---|---|---|---|---|---|---|
+| M06-C1-O1 | Online O1 — Explain | Memilih alat/satuan panjang dan memahami hubungan cm–m. | V-G04-M06-C1-O1: 3 m = 300 cm dengan tiga kelompok 100 cm. | H-G04-M06-C1-O1: 5 m = ? cm; siswa menunjukkan lima kelompok 100 cm. | Hint: berapa sentimeter dalam satu meter? Feedback: 5×100=500 cm. | Pemilihan satuan dan konversi panjang. |
+| M06-C1-O2 | Online O2 — Guided Practice | Memilih satuan massa dan mengonversi kg–g sambil membuat estimasi. | V-G04-M06-C1-O2: 2 kg 300 g = 2.300 g. | H-G04-M06-C1-O2: 1 kg 450 g = 1.450 g. | Hint: ubah kilogram menjadi gram, lalu tambahkan gram tersisa. Feedback: 1.000+450=1.450 g. | Konversi dan alasan estimasi. |
+| M06-C1-O3 | Online O3 — Apply & Reason | Membedakan panjang, luas dan volume dengan satuan konkret yang tepat. | V-G04-M06-C1-O3: luas 18 ubin satuan; volume 3 lapisan × 4 kubus =12 kubus satuan. | H-G04-M06-C1-O3: HTML-M06-AREA-01 (15 ubin) dan HTML-M06-VOL-01 (2 lapisan × 6 kubus=12) dengan penjelasan lapisan. | Hint: bidang ditutupi ubin; ruang diisi kubus. Feedback: luas dihitung dalam satuan persegi, volume dalam kubus satuan. | Pembedaan besaran, satuan dan model. |
+| M06-C1-MANUAL | Manual — Teacher Clinic | Memeriksa prosedur pengukuran nyata, pemilihan alat, satuan dan estimasi. | Tidak ada video wajib. | Siswa mengukur objek baru dan menjelaskan rentang hasil yang masuk akal. | Nilai ukur harus dicatat aktual; jangan mengunci angka sebelum mengukur. | Catatan pengukuran dan alasan. |
+
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
