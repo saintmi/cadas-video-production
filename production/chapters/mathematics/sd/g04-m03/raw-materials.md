@@ -38,10 +38,12 @@ Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan s
 - Keputusan sementara: **NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED** (belum ditemukan metode yang memenuhi standar bukti; bukan pernyataan bahwa shortcut mustahil ada).
 
 ### Rencana penemuan dan validasi
+
+Evaluasi kandidat baru wajib mengikuti protokol di [production/chapters/README.md](../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); status NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED tidak berarti trik harus dipaksakan.
 | Uji | Bukti wajib | Status |
 |---|---|---|
 | Domain | Fakta perkalian, array, pembagian partitif/quotitif, sisa | NEEDS_TEST |
-| Kebenaran | Model dan relasi operasi | DRAFT |
+| Kebenaran model | Model dan relasi operasi | VERIFIED_DESIGN — perlu review guru |
 | Efisiensi | Bandingkan dengan strategi standar pada soal setara | NOT_TESTED |
 | Kasus batas | Faktor 1, hasil 0 bila relevan, pembagian tidak habis dan sisa | NEEDS_TEST |
 | Miskonsepsi | Banyak kelompok vs isi kelompok; sisa | NEEDS_TEST |
