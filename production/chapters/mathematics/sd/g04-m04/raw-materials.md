@@ -26,6 +26,8 @@ Pola aditif membesar/mengecil dengan perubahan tetap. Contoh: 5, 8, 11, 14 berta
 ### Nilai yang belum diketahui dalam kalimat matematika
 Contoh: 27 + □ = 40. Pikirkan “berapa yang perlu ditambahkan ke 27 agar menjadi 40?”; selisihnya 13. Periksa dengan 27+13=40. Untuk □−8=15, nilai kotak 23 dan periksa 23−8=15. Simbol kotak mewakili nilai yang harus memenuhi hubungan, bukan hiasan atau selalu jawaban setelah tanda sama dengan.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Cara Cepat CADAS — analisis kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -82,3 +84,12 @@ Alokasi 3 online + 1 manual adalah baseline mapping kalender CADAS; beban aktual
 
 ## 7. Review
 Mapping: tersedia dan mengendalikan cakupan. Contoh/soal: draft. Kandidat metode: belum approved. Perlu validasi khusus bahwa strategi pasangan faktor sesuai perkembangan kelas 4. Tidak ada klaim mastery atau academic approval.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
