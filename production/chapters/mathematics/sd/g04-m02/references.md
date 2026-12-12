@@ -48,6 +48,6 @@ Pada commit tersebut ditemukan satu paket akademik rinci untuk *Bab 1 — Bilang
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Penjumlahan/pengurangan, regrouping lintas nol, kompensasi dengan koreksi tanda, soal multi-langkah, dan transfer telah diperiksa; contoh 199+36=235, 503−198=305, 602−298=304, 701−398=303, 425+138−267=296 konsisten. Kompensasi tetap CANDIDATE_NOT_APPROVED. EXTERNAL REVIEW REQUIRED: verifikasi sumber rinci karena mapping CADAS tidak memiliki spesifikasi bab terpisah; workload/pilot belum dilakukan.
+**Internal arithmetic/logic spot-check: PARTIAL PASS — 2026-12-12.** Contoh aritmetika terpilih konsisten; fixture CI menjadi pemeriksaan regresi terbatas, bukan bukti seluruh item telah lulus. Matriks `NEEDS_TEST`, verifikasi sumber rinci, efisiensi kompensasi, workload/pilot siswa, dan academic approval masih PENDING. Kompensasi tetap `CANDIDATE_NOT_APPROVED`.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
