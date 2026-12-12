@@ -35,7 +35,7 @@ Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, keruc
 | ID | Soal | Kunci/alasan | Validator |
 |---|---|---|---|
 | G04-M07-Q01 | Sebuah bangun tertutup memiliki 3 sisi lurus. Termasuk apa? | Segitiga | Harus tertutup dan tiga sisi lurus |
-| G04-M07-Q02 | Apakah persegi yang diputar menjadi belah ketupat? | Tidak; tetap persegi | Orientasi tidak mengubah panjang sisi/sudut |
+| G04-M07-Q02 | Apakah persegi yang diputar berubah menjadi bangun lain? | Tidak; tetap persegi (dan persegi juga termasuk keluarga belah ketupat) | Orientasi tidak mengubah sifat sisi dan sudut |
 | G04-M07-Q03 | Mengapa lingkaran bukan segi banyak? | Batasnya lengkung, bukan ruas garis lurus | Definisi segi banyak |
 | G04-M07-Q04 | Susun bentuk rumah dari satu persegi panjang dan satu segitiga. | Banyak susunan posisi mungkin | Nilai bentuk komponen dan gabungan |
 | G04-M07-Q05 | Sebutkan satu cara mengurai persegi panjang menjadi dua bagian. | Diagonal menjadi dua segitiga atau garis tengah menjadi dua persegi panjang | Uraian harus menutup bentuk tanpa tumpang tindih |
