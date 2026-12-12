@@ -14,4 +14,4 @@ Voice Studio documentation is consolidated into three active contracts:
 
 ## Historical source material
 
-The seven original Voice Studio documents are preserved under [archive/source/](archive/source/). Their old filenames remain as compatibility pointers only. Do not maintain duplicate policy or integration requirements in those files.
+The seven original Voice Studio documents are preserved under [archive/source/](archive/source/README.md). Their old filenames remain as compatibility pointers only. Do not maintain duplicate policy or integration requirements in those files.
