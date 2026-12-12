@@ -38,14 +38,15 @@ const checks = [
   { chapter: "g04-m04", label: "30 divided by 6", evidence: ["30÷6=5"], actual: 30 / 6, expected: 5 },
   { chapter: "g04-m04", label: "4 times 7", evidence: ["4×7=28"], actual: 4 * 7, expected: 28 },
   { chapter: "g04-m04", label: "first five positive multiples of 6", evidence: ["6,12,18,24,30"], actual: [6, 12, 18, 24, 30], expected: [6, 12, 18, 24, 30] },
-  { chapter: "g04-m04", label: "additive pattern 4,9,14", evidence: ["19,24"], actual: [4 + 5, 9 + 10, 14 + 10], expected: [9, 19, 24] },
-  { chapter: "g04-m04", label: "pattern 7,11,15", evidence: ["19,23"], actual: [7 + 4, 11 + 8, 15 + 8], expected: [11, 19, 23] },
+  { chapter: "g04-m04", label: "additive pattern 4,9,14", evidence: ["19,24"], actual: [4 + 5, 14 + 5, 19 + 5], expected: [9, 19, 24] },
+  { chapter: "g04-m04", label: "pattern 7,11,15", evidence: ["19,23"], actual: [7 + 4, 15 + 4, 19 + 4], expected: [11, 19, 23] },
   { chapter: "g04-m04", label: "38 + missing number = 60", evidence: ["38+22=60"], actual: 60 - 38, expected: 22 },
   { chapter: "g04-m04", label: "missing number - 9 = 17", evidence: ["26−9=17"], actual: 17 + 9, expected: 26 },
   { chapter: "g04-m05", label: "same-denominator comparison 5/8 > 3/8", evidence: ["5/8 dan 3/8"], actual: 5 / 8 > 3 / 8, expected: true },
   { chapter: "g04-m05", label: "same-denominator comparison 4/7 > 2/7", evidence: ["4/7 dan 2/7"], actual: 4 / 7 > 2 / 7, expected: true },
   { chapter: "g04-m05", label: "1/2 = 4/8", evidence: ["1/2 = 2/4 = 4/8"], actual: 1 / 2 === 4 / 8, expected: true },
   { chapter: "g04-m05", label: "1/3 = 2/6", evidence: ["1/3 = __/6", "2/6"], actual: 1 / 3 === 2 / 6, expected: true },
+  { chapter: "g04-m05", label: "2/4 = 3/6", evidence: ["2/4", "3/6"], actual: 2 / 4 === 3 / 6, expected: true },
   { chapter: "g04-m05", label: "25/100 = 0.25", evidence: ["25/100", "0,25"], actual: 25 / 100, expected: 0.25 },
   { chapter: "g04-m05", label: "50/100 = 0.50", evidence: ["50/100", "0,50"], actual: 50 / 100, expected: 0.5 },
   { chapter: "g04-m05", label: "75/100 = 0.75", evidence: ["75/100", "0,75", "75%"], actual: 75 / 100, expected: 0.75 },
@@ -64,6 +65,7 @@ const checks = [
   { chapter: "g04-m09", label: "garden tile comparison", evidence: ["petak A 18 ubin"], actual: 18 - 12, expected: 6 },
   { chapter: "g04-m09", label: "half of 20", evidence: ["1/2 dari 20 siswa =10"], actual: 20 / 2, expected: 10 },
   { chapter: "g04-m09", label: "quarter of 20", evidence: ["1/4 dari 20=5"], actual: 20 / 4, expected: 5 },
+  { chapter: "g04-m09", label: "difference between fraction groups of 20", evidence: ["selisih 5 siswa"], actual: 10 - 5, expected: 5 },
   { chapter: "g04-m09", label: "29 pencils in packs of 6", evidence: ["29=4×6+5"], actual: quotient(29, 6), expected: { quotient: 4, remainder: 5 } },
   { chapter: "g04-m09", label: "shortage for 5 packs", evidence: ["5×6=30"], actual: 30 - 29, expected: 1 },
   { chapter: "g04-m09", label: "210 cm cut by 25 cm", evidence: ["210 cm ÷ 25 cm = 8 potong penuh, sisa 10 cm"], actual: quotient(210, 25), expected: { quotient: 8, remainder: 10 } },
@@ -74,6 +76,7 @@ const checks = [
   { chapter: "g04-m09", label: "one quarter of 24", evidence: ["1/4 dari 24=6"], actual: 24 / 4, expected: 6 },
   { chapter: "g04-m09", label: "fraction comparison difference", evidence: ["selisih 12 orang"], actual: 18 - 6, expected: 12 },
   { chapter: "g04-m09", label: "garden area comparison", evidence: ["petak A 12 ubin vs petak B 9 ubin"], actual: 12 - 9, expected: 3 },
+  { chapter: "g04-m09", label: "harvest data difference", evidence: ["15−9=6 kg"], actual: 15 - 9, expected: 6 },
 ];
 
 const failures = [];
