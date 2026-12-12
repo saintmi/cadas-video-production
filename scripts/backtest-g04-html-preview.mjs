@@ -55,10 +55,14 @@ for (let index = 1; index <= 9; index += 1) {
     const videoId = safe[2];
     const guidedId = safe[3];
     if (!videoPlan.includes(videoId) || !htmlTask.includes(guidedId)) failures.push(sessionId + ": raw video/task IDs mismatch student-safe map");
-    for (const value of [sessionId, videoId, guidedId, safe[4], safe[5], safe[6], safe[7], safe[8]]) {
+    for (const value of [sessionId, videoId, guidedId, safe[4], safe[5], safe[6], safe[7]]) {
       if (value && !html.includes(value)) failures.push(sessionId + ": HTML missing source-derived field " + value.slice(0, 80));
     }
     if (!html.includes("./media/" + videoId + ".mp4")) failures.push(sessionId + ": missing embedded video source slot");
+    const hintParts = safe[8].match(/H[123]:\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g) || [];
+    for (const hint of hintParts) { const text = hint.replace(/^H[123]:\s*/, "").trim(); if (text && !html.includes(text)) failures.push(sessionId + ": missing staged hint " + text.slice(0, 60)); }
+    const feedback = safe[8].split("Feedback:")[1]?.trim();
+    if (feedback && !html.includes(feedback)) failures.push(sessionId + ": missing explanatory feedback");
   }
   for (const line of manual) {
     const sessionId = line.split("|")[1]?.trim();
