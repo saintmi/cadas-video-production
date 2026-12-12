@@ -47,7 +47,7 @@ Semua konteks berikut adalah data simulasi untuk pembelajaran.
 - Rencana/representasi: 0 tidak ada; 1 strategi tidak sesuai; 2 sesuai; 3 sesuai dan efisien dengan alasan.
 - Prosedur/akurasi: 0 tidak dapat dinilai; 1 kesalahan besar; 2 prosedur tepat dengan kesalahan kecil; 3 tepat.
 - Pemeriksaan/komunikasi: 0 tanpa pemeriksaan; 1 jawaban tanpa alasan; 2 pemeriksaan atau alasan; 3 pemeriksaan dan penjelasan jelas.
-Rubrik ini usulan, perlu penyelarasan dengan kebijakan asesmen CADAS.
+Rubrik ini usulan, perlu penyelarasan dengan kebijakan asesmen CADAS sebelum dipakai untuk nilai resmi. Status: `PENDING_ASSESSMENT_POLICY_REVIEW`; skala 0–3 per dimensi tidak boleh dianggap final sebelum reviewer menyamakan bobot, deskriptor, dan keputusan mastery.
 
 ## 5. Miskonsepsi dan feedback
 | ID | Pola salah | Hint | Feedback |
