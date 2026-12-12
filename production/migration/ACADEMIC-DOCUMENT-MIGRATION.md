@@ -79,7 +79,7 @@ Mapping content was copied from the source documents. This is a location/ownersh
 1. **Gemini quota/key behavior:** the legacy 50-key setup describes rotating after 401/403/429; Voice Studio security documents prohibit automatic project rotation to bypass quotas. The stricter fail-closed behavior applies until written policy is verified.
 2. **Google policy approval:** some Voice Studio docs say owner confirmation was received; the deployment checklist still asks for written confirmation. An environment flag is not evidence of external approval.
 3. **Durable audio storage:** the CADAS app integration source describes CADAS Blob/Neon job persistence as implemented, but its own note says no authenticated end-to-end TTS/Blob/Neon smoke test was verified. Voice Studio docs state it does not persist WAV and cannot retrieve by asset UUID. Treat end-to-end persistence as unverified until a live test proves it.
-4. **G04 session maps:** teacher master and student-safe map must remain separate. Existing scripts and backtests read the current `docs/` paths. No relocation or merge until all code and tests are updated atomically.
+4. **G04 session maps:** teacher master and student-safe map remain separate. They have been moved to `production/chapters/mathematics/sd/g04-shared/`; the builder, four backtests/scripts, all nine chapter metadata files, 18 raw/theme documents, integrated audit, and operations handoff references have been updated. Root-level copies are retained temporarily until the current CI run passes.
 5. **Chapter metadata templates:** schema 1.1.0 `chapter.json` is the current template for new dossiers; schema 1.0.0 `chapter.template.json` remains as legacy candidate pending exhaustive reference checks. Existing chapter metadata is not mass-migrated.
 
 ## 7. Deletion/retirement gate
@@ -103,6 +103,8 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - [x] Main application blueprint, production guide, and mathematics development guide archived byte-for-byte.
 - [x] Active product/platform, Learning Player, assessment governance, production/release governance documents created.
 - [x] Regular SD/SMP and TKA curriculum mapping documents copied/indexed in canonical program paths.
+- [x] G04 shared program records consolidated; student-safe and teacher-master maps remain separate; scripts and dossier references point to the new canonical folder.
+- [x] Four overlapping academic standards/pipeline files archived and changed to compatibility pointers.
 - [x] README pointers added to app and Voice Studio repositories.
 - [ ] Full per-file content reconciliation of 71 app documents (archive copy is not content approval).
 - [ ] Reconcile G04 Bab 1 and G07-M04 unique content into current chapter dossiers.
@@ -122,3 +124,26 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - Central archive and curriculum files are in `cadas-video-production`; latest check at the time of this register update: central workflow [48986363351](https://github.com/saintmi/cadas-video-production/actions/runs/48986363351) was `in_progress`. Vercel status also reports a build-rate-limit failure; that is separate from GitHub Actions and must not be called CI PASS.
 
 Deletion was performed only after verifying every original `docs/` file had a corresponding central copy and both source repositories had already passed CI on the preceding README-pointer commits. The post-retirement workflow runs remain the final compatibility check.
+
+## 10. Latest consolidation pass — 12 December 2026
+
+### G04 shared dossier relocation
+The following records now live under `production/chapters/mathematics/sd/g04-shared/`:
+- concise `G04-SESSION-ARCHITECTURE.md`;
+- teacher-only `G04-SESSION-DELIVERY-MAP.md`;
+- student-safe `G04-SESSION-STUDENT-DELIVERY-MAP.md`;
+- `G04-HTML-VIDEO-PLAYER.md`;
+- `qa/G04-CROSS-CHAPTER-COHERENCE.md`;
+- original long-form session architecture retained as `G04-SESSION-ARCHITECTURE-SOURCE.md` for history.
+
+Updated dependencies: `build-g04-student-html.mjs`, `backtest-g04-session-delivery-map.mjs`, `backtest-g04-video-session-plan.mjs`, `backtest-g04-html-preview.mjs`; nine `chapter.json` files; all 18 G04 raw/theme source documents; G04 integrated audit; Operations Handoff; and indexes. The teacher master map remains private and is not merged into the student-safe map.
+
+### Academic standards cleanup
+The former raw-materials standard, thematic-concept standard, academic pipeline, and universal draft standard have been copied to `docs/legacy-source/cadas-video-production/`. Their former paths now contain short compatibility pointers to the single active Academic Content Standard and Production Workflow.
+
+### Current verification
+- Source repositories now contain only `docs/README.md` under their `docs/` folders.
+- The source repos passed CI on their preceding README-pointer commits. Post-retirement runs are still pending/being checked.
+- Central workflow run [48987127344](https://github.com/saintmi/cadas-video-production/actions/runs/48987127344) was queued at the time of this update.
+- Vercel status previously showed build-rate-limit failure. This is not a substitute for GitHub Actions CI and does not establish a production deployment.
+- Root-level G04 files remain until the central CI/backtests pass on the new paths. They will then be removed or retained as short pointers only if a compatibility need is proven.
