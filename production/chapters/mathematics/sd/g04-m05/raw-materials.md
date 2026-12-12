@@ -74,7 +74,7 @@ Catatan Q06: item ini menguji pecahan senilai melalui dua model visual; jangan m
 | E04 | Menganggap 1/2 = 1/3 | Bandingkan dua strip dengan panjang keseluruhan sama | Setengah lebih besar dari sepertiga karena tiap bagian pada pembagian dua lebih besar. |
 | E05 | Menyamakan 0,5 dengan 0,05 | Gunakan tabel persepuluhan/perseratusan | 0,5 adalah lima persepuluh; 0,05 lima perseratus. |
 
-## 6. Peta sesi dan bukti
+## 6. Peta sesi dan bukti — H01–H03 are topic clusters; canonical allocation is 2 cycles (8 sessions)
 | Sesi | Fokus | Aktivitas | Bukti |
 |---|---|---|---|
 | H01 — Studio Potong Sama | Makna pecahan, pecahan satuan, penyebut sama | Strip/lipat/kisi; bandingkan | Gambar pecahan dan penjelasan keseluruhan |
