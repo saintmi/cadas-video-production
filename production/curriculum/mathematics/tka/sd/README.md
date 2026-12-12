@@ -1,3 +1,5 @@
-# mathematics / tka / sd
+# Matematika TKA — SD
 
-Folder ini adalah rumah kanonis untuk dokumen kurikulum lintas bab pada cakupan ini. Setiap bab yang sudah memiliki dossier aktif harus mengikuti keputusan terbaru pada `production/chapters/`. Jangan membuat salinan sumber yang sama.
+- [Mapping TKA Kelas 6](grade-6-mapping.md)
+
+Mapping TKA SD tetap terpisah dari Matematika Regular SD. Verifikasi sumber, cakupan, dan bentuk asesmen pada dokumen mapping sebelum membuat dossier.
