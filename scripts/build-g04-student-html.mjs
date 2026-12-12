@@ -40,6 +40,8 @@ for (const code of chapterCodes) {
   const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
   const deliveryBySession = parseDeliveryMap(deliveryText);
   const studentTitle = studentTitleFrom(theme, metadata.thematicTitleProposal ?? metadata.canonicalTitle);
+  const premise = theme.match(/^- \\*\\*Premis:\\*\\*\\s*(.+)$/m)?.[1]?.trim() ?? "";
+  const learningPromise = theme.match(/^- \\*\\*Janji belajar:\\*\\*\\s*(.+)$/m)?.[1]?.trim() ?? "";
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
   const learningText = extractSection(raw, /^## 2\./, /^## 3\./);
@@ -117,6 +119,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 <main>
 <div class="hold">${escapeHtml(bannerText)}</div>
 <h1>${escapeHtml(studentTitle)}</h1>
+<section class="panel"><h2>Misi pembelajaran</h2><p>${escapeHtml(premise)}</p><p><strong>Yang akan kamu kuasai:</strong> ${escapeHtml(learningPromise)}</p></section>
 <p class="meta"><strong>Judul akademik:</strong> ${escapeHtml(academicTitle)}</p>
 <p class="meta"><strong>Status metadata:</strong> ${escapeHtml(status)} · <strong>Siklus:</strong> ${metadata.sessionArchitecture?.cycles ?? "PENDING"} · <strong>Sesi online:</strong> ${onlineRows.length} · <strong>Manual:</strong> ${manualRows.length}</p>
 <section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
