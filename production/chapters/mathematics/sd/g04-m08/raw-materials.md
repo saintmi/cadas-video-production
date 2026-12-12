@@ -41,7 +41,7 @@ Gunakan dataset simulasi: buku favorit Cerita=8, Sains=5, Komik=7, Puisi=3.
 | G04-M08-Q04 | Urutkan dari paling sedikit. | Puisi 3, Sains 5, Komik 7, Cerita 8 |
 | G04-M08-Q05 | Apakah data membuktikan semua siswa di kota menyukai cerita? | Tidak; hanya 23 respons pada data simulasi kelas |
 | G04-M08-Q06 | Piktogram menunjukkan 4 simbol dengan legenda 1 simbol=2 buku. Berapa buku? | 8 buku |
-| G04-M08-Q07 | Diagram batang skala satu menunjukkan batang kategori A setinggi 6 interval. Nilainya? | 6 unit, jika titik awal nol dan tiap interval satu unit |
+| G04-M08-Q07 | Diagram batang skala satu menunjukkan batang kategori A setinggi 6 interval. Nilainya? | 6 unit, jika titik awal nol dan tiap interval satu unit |\n| G04-M08-Q08 | Dari data latihan Cerita=8, Sains=5, Komik=7, Puisi=3, susun tabel dua kolom (kategori dan jumlah), lalu buat diagram batang skala satu dengan judul dan label yang tepat. | Tabel memuat empat pasangan kategori-jumlah; diagram memiliki judul, kategori, skala mulai nol, dan tinggi batang 8,5,7,3. | Rubrik 0–3: tabel lengkap (1), judul/label (1), skala dan tinggi batang tepat (1). |
 
 Validator: jumlah data, legenda, skala, satuan, dan kesimpulan harus konsisten. Dataset ini simulasi, bukan hasil survei nyata.
 
