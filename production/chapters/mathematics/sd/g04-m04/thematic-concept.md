@@ -19,6 +19,7 @@ Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS
 
 **Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.
 - Klinik: transfer lintas representasi.
+- **Refleksi/debrief penutup:** siswa menjelaskan aturan yang dipakai, menunjukkan bukti pasangan faktor atau lompatan, lalu menyebut satu contoh baru dan satu batas penerapan. Guru mencatat alasan yang masih keliru sebagai tindak lanjut.
 
 
 ## 4. Video utama
