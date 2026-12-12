@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve("production/chapters/mathematics/sd");
-const delivery = fs.readFileSync(path.resolve("docs/G04-SESSION-DELIVERY-MAP.md"), "utf8");
+const delivery = fs.readFileSync(path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md"), "utf8");
 const online = delivery.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 const byChapter = new Map();
 const failures = [];
