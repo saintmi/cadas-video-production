@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Geometri datar dan ruang awal
-- Tema/judul siswa: Studio Desain Numeria: Bangun Kota dari Bentuk! (PROPOSED)Misi Geometri datar dan ruang awal (PROPOSED)
+- Tema/judul siswa: Studio Desain Numeria: Bangun Kota dari Bentuk! (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
