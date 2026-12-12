@@ -1,7 +1,7 @@
 # G04 Internal Backtest Report — Initial Repository Audit
 
 **Audit date:** 2026-12-12  
-**Inspected baseline:** `main@4d65825786a3e235899c91076c08a1efe91770cb`  
+**Inspected baseline:** `main@50555b6843670142007f916efc8ccdb418a89cc4`  
 **Current result:** **NOT PASS — no final video/HTML production.**  
 **Scope:** G04-M01–M09; current standards, raw materials, thematic concepts, references, session planning, CI validators and HTML generator.
 
@@ -22,14 +22,14 @@ The latest verified CI before the new audit-control documentation was run #512 o
 - M04–M09 raw materials identify themselves as draft academic materials based on mapping and have not reached academic lock.
 **Required correction:** verify each source crosswalk, distinguish source-derived content from approved interpretation, record evidence, and obtain human academic review. Do not convert missing source evidence into PASS.
 
-### BT-G04-002 — Session count and dossier session maps are not synchronized
+### BT-G04-002 — Session count reconciled; activity workload still pending
 
-**Severity:** BLOCKER  
+**Severity:** MAJOR (workload sub-gate remains open)  
 **Evidence:**
 - Canonical chapter session plan assigns 48 total sessions: M01=4, M02=8, M03=8, M04=4, M05=8, M06=4, M07=4, M08=4, M09=4.
-- Current raw/theme maps mostly expose H01–H03 topic clusters and/or one clinic; M02/M03/M05 require two full cycles.
-- The earlier session audit did not fully reconcile the canonical chapter planning document.
-**Required correction:** use `docs/G04-SESSION-ARCHITECTURE.md`; place identical cycle/session IDs, objectives, examples, HTML task IDs, time budgets and evidence in each raw and theme file. Recompute total = 48.
+- All 18 raw/theme dossiers now contain identical session rows and IDs: 48 total, 36 online and 12 manual. The new `scripts/backtest-g04-session-map.mjs` enforces this in CI.
+- The dossiers explicitly retain `PENDING_WORKLOAD_VALIDATION`; activity-level minutes and learner workload have not yet been timed or validated.
+**Required correction:** validate realistic activity minutes and workload for every session, then update the same values in raw and theme files and extend the CI backtest to reject mismatches.
 
 ### BT-G04-003 — HTML generator does not yet implement the required video-led learning chain
 
@@ -77,7 +77,7 @@ The latest verified CI before the new audit-control documentation was run #512 o
 | Source/curriculum crosswalk | NOT PASS | Source verification incomplete |
 | Academic correctness for all 9 chapters | NOT PASS | Draft status and item-level audit outstanding |
 | Cara Cepat CADAS | NOT PASS | Some candidates/pending decisions |
-| 48-session architecture | NOT PASS | Canonical baseline identified; 18 dossier maps not reconciled |
+| 48-session architecture | PARTIAL PASS | 48 IDs and raw/theme rows synchronize; activity-level minutes/workload still pending |
 | Video teaching sequence | NOT PASS | Plans exist but source-linked scene-level proof not complete |
 | Video → immediate HTML guided practice | NOT PASS | Current generator has placeholder video and no staged hint/feedback flow |
 | Independent practice and transfer | NOT PASS | Not implemented/proven in generated HTML |
@@ -87,7 +87,7 @@ The latest verified CI before the new audit-control documentation was run #512 o
 
 ## Decision
 
-**G04 overall: NOT PASS.**  
+**G04 overall: NOT PASS.** Session-count synchronization has now passed its deterministic CI gate, but this does not clear the outstanding workload, source, academic, video/HTML or external-audit gates.  
 **Batch 1: NOT PASS. Batch 2: NOT PASS. Batch 3: NOT PASS.**
 
 The newly added session architecture and external audit protocol are controls and plans, not evidence that the chapter content has already passed. Continue revision and internal backtesting. Do not start final Canva/video/HTML production or promote generated draft HTML as final student material.
