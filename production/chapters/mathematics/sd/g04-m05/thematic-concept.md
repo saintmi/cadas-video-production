@@ -16,6 +16,7 @@ Usulan 3 sesi online + 1 klinik manual mengikuti ritme kalender CADAS. Satu vide
 - H02: Cermin Pecahan.
 - H03: Jembatan 100 Kotak.
 - Klinik: audit gambar dan alasan siswa.
+- **Refleksi/debrief penutup:** siswa menyatakan apakah keseluruhan dan unit bagian sudah sama, menunjukkan representasi yang membuktikan jawabannya, lalu memperbaiki satu alasan yang keliru. Guru mencatat miskonsepsi tentang penyebut dan kesetaraan untuk tindak lanjut.
 
 ## 4. Video utama — “Kue yang Tidak Boleh Dibagi Curang”
 1. Hook: dua kelompok menerima kue berbeda ukuran; apakah jumlah potong sama berarti bagian sama? Bangun kebutuhan keseluruhan yang sama.
