@@ -27,6 +27,8 @@ Pola aditif membesar/mengecil dengan perubahan tetap. Contoh: 5, 8, 11, 14 berta
 Contoh: 27 + □ = 40. Pikirkan “berapa yang perlu ditambahkan ke 27 agar menjadi 40?”; selisihnya 13. Periksa dengan 27+13=40. Untuk □−8=15, nilai kotak 23 dan periksa 23−8=15. Simbol kotak mewakili nilai yang harus memenuhi hubungan, bukan hiasan atau selalu jawaban setelah tanda sama dengan.
 
 ## 3. Cara Cepat CADAS — analisis kandidat
+
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Kandidat A: pasangan faktor berpasangan (uji sampai pasangan bertemu).**
 - Tipe: menemukan seluruh faktor positif dari bilangan kecil dalam domain kelas 4.
 - Prosedur: uji pembagi dari 1 ke atas; setiap pembagian tepat menghasilkan pasangan faktor (n ÷ d). Berhenti ketika d melewati pasangan yang sudah bertemu (secara praktis saat d×d > n).
@@ -34,6 +36,8 @@ Contoh: 27 + □ = 40. Pikirkan “berapa yang perlu ditambahkan ke 27 agar menj
 - Contoh: 24 → 1×24, 2×12, 3×8, 4×6; setelah 4×6, pasangan bertemu. Faktor: 1,2,3,4,6,8,12,24.
 - Batas penting: prinsip berhenti ini benar secara matematis, tetapi notasi akar kuadrat dan pembuktian formal mungkin melampaui kesiapan siswa. Untuk kelas 4, ajarkan secara visual “pasangan mulai berulang/berbalik” hanya jika reviewer menyetujui pendekatan; jangan meminta siswa menghitung akar.
 - Status: CANDIDATE — perlu uji keterpahaman, waktu, rentang bilangan, dan persetujuan guru. Jika pendekatan pasangan bertemu belum sesuai perkembangan, gunakan tabel pasangan perkalian biasa tanpa mengklaim shortcut.
+- **Aturan siswa yang diuji:** lanjutkan pasangan sampai pasangan mulai berulang/berbalik; jangan memakai notasi akar kuadrat sebagai instruksi siswa. Pada kuadrat sempurna tulis faktor tengah satu kali; pada bilangan prima tetap tulis pasangan 1×n; untuk n=1 tulis {1}.
+- **Kasus batas wajib:** n=36 (kuadrat sempurna; faktor 6 hanya sekali), n=17 dan 97 (prima; faktor {1,n}), serta n=1 (faktor {1}). Tandai sebagai NEEDS_TEST pada pilot pemahaman.
 
 **Kandidat B: pola aditif dengan selisih tetap.** Cari selisih dua suku berurutan; uji selisih yang sama pada pasangan berikutnya. Ini bukan shortcut baru, melainkan strategi inspeksi yang efisien. Jangan gunakan jika selisih berubah atau pola bukan aditif.
 
