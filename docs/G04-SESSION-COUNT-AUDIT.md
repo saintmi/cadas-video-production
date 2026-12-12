@@ -1,85 +1,90 @@
-# G04 Session Count Audit — 2026-12-12
+# G04 Session Count Audit — reconciled 2026-12-12
 
-**Scope:** G04-M01–G04-M09; current raw materials, thematic concepts, references and the controlling Class 4 material mapping.  
-**Primary mapping source:** `saintmi/cadas-cara-cerdas`, commit `cfd5aedd94476c491748a7e391342fe54757540e`, `MATERIAL-MAPPING-KELAS-4.md`.
+**Scope:** G04-M01–G04-M09, raw materials, thematic concepts, chapter references, CADAS Class 4 mapping, and the canonical chapter session-planning document.  
+**Controlling mapping:** `saintmi/cadas-cara-cerdas` commit `cfd5aedd94476c491748a7e391342fe54757540e`.  
+**Additional controlling allocation:** `docs/materi/reguler/matematika/CHAPTER-SESSION-PLANNING-MATEMATIKA-KELAS-4-9.md` at the same pinned commit.
 
-## 1. Critical finding: chapter session count was confused with weekly cadence
+## 1. Corrected session-count decision
 
-The controlling mapping states the regular CADAS rhythm is **1 manual session + 3 online sessions per subject per week**. It assigns teaching windows by month (e.g. M01 July; M02 July–August; M03 August; M04 September; M05 October; M06 January; M07 February; M08 March–April; M09 May).
+The earlier audit correctly rejected the assumption that every chapter automatically has three online sessions plus one additional clinic. However, it did not fully reconcile the canonical Chapter Session Planning document, which explicitly assigns cycles and totals per chapter.
 
-Therefore:
-- The mapping does **not** say each chapter has exactly 3 online sessions.
-- “3 online + 1 Teacher Clinic per chapter” in existing dossier files is a proposed local structure, not an approved calendar allocation.
-- Teacher Clinic is not automatically one additional manual session for every chapter: the weekly manual meeting is a continuing cadence and may serve more than one chapter or intervention, depending on the calendar.
-- A video, HTML checkpoint, game level or assessment is not itself a session.
-- Total session count must be calculated from the approved school calendar, actual teaching weeks, holiday/exam windows and the 3-online/1-manual weekly cadence, then allocated across chapters according to scope and evidence needs.
+The canonical plan defines **one cycle = four sessions**:
+- O1 — Explain.
+- O2 — Guided Practice.
+- O3 — Apply & Reason.
+- Manual — Teacher Clinic.
 
-**Correction to prior draft audit:** the earlier planning envelope of 27–31 online sessions and nine teacher clinics is withdrawn. It was not supported by the mapping and must not be used for scheduling.
+It assigns the following G04 allocation:
 
-## 2. Existing chapter proposals vs source mapping
+| Chapter | Cycles | Online sessions | Manual sessions | Total |
+|---|---:|---:|---:|---:|
+| G04-M01 | 1 | 3 | 1 | 4 |
+| G04-M02 | 2 | 6 | 2 | 8 |
+| G04-M03 | 2 | 6 | 2 | 8 |
+| G04-M04 | 1 | 3 | 1 | 4 |
+| G04-M05 | 2 | 6 | 2 | 8 |
+| G04-M06 | 1 | 3 | 1 | 4 |
+| G04-M07 | 1 | 3 | 1 | 4 |
+| G04-M08 | 1 | 3 | 1 | 4 |
+| G04-M09 | 1 | 3 | 1 | 4 |
+| **TOTAL** | **12** | **36** | **12** | **48** |
 
-| Chapter | Current dossier proposal | Existing focus split | Audit judgement |
-|---|---:|---|---|
-| G04-M01 | 3 H + 1 clinic | Read/write & place value; compose/decompose; compare/order/estimate | Three is a useful *subtopic split*, not a locked session count. M01 is targeted July. |
-| G04-M02 | 3 H + 1 clinic | Operation meaning; regrouping; mental/compensation/estimate/word problems | H03 is overloaded. Split content across more of the calendar allocation if practice load requires it. Target July–August. |
-| G04-M03 | 3 H + 1 clinic | Arrays/groups; partitive/quotitive; inverse relation/remainders | Logical three-part content map, but not evidence that three online sessions suffice. Target August. |
-| G04-M04 | 3 H + 1 clinic | Factors; multiples; patterns + unknown values | H03 combines pattern generalization and missing-value reasoning; check source sequence and workload. Target September. |
-| G04-M05 | 3 H + 1 clinic | Fractions; equivalence; decimal/percent representation | Mapping interpretation is unresolved; confirm exact scope and workload before session allocation. Target October. |
-| G04-M06 | 3 H + 1 clinic | Length; mass; area/volume | H03 combines area and volume. Split if confirmed scope and practice require it. Target January. |
-| G04-M07 | 3 H + 1 clinic | Plane-shape properties; composition/decomposition; solids | Logical content grouping; verify exact solid list and workload. Target February. |
-| G04-M08 | 3 H + 1 clinic | Tables; pictogram; bar chart | Logical content grouping; ensure creation, reading and interpretation each have practice. Target March–April. |
-| G04-M09 | 3 H + 1 clinic | Understand/plan; solve/check; communicate/transfer | Integration only; it must draw on already-approved prior competencies. Target May. |
+**This 48-session allocation is the current planning baseline.** It supersedes the withdrawn estimate of 27–31 online sessions and nine clinics, and also supersedes any assumption that every chapter has exactly one cycle.
 
-The H01–H03 divisions are retained as **topic clusters** for revision, not accepted as the final session allocation. Actual sessions may span several H-clusters or divide one cluster into multiple online sessions.
+## 2. Calendar windows
 
-## 3. Correct method for calculating final session counts
+The pinned mapping gives these target teaching windows:
+- M01: July.
+- M02: July–August.
+- M03: August.
+- M04: September.
+- M05: October.
+- M06: January.
+- M07: February.
+- M08: March–April.
+- M09: May.
 
-For each chapter:
-1. Establish the approved calendar window and number of teaching weeks after holidays, exams and school events.
-2. Apply the mapping cadence: three online learning sessions per week per subject and one manual teacher session per week per subject.
-3. Allocate that capacity across chapters according to official mapping scope, concept dependencies, learner workload and mastery evidence.
-4. Define each online session with a coherent objective, explicit teaching, worked demonstration, guided practice, independent/transfer practice, feedback and captured evidence.
-5. Define how the manual teacher meeting uses online evidence for diagnosis/intervention; do not double-count it as an extra clinic unless the calendar explicitly schedules one.
-6. Review the total learning load and ensure no chapter is compressed merely to fit a round number.
+These are target windows, not exact dated timetables. The 48-session chapter allocation is grounded in the canonical session-planning document; exact meeting dates still require the approved school calendar, holidays, examinations and school-specific closures. Do not invent dates or compress cycles into holiday windows.
 
-The source mapping provides monthly target windows but does not specify exact start/end dates or the number of teaching weeks per window. Therefore this audit does **not** invent a final total session number.
+## 3. Consequence for current chapter dossiers
 
-## 4. Video and session count are independent
+Existing H01–H03 rows are **topic clusters**, not necessarily final session IDs. They must be mapped into the cycle model:
+- One-cycle chapters require O1/O2/O3/Manual.
+- Two-cycle chapters require Cycle 1 O1/O2/O3/Manual and Cycle 2 O1/O2/O3/Manual.
+- H-clusters can be retained as topic labels, but they cannot replace the required session specifications.
 
-M06/M07 propose two videos while most other chapters propose one. That does not change the session count by itself. One video may be segmented and embedded across multiple HTML sessions; one session may contain several short video demonstrations. Every core technique still requires:
-- complete worked problem;
-- brief think prompt without long silent pause;
-- continuous demonstration of the solution technique;
-- explanation of why it works;
-- answer and verification;
-- common error/non-example;
-- meaningful variation;
-- a new, aligned HTML practice item.
+The current dossier files are not yet fully reconciled to this allocation. In particular M02, M03 and M05 require six distinct online session designs plus two manual evidence-led clinics each. Their raw-materials and thematic-concept session maps must agree exactly.
 
-## 5. Mandatory session specification
+## 4. Required fields for every actual session
 
-Every session in revised raw materials and thematic concept must record:
-- stable Session ID and student-facing title;
-- calendar week/window and whether online or manual;
-- measurable objective and prerequisites;
-- exact competency/method IDs and exclusions;
-- video ID/segment (if used);
-- worked example and distinct HTML practice item IDs;
-- guided practice, staged hints and explanatory feedback;
-- independent practice and transfer;
-- estimated time by activity and total workload;
-- evidence/mastery dimension;
-- teacher intervention trigger and follow-up;
-- completion criteria and next dependency.
+Each session must record:
+- Stable session ID, cycle number, O1/O2/O3/Manual type, student-facing title.
+- Target calendar window and whether online or manual.
+- Measurable objective, prerequisites, competence IDs and exclusions.
+- Teaching sequence and explicit concept explanation where required.
+- Video ID/segment, where used; video is embedded in the same integrated HTML experience.
+- Worked example ID, distinct HTML practice item IDs and transfer item ID.
+- Guided and independent practice, staged hints and explanatory feedback.
+- Activity-level time budget and total realistic workload.
+- Evidence dimension: concept, standard method, approved fast method, independent solving, exam fluency where relevant, retention.
+- Teacher intervention trigger, manual follow-up and completion criteria.
+- Next dependency and source/document version.
 
-## 6. Current audit status
+## 5. Video and HTML relationship
 
-- **Current dossier pattern:** 3 H-sessions + 1 clinic per chapter appears repeatedly.
-- **Source mapping cadence:** 3 online + 1 manual per subject per week.
-- **Mismatch:** dossier-level chapter baseline was incorrectly treated as if it were the source schedule.
-- **Final session count:** OPEN — requires school calendar week-count and academic workload review.
-- **Video/HTML generation:** BLOCKED until all nine G04 chapters have passed batch source/content/instructional audit and received human approval.
+Session count and video count are independent. One video can be segmented across multiple online sessions; one online session may use multiple short demonstrations. Every core technique must still have a complete worked problem, short think prompt, continuous demonstration, rationale, answer verification, misconception/error, meaningful variation and a different aligned HTML task.
+
+HTML must remain the single integrated student experience: embedded video, reading/explanation, worked examples, guided practice, hints, feedback, independent practice, transfer and evidence capture. A video view or completed checkpoint alone is not mastery.
+
+## 6. Current status
+
+- **Allocation baseline:** 48 total = 36 online + 12 manual.
+- **Chapter distribution:** 4, 8, 8, 4, 8, 4, 4, 4, 4.
+- **Exact calendar dates:** OPEN pending dated school calendar reconciliation.
+- **Raw/thematic session-map reconciliation:** NOT PASS until all 18 chapter files reflect the cycle allocation.
+- **Instructional workload validation:** OPEN; test whether each session's planned minutes and practice load are realistic.
+- **Production:** BLOCKED until all three batches pass and required human academic approval is recorded.
 
 ## 7. Batch sequence
 
-See `docs/G04-BATCH-PLAN.md`. Batch 1 = M01–M03; Batch 2 = M04–M06; Batch 3 = M07–M09. Each batch is revised and independently audited, corrected and retested. No derivative production starts after an individual batch; all three must pass first.
+Batch 1 = M01–M03; Batch 2 = M04–M06; Batch 3 = M07–M09. Each batch must pass source, academic, instructional, arithmetic, session, video-to-HTML, thematic and cross-chapter audits. External LLM audit is independent review evidence, not human academic approval.
