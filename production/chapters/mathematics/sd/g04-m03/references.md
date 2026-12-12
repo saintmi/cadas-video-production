@@ -47,6 +47,6 @@ Pada commit tersebut ditemukan paket akademik rinci *Bab 1 — Bilangan Cacah sa
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS pada batas materi dan hitungan contoh: array/kelompok sama banyak, partitif vs quotitif, operasi balik, sisa dan keputusan kapasitas; seluruh kasus hitung yang ditelusuri konsisten. Batas bilangan tetap sampai 100. EXTERNAL REVIEW REQUIRED: putuskan secara akademik perbedaan redaksi CP (100) dan elaborasi materi esensial (1.000); jangan memperluas sebelum keputusan. Tidak ada shortcut yang disetujui.
+**Internal arithmetic/logic spot-check: PARTIAL PASS — 2026-12-12.** Contoh array, pembagian, sisa, dan kapasitas yang ditelusuri konsisten; audit seluruh item/kasus batas belum selesai. Perbedaan redaksi CP (100) dan elaborasi materi esensial (1.000) memerlukan keputusan akademik tertulis sebelum cakupan diperluas. Workload/pilot dan academic approval masih PENDING.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
