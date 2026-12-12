@@ -104,3 +104,10 @@ Reopen the live repository directly and identify the new `main` commit SHA. Read
 ## 7. Audit handoff and evidence
 
 Save each external report under the corresponding batch dossier as `EXTERNAL-AUDIT-R<n>.md`. Include provider/model, run date, inspected commit SHA, exact prompt version, report text and findings. The internal operator then updates `FINDINGS.md`, fixes the repository, reruns internal backtests and requests the next external audit. Never claim an external audit was performed until its report is received and tied to a commit.
+
+
+## 8. External execution availability — 2026-12-12
+
+A Claude Sonnet 4.6 call through the connected Vercel AI Gateway was attempted for Batch 1 against the current GitHub snapshot. The provider returned HTTP 403 and stated that a payment method must be added to the Vercel dashboard to enable AI Gateway credits. No external audit was executed and no report exists. Do not label any batch externally audited or PASS.
+
+**Required direct-repository route:** run the batch prompts in Section 6 from Claude Code with `saintmi/cadas-video-production` opened at the current `main` branch and repository read access. Claude Code must report the exact `git rev-parse HEAD`, inspect the live files itself, and cite paths/line ranges. Do not paste a manually written summary as a substitute. If the Vercel Gateway is later enabled, the automated alternative is to fetch complete files from GitHub and send them as snapshot context; record that it is snapshot-fed, not live browsing.
