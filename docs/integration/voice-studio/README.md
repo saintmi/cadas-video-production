@@ -1,22 +1,17 @@
-# Voice Studio Documentation — Central Index
+# CADAS Voice Studio — Documentation Index
 
-Dokumentasi teknis CADAS Voice Studio dipusatkan di repository `saintmi/cadas-video-production` agar tidak ada standar lintas-repo yang memiliki dua lokasi otoritatif.
+Voice Studio documentation is consolidated into three active contracts:
 
-## Dokumen yang telah dipusatkan
+1. [Service and Integration Contract](SERVICE-AND-INTEGRATION-CONTRACT.md) — product boundary, architecture, API routes/authentication, binary WAV handoff, CADAS integration phases, deployment and verified implementation status.
+2. [Gemini TTS Provider and Voice Policy](GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md) — allowed models/voices, request format, quota rules, provider compliance gate and official references.
+3. [Credential and Data Security](CREDENTIAL-AND-DATA-SECURITY.md) — secret handling, operator access, data minimization, quota behavior and security acceptance.
 
-- [Architecture](ARCHITECTURE.md) — batas produk, workflow, provider, lifecycle, data model, deployment.
-- [Automation API](AUTOMATION-API.md) — autentikasi server-to-server, route, payload, respons WAV, checksum.
-- [CADAS App Integration](CADAS-APP-INTEGRATION.md) — arsitektur integrasi dan fase implementasi.
-- [Deployment](DEPLOYMENT.md) — deployment, keamanan, kebijakan Gemini, release gates.
-- [Gemini TTS Selection](GEMINI-TTS-SELECTION.md) — model/voice allowlist dan kontrak request.
-- [Gemini TTS](GEMINI-TTS.md) — konfigurasi, kuota, data handling, kebijakan provider.
-- [Key Security](KEY-SECURITY.md) — penyimpanan kredensial, quota controls, minimisasi data.
+## Open policy/integration gates
 
-## Temuan audit yang belum ditutup
+- Written Google policy confirmation is not evidenced consistently across the old source docs. An environment flag is not external approval. Keep Gemini production disabled until the exact written confirmation and scope are recorded.
+- The API returns WAV bytes and checksum metadata, but Voice Studio does not persist WAV for later retrieval. CADAS-side durable storage, asset registry, UI, and end-to-end smoke test remain unverified.
+- The 50-key rotation setup is archived and must not be used to bypass project quotas. Use explicit credential selection and provider-compliant backoff.
 
-1. Status persetujuan Google belum konsisten: Architecture dan GEMINI-TTS menyatakan owner telah mengonfirmasi persetujuan; Deployment masih meminta bukti tertulis. Jangan menganggap environment flag sebagai bukti persetujuan dari Google.
-2. Durable audio storage dan job/asset retrieval masih belum diimplementasikan menurut integration contract. Asset UUID saat ini hanya mengidentifikasi response, bukan endpoint retrieval.
-3. Voice Studio harus tetap menjadi production service internal; CADAS tetap system of record untuk materi, approval, dan published assets.
-4. API keys, automation token, dan Vercel bypass secret tidak boleh masuk browser, student HTML, log, atau repository.
+## Historical source material
 
-Dokumen hasil salin pusat ini mempertahankan konten sumber untuk audit. Perubahan kebijakan berikutnya hanya dilakukan di lokasi pusat setelah konflik di atas ditutup. File sumber lama telah dipindahkan dari folder `docs/` di repo Voice Studio setelah salinan pusat diverifikasi; backup pre-migration tetap tersedia pada commit baseline di migration register.
+The seven original Voice Studio documents are preserved under [archive/source/](archive/source/). Their old filenames remain as compatibility pointers only. Do not maintain duplicate policy or integration requirements in those files.
