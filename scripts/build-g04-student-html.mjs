@@ -13,11 +13,19 @@ for (const code of chapterCodes) {
   const source = fs.readFileSync(sourcePath, "utf8");
   const title = extract(source, /^# (.+)$/m, code);
   const scope = extract(source, /^Scope: (.+)$/m, "Materi sesuai dossier akademik.");
+  const rawPath = path.join(chapterDir, "raw-materials.md");
+  const raw = fs.readFileSync(rawPath, "utf8");
+  const learningText = extract(raw, /^## 2\\.[^\\n]*\\n([\\s\\S]*?)(?=^## 3\\.)/m, "");
+  const safeLearningText = learningText
+    .replace(/^\\*\\*Keamanan materi guru:\\*\\*.*$/gm, "")
+    .replace(/\\*\\*/g, "")
+    .trim();
   const checkpointsBlock = extract(source, /## Checkpoints\n([\s\S]*?)(?=\n\n(?:Teacher|Keep|No |Assessment|$))/m, "");
   const checkpoints = [...checkpointsBlock.matchAll(/^\d+\.\s+“?(.+?)”?$/gm)].map((match, index) => ({ id: `cp-${index + 1}`, prompt: match[1].replace(/[”"]$/g, "") }));
   const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
   fs.mkdirSync(path.dirname(htmlPath), { recursive: true });
   const payload = JSON.stringify({ code, title, scope, checkpoints });
+  const learningHtml = `<pre class="material">${esc(safeLearningText)}</pre>`;
   const html = `<!doctype html>
 <html lang="id">
 <head>
@@ -34,7 +42,7 @@ label{display:block;font-weight:650;margin:12px 0}input,textarea{display:block;w
 button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:12px 18px;background:#17547c;color:white;cursor:pointer}
 button.secondary{background:#e8eef3;color:#203448}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e0a52b;outline-offset:2px}
 .muted{color:#5d6e7e}.progress{height:9px;background:#e4ebf0;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#237c69}
-.question{border-top:1px solid #e1e7ed;padding:16px 0}.question h3{font-size:17px}
+.question{border-top:1px solid #e1e7ed;padding:16px 0}.question h3{font-size:17px}.material{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;margin:0}.material-panel{background:#fff;border:1px solid #dce4eb;border-radius:16px;padding:20px;margin:18px 0}
 .status{min-height:24px;color:#17547c}.actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style></head>
