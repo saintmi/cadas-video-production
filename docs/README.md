@@ -22,3 +22,14 @@ Empat dokumen sumber lama yang menjadi bahan konsolidasi tetap dipertahankan sem
 - `../production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md`
 
 Selama masa review, jangan menambah aturan baru ke dokumen lama tersebut. Jangan menghapusnya sebelum owner menyetujui konsolidasi dan seluruh referensi/CI diverifikasi.
+
+## Centralized application and service contracts
+
+- [Product and Learning Platform](architecture/PRODUCT-AND-LEARNING-PLATFORM.md)
+- [HTML Learning Player Contract](architecture/HTML-LEARNING-PLAYER-CONTRACT.md)
+- [Assessment and Evaluator Governance](assessment/ASSESSMENT-AND-EVALUATOR-GOVERNANCE.md)
+- [Production and Release Governance](operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md)
+- [Integration index](integration/README.md)
+- [Voice Studio central documentation](integration/voice-studio/README.md)
+
+Long-form source blueprints are preserved under [legacy-source](legacy-source/README.md) for traceability; they are not maintained as parallel standards.
