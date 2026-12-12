@@ -114,3 +114,12 @@ Urutan setiap adegan: soal → prompt pikir singkat → demonstrasi alat/model �
 | M06-C1-MANUAL | Manual — Teacher Clinic | Memeriksa prosedur pengukuran nyata, pemilihan alat, satuan dan estimasi. | Tidak ada video wajib. | Siswa mengukur objek baru dan menjelaskan rentang hasil yang masuk akal. | Nilai ukur harus dicatat aktual; jangan mengunci angka sebelum mengukur. | Catatan pengukuran dan alasan. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Measurement must retain the unit and the physical quantity. A bare-number conversion trick risks confusing length, mass, area and volume.
+
+- Standard routine: choose a suitable tool/unit; express the equivalence (1 m=100 cm; 1 kg=1.000 g); convert each component; keep units attached; estimate before measuring; tile/fill with equal units for area/volume.
+- Edge cases: mixed units (1 kg 450 g), measurements not exactly divisible by the unit, and distinguishing square units from cubic units.
+- Benchmark/approval: no shortcut candidate to benchmark; practical measurement and unit-consistency checks are required.

@@ -125,3 +125,12 @@ Setiap adegan: soal → prompt pikir singkat → demonstrasi langsung → alasan
 | M05-C2-MANUAL | Manual — Teacher Clinic | Menilai transfer representasi dan memastikan siswa tidak memakai aturan yang tidak diajarkan. | Tidak ada video wajib. | Guru meminta siswa menjelaskan satu model baru dan mengoreksi satu representasi yang keliru. | Jangan menerima konversi hafalan tanpa bukti model. | Keputusan mastery/bridge dan catatan batas materi. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Fraction size depends on the same whole and equal partition; visual strips/grids are the shortest reliable explanation. A numerator/denominator trick can create invalid comparisons.
+
+- Standard routine: identify the whole; verify equal parts; count selected parts; compare only when the whole and unit fraction are compatible; use a model for equivalence and concrete decimal/percent examples.
+- Edge cases: unequal wholes, unequal partition sizes, same denominator, equivalent fractions, and decimal/percent representations only when the model supports them.
+- Benchmark/approval: no shortcut candidate to benchmark; use model accuracy and explanation as the evidence.

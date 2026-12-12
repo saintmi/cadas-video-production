@@ -151,3 +151,12 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Reading/writing, zero placeholders, place value and comparison are already best taught with a place-value chart and left-to-right reasoning. Calling this a shortcut would hide the meaning of each digit. The efficient routine is a standard representation, not a separate trick.
+
+- Standard routine: align digits by place; read the highest place first; preserve internal/final zero; accept any mathematically equivalent decomposition.
+- Edge cases: 7.003, 4.052, 10.000 boundary, and two numbers with equal leading places but different later digits.
+- Benchmark/approval: no shortcut candidate to benchmark; no shortcut is approved. Any future candidate must show fewer steps without weakening place-value reasoning.

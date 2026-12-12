@@ -106,3 +106,12 @@ Semua grafik harus memiliki tabel/deskripsi tekstual setara, label/satuan jelas,
 | M08-C1-MANUAL | Manual — Teacher Clinic | Menguji pembacaan tabel/grafik dan ketepatan batas kesimpulan. | Tidak ada video wajib. | Siswa mempresentasikan satu klaim dan menunjukkan data pendukung serta batasnya. | Guru meminta siswa menyebutkan populasi yang benar-benar disurvei. | Interpretasi dan komunikasi berbasis data. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Reading data quickly is useful only after the title, labels, legend and scale are understood. Skipping them causes category/unit errors.
+
+- Standard routine: read title → row/column labels → units → legend → scale from zero → compare values → make a claim bounded by respondents.
+- Edge cases: pictogram icon worth more than one; partial/whole icons only if the legend permits; bar scale starts at zero; avoid generalizing beyond the surveyed group.
+- Benchmark/approval: no shortcut candidate to benchmark; use correct category/value pairing and evidence-bounded interpretation.

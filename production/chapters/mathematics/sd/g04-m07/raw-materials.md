@@ -106,3 +106,12 @@ Video: soal → prompt pikir singkat → demonstrasi → alasan → jawaban/cek 
 | M07-C1-MANUAL | Manual — Teacher Clinic | Menguji klasifikasi pada orientasi/bentuk baru, dua cara komposisi, dan retrieval model ruang yang sudah dikenal. | Tidak ada video wajib. | Guru memberi bentuk asing dan meminta siswa mengurai atau mengelompokkan. | Guru menerima alternatif yang memenuhi sifat, bukan hanya posisi gambar. | Catatan klasifikasi, representasi dan tindak lanjut. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Classification must be based on properties, not orientation, colour, size or resemblance alone. Composition/decomposition may have multiple valid answers.
+
+- Standard routine: rotate the drawing mentally or physically; count straight sides/vertices; identify the defining property; for composition, name each component and verify that the pieces form the requested whole.
+- Solid-object recognition in this chapter is Fase A retrieval only. Q07 remains HOLD and must not be shown or scored until source evidence and academic approval are recorded.
+- Benchmark/approval: no shortcut candidate to benchmark; assess invariance under rotation and acceptance of multiple valid constructions.

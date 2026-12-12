@@ -150,3 +150,13 @@ Setiap cluster harus dipecah menjadi sesi aktual hanya jika kalender dan estimas
 | M02-C2-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, transfer konteks baru dan alasan pemilihan operasi. | Tidak ada video wajib. | Kasus gudang baru dengan satu informasi tidak relevan. | Guru menilai model, prosedur, satuan dan pemeriksaan; tetapkan penguatan bila perlu. | Keputusan mastery/bridge dan catatan tindak lanjut. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: CANDIDATE_NOT_APPROVED — compensation.** Compensation is valid only when the adjustment and correction are both transparent and simpler than the standard algorithm.
+
+- Proof: 199+36 = (200+36)−1 =235; 602−298 = (602−300)+2 =304; 701−398 = (701−400)+2 =303. The adjustment preserves equality by applying the inverse correction.
+- Edge cases to backtest: 500−499; 999+1; 400−198; 700−399; values near 0 and 1.000; cases where the correction adds more work than the standard algorithm.
+- Student rule: state what was adjusted and how it is corrected; never use a compensation result without the correction.
+- Benchmark/approval: compare steps and error rate against the standard algorithm across easy and regrouping cases. No human/pilot approval is recorded; do not label this an approved CADAS shortcut yet.

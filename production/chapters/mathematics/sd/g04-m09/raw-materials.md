@@ -111,3 +111,12 @@ Video tidak boleh hanya briefing pasif. Minimal satu worked example tiap cluster
 | M09-C1-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, komunikasi, pemeriksaan dan kebutuhan bridge pada prasyarat yang belum dikuasai. | Tidak ada video wajib. | Guru mengubah satu data/kondisi dari kasus integratif dan meminta siswa menjelaskan dampaknya. | Nilai rencana, prosedur, pemeriksaan dan komunikasi; bukan jawaban akhir saja. | Rubrik proses, keputusan mastery/bridge. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Integrated problems require modelling the relationships. Keyword-only rules are unsafe because the same word can signal different operations in different contexts.
+
+- Standard routine: Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan. Identify at least two previously taught domains for every integrated item.
+- Edge cases: irrelevant information, mixed units, remainder interpretation, target comparison, and more than one valid geometric composition.
+- Benchmark/approval: no shortcut candidate to benchmark; score the model, operation/representation, unit, verification and explanation.

@@ -113,3 +113,12 @@ Mapping: tersedia. Materi: draft berbasis mapping. Metode inti: belum ditemukan/
 | M03-C2-MANUAL | Manual — Teacher Clinic | Menilai pemilihan model, satuan hasil bagi, operasi balik dan keputusan atas sisa. | Tidak ada video wajib. | Masalah pembagian baru dengan sisa dan konteks yang berbeda. | Guru menilai model, bukan hanya angka hasil. | Keputusan mastery/bridge. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: NO_VALID_SHORTCUT (for student instruction).** Array/group models and partitive/quotitive division are the concept, not optional scaffolding. A verbal trick cannot replace identifying what is known, what is grouped and what the remainder means.
+
+- Standard routine: model equal groups/array; write the multiplication sentence; for division identify whether group count or group size is known; verify quotient × divisor + remainder = dividend.
+- Edge cases: zero remainder, nonzero remainder, remainder just below divisor, and contexts requiring an extra bus/package rather than leaving people/items unserved.
+- Benchmark/approval: no shortcut candidate to benchmark; use conceptual-model evidence and inverse-operation checks.

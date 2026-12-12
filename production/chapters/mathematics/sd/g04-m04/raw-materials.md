@@ -121,3 +121,12 @@ Setiap teknik utama harus memakai urutan yang sama, tanpa jeda kosong panjang:
 | M04-C1-MANUAL | Manual — Teacher Clinic | Menilai pembedaan faktor/kelipatan dan kemampuan menjelaskan aturan pola. | Tidak ada video wajib. | Guru memberi bilangan dan pola baru tanpa memberi tahu jenis strategi. | Hint tidak diberikan di awal; guru meminta siswa menjelaskan bukti. Feedback menanggapi alasan, bukan kecepatan. | Transfer dan keputusan penguatan. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Cara Cepat CADAS — decision gate
+
+**Status: CANDIDATE_NOT_APPROVED — factor-pair scan.** Listing factor pairs in increasing order can reduce duplicate work, but it is a systematic search method, not a shortcut approved for students.
+
+- Proof: each accepted pair must multiply exactly to the target; examples include 12 = 1×12 = 2×6 = 3×4 and 30 = 1×30 = 2×15 = 3×10 = 5×6.
+- Edge cases: prime target (only 1 and itself), square target (central pair repeats), target 1, and stopping before duplicate/reversed pairs. Do not introduce square roots or formal prime factorization.
+- Benchmark/approval: compare pair-scan steps with a complete multiplication table for small targets; check omissions and duplicates. No student pilot or human approval is recorded; keep as candidate only.
