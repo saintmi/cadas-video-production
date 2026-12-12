@@ -84,3 +84,19 @@ Mapping tersedia. Pastikan istilah dan kedalaman satuan baku sesuai sumber buku/
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Revisi cluster topik dan kontrak video → HTML
+
+H03 sebelumnya menggabungkan dua besaran dan dua representasi berbeda. Untuk perencanaan pembelajaran, pecah menjadi dua cluster topik; ini bukan keputusan jumlah sesi final.
+
+| Cluster | Demonstrasi video | Kesalahan yang dibongkar | Latihan HTML berbeda | Bukti/hint |
+|---|---|---|---|---|
+| H03A — Menutup Bidang (luas) | Tampilkan bidang, tutupi dengan ubin persegi sama ukuran tanpa celah/tumpang tindih; hitung unit persegi. | Mengukur luas dengan satuan panjang atau menghitung ubin yang tidak sama ukuran. | HTML-M06-AREA-01: bidang baru tertutup 15 ubin persegi sama ukuran; jelaskan apa yang dihitung. | Hint: apakah yang ditutupi bidang atau garis? Feedback: 15 satuan persegi. |
+| H03B — Mengisi Ruang (volume) | Isi kotak dengan kubus satuan; putar model untuk memperlihatkan lapisan tersembunyi. | Hanya menghitung kubus yang terlihat. | HTML-M06-VOL-01: susunan baru memiliki 2 lapisan, masing-masing 6 kubus; hitung seluruh isi. | Hint: hitung semua lapisan; feedback: 12 kubus satuan. |
+
+**Panjang dan massa:** video menampilkan soal konversi sebelum demonstrasi. Contoh video 3 m = ? cm, tunjukkan 3 kelompok 100 cm; HTML baru 5 m = ? cm. Contoh video 2 kg 300 g = ? g, pecah menjadi 2.000 g + 300 g; HTML baru 1 kg 450 g = ? g. Jawaban: 500 cm dan 1.450 g.
+
+**Estimasi:** siswa membuat perkiraan sebelum mengukur. Nilai tidak boleh dikunci ke angka universal; guru menetapkan rentang berdasarkan objek, alat dan resolusi sebelum kegiatan.
+
+Urutan setiap adegan: soal → prompt pikir singkat → demonstrasi alat/model → alasan satuan → jawaban dan verifikasi → miskonsepsi → variasi → HTML item baru dengan hint dan feedback.
