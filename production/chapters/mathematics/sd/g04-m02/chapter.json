@@ -19,7 +19,7 @@
     "mappingStatement": "Makna operasi, strategi mental, algoritma, regrouping, estimasi, soal cerita satu dan dua langkah.",
     "prerequisites": "Nilai tempat dan operasi dasar; memilih operasi dari konteks."
   },
-  "productionStatus": "DRAFT_FROM_MAPPING_NEEDS_SOURCE_CROSSWALK",
+  "productionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -34,5 +34,15 @@
     "required": true,
     "status": "CANDIDATE_NEEDS_VALIDATION",
     "approvalRequired": true
+  },
+  "ownerReview": {
+    "status": "APPROVED_FOR_PRODUCTION",
+    "reviewedDocuments": [
+      "raw-materials.md",
+      "thematic-concept.md"
+    ],
+    "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
+    "decisionDate": "2026-12-12",
+    "reviewerRole": "teacher_and_application_owner"
   }
 }
