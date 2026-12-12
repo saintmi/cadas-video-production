@@ -48,6 +48,6 @@ Pada commit tersebut ditemukan satu paket akademik rinci untuk *Bab 1 — Bilang
 
 ## Audit status — current
 
-**Batch 1 (M01–M03): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 sections E–F, printed pp. 28–38. Remaining work: item-level source/answer review, exact competency boundary and learner workload. Internal calculations pass only selected examples; no overall academic approval is implied.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Penjumlahan/pengurangan, regrouping lintas nol, kompensasi dengan koreksi tanda, soal multi-langkah, dan transfer telah diperiksa; contoh 199+36=235, 503−198=305, 602−298=304, 701−398=303, 425+138−267=296 konsisten. Kompensasi tetap CANDIDATE_NOT_APPROVED. EXTERNAL REVIEW REQUIRED: verifikasi sumber rinci karena mapping CADAS tidak memiliki spesifikasi bab terpisah; workload/pilot belum dilakukan.
 
-Instructional rule: M02 uses two cycles. Each has O1 Explain, O2 Guided Practice, O3 Apply & Reason and a manual evidence-led clinic. H03A/H03B remain topic clusters, not extra sessions. Video examples and distinct HTML tasks must match the canonical delivery map; the six video segments are planned, not yet produced.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
