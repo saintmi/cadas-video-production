@@ -56,6 +56,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Batch 3 (M07–M09): NOT PASS / HOLD.** Crosswalk: textbook Chapter 6, pp. 177–194; Fase B scope includes tables, picture diagrams, pictographs and one-unit bar charts. Keep graph scales explicit; labels and data tables/text alternatives must match displayed graphics. Conclusions must not exceed what the sample supports.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Dataset simulasi, urutan/nilai, legenda piktogram, skala diagram batang satu satuan, dan batas kesimpulan telah diperiksa; perbedaan 6 dan 4 adalah 2, dan dataset berjumlah 23 respons. EXTERNAL REVIEW REQUIRED: validasi terminologi terhadap sumber dan review guru atas representasi grafik/aksesibilitas.
 
-Instructional rule: one cycle; each dataset, pictogram legend, bar-chart reading and interpretation task must be traced to its worked example, distinct HTML item, hint/feedback and evidence.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
