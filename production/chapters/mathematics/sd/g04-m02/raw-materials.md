@@ -44,6 +44,8 @@ Estimasi: 398 + 205 kira-kira 400 + 200 = 600; hasil tepat 603 masuk akal di sek
 Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 paket. Banyak paket akhir = 286 + 147 − 95 = 338. Siswa harus menuliskan urutan perubahan dan memeriksa kewajaran.
 
 ## 3. Cara Cepat CADAS — status kandidat
+
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 ### Kandidat: kompensasi ke bilangan bulat puluhan/ratusan
 - **Tipe soal:** penjumlahan/pengurangan ketika salah satu bilangan dekat dengan puluhan/ratusan penuh.
 - **Contoh:** 199 + 36 = 200 + 36 − 1 = 235.
@@ -58,6 +60,7 @@ Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 pa
 | Uji | Item/variasi | Status |
 |---|---|---|
 | Penjumlahan dekat ratusan | 199+36; 398+125 | NEEDS_TEST |
+| Dua suku perlu koreksi | 299+398 = 300+400−1−2; miskonsepsi lupa salah satu koreksi | NEEDS_TEST |
 | Pengurangan dekat ratusan | 503−198; 700−299 | NEEDS_TEST |
 | Kompensasi tanda | bedakan +1 dan −1 | NEEDS_TEST |
 | Regrouping lintas nol | 402−178; 600−257 | NEEDS_TEST |
