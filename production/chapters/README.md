@@ -24,19 +24,37 @@ Jika tidak ada shortcut yang benar-benar valid, dokumentasikan keputusan `NO_VAL
 Academic source repository is authoritative. Dossier production never silently replaces it. Green CI/rendered media is not academic approval. Keep Reguler and TKA separate; version every output and mark affected outputs `NEEDS_REVALIDATION` when any source document changes.
 
 
-## Protokol uji efisiensi Cara Cepat (usulan untuk persetujuan owner)
+## Protokol evaluasi strategi efisien/Cara Cepat (versi revisi untuk persetujuan owner)
 
-Status protokol: **PROPOSED — belum disahkan owner dan belum ada hasil pilot**. Semua metode tetap `CANDIDATE_NEEDS_VALIDATION` sampai bukti dan persetujuan reviewer/owner tersedia.
+**Status: PROPOSED — belum disahkan owner, belum dijalankan pada siswa, dan belum menghasilkan bukti efektivitas empiris.** Backtest komputer hanya memeriksa konsistensi matematis pada kasus yang diuji; bukan bukti penghematan waktu, pemahaman, transfer, atau retensi siswa.
 
-1. Tetapkan satu domain sempit dan syarat penggunaan metode kandidat; siapkan pasangan soal setara yang mengukur kompetensi sama dan tingkat kesulitan sebanding.
-2. Gunakan kelompok/urutan pengerjaan yang seimbang untuk mengurangi efek latihan. Catat waktu penyelesaian, akurasi, jumlah langkah yang benar-benar dilakukan, jenis kesalahan, dan kemampuan siswa menjelaskan alasan.
-3. Rekomendasi ambang awal auditor (perlu persetujuan owner): pilot minimal 30 siswa; klaim efisiensi hanya dipertimbangkan bila median waktu turun sekurang-kurangnya 20% **tanpa penurunan akurasi yang bermakna** dan tanpa kenaikan miskonsepsi/risiko salah pakai.
-4. Laporkan hasil per domain, bukan hanya rerata gabungan. Sertakan contoh/non-contoh, kasus batas, data mentah anonim, dan keterbatasan sampel.
-5. Jika ambang tidak tercapai atau pemahaman menurun, jangan sebut metode itu lebih cepat; pertahankan sebagai strategi konsep atau nyatakan `NO_VALID_SHORTCUT`.
-6. Hasil pilot bukan approval otomatis. Status `APPROVED` hanya dapat diberikan setelah reviewer/owner meninjau bukti dan mencatat keputusan.
+### A. Pisahkan tiga tingkat bukti
+1. **Verifikasi matematis meja:** bukti/identitas, domain, non-contoh, kasus batas, dan perbandingan prosedur standar. Laporkan jumlah kasus dan semua kegagalan; jangan menyebutnya hasil belajar.
+2. **Pilot kelayakan:** menguji apakah instruksi, item paralel, pencatatan waktu, rubrik, dan prosedur dapat dijalankan. Sampel ditentukan oleh tujuan kelayakan dan kapasitas, bukan angka ajaib. Pilot tidak dipakai untuk menyimpulkan efektivitas definitif.
+3. **Studi konfirmatori:** hanya setelah pilot; ukuran sampel ditentukan melalui analisis daya berbasis efek minimum bermakna secara pendidikan, variasi hasil pilot, tingkat kesalahan, dan kehilangan data. Tidak ada N=30/45/60 yang otomatis cukup. Catat asumsi, alpha, power, efek target, dan metode perhitungan sebelum pengumpulan data.
 
-Jangan mengadakan pilot sebelum protokol ini disetujui owner. Untuk setiap dossier, rujuk protokol ini dari bagian Cara Cepat di `raw-materials.md`.
+### B. Desain dan pengendalian bias
+- Utamakan desain within-student crossover bila kedua strategi dapat dipelajari tanpa carryover yang merusak: setiap siswa mengerjakan dua set item paralel, satu dengan strategi kandidat dan satu dengan prosedur pembanding.
+- Acak dan seimbangkan urutan strategi (AB/BA); acak urutan item; gunakan item paralel yang tidak identik agar hafalan jawaban tidak menjadi keuntungan.
+- Berikan instruksi dan waktu latihan yang sama; catat paparan/pengalaman awal, kemampuan prasyarat, kelas, dan kondisi pelaksanaan.
+- Lakukan pra-tes prasyarat. Tetapkan aturan eksklusi, data hilang, bantuan guru, dan penghentian sebelum melihat hasil.
+- Jika carryover tidak dapat dikendalikan, gunakan kelompok paralel dengan randomisasi yang layak, baseline kemampuan, dan analisis yang menyesuaikan baseline/klaster. Jangan mengatribusikan selisih kelompok yang tidak setara pada metode.
 
+### C. Ukuran hasil wajib
+Catat per siswa dan per item: (1) akurasi; (2) waktu dengan aturan mulai/berhenti seragam; (3) langkah yang benar-benar dilakukan; (4) jenis/tingkat kesalahan; (5) kemampuan menjelaskan mengapa strategi berlaku; (6) soal transfer baru/non-rutin; dan (7) retensi tertunda bila diklaim.
+- Kecepatan bukan hasil utama bila akurasi/pemahaman turun. Laporkan distribusi waktu dan median; jelaskan penanganan jawaban salah/timeout.
+- Rubrik alasan/transfer harus memiliki deskriptor teramati, contoh jangkar, dan pelatihan penilai. Gunakan dua penilai independen pada sampel memadai; laporkan persentase kesepakatan dan Cohen's kappa/weighted kappa sesuai skala. Nilai ≥0,70 adalah sinyal minimum untuk meninjau reliabilitas, bukan jaminan universal; bila lebih rendah, revisi rubrik dan nilai ulang.
+- Tetapkan margin non-inferioritas akurasi/pemahaman bersama reviewer sebelum studi. Jangan menetapkan margin setelah melihat data.
+
+### D. Analisis dan keputusan
+- Untuk desain berpasangan, analisis selisih dalam siswa; laporkan estimasi efek, interval kepercayaan (mis. bootstrap berpasangan), distribusi, dan hasil per domain/tingkat kemampuan. Untuk desain berkelompok, gunakan analisis sesuai struktur randomisasi/klaster.
+- Klaim lebih efisien hanya dipertimbangkan bila waktu membaik dan interval ketidakpastian mendukung manfaat, sementara akurasi/pemahaman tidak melewati margin penurunan dan miskonsepsi tidak meningkat. Ambang manfaat praktis ditetapkan owner/reviewer sebelum studi; 20% bukan ambang universal.
+- Jika interval lebar, hasil tidak konsisten, transfer/retensi gagal, atau keamanan akademik diragukan, simpulkan BELUM KONKLUSIF / PERLU REVISI, bukan EFISIEN.
+- Simpan data anonim, protokol, instrumen, skrip analisis, versi materi, dan deviasi. Data siswa memerlukan izin sesuai kebijakan dan perlindungan identitas.
+- Hasil pilot/studi bukan approval otomatis. Status tetap CANDIDATE sampai reviewer/owner meninjau bukti dan mencatat keputusan. Metode yang tidak memenuhi syarat domain/efisiensi diturunkan menjadi strategi konsep atau NO_VALID_SHORTCUT.
+
+### E. Prasyarat persetujuan
+Sebelum pilot, owner/reviewer menyetujui tertulis: domain, pembanding, item paralel, desain/randomisasi, ukuran sampel dan alasannya, hasil utama/sekunder, margin non-inferioritas, rubrik, analisis, etika/izin, dan aturan keputusan. Setiap dossier wajib merujuk protokol ini dari bagian strategi/Cara Cepat di raw-materials.md.
 
 ## Numeria World Bible — continuity draft
 
