@@ -43,7 +43,7 @@ Estimasi: 398 + 205 kira-kira 400 + 200 = 600; hasil tepat 603 masuk akal di sek
 ### Soal cerita
 Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 paket. Banyak paket akhir = 286 + 147 − 95 = 338. Siswa harus menuliskan urutan perubahan dan memeriksa kewajaran.
 
-## 3. Metode inti CADAS
+## 3. Cara Cepat CADAS — status kandidat
 ### Kandidat: kompensasi ke bilangan bulat puluhan/ratusan
 - **Tipe soal:** penjumlahan/pengurangan ketika salah satu bilangan dekat dengan puluhan/ratusan penuh.
 - **Contoh:** 199 + 36 = 200 + 36 − 1 = 235.
