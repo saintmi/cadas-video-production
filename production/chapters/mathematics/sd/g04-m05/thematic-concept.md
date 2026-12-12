@@ -26,6 +26,8 @@ Usulan 3 sesi online + 1 klinik manual mengikuti ritme kalender CADAS. Satu vide
 6. Pause dan checkpoint item baru; jangan menampilkan jawaban sebelum siswa mencoba.
 
 ## 5. Mekanik HTML
+
+**Gate wajib sebelum menerima jawaban perbandingan:** tampilkan pemeriksaan “Apakah penyebut kedua pecahan sama dan keseluruhannya sama?” Jika tidak, jangan menjalankan aturan banding pembilang; arahkan siswa ke model strip/representasi dan feedback yang menjelaskan perbedaan unit. Sistem tidak boleh menerima alasan “pembilang lebih besar” sebagai bukti pada penyebut berbeda.
 - **Cake Cutter:** siswa membagi strip menjadi bagian sama; sistem menilai kesamaan ukuran, bukan jumlah garis semata.
 - **Fraction Mirror:** dua strip ditumpuk untuk menguji kesetaraan.
 - **100-Grid Decorator:** arsir sejumlah kotak lalu tulis pecahan per seratus/persen.
