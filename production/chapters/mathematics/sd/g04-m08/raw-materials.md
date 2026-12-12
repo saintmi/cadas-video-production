@@ -25,6 +25,8 @@ Sumbu kategori dan sumbu jumlah harus jelas. Tinggi batang dibaca dari garis ska
 Kesimpulan harus menyebut data yang mendukungnya. Contoh: “Cerita paling banyak dipilih, yaitu 8 siswa.” Hindari klaim “semua siswa suka cerita” karena data hanya menunjukkan 8 dari 23 respons. Bedakan data sampel kelas dengan fakta umum.
 
 ## 3. Strategi inti / Cara Cepat CADAS
+
+Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Prosedur 3 langkah: Judul → Legenda/Skala → Nilai.**
 1. Baca apa yang diukur dan satuannya.
 2. Baca legenda/skala sebelum menghitung simbol atau tinggi batang.
