@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Faktor, kelipatan, pola bilangan
-- Tema/judul siswa: Kota Numeria: Festival Pola dan Mesin Kelipatan (PROPOSED)Misi Faktor, kelipatan, pola bilangan (PROPOSED)
+- Tema/judul siswa: Kota Numeria: Festival Pola dan Mesin Kelipatan (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
