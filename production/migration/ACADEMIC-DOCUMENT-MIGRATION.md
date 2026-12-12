@@ -175,3 +175,10 @@ Use [FILE-LEVEL-MIGRATION-INVENTORY.md](FILE-LEVEL-MIGRATION-INVENTORY.md) to re
 - `cadas-voice-studio` latest source documentation retirement commit `215fec03` passed in [run 48987121198](https://github.com/saintmi/cadas-voice-studio/actions/runs/48987121198).
 - `cadas-video-production` G04 code/path relocation commit `13ba4548` passed in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
 - Newer central documentation-only commits triggered queued workflows; no claim is made that those queued runs have completed. The relevant source retirement and G04 code/path compatibility checks are green.
+
+### Exact source integrity verification
+Compared the original source Git trees at the recorded backup commits against the central archive:
+- App docs: **79/79 exact Git blob SHA matches**, no mismatches.
+- Voice Studio docs: **7/7 exact Git blob SHA matches**, no mismatches.
+
+This verifies byte-level Git object identity for every archived source file, including non-Markdown assets. It does not replace the separate content reconciliation/academic review.
