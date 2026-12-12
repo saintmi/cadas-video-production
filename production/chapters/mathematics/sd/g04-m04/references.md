@@ -24,7 +24,7 @@
 
 Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
 
-## Guardrail dan keputusan
+## Guardrail\n- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
 - Jangan menambah kompetensi di luar mapping.
 - Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
 - Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
