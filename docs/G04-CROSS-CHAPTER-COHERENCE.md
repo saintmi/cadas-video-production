@@ -65,7 +65,20 @@
 
 ## 5. M09 item-level integration retest
 
-The initial M09 item bank contained single-domain items despite the rule that each integrated challenge should combine at least two domains. The current revision changes Q01 to operations + target comparison; Q03 to area + number comparison; Q04 to fractions + data comparison; Q06 to division/multiplication + target comparison; and Q07 to shape composition + measured width. Q02 and Q08 already combine measurement and division; Q05 combines data interpretation and subtraction. The video-to-HTML transfer examples are revised in parallel. Recheck every item and answer key before declaring this sub-gate PASS.
+The initial M09 item bank contained single-domain items despite the rule that each integrated challenge should combine at least two domains. The current revision changes Q01 to operations + target comparison; Q03 to area + number comparison; Q04 to fractions + data comparison; Q06 to division/multiplication + target comparison; and Q07 to shape composition + measured width. Q02 and Q08 already combine measurement and division; Q05 combines data interpretation and subtraction. The video-to-HTML transfer examples are revised in parallel. The raw question bank now records this explicit mapping:
+
+| Item | Prior chapters/domains | Integration check |
+|---|---|---|
+| Q01 | M02 operations + M01 number/target comparison | Stock change then compare with target |
+| Q02 | M06 length conversion + M03 division/grouping | Convert m to cm before partitioning |
+| Q03 | M06 concrete area units + M01 number comparison | Compare equal-unit tile counts |
+| Q04 | M05 fraction models + M08 data interpretation | Compute two fractions of the same respondent group and compare |
+| Q05 | M08 data comparison + M02 subtraction | Read category values and calculate difference |
+| Q06 | M03 multiplication/division/remainder + M01 target comparison | Determine full packs/remainder and compare with target need |
+| Q07 | M07 shape composition + M06 length measurement | Compose shape and verify the overall width |
+| Q08 | M06 length conversion + M03 division/remainder | Convert mixed length, partition and interpret leftover |
+
+CI now enforces eight unique M09 items and at least two prior chapter codes for every item. Recheck every item and answer key before declaring this sub-gate PASS.
 
 ## 6. Status and next backtest
 
