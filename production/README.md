@@ -56,3 +56,7 @@ Dokumen ini menetapkan struktur target dan aturan penempatan. Pemindahan/penggab
 ## 7. Migration control
 
 See [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) for the authoritative source-to-destination map, version conflict policy, repository boundaries, and completion checklist.
+
+## 8. Audit dan penyederhanaan dokumen
+
+Lihat [Audit Dokumentasi dan Rekomendasi Penyederhanaan](migration/DOCUMENTATION-AUDIT-AND-SIMPLIFICATION.md) sebelum memindahkan, menggabungkan, mengarsipkan, atau menghapus dokumen. Migration register hanya mencatat sumber dan tujuan; audit ini menetapkan keputusan konsolidasi.
