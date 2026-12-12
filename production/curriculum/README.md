@@ -1,6 +1,6 @@
 # CADAS Academic & Production Sources
 
-**Pusat tunggal dokumen materi dan produksi CADAS:** [production/](../production/README.md).
+**Pusat tunggal dokumen materi dan produksi CADAS:** [production/](../README.md).
 
 Mulai pekerjaan kurikulum, raw materials, thematic concept, video, HTML, audio, QA, backtest, approval, dan rilis dari lokasi ini. Jangan membuat salinan editable di repository aplikasi atau Voice Studio.
 
