@@ -29,7 +29,7 @@ const parseSessionRows = (content) => {
     .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
 };
 const studentTitleFrom = (theme, fallback) =>
-  theme.match(/^\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
+  theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
 
 for (const code of chapterCodes) {
   const slug = code.toLowerCase();
