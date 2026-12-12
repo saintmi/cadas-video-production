@@ -78,3 +78,17 @@ Dataset contoh adalah simulasi. Verifikasi istilah piktogram/diagram gambar dan 
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Kontrak video demonstrasi → latihan HTML
+
+Gunakan dataset simulasi baru per aktivitas dan beri label “data latihan”.
+
+| Cluster | Soal video dan demonstrasi | Kesalahan umum | Soal HTML baru | Hint/feedback |
+|---|---|---|---|---|
+| Tabel/urut | Data buku: Cerita 8, Sains 5, Komik 7, Puisi 3. Baca judul/label lalu urutkan. | Membaca angka tanpa kategori/satuan. | HTML-M08-TABLE-01: Klub: musik 6, sains 9, seni 4, olahraga 7; urutkan. | Hint: pasangkan setiap nilai dengan label. Feedback: seni 4, musik 6, olahraga 7, sains 9. |
+| Piktogram | Legenda satu ikon = 2 siswa; tiga ikon berarti 6 siswa. Tunjukkan legenda sebelum menghitung. | Menganggap satu ikon selalu satu objek. | HTML-M08-PICTO-01: legenda satu ikon = 3 buku; empat ikon mewakili berapa? | Hint: kalikan banyak ikon dengan nilai legenda. Feedback: 12 buku. |
+| Diagram batang skala 1 | Tunjukkan sumbu, nol, interval satu-satuan, dan tinggi batang. | Menghitung garis termasuk nol, bukan interval. | HTML-M08-BAR-01: batang mulai 0 dan mencapai garis 8; sebut nilai dan bandingkan dengan batang 5. | Hint: hitung interval dari nol. Feedback: 8; selisih 3. |
+| Klaim berbukti | Dari data, simpulkan kategori terbesar tetapi batasi klaim pada responden. | Menggeneralisasi sampel kecil ke semua orang. | HTML-M08-CLAIM-01: data 12 dari 25 siswa memilih olahraga. Apakah ini membuktikan semua siswa sekolah menyukai olahraga? | Hint: siapa yang benar-benar disurvei? Feedback: tidak; data hanya 25 responden. |
+
+Semua grafik harus memiliki tabel/deskripsi tekstual setara, label/satuan jelas, dan tidak menggunakan warna sebagai satu-satunya pembeda. Video mengalir dari soal ke demonstrasi tanpa jeda kosong panjang; HTML memakai dataset berbeda.
