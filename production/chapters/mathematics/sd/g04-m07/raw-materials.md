@@ -44,6 +44,8 @@ Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [p
 | G04-M07-Q04 | Susun bentuk rumah dari satu persegi panjang dan satu segitiga. | Banyak susunan posisi mungkin | Nilai bentuk komponen dan gabungan |
 | G04-M07-Q05 | Sebutkan satu cara mengurai persegi panjang menjadi dua bagian. | Diagonal menjadi dua segitiga atau garis tengah menjadi dua persegi panjang | Uraian harus menutup bentuk tanpa tumpang tindih |
 | G04-M07-Q06 | (Retrieval Fase A) Benda mana yang menyerupai tabung: kaleng, bola, atau dadu? | Kaleng | Pengenalan bentuk keseluruhan; bukan pengajaran sifat formal tabung |
+**HOLD — NOT FOR STUDENT RELEASE:** Q07 is excluded from student video, HTML, scoring and answer keys until direct source evidence and academic reviewer approval are recorded.
+
 | G04-M07-Q07 | Sebuah bangun ruang memiliki 6 bidang persegi sama besar. | Kubus | Keenam bidang persegi kongruen |
 
 Q07 `[HOLD-SOURCE-CHECK]` — hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik. Penyebutan keluarga belah ketupat adalah catatan guru/lanjutan, bukan target materi siswa pada bab ini.
