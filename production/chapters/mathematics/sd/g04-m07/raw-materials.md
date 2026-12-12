@@ -22,6 +22,8 @@ Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai 
 Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, kerucut, dan bola melalui benda nyata/model sesuai daftar dalam sumber buku. Fokus pada ciri visual: sisi/bidang, rusuk, titik sudut bila sesuai tingkat kelas; benda nyata dapat memiliki permukaan lengkung. Jangan menyamakan gambar 2D dengan objek 3D yang diwakilinya.
 
 ## 3. Strategi efisien / Cara Cepat CADAS
+
+Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Keputusan: NO_VALID_SHORTCUT.** Kartu Sifat → Klasifikasi → Uji Orientasi adalah prosedur klasifikasi inti, bukan shortcut komputasional.
 - Baca jumlah sisi lurus dan titik sudut terlebih dahulu.
 - Kelompokkan bentuk berdasarkan sifat itu, bukan kemiripan visual.
