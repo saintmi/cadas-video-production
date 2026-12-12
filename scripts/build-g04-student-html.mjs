@@ -54,6 +54,7 @@ button.secondary{background:#e8eef3;color:#203448}button:focus-visible,input:foc
 <label>Nama siswa<input id="studentName" maxlength="100" autocomplete="name" required></label>
 <label>Kelas<input id="studentClass" maxlength="60" required></label><button id="start">Mulai / Lanjutkan</button></section>
 <section id="lesson" hidden>
+<section class="material-panel"><h2>Materi inti siswa</h2>${learningHtml}</section>
 <div class="panel"><h2>Video pembelajaran</h2><p class="muted">Video final akan ditambahkan setelah ekspor Canva, narasi Charon, sinkronisasi subtitle dan audit render selesai. Materi latihan di bawah tetap dapat digunakan tanpa video.</p></div>
 <section class="panel"><h2>Checkpoint pemahaman</h2><div class="progress"><span id="bar"></span></div><p id="count" class="muted"></p><div id="questions"></div><div class="actions"><button id="save">Simpan jawaban</button><button id="reset" class="secondary">Reset progres siswa ini</button></div><p id="status" class="status" role="status" aria-live="polite"></p></section>
 </section>
