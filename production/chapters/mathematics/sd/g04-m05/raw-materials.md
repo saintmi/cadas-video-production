@@ -91,3 +91,17 @@ Soal dan contoh adalah draft. Strategi banding pembilang hanya berlaku pada peny
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Kontrak demonstrasi video dan latihan HTML (revisi)
+
+| Cluster topik | Soal video dan demonstrasi | Kesalahan yang dibongkar | Variasi HTML baru | Hint/feedback |
+|---|---|---|---|---|
+| Makna bagian | “Pita dibagi 4 bagian sama, 3 diwarnai.” Tunjukkan keseluruhan, partisi sama, lalu 3/4. | Empat bagian dengan ukuran berbeda disebut perempat. | HTML-M05-FRAC-01: 5 dari 6 bagian sama pada strip baru. | Hint: periksa ukuran keseluruhan dan bagian; feedback: 5/6. |
+| Banding penyebut sama | Bandingkan 5/8 dan 3/8 pada dua strip identik; tunjukkan unit 1/8 yang sama. | Menggunakan aturan pembilang pada penyebut berbeda. | HTML-M05-CMP-01: bandingkan 4/7 dan 2/7; beri alasan. | Hint: apakah ukuran satu bagian sama? Feedback: 4/7 lebih besar karena empat unit 1/7 dibanding dua unit 1/7. |
+| Pecahan senilai | Lipat satu strip menjadi 2, 4, 8 bagian; tunjukkan panjang arsiran setara untuk 1/2,2/4,4/8. | Menambah angka yang sama pada pembilang dan penyebut. | HTML-M05-EQ-01: lengkapi 1/3=__/6 dengan model. | Hint: bagi keseluruhan menjadi dua kali lebih banyak bagian; feedback: 2/6. |
+| Desimal/persen | Arsir 25 dari 100 kotak; tulis 25/100, 0,25, 25%; jelaskan “per seratus”. | Membaca 0,25 sebagai 25 atau 0,025. | HTML-M05-100-01: arsir 50 dari 100 kotak; hubungkan 50/100, 0,50, 50%. | Hint: berapa kotak dari 100; feedback: setengah kisi, 0,50 dan 50%. |
+
+Setiap adegan: soal → prompt pikir singkat → demonstrasi langsung → alasan representasi → jawaban dan verifikasi → kesalahan umum → variasi. HTML tidak mengulang soal video; ia memberi item transfer baru.
+
+**Catatan domain:** perbandingan pembilang hanya sah bila penyebut dan keseluruhan sama. Contoh 2/3 vs 3/5 tidak boleh diselesaikan dengan melihat pembilang; gunakan model yang sama besar atau pecahan senilai yang sah. Pecahan-desimal-persen hanya pada contoh konkret yang dinyatakan; jangan menggeneralisasi bahwa semua pecahan menjadi desimal berhenti.
