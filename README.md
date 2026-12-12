@@ -35,7 +35,7 @@ npm install
 npm run youtube:build -- examples/youtube-g07-m04.json
 ~~~
 
-The package is a draft for editorial review. It does not upload or publish to YouTube. See [YouTube publishing guide](docs/YOUTUBE-PUBLISHING.md).
+The package is a draft for editorial review. It does not upload or publish to YouTube. See [YouTube publishing guide](docs/operations/YOUTUBE-PUBLISHING.md).
 
 ## Student HTML Player
 
@@ -43,4 +43,4 @@ Build the player with npm run player:build, then run npm run player:browser-smok
 
 ## Initial technical status
 
-Check the [blocker register](docs/BLOCKER-REGISTER.md) and latest CI before treating any phase as verified. Integrations are not operational until end-to-end verified against their real services.
+Check the [blocker register](docs/operations/BLOCKER-REGISTER.md) and latest CI before treating any phase as verified. Integrations are not operational until end-to-end verified against their real services.
