@@ -140,3 +140,22 @@ For the requested *direct repository inspection*, the reliable fallback is to ru
 - All nine chapters still have `academicReview.status=PENDING` and `externalAudit.status=NOT_RUN`. The three batches therefore remain NOT PASS for academic/release acceptance.
 
 **Internal retest decision:** PASS for the new structural/session/delivery-map/preview CI sub-gates only. Overall G04 and all three batch acceptance decisions remain **NOT PASS / HOLD**.
+
+
+## Addendum — final internal verification of current G04 changes
+
+**Current audited baseline:** `c76f002ec997bdad878f3b829012be83ddd89dae`  
+**CI run #568:** **SUCCESS** — all five jobs passed, including verify, Chromium player smoke, API container, renderer container and database migration smoke.
+
+Additional checks completed:
+- 18/18 raw-materials/thematic-concept session tables are identical row-for-row.
+- Canonical distribution is 4/8/8/4/8/4/4/4/4 = 48 unique sessions (36 online + 12 manual).
+- Master delivery map contains 144 unique online delivery IDs (video, guided HTML, independent item, transfer item).
+- Student-safe delivery map has 36 online rows and is cross-checked against the teacher master for exact prompts/IDs while omitting teacher-key columns.
+- Student preview generator reads only the student-safe map, not the teacher/QA master.
+- M09 fraction/data prompts now state mutually exclusive choices; regression guards passed.
+- Internal arithmetic, cross-domain integration, dossier standards, session synchronization, delivery map, preview generation, unit/contract tests, lint, build and browser/container smoke checks passed.
+
+**Scope of this PASS:** internal deterministic backtests and CI only. It does not equal external audit, full academic approval or release approval.
+
+**Overall decision remains NOT PASS / HOLD for all three batches** because source/item-level academic review, workload pilot validation, external LLM reports and human academic approval remain open. The public repository still exposes teacher answer keys in the master delivery map. The HTML remains a draft preview; final video assets and the interactive student player are not complete.

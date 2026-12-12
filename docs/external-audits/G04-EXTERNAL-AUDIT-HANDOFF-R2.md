@@ -1,7 +1,7 @@
 # G04 External Audit Handoff — Revision 2
 
 **Repository:** https://github.com/saintmi/cadas-video-production  
-**Required audit baseline:** `ee902563ce5289e59104ea74ffa24b2322a8462f`  
+**Required audit baseline:** `c76f002ec997bdad878f3b829012be83ddd89dae`  
 **Required mode:** direct live repository inspection using Claude Code (or another external LLM with GitHub repository access). Do not use a manually supplied summary as a substitute.
 
 ## Execution instructions for the external auditor
@@ -52,7 +52,7 @@ After internal corrections, fetch the latest `main` SHA and rerun the affected i
 
 ## Current known state (author's evidence; independently verify)
 
-- CI run #559 on `ee902563ce5289e59104ea74ffa24b2322a8462f`: SUCCESS across all jobs.
+- CI run #568 on `c76f002ec997bdad878f3b829012be83ddd89dae`: SUCCESS across all five jobs.
 - 18/18 raw/theme session rows matched exactly; 48 unique sessions; 36 online + 12 manual.
 - Delivery map contains 144 unique online activity IDs across video, guided HTML, independent and transfer tasks.
 - The student preview builder reads `G04-SESSION-STUDENT-DELIVERY-MAP.md`, not the teacher/QA master.

@@ -25,3 +25,12 @@ Do not treat this blocker record as an audit report.
 - CI run #559: SUCCESS across all jobs. This is internal evidence only; no external audit was executed.
 - Current direct-repository instructions and exact handoff are in `G04-EXTERNAL-AUDIT-HANDOFF-R2.md`.
 - The teacher/QA master delivery map still contains answer keys while the repository is PUBLIC. This is a release/privacy blocker independent of CI.
+
+
+## Latest status — 2026-12-12
+
+- Current G04 baseline: `c76f002ec997bdad878f3b829012be83ddd89dae`.
+- CI run #568: SUCCESS across all five jobs.
+- Internal retest has closed the current deterministic session/delivery-map/preview regressions. It has not closed academic or external audit gates.
+- All three batches remain NOT PASS / HOLD; no external report exists.
+- Use `G04-EXTERNAL-AUDIT-HANDOFF-R2.md` against the latest `main` for direct repository inspection.
