@@ -32,7 +32,6 @@
   "mathFastMethod": {
     "required": true,
     "status": "NO_VALID_SHORTCUT",
-    "approvalRequired": true,
-    "decisionNote": "Konversi satuan adalah strategi representasi/konsep, bukan shortcut komputasional; ajarkan hubungan satuan dengan makna."
+    "approvalRequired": true
   }
 }
