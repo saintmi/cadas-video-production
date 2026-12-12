@@ -175,3 +175,14 @@ The latest internal work reconciled the earlier stale source and media findings:
 Internal CI run #583 on commit `6f05574b37c596e576c90ba8830967be025d8af7` completed SUCCESS. Run #585 on commit `ffabfa1ad719225058c60057fa4a6b2c2c70fe8f` passed its verify job, including all deterministic backtests and the new manual-time/video-plan guards; the full workflow was still running when this note was prepared. Do not treat the verify job alone as full CI success.
 
 **Overall G04 remains NOT PASS / HOLD.** Batch 1 needs item-level source/academic review; Batch 2 needs M05 mapping interpretation and M06 terminology/scope decisions; Batch 3 needs Q07 source resolution and M09 rubric-policy approval. All batches still require learner-pilot timing, independent external LLM review and human academic approval. External Claude audit was attempted but Vercel AI Gateway returned HTTP 403 due payment-method requirement; no external report was produced. Final video assets and final interactive player are not yet produced.
+
+
+## Final internal CI verification — 2026-12-12
+
+- Code baseline: `21673aa9df700916d3599fdfda183d7660b4f288`.
+- CI run #586: **SUCCESS across all five jobs** — verify, player-browser-smoke, API container smoke, renderer container smoke, and database migration smoke.
+- Verify job passed: dossier standards, raw/theme synchronization, arithmetic/worked examples, M09 cross-domain integration, 48-session delivery map, 36 video segment IDs/counts/durations, 12 manual-session 15-minute teacher-instruction cap, HTML preview synchronization and release hold.
+- The transient CI failure in run #584 was caused by a malformed newline in the new manual-session regression script; the script was corrected in the next commit, and run #586 passed the corrected checks.
+- Documentation-only baseline after the verified code commit: `132fe43e76d6ddb69db768005e40619846aa64f8` (CI run #587 was queued/in progress when this report was prepared).
+
+**Internal CI: PASS. G04 academic acceptance: NOT PASS / HOLD.** CI does not replace external LLM review, learner pilot or human academic approval.
