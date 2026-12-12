@@ -326,3 +326,6 @@ Seven source documents are now consolidated into three active contracts: service
 - 22 file legacy Bab 1 telah dipindahkan ke `production/chapters/mathematics/sd/g04-m01/archive/legacy-source/`. [Reconciliation report](../chapters/mathematics/sd/g04-m01/qa/LEGACY-BAB1-RECONCILIATION.md) menjelaskan scope lama A–I yang kini dipecah M01–M04; file lama tidak dipromosikan sebagai sumber M01.
 - 11 file legacy G07-M04 telah dipindahkan ke `production/chapters/mathematics/smp/g07-m04/archive/legacy-source/`. [Reconciliation report](../chapters/mathematics/smp/g07-m04/qa/LEGACY-G07-M04-RECONCILIATION.md) menjelaskan bahwa naskah, subtitle, manifest, dan quality gate lama tetap draft/historical; current QA Canva masih REVIEW.
 - 79/79 app source files tetap cocok pada blob SHA asli setelah pemindahan chapter-local; 7/7 Voice Studio source docs juga cocok.
+
+### Final README simplification CI
+The app README simplification passed in [48988376234](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48988376234); the Voice Studio README simplification passed in [48988391502](https://github.com/saintmi/cadas-voice-studio/actions/runs/48988391502). Central documentation-only commits remain queued, while G04 path/backtest validation passed in [48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
