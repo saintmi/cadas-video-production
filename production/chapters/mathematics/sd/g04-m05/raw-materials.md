@@ -29,6 +29,8 @@ Pada keseluruhan yang dibagi 10 atau 100 bagian sama:
 - 3/4 = 0,75 = 75/100 = 75%.
 Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen sebagai “per seratus”. Jangan menyatakan semua pecahan mudah diubah menjadi desimal berhenti.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Cara Cepat CADAS — keputusan kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -80,3 +82,12 @@ Catatan Q06: kunci menilai alasan, bukan hanya pilihan. Contoh ini sengaja mengu
 
 ## 7. Review
 Soal dan contoh adalah draft. Strategi banding pembilang hanya berlaku pada penyebut sama. Review sumber perlu memastikan kedalaman representasi desimal/persen sesuai ATP kelas 4. Belum academic approval.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
