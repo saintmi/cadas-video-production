@@ -52,8 +52,12 @@ for (const line of manual) {
   if (!/60 min/.test(workload ?? "")) failures.push(`${sessionId}: manual workload estimate must be 60 min`);
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
+const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
+if (!studentMap.includes("Independent prompt") || !studentMap.includes("Transfer prompt")) failures.push("student-safe delivery map is missing prompt columns");
+if (/Teacher key/.test(studentMap)) failures.push("student-safe delivery map must not contain teacher-key columns");
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
-if (!generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("student HTML generator must read the canonical delivery map for independent/transfer prompts");
+if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push("student HTML generator must read the student-safe delivery map");
+if (generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("student HTML generator must not read the teacher/QA master map");
 
 if (failures.length) {
   console.error("G04 session delivery-map backtest FAILED:");

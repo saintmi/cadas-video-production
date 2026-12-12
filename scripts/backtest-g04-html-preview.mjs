@@ -17,7 +17,7 @@ for (let index = 1; index <= 9; index += 1) {
   if (!html.includes("DRAFT PREVIEW — NOT FOR STUDENT RELEASE")) failures.push(`${code}: missing draft/release hold banner`);
   if (title && !html.includes(title)) failures.push(`${code}: student title not derived from thematic concept`);
   if (!html.includes("Aset video final belum tersedia")) failures.push(`${code}: missing honest video-asset status`);
-  const delivery = fs.readFileSync(path.resolve("docs/G04-SESSION-DELIVERY-MAP.md"), "utf8").split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
+  const delivery = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8").split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
   for (const line of rows) {
     const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
     if (!html.includes(cells[0])) failures.push(`${code}: preview missing session ${cells[0]}`);
@@ -30,8 +30,7 @@ for (let index = 1; index <= 9; index += 1) {
   }
   for (const line of delivery.filter((row) => row.startsWith(`| M${String(index).padStart(2, "0")}-`))) {
     const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-    for (const indexToCheck of [4, 5, 7, 8]) if (!html.includes(cells[indexToCheck])) failures.push(`${code}: preview missing independent/transfer field ${cells[indexToCheck]}`);
-    for (const keyIndex of [6, 9]) if (cells[keyIndex] && html.includes(cells[keyIndex])) failures.push(`${code}: teacher key leaked into student preview`);
+    for (const indexToCheck of [4, 5, 6, 7]) if (!html.includes(cells[indexToCheck])) failures.push(`${code}: preview missing independent/transfer field ${cells[indexToCheck]}`);
   }
 }
 if (totalSessions !== 48) failures.push(`expected 48 planned sessions in preview, found ${totalSessions}`);

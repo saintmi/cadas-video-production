@@ -17,7 +17,7 @@ const parseDeliveryMap = (content) => new Map(content.split("\n")
   .filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line))
   .map((line) => {
     const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-    return [cells[0], { videoId: cells[2], guidedId: cells[3], independentId: cells[4], independentPrompt: cells[5], transferId: cells[7], transferPrompt: cells[8], hints: cells[10], workload: cells[11] }];
+    return [cells[0], { videoId: cells[2], guidedId: cells[3], independentId: cells[4], independentPrompt: cells[5], transferId: cells[6], transferPrompt: cells[7], hints: cells[8], workload: cells[9] }];
   }));
 const parseSessionRows = (content) => {
   const marker = "## Canonical session map — authoritative 48-session allocation";
@@ -37,7 +37,7 @@ for (const code of chapterCodes) {
   const metadata = JSON.parse(fs.readFileSync(path.join(chapterDir, "chapter.json"), "utf8"));
   const raw = fs.readFileSync(path.join(chapterDir, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(chapterDir, "thematic-concept.md"), "utf8");
-  const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-DELIVERY-MAP.md"), "utf8");
+  const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
   const deliveryBySession = parseDeliveryMap(deliveryText);
   const studentTitle = studentTitleFrom(theme, metadata.thematicTitleProposal ?? metadata.canonicalTitle);
   const academicTitle = metadata.canonicalTitle;
