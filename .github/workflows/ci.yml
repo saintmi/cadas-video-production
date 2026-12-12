@@ -28,6 +28,8 @@ jobs:
         run: node scripts/backtest-g04-m09-domain-integration.mjs
       - name: Backtest G04 session delivery map
         run: node scripts/backtest-g04-session-delivery-map.mjs
+      - name: Backtest chapter video segments against session delivery plan
+        run: node scripts/backtest-g04-video-session-plan.mjs
       - name: Regenerate lockfile from package manifest and install cleanly
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
