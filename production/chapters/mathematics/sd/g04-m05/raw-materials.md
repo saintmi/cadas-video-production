@@ -1,80 +1,73 @@
 # RAW MATERIALS — G04-M05
 
-**Judul:** Pecahan awal, desimal, persen  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Pecahan awal, desimal, persen  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Pecahan pembilang satu dan penyebut sama; pecahan senilai; intuisi pecahan-desimal; pengenalan pecahan sebagai desimal/persen dalam model konkret.
+## 1. Cakupan dan batas
+Mapping CADAS: pecahan pembilang satu dan penyebut sama; pecahan senilai; intuisi pecahan-desimal; pengenalan pecahan sebagai desimal/persen dalam model konkret. Prasyarat: keseluruhan sama besar, pembagian sama banyak, garis bilangan sederhana.
 
-**Prasyarat/titik sulit:** Keseluruhan harus sama; garis bilangan; tidak memperkenalkan algoritma pecahan beda penyebut terlalu dini.
+**Batas eksplisit:** jangan mengajarkan algoritma operasi pecahan beda penyebut, perkalian/pembagian pecahan, konversi desimal kompleks, persen diskon formal, atau perbandingan rasio formal. Persen hanya dikenalkan secara konkret pada model yang sesuai (mis. 1/2 = 0,5 = 50/100 = 50%), bukan prosedur persentase umum.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti
+### Pecahan sebagai bagian dari satu keseluruhan
+Penyebut menyatakan banyak bagian sama besar; pembilang menyatakan banyak bagian yang dipilih. Contoh 3/4 berarti tiga dari empat bagian yang sama besar. Jika potongan tidak sama besar, gambar empat potong tidak otomatis mewakili perempat.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Pecahan satuan: 1/2, 1/3, 1/4, 1/8. Untuk keseluruhan yang sama, semakin banyak bagian sama besar, semakin kecil tiap bagian. Perbandingan harus memakai keseluruhan yang sama.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Membandingkan pecahan berpenyebut sama
+Jika keseluruhan dan penyebut sama, pembilang lebih besar menunjukkan bagian yang diambil lebih banyak: 3/8 > 2/8. Gunakan strip pecahan dan garis bilangan. Jangan generalisasi aturan pembilang saja untuk penyebut berbeda.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### Pecahan senilai
+Dua pecahan senilai menunjukkan nilai yang sama meskipun pembilang/penyebut berbeda. Contoh 1/2 = 2/4 = 4/8. Model: lipat strip yang sama menjadi dua, empat, lalu delapan bagian sama; panjang yang diarsir tetap. Secara numerik, pembilang dan penyebut dikalikan bilangan yang sama (bukan ditambah angka yang sama), tetapi utamakan model visual sebelum simbol.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+### Hubungan pecahan, desimal, dan persen
+Pada keseluruhan yang dibagi 10 atau 100 bagian sama:
+- 1/10 = 0,1 = 10/100 = 10%.
+- 1/2 = 0,5 = 50/100 = 50%.
+- 1/4 = 0,25 = 25/100 = 25%.
+- 3/4 = 0,75 = 75/100 = 75%.
+Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen sebagai “per seratus”. Jangan menyatakan semua pecahan mudah diubah menjadi desimal berhenti.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 3. Cara Cepat CADAS — keputusan kandidat
+**Strategi efisien yang layak diuji:** untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
+- Alasan: unit bagian (1/n) sama besar pada kedua pecahan; lebih banyak unit berarti nilai lebih besar.
+- Contoh: 5/8 > 3/8.
+- Non-contoh: 2/3 dan 3/5 tidak boleh diputuskan hanya dari pembilang; ukuran unit berbeda.
+- Batas: hanya penyebut sama dan keseluruhan sama; tidak berlaku otomatis untuk penyebut berbeda.
+- Efisiensi: menghindari konversi ke desimal atau penyebut sama karena tidak diperlukan pada domain ini.
+- Status: CANDIDATE — strategi matematis sah pada domain terbatas, tetapi belum diukur manfaat pedagogis dan belum disetujui reviewer. Tidak disebut shortcut universal.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+**Strategi kesetaraan:** mengalikan pembilang dan penyebut dengan faktor yang sama mempertahankan nilai karena ⁠(a×k)/(b×k)=a/b untuk k≠0. Ajarkan dengan model; jangan menjadikan manipulasi simbol tanpa makna sebagai teknik cepat.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M05-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M05-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M05-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 4. Contoh soal draft dan validator
+| ID | Soal | Kunci dan alasan | Validator |
+|---|---|---|---|
+| G04-M05-Q01 | Sebuah pita dibagi 4 bagian sama, 3 diwarnai. Pecahannya? | 3/4 | 3 dari 4 bagian setara |
+| G04-M05-Q02 | Mana lebih besar, 5/8 atau 3/8? | 5/8 | Penyebut dan keseluruhan sama; bandingkan pembilang |
+| G04-M05-Q03 | Lengkapi 1/2 = __/8. | 4/8 | Kedua bagian menunjukkan setengah yang sama |
+| G04-M05-Q04 | Kisi 100 kotak, 25 diarsir. Tulis pecahan per seratus dan persen. | 25/100 dan 25% | 25 dari 100 |
+| G04-M05-Q05 | Hubungkan 0,5 dengan pecahan sederhana dan persen. | 1/2 dan 50% | Lima per sepuluh sama dengan setengah |
+| G04-M05-Q06 | Apakah 2/3 lebih besar dari 3/5 karena 3>2? | Tidak; 2/3 > 3/5 tetapi alasan itu salah. | Gunakan model/pecahan senilai: 10/15 > 9/15 |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+Catatan Q06: kunci menilai alasan, bukan hanya pilihan. Contoh ini sengaja menguji kesalahan penalaran yang kebetulan menghasilkan kesimpulan benar.
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M05-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
+## 5. Miskonsepsi dan feedback
+| ID | Kesalahan | Hint | Feedback |
+|---|---|---|---|
+| E01 | Mengira penyebut lebih besar selalu berarti pecahan lebih besar | Bayangkan satu pizza sama dibagi 2 atau 8 | Jika keseluruhan sama, lebih banyak potongan berarti tiap potongan lebih kecil. |
+| E02 | Membandingkan pembilang pada penyebut berbeda | Samakan model/lihat garis bilangan | Pembilang saja tidak cukup karena ukuran bagian berbeda. |
+| E03 | Membuat bagian tidak sama besar | Tampilkan batas lipatan | Pecahan membutuhkan bagian yang sama besar. |
+| E04 | Menganggap 1/2 = 1/3 | Bandingkan dua strip dengan panjang keseluruhan sama | Setengah lebih besar dari sepertiga karena tiap bagian pada pembagian dua lebih besar. |
+| E05 | Menyamakan 0,5 dengan 0,05 | Gunakan tabel persepuluhan/perseratusan | 0,5 adalah lima persepuluh; 0,05 lima perseratus. |
 
-Jangan mendiagnosis dari satu jawaban salah.
+## 6. Peta sesi dan bukti
+| Sesi | Fokus | Aktivitas | Bukti |
+|---|---|---|---|
+| H01 — Studio Potong Sama | Makna pecahan, pecahan satuan, penyebut sama | Strip/lipat/kisi; bandingkan | Gambar pecahan dan penjelasan keseluruhan |
+| H02 — Cermin Pecahan | Pecahan senilai | Strip dan garis bilangan | Menemukan dan menjelaskan pecahan senilai |
+| H03 — Jembatan 100 Kotak | Desimal/persen konkret | Kisi 10×10 dan garis bilangan | Menghubungkan pecahan-desimal-persen pada contoh yang dipelajari |
+| Klinik guru | Transfer dan diagnosis | Soal dengan gambar salah/penyebut berbeda | Menolak generalisasi yang tidak sah |
 
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 7. Review
+Soal dan contoh adalah draft. Strategi banding pembilang hanya berlaku pada penyebut sama. Review sumber perlu memastikan kedalaman representasi desimal/persen sesuai ATP kelas 4. Belum academic approval.

@@ -1,80 +1,62 @@
 # RAW MATERIALS — G04-M06
 
-**Judul:** Pengukuran baku dan estimasi  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Pengukuran baku dan estimasi  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Panjang (cm, m), berat (g, kg), hubungan antar-satuan; estimasi luas dan volume dengan satuan tidak baku dan satuan baku sederhana.
+## 1. Cakupan dan batas
+Mapping: panjang (cm, m), berat (g, kg), hubungan antar-satuan; estimasi luas dan volume dengan satuan tidak baku dan satuan baku sederhana. Prasyarat: membandingkan panjang/berat secara langsung, memahami pengulangan satuan, perkalian/pembagian sederhana.
 
-**Prasyarat/titik sulit:** Konversi cm↔m dan g↔kg; bedakan panjang, luas, volume/kapasitas.
+**Batas:** fokus panjang, massa/berat dalam bahasa sekolah, luas/volume melalui satuan konkret dan estimasi sederhana. Jangan memasukkan rumus luas/keliling formal, konversi satuan kubik kompleks, debit, atau volume bangun ruang gabungan. Bedakan volume benda dan kapasitas wadah bila konteks memerlukannya.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti
+### Panjang
+Panjang mengukur jarak antara dua titik. Pilih alat dan satuan yang sesuai: cm untuk benda kecil, m untuk ruang/benda lebih panjang. 1 m = 100 cm. Konversi harus mempertahankan ukuran: 2 m = 200 cm; 350 cm = 3 m 50 cm (atau 3,5 m bila notasi desimal sudah dikenalkan). Jangan mencampur angka dan satuan.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+### Massa
+Gunakan timbangan dan benda konkret. 1 kg = 1.000 g. Contoh: 2 kg = 2.000 g; 1 kg 250 g = 1.250 g. Hindari bahasa “berat” sebagai gaya fisika; untuk kelas dasar, ikuti istilah buku dan jelaskan konteks pengukuran massa secara sederhana.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Estimasi
+Estimasi bukan tebak acak. Pilih benda acuan (misalnya panjang penggaris 30 cm, botol 1 L jika kapasitas dikenalkan), perkirakan, ukur, lalu bandingkan selisih. Estimasi luas: tutupi permukaan dengan satuan persegi tidak baku yang sama ukuran; estimasi volume: susun kubus satuan tanpa celah atau tumpang tindih. Jangan menggunakan satuan berbeda dalam satu perbandingan.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### Luas dan volume melalui satuan
+Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yang menutupi bidang. Volume ruang dapat diperkirakan dengan banyak kubus satuan yang mengisi ruang. Perhatikan bahwa luas menghitung penutupan bidang (dua dimensi), sedangkan volume menghitung pengisian ruang (tiga dimensi). Kapasitas wadah dapat didemonstrasikan dengan satuan isi yang sama.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+## 3. Teknik efisien / Cara Cepat CADAS — kandidat terbatas
+**Kandidat: konversi melalui unit acuan 100 cm per meter dan 1.000 g per kilogram.**
+- Contoh 4 m = 4×100 cm = 400 cm; 2.500 g = 2 kg 500 g.
+- Alasan: setiap satuan besar terdiri dari jumlah tetap satuan kecil.
+- Efisiensi: gunakan tabel dua kolom (satuan besar/satuan kecil) agar perpindahan unit tidak mengubah besaran.
+- Batas: bukan trik untuk semua pengukuran; estimasi tetap membutuhkan acuan benda dan pengukuran nyata. Jangan mengajarkan “geser koma” sebagai aturan tanpa makna.
+- Status: strategi representasi yang efisien, bukan shortcut khas; CANDIDATE dan perlu validasi apakah membantu tanpa menimbulkan kesalahan nol/satuan.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 4. Contoh soal draft
+| ID | Soal | Kunci dan alasan | Validator |
+|---|---|---|---|
+| G04-M06-Q01 | 3 m = … cm | 300 cm | 3×100 |
+| G04-M06-Q02 | 450 cm = … m … cm | 4 m 50 cm | 400+50 |
+| G04-M06-Q03 | 2 kg 300 g = … g | 2.300 g | 2.000+300 |
+| G04-M06-Q04 | Mana lebih berat: 1.250 g atau 1 kg 200 g? | 1.250 g | 1.200 g vs 1.250 g |
+| G04-M06-Q05 | Perkirakan panjang meja kelas; pilih 1 cm, 1 m, atau 10 m sebagai satuan yang paling masuk akal, lalu ukur. | Umumnya m; hasil ukur harus dicatat aktual | Tidak ada satu angka tanpa pengukuran |
+| G04-M06-Q06 | Sebuah bidang ditutupi 12 ubin persegi sama ukuran. Apa yang dihitung? | Luas dalam 12 satuan persegi | Unit harus sama dan tanpa tumpang tindih |
+| G04-M06-Q07 | Ruang kecil terisi 8 kubus satuan. Apa yang dihitung? | Volume 8 kubus satuan | Kubus mengisi ruang, bukan menutup permukaan |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 5. Miskonsepsi dan feedback
+| ID | Kesalahan | Hint | Feedback |
+|---|---|---|---|
+| E01 | 1 m = 10 cm | Tunjukkan meteran dengan 100 ruas cm | Satu meter sama dengan 100 sentimeter. |
+| E02 | 2 kg = 200 g | Pisahkan 2 kelompok 1.000 g | Setiap kg memuat 1.000 g. |
+| E03 | Menulis 3 m + 20 cm = 23 cm | Ubah 3 m menjadi 300 cm dahulu | Samakan satuan sebelum menjumlahkan. |
+| E04 | Mengukur luas dengan satuan panjang | Tanyakan apakah bidang ditutupi atau garis diukur | Luas menutupi bidang dengan satuan persegi; panjang mengukur jarak. |
+| E05 | Menghitung kubus yang terlihat saja | Putar model dan periksa lapisan tersembunyi | Volume menghitung seluruh kubus yang mengisi ruang. |
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M06-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M06-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M06-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 6. Peta sesi
+| Sesi | Fokus | Aktivitas | Bukti |
+|---|---|---|---|
+| H01 — Lab Panjang | cm, m dan konversi | Ukur benda nyata, tabel satuan | Konversi dan pemilihan satuan |
+| H02 — Timbangan Cerdas | g, kg dan estimasi massa | Timbang benda, bandingkan estimasi | Konversi dan alasan estimasi |
+| H03 — Ruang Terukur | Luas/volume satuan konkret | Tutup bidang dengan ubin, isi ruang kubus | Bedakan luas dan volume |
+| Klinik guru | Transfer | Siswa mengukur objek baru dan menjelaskan metode | Catatan pengukuran aktual dan alasan |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M06-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 7. Review
+Mapping tersedia. Pastikan istilah dan kedalaman satuan baku sesuai sumber buku/ATP. Nilai hasil ukur kontekstual tidak boleh dikunci sebelum pengukuran. Teknik konversi bukan APPROVED. Belum academic lock.

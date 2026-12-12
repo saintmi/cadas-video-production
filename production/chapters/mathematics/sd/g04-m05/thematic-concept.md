@@ -1,63 +1,47 @@
 # THEMATIC CONCEPT — G04-M05
 
-## 1. Tema dan identitas
-- Judul akademik: Pecahan awal, desimal, persen
-- Tema/judul pemikat usulan: **Misi Pecahan awal, desimal, persen** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu pecahan pembilang satu dan penyebut sama; pecahan senilai; intuisi pecahan-desimal; pengenalan pecahan sebagai desimal/persen dalam model konkret.
+## 1. Identitas tema
+- **Judul akademik:** Pecahan awal, desimal, persen.
+- **Judul siswa:** **Studio Rasa Numeria: Resep, Potongan, dan 100 Kotak**.
+- **Premis:** Tim studio kuliner menyiapkan resep dan dekorasi kue. Semua pembagian harus adil: potongan sama besar, resep dibandingkan pada satu keseluruhan yang sama, lalu pola arsiran diterjemahkan ke kisi 100 kotak.
+- **Janji belajar:** “Buktikan bagian mana yang lebih besar, temukan pecahan yang nilainya sama, dan baca hubungan pecahan-desimal-persen.”
+- **Batas:** persen diperkenalkan sebagai per seratus secara visual, bukan rumus diskon/rasio.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Karakter dan progres
+Siswa adalah *Recipe Designer*. Pemandu: Lila, penjaga studio. Misi: potong kue sama besar, samakan tampilan resep, lalu hias kisi 100 kotak. Lencana: Pemotong Adil, Pembanding Pecahan, Penemu Pecahan Senilai, Penerjemah 100 Kotak. Reward visual tidak menjadi nilai mastery.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Arsitektur pembelajaran
+Usulan 3 sesi online + 1 klinik manual mengikuti ritme kalender CADAS. Satu video utama 5–6 menit dapat mengikat model strip pecahan dan kisi 100 kotak; checkpoint dipisah dalam HTML agar siswa wajib merespons. Video tambahan hanya jika uji beban membuktikan perlu.
+- H01: Studio Potong Sama.
+- H02: Cermin Pecahan.
+- H03: Jembatan 100 Kotak.
+- Klinik: audit gambar dan alasan siswa.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 4. Video utama — “Kue yang Tidak Boleh Dibagi Curang”
+1. Hook: dua kelompok menerima kue berbeda ukuran; apakah jumlah potong sama berarti bagian sama? Bangun kebutuhan keseluruhan yang sama.
+2. Demonstrasi 3/4 pada strip yang dibagi empat sama besar.
+3. Bandingkan 3/8 dan 5/8 dengan unit bagian sama.
+4. Lipat strip untuk memperlihatkan 1/2 = 2/4 = 4/8.
+5. Ubah kisi 10×10 menjadi 25/100 = 25%; hubungkan 0,25 hanya setelah model.
+6. Pause dan checkpoint item baru; jangan menampilkan jawaban sebelum siswa mencoba.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+## 5. Mekanik HTML
+- **Cake Cutter:** siswa membagi strip menjadi bagian sama; sistem menilai kesamaan ukuran, bukan jumlah garis semata.
+- **Fraction Mirror:** dua strip ditumpuk untuk menguji kesetaraan.
+- **100-Grid Decorator:** arsir sejumlah kotak lalu tulis pecahan per seratus/persen.
+- **Decimal Place Lens:** bedakan 0,5 dan 0,05 melalui persepuluhan/perseratusan.
+Hint menunjukkan representasi; tidak langsung mengungkap kunci.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 6. Art direction dan aksesibilitas
+Studio cerah, ilustrasi makanan generik tanpa merek. Setiap potongan diberi garis batas dan label; kontras tinggi, tidak mengandalkan warna saja. Interaksi drag punya alternatif tap/keyboard. Sediakan teks untuk narasi, reduced-motion, dan visual yang tidak memotong bagian objek.
 
 ## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+| Sesi | Hook/tujuan | Media | Aktivitas | Evidence |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| H01 | “Apakah semua potongan benar-benar sama?” | Video segmen pecahan | Potong strip, bandingkan penyebut sama | Representasi dan alasan |
+| H02 | “Dua gambar, nilai sama?” | Micro-demo lipatan | Cocokkan pecahan senilai | Menjelaskan kesetaraan |
+| H03 | “Berapa bagian dari 100?” | Video segmen kisi | Arsir, tulis desimal/persen | Konversi visual pada domain terpilih |
+| Klinik | “Temukan kesalahan pada resep ini.” | Tanpa video wajib | Audit gambar tidak sama besar dan alasan keliru | Penjelasan lisan/tulisan |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 8. Gate
+Tema PROPOSED. Validasi batas desimal/persen, contoh penyebut sama/berbeda, aksesibilitas visual, dan beban materi sebelum produksi.

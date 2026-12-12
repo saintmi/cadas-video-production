@@ -1,80 +1,74 @@
 # RAW MATERIALS — G04-M04
 
-**Judul:** Faktor, kelipatan, pola bilangan  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Faktor, kelipatan, pola bilangan  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Faktor dan kelipatan sederhana; pola gambar/objek dan pola bilangan membesar/mengecil berbasis tambah-kurang; nilai yang belum diketahui dalam kalimat matematika.
+## 1. Cakupan dan batas
+Mapping CADAS menetapkan: faktor dan kelipatan sederhana; pola gambar/objek dan pola bilangan membesar/mengecil berbasis tambah-kurang; nilai yang belum diketahui dalam kalimat matematika. Prasyarat: perkalian/pembagian sebagai kelompok sama banyak; membaca urutan; membedakan perubahan tetap dari perubahan yang tidak tetap.
 
-**Prasyarat/titik sulit:** Hubungan perkalian-pembagian; membedakan pola aditif dari pola visual.
+**Tidak termasuk:** faktorisasi prima formal, KPK/FPB algoritmik formal, pola perkalian berpangkat, aturan aljabar formal, bilangan negatif, atau generalisasi simbolik di luar kalimat matematika sederhana. Materi itu tidak boleh disisipkan hanya karena istilah faktor/kelipatan muncul.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti
+### Faktor sebagai pembagi tanpa sisa
+Faktor dari suatu bilangan adalah bilangan yang membagi bilangan itu tepat tanpa sisa. Contoh: 12 dapat disusun menjadi 1×12, 2×6, dan 3×4; pasangan faktor positifnya 1 dan 12, 2 dan 6, 3 dan 4. Tekankan makna pasangan susunan, bukan hafalan daftar.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Cara memeriksa: gunakan pasangan perkalian yang hasilnya sama dengan bilangan target. Jika 12 ÷ 5 menyisakan 2, maka 5 bukan faktor 12. Faktor tidak boleh lebih besar dari bilangan positif yang sedang dicari faktornya.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Kelipatan sebagai hasil kelompok berulang
+Kelipatan 4: 4, 8, 12, 16, 20, … karena 1×4, 2×4, 3×4, dan seterusnya. Gunakan lompatan sama pada garis bilangan atau kelompok benda. Bilangan 0 dapat muncul sebagai 0×4 pada pembahasan perluasan, tetapi daftar awal siswa dimulai dari 4 kecuali instruksi menyatakan mulai dari 0.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+Bedakan: faktor 4 adalah 1,2,4; kelipatan 4 adalah 4,8,12,16,… . Keduanya bukan daftar yang sama.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+### Pola gambar dan bilangan
+Pola aditif membesar/mengecil dengan perubahan tetap. Contoh: 5, 8, 11, 14 bertambah 3; 20, 16, 12, 8 berkurang 4. Siswa harus menyatakan aturan perubahan dan memeriksa lebih dari satu langkah. Pola gambar dibaca dengan menghitung unit yang bertambah/berkurang, bukan hanya menebak bentuk visual.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+### Nilai yang belum diketahui dalam kalimat matematika
+Contoh: 27 + □ = 40. Pikirkan “berapa yang perlu ditambahkan ke 27 agar menjadi 40?”; selisihnya 13. Periksa dengan 27+13=40. Untuk □−8=15, nilai kotak 23 dan periksa 23−8=15. Simbol kotak mewakili nilai yang harus memenuhi hubungan, bukan hiasan atau selalu jawaban setelah tanda sama dengan.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 3. Cara Cepat CADAS — analisis kandidat
+**Kandidat A: pasangan faktor berpasangan (uji sampai pasangan bertemu).**
+- Tipe: menemukan seluruh faktor positif dari bilangan kecil dalam domain kelas 4.
+- Prosedur: uji pembagi dari 1 ke atas; setiap pembagian tepat menghasilkan pasangan faktor (n ÷ d). Berhenti ketika d melewati pasangan yang sudah bertemu (secara praktis saat d×d > n).
+- Alasan: jika n=d×q dan d>√n, maka q<√n; pasangan q sudah ditemukan ketika pengujian q dilakukan. Jadi tidak ada pasangan baru setelah titik pertemuan.
+- Contoh: 24 → 1×24, 2×12, 3×8, 4×6; setelah 4×6, pasangan bertemu. Faktor: 1,2,3,4,6,8,12,24.
+- Batas penting: prinsip berhenti ini benar secara matematis, tetapi notasi akar kuadrat dan pembuktian formal mungkin melampaui kesiapan siswa. Untuk kelas 4, ajarkan secara visual “pasangan mulai berulang/berbalik” hanya jika reviewer menyetujui pendekatan; jangan meminta siswa menghitung akar.
+- Status: CANDIDATE — perlu uji keterpahaman, waktu, rentang bilangan, dan persetujuan guru. Jika pendekatan pasangan bertemu belum sesuai perkembangan, gunakan tabel pasangan perkalian biasa tanpa mengklaim shortcut.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M04-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M04-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M04-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+**Kandidat B: pola aditif dengan selisih tetap.** Cari selisih dua suku berurutan; uji selisih yang sama pada pasangan berikutnya. Ini bukan shortcut baru, melainkan strategi inspeksi yang efisien. Jangan gunakan jika selisih berubah atau pola bukan aditif.
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+## 4. Contoh soal draft dan validator
+| ID | Soal | Kunci dan alasan | Validator |
+|---|---|---|---|
+| G04-M04-Q01 | Apakah 6 faktor dari 30? | Ya; 30÷6=5 tanpa sisa. | 6×5=30 |
+| G04-M04-Q02 | Tuliskan semua faktor positif 18. | 1,2,3,6,9,18. | Pasangan 1×18, 2×9, 3×6 |
+| G04-M04-Q03 | Tulis lima kelipatan positif pertama dari 7. | 7,14,21,28,35. | Kelipatan 7×1 sampai 7×5 |
+| G04-M04-Q04 | Lengkapi 4, 9, 14, __, __. | 19,24. | Selisih +5 konsisten |
+| G04-M04-Q05 | Lengkapi 31, 27, 23, __. | 19. | Selisih −4 |
+| G04-M04-Q06 | 38 + □ = 60. | 22. | 38+22=60 |
+| G04-M04-Q07 | Sebuah pola ubin: baris 1 ada 4 ubin, baris 2 ada 7, baris 3 ada 10. Berapa ubin baris 5 jika pola tetap? | 16. | Bertambah 3 setiap baris; 13 lalu 16 |
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M04-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
+Semua soal adalah rancangan CADAS, bukan kutipan buku. Bank ini harus diperluas setelah audit sumber; jangan menganggap tujuh item sebagai paket asesmen final.
 
-Jangan mendiagnosis dari satu jawaban salah.
+## 5. Miskonsepsi, hint, feedback
+| ID | Respons salah | Hint | Feedback |
+|---|---|---|---|
+| E01 | Menyebut 8 sebagai faktor 12 | Periksa 12÷8 atau pasangan perkalian | 8×1=8 dan 8×2=16; tidak ada hasil 12, jadi 8 bukan faktor 12. |
+| E02 | Menyamakan faktor 4 dengan kelipatan 4 | Tanyakan “bilangan yang membagi 4?” vs “hasil 4 dikali bilangan asli?” | Faktor adalah pembagi tepat; kelipatan adalah hasil perkalian berulang. |
+| E03 | Meneruskan pola 2,5,8 menjadi 12 | Bandingkan selisih dua pasang pertama dan uji suku berikut | Selisih tetap +3, sehingga suku berikut 11, bukan 12. |
+| E04 | Menulis □=27 pada 27+□=40 | Ubah menjadi pertanyaan “27 ditambah berapa?” | Kotak harus membuat kalimat benar; uji kembali ke persamaan awal. |
 
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+Diagnosis harus berdasarkan pola dari beberapa soal, bukan satu respons.
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
+## 6. Peta sesi dan bukti
+| Sesi | Fokus | Latihan | Bukti penguasaan |
+|---|---|---|---|
+| H01 — Peta Pasangan | Faktor melalui susunan/perkalian | Susun array dan temukan pasangan faktor | Menjelaskan mengapa suatu bilangan faktor/bukan faktor |
+| H02 — Jalur Kelipatan | Kelipatan dan pola berulang | Lompatan garis bilangan, pola objek | Menulis aturan kelipatan dan membedakannya dari faktor |
+| H03 — Kode yang Hilang | Pola aditif dan kotak kosong | Prediksi suku, lengkapi persamaan, verifikasi | Menyatakan aturan dan memeriksa jawaban |
+| Klinik guru | Transfer campuran | Masalah baru tanpa petunjuk jenis | Siswa memilih strategi dan memberi alasan |
 
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+Alokasi 3 online + 1 manual adalah baseline mapping kalender CADAS; beban aktual wajib diuji.
+
+## 7. Review
+Mapping: tersedia dan mengendalikan cakupan. Contoh/soal: draft. Kandidat metode: belum approved. Perlu validasi khusus bahwa strategi pasangan faktor sesuai perkembangan kelas 4. Tidak ada klaim mastery atau academic approval.

@@ -1,63 +1,47 @@
 # THEMATIC CONCEPT — G04-M04
 
-## 1. Tema dan identitas
-- Judul akademik: Faktor, kelipatan, pola bilangan
-- Tema/judul pemikat usulan: **Misi Faktor, kelipatan, pola bilangan** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu faktor dan kelipatan sederhana; pola gambar/objek dan pola bilangan membesar/mengecil berbasis tambah-kurang; nilai yang belum diketahui dalam kalimat matematika.
+## 1. Identitas tema
+- **Judul akademik:** Faktor, kelipatan, pola bilangan.
+- **Judul siswa:** **Kota Numeria: Festival Pola dan Mesin Kelipatan**.
+- **Premis:** Festival kota akan dibuka, tetapi lampu panggung, kios, dan jalur pengunjung harus disusun dengan pola yang konsisten. Siswa menjadi *Pattern Engineer* yang menemukan susunan berulang, memeriksa faktor dan kelipatan, serta memperbaiki kode pola yang hilang.
+- **Janji belajar:** “Temukan aturan di balik susunan, buktikan dengan pasangan dan lompatan, lalu pecahkan bagian yang hilang.”
+- **Pembeda:** bab ini tentang struktur pengelompokan dan keteraturan; bukan menghitung stok (M02) atau membagi paket (M03).
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Dunia, karakter, progres
+Pemandu: Bima, teknisi festival. Tantangan: lampu harus menyala pada interval yang tepat; kursi harus dapat disusun menjadi baris sama panjang; pola ubin harus berlanjut konsisten. Lencana: Detektif Faktor, Penjelajah Kelipatan, Pembaca Pola, Pemecah Kode Kosong. Reward visual tidak menggantikan bukti akademik.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Arsitektur sesi dan media
+Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS, bukan keputusan final kalender. Satu video utama 4–5 menit cukup untuk memperkenalkan hubungan faktor-kelipatan melalui array; animasi pola dan kotak kosong dapat dijelaskan sebagai micro-demonstration di HTML. Tambahkan video kedua hanya bila uji pemahaman menunjukkan satu video tidak cukup.
+- H01: Peta Pasangan — faktor.
+- H02: Jadwal Lampu — kelipatan dan pola berulang.
+- H03: Kode Festival — pola aditif dan nilai hilang.
+- Klinik: transfer lintas representasi.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 4. Video utama
+**“Mengapa Lampu Festival Menyala Bersamaan?”**
+1. Hook: dua lampu berkedip tiap 3 dan 4 langkah; kapan keduanya menyala pada langkah yang sama? (Gunakan ini sebagai pengantar pola kelipatan, jangan memperluas ke KPK formal).
+2. Demonstrasi array 12 kursi: susun baris dan kolom untuk menemukan pasangan faktor.
+3. Bedakan faktor (membentuk 12) dengan kelipatan (3,6,9,…).
+4. Checkpoint HTML: klasifikasikan contoh baru dan jelaskan alasan.
+5. Transisi: siswa membuat pola sendiri dan menemukan nilai yang hilang.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+## 5. Mekanik latihan
+- **Meja Susun Kursi:** buat array; sistem menerima orientasi baris/kolom yang ekuivalen.
+- **Panel Jadwal Lampu:** lompatan sama pada garis bilangan; siswa memilih angka yang termasuk kelipatan.
+- **Jalur Ubin:** hitung pertambahan unit pada pola visual; lanjutkan dua tahap.
+- **Ruang Kode Kosong:** isi kotak dalam kalimat matematika lalu verifikasi substitusi.
+Hint bertahap mengarahkan siswa memeriksa pasangan, selisih, atau hubungan; tidak langsung memberi hasil.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
+## 6. Visual dan bahasa
+Festival malam yang cerah, bukan layar gelap. Visual lampu, ubin, kursi, dan garis bilangan harus menunjukkan jumlah secara akurat. Beri label angka/teks; jangan mengandalkan warna. Instruksi pendek: “Temukan pasangan”, “Uji jarak lompatan”, “Buktikan aturanmu”. Hindari timer pada pengenalan awal.
 
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 7. Peta pengalaman
+| Sesi | Hook dan tujuan | Demonstrasi | Checkpoint/evidence |
+|---|---|---|---|
+| H01 | “Bisakah 12 kursi dibagi menjadi baris sama panjang?” | Array dan pasangan perkalian | Daftar faktor dengan alasan |
+| H02 | “Lampu mana yang menyala tiap 4 langkah?” | Kelipatan dan lompatan | Klasifikasi faktor vs kelipatan |
+| H03 | “Pola ubin kehilangan dua bagian.” | Selisih tetap dan kotak kosong | Aturan + verifikasi suku berikut |
+| Klinik | “Rancang pola baru untuk festival.” | Transfer ke objek/konteks lain | Penjelasan tertulis/lisan |
 
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 8. Gate
+Tema PROPOSED. Finalisasi setelah review akademik, uji metode pasangan faktor, uji beban sesi, dan validasi seluruh item terhadap raw materials.
