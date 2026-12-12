@@ -48,3 +48,13 @@ Studio cerah, ilustrasi makanan generik tanpa merek. Setiap potongan diberi gari
 
 ## 8. Gate
 Tema PROPOSED. Validasi batas desimal/persen, contoh penyebut sama/berbeda, aksesibilitas visual, dan beban materi sebelum produksi.
+
+
+## 9. Revisi choreography video → HTML
+
+- **Adegan 1 — Potongan adil:** tampilkan strip yang dibagi empat dengan ukuran sama. Prompt: “Apa yang membuat ini benar-benar perempat?” Langsung tunjukkan 3 bagian terpilih dari 4. Tampilkan non-contoh dengan potongan tidak sama besar dan jelaskan mengapa bukan 3/4. HTML memberi strip baru dengan 5/6.
+- **Adegan 2 — Banding unit sama:** tampilkan 5/8 dan 3/8 pada keseluruhan identik. Prompt: “Apakah ukuran satu bagiannya sama?” Demonstrasikan 5 unit 1/8 vs 3 unit 1/8. HTML memberi 4/7 vs 2/7.
+- **Adegan 3 — Nilai sama:** lipat strip 1/2 menjadi 2/4 lalu 4/8. Jelaskan bahwa panjang arsiran tidak berubah. Tunjukkan kesalahan menambah angka yang sama. HTML memberi 1/3=__/6.
+- **Adegan 4 — Seratus kotak:** arsir 25 dari 100; langsung tunjukkan 25/100=0,25=25%. HTML memberi 50 dari 100.
+
+Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong panjang. Checkpoint HTML harus meminta siswa memilih representasi, memberi alasan singkat, dan menerima hint bertahap. Jawaban/kunci guru tetap privat.
