@@ -9,7 +9,7 @@ const expected = {
 };
 const failures = [];
 const summary = [];
-const parseRows = (content, chapter) => {
+const parseRows = (content) => {
   const marker = "## Canonical session map — authoritative 48-session allocation";
   const start = content.indexOf(marker);
   if (start < 0) return null;
@@ -29,8 +29,8 @@ for (const [chapter, count] of Object.entries(expected)) {
     failures.push(`${chapter}: missing raw-materials.md or thematic-concept.md`);
     continue;
   }
-  const raw = parseRows(fs.readFileSync(rawPath, "utf8"), chapter);
-  const theme = parseRows(fs.readFileSync(themePath, "utf8"), chapter);
+  const raw = parseRows(fs.readFileSync(rawPath, "utf8"));
+  const theme = parseRows(fs.readFileSync(themePath, "utf8"));
   if (!raw || !theme) {
     failures.push(`${chapter}: canonical session map missing from raw/theme`);
     continue;
