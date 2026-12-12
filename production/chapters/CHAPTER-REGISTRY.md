@@ -1,7 +1,7 @@
 # CADAS Chapter Registry
 
 **Sumber inventaris:** `saintmi/cadas-cara-cerdas` pada commit `cfd5aedd94476c491748a7e391342fe54757540e`.  
-**Status:** seluruh baris chapter/domain mapping telah diberi dossier tiga dokumen. Dossier dibuat dari mapping; status ini tidak berarti materi rinci, shortcut, video, HTML atau approval sudah selesai.
+**Status:** dossier dasar tersedia; semua raw materials dan thematic concepts masuk antrean revisi menyeluruh mengikuti standar umum baru. Keberadaan dossier tidak berarti materi rinci, shortcut, video, HTML atau approval sudah selesai.
 
 ## Cakupan inventaris
 
@@ -11,6 +11,8 @@
 | Matematika TKA | T6M, T9M | 16 |
 | Bahasa Indonesia TKA | T6BI, T9BI | 8 |
 | **Total** | | **78** |
+
+> **Audit inventaris:** registry mencantumkan 78 chapter. Audit tree repository pada 12 Desember 2026 menemukan 79 folder chapter berkode dengan dokumen references/raw-materials/thematic-concept. Selisih satu folder harus direkonsiliasi sebelum audit dinyatakan lengkap; jangan menghapus atau mengabaikan entri tanpa penelusuran.
 
 ## Daftar dossier
 
@@ -92,6 +94,13 @@
 - [T9BI-02 — Pemahaman inferensial](./bahasa-indonesia/tka-smp/t9bi-02/README.md) — Bahasa Indonesia, TKA, TKA SMP Kelas 9
 - [T9BI-03 — Evaluasi dan apresiasi](./bahasa-indonesia/tka-smp/t9bi-03/README.md) — Bahasa Indonesia, TKA, TKA SMP Kelas 9
 - [T9BI-04 — Integrasi teks jamak](./bahasa-indonesia/tka-smp/t9bi-04/README.md) — Bahasa Indonesia, TKA, TKA SMP Kelas 9
+
+## Status revisi standar 2026-12-12
+
+- [Raw Materials Generation Standard](../../docs/RAW-MATERIALS-GENERATION-STANDARD.md)
+- [Thematic Concept Generation Standard](../../docs/THEMATIC-CONCEPT-GENERATION-STANDARD.md)
+- [G04 Revision & Audit Plan](../../docs/G04-REVISION-AND-AUDIT-PLAN.md)
+- Template `raw-materials.md` dan `thematic-concept.md` telah diperluas. Seluruh dossier bab lama belum otomatis diperbarui; status masing-masing tetap NEEDS_SOURCE_AUDIT / NEEDS_REVISION sampai konten diperiksa dan direvisi.
 
 ## Catatan konsolidasi
 - G07-M04 sudah memiliki dossier pilot yang lebih rinci dan dipertahankan; bukan dibuat ulang.
