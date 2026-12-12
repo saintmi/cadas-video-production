@@ -266,7 +266,7 @@ Dokumen konsolidasi berstatus working draft. Owner dapat memberi komentar per do
 ## 9. Pelaksanaan lintas repository — 12 Desember 2026
 
 ### Pemusatan dokumen aplikasi dan Voice Studio
-- 79/79 file di `cadas-cara-cerdas/docs/` (71 Markdown/teks + 8 JSON/HTML/SRT/PNG) disalin ke `docs/legacy-source/cadas-cara-cerdas/` dengan blob SHA yang sama.
+- 79/79 file di `cadas-cara-cerdas/docs/` (71 Markdown/teks + 8 JSON/HTML/SRT/PNG) dipertahankan byte-for-byte di repository pusat; 46 file berada di `docs/legacy-source/`, 22 file G04 Bab 1 di arsip dossier G04-M01, dan 11 file G07-M04 di arsip dossier G07-M04.
 - 7/7 dokumen teknis di `cadas-voice-studio/docs/` disalin ke `docs/integration/voice-studio/`.
 - Kedua repo sumber sekarang hanya menyisakan `docs/README.md` sebagai pointer. File duplikat dipensiunkan setelah verifikasi salinan pusat.
 - Backup Git awal ketiga repo tetap menjadi titik pemulihan sebelum restrukturisasi.
@@ -321,3 +321,8 @@ Seven source documents are now consolidated into three active contracts: service
 - Voice Studio documentation-retirement commit passed in [48987121198](https://github.com/saintmi/cadas-voice-studio/actions/runs/48987121198).
 - G04 path relocation and backtests passed in central [48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
 - Newer central docs-only runs were queued; those do not invalidate the successful code/path backtest but remain to be observed.
+
+### Chapter-local legacy reconciliation
+- 22 file legacy Bab 1 telah dipindahkan ke `production/chapters/mathematics/sd/g04-m01/archive/legacy-source/`. [Reconciliation report](../chapters/mathematics/sd/g04-m01/qa/LEGACY-BAB1-RECONCILIATION.md) menjelaskan scope lama A–I yang kini dipecah M01–M04; file lama tidak dipromosikan sebagai sumber M01.
+- 11 file legacy G07-M04 telah dipindahkan ke `production/chapters/mathematics/smp/g07-m04/archive/legacy-source/`. [Reconciliation report](../chapters/mathematics/smp/g07-m04/qa/LEGACY-G07-M04-RECONCILIATION.md) menjelaskan bahwa naskah, subtitle, manifest, dan quality gate lama tetap draft/historical; current QA Canva masih REVIEW.
+- 79/79 app source files tetap cocok pada blob SHA asli setelah pemindahan chapter-local; 7/7 Voice Studio source docs juga cocok.
