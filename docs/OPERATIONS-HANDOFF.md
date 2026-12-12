@@ -39,7 +39,7 @@ Vercel project dashboards:
    Verify Fase B curriculum wording and the exact mapping boundaries for number, operations, algebra/patterns, measurement, geometry, and data; check that G04-M01–M09 do not import Fase C competencies. Pay particular attention to the M04 factor/multiple/pattern scope, M05 fraction/decimal/percent interpretation, M06 mass/weight terminology, M07 geometry vocabulary/solid-shape list, and M08 chart scope.
 
 3. **CADAS internal curriculum mapping (pinned source revision)**  
-   [MATERIAL-MAPPING-KELAS-4.md at commit cfd5aedd94476c491748a7e391342fe54757540e](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%204/MATERIAL-MAPPING-KELAS-4.md)  
+   [MATERIAL-MAPPING-KELAS-4.md at commit cfd5aedd94476c491748a7e391342fe54757540e](https://github.com/saintmi/cadas-video-production/blob/main/production/curriculum/mathematics/regular/sd/grade-4-mapping.md)  
    Verify that this is the intended approved CADAS mapping and that its version is still authoritative for this production cycle.
 
 ### Owner verification record to complete
@@ -94,9 +94,9 @@ Always verify the exact commit SHA, all five CI jobs, and the matching Vercel pr
 ## Comprehensive academic and thematic source revision — 2026-12-12
 
 The owner requested a full revision of all existing chapter `raw-materials.md` and `thematic-concept.md` dossiers, with special depth for G04-M01–M09. The governing standards are:
-- [Raw Materials Generation Standard](RAW-MATERIALS-GENERATION-STANDARD.md)
-- [Thematic Concept Generation Standard](THEMATIC-CONCEPT-GENERATION-STANDARD.md)
-- [G04 Revision & Audit Plan](G04-REVISION-AND-AUDIT-PLAN.md)
+- [Raw Materials Generation Standard](../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [Thematic Concept Generation Standard](../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [G04 Revision & Audit Plan](../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md)
 
 Both canonical templates under `production/chapters/_template/` were expanded. This is a framework update only; existing chapter dossiers are not automatically complete or approved. All existing raw/thematic dossiers must be audited and revised with source evidence. The previous G04 owner approval authorizes production drafts only and does not replace new academic approval after this revision.
 
