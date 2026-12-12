@@ -11,7 +11,7 @@ CADAS Video Production is the single workspace for CADAS academic materials, lea
 - **Canva:** visual authoring. Approved exports/snapshots used in production are tracked here.
 - **ChatGPT:** operator interface, not the authoritative store of production state.
 
-CADAS Voice Studio is being consolidated into this repository. The legacy voice-studio repository remains a rollback source until its code, tests, environment contract, deployment and end-to-end integration have all been migrated and verified. Do not treat it as a second documentation authority.
+CADAS Voice Studio code remains a separate service repository. Its documentation has been centralized under `docs/integration/voice-studio/` here; the Voice Studio repository retains only a pointer README. This documentation consolidation does not claim that the service code, deployment, environment, or end-to-end runtime have been migrated.
 
 ## Non-negotiable quality principle
 
