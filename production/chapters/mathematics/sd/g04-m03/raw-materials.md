@@ -54,7 +54,7 @@ Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan s
 | G04-M03-D02 | 28 benda dibagi rata kepada 4 anak. Berapa tiap anak? | 7 | Dasar |
 | G04-M03-M01 | Buat dua array berbeda yang menunjukkan 24. | 3×8 dan 4×6 | Menengah |
 | G04-M03-M02 | 26 benda dimasukkan ke kantong berisi 6. Berapa kantong penuh dan sisa? | 4 kantong penuh, sisa 2 | Menengah |
-| G04-M03-T01 | Panitia menyiapkan 7 meja dengan 6 kursi per meja. Ada 45 peserta. Berapa peserta yang tidak mendapat kursi? Jelaskan. | 3 peserta tidak mendapat kursi. Kapasitas = 7×6=42; kekurangan = 45−42=3. | Transfer |
+| G04-M03-T01 | Panitia menyiapkan 7 meja dengan 6 kursi per meja. Ada 45 peserta. Berapa peserta yang tidak mendapat kursi? Jelaskan. | 3 peserta tidak mendapat kursi. Kapasitas = 7×6=42; kekurangan = 45−42=3. | Transfer |\n| G04-M03-T02 | Bus mini memuat paling banyak 6 siswa. Ada 45 siswa. Berapa bus penuh dan berapa siswa yang menunggu bus berikutnya? | 7 bus penuh dan 3 siswa menunggu; 45=7×6+3. | Transfer |
 
 Item draft bukan kutipan buku; validasi independen diperlukan. Simpan kunci di area privat.
 
