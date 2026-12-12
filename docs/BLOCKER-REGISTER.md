@@ -1,5 +1,8 @@
 # CADAS Video — Blocker Register and Release Audit
 
+> **Status note (12 Dec 2026):** This register contains dated implementation snapshots and historical CI baselines. Do not treat the run numbers or blocker states below as current without checking the latest workflow/deployment evidence. The active documentation and release rules are in [Production and Release Governance](operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md), [Production Workflow](../production/standards/PRODUCTION-WORKFLOW.md), and [Operations Handoff](OPERATIONS-HANDOFF.md). G04 program-level records now live in [g04-shared](../production/chapters/mathematics/sd/g04-shared/README.md). The original G04 revision-plan reference has been superseded by the [Integrated G04 Audit](../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md).
+
+
 **Last reviewed:** 2026-12-12  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
@@ -97,9 +100,9 @@ New implementation work adds a permanent chapter folder convention under `produc
 ## Academic and thematic dossier revision — 2026-12-12
 
 New governing standards and expanded chapter templates have been committed:
-- `docs/RAW-MATERIALS-GENERATION-STANDARD.md`
-- `docs/THEMATIC-CONCEPT-GENERATION-STANDARD.md`
-- `docs/G04-REVISION-AND-AUDIT-PLAN.md`
+- `production/standards/ACADEMIC-CONTENT-STANDARD.md`
+- `production/standards/ACADEMIC-CONTENT-STANDARD.md`
+- `production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md`
 
 **Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. The chapter registry reports 78 dossier codes, while recursive tree inventory returned 79 chapter directories; reconcile the discrepancy before declaring complete coverage.
 
