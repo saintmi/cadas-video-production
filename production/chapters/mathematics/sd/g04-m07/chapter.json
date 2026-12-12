@@ -18,7 +18,7 @@
     "mappingStatement": "Ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara; pengenalan bangun ruang.",
     "prerequisites": "Klasifikasi berdasarkan sifat, bukan orientasi gambar."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -33,5 +33,15 @@
     "required": true,
     "status": "NO_VALID_SHORTCUT",
     "approvalRequired": true
+  },
+  "ownerReview": {
+    "status": "APPROVED_FOR_PRODUCTION",
+    "reviewedDocuments": [
+      "raw-materials.md",
+      "thematic-concept.md"
+    ],
+    "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
+    "decisionDate": "2026-12-12",
+    "reviewerRole": "teacher_and_application_owner"
   }
 }
