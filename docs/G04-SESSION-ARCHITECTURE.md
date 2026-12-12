@@ -73,7 +73,7 @@ Every cycle also has one manual session ID: `<chapter>-C<n>-MANUAL`. Manual sess
 ### G04-M07 — one cycle (4 sessions)
 - C1-O1 Explain: classify triangles, quadrilaterals and polygons by properties, not orientation.
 - C1-O2 Guided Practice: compose/decompose shapes in more than one valid way.
-- C1-O3 Apply & Reason: recognize introductory solids from objects/models and explain visible properties.
+- C1-O3 Apply & Reason: retrieve familiar Fase A solid-object recognition by matching real objects to familiar models; no new formal 3D properties.
 - C1-MANUAL: check classification, alternate constructions and source-approved solid vocabulary.
 
 ### G04-M08 — one cycle (4 sessions)
