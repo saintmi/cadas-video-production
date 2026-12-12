@@ -46,3 +46,12 @@ Siswa menjelaskan sifat yang dipakai untuk mengklasifikasikan bentuk, membanding
 
 ## 8. Gate
 Validasi istilah dan daftar bangun ruang terhadap sumber kelas 4; uji bahwa variasi orientasi tidak mengubah label; pastikan alternatif susunan benar diterima. Tema PROPOSED.
+
+
+## 9. Video-to-HTML guided practice
+
+**Video 1 — Bentuk Tidak Berubah Saat Diputar:** tampilkan bentuk yang sama dalam dua orientasi. Beri prompt singkat, lalu langsung tunjukkan pemeriksaan sisi/titik sudut. Bongkar miskonsepsi bahwa segitiga miring adalah bentuk berbeda. HTML meminta siswa mengklasifikasikan segiempat yang bukan persegi.
+
+**Video 2 — Arsitek Potongan dan Galeri 3D:** demonstrasikan dua susunan valid dari komponen yang sama, lalu bandingkan benda nyata dengan model ruang. Tunjukkan mengapa kotak sepatu lebih sesuai dengan balok daripada kubus. HTML meminta dua susunan lain dan klasifikasi kotak sepatu.
+
+Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah demonstrasi; HTML meminta transfer baru, hint bertahap, serta penjelasan. Jangan buka kunci guru pada tampilan siswa.
