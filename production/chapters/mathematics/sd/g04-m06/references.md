@@ -59,6 +59,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk: textbook Chapter 4, pp. 103–138 for area/volume. Length/mass relations are mapped to the 2025 Fase B guide. Confirm use of “massa/berat” and the exact scope of standard/non-standard area/volume units before academic lock. Keep area and volume as distinct quantities; no unsupported formal formulas.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Konversi cm–m dan g–kg, estimasi, luas berbasis ubin persegi, dan volume berbasis kubus satuan dibedakan; fixture konversi dan model lapisan konsisten. EXTERNAL REVIEW REQUIRED: konfirmasi istilah massa/berat dan lingkup unit terhadap CP/sumber; tugas ukur nyata memerlukan toleransi yang ditetapkan guru sebelum pelaksanaan.
 
-Instructional rule: one cycle. Use actual measured objects and recorded units; estimates need a teacher-defined tolerance before assessment. Video plan consists of session-specific demonstrations, not a generic one-video proposal.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
