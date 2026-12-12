@@ -36,3 +36,22 @@ Status protokol: **PROPOSED — belum disahkan owner dan belum ada hasil pilot**
 6. Hasil pilot bukan approval otomatis. Status `APPROVED` hanya dapat diberikan setelah reviewer/owner meninjau bukti dan mencatat keputusan.
 
 Jangan mengadakan pilot sebelum protokol ini disetujui owner. Untuk setiap dossier, rujuk protokol ini dari bagian Cara Cepat di `raw-materials.md`.
+
+
+## Numeria World Bible — continuity draft
+
+Seluruh bab G04 berlangsung di Kota Numeria. Pemandu bukan karakter yang muncul tanpa hubungan: mereka adalah warga dan pekerja kota yang memiliki tugas berbeda, lalu bergabung dalam kepanitiaan festival pada G04-M09.
+
+| Bab | Pemandu/peran | Hubungan dalam dunia Numeria |
+|---|---|---|
+| G04-M01 | Nara — penjaga arsip | Menjaga data kode dan arsip pengiriman kota. |
+| G04-M02 | Petugas gudang dan kurir | Mengelola persediaan dan distribusi; berkoordinasi dengan arsip Nara. |
+| G04-M03 | Perancang/pengelola pabrik | Menyusun paket dan membagi pesanan untuk gudang kota. |
+| G04-M04 | Bima — pengelola festival/pola jadwal | Mengatur jadwal lampu, susunan kursi, dan pola dekorasi festival. |
+| G04-M05 | Lila — penjaga Studio Rasa | Menyiapkan resep dan konsumsi untuk kegiatan kota. |
+| G04-M06 | Raka — ketua ekspedisi | Mengukur jalur, logistik, dan ruang penyimpanan. |
+| G04-M07 | Timo — arsitek kota | Merancang bentuk taman, papan petunjuk, dan miniatur gedung. |
+| G04-M08 | Sita — reporter muda | Memeriksa laporan dan menyampaikan data yang didukung bukti. |
+| G04-M09 | Tim festival Numeria | Mengumpulkan para pemandu/warga sebelumnya dalam satu misi lintas kompetensi. |
+
+Kontinuitas ini adalah usulan naratif, bukan fakta akademik. Nama/peran yang belum tercantum eksplisit pada thematic concept harus dikonfirmasi saat finalisasi cerita; jangan menambah dialog atau latar yang mengubah cakupan matematika. Visual, nama, dan karakter dapat berkembang, tetapi istilah, angka, dan tujuan belajar tetap tunduk pada raw materials.
