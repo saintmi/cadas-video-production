@@ -53,11 +53,11 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
-## 3. Strategi efisien standar (analisis Cara Cepat CADAS) — status kandidat
+## 3. Strategi standar — perbandingan nilai tempat (bukan shortcut)
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 
-### Kandidat teknik: Bandingkan dari nilai tempat terbesar
+### Prosedur standar: bandingkan dari nilai tempat terbesar
 - **Tipe soal:** membandingkan dua bilangan cacah empat angka dan mengurutkan beberapa bilangan.
 - **Langkah umum:** membandingkan seluruh digit dari kiri ke kanan sampai ditemukan perbedaan.
 - **Teknik ringkas:** mulai dari ribuan; berhenti pada posisi pertama yang berbeda; tidak perlu memeriksa posisi di kanan untuk menentukan bilangan lebih besar.
@@ -66,16 +66,16 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 - **Non-contoh:** 7.406 dan 7.409 memiliki ribuan, ratusan, dan puluhan sama; harus memeriksa satuan.
 - **Batas:** hanya teknik membandingkan/mengurutkan, bukan teknik membaca atau mengurai bilangan. Tidak boleh dipakai untuk menyimpulkan besar bilangan dari digit paling kanan.
 - **Efisiensi:** mengurangi pemeriksaan digit setelah posisi pertama yang berbeda; manfaat waktu perlu diuji pada item setara.
-- **Status:** CANDIDATE — belum tervalidasi pada pilot siswa dan belum disetujui reviewer. Bukan klaim metode resmi atau shortcut yang sudah APPROVED.
+- **Status:** STANDARD_ROUTINE — prosedur perbandingan nilai tempat yang sah secara matematis, bukan shortcut terpisah. Tidak ada Cara Cepat CADAS khusus yang disetujui untuk kompetensi ini.
 
 ### Matriks validasi
 | Uji | Bukti/variasi | Status |
 |---|---|---|
-| Bukti matematis | Argumen nilai tempat di atas | DRAFT |
+| Bukti matematis | Argumen nilai tempat di atas | VALID_DESIGN |
 | Nol internal/akhir | 7.003 vs 7.030; 5.600 vs 5.060 | NEEDS_TEST |
 | Digit awal sama | 4.582 vs 4.528; 6.849 vs 6.894 | NEEDS_TEST |
 | Banyak bilangan | Urutkan 4–6 bilangan dengan awalan sama | NEEDS_TEST |
-| Efisiensi | Bandingkan jumlah digit yang diperiksa vs prosedur penuh | NEEDS_TEST |
+| Akurasi batas | Nol internal/akhir, awalan sama, dan digit pertama berbeda | NEEDS_TEST |
 | Miskonsepsi | Membandingkan digit kanan lebih dahulu | NEEDS_TEST |
 | Persetujuan | Reviewer/owner dan tanggal | PENDING |
 
