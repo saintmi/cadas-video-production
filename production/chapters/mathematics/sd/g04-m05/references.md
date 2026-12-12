@@ -59,6 +59,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk: textbook Chapter 2, pp. 55–84. The mapping phrase “pecahan pembilang satu dan penyebut sama” remains an interpretation requiring academic confirmation. Keep unlike-denominator comparison algorithms and general percentage procedures outside student instruction. The 2/3 vs 3/5 counterexample is teacher-only.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS setelah koreksi rubrik Q06. Level 0/1/2 kini mutually exclusive dan hanya satu level tertinggi diberikan. Pecahan senilai, penyebut sama, model keseluruhan sama, serta representasi konkret desimal/persen konsisten. EXTERNAL REVIEW REQUIRED: validasi kedalaman materi desimal/persen dan kebijakan rubrik; jangan memperluas ke operasi pecahan beda penyebut.
 
-Instructional rule: two cycles. Models must show equal wholes and equal parts; only same-denominator comparisons use numerator count. Decimal/percent links remain examples supported by 10×10 grids. Confirm every O1/O2/O3/manual session and exact HTML transfer in the delivery map.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
