@@ -99,3 +99,7 @@ Dokumen lintas bab kini berada di [G04 shared program records](../chapters/mathe
 - [ ] Owner manual audit and final acceptance.
 
 **Kesimpulan:** satu rumah dokumentasi telah diterapkan, sumber duplikat di repo aplikasi/Voice Studio telah dipensiunkan, dan sumber lama dipertahankan di arsip terpusat/chapter-local. Tahap struktur dan kompatibilitas kode yang diuji sudah lulus. Persetujuan akademik, policy eksternal, integrasi audio durable, dan keputusan owner tetap terbuka secara eksplisit.
+
+## 8. Link integrity check
+
+Targeted relative-link checks passed for the repository root README, production README, technical documentation indexes, operations handoff/blocker register, Voice Studio active contracts/index, G04 shared/M01 records, G07-M04 QA records, legacy archive indexes, and migration/audit documents. No broken local links were found in those checked files. This is a targeted check, not a claim that every archived historical document has working links.
