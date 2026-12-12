@@ -49,7 +49,7 @@ CADAS Voice Studio tetap merupakan layanan kode terpisah. Seluruh dokumentasi ar
 
 ## 6. Status restrukturisasi
 
-Dokumen ini menetapkan struktur target dan aturan penempatan. Pemindahan/penggabungan file lama harus dilakukan setelah seluruh referensi silang, generator, workflow CI, dan deployment path diperiksa. Jangan menghapus atau memindahkan file hanya berdasarkan nama.
+Restrukturisasi tahap pertama sudah diterapkan: dokumentasi aplikasi dan Voice Studio dipusatkan, repository sumber menyisakan pointer, pemetaan kurikulum disusun per program/jenjang, dan dokumen lintas bab G04 dipindahkan ke shared dossier. Rekonsiliasi isi unik dan pemeriksaan CI lanjutan dicatat pada [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) dan [File-Level Inventory](migration/FILE-LEVEL-MIGRATION-INVENTORY.md). Jangan menghapus arsip sumber hanya berdasarkan nama.
 
 
 ## 7. Migration control
