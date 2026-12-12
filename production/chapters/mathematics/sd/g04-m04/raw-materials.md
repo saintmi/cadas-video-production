@@ -93,3 +93,17 @@ Mapping: tersedia dan mengendalikan cakupan. Contoh/soal: draft. Kandidat metode
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Kontrak demonstrasi video dan latihan HTML (revisi)
+
+Setiap teknik utama harus memakai urutan yang sama, tanpa jeda kosong panjang:
+
+| Cluster topik | Soal video dan demonstrasi | Kesalahan yang dibongkar | Variasi baru di HTML | Hint dan feedback |
+|---|---|---|---|---|
+| Faktor | “Apakah 6 faktor dari 30?” Tampilkan 30 benda; bentuk 6 kelompok berisi 5; tulis 6×5=30 dan 30÷6=5. | Menganggap 8 faktor dari 30 tanpa memeriksa hasil bagi tepat. | HTML-M04-FAC-01: apakah 4 faktor dari 28? Jelaskan dengan pasangan perkalian. | Hint: cari bilangan yang jika dikalikan 4 menghasilkan 28. Feedback: 4×7=28, jadi ya. |
+| Kelipatan | “Lampu menyala setiap 4 langkah. Langkah apa saja?” Demonstrasikan lompatan 4, 8, 12, 16, 20 pada garis bilangan. | Menyamakan faktor 4 dengan kelipatan 4. | HTML-M04-MUL-01: lima kelipatan positif pertama dari 6. | Hint: mulai dari 6 dan tambah 6 berulang. Feedback: 6,12,18,24,30. |
+| Pola aditif | “4, 9, 14, __.” Minta siswa pikir singkat, lalu tunjukkan selisih +5 dan uji pada suku berikutnya. | Menebak +4 atau hanya melihat satu pasangan. | HTML-M04-PAT-01: 7, 11, 15, __, __. | Hint: hitung selisih dua pasangan; feedback: +4 tetap, hasil 19,23. |
+| Nilai hilang | “38+□=60.” Tunjukkan pertanyaan 38 ditambah berapa; hitung selisih dan substitusi kembali. | Menganggap kotak selalu angka yang ditulis setelah tanda sama dengan. | HTML-M04-UNK-01: □−9=17. | Hint: nilai awal harus 9 lebih besar dari 17; feedback: 26−9=17. |
+
+**Cara Cepat CADAS:** pasangan faktor bertemu adalah kandidat strategi guru. Untuk siswa kelas 4, instruksi tidak boleh memakai akar kuadrat. Gunakan tabel pasangan perkalian yang terlihat dan hentikan saat pasangan mulai berbalik/berulang hanya setelah uji keterpahaman; jika tidak, gunakan daftar pasangan biasa dan catat NO_VALID_SHORTCUT untuk siswa.
