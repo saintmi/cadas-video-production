@@ -87,7 +87,7 @@ Item dan kunci ini dikembangkan sebagai draft, bukan kutipan buku; wajib dicek i
 ## 5. Miskonsepsi, hint, feedback
 | Error ID | Pola salah | Penyebab yang diuji | Hint | Feedback |
 |---|---|---|---|---|
-| E01 | 199+36=281 | Tidak mengompensasi | “Jika 199 dinaikkan menjadi 200, apa yang berubah?” | Tambahkan 1 untuk memudahkan, lalu kurangi kembali 1. |
+| E01 | 199+36=236 | Lupa mengoreksi setelah 199 dinaikkan menjadi 200 | “Jika 199 dinaikkan menjadi 200, apa yang berubah?” | 200+36=236, tetapi karena 199 dinaikkan 1, hasil harus dikurangi 1 menjadi 235. |
 | E02 | 503−198=303 | Mengurangi 200 tanpa koreksi | Bandingkan 198 dengan 200 | Mengurangi 200 terlalu banyak 2; tambahkan kembali 2. |
 | E03 | 402−178 gagal saat puluhan nol | Regrouping tidak dipahami | Gambar 4 ratusan dan 2 satuan; tukar bertahap | 1 ratusan menjadi 10 puluhan, lalu 1 puluhan menjadi 10 satuan. |
 | E04 | Memilih operasi hanya dari kata “lebih” | Membaca kata kunci, bukan relasi | Gambar kuantitas awal, perubahan, dan akhir | Tentukan hubungan kuantitas pada cerita sebelum memilih operasi. |
