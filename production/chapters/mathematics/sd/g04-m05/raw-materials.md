@@ -59,11 +59,10 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 Catatan Q06: item ini menguji pecahan senilai melalui dua model visual; jangan mengubahnya menjadi perbandingan algoritmik pecahan beda penyebut.
 
 ### Rubrik mini Q06 (penilaian alasan, 0–2)
-- 0: hanya menyebut benar/salah tanpa penjelasan yang relevan.
-- 1: menyatakan bahwa alasan pembilang saja tidak cukup, tetapi belum menjelaskan keseluruhan/penyebut yang berbeda.
-- 2: menjelaskan bahwa kedua pita memiliki keseluruhan sama panjang dan arsiran 2/4 serta 3/6 menempati panjang yang sama; menghubungkan keduanya dengan 1/2.
-- 1: menyatakan nilainya sama tetapi belum memberi bukti model.
-- 0: menyatakan berbeda tanpa alasan atau membandingkan pembilang saja.
+- **0 — Belum ada bukti:** jawaban hanya menyebut sama/berbeda tanpa alasan, atau menyatakan berbeda dengan membandingkan pembilang saja.
+- **1 — Alasan sebagian:** menyatakan kedua arsiran sama atau menghubungkan 2/4 dan 3/6, tetapi belum membuktikannya dengan keseluruhan dan model visual.
+- **2 — Bukti lengkap:** menjelaskan bahwa kedua pita memiliki keseluruhan sama panjang, setiap pita dibagi menjadi bagian sama besar, dan arsiran 2/4 serta 3/6 menempati panjang yang sama; menghubungkan keduanya dengan 1/2.
+Setiap respons dinilai pada satu level tertinggi yang seluruh deskriptornya terpenuhi; level tidak dijumlahkan.
 
 ## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
