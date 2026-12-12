@@ -26,7 +26,7 @@ Inputs: chapter references/raw materials/thematic concepts on main and pinned Cl
 ## Mathematical / representational checks
 
 - M04: 30÷6=5; 28÷4=7; first five positive multiples of 6 are 6,12,18,24,30; 7,11,15 continues 19,23; 26−9=17.
-- M05: 5/8>3/8; 1/3=2/6; 25/100=0.25=25%; 50/100=0.50=50%; 10/15>9/15 confirms 2/3>3/5 without comparing numerators directly.
+- M05: 5/8>3/8; 1/3=2/6; 25/100=0.25=25%; 50/100=0.50=50%; 2/3 vs 3/5 is only a teacher-only counterexample showing why numerator-only comparison is invalid; do not teach or assess an unlike-denominator algorithm in M05.
 - M06: 3m=300cm; 5m=500cm; 2kg300g=2300g; 1kg450g=1450g; two layers of six cubes =12 unit cubes.
 
 Arithmetic and representation checks establish internal consistency, not official source verification or student learning efficacy.
