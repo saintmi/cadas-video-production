@@ -47,7 +47,7 @@ Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 pa
 
 ## 3. Cara Cepat CADAS — status kandidat
 
-Contoh backtest aritmetika untuk strategi kompensasi (bukan penempatan sesi C1): **503−198 = 503−200+2 = 305**. Pemeriksaan: 305+198=503; estimasi 500−200≈300. Contoh ini membuktikan kesetaraan hitung pada kasus tersebut, bukan bahwa kompensasi lebih cepat atau lebih mudah bagi semua siswa; status strategi tetap CANDIDATE_NOT_APPROVED.
+Contoh backtest aritmetika untuk strategi kompensasi (bukan penempatan sesi C1): **503−198 = 305** (dengan kompensasi: 503−200+2 = 305). Pemeriksaan: 305+198=503; estimasi 500−200≈300. Contoh ini membuktikan kesetaraan hitung pada kasus tersebut, bukan bahwa kompensasi lebih cepat atau lebih mudah bagi semua siswa; status strategi tetap CANDIDATE_NOT_APPROVED.
 
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
