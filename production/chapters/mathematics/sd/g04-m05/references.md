@@ -59,6 +59,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS setelah koreksi rubrik Q06. Level 0/1/2 kini mutually exclusive dan hanya satu level tertinggi diberikan. Pecahan senilai, penyebut sama, model keseluruhan sama, serta representasi konkret desimal/persen konsisten. EXTERNAL REVIEW REQUIRED: validasi kedalaman materi desimal/persen dan kebijakan rubrik; jangan memperluas ke operasi pecahan beda penyebut.
+**Internal arithmetic/logic spot-check: PARTIAL PASS — 2026-12-12.** Contoh pecahan senilai, penyebut sama, dan representasi desimal/persen yang ditelusuri konsisten; audit seluruh item, model visual, dan kunci belum selesai. Kedalaman desimal/persen dan kebijakan rubrik memerlukan review sumber/guru. Academic approval dan pilot siswa masih PENDING.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
