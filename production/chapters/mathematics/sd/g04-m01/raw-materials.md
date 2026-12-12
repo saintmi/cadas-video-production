@@ -51,6 +51,8 @@ Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
 ### E. Estimasi dan kewajaran
 Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Strategi efisien standar (analisis Cara Cepat CADAS) — status kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -86,7 +88,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 | G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
 | G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
 | G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
-| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.860 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 50; ke 5.000 = 150. | Transfer |
+| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.860 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 40; ke 5.000 = 140. | Transfer |
 
 Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
@@ -126,3 +128,12 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 - Item/kunci/rubrik: DRAFT; kunci tetap privat.
 - Beban sesi: PROPOSED.
 - Academic approval: PENDING.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
