@@ -177,8 +177,8 @@ Use [FILE-LEVEL-MIGRATION-INVENTORY.md](FILE-LEVEL-MIGRATION-INVENTORY.md) to re
 - Newer central documentation-only commits triggered queued workflows; no claim is made that those queued runs have completed. The relevant source retirement and G04 code/path compatibility checks are green.
 
 ### Exact source integrity verification
-Compared the original source Git trees at the recorded backup commits against the central archive:
-- App docs: **79/79 exact Git blob SHA matches**, no mismatches.
+Compared the original source Git trees at the recorded backup commits against their final central destinations:
+- App docs: **79/79 exact Git blob SHA matches**, no mismatches (including the 33 files moved into chapter-local archives).
 - Voice Studio docs: **7/7 exact Git blob SHA matches**, no mismatches.
 
 This verifies byte-level Git object identity for every archived source file, including non-Markdown assets. It does not replace the separate content reconciliation/academic review.
@@ -188,3 +188,6 @@ Compared all 11 active mapping/calendar files against the archived source snapsh
 - 7/11 have exact Git blob SHA equality.
 - The remaining 4 (Regular SD Grades 4–6 and 2026/2027 calendar) are content-identical after removing the central migration-note footer; no substantive mapping/calendar text differs.
 - Thus **11/11 mapping/calendar contents are preserved**. This confirms copy fidelity, not academic approval of the mappings.
+
+### Chapter-local historical archives
+The old G04 Bab 1 package (22 files) and G07-M04 Aljabar package (11 files) have been moved out of the generic legacy archive into their own chapter dossier archive folders. This keeps all historical chapter assets next to the active chapter source/outputs without promoting draft content to current authority. Reconciliation reports are in each chapter's `qa/` folder.
