@@ -315,3 +315,9 @@ Seven source documents are now consolidated into three active contracts: service
 - Voice Studio documentation retirement passed [run 48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425).
 - G04 relocation and backtests passed [central run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859). Root-level G04 files have been retired; canonical shared records and historical source now live under the G04 chapter folder.
 - App's subsequent README-only pointer commit run [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) and newer central documentation-only runs were still in progress/queued at the time of the check. The code/template compatibility fix itself is verified.
+
+### Latest source and G04 CI results
+- App source repository README-pointer commit passed all jobs in [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519); the generator template now resides outside `docs/`.
+- Voice Studio documentation-retirement commit passed in [48987121198](https://github.com/saintmi/cadas-voice-studio/actions/runs/48987121198).
+- G04 path relocation and backtests passed in central [48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
+- Newer central docs-only runs were queued; those do not invalidate the successful code/path backtest but remain to be observed.
