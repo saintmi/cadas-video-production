@@ -36,3 +36,8 @@ For each key technique: complete question → brief think prompt → immediate n
 - [ ] Independent academic/instructional review and human approval.
 
 No derivative video/HTML/Canva production authorized yet.
+
+
+## Retest addendum — video packaging reconciliation (2026-12-12)
+
+M07–M09 now use three session-level video segments each (O1/O2/O3; 17 planned minutes per chapter). Each segment is embedded in its matching online HTML session. These are planning estimates, not produced media or pilot-validated timings. The canonical delivery map and CI video/session-plan backtest govern the allocation.

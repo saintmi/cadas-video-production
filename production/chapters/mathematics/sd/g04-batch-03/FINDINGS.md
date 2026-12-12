@@ -47,3 +47,8 @@ Batch 3 disposition: **REVISED — REVIEW PENDING**. No downstream generation.
 - Internal CI run #566 passed on code commit `b287f778c030b2b6b6030448a32e605adac9717e`.
 
 This closes the wording ambiguity only; it does not close source, academic, rubric or external-audit findings.
+
+
+## Retest addendum — source and video plan (2026-12-12)
+
+M07 and M08 official textbook page crosswalks are now present in their references files (Chapter 5 pp. 139–176; Chapter 6 pp. 177–194). M09's scope is explicitly derived from prior M01–M08 competencies rather than a new textbook chapter. Q07 and the M09 assessment rubric remain open academic/policy blockers. Video segment counts and durations are reconciled with the delivery map (M07/M08/M09 each 3 segments and 17 planned minutes). Batch remains review pending.

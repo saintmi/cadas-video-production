@@ -31,3 +31,14 @@ The arithmetic/data consistency checks are internal checks, not academic approva
 ## Retest addendum — M09 data-category assumption
 
 The M09 Q04, video example and HTML fraction/data task were revised to state explicitly that each respondent chooses exactly one category. The M09-C1-O3 independent prompt similarly states one visitor chooses exactly one stall. This removes overlap ambiguity from the stored counts and difference calculations. The corresponding CI regression checks passed in run #566. This wording fix does not close the broader source crosswalk, rubric-policy or independent academic review findings.
+
+
+## Retest addendum — source crosswalk and workload reconciliation (2026-12-12)
+
+- M07 source crosswalk is now recorded and checked: Book Chapter 5, printed pp. 139–176. The 2025 Fase B CP supports plane-shape properties and composition/decomposition; familiar 3D-solid names remain retrieval only. Q07 cube-properties item stays HOLD until direct source evidence and academic reviewer approval.
+- M08 source crosswalk is now recorded and checked: Book Chapter 6, printed pp. 177–194; the 2025 Fase B CP names tables, picture diagrams, pictographs and bar charts at one-unit scale. Item-level dataset and interpretation checks remain open.
+- M09 is an integration/transfer chapter derived only from M01–M08; it must not introduce new formulas, algorithms or prerequisites. The one-choice-per-respondent wording correction remains in force.
+- The canonical delivery map now provides estimated workload per online session (O1 20 min, O2 20 min, O3 25 min; manual clinic 60 min). Calendar placement and learner-pilot timing remain pending.
+- Video packaging is reconciled: each of M07, M08 and M09 has three session-level segments / 17 planned video minutes. CI checks segment counts and planned durations across all nine chapters.
+
+Batch 3 remains **NOT PASS / HOLD** pending Q07 source resolution, M09 rubric-policy approval, item-level review, learner-pilot validation, rendered accessibility/player testing, independent review and human academic approval.
