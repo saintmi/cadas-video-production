@@ -17,7 +17,7 @@ Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS
 - H03: Kode Festival — pola aditif dan nilai hilang.
 - Klinik: transfer lintas representasi.
 
-## 4. Video utama
+**Guardrail naskah:** konteks dua lampu hanya pengantar kelipatan bersama. Gunakan frasa “kelipatan yang sama pertama”; jangan menyebut atau mengajarkan istilah KPK/FPB formal pada materi siswa kelas 4.\n\n## 4. Video utama
 **“Mengapa Lampu Festival Menyala Bersamaan?”**
 1. Hook: dua lampu berkedip tiap 3 dan 4 langkah; kapan keduanya menyala pada langkah yang sama? (Gunakan ini sebagai pengantar pola kelipatan, jangan memperluas ke KPK formal).
 2. Demonstrasi array 12 kursi: susun baris dan kolom untuk menemukan pasangan faktor.
