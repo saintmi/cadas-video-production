@@ -11,7 +11,7 @@
 Pemandu: Sita, reporter muda Numeria. Misi: mengaudit laporan, membongkar legenda tersembunyi, membaca menara batang, dan menolak klaim berlebihan. Lencana: Pembaca Tabel, Ahli Legenda, Penafsir Grafik, Pemeriksa Klaim.
 
 ## 3. Media dan sesi
-Usulan 3 sesi online + 1 klinik manual. Satu video 4–5 menit cukup untuk menunjukkan alur membaca tabel, legenda, dan skala; tiap representasi diberi checkpoint HTML. Jika data visual terlalu padat, pecah menjadi dua video pendek setelah uji beban.
+Usulan 3 sesi online + 1 klinik manual. Gunakan 3 segmen video sesi O1/O2/O3 (target 6+5+6 = 17 menit per siklus): membaca tabel, menafsirkan legenda piktogram, dan membaca diagram batang/klaim. Master/playlist bab boleh menggabungkan segmen; setiap HTML sesi tetap memanggil video ID-nya sendiri.
 - H01: Ruang Data.
 - H02: Galeri Simbol.
 - H03: Menara Batang.
@@ -74,3 +74,8 @@ Setiap adegan mengikuti soal → prompt singkat → demonstrasi langsung → ala
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **3 session video segments** across its 1 cycle, with a planning duration of **17 minutes total** (1 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.

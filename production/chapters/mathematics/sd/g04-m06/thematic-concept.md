@@ -11,10 +11,7 @@
 Pemandu: Raka, ketua ekspedisi. Tantangan: mengukur jalur, menimbang persediaan, menutup denah dengan ubin satuan, dan mengisi ruang dengan kubus. Lencana: Penentu Satuan, Ahli Meter, Penjaga Timbangan, Insinyur Ruang. Skor game bukan bukti pengukuran nyata.
 
 ## 3. Rencana media dan sesi
-Baseline 3 online + 1 klinik manual mengikuti ritme CADAS. Dua video pendek diusulkan karena demonstrasi alat ukur (panjang/massa) berbeda dari model luas/volume:
-- Video 1, 4–5 menit: alat ukur, cm↔m, g↔kg.
-- Video 2, 3–4 menit: satuan persegi dan kubus satuan.
-Jika uji beban membuktikan cukup satu video tersegmentasi, gabungkan; jangan menambah video tanpa tujuan baru.
+Baseline 3 online + 1 klinik manual mengikuti ritme CADAS. Gunakan 3 segmen video sesi O1/O2/O3 (target 6+5+6 = 17 menit per siklus). Konten panjang, massa, luas dan volume dibagi ke segmen sesuai objective sesi pada delivery map. Master/playlist bab boleh menggabungkan segmen; setiap HTML sesi tetap memanggil video ID-nya sendiri.
 
 ## 4. Delivery
 **Video 1 — “Apakah Perkiraanmu Masuk Akal?”**
@@ -80,3 +77,8 @@ Pada tiap adegan, jawaban ditampilkan setelah proses, disertai cek dan kesalahan
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **3 session video segments** across its 1 cycle(s), with a planning duration of **17 minutes total** (1 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.

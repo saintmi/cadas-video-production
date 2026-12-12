@@ -11,7 +11,7 @@
 Pemandu: Bima, teknisi festival. Tantangan: lampu harus menyala pada interval yang tepat; kursi harus dapat disusun menjadi baris sama panjang; pola ubin harus berlanjut konsisten. Lencana: Detektif Faktor, Penjelajah Kelipatan, Pembaca Pola, Pemecah Kode Kosong. Reward visual tidak menggantikan bukti akademik.
 
 ## 3. Arsitektur sesi dan media
-Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS, bukan keputusan final kalender. Satu video utama 4–5 menit cukup untuk memperkenalkan hubungan faktor-kelipatan melalui array; animasi pola dan kotak kosong dapat dijelaskan sebagai micro-demonstration di HTML. Tambahkan video kedua hanya bila uji pemahaman menunjukkan satu video tidak cukup.
+Usulan tiga sesi online dan satu klinik manual mengikuti ritme operasional CADAS, bukan keputusan final kalender. Gunakan 3 segmen video sesi O1/O2/O3 (target 6+5+6 = 17 menit per siklus). Segmen faktor, kelipatan dan pola masing-masing tertanam pada HTML sesi terkait; master/playlist bab boleh menggabungkan segmen, tetapi tidak menggantikan video ID per sesi.
 - H01: Peta Pasangan — faktor.
 - H02: Jadwal Lampu — kelipatan dan pola berulang.
 - H03: Kode Festival — pola aditif dan nilai hilang.
@@ -81,3 +81,8 @@ Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji 
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **3 session video segments** across its 1 cycle(s), with a planning duration of **17 minutes total** (1 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.

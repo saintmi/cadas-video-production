@@ -11,7 +11,7 @@
 Siswa adalah *Recipe Designer*. Pemandu: Lila, penjaga studio. Misi: potong kue sama besar, samakan tampilan resep, lalu hias kisi 100 kotak. Lencana: Pemotong Adil, Pembanding Pecahan, Penemu Pecahan Senilai, Penerjemah 100 Kotak. Reward visual tidak menjadi nilai mastery.
 
 ## 3. Arsitektur pembelajaran
-Alokasi kanonik M05 adalah 2 siklus: 6 sesi online (C1-O1/O2/O3 dan C2-O1/O2/O3) + 2 Teacher Clinic = 8 sesi. H01–H03 adalah cluster topik, bukan sesi final. Satu video utama dapat mengikat model strip pecahan dan kisi 100 kotak, tetapi setiap sesi tetap memiliki alur video/HTML sendiri sesuai session map. Durasi aktivitas menunggu uji beban.
+Alokasi kanonik M05 adalah 2 siklus: 6 sesi online (C1-O1/O2/O3 dan C2-O1/O2/O3) + 2 Teacher Clinic = 8 sesi. H01–H03 adalah cluster topik, bukan sesi final. Gunakan 6 segmen video sesi (O1/O2/O3 pada dua siklus; target 17 menit per siklus, 34 menit total). Segmen strip pecahan, pecahan senilai, desimal dan persen tertanam pada HTML sesi terkait; master/playlist bab boleh menggabungkan segmen, tetapi tidak menggantikan video ID per sesi. Durasi aktivitas menunggu uji beban.
 - H01: Studio Potong Sama.
 - H02: Cermin Pecahan.
 - H03: Jembatan 100 Kotak.
@@ -81,3 +81,8 @@ Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **6 session video segments** across its 2 cycle(s), with a planning duration of **34 minutes total** (2 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.

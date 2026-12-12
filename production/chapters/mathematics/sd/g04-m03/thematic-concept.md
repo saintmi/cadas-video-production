@@ -19,7 +19,7 @@
 ## 3. Media dan sesi (proposal)
 | Komponen | Usulan | Alasan |
 |---|---|---|
-| Video utama | 1 video 4–6 menit | Model kelompok/array dan dua makna pembagian perlu demonstrasi visual |
+| Seri video sesi | 6 segmen (O1/O2/O3 pada dua siklus), target 17 menit per siklus (34 menit total) | Setiap segmen mengajar satu tujuan; satu master/playlist bab boleh menggabungkan segmen |
 | Core Learning HTML | 1 modul, 3 checkpoint | Kelompok, pembagian, sisa |
 | Game Practice | 1 paket, 3 misi | Susun paket, bagi pesanan, audit sisa |
 | Teacher Clinic | 2 manual sessions (one per cycle) | Periksa kemampuan siswa menggambar dan menjelaskan model pada akhir tiap siklus |
@@ -38,7 +38,7 @@ Briefing → model kelompok → array → demonstrasi dua makna pembagian → ch
 - Susun array dan hubungkan dengan penjumlahan berulang.
 - Tunjukkan 24 dibagi rata kepada 4 anak vs 24 benda ke kantong berisi 6; soroti perbedaan pertanyaan.
 - Tutup dengan contoh sisa yang harus ditafsirkan.
-- Target 4–6 menit; seluruh angka dan model harus cocok dengan raw materials.
+- Target segmen mengikuti delivery map: O1 6 menit, O2 5 menit, O3 6 menit pada tiap siklus (34 menit total); durasi final mengikuti rekaman dan penyuntingan.
 
 ## 6. Art direction
 Pabrik mini warna cerah, mesin sederhana, kotak paket, papan array. Gunakan objek konkret dan label angka; jangan membuat animasi yang menutupi jumlah objek. Drag/tap harus tetap dapat dilakukan dengan keyboard atau kontrol alternatif. Sediakan reduced-motion dan label tekstual untuk setiap kelompok.
@@ -82,3 +82,8 @@ Nara brings the warehouse report from M02 to the Numeria factory. **Dira**, the 
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **6 session video segments** across its 2 cycle(s), with a planning duration of **34 minutes total** (2 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.

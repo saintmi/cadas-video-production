@@ -11,7 +11,7 @@
 Misi dibagi menjadi lima pos: Logistik (bilangan/operasi), Pembagian Paket (perkalian/pembagian), Pengukuran Lokasi (satuan), Desain Area (geometri/pecahan konkret), dan Laporan Festival (data). Tidak setiap soal harus menggabungkan semua pos; tiap tantangan memiliki kombinasi kompetensi yang jelas.
 
 ## 3. Media dan sesi
-Usulan 3 sesi online + 1 klinik manual. Satu video briefing 3–4 menit menjelaskan alur pemecahan masalah dan cara menggunakan papan rencana; demonstrasi penyelesaian dilakukan dalam segmen HTML interaktif. Video tambahan tidak diperlukan kecuali uji beban menunjukkan kebutuhan baru.
+Usulan 3 sesi online + 1 klinik manual. Gunakan 3 segmen video sesi O1/O2/O3 (target 6+5+6 = 17 menit per siklus). Briefing misi dan demonstrasi lengkap dibagi per tujuan sesi; video bukan hanya pengantar dan setiap segmen tertanam pada HTML sesi terkait. Master/playlist bab boleh menggabungkan segmen, tetapi tidak menggantikan video ID per sesi.
 - H01: Ruang Kendali Misi — pahami dan pilah.
 - H02: Jalur Strategi — rencanakan, kerjakan, periksa.
 - H03: Presentasi Solusi — transfer dan komunikasi.
@@ -77,3 +77,8 @@ Nara returns as the city coordinator and appoints the student **Mission Planner*
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+
+
+## Canonical video packaging reconciliation — session-level segments (2026-12-12)
+
+This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **3 session video segments** across its 1 cycle, with a planning duration of **17 minutes total** (1 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.
