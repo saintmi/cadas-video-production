@@ -192,3 +192,8 @@ Compared all 11 active mapping/calendar files against the archived source snapsh
 
 ### Chapter-local historical archives
 The old G04 Bab 1 package (22 files) and G07-M04 Aljabar package (11 files) have been moved out of the generic legacy archive into their own chapter dossier archive folders. This keeps all historical chapter assets next to the active chapter source/outputs without promoting draft content to current authority. Reconciliation reports are in each chapter's `qa/` folder.
+
+### Latest README simplification CI
+- App README simplification commit `f47c4b9e` passed in [run 48988376234](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48988376234).
+- Voice Studio README simplification commit `045f1764` passed in [run 48988391502](https://github.com/saintmi/cadas-voice-studio/actions/runs/48988391502).
+- Central archive/reconciliation/index commits are documentation-only; latest central workflow runs were queued at this check. The G04 code/path relocation backtest remains green in run 48987020859.
