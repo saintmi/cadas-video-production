@@ -22,7 +22,7 @@ Contoh: 4 kantong berisi 6 kelereng per kantong. Banyak kelereng = 6+6+6+6 = 24 
 ### Pembagian partitif dan quotitif
 - Partitif: 24 kelereng dibagi rata kepada 4 anak. Setiap anak menerima 6.
 - Quotitif: 24 kelereng dimasukkan ke kantong berisi 6. Diperlukan 4 kantong.
-Keduanya menghasilkan 24÷4=6 atau 24÷6=4, tetapi pertanyaan dan makna hasil berbeda. Gunakan gambar/benda sebelum simbol.
+Keduanya menghasilkan relasi 24÷4=6 atau 24÷6=4, tetapi pertanyaan dan makna hasil berbeda. Gunakan gambar/benda sebelum simbol.
 
 ### Hubungan kali-bagi
 Jika 4×6=24, maka 24÷4=6 dan 24÷6=4. Periksa pembagian dengan perkalian. Jangan menyimpulkan bahwa setiap pembagian dalam konteks selalu tanpa sisa.
@@ -31,7 +31,7 @@ Jika 4×6=24, maka 24÷4=6 dan 24÷6=4. Periksa pembagian dengan perkalian. Jang
 Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan sisa 2. Apakah sisa dapat diabaikan, dibagikan lagi, atau memerlukan kantong tambahan bergantung pada pertanyaan. Siswa wajib menyatakan arti sisa dalam konteks.
 
 ## 3. Metode inti CADAS
-**Status: NEEDS_METHOD_DISCOVERY.** Belum ada bukti sumber rinci atau hasil pilot yang cukup untuk menyebut satu trik perkalian/pembagian sebagai Cara Cepat CADAS.
+**Status: NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED.** Belum ada bukti sumber rinci atau hasil pilot yang cukup untuk menyebut satu trik perkalian/pembagian sebagai Cara Cepat CADAS.
 - Kandidat pedagogis (bukan shortcut yang disetujui): model array/kelompok untuk memahami struktur; gunakan hubungan fakta perkalian yang sudah dikuasai untuk memeriksa pembagian.
 - Jangan mengklaim array selalu lebih cepat daripada fakta perkalian atau algoritma.
 - Jangan memakai trik distributif sebagai shortcut universal tanpa menetapkan domain, pembanding, bukti efisiensi dan uji kasus.
@@ -54,7 +54,7 @@ Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan s
 | G04-M03-D02 | 28 benda dibagi rata kepada 4 anak. Berapa tiap anak? | 7 | Dasar |
 | G04-M03-M01 | Buat dua array berbeda yang menunjukkan 24. | 3×8 dan 4×6 | Menengah |
 | G04-M03-M02 | 26 benda dimasukkan ke kantong berisi 6. Berapa kantong penuh dan sisa? | 4 kantong penuh, sisa 2 | Menengah |
-| G04-M03-T01 | Panitia menyiapkan 7 meja dengan 6 kursi per meja. Ada 45 peserta. Berapa kursi kosong setelah semua peserta duduk? | 42 kursi; 3 peserta tidak mendapat kursi; konteks menunjukkan kapasitas kurang 3, bukan “sisa 3”. | Transfer |
+| G04-M03-T01 | Panitia menyiapkan 7 meja dengan 6 kursi per meja. Ada 45 peserta. Berapa peserta yang tidak mendapat kursi? Jelaskan. | 3 peserta tidak mendapat kursi. Kapasitas = 7×6=42; kekurangan = 45−42=3. | Transfer |
 
 Item draft bukan kutipan buku; validasi independen diperlukan. Simpan kunci di area privat.
 
