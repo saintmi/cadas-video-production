@@ -46,6 +46,4 @@ Prioritas mastery: operasi cacah multi-langkah, pecahan campuran, KPK/FPB kontek
 - Panduan Matematika Fase A–F BSKAP 2025: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
 
 
----
-
-> Migration note (12 December 2026): imported from `saintmi/cadas-cara-cerdas/docs/materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md` at application main commit `cfd5aedd94476c491748a7e391342fe54757540e`. This is a preserved source snapshot, not automatic academic approval. Apply the conflict policy in [Migration Register](../../migration/ACADEMIC-DOCUMENT-MIGRATION.md). Chapter dossiers and newer approved sources take precedence.
+> Migrated from `cadas-cara-cerdas` main (12 Dec 2026). Snapshot preservation only; validate against newer chapter dossiers and migration policy before treating as current.
