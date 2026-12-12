@@ -1,63 +1,45 @@
 # THEMATIC CONCEPT — G04-M07
 
-## 1. Tema dan identitas
-- Judul akademik: Geometri datar dan ruang awal
-- Tema/judul pemikat usulan: **Misi Geometri datar dan ruang awal** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara; pengenalan bangun ruang.
+## 1. Identitas tema
+- **Judul akademik:** Geometri datar dan ruang awal.
+- **Judul siswa:** **Studio Desain Numeria: Bangun Kota dari Bentuk!**
+- **Premis:** Kota Numeria ingin membangun taman, papan petunjuk, dan miniatur gedung. Siswa menjadi *Shape Architect* yang mengenali bentuk berdasarkan sifat, menggabungkan potongan, lalu mengidentifikasi bangun ruang pada benda.
+- **Janji belajar:** “Jangan tertipu posisi gambar. Kenali bentuk dari sifatnya, lalu rancang susunanmu sendiri.”
+- **Pembeda:** fokus pada sifat dan representasi geometri, bukan pengukuran angka (M06).
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Dunia dan progres
+Pemandu: Timo, arsitek kota. Misi: sortir bentuk untuk taman, rakit fasad gedung, dan jelajahi galeri miniatur 3D. Lencana: Pengamat Sisi, Perakit Bentuk, Penjelajah Ruang. Reward berupa blueprint kota, bukan skor mastery.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 3. Rencana sesi/media
+Usulan 3 sesi online + 1 klinik manual. Dua video pendek diusulkan karena klasifikasi bangun datar dan pengenalan bangun ruang memerlukan representasi berbeda:
+- Video 1 (4–5 menit): sifat segitiga, segiempat, segi banyak dan orientasi.
+- Video 2 (3–4 menit): komposisi/dekomposisi dan pengenalan model 3D.
+Gabungkan jika uji beban menunjukkan satu video tersegmentasi lebih efektif.
 
 ## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+**Video 1 — “Bentuknya Berubah Arah, Apakah Namanya Berubah?”**
+Tampilkan segitiga diputar, segiempat berbeda, dan lingkaran. Ajak siswa menyebut jumlah sisi lurus dan titik sudut; jeda sebelum klasifikasi.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
+**Video 2 — “Rancang Gedung dari Potongan”**
+Peragakan bentuk gabungan dari segitiga/persegi panjang, lalu pindah ke benda ruang. Tekankan perbedaan gambar datar dan model tiga dimensi.
 
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 5. Mekanik HTML
+- **Shape Detective:** klasifikasi bentuk dalam orientasi acak; siswa memilih sifat pendukung.
+- **Build-a-Block:** susun potongan menjadi bentuk target, terima lebih dari satu susunan benar.
+- **Shape Splitter:** tarik garis pemisah untuk mengurai bentuk; validasi wilayah dan batas.
+- **3D Object Gallery:** putar model sederhana dan cocokkan dengan benda nyata.
+Semua drag memiliki alternatif tap/keyboard. Tidak menilai kecepatan pada tahap pengenalan.
+
+## 6. Art direction
+Studio arsitektur mini dengan papan gambar, potongan karton, dan miniatur. Gunakan garis tegas, label sisi/titik, perspektif 3D yang tidak menyesatkan. Warna membantu membedakan potongan tetapi label/tekstur juga tersedia.
 
 ## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+| Sesi | Hook/tujuan | Video | Aktivitas | Evidence |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| H01 | “Segitiga yang miring masih segitiga?” | Video 1 | Shape Detective | Klasifikasi lintas orientasi |
+| H02 | “Bisakah satu bentuk dibuat dari beberapa cara?” | Video 2 segmen komposisi | Build-a-Block/Shape Splitter | Dua komposisi/dekomposisi valid |
+| H03 | “Benda mana yang menyimpan ruang?” | Video 2 segmen 3D | Galeri benda | Identifikasi bangun ruang dan ciri |
+| Klinik | Desain miniatur | Tanpa video wajib | Siswa menggambar dan menjelaskan | Bukti penalaran |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 8. Gate
+Validasi istilah dan daftar bangun ruang terhadap sumber kelas 4; uji bahwa variasi orientasi tidak mengubah label; pastikan alternatif susunan benar diterima. Tema PROPOSED.

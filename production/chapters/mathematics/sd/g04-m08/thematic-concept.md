@@ -1,63 +1,47 @@
 # THEMATIC CONCEPT — G04-M08
 
-## 1. Tema dan identitas
-- Judul akademik: Data dan representasi
-- Tema/judul pemikat usulan: **Misi Data dan representasi** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu mengurutkan, membandingkan, menyajikan, menganalisis, dan menginterpretasi tabel, diagram gambar, piktogram, diagram batang skala satu satuan.
+## 1. Identitas tema
+- **Judul akademik:** Data dan representasi.
+- **Judul siswa:** **Detektif Data Numeria: Pecahkan Misteri dari Angka!**
+- **Premis:** Dewan kota menerima laporan tentang buku favorit, pilihan permainan, dan hasil kebun. Angka-angka disajikan dalam tabel dan diagram. Siswa menjadi *Data Detective* yang memeriksa legenda, membaca skala, dan menyampaikan kesimpulan yang benar-benar didukung bukti.
+- **Janji belajar:** “Jangan asal menebak dari grafik. Temukan bukti, baca skalanya, lalu jelaskan kesimpulan.”
+- **Pembeda:** bab ini tentang membaca dan mengomunikasikan data, bukan peluang atau statistik formal.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Dunia dan progres
+Pemandu: Sita, reporter muda Numeria. Misi: mengaudit laporan, membongkar legenda tersembunyi, membaca menara batang, dan menolak klaim berlebihan. Lencana: Pembaca Tabel, Ahli Legenda, Penafsir Grafik, Pemeriksa Klaim.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Media dan sesi
+Usulan 3 sesi online + 1 klinik manual. Satu video 4–5 menit cukup untuk menunjukkan alur membaca tabel, legenda, dan skala; tiap representasi diberi checkpoint HTML. Jika data visual terlalu padat, pecah menjadi dua video pendek setelah uji beban.
+- H01: Ruang Data.
+- H02: Galeri Simbol.
+- H03: Menara Batang.
+- Klinik: konferensi pers data.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 4. Video — “Laporan Kota yang Hampir Menyesatkan”
+1. Hook: dua laporan memberi kesan berbeda; siswa harus memeriksa angka.
+2. Baca judul, kategori, dan satuan pada tabel.
+3. Baca legenda piktogram sebelum menghitung.
+4. Baca sumbu dan interval diagram batang.
+5. Checkpoint: satu grafik baru dan klaim yang perlu dinilai.
+6. Debrief: simpulkan hanya sejauh data mendukung.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+## 5. Mekanik HTML
+- **Evidence Board:** cocokkan klaim dengan baris/kolom data yang mendukung.
+- **Legend Decoder:** tentukan nilai simbol sebelum menjawab.
+- **Bar Chart Inspector:** baca tinggi batang dan label skala.
+- **Claim Check:** klasifikasikan pernyataan “didukung”, “tidak didukung”, atau “perlu data tambahan”.
+Data simulasi harus diberi label “data latihan”; jangan menampilkan seolah survei nyata.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 6. Visual dan aksesibilitas
+Ruang redaksi cerah, kartu data, ikon sederhana dan grafik dengan label langsung. Jangan mengandalkan warna untuk kategori; gunakan pola/label. Diagram wajib punya tabel alternatif atau deskripsi tekstual. Hindari animasi yang mengubah skala tanpa penjelasan.
 
 ## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+| Sesi | Hook/tujuan | Media | Aktivitas | Evidence |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| H01 | “Apa cerita di balik tabel ini?” | Video utama segmen tabel | Evidence Board | Membaca dan mengurutkan data |
+| H02 | “Satu ikon ternyata mewakili dua!” | Video segmen legenda | Legend Decoder | Hitung berdasarkan legenda |
+| H03 | “Apakah klaim reporter benar?” | Video segmen diagram | Bar Chart Inspector + Claim Check | Interpretasi berbukti |
+| Klinik | Konferensi pers | Tanpa video wajib | Siswa mempresentasikan satu klaim dan bukti | Penjelasan yang proporsional |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 8. Gate
+Audit seluruh dataset dan skala, cek aksesibilitas grafik, pastikan klaim tidak melampaui data, dan minta guru menilai bahasa interpretasi. Tema PROPOSED.

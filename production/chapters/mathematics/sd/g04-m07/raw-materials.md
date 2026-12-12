@@ -1,80 +1,65 @@
 # RAW MATERIALS — G04-M07
 
-**Judul:** Geometri datar dan ruang awal  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Geometri datar dan ruang awal  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara; pengenalan bangun ruang.
+## 1. Cakupan dan batas
+Mapping CADAS: ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara; pengenalan bangun ruang. Prasyarat: mengenali garis/lengkungan dan membedakan bentuk dasar; titik sulit utama adalah mengklasifikasikan berdasarkan sifat, bukan posisi atau orientasi gambar.
 
-**Prasyarat/titik sulit:** Klasifikasi berdasarkan sifat, bukan orientasi gambar.
+**Batas:** tidak memasukkan rumus luas/keliling, sudut formal, simetri/transformasi formal, volume rumus, jaring-jaring kompleks, atau klasifikasi bangun berdasarkan definisi yang melampaui mapping. Gunakan istilah sesuai buku/ATP yang akan diverifikasi.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti
+### Bangun datar berdasarkan sifat
+Segitiga adalah bangun datar tertutup dengan tiga sisi lurus dan tiga titik sudut. Segiempat memiliki empat sisi lurus dan empat titik sudut. Segi banyak adalah bangun datar tertutup yang dibentuk oleh ruas garis lurus; lingkaran bukan segi banyak karena batasnya lengkung.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Klasifikasi tidak bergantung pada apakah bangun berdiri tegak, miring, panjang, atau lebar. Putar gambar dan tanyakan jumlah sisi/titik sudut serta sifat sisi yang tampak. Jangan menyebut semua segiempat sebagai persegi; persegi memiliki sifat khusus, sedangkan segiempat lebih luas.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Komposisi dan dekomposisi
+Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai dengan cara berbeda. Contoh: persegi panjang dapat diurai menjadi dua segitiga melalui diagonal; bentuk rumah sederhana dapat disusun dari persegi panjang dan segitiga. Satu bentuk dapat memiliki lebih dari satu uraian yang benar. Siswa harus menyebutkan bagian yang digunakan dan memastikan tidak ada celah/tumpang tindih yang tidak dimaksud.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### Pengenalan bangun ruang
+Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, kerucut, dan bola melalui benda nyata/model sesuai daftar dalam sumber buku. Fokus pada ciri visual: sisi/bidang, rusuk, titik sudut bila sesuai tingkat kelas; benda nyata dapat memiliki permukaan lengkung. Jangan menyamakan gambar 2D dengan objek 3D yang diwakilinya.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+## 3. Strategi efisien / Cara Cepat CADAS
+**Strategi inti yang diusulkan: Kartu Sifat → Klasifikasi → Uji Orientasi.**
+- Baca jumlah sisi lurus dan titik sudut terlebih dahulu.
+- Kelompokkan bentuk berdasarkan sifat itu, bukan kemiripan visual.
+- Putar atau balik gambar untuk menguji apakah klasifikasi tetap.
+- Ini adalah prosedur klasifikasi yang efisien, bukan shortcut komputasional.
+- Contoh: segitiga yang diputar 90° tetap segitiga karena tetap memiliki tiga sisi lurus dan tiga titik sudut.
+- Non-contoh: bentuk lengkung tertutup tidak menjadi segi banyak hanya karena tampak “hampir bersudut”.
+- Status: CANDIDATE PEDAGOGICAL ROUTINE; jangan memasarkan sebagai Cara Cepat yang mengurangi langkah matematis sebelum ada pembanding dan uji siswa. Jika tidak ditemukan shortcut yang sahih, tetapkan `NO_VALID_SHORTCUT` dan pertahankan strategi klasifikasi standar.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 4. Contoh soal draft dan validator
+| ID | Soal | Kunci/alasan | Validator |
+|---|---|---|---|
+| G04-M07-Q01 | Sebuah bangun tertutup memiliki 3 sisi lurus. Termasuk apa? | Segitiga | Harus tertutup dan tiga sisi lurus |
+| G04-M07-Q02 | Apakah persegi yang diputar menjadi belah ketupat? | Tidak; tetap persegi | Orientasi tidak mengubah panjang sisi/sudut |
+| G04-M07-Q03 | Mengapa lingkaran bukan segi banyak? | Batasnya lengkung, bukan ruas garis lurus | Definisi segi banyak |
+| G04-M07-Q04 | Susun bentuk rumah dari satu persegi panjang dan satu segitiga. | Banyak susunan posisi mungkin | Nilai bentuk komponen dan gabungan |
+| G04-M07-Q05 | Sebutkan satu cara mengurai persegi panjang menjadi dua bagian. | Diagonal menjadi dua segitiga atau garis tengah menjadi dua persegi panjang | Uraian harus menutup bentuk tanpa tumpang tindih |
+| G04-M07-Q06 | Benda mana yang menyerupai tabung: kaleng, bola, atau dadu? | Kaleng | Bentuk permukaan dan dua bidang lingkaran |
+| G04-M07-Q07 | Sebuah bangun ruang memiliki 6 bidang persegi sama besar. | Kubus | Keenam bidang persegi kongruen |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+Q07 hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M07-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M07-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M07-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 5. Miskonsepsi dan feedback
+| ID | Kesalahan | Hint | Feedback |
+|---|---|---|---|
+| E01 | Segitiga miring tidak dikenali | Putar gambar lalu hitung sisi | Orientasi tidak mengubah jumlah sisi dan titik sudut. |
+| E02 | Semua segiempat disebut persegi | Periksa apakah semua sisi sama dan bentuk sudutnya sesuai | Persegi adalah salah satu jenis segiempat, bukan nama semua segiempat. |
+| E03 | Lingkaran disebut segi banyak | Periksa apakah batas tersusun dari ruas garis lurus | Batas lingkaran melengkung. |
+| E04 | Bangun gabungan memiliki celah | Tampilkan garis batas bagian | Komposisi harus membentuk wilayah yang dimaksud tanpa celah/tumpang tindih tak disengaja. |
+| E05 | Benda 3D dianggap gambar datar | Minta siswa menunjuk kedalaman/ruang | Gambar adalah representasi; benda memiliki tiga dimensi. |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+## 6. Peta sesi
+| Sesi | Fokus | Aktivitas | Bukti |
+|---|---|---|---|
+| H01 — Laboratorium Bentuk | Segitiga, segiempat, segi banyak | Sortir kartu bentuk dalam berbagai orientasi | Klasifikasi dan alasan sifat |
+| H02 — Studio Rakit | Komposisi/dekomposisi | Tangram/shape tiles, cari dua cara uraian | Dua representasi yang benar |
+| H03 — Galeri Benda 3D | Pengenalan bangun ruang | Cocokkan model dengan benda dan cirinya | Menjelaskan kemiripan dan batas model |
+| Klinik guru | Transfer | Klasifikasi bentuk asing dan uraikan bangun | Penjelasan lisan/gambar |
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M07-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 7. Review
+Mapping tersedia. Contoh bersifat draft; daftar bangun ruang dan terminologi harus dicrosswalk ke buku/ATP. Jangan memasukkan rumus luas/keliling atau sudut formal. Belum academic approval.

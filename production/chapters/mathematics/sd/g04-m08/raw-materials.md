@@ -1,80 +1,66 @@
 # RAW MATERIALS — G04-M08
 
-**Judul:** Data dan representasi  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Data dan representasi  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Mengurutkan, membandingkan, menyajikan, menganalisis, dan menginterpretasi tabel, diagram gambar, piktogram, diagram batang skala satu satuan.
+## 1. Cakupan dan batas
+Mapping: mengurutkan, membandingkan, menyajikan, menganalisis, dan menginterpretasi tabel, diagram gambar, piktogram, diagram batang skala satu satuan. Prasyarat: membaca judul/label, menghitung objek, membandingkan bilangan sederhana.
 
-**Prasyarat/titik sulit:** Membaca judul, label, skala; kesimpulan harus didukung data.
+**Batas:** diagram batang memakai skala satu satuan sesuai mapping. Jangan memasukkan rata-rata/median/modus formal, peluang, skala pecahan kompleks, grafik garis, atau inferensi statistik yang tidak didukung data.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti
+### Membaca tabel
+Mulai dari judul (apa yang dicatat), label kolom/baris (kategori dan satuan), lalu nilai. Siswa harus dapat menemukan nilai terbesar/terkecil, membandingkan dua kategori, dan mengurutkan data. Jangan menyimpulkan sebab-akibat dari tabel.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Contoh dataset kelas (data simulasi): buku favorit—cerita 8, sains 5, komik 7, puisi 3. Total respons 23. Kategori terbanyak cerita (8), tersedikit puisi (3), selisih cerita dan puisi 5.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Diagram gambar dan piktogram
+Setiap gambar mewakili jumlah tertentu. Jika satu gambar = satu objek, hitung gambar satu per satu. Jika legenda satu gambar = dua objek, kalikan jumlah simbol dengan dua; setengah simbol hanya digunakan jika legenda dan konteks mengizinkan. Legenda harus dibaca sebelum menghitung.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### Diagram batang skala satu satuan
+Sumbu kategori dan sumbu jumlah harus jelas. Tinggi batang dibaca dari garis skala; satu garis/interval mewakili satu satuan pada mapping ini. Batang mulai dari nol kecuali grafik secara eksplisit dan benar menjelaskan skala berbeda (di luar fokus kelas ini). Bandingkan tinggi batang dan baca nilai tepat.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+### Interpretasi yang bertanggung jawab
+Kesimpulan harus menyebut data yang mendukungnya. Contoh: “Cerita paling banyak dipilih, yaitu 8 siswa.” Hindari klaim “semua siswa suka cerita” karena data hanya menunjukkan 8 dari 23 respons. Bedakan data sampel kelas dengan fakta umum.
+
+## 3. Strategi inti / Cara Cepat CADAS
+**Prosedur 3 langkah: Judul → Legenda/Skala → Nilai.**
+1. Baca apa yang diukur dan satuannya.
+2. Baca legenda/skala sebelum menghitung simbol atau tinggi batang.
+3. Ambil nilai, bandingkan, lalu tulis kesimpulan dengan bukti angka.
+Ini merupakan strategi membaca data yang efisien, bukan shortcut perhitungan. Tidak ada alasan untuk memaksa label Cara Cepat matematis. Status: **NO_VALID_SHORTCUT** untuk shortcut hitung khusus yang berbeda dari prosedur baca data; strategi 3 langkah tetap menjadi metode belajar inti. Dapat ditinjau jika reviewer menemukan teknik yang lebih efisien dan tetap akurat.
+
+## 4. Contoh soal draft
+Gunakan dataset simulasi: buku favorit Cerita=8, Sains=5, Komik=7, Puisi=3.
+| ID | Soal | Kunci dan alasan |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| G04-M08-Q01 | Kategori terbanyak? | Cerita, 8 |
+| G04-M08-Q02 | Kategori tersedikit? | Puisi, 3 |
+| G04-M08-Q03 | Selisih Cerita dan Puisi? | 5 siswa |
+| G04-M08-Q04 | Urutkan dari paling sedikit. | Puisi 3, Sains 5, Komik 7, Cerita 8 |
+| G04-M08-Q05 | Apakah data membuktikan semua siswa di kota menyukai cerita? | Tidak; hanya 23 respons pada data simulasi kelas |
+| G04-M08-Q06 | Piktogram menunjukkan 4 simbol dengan legenda 1 simbol=2 buku. Berapa buku? | 8 buku |
+| G04-M08-Q07 | Diagram batang skala satu menunjukkan batang kategori A setinggi 6 interval. Nilainya? | 6 unit, jika titik awal nol dan tiap interval satu unit |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+Validator: jumlah data, legenda, skala, satuan, dan kesimpulan harus konsisten. Dataset ini simulasi, bukan hasil survei nyata.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 5. Miskonsepsi dan feedback
+| ID | Kesalahan | Hint | Feedback |
+|---|---|---|---|
+| E01 | Tidak membaca legenda | Tanyakan “satu gambar mewakili berapa?” | Hitung simbol setelah memahami nilainya. |
+| E02 | Menghitung garis, bukan interval | Tandai jarak antar garis | Nilai batang dibaca dari interval pada skala, bukan jumlah garis termasuk nol. |
+| E03 | Mengabaikan judul/satuan | Minta siswa menyebut apa yang diukur | Angka tanpa konteks/satuan dapat salah ditafsirkan. |
+| E04 | Menyatakan sebab dari data | Tanyakan apakah tabel menunjukkan alasan | Data menunjukkan jumlah/pola, bukan otomatis penyebab. |
+| E05 | Menganggap sampel kelas mewakili semua | Tunjukkan jumlah responden | Kesimpulan dibatasi pada kelompok yang datanya dikumpulkan. |
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M08-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M08-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M08-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 6. Peta sesi
+| Sesi | Fokus | Aktivitas | Bukti |
+|---|---|---|---|
+| H01 — Ruang Data | Tabel, urutan, perbandingan | Sortir dan bandingkan dataset | Nilai dan kesimpulan dengan angka |
+| H02 — Galeri Simbol | Diagram gambar/piktogram | Baca legenda dan hitung | Interpretasi simbol benar |
+| H03 — Menara Batang | Diagram batang skala satu | Buat/baca diagram | Baca skala dan simpulkan |
+| Klinik guru | Audit klaim | Bedah pernyataan yang didukung/tidak didukung | Kesimpulan proporsional pada data |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M08-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 7. Review
+Dataset contoh adalah simulasi. Verifikasi istilah piktogram/diagram gambar dan jenis skala terhadap buku. Tidak ada shortcut hitung yang diklaim. Belum academic approval.

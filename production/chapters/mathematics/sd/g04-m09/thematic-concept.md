@@ -1,63 +1,47 @@
 # THEMATIC CONCEPT — G04-M09
 
-## 1. Tema dan identitas
-- Judul akademik: Pemecahan masalah terpadu
-- Tema/judul pemikat usulan: **Misi Pemecahan masalah terpadu** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu masalah kontekstual yang menggabungkan bilangan, operasi, pecahan awal, pengukuran, geometri, dan data.
+## 1. Identitas tema
+- **Judul akademik:** Pemecahan masalah terpadu.
+- **Judul siswa:** **Misi Besar Numeria: Selamatkan Festival Kota!**
+- **Premis:** Menjelang festival, tim kota harus mengatur persediaan, membagi paket, mengukur lokasi, menyusun area, dan membaca laporan pengunjung. Siswa menjadi *Mission Planner* yang memilih strategi tepat dari keterampilan yang telah dipelajari sepanjang kelas 4.
+- **Janji belajar:** “Bukan sekadar tahu rumus—kamu harus memilih alat berpikir yang tepat dan membuktikan keputusanmu.”
+- **Pembeda:** ini bab integrasi dan transfer, bukan pengenalan konsep baru.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Struktur cerita
+Misi dibagi menjadi lima pos: Logistik (bilangan/operasi), Pembagian Paket (perkalian/pembagian), Pengukuran Lokasi (satuan), Desain Area (geometri/pecahan konkret), dan Laporan Festival (data). Tidak setiap soal harus menggabungkan semua pos; tiap tantangan memiliki kombinasi kompetensi yang jelas.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Media dan sesi
+Usulan 3 sesi online + 1 klinik manual. Satu video briefing 3–4 menit menjelaskan alur pemecahan masalah dan cara menggunakan papan rencana; demonstrasi penyelesaian dilakukan dalam segmen HTML interaktif. Video tambahan tidak diperlukan kecuali uji beban menunjukkan kebutuhan baru.
+- H01: Ruang Kendali Misi — pahami dan pilah.
+- H02: Jalur Strategi — rencanakan, kerjakan, periksa.
+- H03: Presentasi Solusi — transfer dan komunikasi.
+- Klinik: debrief tim dan pertanyaan variasi.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 4. Video — “Satu Kota, Banyak Keputusan”
+1. Hook: festival hampir dibuka, tetapi ada lima keputusan yang harus dibuat.
+2. Pemandu menunjukkan papan misi: apa yang diketahui, apa yang ditanya, satuan, dan batas.
+3. Demonstrasikan satu contoh multi-langkah yang memakai operasi dan satuan.
+4. Berhenti sebelum menyelesaikan soal baru; siswa memilih representasi.
+5. Tekankan bahwa cara cepat dari bab sebelumnya hanya dipakai bila syaratnya cocok.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+## 5. Mekanik HTML
+- **Mission Brief:** sorot pertanyaan akhir dan pilah informasi.
+- **Strategy Board:** pilih gambar/tabel/garis bilangan/operasi dan jelaskan alasan.
+- **Check Station:** estimasi atau operasi balik untuk memeriksa.
+- **Solution Studio:** siswa menyusun penjelasan langkah dan satuan.
+- **What-if Switch:** ubah satu data dan minta siswa menilai apakah strategi/jawaban berubah.
+Penilaian tidak hanya otomatis pilihan ganda; gunakan jawaban terbuka/unggah hasil kerja saat teacher clinic bila diperlukan.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 6. Art direction
+Peta kota festival yang konsisten dengan bab sebelumnya, dengan ikon khusus tiap domain. Hindari mengulang mini-game bab 1–8 secara persis; fokus pada perencanaan dan keputusan. Beri tampilan papan kerja yang lapang, font besar, navigasi jelas.
 
 ## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+| Sesi | Hook/tujuan | Video | Aktivitas | Evidence |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| H01 | “Informasi mana yang benar-benar diperlukan?” | Briefing utama | Mission Brief + Strategy Board | Pemilahan dan rencana |
+| H02 | “Bisakah rencanamu bertahan saat data berubah?” | Micro-demo opsional | Check Station + What-if Switch | Akurasi dan pemeriksaan |
+| H03 | “Jelaskan keputusan timmu.” | Tanpa video baru | Solution Studio + transfer | Penalaran dan komunikasi |
+| Klinik | Presentasi tim | Tanpa video wajib | Guru mengganti kondisi dan meminta alasan | Rubrik proses |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 8. Gate
+Audit prasyarat tiap soal, cek semua satuan dan operasi, pastikan tidak ada kompetensi baru yang diselundupkan, dan uji rubrik komunikasi. Tema PROPOSED.

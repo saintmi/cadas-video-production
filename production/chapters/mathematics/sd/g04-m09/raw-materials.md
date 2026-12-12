@@ -1,80 +1,69 @@
 # RAW MATERIALS — G04-M09
 
-**Judul:** Pemecahan masalah terpadu  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Pemecahan masalah terpadu  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Masalah kontekstual yang menggabungkan bilangan, operasi, pecahan awal, pengukuran, geometri, dan data.
+## 1. Cakupan dan batas
+Mapping CADAS: masalah kontekstual yang menggabungkan bilangan, operasi, pecahan awal, pengukuran, geometri, dan data. Prasyarat: kompetensi inti G04-M01 sampai G04-M08 sesuai konteks soal. Titik sulit: memilih informasi relevan, menyusun rencana, menjelaskan alasan, dan memeriksa jawaban.
 
-**Prasyarat/titik sulit:** Memilih strategi dan menjelaskan alasan, bukan hanya jawaban akhir.
+Bab ini bukan kompetensi baru yang memperluas silabus. Ia mengintegrasikan materi yang sudah dipelajari. Jangan memaksa semua soal memakai semua topik; tiap soal harus menggabungkan minimal dua domain secara wajar dan tetap sesuai tingkat kelas 4.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Kerangka pemecahan masalah
+Gunakan alur **Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan**:
+1. Baca konteks dan pertanyaan akhir.
+2. Pilah informasi relevan, tidak relevan, dan informasi yang belum tersedia.
+3. Rencanakan representasi/operasi sebelum menghitung.
+4. Kerjakan langkah secara runtut dengan satuan.
+5. Periksa kewajaran, operasi balik, estimasi, atau konsistensi data.
+6. Jelaskan mengapa strategi dipilih dan apakah ada cara lain yang benar.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Alur ini adalah kerangka metakognitif, bukan rumus yang menjamin semua soal selesai dengan satu prosedur. Siswa boleh memakai gambar, tabel, garis bilangan, model benda, atau operasi simbolik.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+## 3. Cara Cepat CADAS
+Tidak ada satu shortcut hitung yang sah untuk seluruh masalah lintas topik. **Status: NO_VALID_SHORTCUT** sebagai metode tunggal lintas bab. Cara cepat yang dipelajari pada bab sebelumnya hanya boleh dipakai jika syarat domainnya terpenuhi; siswa harus menyebutkan alasan pemilihan.
+- Contoh sah: kompensasi 199+36 hanya jika struktur bilangan mendukung dan koreksi −1 disertakan.
+- Contoh tidak sah: membandingkan 2/3 dan 3/5 hanya dari pembilang.
+- Contoh tidak sah: menyamakan 2 kg dengan 200 g.
+- Efisiensi diukur dari ketepatan memilih representasi dan tidak mengerjakan ulang langkah yang tidak perlu, bukan dari memaksa satu trik.
+- Guru menilai ketepatan strategi dan komunikasi, bukan kecepatan saja.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+## 4. Soal terpadu draft, kunci dan validator
+Semua konteks berikut adalah data simulasi untuk pembelajaran.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| ID | Stimulus dan pertanyaan | Jawaban/rencana | Validator |
+|---|---|---|---|
+| G04-M09-Q01 | Kelas mengumpulkan 248 buku Senin dan 175 Selasa. Sebanyak 96 buku dikirim. Berapa buku tersisa? | 248+175−96=327 buku | Urutan perubahan stok; hitung 423−96 |
+| G04-M09-Q02 | Pita 2 m dipotong menjadi bagian 25 cm. Berapa potong penuh? | 200÷25=8 potong | 2 m=200 cm terlebih dahulu |
+| G04-M09-Q03 | Denah taman berbentuk persegi panjang ditutupi 18 ubin persegi satuan. Apa yang diukur oleh banyak ubin? | Luas dalam 18 satuan persegi | Ubin sama ukuran, tanpa celah/tumpang tindih |
+| G04-M09-Q04 | Dari 20 siswa, 1/2 memilih sepak bola. Berapa siswa? | 10 siswa | Keseluruhan 20, setengah = 10 |
+| G04-M09-Q05 | Data panen: kebun A 12 kg, B 9 kg, C 15 kg. Kebun mana paling banyak dan berapa selisih dengan B? | C; 15−9=6 kg | Banding data dan satuan sama |
+| G04-M09-Q06 | Paket berisi 6 pensil. Ada 29 pensil. Berapa paket penuh dan sisa? | 4 paket penuh, sisa 5 | 29=4×6+5; konteks menentukan sisa |
+| G04-M09-Q07 | Sebuah bangun tersusun dari 1 persegi panjang dan 1 segitiga. Sebutkan satu bentuk gabungan yang mungkin dan jelaskan bagian penyusunnya. | Banyak jawaban gambar valid | Bentuk komponen harus sesuai dan tersambung |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+### Rubrik pemecahan masalah (0–3 per dimensi)
+- Memahami/pilah informasi: 0 tidak relevan; 1 sebagian; 2 tepat; 3 tepat dan menjelaskan data yang tidak diperlukan.
+- Rencana/representasi: 0 tidak ada; 1 strategi tidak sesuai; 2 sesuai; 3 sesuai dan efisien dengan alasan.
+- Prosedur/akurasi: 0 tidak dapat dinilai; 1 kesalahan besar; 2 prosedur tepat dengan kesalahan kecil; 3 tepat.
+- Pemeriksaan/komunikasi: 0 tanpa pemeriksaan; 1 jawaban tanpa alasan; 2 pemeriksaan atau alasan; 3 pemeriksaan dan penjelasan jelas.
+Rubrik ini usulan, perlu penyelarasan dengan kebijakan asesmen CADAS.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 5. Miskonsepsi dan feedback
+| ID | Pola salah | Hint | Feedback |
+|---|---|---|---|
+| E01 | Langsung menghitung semua angka | Baca pertanyaan akhir dan tandai data yang dibutuhkan | Tidak semua angka dalam cerita selalu dipakai. |
+| E02 | Memilih operasi dari satu kata kunci | Gambarkan perubahan kuantitas | Pilih operasi dari hubungan kuantitas, bukan satu kata. |
+| E03 | Mengabaikan satuan | Tulis satuan setiap langkah | Samakan satuan sebelum operasi dan tulis satuan pada jawaban. |
+| E04 | Tidak memeriksa sisa | Tulis hasil sebagai kelompok + sisa | Pastikan jumlah kelompok dan sisa membangun kembali jumlah awal. |
+| E05 | Jawaban benar tanpa penjelasan | Minta siswa menjelaskan mengapa strategi cocok | Penalaran adalah bagian dari bukti, bukan hiasan. |
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M09-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M09-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M09-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 6. Peta sesi dan bukti
+| Sesi | Fokus | Aktivitas | Bukti |
+|---|---|---|---|
+| H01 — Ruang Kendali Misi | Baca/pilah informasi, pilih model | Sortir informasi dan rancang langkah | Rencana dan representasi |
+| H02 — Jalur Strategi | Masalah multi-langkah dengan operasi/satuan | Pilih strategi, hitung, cek | Prosedur dan satuan |
+| H03 — Presentasi Solusi | Masalah campuran dan transfer | Selesaikan kasus baru, jelaskan alternatif | Rubrik proses lengkap |
+| Klinik guru | Konferensi solusi | Guru meminta alasan dan mengubah satu kondisi soal | Fleksibilitas strategi dan transfer |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M09-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 7. Review
+Setiap item harus dipetakan ke bab prasyarat, diverifikasi hitungannya, dan dicek agar tidak memperkenalkan materi baru. Soal kontekstual harus menyebut data simulasi bila relevan. Belum academic approval.
