@@ -26,7 +26,7 @@ for (let index = 1; index <= 9; index += 1) {
   if (online.length !== expectedOnline) failures.push(code + ": expected " + expectedOnline + " online sessions; found " + online.length);
   if (manual.length !== expectedManual) failures.push(code + ": expected " + expectedManual + " manual sessions; found " + manual.length);
 
-  const title = theme.match(/^\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim();
+  const title = theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim();
   const premise = theme.match(/^- \*\*Premis:\*\*\s*(.+)$/m)?.[1]?.trim();
   const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim();
   if (!html.includes("DRAFT PREVIEW — NOT FOR STUDENT RELEASE")) failures.push(code + ": missing draft/release hold banner");
