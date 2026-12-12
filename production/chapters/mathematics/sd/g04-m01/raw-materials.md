@@ -83,7 +83,7 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 | G04-M01-D02 | Nilai tempat | Berapa nilai digit 5 pada 4.052? | 50 | Digit 5 berada pada puluhan. | Dasar |
 | G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
 | G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
-| G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
+| G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |\n| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.850 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.850 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 50; ke 5.000 = 150. | Transfer |
 
 Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
@@ -109,9 +109,9 @@ Satu kesalahan belum cukup untuk menetapkan diagnosis. Cari pola pada beberapa i
 ## 7. Peta sesi (usulan beban, belum dikunci)
 | Sesi | Tujuan | Aktivitas inti | Bukti |
 |---|---|---|---|
-| H01 — Pusat Kode | Membaca/menulis dan nol sebagai penjaga posisi | Video singkat + tabel empat kolom + scanner digit | Baca/tulis bilangan termasuk nol internal |
-| H02 — Menara Nilai | Menentukan nilai digit dan komposisi/dekomposisi | Manipulasi kartu digit/nilai, bongkar-pasang bilangan | Menjelaskan nilai digit dan mengurai bilangan |
-| H03 — Gerbang Urutan | Membandingkan, mengurutkan, estimasi/kewajaran | Duel bilangan, garis bilangan, tantangan konteks | Alasan perbandingan dan estimasi |
+| H01 — Scanner Arsip | Membaca/menulis dan nol sebagai penjaga posisi | Video singkat + tabel empat kolom + scanner digit | Baca/tulis bilangan termasuk nol internal |
+| H02 — Rak Nilai | Menentukan nilai digit dan komposisi/dekomposisi | Manipulasi kartu digit/nilai, bongkar-pasang bilangan | Menjelaskan nilai digit dan mengurai bilangan |
+| H03 — Gerbang Kode | Membandingkan, mengurutkan, estimasi/kewajaran | Duel bilangan, garis bilangan, tantangan konteks | Alasan perbandingan dan estimasi |
 | Teacher Clinic | Transfer dan klarifikasi | Guru meminta penjelasan strategi dan memberi item baru | Bukti lisan/tulisan dan keputusan tindak lanjut |
 
 Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi resmi buku. Uji beban perlu memastikan A–D dan estimasi realistis; jangan menambah video hanya untuk mengisi kuota.
