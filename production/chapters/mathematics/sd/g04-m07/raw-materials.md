@@ -81,3 +81,14 @@ Mapping tersedia. Contoh bersifat draft; daftar bangun ruang dan terminologi har
 - Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
 - Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
 - Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
+
+
+## 8. Kontrak video demonstrasi → latihan HTML
+
+| Cluster | Soal dan demonstrasi video | Kesalahan umum | Soal HTML baru | Hint/feedback |
+|---|---|---|---|---|
+| Klasifikasi sifat | Tampilkan segitiga tegak lalu segitiga diputar. Prompt singkat: “Apa yang tetap?” Hitung tiga sisi lurus dan tiga titik sudut. | Mengubah nama bentuk karena orientasinya berubah. | HTML-M07-CLASS-01: klasifikasikan bentuk tertutup dengan 4 sisi lurus yang tidak memiliki empat sisi sama panjang. | Hint: hitung sisi dan periksa sifatnya. Feedback: segiempat; tidak semua segiempat adalah persegi. |
+| Komposisi/dekomposisi | Bentuk rumah dari satu persegi panjang dan satu segitiga; demonstrasikan dua posisi yang sama-sama valid. | Menganggap hanya ada satu susunan benar. | HTML-M07-COMP-01: buat dua susunan berbeda dari dua segitiga dan satu persegi panjang; jelaskan bagian. | Hint: putar/ubah posisi komponen. Feedback menerima lebih dari satu susunan yang memenuhi syarat. |
+| Bangun ruang | Cocokkan kaleng, kotak, dadu, bola dengan model tabung, balok/kubus, bola; tunjukkan ciri yang terlihat. | Menyamakan gambar datar dengan objek ruang; menyebut semua kotak sebagai kubus. | HTML-M07-3D-01: pilih model yang paling sesuai untuk kotak sepatu dan jelaskan cirinya. | Hint: bandingkan bidang dan bentuk keseluruhan. Feedback: balok; tidak semua bidang harus persegi. |
+
+Video: soal → prompt pikir singkat → demonstrasi → alasan → jawaban/cek → miskonsepsi → variasi. HTML memberi soal baru dan hint bertahap. Q07 tentang enam bidang persegi tetap HOLD sampai source-check menyetujui daftar ciri kubus.
