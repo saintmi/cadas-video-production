@@ -94,6 +94,4 @@ Semua mapping Reguler sudah mempunyai target bulan pengajaran dan bukti penguasa
 - Kerangka TKA SMP: https://pusmendik.kemendikdasmen.go.id/tka/kerangka/smp/
 
 
----
-
-> Migration note (12 December 2026): imported from `saintmi/cadas-cara-cerdas/docs/materi/reguler/matematika/AUDIT-URUTAN-MATEMATIKA-KELAS-4-9.md` at application main commit `cfd5aedd94476c491748a7e391342fe54757540e`. This is a preserved source snapshot, not automatic academic approval. Apply the conflict policy in [Migration Register](../../migration/ACADEMIC-DOCUMENT-MIGRATION.md). Chapter dossiers and newer approved sources take precedence.
+> Migrated from `cadas-cara-cerdas` main (12 Dec 2026). Snapshot preservation only; validate against newer chapter dossiers and migration policy before treating as current.
