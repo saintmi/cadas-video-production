@@ -1,104 +1,115 @@
-# CADAS Academic Documentation Migration Register
+# CADAS Documentation Consolidation Register
 
-**Effective date:** 12 December 2026  
-**Destination / sole source of truth:** `saintmi/cadas-video-production/production/`  
-**Policy:** academic and production documents are maintained only in this repository. Application implementation documentation remains in `saintmi/cadas-cara-cerdas/docs/aplikasi/` because it describes application code, not curriculum or lesson content.
+**Updated:** 12 December 2026  
+**Canonical documentation repository:** `saintmi/cadas-video-production`  
+**Policy:** all CADAS documentation is maintained in this repository. The application and Voice Studio repositories remain code/service repositories and retain only short README pointers after migration acceptance.
 
-## 1. Authority and conflict resolution
+## 1. Repository boundary
 
-When two documents overlap, select the newest **substantive and most specific** source, using this order:
-
-1. Latest approved chapter dossier (`references.md`, `raw-materials.md`, `thematic-concept.md`) for chapter-level content.
-2. Latest approved curriculum/mapping source for cross-chapter scope.
-3. Latest universal standard for format and workflow only.
-4. Older drafts and implementation-era guides are historical evidence; they must not override a newer chapter decision.
-
-A newer timestamp alone does not make a document academically approved. Compare content, review status, source pins, and recorded decisions. Where two statements conflict and approval is unresolved, mark the issue `CONFLICT — REVIEW REQUIRED`; do not silently merge incompatible requirements.
-
-## 2. Canonical target layout
-
-```text
-production/
-  README.md                         # one entry point
-  standards/                        # cross-subject production standards
-  curriculum/                       # cross-chapter curriculum, calendar, mappings
-  chapters/<subject>/<level>/<id>/  # one dossier per chapter
-    README.md
-    chapter.json
-    references.md
-    raw-materials.md
-    thematic-concept.md
-    outputs/                        # video, HTML, script, audio, captions, assets
-    qa/                             # evidence, backtests, audit and release checks
-    versions/                       # change history only when needed
-  theme-library/                    # reusable narrative patterns, not chapter content
-  audio/                             # voice/audio technical and production contract
-  migration/                         # one-time migration register and legacy map
-```
-
-## 3. Repository boundary
-
-- `cadas-video-production/production/`: sole home of curriculum, academic source material, thematic design, production assets, QA evidence, audio/video/HTML lesson deliverables, academic approvals and chapter release records.
-- `cadas-cara-cerdas/`: application code, runtime/API/database/security/deployment documentation only. It may link to canonical academic documents but must not retain editable copies.
-- `cadas-voice-studio/`: legacy rollback source while its application code migration is completed. It is not an academic or production-document source of truth.
-
-## 4. Source-to-destination register
-
-| Source in `cadas-cara-cerdas/docs/` | Canonical destination in this repository | Decision |
+| Repository | Ongoing responsibility | Documentation policy |
 |---|---|---|
-| `materi/KALENDER_AKADEMIK_CADAS_2026-2027_BASELINE.md` | `production/curriculum/calendar/2026-2027-baseline.md` | Migrate as cross-program calendar baseline; update only against authoritative annual calendars. |
-| `materi/reguler/matematika/AUDIT-URUTAN-MATEMATIKA-KELAS-4-9.md` | `production/curriculum/mathematics/regular/grade-4-9-sequence-audit.md` | Migrate as cross-chapter audit; retain phase-vs-grade caveat. |
-| `materi/reguler/matematika/CHAPTER-SESSION-PLANNING-MATEMATIKA-KELAS-4-9.md` | `production/curriculum/mathematics/regular/grade-4-9-session-planning.md` | Migrate as cross-chapter planning baseline; chapter-specific newer session maps take precedence. |
-| `materi/reguler/matematika/PANDUAN_PENGEMBANGAN_MATERI_MATEMATIKA.md` | `production/standards/subject/mathematics-content-development.md` | Treat as historical discussion draft; reconcile against the current academic pipeline and chapter dossiers before adopting any rule. |
-| `materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md` | `production/curriculum/mathematics/regular/sd/grade-4-mapping.md` | Migrate as mapping baseline; chapter dossiers and newer owner decisions supersede conflicting details. |
-| `materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md` | `production/curriculum/mathematics/regular/sd/grade-5-mapping.md` | Migrate as mapping baseline. |
-| `materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md` | `production/curriculum/mathematics/regular/sd/grade-6-mapping.md` | Migrate as regular mapping; do not merge with TKA. |
-| `materi/reguler/matematika/SMP/Kelas 7/MATERIAL-MAPPING-KELAS-7.md` | `production/curriculum/mathematics/regular/smp/grade-7-mapping.md` | Migrate as regular mapping. |
-| `materi/reguler/matematika/SMP/Kelas 8/MATERIAL-MAPPING-KELAS-8.md` | `production/curriculum/mathematics/regular/smp/grade-8-mapping.md` | Migrate as regular mapping. |
-| `materi/reguler/matematika/SMP/Kelas 9/MATERIAL-MAPPING-KELAS-9-REGULER.md` | `production/curriculum/mathematics/regular/smp/grade-9-mapping.md` | Migrate as regular mapping; do not merge with TKA. |
-| `materi/TKA/matematika/SD/Kelas 6/MATERIAL-MAPPING-TKA-MATEMATIKA-KELAS-6.md` | `production/curriculum/mathematics/tka/sd/grade-6-mapping.md` | Migrate as separate TKA mapping. |
-| `materi/TKA/matematika/SMP/Kelas 9/MATERIAL-MAPPING-TKA-MATEMATIKA-KELAS-9.md` | `production/curriculum/mathematics/tka/smp/grade-9-mapping.md` | Migrate as separate TKA mapping. |
-| `materi/TKA/bindo/SD/Kelas 6/MATERIAL-MAPPING-TKA-BAHASA-INDONESIA-KELAS-6.md` | `production/curriculum/bahasa-indonesia/tka/sd/grade-6-mapping.md` | Migrate as separate TKA mapping. |
-| `materi/TKA/bindo/SMP/Kelas 9/MATERIAL-MAPPING-TKA-BAHASA-INDONESIA-KELAS-9.md` | `production/curriculum/bahasa-indonesia/tka/smp/grade-9-mapping.md` | Migrate as separate TKA mapping. |
-| `materi/reguler/matematika/SD/Kelas 4/Semester 1/Bab 1 - Misi Kurir Angka/**` | `production/chapters/mathematics/sd/g04-m01/**` | Reconcile file-by-file; newer chapter dossier wins. Preserve unique HTML/media evidence in chapter outputs/QA; do not overwrite newer source files. |
-| `materi/reguler/matematika/SMP/Kelas 7/Semester 1/Aljabar/**` | `production/chapters/mathematics/smp/g07-m04/**` | Reconcile file-by-file; keep unique scripts, SRT, manifests and QA as outputs in the chapter dossier. |
-| `produksi/PANDUAN_PRODUKSI_MATERI_CADAS.md` | `production/standards/production-workflow.md` | Historical operational guide; current pipeline + universal standard take precedence when newer. Merge still-valid details once, never retain a second active guide. |
-| `produksi/CANONICAL_LESSON_DATA.template.json` | `production/chapters/_template/` | Reconcile schema with current chapter/template contracts; keep one machine-readable canonical template. |
-| `video-production/LEARNING-VIDEO-FACTORY-SPEC.md` | `production/standards/video-factory.md` | Migrate as production system specification; reconcile with current runtime implementation truth. |
-| `assessment/AI_FREE_ESSAY_BENCHMARK.md` | `production/assessment/free-essay-benchmark.md` | Migrate as assessment-engineering benchmark contract, not student material. |
-| `assessment/GEMINI_50_KEY_BACKTEST_SETUP.md` | `production/assessment/gemini-key-pool-backtest.md` | Migrate as secure test procedure; never migrate secrets. |
-| `VOICE-STUDIO-APP-TO-APP.md` | `production/audio/cadas-voice-studio-integration.md` | Migrate as audio production/integration contract; keep technical implementation pointers to app repo. |
-| `produksi/PLAN_PREVIEW_READINESS_VERCEL_HOBBY.md` | `cadas-cara-cerdas/docs/operations/` | Application deployment plan, NOT academic/production content; must remain in application repository, outside the academic source of truth. |
-| `aplikasi/PANDUAN_UTAMA_APLIKASI_CADAS.md` | `cadas-cara-cerdas/docs/aplikasi/` | Application documentation; intentionally remains in application repo. |
-| `assets/brand/cadas-logo.png` and `cadas-logo.png` | `cadas-video-production/assets/brand/` or shared asset registry | Brand asset, not academic document; keep one binary copy in the appropriate shared asset location. |
+| `cadas-video-production` | All CADAS docs: product/technical architecture, integrations, security, operations, curriculum, academic dossiers, production, QA, release records | Sole maintained documentation home |
+| `cadas-cara-cerdas` | CADAS application code | Keep only `docs/README.md` as a pointer after migration is accepted; do not maintain duplicate documents |
+| `cadas-voice-studio` | Voice Studio service code | Keep only `docs/README.md` as a pointer after migration is accepted; do not maintain duplicate documents |
 
-## 5. Already canonical in the video-production repository
+The central repository has two distinct domains:
+- `docs/`: product/technical architecture, API, integrations, security, operations, governance.
+- `production/`: curriculum, academic sources, thematic design, chapter production outputs, QA and release evidence.
 
-- `production/chapters/**`: active per-chapter dossiers and outputs.
-- `production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md`: current cross-subject draft standard; chapter decisions remain authoritative for subject/chapter specifics.
-- `docs/ACADEMIC-MATERIAL-PIPELINE.md`: current chapter workflow contract; consolidate under `production/standards/` after all references are updated.
-- `docs/G04-*.md`: current G04 technical/session references, but their generators and tests have path dependencies. Relocate only as an atomic code+documentation migration; never leave generators pointing to removed paths.
-- Existing `production/chapters/mathematics/sd/g04-m01` through `g04-m09` dossiers supersede older G04 material copies in the application repo where they conflict.
+"One location" means one repository, not one giant file or one flat directory.
 
-## 6. Migration controls
+## 2. Backup and source integrity
 
-No source document may be deleted until:
-1. its destination file exists and is reviewed;
-2. unique content is preserved and conflicts are resolved;
-3. repository-wide references, generators, tests, workflow files and deployment inputs are updated;
-4. CI and relevant backtests pass on the destination commit;
-5. the application repository contains only a short pointer where a link is needed.
+Pre-simplification Git baselines are recorded in [BACKUP-BASELINE-2026-12-12.md](BACKUP-BASELINE-2026-12-12.md). No original files have been deleted from either source repository.
 
-Migration status is tracked in the single checklist at the end of this file. Do not create per-batch migration plans.
+The original 71 Markdown/text documents under `cadas-cara-cerdas/docs/` (excluding the pointer `docs/README.md`) have been copied byte-for-byte into:
+`docs/legacy-source/cadas-cara-cerdas/`
 
-## 7. Checklist
+The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into:
+`docs/integration/voice-studio/`
 
-- [x] Establish one production entry point in video-production.
-- [x] Define one repository boundary: academic and lesson-production documentation belongs only to video-production.
-- [ ] Migrate all 80 files under application `docs/` through the source-to-destination map and complete conflict checks.
-- [ ] Update all application references and code/test path dependencies.
-- [ ] Remove editable academic/production copies from application repo after verified migration.
-- [ ] Merge Voice Studio code and its technical docs into video-production and verify runtime/deployment before retiring the legacy repo.
-- [ ] Verify CI and chapter backtests; record PASS/FAIL by exact commit and scope.
+The original source files remain in their repositories until path/link/code/CI dependencies are checked and the retirement commit is verified. Archived source copies are immutable references, not active standards.
 
-**Important:** A checked migration-policy item is not evidence that all files have already been moved. The unchecked items above remain incomplete until their evidence is recorded.
+## 3. Active central documents
+
+### Technical and product
+- [Product and Learning Platform](../../docs/architecture/PRODUCT-AND-LEARNING-PLATFORM.md)
+- [HTML Learning Player Contract](../../docs/architecture/HTML-LEARNING-PLAYER-CONTRACT.md)
+- [Assessment and Evaluator Governance](../../docs/assessment/ASSESSMENT-AND-EVALUATOR-GOVERNANCE.md)
+- [Production and Release Governance](../../docs/operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md)
+- [Voice Studio documentation index](../../docs/integration/voice-studio/README.md)
+
+### Academic and production
+- [Academic Content Standard](../standards/ACADEMIC-CONTENT-STANDARD.md)
+- [Production Workflow](../standards/PRODUCTION-WORKFLOW.md)
+- [Curriculum index](../curriculum/README.md)
+- Chapter dossiers in `production/chapters/`
+
+## 4. Curriculum files moved into canonical program paths
+
+The following active mappings are present in `production/curriculum/`:
+
+| Program | Source coverage | Central destination | Status |
+|---|---|---|---|
+| Mathematics Regular SD | Grades 4, 5, 6 | `mathematics/regular/sd/grade-4/5/6-mapping.md` | Copied/indexed |
+| Mathematics Regular SMP | Grades 7, 8, 9 | `mathematics/regular/smp/grade-7/8/9-mapping.md` | Copied/indexed |
+| Mathematics TKA | SD Grade 6, SMP Grade 9 | `mathematics/tka/sd/grade-6-mapping.md`, `smp/grade-9-mapping.md` | Copied/indexed |
+| Bahasa Indonesia TKA | SD Grade 6, SMP Grade 9 | `bahasa-indonesia/tka/sd/grade-6-mapping.md`, `smp/grade-9-mapping.md` | Copied/indexed |
+| Calendar | 2026/2027 baseline | `calendar/2026-2027-baseline.md` | Present; source snapshot retained |
+
+Mapping content was copied from the source documents. This is a location/ownership consolidation, not a claim that every curriculum mapping has passed academic review. Regular and TKA remain separate.
+
+## 5. Source archive disposition and unresolved reconciliation
+
+| Source group | Central handling | Active decision |
+|---|---|---|
+| Application blueprint (336 KB) | Full source archived; distilled into product/platform and HTML Player contracts | Historical execution logs are not active status; verify current implementation separately |
+| Production guide (113 KB) | Full source archived; workflow and release governance distilled | Prompt library and H01-specific historical notes are not active SOP |
+| Mathematics development guide (58 KB) | Full source archived; curriculum maps/planning placed under curriculum; global academic rules distilled | Draft-only discussion and superseded decisions are not active |
+| Free Essay benchmark | Source archived | Benchmark thresholds require expert-gold dataset and academic approval; migrate/verify active benchmark procedure before feature activation |
+| Gemini 50-key setup | Source archived | Conflicts with strict no-quota-evasion/no-cross-project auto-rotation policy; do not use as production policy |
+| G04 Bab 1 legacy package | All 71 source docs include the old Bab 1 files in archive | Reconcile unique academic evidence against current G04-M01 dossier before retiring source |
+| G07-M04 Aljabar legacy package | Source documents archived | Reconcile unique academic decisions and production assets against current G07-M04 dossier before retiring source |
+| Preview readiness plan | Source archived | Historical branch/Hobby plan; not current release policy |
+| Voice Studio docs | Seven docs copied to central integration folder | Reconcile provider policy and CADAS-side persistence claims; do not assume external Google approval or durable storage without evidence |
+| Voice Studio app-to-app plan in app repo | Source archived | Conflicts with Voice Studio integration status on durable storage/asset retrieval; resolve against code and live smoke tests |
+
+## 6. Known conflicts that remain open
+
+1. **Gemini quota/key behavior:** the legacy 50-key setup describes rotating after 401/403/429; Voice Studio security documents prohibit automatic project rotation to bypass quotas. The stricter fail-closed behavior applies until written policy is verified.
+2. **Google policy approval:** some Voice Studio docs say owner confirmation was received; the deployment checklist still asks for written confirmation. An environment flag is not evidence of external approval.
+3. **Durable audio storage:** the CADAS app integration source describes CADAS Blob/Neon job persistence as implemented, but its own note says no authenticated end-to-end TTS/Blob/Neon smoke test was verified. Voice Studio docs state it does not persist WAV and cannot retrieve by asset UUID. Treat end-to-end persistence as unverified until a live test proves it.
+4. **G04 session maps:** teacher master and student-safe map must remain separate. Existing scripts and backtests read the current `docs/` paths. No relocation or merge until all code and tests are updated atomically.
+5. **Chapter metadata templates:** schema 1.1.0 `chapter.json` is the current template for new dossiers; schema 1.0.0 `chapter.template.json` remains as legacy candidate pending exhaustive reference checks. Existing chapter metadata is not mass-migrated.
+
+## 7. Deletion/retirement gate
+
+Do not delete original source files until all conditions pass:
+1. exact source content is preserved centrally (or intentionally superseded with a documented decision);
+2. every unique content item is reconciled to an active document, chapter output, QA record, or explicitly obsolete archive;
+3. internal Markdown links, code paths, scripts, tests, workflows, and deployment references are checked;
+4. source repository CI passes after replacing its docs with a pointer;
+5. central repository CI and relevant curriculum/chapter backtests pass;
+6. no application/Voice Studio runtime depends on the source document path;
+7. owner review is complete.
+
+A failed or missing CI run blocks deletion. No destructive cleanup is authorized by a successful copy alone.
+
+## 8. Current migration status
+
+- [x] Backup baseline recorded for all three repositories.
+- [x] 71/71 app repository Markdown/text documents copied to central legacy archive.
+- [x] 7/7 Voice Studio technical documents copied to central integration folder.
+- [x] Main application blueprint, production guide, and mathematics development guide archived byte-for-byte.
+- [x] Active product/platform, Learning Player, assessment governance, production/release governance documents created.
+- [x] Regular SD/SMP and TKA curriculum mapping documents copied/indexed in canonical program paths.
+- [x] README pointers added to app and Voice Studio repositories.
+- [ ] Full per-file content reconciliation of 71 app documents (archive copy is not content approval).
+- [ ] Reconcile G04 Bab 1 and G07-M04 unique content into current chapter dossiers.
+- [ ] Reconcile Voice Studio/API policy conflicts against implementation and live tests.
+- [ ] Exhaustive link/reference scan and source path dependency verification.
+- [ ] Replace legacy source docs with README-only pointers in app and Voice Studio repositories.
+- [ ] Run source and central CI/backtests after retirement changes.
+- [ ] Owner manual audit and final acceptance.
+
+**Status:** centralized copies and first-level consolidation are complete for the indexed source files. Documentation retirement, exhaustive reconciliation, and final acceptance are not complete. Do not describe the whole migration as PASS yet.
