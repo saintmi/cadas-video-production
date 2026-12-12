@@ -78,7 +78,7 @@ Mapping content was copied from the source documents. This is a location/ownersh
 1. **Gemini quota/key behavior:** the legacy 50-key setup describes rotating after 401/403/429; Voice Studio security documents prohibit automatic project rotation to bypass quotas. The stricter fail-closed behavior applies until written policy is verified.
 2. **Google policy approval:** some Voice Studio docs say owner confirmation was received; the deployment checklist still asks for written confirmation. An environment flag is not evidence of external approval.
 3. **Durable audio storage:** the CADAS app integration source describes CADAS Blob/Neon job persistence as implemented, but its own note says no authenticated end-to-end TTS/Blob/Neon smoke test was verified. Voice Studio docs state it does not persist WAV and cannot retrieve by asset UUID. Treat end-to-end persistence as unverified until a live test proves it.
-4. **G04 session maps:** teacher master and student-safe map remain separate. They have been moved to `production/chapters/mathematics/sd/g04-shared/`; the builder, four backtests/scripts, all nine chapter metadata files, 18 raw/theme documents, integrated audit, and operations handoff references have been updated. Root-level copies are retained temporarily until the current CI run passes.
+4. **G04 session maps:** teacher master and student-safe map remain separate. They have been moved to `production/chapters/mathematics/sd/g04-shared/`; the builder, four backtests/scripts, all nine chapter metadata files, 18 raw/theme documents, integrated audit, and operations handoff references have been updated. Root-level copies have been retired after the new-path backtests passed; no active G04 session document remains in the root `docs/` folder.
 5. **Chapter metadata templates:** schema 1.1.0 `chapter.json` is the current template for new dossiers; schema 1.0.0 `chapter.template.json` remains as legacy candidate pending exhaustive reference checks. Existing chapter metadata is not mass-migrated.
 
 ## 7. Deletion/retirement gate
@@ -162,3 +162,6 @@ The seven detailed Voice Studio documents have been consolidated into three acti
 - `CREDENTIAL-AND-DATA-SECURITY.md`
 
 The seven originals are retained in `docs/integration/voice-studio/archive/source/`; their old names are now compatibility pointers. The central Voice Studio README identifies the unresolved written Google approval gate and unverified durable audio persistence.
+
+### Finalized G04 path validation
+The G04 relocation and metadata path changes passed central CI in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859). The old root-level G04 documents have been retired; the canonical records live under `production/chapters/mathematics/sd/g04-shared/`. The original long-form session architecture is in its `archive/` subfolder.
