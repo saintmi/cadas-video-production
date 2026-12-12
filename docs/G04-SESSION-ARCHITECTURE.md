@@ -99,3 +99,10 @@ Every cycle also has one manual session ID: `<chapter>-C<n>-MANUAL`. Manual sess
 7. Time estimates must be realistic and add up. Session count is not a proxy for video count.
 8. If source review or learner workload requires a change, update the canonical allocation and all affected dossiers together; record the rationale and rerun cross-chapter tests.
 9. This is a session architecture baseline, not evidence that the current 18 dossier files already pass. Batch acceptance requires dossier-by-dossier reconciliation.
+
+
+## Canonical per-session delivery map
+
+The 48-row session count/ID table above is paired with **[G04-SESSION-DELIVERY-MAP.md](G04-SESSION-DELIVERY-MAP.md)**. That teacher/QA-only map is authoritative for every session's prerequisites, video ID, distinct guided HTML ID, independent practice item, transfer task, three-stage hint ladder, explanatory feedback, estimated workload, teacher follow-up and evidence. It contains teacher answer keys; the student HTML generator must never read or publish those keys.
+
+Each of the 36 online sessions must complete the sequence: worked video → guided HTML task → independent item → transfer task → evidence capture. The 12 manual sessions use the preceding online evidence for diagnosis, targeted intervention and transfer recheck. Workload values are estimates pending learner pilot, not measured results.
