@@ -238,3 +238,27 @@ Jika dokumen baru belum disetujui, dokumen lama yang telah disetujui tetap menja
 - [ ] Penghapusan/arsip sumber lama setelah bukti PASS.
 
 **Kesimpulan status:** rekomendasi struktur dan konsolidasi sudah ditetapkan, tetapi audit penuh semua 80 dokumen dan perubahan kode/path masih belum selesai. Jangan menyatakan migrasi atau CI sudah PASS sebelum bukti per commit tersedia.
+
+## 8. Implementasi awal — 12 Desember 2026
+
+### Sudah dikerjakan
+- [x] Backup baseline Git ketiga repository dicatat di [BACKUP-BASELINE-2026-12-12.md](BACKUP-BASELINE-2026-12-12.md).
+- [x] Draft konsolidasi authoring dibuat di `production/standards/ACADEMIC-CONTENT-STANDARD.md`.
+- [x] Workflow produksi ringkas dibuat di `production/standards/PRODUCTION-WORKFLOW.md`.
+- [x] `production/README.md` diarahkan ke dua dokumen konsolidasi dan backup.
+- [x] `docs/README.md` menjelaskan dokumen lama sebagai bahan konsolidasi sementara, bukan tempat menambah aturan baru.
+- [x] Template README menyatakan `chapter.json` schema 1.1.0 sebagai template kerja baru dan `chapter.template.json` schema 1.0.0 sebagai legacy candidate yang belum boleh dipakai untuk dossier baru.
+
+### Belum dilakukan — sengaja ditahan sampai bukti kompatibilitas tersedia
+- [ ] Menghapus atau mengubah empat dokumen standar/pipeline lama menjadi redirect. Sumber asli dipertahankan agar owner dapat membandingkannya.
+- [ ] Menghapus `chapter.template.json`. Pencarian referensi otomatis belum memberikan bukti cukup untuk memastikan tidak ada pemakai eksternal.
+- [ ] Memindahkan dokumen G04 lintas bab. Dua delivery map masih dibaca langsung oleh generator dan backtest melalui path `docs/`; pemindahan harus atomik bersama perubahan path dan pengujian.
+- [ ] Migrasi penuh seluruh dokumen aplikasi dan Voice Studio. Inventaris telah dilakukan, tetapi audit isi per dokumen dan verifikasi referensi belum selesai.
+- [ ] Menghapus salinan lama di repo aplikasi/Voice Studio.
+- [ ] Menyatakan CI PASS. Workflow untuk commit konsolidasi terakhir masih berjalan saat pencatatan ini dibuat.
+
+### Catatan kompatibilitas G04
+Script `build-g04-student-html.mjs` membaca student-safe delivery map. Backtest `backtest-g04-session-delivery-map.mjs` memeriksa master map dan student-safe map serta memastikan generator hanya membaca student-safe map. Backtest `backtest-g04-video-session-plan.mjs` membaca master map. Karena itu dua map tidak boleh digabung dan tidak boleh dipindahkan tanpa memperbarui semua path tersebut dalam satu perubahan.
+
+### Status review owner
+Dokumen konsolidasi berstatus working draft. Owner dapat memberi komentar per dokumen; perubahan berikutnya harus diterapkan pada sumber kanonis, lalu dokumen pembanding disinkronkan atau ditutup setelah persetujuan.
