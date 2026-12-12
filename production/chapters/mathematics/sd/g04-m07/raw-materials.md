@@ -5,7 +5,7 @@
 **Sumber pengendali:** `references.md`
 
 ## 1. Cakupan dan batas
-Mapping CADAS: ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara; pengenalan bangun ruang. Prasyarat: mengenali garis/lengkungan dan membedakan bentuk dasar; titik sulit utama adalah mengklasifikasikan berdasarkan sifat, bukan posisi atau orientasi gambar.
+Mapping CADAS: ciri segitiga, segiempat, segi banyak; komposisi/dekomposisi bangun dengan lebih dari satu cara. Pengenalan bangun ruang diperlakukan sebagai retrieval/prasyarat Fase A, bukan kompetensi inti baru Fase B. Prasyarat: mengenali garis/lengkungan dan membedakan bentuk dasar; titik sulit utama adalah mengklasifikasikan berdasarkan sifat, bukan posisi atau orientasi gambar.
 
 **Batas:** tidak memasukkan rumus luas/keliling, sudut formal, simetri/transformasi formal, volume rumus, jaring-jaring kompleks, atau klasifikasi bangun berdasarkan definisi yang melampaui mapping. Gunakan istilah sesuai buku/ATP yang akan diverifikasi.
 
@@ -19,7 +19,7 @@ Klasifikasi tidak bergantung pada apakah bangun berdiri tegak, miring, panjang, 
 Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai dengan cara berbeda. Contoh: persegi panjang dapat diurai menjadi dua segitiga melalui diagonal; bentuk rumah sederhana dapat disusun dari persegi panjang dan segitiga. Satu bentuk dapat memiliki lebih dari satu uraian yang benar. Siswa harus menyebutkan bagian yang digunakan dan memastikan tidak ada celah/tumpang tindih yang tidak dimaksud.
 
 ### Pengenalan bangun ruang
-Bangun ruang memiliki isi/ruang tiga dimensi. Kenali kubus, balok, tabung, kerucut, dan bola melalui benda nyata/model sesuai daftar dalam sumber buku. Fokus pada ciri visual: sisi/bidang, rusuk, titik sudut bila sesuai tingkat kelas; benda nyata dapat memiliki permukaan lengkung. Jangan menyamakan gambar 2D dengan objek 3D yang diwakilinya.
+Bangun ruang ditampilkan sebagai retrieval visual dari pengalaman Fase A: cocokkan benda nyata dengan model kubus, balok, tabung, kerucut, dan bola. Fokus pada pengenalan bentuk keseluruhan dan perbedaan benda 3D dengan gambar 2D. Jangan mengajarkan klasifikasi formal sisi/rusuk/titik sudut, jaring-jaring, volume, atau rumus baru dalam M07. Daftar dan istilah harus sesuai sumber Fase A yang dipin; Q07 tentang enam bidang persegi tetap HOLD sampai bukti sumber langsung dan reviewer menyetujuinya.
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
@@ -43,7 +43,7 @@ Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [p
 | G04-M07-Q03 | Mengapa lingkaran bukan segi banyak? | Batasnya lengkung, bukan ruas garis lurus | Definisi segi banyak |
 | G04-M07-Q04 | Susun bentuk rumah dari satu persegi panjang dan satu segitiga. | Banyak susunan posisi mungkin | Nilai bentuk komponen dan gabungan |
 | G04-M07-Q05 | Sebutkan satu cara mengurai persegi panjang menjadi dua bagian. | Diagonal menjadi dua segitiga atau garis tengah menjadi dua persegi panjang | Uraian harus menutup bentuk tanpa tumpang tindih |
-| G04-M07-Q06 | Benda mana yang menyerupai tabung: kaleng, bola, atau dadu? | Kaleng | Bentuk permukaan dan dua bidang lingkaran |
+| G04-M07-Q06 | (Retrieval Fase A) Benda mana yang menyerupai tabung: kaleng, bola, atau dadu? | Kaleng | Pengenalan bentuk keseluruhan; bukan pengajaran sifat formal tabung |
 | G04-M07-Q07 | Sebuah bangun ruang memiliki 6 bidang persegi sama besar. | Kubus | Keenam bidang persegi kongruen |
 
 Q07 `[HOLD-SOURCE-CHECK]` — hanya digunakan setelah daftar ciri kubus dikonfirmasi sesuai sumber akademik. Penyebutan keluarga belah ketupat adalah catatan guru/lanjutan, bukan target materi siswa pada bab ini.

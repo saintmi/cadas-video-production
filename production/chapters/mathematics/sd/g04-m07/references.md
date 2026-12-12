@@ -51,6 +51,10 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 **CADAS crosswalk:** Buku Siswa Bab 5, printed pp. 139–176: characteristics of plane shapes and composition/decomposition. The 2025 Fase B guide's CP printed p. 13 specifies triangle, quadrilateral and polygon characteristics plus composition/decomposition in more than one way. Keep formal angle/area/transformations out unless separately approved.
 
+### Additional Fase A retrieval boundary for M07 solids
+
+The 2025 guide's Fase B CP (printed p. 13) specifies plane-shape characteristics and composition/decomposition, not new formal solid-geometry properties. Its Fase A essential-material section (printed pp. 52–53) introduces recognition of familiar plane/solid shapes, including cube, cylinder, cuboid, cone and sphere. Therefore M07's solid-object gallery is retrieval/bridging only. Do not assess formal 3D properties, nets, spatial construction or volume as new M07 competencies. Q07 (six equal square faces → cube) remains HOLD until direct source evidence and academic reviewer approval.
+
 ### Verification status and guardrails
 - Section headings and printed page ranges above were checked against the official PDF table of contents and relevant section headings on 2026-12-12.
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.

@@ -39,7 +39,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 **Strategi efisien yang layak diuji:** hanya setelah langkah 0 lolos, untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
 - Alasan: unit bagian (1/n) sama besar pada kedua pecahan; lebih banyak unit berarti nilai lebih besar.
 - Contoh: 5/8 > 3/8.
-- Non-contoh: 2/3 dan 3/5 tidak boleh diputuskan hanya dari pembilang; ukuran unit berbeda.
+- Catatan guru (bukan item siswa): 2/3 dan 3/5 tidak boleh diputuskan hanya dari pembilang; ukuran unit berbeda. Jangan meminta siswa membandingkan penyebut berbeda karena bukan target bab ini.
 - Batas: hanya penyebut sama dan keseluruhan sama; tidak berlaku otomatis untuk penyebut berbeda.
 - Efisiensi: menghindari konversi ke desimal atau penyebut sama karena tidak diperlukan pada domain ini.
 - Status: CANDIDATE — strategi matematis sah pada domain terbatas, tetapi belum diukur manfaat pedagogis dan belum disetujui reviewer. Tidak disebut shortcut universal.
@@ -54,14 +54,16 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 | G04-M05-Q03 | Lengkapi 1/2 = __/8. | 4/8 | Kedua bagian menunjukkan setengah yang sama |
 | G04-M05-Q04 | Kisi 100 kotak, 25 diarsir. Tulis pecahan per seratus dan persen. | 25/100 dan 25% | 25 dari 100 |
 | G04-M05-Q05 | Hubungkan 0,5 dengan pecahan sederhana dan persen. | 1/2 dan 50% | Lima per sepuluh sama dengan setengah |
-| G04-M05-Q06 | Apakah 2/3 lebih besar dari 3/5 karena 3>2? | Tidak; 2/3 > 3/5 tetapi alasan itu salah. | Gunakan model/pecahan senilai: 10/15 > 9/15 |
+| G04-M05-Q06 | Dua pita sama panjang: pita A diarsir 2 dari 4 bagian sama, pita B diarsir 3 dari 6 bagian sama. Apakah bagian yang diarsir sama? Jelaskan dengan model. | Ya; 2/4 = 3/6 = 1/2, sehingga panjang bagian yang diarsir sama. | Pastikan keseluruhan sama panjang dan setiap pita dibagi sama besar; bandingkan panjang arsiran. |
 
-Catatan Q06: kunci menilai alasan, bukan hanya pilihan. Contoh ini sengaja menguji kesalahan penalaran yang kebetulan menghasilkan kesimpulan benar.
+Catatan Q06: item ini menguji pecahan senilai melalui dua model visual; jangan mengubahnya menjadi perbandingan algoritmik pecahan beda penyebut.
 
 ### Rubrik mini Q06 (penilaian alasan, 0–2)
 - 0: hanya menyebut benar/salah tanpa penjelasan yang relevan.
 - 1: menyatakan bahwa alasan pembilang saja tidak cukup, tetapi belum menjelaskan keseluruhan/penyebut yang berbeda.
-- 2: menjelaskan bahwa 2/3 dan 3/5 memiliki ukuran bagian berbeda; pembilang tidak dapat dibandingkan langsung ketika penyebut berbeda, dan menyebut atau menunjukkan model/penyebut sama.
+- 2: menjelaskan bahwa kedua pita memiliki keseluruhan sama panjang dan arsiran 2/4 serta 3/6 menempati panjang yang sama; menghubungkan keduanya dengan 1/2.
+- 1: menyatakan nilainya sama tetapi belum memberi bukti model.
+- 0: menyatakan berbeda tanpa alasan atau membandingkan pembilang saja.
 
 ## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
@@ -104,7 +106,7 @@ Soal dan contoh adalah draft. Strategi banding pembilang hanya berlaku pada peny
 
 Setiap adegan: soal → prompt pikir singkat → demonstrasi langsung → alasan representasi → jawaban dan verifikasi → kesalahan umum → variasi. HTML tidak mengulang soal video; ia memberi item transfer baru.
 
-**Catatan domain:** perbandingan pembilang hanya sah bila penyebut dan keseluruhan sama. Contoh 2/3 vs 3/5 tidak boleh diselesaikan dengan melihat pembilang; gunakan model yang sama besar atau pecahan senilai yang sah. Pecahan-desimal-persen hanya pada contoh konkret yang dinyatakan; jangan menggeneralisasi bahwa semua pecahan menjadi desimal berhenti.
+**Catatan domain:** perbandingan pembilang hanya sah bila penyebut dan keseluruhan sama. Contoh penyebut berbeda 2/3 vs 3/5 hanya catatan guru untuk menjelaskan mengapa pembilang tidak boleh dibandingkan langsung; bukan target, bukan soal siswa, dan tidak boleh masuk video/HTML siswa. Pecahan-desimal-persen hanya pada contoh konkret yang dinyatakan; jangan menggeneralisasi bahwa semua pecahan menjadi desimal berhenti. Pecahan-desimal-persen hanya pada contoh konkret yang dinyatakan; jangan menggeneralisasi bahwa semua pecahan menjadi desimal berhenti.
 
 
 ## Canonical session map — authoritative 48-session allocation

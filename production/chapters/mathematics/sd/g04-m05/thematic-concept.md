@@ -47,7 +47,7 @@ Studio cerah, ilustrasi makanan generik tanpa merek. Setiap potongan diberi gari
 | Klinik | “Temukan kesalahan pada resep ini.” | Tanpa video wajib | Audit gambar tidak sama besar dan alasan keliru | Penjelasan lisan/tulisan |
 
 ## 8. Gate
-Tema PROPOSED. Validasi batas desimal/persen, contoh penyebut sama/berbeda, aksesibilitas visual, dan beban materi sebelum produksi.
+Tema PROPOSED. Validasi batas desimal/persen, contoh penyebut sama, pecahan senilai berbasis model, aksesibilitas visual, dan beban materi sebelum produksi. Q06 menggunakan dua pita sama panjang: 2/4 dan 3/6; siswa membandingkan arsiran melalui model, bukan algoritma beda penyebut.
 
 
 ## 9. Revisi choreography video → HTML
