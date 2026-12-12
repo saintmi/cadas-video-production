@@ -1,20 +1,24 @@
 # CADAS Academic & Production Sources
 
-**Satu-satunya pusat dokumen materi dan produksi CADAS:** [`production/`](../production/README.md).
+**Pusat tunggal dokumen materi dan produksi CADAS:** [production/](../production/README.md).
 
-Mulai pekerjaan kurikulum, raw materials, thematic concept, video, HTML, audio, QA, backtest, approval dan rilis dari sana. Jangan membuat atau memperbarui salinan materi di repository aplikasi atau Voice Studio.
+Mulai pekerjaan kurikulum, raw materials, thematic concept, video, HTML, audio, QA, backtest, approval, dan rilis dari lokasi ini. Jangan membuat salinan editable di repository aplikasi atau Voice Studio.
 
-- [Pusat acuan tunggal](../production/README.md)
-- [Daftar bab](../production/chapters/CHAPTER-REGISTRY.md)
-- [Standar universal raw materials dan thematic concept](../production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md)
-- [Migration register — sumber lama dan keputusan versi](../production/migration/ACADEMIC-DOCUMENT-MIGRATION.md)
+## Global rules
+- [CADAS Academic Content Standard](../standards/ACADEMIC-CONTENT-STANDARD.md)
+- [CADAS Production Workflow](../standards/PRODUCTION-WORKFLOW.md)
+- [Chapter Registry](../chapters/CHAPTER-REGISTRY.md)
+- [Migration register](../migration/ACADEMIC-DOCUMENT-MIGRATION.md)
 
-## Batas tanggung jawab repo
+## Curriculum
+- [Mathematics Regular](mathematics/regular/README.md)
+- [Mathematics TKA](mathematics/tka/README.md)
+- [Bahasa Indonesia TKA SD](bahasa-indonesia/tka/sd/README.md)
+- [Bahasa Indonesia TKA SMP](bahasa-indonesia/tka/smp/README.md)
+- [Calendar 2026/2027](calendar/2026-2027-baseline.md)
 
-- `cadas-video-production`: semua materi akademik dan hasil produksi CADAS.
-- `cadas-cara-cerdas`: kode aplikasi dan dokumentasi teknis aplikasi saja.
-- `cadas-voice-studio`: aplikasi/layanan audio legacy sampai migrasi kode terverifikasi.
+## Repository boundary
+All CADAS documentation, academic source materials, production standards, technical architecture, integrations, QA evidence, and release records are maintained in `cadas-video-production`. The application and Voice Studio repositories remain code/service repositories with short pointers to this central documentation home.
 
-## Aturan versi
-
-Sumber terbaru dan paling spesifik menjadi acuan. Dokumen bab terbaru mengalahkan draft lama atau standar generik dalam keputusan yang spesifik untuk bab tersebut. Perbedaan yang belum disetujui ditandai konflik; jangan digabung diam-diam.
+## Version policy
+Approval status outranks recency. A newer draft does not supersede an older approved source. Resolve conflicts explicitly and preserve source pins.
