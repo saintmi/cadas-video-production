@@ -32,7 +32,7 @@ for (const line of online) {
     if (taskIds.has(id)) failures.push(`${sessionId}: duplicate delivery ID ${id}`);
     taskIds.add(id);
   }
-  const chapter = sessionId.slice(0, 7).toLowerCase();
+  const chapter = sessionId.match(/^M\\d{2}/)?.[0].toLowerCase();
   const rawPath = path.join(root, chapter, "raw-materials.md");
   const themePath = path.join(root, chapter, "thematic-concept.md");
   const raw = fs.readFileSync(rawPath, "utf8");
