@@ -1,0 +1,240 @@
+# Audit Dokumentasi CADAS dan Rekomendasi Penyederhanaan
+
+**Tanggal audit:** 12 Desember 2026  
+**Cakupan inventaris:** `cadas-cara-cerdas`, `cadas-video-production`, `cadas-voice-studio` pada branch `main`.  
+**Tujuan:** menghilangkan dokumen ganda/bertentangan dan menetapkan satu rumah dokumentasi CADAS.  
+**Status:** audit struktur dan substansi prioritas; belum merupakan persetujuan akademik isi setiap bab.
+
+## 1. Kesimpulan eksekutif
+
+Masalah utama bukan hanya dokumen tersebar di beberapa repo. Masalah yang lebih besar adalah **terlalu banyak dokumen yang mencampur fungsi berbeda dan saling mengklaim sebagai sumber kebenaran**.
+
+Inventaris saat audit:
+- `cadas-cara-cerdas`: 80 file di bawah `docs/` (termasuk panduan aplikasi yang sangat besar, dokumen materi, produksi, assessment, integrasi, dan aset).
+- `cadas-video-production`: 469 file dokumentasi/Markdown di seluruh repo (termasuk dossier bab dan artefak QA). Jumlah ini bukan berarti 469 dokumen kebijakan; sebagian besar adalah file per bab dan bukti produksi.
+- `cadas-voice-studio`: 7 dokumen di `docs/` ditambah README.
+
+**Rekomendasi utama:** seluruh dokumen CADAS dipusatkan di repository `cadas-video-production`, tetapi jangan dipaksa menjadi satu folder atau satu dokumen raksasa. Satu repo menjadi rumah dokumentasi; di dalamnya hanya ada pembagian fungsi yang jelas:
+- `docs/` untuk arsitektur, integrasi, API, keamanan, deployment, operasional dan tata kelola sistem;
+- `production/` untuk kurikulum, acuan akademik, materi bab, konsep tematik, hasil produksi dan bukti QA.
+
+Repo aplikasi dan Voice Studio menjadi repo kode/layanan. Keduanya hanya menyimpan README teknis singkat yang menunjuk ke dokumen kanonis di repo video; tidak menyimpan salinan editable dari dokumentasi CADAS.
+
+## 2. Temuan audit prioritas
+
+### A. Tiga standar raw materials/thematic concepts saling tumpang tindih — P0
+
+Dokumen yang dibandingkan:
+- `docs/RAW-MATERIALS-GENERATION-STANDARD.md` — menyatakan governing authoring standard, versi 1.0.0.
+- `docs/THEMATIC-CONCEPT-GENERATION-STANDARD.md` — menyatakan governing creative/instructional standard, versi 1.0.0.
+- `production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md` — satu standar gabungan, tetapi statusnya masih DRAFT.
+- `docs/ACADEMIC-MATERIAL-PIPELINE.md` — mendefinisikan tiga dokumen kerja per bab dan tahapan pipeline.
+
+Temuan:
+- Dua standar terpisah sudah mengatur aturan isi raw materials dan thematic concept.
+- Standar universal mengulang sebagian besar kontrak yang sama tetapi masih berstatus draft.
+- Pipeline mengulang struktur dossier, aturan sumber, dan quality gates.
+- Status otoritas menjadi ambigu: dua dokumen menyebut governing standard, sedangkan dokumen gabungan lebih baru secara struktur tetapi masih draft.
+
+**Keputusan yang direkomendasikan:**
+1. Satukan isi yang masih berlaku ke satu dokumen: `production/standards/ACADEMIC-CONTENT-STANDARD.md`.
+2. Di dalamnya cukup ada dua bagian besar: Raw Materials dan Thematic Concept, ditambah aturan bersama (traceability, IDs, approval, student/teacher separation, accessibility).
+3. Pindahkan alur kerja, tahapan, dan status gate dari `ACADEMIC-MATERIAL-PIPELINE.md` menjadi bagian workflow singkat pada dokumen yang sama atau `production/README.md`.
+4. Dokumen tiga standar lama diubah menjadi arsip/redirect satu kali, lalu dihapus setelah seluruh tautan dan CI diperbarui.
+5. Status DRAFT/GOVERNING harus diselaraskan; satu standar tidak boleh sekaligus menjadi draft dan governing.
+
+### B. Dua template metadata bab — P0
+
+Ditemukan:
+- `production/chapters/_template/chapter.json` — schemaVersion 1.1.0, memuat `workingDocuments` dan `designDecisions`.
+- `production/chapters/_template/chapter.template.json` — schemaVersion 1.0.0, struktur berbeda dan lebih lama.
+
+**Rekomendasi:** tetapkan `chapter.json` sebagai satu template metadata. Hapus `chapter.template.json` setelah memeriksa generator/validator dan semua referensi. Validator harus memvalidasi satu schema version, bukan dua format paralel. Jangan mengubah metadata bab yang sudah ada secara massal sebelum skema final disetujui.
+
+### C. G04: dokumen inti sudah berada di dossier, tetapi peta sesi penting masih di root docs — P0
+
+Dokumen yang ada:
+- Dossier M01–M09 di `production/chapters/mathematics/sd/g04-m01` sampai `g04-m09`, masing-masing telah memiliki `references.md`, `raw-materials.md`, `thematic-concept.md`, dan `chapter.json`.
+- `production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md`.
+- Lima dokumen lintas bab/session/player masih berada di `docs/`: `G04-CROSS-CHAPTER-COHERENCE.md`, `G04-HTML-VIDEO-PLAYER.md`, `G04-SESSION-ARCHITECTURE.md`, `G04-SESSION-DELIVERY-MAP.md`, `G04-SESSION-STUDENT-DELIVERY-MAP.md`.
+
+Temuan:
+- Integrated audit sendiri menunjuk ke `docs/G04-SESSION-...` sebagai canonical session sources. Jadi pusat materi belum sepenuhnya mandiri di `production/`.
+- Teacher delivery map dan student-safe delivery map berbeda tujuan keamanan; keduanya tidak boleh digabung menjadi satu file yang berisiko mengekspos answer key.
+- Session architecture berpotensi mengulang isi delivery maps.
+- Cross-chapter coherence adalah bukti audit, bukan standar permanen.
+- HTML/video player contract adalah kontrak teknis produksi/integrasi, bukan raw materials.
+
+**Keputusan yang direkomendasikan:**
+- Pindahkan kelima dokumen ke satu folder G04 lintas bab, misalnya `production/chapters/mathematics/sd/g04-shared/` atau `production/chapters/mathematics/sd/g04-program/`.
+- Pertahankan dua delivery maps sebagai master teacher dan derived student-safe data; nyatakan dengan jelas sumber mana yang boleh dibaca generator siswa.
+- Ringkas `G04-SESSION-ARCHITECTURE.md` menjadi ringkasan keputusan atau gabungkan informasi uniknya ke integrated audit; jangan simpan peta sesi ketiga.
+- Pindahkan cross-chapter coherence menjadi bagian dari QA integrated audit, bukan standar.
+- Pindahkan HTML/video player contract ke kontrak produksi teknis G04 atau dokumen integrasi sistem jika berlaku lintas bab.
+- Update semua generator, backtest, dan tautan dalam satu perubahan atomik. File tidak boleh dipindahkan sebelum path dependency diperbarui.
+
+### D. Panduan Pengembangan Materi Matematika 58 KB — P0
+
+`cadas-cara-cerdas/docs/materi/reguler/matematika/PANDUAN_PENGEMBANGAN_MATERI_MATEMATIKA.md` berstatus *Discussion Draft 0.3*, tetapi berkembang menjadi dokumen besar yang mencampur:
+- falsafah/metode akademik;
+- aturan paket HTML;
+- penilaian dan peran guru/AI;
+- mapping kelas 4–9;
+- TKA SD/SMP;
+- kalender Balikpapan;
+- keputusan operasional owner;
+- prompt/alur produksi dan integrasi aplikasi.
+
+**Masalah:** satu dokumen memegang terlalu banyak domain. Sebagian isinya sudah dipecah menjadi mapping kurikulum, chapter session planning, pipeline, dan dossier bab. Jika dipindah utuh, duplikasi akan bertambah.
+
+**Rekomendasi:**
+- Jangan jadikan dokumen ini acuan aktif.
+- Ambil hanya prinsip akademik yang masih berlaku ke standar akademik universal.
+- Mapping kelas dan TKA masuk ke `production/curriculum/`.
+- Keputusan khusus bab masuk ke dossier bab.
+- Kontrak aplikasi masuk ke `docs/` teknis.
+- Pertanyaan diskusi lama, asumsi yang sudah diputuskan, dan keputusan yang sudah digantikan dikeluarkan dari dokumen aktif; simpan sebagai arsip historis jika dibutuhkan untuk audit.
+
+### E. Panduan Produksi Materi CADAS 113 KB — P0
+
+`cadas-cara-cerdas/docs/produksi/PANDUAN_PRODUKSI_MATERI_CADAS.md` mencampur workflow produksi, kontrak HTML/Player, integrasi aplikasi, audio/video/YouTube, prompt library, acceptance gates, serta catatan status pilot H01.
+
+**Masalah:** ini monolit yang tumpang tindih dengan pipeline akademik, dua standar authoring, dokumen integrasi teknis, dan dossier H01/G04. Bagian status H01 bersifat historis dan tidak cocok menjadi SOP universal.
+
+**Rekomendasi:**
+- Jangan pindahkan dokumen utuh sebagai panduan aktif.
+- Ekstrak workflow ringkas (input → academic lock → design → produce → QA → approve → release) ke satu SOP produksi.
+- Ekstrak kontrak teknis ke `docs/INTEGRATION-CONTRACTS.md` atau dokumen teknis yang sudah ada.
+- Ekstrak prompt yang masih dipakai ke satu `production/prompts/` dengan versi dan tujuan; hapus prompt duplikat/obsolete setelah pemeriksaan.
+- Catatan H01, hasil audit, dan status pilot dipindahkan ke dossier bab dan QA.
+- Seluruh bagian yang hanya mengulang standar akademik dihapus dari SOP produksi.
+
+### F. Chapter Session Planning 39 KB dan Audit Urutan 8 KB — P1
+
+`CHAPTER-SESSION-PLANNING-MATEMATIKA-KELAS-4-9.md` memuat alokasi sesi, aturan desain, tema/cerita per bab, brief kreatif, dan quality gate. `AUDIT-URUTAN-MATEMATIKA-KELAS-4-9.md` memuat temuan audit mapping dan urutan prasyarat.
+
+**Rekomendasi:**
+- Pertahankan satu dokumen kurikulum lintas bab yang ringkas: mapping, prasyarat, dan asumsi kalender.
+- Session count/ID/jenis sesi final disimpan di dossier bab dan `chapter.json`; jangan diulang di dokumen mapping, planning, thematic concept, dan README.
+- Tema/judul/cerita per bab hanya di `thematic-concept.md`; jangan menyimpan daftar tema paralel dalam session planning.
+- Temuan audit yang sudah ditutup menjadi keputusan ringkas di mapping/references; laporan audit panjang masuk arsip QA, bukan acuan aktif.
+- Pisahkan Regular dan TKA dengan jelas; jangan gabungkan scope meskipun level kelas sama.
+
+### G. G04 Bab 1 di repo aplikasi — beberapa dokumen master yang bertumpang tindih — P1
+
+Paket lama Bab 1 memuat `MASTER_MATERI_BAB1`, `REKONSTRUKSI_AKADEMIK_BAB1`, `CANONICAL_LESSON_DATA`, matriks validasi, blueprint evidence, handoff, SOP produksi/QA, storyboard dan naskah video versi 1.0/1.1, HTML preview dan release manifest.
+
+**Rekomendasi:**
+- Dossier G04-M01 terbaru di repo video menjadi sumber akademik aktif; jangan menggantinya dengan master plan lama.
+- `MASTER_MATERI` dan `REKONSTRUKSI_AKADEMIK` adalah dokumen perencanaan historis yang perlu dibandingkan satu kali untuk mengambil keputusan unik yang belum masuk dossier.
+- `CANONICAL_LESSON_DATA` hanya dipertahankan sebagai data mesin jika generator benar-benar membutuhkannya; jika tidak, jadikan artefak turunan dari raw materials dan jangan dipelihara manual.
+- Matriks validasi dan blueprint evidence digabungkan ke `references.md`/QA bila masih relevan.
+- SOP Bab 1 diganti oleh SOP umum + checklist QA per bab; catatan status historis masuk QA.
+- Storyboard versi lama: pilih versi final berdasarkan isi dan status review, bukan angka versi semata. Naskah/storyboard/SRT/HTML yang benar-benar dipakai tetap sebagai output produksi.
+- Release manifest adalah metadata rilis, bukan dokumen akademik; simpan hanya satu manifest aktual per versi output.
+
+### H. G07-M04 Aljabar — dokumen perencanaan dan status tersebar — P1
+
+Folder lama Aljabar memuat konsep akademik, rancangan video/HTML, rancangan enam sesi, quality gate, status produksi, handoff Canva/Voice Studio, naskah, manifest, timecode, dan SRT.
+
+**Rekomendasi:**
+- Tiga sumber bab tetap: references, raw materials, thematic concept.
+- Rancangan video/HTML dan rancangan sesi yang berisi keputusan sumber digabung ke thematic concept; jangan menjadi dokumen sumber tambahan.
+- Storyboard, narration, timecode, manifest, SRT adalah output produksi dan tetap dipisah per video.
+- Quality gate dan status produksi digabung menjadi satu `qa/README.md`/release checklist dengan status yang terhubung ke versi dokumen dan output.
+- Handoff Canva/Voice Studio menjadi metadata atau README singkat dalam folder output video, bukan acuan akademik.
+
+## 3. Penyederhanaan yang disarankan
+
+### Struktur final minimum
+
+```text
+cadas-video-production/
+  README.md                         # pintu masuk tunggal repo
+  docs/
+    README.md                       # indeks dokumentasi teknis
+    architecture/                   # arsitektur sistem dan worker
+    integration/                    # app, Learning Player, Voice Studio, APIs
+    operations/                     # deployment, secrets, publishing, runbooks
+    governance/                     # kebijakan repo, release, blocker, QA global
+  production/
+    README.md                       # pintu masuk materi/produksi
+    standards/
+      ACADEMIC-CONTENT-STANDARD.md  # satu standar akademik gabungan
+      PRODUCTION-WORKFLOW.md        # satu workflow produksi ringkas
+    curriculum/                     # mapping dan kalender lintas bab
+    chapters/
+      _template/                    # satu template metadata + 3 template sumber
+      <subject>/<level>/<chapter>/
+        README.md                   # status dan tautan saja
+        chapter.json                # metadata mesin saja
+        references.md               # sumber, mapping, batas, keputusan
+        raw-materials.md            # isi akademik dan assessment
+        thematic-concept.md         # pengalaman belajar dan desain delivery
+        outputs/                    # storyboard, script, video, HTML, audio, SRT
+        qa/                         # audit, backtest, release evidence
+    theme-library/                  # pola reusable saja
+    prompts/                        # prompt aktif yang benar-benar dipakai
+    audio/                          # standar audio lintas bab, bila diperlukan
+    migration/                      # audit dan register migrasi sementara
+```
+
+### Batas jumlah dokumen acuan aktif
+
+- Global: 1 standar akademik + 1 workflow produksi + 1 index.
+- Kurikulum: 1 mapping/sequence source per program/jenjang; jangan simpan salinan mapping di session planning.
+- Setiap bab: 3 dokumen sumber + 1 metadata mesin + 1 README ringkas.
+- QA: satu kumpulan evidence per tahap/rilis; jangan membuat laporan status duplikat yang isinya sama.
+- Output: boleh banyak file karena tiap file adalah artefak produksi, bukan dokumen kebijakan.
+
+## 4. Aturan versi dan konflik
+
+Urutan otoritas:
+1. Sumber kurikulum resmi yang dipin pada `references.md`.
+2. Keputusan akademik yang sudah disetujui dan memiliki reviewer/tanggal.
+3. Raw materials terbaru yang sudah disetujui.
+4. Thematic concept terbaru yang sudah disetujui, tunduk pada raw materials.
+5. Output turunan yang mengikuti versi sumber yang tercatat.
+6. Draft/brainstorm/laporan lama hanya bukti historis.
+
+Jika dokumen baru belum disetujui, dokumen lama yang telah disetujui tetap menjadi acuan sampai konflik ditutup. Jangan memilih versi hanya berdasarkan tanggal commit atau angka versi.
+
+## 5. Urutan pelaksanaan yang direkomendasikan
+
+| Prioritas | Tindakan | Alasan | Syarat selesai |
+|---|---|---|---|
+| P0 | Bekukan pembuatan dokumen baru di repo aplikasi dan Voice Studio; arahkan ke repo video | Menghentikan pertambahan duplikasi | README tiap repo menunjuk ke lokasi kanonis |
+| P0 | Satukan 3 standar authoring + pipeline menjadi 1 standar akademik | Konflik governing/draft | Satu standar, satu status, seluruh link diperbarui |
+| P0 | Pilih satu template chapter JSON dan validasi generator | Dua schema bersaing | Validator dan generator memakai schema yang sama |
+| P0 | Relokasi dokumen G04 lintas bab dan update path generator/backtest atomik | Sumber sesi G04 masih di docs root | Semua backtest G04 dan CI PASS |
+| P0 | Audit konflik Bab 1 lama vs G04-M01 dossier baru | Mencegah konten lama hidup kembali | Semua informasi unik ditangani; hanya dossier baru aktif |
+| P1 | Pecah dua panduan monolit menjadi standar/workflow/teknis/arsip | Mengurangi beban baca dan kontradiksi | Tidak ada salinan aktif; informasi unik tidak hilang |
+| P1 | Konsolidasikan session planning dan mapping lintas kelas | Menghindari jumlah sesi/tema ganda | Sesi final hanya di dossier bab |
+| P1 | Konsolidasikan QA/status per bab | Mengurangi laporan status duplikat | Satu status aktual dengan bukti tertaut |
+| P2 | Pindahkan seluruh dokumen teknis Voice Studio ke repo video | Satu pusat dokumentasi | Kontrak, deployment, security, API dan CI terdokumentasi |
+| P2 | Hapus salinan lama dari repo aplikasi setelah verifikasi | Menutup sumber ganda | Tidak ada link rusak; CI app tetap PASS |
+
+## 6. Hal yang tidak boleh disederhanakan secara keliru
+
+- Jangan gabungkan Regular dan TKA menjadi satu mapping.
+- Jangan gabungkan teacher master dan student-safe map jika itu menghilangkan batas keamanan jawaban.
+- Jangan hapus storyboard, SRT, script, manifest atau HTML yang merupakan output aktual dan bukti produksi.
+- Jangan menghapus log audit jika berisi keputusan atau bukti yang tidak ada di dossier.
+- Jangan memindahkan G04 maps tanpa memperbarui generator/backtest yang membacanya.
+- Jangan menyebut dokumen approved hanya karena CI hijau.
+- Jangan menjadikan satu file raksasa sebagai pengganti 20 file kecil; yang dibutuhkan adalah satu rumah dan satu sumber aktif per fungsi.
+
+## 7. Status audit
+
+- [x] Inventaris struktur ketiga repo.
+- [x] Identifikasi konflik standar raw/thematic/pipeline.
+- [x] Identifikasi duplikasi template chapter metadata.
+- [x] Audit prioritas dokumen Matematika, produksi, G04, dan G07-M04 dari isi/heading/status.
+- [x] Rekomendasi target struktur dan batas dokumen aktif.
+- [ ] Pemeriksaan seluruh isi 80 dokumen aplikasi satu per satu.
+- [ ] Pemeriksaan seluruh referensi internal/eksternal dan path generator sebelum relokasi.
+- [ ] Implementasi konsolidasi P0 dan pengujian.
+- [ ] Migrasi dan verifikasi semua dokumen Voice Studio.
+- [ ] Penghapusan/arsip sumber lama setelah bukti PASS.
+
+**Kesimpulan status:** rekomendasi struktur dan konsolidasi sudah ditetapkan, tetapi audit penuh semua 80 dokumen dan perubahan kode/path masih belum selesai. Jangan menyatakan migrasi atau CI sudah PASS sebelum bukti per commit tersedia.
