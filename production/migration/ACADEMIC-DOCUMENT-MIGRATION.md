@@ -25,8 +25,7 @@ Pre-simplification Git baselines are recorded in [BACKUP-BASELINE-2026-12-12.md]
 The original 79 non-pointer files under `cadas-cara-cerdas/docs/` have been copied byte-for-byte into (71 Markdown files, 2 PNG assets, 4 JSON files, 1 HTML preview, and 1 SRT file):
 `docs/legacy-source/cadas-cara-cerdas/`
 
-The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into:
-`docs/integration/voice-studio/`
+The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into `docs/integration/voice-studio/archive/source/`. Their old filenames are compatibility pointers. Three consolidated active contracts now govern service/integration, Gemini TTS provider policy, and credential/data security.
 
 The original source files have now been retired from both source repositories after exact central copies were verified against the pre-change Git baseline. Each source repository retains only `docs/README.md` as a pointer. Archived source copies are immutable references, not active standards.
 
@@ -155,3 +154,11 @@ The post-retirement app CI exposed one machine-readable template still consumed 
 - Failing post-retirement run: [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) — failure isolated to missing template path; other learning API/browser/intelligence jobs passed.
 - Fix commit: [a76ddfd](https://github.com/saintmi/cadas-cara-cerdas/commit/a76ddfd956064d3ededbc5e7736e5cd3deee3379).
 - Latest app README/fix workflow run: [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) — queued at update time. Do not mark app retirement PASS until it completes successfully.
+
+### Voice Studio simplification
+The seven detailed Voice Studio documents have been consolidated into three active contracts:
+- `SERVICE-AND-INTEGRATION-CONTRACT.md`
+- `GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md`
+- `CREDENTIAL-AND-DATA-SECURITY.md`
+
+The seven originals are retained in `docs/integration/voice-studio/archive/source/`; their old names are now compatibility pointers. The central Voice Studio README identifies the unresolved written Google approval gate and unverified durable audio persistence.
