@@ -13,8 +13,8 @@ const extractSection = (content, startPattern, endPattern) => {
   const end = lines.findIndex((line, index) => index > start && endPattern.test(line));
   return lines.slice(start + 1, end < 0 ? lines.length : end).join("\n").trim();
 };
-const parseDeliveryMap = (content) => new Map(content.split("\\n")
-  .filter((line) => /^\\| M\\d{2}-C\\d-O[123] \\|/.test(line))
+const parseDeliveryMap = (content) => new Map(content.split("\n")
+  .filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line))
   .map((line) => {
     const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
     return [cells[0], { videoId: cells[2], guidedId: cells[3], independentId: cells[4], independentPrompt: cells[5], transferId: cells[7], transferPrompt: cells[8], hints: cells[10], workload: cells[11] }];
