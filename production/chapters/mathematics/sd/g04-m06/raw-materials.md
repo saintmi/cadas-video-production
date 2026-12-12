@@ -23,12 +23,12 @@ Estimasi bukan tebak acak. Pilih benda acuan (misalnya panjang penggaris 30 cm, 
 Luas permukaan datar dapat diperkirakan dengan banyaknya ubin persegi satuan yang menutupi bidang. Volume ruang dapat diperkirakan dengan banyak kubus satuan yang mengisi ruang. Perhatikan bahwa luas menghitung penutupan bidang (dua dimensi), sedangkan volume menghitung pengisian ruang (tiga dimensi). Kapasitas wadah dapat didemonstrasikan dengan satuan isi yang sama.
 
 ## 3. Teknik efisien / Cara Cepat CADAS — kandidat terbatas
-**Kandidat: konversi melalui unit acuan 100 cm per meter dan 1.000 g per kilogram.**
+**Keputusan: NO_VALID_SHORTCUT.** Konversi melalui unit acuan 100 cm per meter dan 1.000 g per kilogram dipertahankan sebagai strategi konsep/representasi, bukan shortcut khas.
 - Contoh 4 m = 4×100 cm = 400 cm; 2.500 g = 2 kg 500 g.
 - Alasan: setiap satuan besar terdiri dari jumlah tetap satuan kecil.
 - Efisiensi: gunakan tabel dua kolom (satuan besar/satuan kecil) agar perpindahan unit tidak mengubah besaran.
 - Batas: bukan trik untuk semua pengukuran; estimasi tetap membutuhkan acuan benda dan pengukuran nyata. Jangan mengajarkan “geser koma” sebagai aturan tanpa makna.
-- Status: strategi representasi yang efisien, bukan shortcut khas; CANDIDATE dan perlu validasi apakah membantu tanpa menimbulkan kesalahan nol/satuan.
+- Status: **NO_VALID_SHORTCUT** untuk shortcut komputasional khusus. Strategi tabel dua kolom tetap diajarkan sebagai strategi inti; jangan diberi label Cara Cepat sampai ada bukti bahwa ia benar-benar mengurangi langkah.
 
 ## 4. Contoh soal draft
 | ID | Soal | Kunci dan alasan | Validator |
