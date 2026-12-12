@@ -47,6 +47,6 @@ Pada commit tersebut ditemukan paket akademik rinci *Bab 1 — Bilangan Cacah sa
 
 ## Audit status — current
 
-**Batch 1 (M01–M03): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 sections G–H, printed pp. 39–47. Keep multiplication/division within 100 and preserve arrays, equal groups, partitive/quotitive division, inverse relationship and remainder interpretation. The 2025 Fase B CP vs elaboration discrepancy remains a scope decision; do not widen beyond the approved boundary without academic review.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS pada batas materi dan hitungan contoh: array/kelompok sama banyak, partitif vs quotitif, operasi balik, sisa dan keputusan kapasitas; seluruh kasus hitung yang ditelusuri konsisten. Batas bilangan tetap sampai 100. EXTERNAL REVIEW REQUIRED: putuskan secara akademik perbedaan redaksi CP (100) dan elaborasi materi esensial (1.000); jangan memperluas sebelum keputusan. Tidak ada shortcut yang disetujui.
 
-Instructional rule: M03 uses two cycles with distinct O1/O2/O3 sessions and manual clinics. Check each online session has a unique worked example, immediate different HTML task, staged hints, explanatory feedback and transfer. Video segment plan is not a produced asset.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
