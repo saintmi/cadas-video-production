@@ -63,6 +63,6 @@ The 2025 guide's Fase B CP (printed p. 13) specifies plane-shape characteristics
 
 ## Audit status — current
 
-**Batch 3 (M07–M09): NOT PASS / HOLD.** Crosswalk: textbook Chapter 5, pp. 139–176. Fase B focuses plane-shape properties and multiple compositions/decompositions. Familiar solid names are retrieval from Fase A only; do not assess new formal 3D properties. Q07 (six equal square faces → cube) remains excluded from student-facing material until direct source evidence and academic approval are recorded.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS dengan pengecualian terkendali. Klasifikasi bangun datar berbasis sifat/orientasi dan komposisi alternatif konsisten. Bangun ruang hanya retrieval Fase A. Q07 (enam sisi persegi → kubus) tetap HOLD dan wajib dikecualikan dari materi/asesmen siswa sampai bukti sumber dan persetujuan akademik tersedia. EXTERNAL REVIEW REQUIRED: konfirmasi istilah dan daftar bentuk.
 
-Instructional rule: one cycle; classify by properties despite rotation, accept multiple valid decompositions, ensure drag interactions have keyboard/tap alternatives and text equivalents.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
