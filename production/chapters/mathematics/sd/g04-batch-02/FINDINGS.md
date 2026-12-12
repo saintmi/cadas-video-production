@@ -36,3 +36,8 @@ Backtest: **15/15 PASS** for the listed calculations/representations. This is no
 6. Independent human academic and instructional approval.
 
 Batch 2 disposition: **REVISED — REVIEW PENDING**. No derivative production starts.
+
+
+## Retest addendum — source and video plan (2026-12-12)
+
+M04–M06 chapter-level textbook page crosswalks are now present in their references files; the old finding that all page/source crosswalks were missing is superseded. Remaining source/academic blockers are narrower: M05 mapping phrase interpretation and M06 length/mass terminology and scope. M05's 2/3 vs 3/5 counterexample is teacher-only and explicitly excluded from student teaching/assessment. Video segment counts and durations are reconciled with the delivery map (M04 3/17 min; M05 6/34 min; M06 3/17 min). Batch remains review pending.

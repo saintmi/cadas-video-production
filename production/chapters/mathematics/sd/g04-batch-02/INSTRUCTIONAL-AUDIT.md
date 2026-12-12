@@ -36,3 +36,8 @@ The video must not stop on a question for a long silent interval. Each technique
 - [ ] Independent academic/instructional review and human approval recorded.
 
 No video/HTML/Canva generation is authorized from these revised drafts yet.
+
+
+## Retest addendum — video packaging reconciliation (2026-12-12)
+
+The previous chapter-wide video-duration proposals are superseded. M04 and M06 use three session-level segments each (17 planned minutes); M05 uses six segments (34 planned minutes). Each segment is embedded in its corresponding online HTML session. These are planning estimates, not produced media or pilot-validated timings. The 36-session delivery map and CI video/session-plan regression are now the source of truth.

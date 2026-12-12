@@ -35,3 +35,14 @@ Arithmetic and representation checks establish internal consistency, not officia
 Raw materials and thematic concepts have been revised with explicit video worked-example → short think prompt → continuous demonstration → reasoning → answer/check → error → variation → distinct HTML practice choreography.
 
 Batch 2 remains **ACADEMIC_REVIEW_PENDING** until page/source crosswalk, M05 interpretation, M06 terminology/scope, session workload allocation and independent reviewer approval are recorded. No derivative production starts.
+
+
+## Retest addendum — source crosswalk and scope reconciliation (2026-12-12)
+
+- M04 source crosswalk is now recorded and checked: Book Chapter 1 section I, printed pp. 48–54 (factors/multiples), plus Chapter 3, printed pp. 85–102 (picture/number patterns). This closes the old missing chapter-level page crosswalk finding only; item-level mapping remains open.
+- M05 source crosswalk is recorded and checked: Book Chapter 2, printed pp. 55–84. The mapping phrase interpretation remains provisional pending academic reviewer confirmation. The unlike-denominator example 2/3 vs 3/5 is teacher-only context for why numerator-only comparison fails; no common-denominator algorithm is taught or assessed in M05.
+- M06 source crosswalk is recorded and checked: Book Chapter 4, printed pp. 103–138 for area/volume. Length/mass unit relations are mapped to the 2025 Fase B curriculum guide; terminology and exact scope still require academic confirmation.
+- The canonical delivery map now provides estimated workload per session (O1 20 min, O2 20 min, O3 25 min; manual clinic 60 min). Calendar placement and learner-pilot timing remain pending.
+- Video packaging is reconciled: M04/M06 = 3 session segments and 17 planned video minutes each; M05 = 6 segments and 34 planned minutes. CI now checks all chapter video IDs, segment counts and planned minutes.
+
+Batch 2 remains **NOT PASS / HOLD** pending M05 mapping interpretation, M06 terminology/scope confirmation, item-level academic review, learner-pilot validation, rendered accessibility/player testing, independent review and human academic approval.
