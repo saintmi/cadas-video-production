@@ -37,3 +37,9 @@ Long-form source blueprints are preserved under [legacy-source](legacy-source/RE
 - [G04 integrated audit](../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md) — internal audit disposition and external/release gates.
 
 The five previous root-level G04 session documents have been retired from active use. Their maintained versions now live in `production/chapters/mathematics/sd/g04-shared/`; scripts and backtests read those canonical paths. Do not add new G04 session records at the root of `docs/`.
+
+## Technical documentation indexes
+
+- [Architecture](architecture/README.md)
+- [Integration](integration/README.md)
+- [Operations](operations/README.md)
