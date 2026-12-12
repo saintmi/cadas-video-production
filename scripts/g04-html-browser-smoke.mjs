@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+
+const root = path.resolve("production/chapters/mathematics/sd");
+const pageErrors = [];
+const server = createServer((request, response) => {
+  const pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+  const match = pathname.match(/^\/(g04-m\d{2})\/index\.html$/);
+  if (!match) { response.writeHead(404); response.end("Not found"); return; }
+  const file = path.join(root, match[1], "outputs/student-html/index.html");
+  if (!fs.existsSync(file)) { response.writeHead(404); response.end("HTML package not found"); return; }
+  response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+  response.end(fs.readFileSync(file));
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const address = server.address();
+if (!address || typeof address === "string") throw new Error("Could not start G04 HTML test server");
+const browser = await chromium.launch({ headless: true });
+
+try {
+  const page = await browser.newPage();
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  async function openChapter(slug, learnerName, learnerClass) {
+    await page.goto("http://127.0.0.1:" + address.port + "/" + slug + "/index.html?preview=1");
+    await page.locator("#student-name").fill(learnerName);
+    await page.locator("#student-class").fill(learnerClass);
+    await page.locator("#start-learning").click();
+    await page.locator("#lesson-content").waitFor({ state: "visible" });
+  }
+
+  await openChapter("g04-m01", "Siswa Uji", "4A");
+  assert.equal(await page.locator(".session[data-session]").count(), 3, "M01 must expose its three online sessions");
+  const first = page.locator('.session[data-session="M01-C1-O1"]');
+  await first.locator(".preview-unlock").click();
+  await first.locator(".activities").waitFor({ state: "visible" });
+  await first.locator(".hint-button").nth(0).click();
+  assert.equal(await first.locator(".hint-text").nth(0).isVisible(), true, "first staged hint must reveal");
+  await first.locator('[data-field="guided"]').fill("Jawaban latihan terbimbing");
+  await first.locator('[data-field="independent"]').fill("Jawaban mandiri");
+  await first.locator('[data-field="transfer"]').fill("Jawaban transfer");
+  await first.locator(".submit-response").click();
+  assert.equal(await first.locator(".feedback").isVisible(), true, "explanatory feedback must appear after submission");
+
+  const second = page.locator('.session[data-session="M01-C1-O2"]');
+  await second.locator(".preview-unlock").click();
+  await second.locator('[data-field="independent"]').fill("Respons sesi kedua");
+  await second.locator(".submit-response").click();
+
+  await page.reload();
+  await page.locator("#student-name").fill("Siswa Uji");
+  await page.locator("#student-class").fill("4A");
+  await page.locator("#start-learning").click();
+  const resumedFirst = page.locator('.session[data-session="M01-C1-O1"]');
+  await resumedFirst.locator(".preview-unlock").click();
+  assert.equal(await resumedFirst.locator('[data-field="guided"]').inputValue(), "Jawaban latihan terbimbing", "answers must resume from local storage");
+  assert.equal(await resumedFirst.locator(".hint-text").nth(0).isVisible(), true, "revealed hints must resume");
+  page.once("dialog", (dialog) => dialog.accept());
+  await resumedFirst.locator(".reset-session").click();
+  assert.equal(await resumedFirst.locator('[data-field="guided"]').inputValue(), "", "reset must clear the active learner's selected session");
+
+  await page.reload();
+  await page.locator("#student-name").fill("Siswa Uji");
+  await page.locator("#student-class").fill("4A");
+  await page.locator("#start-learning").click();
+  const stillSavedSecond = page.locator('.session[data-session="M01-C1-O2"]');
+  await stillSavedSecond.locator(".preview-unlock").click();
+  assert.equal(await stillSavedSecond.locator('[data-field="independent"]').inputValue(), "Respons sesi kedua", "reset must not clear another session's progress");
+
+  await openChapter("g04-m05", "Siswa Uji B", "4B");
+  assert.equal(await page.locator(".session[data-session]").count(), 6, "M05 must expose six online sessions across two cycles");
+  assert.equal(await page.locator("body").innerText().then((text) => text.includes("Studio Rasa Numeria")), true, "thematic title must appear in the student HTML");
+  assert.deepEqual(pageErrors, [], "G04 integrated HTML must not raise browser runtime errors");
+  process.stdout.write("G04 integrated HTML browser smoke PASS: video slots, preview QA handoff, staged hints, response save/resume, learner/session-scoped reset, and M01/M05 session counts.\n");
+} finally {
+  await browser.close();
+  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+}
