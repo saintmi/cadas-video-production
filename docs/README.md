@@ -33,3 +33,6 @@ Selama masa review, jangan menambah aturan baru ke dokumen lama tersebut. Jangan
 - [Voice Studio central documentation](integration/voice-studio/README.md)
 
 Long-form source blueprints are preserved under [legacy-source](legacy-source/README.md) for traceability; they are not maintained as parallel standards.
+
+- [Assessment documentation index](assessment/README.md)
+- [Free Essay Benchmark](assessment/FREE-ESSAY-BENCHMARK.md)
