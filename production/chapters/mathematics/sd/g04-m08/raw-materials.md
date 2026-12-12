@@ -24,6 +24,8 @@ Sumbu kategori dan sumbu jumlah harus jelas. Tinggi batang dibaca dari garis ska
 ### Interpretasi yang bertanggung jawab
 Kesimpulan harus menyebut data yang mendukungnya. Contoh: “Cerita paling banyak dipilih, yaitu 8 siswa.” Hindari klaim “semua siswa suka cerita” karena data hanya menunjukkan 8 dari 23 respons. Bedakan data sampel kelas dengan fakta umum.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Strategi inti / Cara Cepat CADAS
 
 Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -67,3 +69,12 @@ Validator: jumlah data, legenda, skala, satuan, dan kesimpulan harus konsisten. 
 
 ## 7. Review
 Dataset contoh adalah simulasi. Verifikasi istilah piktogram/diagram gambar dan jenis skala terhadap buku. Tidak ada shortcut hitung yang diklaim. Belum academic approval.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
