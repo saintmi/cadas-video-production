@@ -36,3 +36,10 @@ Long-form source blueprints are preserved under [legacy-source](legacy-source/RE
 
 - [Assessment documentation index](assessment/README.md)
 - [Free Essay Benchmark](assessment/FREE-ESSAY-BENCHMARK.md)
+
+## Chapter-level cross-program records
+
+- [G04 shared program records](../production/chapters/mathematics/sd/g04-shared/README.md) — session architecture, separate teacher/student delivery maps, HTML/video contract, and cross-chapter QA.
+- [G04 integrated audit](../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md) — internal audit disposition and external/release gates.
+
+The previous root-level G04 session documents are being retired after script and dossier references move to the shared chapter folder. Do not add new G04 session records at the root of `docs/`.
