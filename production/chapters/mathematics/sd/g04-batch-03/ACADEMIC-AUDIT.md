@@ -26,3 +26,8 @@ Disposition: **REVISED — SOURCE/ACADEMIC REVIEW PENDING**
 
 ## Retest disposition
 The arithmetic/data consistency checks are internal checks, not academic approval. Batch 3 remains review pending until source page crosswalk, terminology, session workload and independent review are complete.
+
+
+## Retest addendum — M09 data-category assumption
+
+The M09 Q04, video example and HTML fraction/data task were revised to state explicitly that each respondent chooses exactly one category. The M09-C1-O3 independent prompt similarly states one visitor chooses exactly one stall. This removes overlap ambiguity from the stored counts and difference calculations. The corresponding CI regression checks passed in run #566. This wording fix does not close the broader source crosswalk, rubric-policy or independent academic review findings.

@@ -37,3 +37,13 @@ Backtest: **15/15 PASS** for the listed calculations and logic checks. This is n
 7. Run rendered HTML/player accessibility and full learner journey tests after batch approval.
 
 Batch 3 disposition: **REVISED — REVIEW PENDING**. No downstream generation.
+
+
+## Additional ambiguity correction — 2026-12-12
+
+- M09 fraction/data questions now state that each student/visitor selects exactly one sport/stall, so the category counts are mutually exclusive and the stored difference is well-defined.
+- The correction is synchronized across M09 raw materials and thematic concept, plus the independent/transfer delivery map.
+- CI regression guards enforce the exclusivity wording in both the M09 integrated-item bank and the per-session delivery map.
+- Internal CI run #566 passed on code commit `b287f778c030b2b6b6030448a32e605adac9717e`.
+
+This closes the wording ambiguity only; it does not close source, academic, rubric or external-audit findings.
