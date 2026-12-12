@@ -50,3 +50,15 @@ Festival malam yang cerah, bukan layar gelap. Visual lampu, ubin, kursi, dan gar
 
 ## 8. Gate
 Tema PROPOSED. Finalisasi setelah review akademik, uji metode pasangan faktor, uji beban sesi, dan validasi seluruh item terhadap raw materials.
+
+
+## 9. Revisi choreography video → HTML
+
+Video bukan penjelasan satu arah. Untuk tiap teknik, tampilkan soal lengkap, ajukan prompt pikir singkat, lanjutkan langsung ke demonstrasi, jelaskan alasan, cek jawaban, tunjukkan kesalahan umum, lalu variasikan. HTML memberikan soal berbeda, hint bertahap, dan feedback yang menjelaskan alasan.
+
+- **Faktor:** video menyelesaikan 30 benda dalam kelompok 6; HTML meminta siswa menguji 4 sebagai faktor 28. Jangan memakai akar kuadrat dalam instruksi siswa.
+- **Kelipatan:** video melompat tiap 4 pada garis bilangan; HTML meminta lima kelipatan positif pertama dari 6.
+- **Pola:** video melanjutkan 4,9,14; HTML melanjutkan 7,11,15.
+- **Nilai hilang:** video menyelesaikan 38+□=60 dengan cek substitusi; HTML menyelesaikan □−9=17.
+
+Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji pembagian tepat, atau menganggap faktor sama dengan kelipatan), bukan sekadar menampilkan jawaban benar. Jangan tampilkan kunci guru pada layar siswa.
