@@ -17,4 +17,4 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 ## Audit dan sumber historis
 - [Rekonsiliasi paket Bab 1 lama](qa/LEGACY-BAB1-RECONCILIATION.md) — menjelaskan mengapa paket A–I lama tidak dipakai sebagai sumber M01.
 - [G04 shared program records](../g04-shared/README.md) — alokasi 48 sesi dan delivery map.
-- Arsip lama yang relevan tercatat pada [file-level migration inventory](../../../../../../migration/FILE-LEVEL-MIGRATION-INVENTORY.md).
+- Arsip lama yang relevan tercatat pada [file-level migration inventory](../../../../migration/FILE-LEVEL-MIGRATION-INVENTORY.md).
