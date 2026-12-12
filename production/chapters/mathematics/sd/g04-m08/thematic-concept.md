@@ -45,3 +45,13 @@ Ruang redaksi cerah, kartu data, ikon sederhana dan grafik dengan label langsung
 
 ## 8. Gate
 Audit seluruh dataset dan skala, cek aksesibilitas grafik, pastikan klaim tidak melampaui data, dan minta guru menilai bahasa interpretasi. Tema PROPOSED.
+
+
+## 9. Video-to-HTML guided practice
+
+- **Tabel:** demonstrasikan pembacaan judul, kategori dan nilai pada dataset buku; HTML memberi dataset klub yang berbeda.
+- **Piktogram:** demonstrasikan membaca legenda satu ikon = dua siswa sebelum menghitung; HTML menggunakan legenda satu ikon = tiga buku.
+- **Diagram batang:** tunjukkan nol dan interval satu-satuan; HTML memberi dua batang bernilai 8 dan 5.
+- **Klaim:** tunjukkan batas kesimpulan dari 23 respons; HTML meminta siswa menilai klaim dari 25 responden.
+
+Setiap adegan mengikuti soal → prompt singkat → demonstrasi langsung → alasan → jawaban/cek → kesalahan → variasi. Tidak ada jeda diam panjang. Sediakan versi tabel/deskripsi untuk setiap grafik, dan HTML memberi hint serta feedback berbasis bukti.
