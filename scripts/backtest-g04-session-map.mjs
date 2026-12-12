@@ -25,12 +25,28 @@ for (const [chapter, count] of Object.entries(expected)) {
   const dir = path.join(root, chapter);
   const rawPath = path.join(dir, "raw-materials.md");
   const themePath = path.join(dir, "thematic-concept.md");
-  if (!fs.existsSync(rawPath) || !fs.existsSync(themePath)) {
-    failures.push(`${chapter}: missing raw-materials.md or thematic-concept.md`);
+  const metadataPath = path.join(dir, "chapter.json");
+  if (!fs.existsSync(rawPath) || !fs.existsSync(themePath) || !fs.existsSync(metadataPath)) {
+    failures.push(`${chapter}: missing raw-materials.md, thematic-concept.md or chapter.json`);
     continue;
   }
   const raw = parseRows(fs.readFileSync(rawPath, "utf8"));
   const theme = parseRows(fs.readFileSync(themePath, "utf8"));
+  const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
+  const cycles = count / 4;
+  const allocation = metadata.sessionArchitecture ?? {};
+  if (allocation.cycles !== cycles || allocation.onlineSessions !== cycles * 3 || allocation.manualSessions !== cycles || allocation.totalSessions !== count) {
+    failures.push(`${chapter}: chapter.json sessionArchitecture does not match ${count} sessions (${cycles} cycles)`);
+  }
+  if (metadata.designDecisions?.onlineSessionCount !== `ALLOCATED_${cycles * 3}` || metadata.designDecisions?.manualSessionCount !== `ALLOCATED_${cycles}`) {
+    failures.push(`${chapter}: chapter.json designDecisions session counts are stale`);
+  }
+  const approvalReady = metadata.academicReview?.status === "APPROVED"
+    && metadata.externalAudit?.status === "PASS"
+    && metadata.ownerReview?.status === "APPROVED";
+  if (metadata.productionStatus === "APPROVED_FOR_FINAL_PRODUCTION" && !approvalReady) {
+    failures.push(`${chapter}: final production status is set without academic, external and owner approval`);
+  }
   if (!raw || !theme) {
     failures.push(`${chapter}: canonical session map missing from raw/theme`);
     continue;
@@ -58,7 +74,7 @@ for (const [chapter, count] of Object.entries(expected)) {
       failures.push(`${chapter} ${row[0]}: unknown session type "${type}"`);
     }
   }
-  summary.push({ chapter, expected: count, raw: raw.length, theme: theme.length, online: raw.filter((r) => r[1]?.startsWith("Online")).length, manual: raw.filter((r) => r[1]?.startsWith("Manual")).length });
+  summary.push({ chapter, expected: count, raw: raw.length, theme: theme.length, cycles, online: raw.filter((r) => r[1]?.startsWith("Online")).length, manual: raw.filter((r) => r[1]?.startsWith("Manual")).length });
 }
 
 const totals = summary.reduce((acc, row) => ({
