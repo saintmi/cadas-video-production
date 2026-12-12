@@ -89,3 +89,17 @@ A Vercel READY deployment means the web application is deployed; it does not pro
 - [CADAS Learning Platform deployments](https://vercel.com/appmi/cadas-cara-cerdas)
 
 Always verify the exact commit SHA, all five CI jobs, and the matching Vercel production deployment before announcing a release.
+
+
+## Comprehensive academic and thematic source revision — 2026-12-12
+
+The owner requested a full revision of all existing chapter `raw-materials.md` and `thematic-concept.md` dossiers, with special depth for G04-M01–M09. The governing standards are:
+- [Raw Materials Generation Standard](RAW-MATERIALS-GENERATION-STANDARD.md)
+- [Thematic Concept Generation Standard](THEMATIC-CONCEPT-GENERATION-STANDARD.md)
+- [G04 Revision & Audit Plan](G04-REVISION-AND-AUDIT-PLAN.md)
+
+Both canonical templates under `production/chapters/_template/` were expanded. This is a framework update only; existing chapter dossiers are not automatically complete or approved. All existing raw/thematic dossiers must be audited and revised with source evidence. The previous G04 owner approval authorizes production drafts only and does not replace new academic approval after this revision.
+
+The current owner-provided CADAS application guide was reread from `saintmi/cadas-cara-cerdas/docs/aplikasi/PANDUAN_UTAMA_APLIKASI_CADAS.md`. Governing learning constraints: human-led instruction; all student learning content in one integrated HTML package; YouTube embedded rather than assigned separately; AI supports assessment/analysis/reporting and is not the student's teacher; mastery dimensions remain separate; alternative valid methods are accepted; timer is configured, not globally compulsory; copy/paste and translation restrictions follow the platform's policy.
+
+The YouTube publishing contract remains governed by `docs/YOUTUBE-PUBLISHING.md`; channel branding/metadata must not be invented or finalized independently of the channel owner and the approved actual lesson. Metadata package defaults to `prepared_not_published`; publishing remains an explicit operator action.
