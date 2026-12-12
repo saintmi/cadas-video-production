@@ -61,7 +61,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 - **Tipe soal:** membandingkan dua bilangan cacah empat angka dan mengurutkan beberapa bilangan.
 - **Langkah umum:** membandingkan seluruh digit dari kiri ke kanan sampai ditemukan perbedaan.
 - **Teknik ringkas:** mulai dari ribuan; berhenti pada posisi pertama yang berbeda; tidak perlu memeriksa posisi di kanan untuk menentukan bilangan lebih besar.
-- **Dasar:** representasi desimal posisional. Jika digit pada posisi tertinggi yang berbeda adalah (a) dan (b), kontribusi selisih posisi itu sekurang-kurangnya 10 kali nilai maksimum gabungan posisi di kanannya, sehingga tanda perbandingan ditentukan oleh digit tersebut.
+- **Dasar:** representasi desimal posisional. Jika digit pada posisi tertinggi yang berbeda adalah (a) dan (b), satu unit pada posisi tersebut lebih besar daripada seluruh kemungkinan gabungan nilai tempat di kanannya. Karena itu, selisih pada posisi pertama yang berbeda tidak dapat dikalahkan oleh gabungan posisi yang lebih kecil di sebelah kanan; digit pertama yang berbeda menentukan perbandingan.
 - **Contoh:** 7.406 > 7.398 karena ribuan sama, ratusan 4 > 3; pemeriksaan berhenti pada ratusan.
 - **Non-contoh:** 7.406 dan 7.409 memiliki ribuan, ratusan, dan puluhan sama; harus memeriksa satuan.
 - **Batas:** hanya teknik membandingkan/mengurutkan, bukan teknik membaca atau mengurai bilangan. Tidak boleh dipakai untuk menyimpulkan besar bilangan dari digit paling kanan.

@@ -39,3 +39,16 @@ Arithmetic suite: **14/14 PASS**. This is a narrow arithmetic regression only; i
 
 ## Retest decision
 Arithmetic regression PASS (14/14). Academic audit FAIL/BLOCKED_SOURCE. Instructional audit FAIL pending complete dossier and human review. Batch 1 overall: **NOT PASS**. No downstream video/HTML/Canva generation permitted.
+
+
+## Retest addendum — source findings corrected (2026-12-12)
+
+The three old source findings above are superseded in part by the latest references:
+- M01 page-range crosswalk A–D pp. 4–27 is now recorded and verified against the official PDF contents/section headings.
+- M02 crosswalk E–F pp. 28–38 is now recorded.
+- M03 crosswalk G–H pp. 39–47 is now recorded.
+The corresponding missing-crosswalk findings are closed as written. Item-level source traceability, exact page/activity alignment, CP discrepancy decision for M03, and academic approval remain open.
+
+The delivery map now supplies per-session workload estimates (online O1/O2 20 min, O3 25 min; manual 60 min), so the finding is no longer “no time budgets”; the unresolved condition is learner-pilot validation and confirmation that all activity loads are realistic.
+
+Arithmetic regression remains 14/14 PASS. It is not an academic PASS. Batch 1 overall remains **NOT PASS / HOLD** pending item-level review, full traceability, pilot validation where required, independent review and human academic approval.

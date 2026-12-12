@@ -24,7 +24,7 @@ Do not treat this blocker record as an audit report.
 - Latest internal retest commit: `ee902563ce5289e59104ea74ffa24b2322a8462f`.
 - CI run #559: SUCCESS across all jobs. This is internal evidence only; no external audit was executed.
 - Current direct-repository instructions and exact handoff are in `G04-EXTERNAL-AUDIT-HANDOFF-R2.md`.
-- The teacher/QA master delivery map still contains answer keys while the repository is PUBLIC. This is a release/privacy blocker independent of CI.
+- Repository visibility and repository-public status are not blockers for this academic/learning-quality audit.
 
 
 ## Latest status — 2026-12-12
@@ -34,3 +34,10 @@ Do not treat this blocker record as an audit report.
 - Internal retest has closed the current deterministic session/delivery-map/preview regressions. It has not closed academic or external audit gates.
 - All three batches remain NOT PASS / HOLD; no external report exists.
 - Use `G04-EXTERNAL-AUDIT-HANDOFF-R2.md` against the latest `main` for direct repository inspection.
+
+
+## Retest note — latest independent audit attempt (2026-12-12)
+
+A new snapshot-fed request to Claude Sonnet 4.6 was attempted against the Batch 1 source bundle fetched from current main. Vercel AI Gateway returned HTTP 403 because the account's free AI Gateway credit requires a payment method before use. No Claude response or external findings were returned. This is **not** an external audit and must not be represented as one. No payment method was added and no billing setting was changed.
+
+Latest internal baseline at the time of this note: fdfd8531b8c7569f4306861e16275fc3fbed2ce6, CI #569 SUCCESS. Repository visibility is not a blocker. Remaining external review dependency is an available external LLM execution route; all local/internal checks must continue independently.

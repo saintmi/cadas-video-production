@@ -158,4 +158,4 @@ Additional checks completed:
 
 **Scope of this PASS:** internal deterministic backtests and CI only. It does not equal external audit, full academic approval or release approval.
 
-**Overall decision remains NOT PASS / HOLD for all three batches** because source/item-level academic review, workload pilot validation, external LLM reports and human academic approval remain open. The public repository still exposes teacher answer keys in the master delivery map. The HTML remains a draft preview; final video assets and the interactive student player are not complete.
+**Overall decision remains NOT PASS / HOLD for all three batches** because source/item-level academic review, workload pilot validation, external LLM reports and human academic approval remain open. The HTML remains a draft preview; final video assets and the interactive student player are not complete. Repository visibility is not an acceptance blocker for this academic/learning-quality audit.

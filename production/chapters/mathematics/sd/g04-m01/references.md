@@ -25,7 +25,7 @@
 Buku siswa Bab 1 memuat A–I, sedangkan mapping CADAS memisahkan G04-M01 sampai G04-M04. Dossier G04-M01 ini mengembangkan cakupan bilangan A–D; operasi dan faktor/kelipatan tidak boleh diduplikasi di bab ini. Review akademik harus memastikan halaman/aktivitas buku yang mendukung batas operasional tersebut. Dokumen master dan rekonstruksi sumber berstatus DRAFT, bukan academic lock.
 
 ## Status verifikasi sumber halaman
-Nomor halaman cetak A–I yang dikutip pada dokumen spesifikasi sumber belum diverifikasi ulang langsung dari PDF resmi dalam audit ini. Tandai seluruh rentang halaman sebagai `UNVERIFIED_UNTIL_PDF_CHECK`; jangan gunakan nomor halaman sebagai rujukan produksi atau academic lock sebelum tim membuka PDF resmi dan mencocokkannya. Struktur A–I tetap dicatat sebagai crosswalk yang perlu review.
+Crosswalk halaman cetak buku resmi telah diperiksa ulang pada 2026-12-12 melalui daftar isi dan judul bagian pada PDF resmi: A–D pp. 4–27; E–F pp. 28–38; G–H pp. 39–47; I mulai p. 48. Rentang ini memverifikasi lokasi bagian, bukan persetujuan setiap definisi, contoh, soal, kunci, atau aktivitas CADAS. Item-level verification dan pemetaan setiap aktivitas tetap wajib sebelum academic lock.
 
 ## Guardrail
 - Jangan menambah kompetensi di luar mapping.

@@ -35,3 +35,27 @@ These spot-checks establish arithmetic consistency only. They do not verify curr
 
 ## Retest decision
 **NOT PASS.** No BLOCKER can be closed by arithmetic checks or CI success. M02/M03 source crosswalk and M01 source-page verification remain open. Academic approval remains pending. Batch 1 must not trigger video/HTML/Canva generation.
+
+
+## Retest addendum — source crosswalk reconciliation (2026-12-12)
+
+The original findings B1-A01, B1-A02 and B1-A03 are stale as written and must not be treated as current missing-crosswalk blockers:
+
+- **M01:** references.md now records the official textbook crosswalk A–D, printed pp. 4–27. The official PDF table of contents and section headings confirm A starts p. 4, B p. 12, C p. 16, D p. 24. This closes the missing page-range crosswalk finding only; item/activity-to-source verification remains open.
+- **M02:** references.md records E–F, printed pp. 28–38 (addition and subtraction up to 1,000). This closes the missing chapter-level crosswalk finding only; item-level validation remains open.
+- **M03:** references.md records G–H, printed pp. 39–47 (multiplication and division up to 100). This closes the missing chapter-level crosswalk finding only; item-level validation remains open. The 2025 guide discrepancy between CP and essential-material elaboration remains documented; do not widen the boundary beyond 100 without academic decision.
+
+The official PDF is the 2022 Matematika untuk SD/MI Kelas IV, Hobri dkk. The checked table of contents is printed page v (PDF page 4); the A–D section headings are printed pp. 4, 12, 16 and 24 respectively. Source location verification does not itself approve the CADAS partition or every derived task.
+
+### Current Batch 1 disposition after reconciliation
+
+- Missing chapter-level crosswalk for M02/M03: **CLOSED**.
+- M01 missing printed page-range crosswalk: **CLOSED**.
+- Exact item/activity source traceability and academic content review: **OPEN**.
+- M02 H03 overload: **REVISED** into H03A/H03B topic clusters; confirm workload and distinct session design in the delivery map.
+- Activity-level time estimates exist in the canonical delivery map (O1/O2 = 20 min; O3 = 25 min; manual clinic = 60 min) but are **NOT PILOT-VALIDATED**.
+- Full student journey and item-level raw/theme/video/HTML traceability require further audit.
+- Cara Cepat methods remain candidate or NO_VALID_SHORTCUT; no unapproved method may be represented as approved.
+- Independent external LLM audit and named human academic approval remain **NOT RUN / PENDING**.
+
+**Overall Batch 1: NOT PASS / HOLD.** Do not retain the obsolete claim that M02/M03 have no chapter-level source crosswalk. Do not promote the batch to PASS on the basis of page-range verification or arithmetic regression alone.
