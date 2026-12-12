@@ -21,6 +21,8 @@ Gunakan alur **Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelask
 Alur ini adalah kerangka metakognitif, bukan rumus yang menjamin semua soal selesai dengan satu prosedur. Siswa boleh memakai gambar, tabel, garis bilangan, model benda, atau operasi simbolik.
 
 ## 3. Cara Cepat CADAS
+
+Keputusan NO_VALID_SHORTCUT dan evaluasi strategi wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 Tidak ada satu shortcut hitung yang sah untuk seluruh masalah lintas topik. **Status: NO_VALID_SHORTCUT** sebagai metode tunggal lintas bab. Cara cepat yang dipelajari pada bab sebelumnya hanya boleh dipakai jika syarat domainnya terpenuhi; siswa harus menyebutkan alasan pemilihan.
 - Contoh sah: kompensasi 199+36 hanya jika struktur bilangan mendukung dan koreksi −1 disertakan.
 - Contoh tidak sah: membandingkan 2/3 dan 3/5 hanya dari pembilang.
@@ -47,7 +49,7 @@ Semua konteks berikut adalah data simulasi untuk pembelajaran.
 - Rencana/representasi: 0 tidak ada; 1 strategi tidak sesuai; 2 sesuai; 3 sesuai dan efisien dengan alasan.
 - Prosedur/akurasi: 0 tidak dapat dinilai; 1 kesalahan besar; 2 prosedur tepat dengan kesalahan kecil; 3 tepat.
 - Pemeriksaan/komunikasi: 0 tanpa pemeriksaan; 1 jawaban tanpa alasan; 2 pemeriksaan atau alasan; 3 pemeriksaan dan penjelasan jelas.
-Rubrik ini usulan, perlu penyelarasan dengan kebijakan asesmen CADAS sebelum dipakai untuk nilai resmi. Status: `PENDING_ASSESSMENT_POLICY_REVIEW`; skala 0–3 per dimensi tidak boleh dianggap final sebelum reviewer menyamakan bobot, deskriptor, dan keputusan mastery.
+Rubrik ini usulan, perlu penyelarasan dengan kebijakan asesmen CADAS sebelum dipakai untuk nilai resmi. Untuk penggunaan pilot, dua penilai menilai sampel respons secara independen menggunakan deskriptor dan contoh jangkar yang sama; laporkan persentase kesepakatan serta weighted kappa yang sesuai skala ordinal. Target ≥0,70 adalah sinyal minimum untuk meninjau reliabilitas, bukan jaminan universal. Jika hasil di bawah target, revisi rubrik, latih ulang penilai, dan lakukan penilaian ulang sebelum menarik kesimpulan. Status: `PENDING_ASSESSMENT_POLICY_REVIEW`; skala 0–3 per dimensi tidak boleh dianggap final sebelum reviewer menyamakan bobot, deskriptor, dan keputusan mastery.
 
 ## 5. Miskonsepsi dan feedback
 | ID | Pola salah | Hint | Feedback |
