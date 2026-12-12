@@ -1,0 +1,53 @@
+# CADAS Production — Pusat Acuan Tunggal
+
+Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, dan audio CADAS.
+
+**Aturan utama:** jika pekerjaan menyangkut apa yang diajarkan, kepada siapa, urutannya, sumbernya, atau bagaimana siswa mempelajarinya, mulai dari folder `production/`. Folder `docs/` hanya untuk dokumentasi teknis aplikasi dan operasional, bukan sumber materi akademik.
+
+## 1. Peta lokasi — baca sesuai kebutuhan
+
+| Kebutuhan | Lokasi kanonis |
+|---|---|
+| Standar umum raw materials dan thematic concepts | [standards/](standards/) |
+| Acuan dan dossier setiap bab | [chapters/](chapters/) |
+| Daftar bab dan status registrasi | [chapters/CHAPTER-REGISTRY.md](chapters/CHAPTER-REGISTRY.md) |
+| Aturan dossier dan template bab | [chapters/README.md](chapters/README.md) dan [chapters/_template/](chapters/_template/) |
+| Tema lintas mata pelajaran yang dapat digunakan ulang | [theme-library/](theme-library/) |
+| Hasil produksi per bab | Di dalam `outputs/` pada dossier bab yang bersangkutan |
+| QA dan bukti backtest per bab | Di dalam `qa/` pada dossier bab yang bersangkutan |
+
+## 2. Aturan sumber kebenaran materi
+
+Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
+
+1. `references.md` — sumber resmi, pin versi/commit, pemetaan kurikulum, kompetensi, prasyarat, batas materi, keputusan akademik.
+2. `raw-materials.md` — satu-satunya acuan isi akademik: konsep, penjelasan, metode, contoh, soal, kunci, validator, miskonsepsi, dan feedback.
+3. `thematic-concept.md` — satu-satunya acuan pengalaman belajar: judul pemikat, cerita, video, visual, urutan mengajar, latihan, checkpoint, dan pengalaman HTML.
+
+`chapter.json` hanya metadata mesin. `README.md` hanya indeks/status bab. Keduanya tidak boleh menjadi sumber materi alternatif.
+
+**Dilarang:** membuat salinan raw materials atau thematic concepts di folder produksi lain; membuat dokumen acuan bab kedua; menyalin keputusan yang sama ke banyak dokumen; menganggap output video/HTML sebagai sumber akademik.
+
+## 3. Alur kerja wajib
+
+`REFERENCES` → `RAW MATERIALS` → `THEMATIC CONCEPT` → `VIDEO / HTML / AUDIO` → `QA / BACKTEST` → `APPROVAL` → `RELEASE`.
+
+Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak harus ditandai perlu validasi ulang. CI PASS tidak sama dengan persetujuan akademik.
+
+## 4. Penempatan dokumen
+
+- Standar yang berlaku lintas bab berada di `production/standards/`.
+- Dokumen yang berlaku untuk satu bab atau satu kelompok bab berada di dossier bab terkait, bukan di root `docs/`.
+- Dokumen kurikulum lintas bab dan pemetaan program berada di area acuan kurikulum dalam `production/`.
+- Dokumen arsitektur aplikasi, API, database, deployment, worker, dan integrasi teknis berada di `docs/`.
+- Catatan investigasi sementara tidak menjadi dokumen permanen. Keputusan final dipindahkan ke dokumen kanonis, lalu catatan sementara ditutup/diarsipkan sesuai kebutuhan audit.
+
+## 5. Penggabungan CADAS Voice Studio
+
+CADAS Voice Studio menjadi bagian dari CADAS Video Production. Integrasi kode harus ditempatkan sebagai aplikasi/layanan audio terpisah di dalam repo ini, dengan batas runtime dan dependensi yang jelas. Kontrak API, model/voice yang disetujui, keamanan key, deployment, dan hasil uji audio dikelola dari satu dokumentasi audio di bawah `production/audio/`.
+
+Repo Voice Studio lama tidak dihapus atau diarsipkan sebelum seluruh source, environment contract, tests, deployment, dan integrasi berhasil dipindahkan serta diverifikasi. Sampai saat itu repo lama adalah sumber rollback, bukan lokasi acuan kerja baru.
+
+## 6. Status restrukturisasi
+
+Dokumen ini menetapkan struktur target dan aturan penempatan. Pemindahan/penggabungan file lama harus dilakukan setelah seluruh referensi silang, generator, workflow CI, dan deployment path diperiksa. Jangan menghapus atau memindahkan file hanya berdasarkan nama.
