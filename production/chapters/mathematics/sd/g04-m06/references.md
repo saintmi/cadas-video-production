@@ -56,3 +56,9 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk: textbook Chapter 4, pp. 103–138 for area/volume. Length/mass relations are mapped to the 2025 Fase B guide. Confirm use of “massa/berat” and the exact scope of standard/non-standard area/volume units before academic lock. Keep area and volume as distinct quantities; no unsupported formal formulas.
+
+Instructional rule: one cycle. Use actual measured objects and recorded units; estimates need a teacher-defined tolerance before assessment. Video plan consists of session-specific demonstrations, not a generic one-video proposal.

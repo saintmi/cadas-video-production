@@ -53,3 +53,9 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 3 (M07–M09): NOT PASS / HOLD.** M09 is an integration chapter only. Every task must map back to already taught M01–M08 objectives and must not introduce a new formula, algorithm or prerequisite. The one-choice-per-respondent condition is required anywhere category totals are compared. The assessment rubric remains pending academic-policy approval.
+
+Instructional rule: one cycle; each task must show the information-selection/model/solve/check/explain process. Require open explanation where the objective assesses reasoning, not only automatic correctness.

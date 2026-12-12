@@ -45,3 +45,9 @@ Pada commit tersebut ditemukan satu paket akademik rinci untuk *Bab 1 — Bilang
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 1 (M01–M03): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 sections E–F, printed pp. 28–38. Remaining work: item-level source/answer review, exact competency boundary and learner workload. Internal calculations pass only selected examples; no overall academic approval is implied.
+
+Instructional rule: M02 uses two cycles. Each has O1 Explain, O2 Guided Practice, O3 Apply & Reason and a manual evidence-led clinic. H03A/H03B remain topic clusters, not extra sessions. Video examples and distinct HTML tasks must match the canonical delivery map; the six video segments are planned, not yet produced.

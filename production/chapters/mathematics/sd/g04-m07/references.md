@@ -60,3 +60,9 @@ The 2025 guide's Fase B CP (printed p. 13) specifies plane-shape characteristics
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 3 (M07–M09): NOT PASS / HOLD.** Crosswalk: textbook Chapter 5, pp. 139–176. Fase B focuses plane-shape properties and multiple compositions/decompositions. Familiar solid names are retrieval from Fase A only; do not assess new formal 3D properties. Q07 (six equal square faces → cube) remains excluded from student-facing material until direct source evidence and academic approval are recorded.
+
+Instructional rule: one cycle; classify by properties despite rotation, accept multiple valid decompositions, ensure drag interactions have keyboard/tap alternatives and text equivalents.

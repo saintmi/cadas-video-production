@@ -53,3 +53,9 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 3 (M07–M09): NOT PASS / HOLD.** Crosswalk: textbook Chapter 6, pp. 177–194; Fase B scope includes tables, picture diagrams, pictographs and one-unit bar charts. Keep graph scales explicit; labels and data tables/text alternatives must match displayed graphics. Conclusions must not exceed what the sample supports.
+
+Instructional rule: one cycle; each dataset, pictogram legend, bar-chart reading and interpretation task must be traced to its worked example, distinct HTML item, hint/feedback and evidence.

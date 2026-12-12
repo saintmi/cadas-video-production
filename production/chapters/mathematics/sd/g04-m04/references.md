@@ -53,3 +53,9 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 section I, pp. 48–54, and Chapter 3, pp. 85–102. Keep factors/multiples simple and patterns additive/visual; exclude formal KPK/FPB and prime-factor algorithms. Factor-pair turning remains unapproved until developmentally validated.
+
+Instructional rule: one O1/O2/O3/manual cycle; verify factors vs multiples, more than one interval in patterns, and an explicit reason for every missing term. Planned video segments follow the session delivery map.

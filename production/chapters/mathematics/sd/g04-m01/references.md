@@ -53,3 +53,9 @@ Crosswalk halaman cetak buku resmi telah diperiksa ulang pada 2026-12-12 melalui
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 1 (M01–M03): NOT PASS / HOLD.** Official chapter-level source crosswalk is recorded. The place-value proof has been corrected; comparing left to right is classified as the standard place-value procedure, not a separate Cara Cepat. Remaining work: exact item-to-source traceability, complete numeric/key audit, learner timing and human academic review. M02's multi-step/context content and M03's partitive/quotitive division, remainders and scope must be checked item by item.
+
+Instructional rule: each online cycle contains O1 Explain, O2 Guided Practice, O3 Apply & Reason, plus a manual clinic. Video/HTML examples, item IDs and evidence must match the canonical delivery map. The cycle's video segments are planned 6/5/6 minutes; planned duration is not a produced asset or validated workload.

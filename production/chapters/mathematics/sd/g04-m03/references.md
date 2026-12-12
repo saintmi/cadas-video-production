@@ -44,3 +44,9 @@ Pada commit tersebut ditemukan paket akademik rinci *Bab 1 — Bilangan Cacah sa
 - This confirms the source crosswalk, not yet every individual definition, worked example, assessment item or answer key in this dossier. Those still require item-level academic backtest.
 - Do not cite an official page as support for a concept outside the stated section. If an item is an original CADAS transfer task, label it as CADAS-authored and map it to the relevant CP/section rather than implying it is copied from the book.
 - CADAS mapping remains pinned at `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The 2025 Fase B guide is the curriculum scope authority; the 2022 book is a learning-resource/crosswalk source.
+
+## Audit status — current
+
+**Batch 1 (M01–M03): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 sections G–H, printed pp. 39–47. Keep multiplication/division within 100 and preserve arrays, equal groups, partitive/quotitive division, inverse relationship and remainder interpretation. The 2025 Fase B CP vs elaboration discrepancy remains a scope decision; do not widen beyond the approved boundary without academic review.
+
+Instructional rule: M03 uses two cycles with distinct O1/O2/O3 sessions and manual clinics. Check each online session has a unique worked example, immediate different HTML task, staged hints, explanatory feedback and transfer. Video segment plan is not a produced asset.
