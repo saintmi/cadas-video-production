@@ -182,3 +182,9 @@ Compared the original source Git trees at the recorded backup commits against th
 - Voice Studio docs: **7/7 exact Git blob SHA matches**, no mismatches.
 
 This verifies byte-level Git object identity for every archived source file, including non-Markdown assets. It does not replace the separate content reconciliation/academic review.
+
+### Curriculum mapping content verification
+Compared all 11 active mapping/calendar files against the archived source snapshots:
+- 7/11 have exact Git blob SHA equality.
+- The remaining 4 (Regular SD Grades 4–6 and 2026/2027 calendar) are content-identical after removing the central migration-note footer; no substantive mapping/calendar text differs.
+- Thus **11/11 mapping/calendar contents are preserved**. This confirms copy fidelity, not academic approval of the mappings.
