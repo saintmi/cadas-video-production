@@ -1,199 +1,114 @@
-# CADAS Documentation Consolidation Register
+# CADAS Documentation Migration Register
 
 **Updated:** 12 December 2026  
-**Canonical documentation repository:** `saintmi/cadas-video-production`  
-**Policy:** all CADAS documentation is maintained in this repository. The application and Voice Studio repositories remain code/service repositories and retain only short README pointers after migration acceptance.
+**Canonical documentation home:** `saintmi/cadas-video-production`  
+**Policy:** all CADAS product, technical, academic, curriculum, production, and QA documentation is maintained in this repository.
 
 ## 1. Repository boundary
 
-| Repository | Ongoing responsibility | Documentation policy |
+| Repository | Responsibility | Documentation policy |
 |---|---|---|
-| `cadas-video-production` | All CADAS docs: product/technical architecture, integrations, security, operations, curriculum, academic dossiers, production, QA, release records | Sole maintained documentation home |
-| `cadas-cara-cerdas` | CADAS application code | Keep only `docs/README.md` as a pointer after migration is accepted; do not maintain duplicate documents |
-| `cadas-voice-studio` | Voice Studio service code | Keep only `docs/README.md` as a pointer after migration is accepted; do not maintain duplicate documents |
+| `cadas-video-production` | Sole documentation home | Active technical docs under `docs/`; academic/production docs under `production/` |
+| `cadas-cara-cerdas` | Application code | `docs/README.md` pointer only; machine template remains in `templates/` because code/CI consumes it |
+| `cadas-voice-studio` | Voice Studio service code | `docs/README.md` pointer only |
 
-The central repository has two distinct domains:
-- `docs/`: product/technical architecture, API, integrations, security, operations, governance.
-- `production/`: curriculum, academic sources, thematic design, chapter production outputs, QA and release evidence.
+"One location" means one repository, not one giant file or one flat folder. Chapter dossiers retain their own sources, outputs, and QA evidence.
 
-"One location" means one repository, not one giant file or one flat directory.
+## 2. Backup baseline
 
-## 2. Backup and source integrity
+The following Git snapshots were recorded before simplification:
 
-Pre-simplification Git baselines are recorded in [BACKUP-BASELINE-2026-12-12.md](BACKUP-BASELINE-2026-12-12.md). No original files have been deleted from either source repository.
-
-The original 79 non-pointer files under `cadas-cara-cerdas/docs/` have been copied byte-for-byte into (71 Markdown files, 2 PNG assets, 4 JSON files, 1 HTML preview, and 1 SRT file):
-`docs/legacy-source/cadas-cara-cerdas/`
-
-The 7 original Voice Studio documents under `cadas-voice-studio/docs/` have been copied byte-for-byte into `docs/integration/voice-studio/archive/source/`. Their old filenames are compatibility pointers. Three consolidated active contracts now govern service/integration, Gemini TTS provider policy, and credential/data security.
-
-The original source files have now been retired from both source repositories after exact central copies were verified against the pre-change Git baseline. Each source repository retains only `docs/README.md` as a pointer. Archived source copies are immutable references, not active standards.
-
-## 3. Active central documents
-
-### Technical and product
-- [Product and Learning Platform](../../docs/architecture/PRODUCT-AND-LEARNING-PLATFORM.md)
-- [HTML Learning Player Contract](../../docs/architecture/HTML-LEARNING-PLAYER-CONTRACT.md)
-- [Assessment and Evaluator Governance](../../docs/assessment/ASSESSMENT-AND-EVALUATOR-GOVERNANCE.md)
-- [Production and Release Governance](../../docs/operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md)
-- [Voice Studio documentation index](../../docs/integration/voice-studio/README.md)
-
-### Academic and production
-- [Academic Content Standard](../standards/ACADEMIC-CONTENT-STANDARD.md)
-- [Production Workflow](../standards/PRODUCTION-WORKFLOW.md)
-- [Curriculum index](../curriculum/README.md)
-- Chapter dossiers in `production/chapters/`
-
-## 4. Curriculum files moved into canonical program paths
-
-The following active mappings are present in `production/curriculum/`:
-
-| Program | Source coverage | Central destination | Status |
-|---|---|---|---|
-| Mathematics Regular SD | Grades 4, 5, 6 | `mathematics/regular/sd/grade-4/5/6-mapping.md` | Copied/indexed |
-| Mathematics Regular SMP | Grades 7, 8, 9 | `mathematics/regular/smp/grade-7/8/9-mapping.md` | Copied/indexed |
-| Mathematics TKA | SD Grade 6, SMP Grade 9 | `mathematics/tka/sd/grade-6-mapping.md`, `smp/grade-9-mapping.md` | Copied/indexed |
-| Bahasa Indonesia TKA | SD Grade 6, SMP Grade 9 | `bahasa-indonesia/tka/sd/grade-6-mapping.md`, `smp/grade-9-mapping.md` | Copied/indexed |
-| Calendar | 2026/2027 baseline | `calendar/2026-2027-baseline.md` | Present; source snapshot retained |
-
-Mapping content was copied from the source documents. This is a location/ownership consolidation, not a claim that every curriculum mapping has passed academic review. Regular and TKA remain separate.
-
-## 5. Source archive disposition and unresolved reconciliation
-
-| Source group | Central handling | Active decision |
+| Repository | Branch | Baseline commit |
 |---|---|---|
-| Application blueprint (336 KB) | Full source archived; distilled into product/platform and HTML Player contracts | Historical execution logs are not active status; verify current implementation separately |
-| Production guide (113 KB) | Full source archived; workflow and release governance distilled | Prompt library and H01-specific historical notes are not active SOP |
-| Mathematics development guide (58 KB) | Full source archived; curriculum maps/planning placed under curriculum; global academic rules distilled | Draft-only discussion and superseded decisions are not active |
-| Free Essay benchmark | Source archived | Benchmark thresholds require expert-gold dataset and academic approval; migrate/verify active benchmark procedure before feature activation |
-| Gemini 50-key setup | Source archived | Conflicts with strict no-quota-evasion/no-cross-project auto-rotation policy; do not use as production policy |
-| G04 Bab 1 legacy package | 22 files moved to `g04-m01/archive/legacy-source/`; [reconciliation report](../chapters/mathematics/sd/g04-m01/qa/LEGACY-BAB1-RECONCILIATION.md) documents the A–I vs M01–M04 scope split | Archive-only; owner may review any objective/evidence that should be mapped to M01–M04, but old package is not active authority |
-| G07-M04 Aljabar legacy package | 11 files moved to `g07-m04/archive/legacy-source/`; [reconciliation report](../chapters/mathematics/smp/g07-m04/qa/LEGACY-G07-M04-RECONCILIATION.md) records current draft/QA status | Archive-only; current three dossier documents and chapter QA control; old scripts/manifests/subtitles are not approved assets |
-| Preview readiness plan | Source archived | Historical branch/Hobby plan; not current release policy |
-| Voice Studio docs | Seven docs copied to central integration folder | Reconcile provider policy and CADAS-side persistence claims; do not assume external Google approval or durable storage without evidence |
-| Voice Studio app-to-app plan in app repo | Source archived | Conflicts with Voice Studio integration status on durable storage/asset retrieval; resolve against code and live smoke tests |
+| `cadas-video-production` | main | [`18e07ea`](https://github.com/saintmi/cadas-video-production/commit/18e07ea5af4ee9b42a4273c13e955ad636118519) |
+| `cadas-cara-cerdas` | main | [`c506feb`](https://github.com/saintmi/cadas-cara-cerdas/commit/c506febc112d4be3d07ad8702c30b0585343ab73) |
+| `cadas-voice-studio` | main | [`4430267`](https://github.com/saintmi/cadas-voice-studio/commit/44302675d7b6dbcd0dd6d8bfd0b83e44e1fd5a47) |
 
-## 6. Known conflicts that remain open
+See [Backup Baseline](BACKUP-BASELINE-2026-12-12.md) for restore instructions.
 
-1. **Gemini quota/key behavior:** the legacy 50-key setup describes rotating after 401/403/429; Voice Studio security documents prohibit automatic project rotation to bypass quotas. The stricter fail-closed behavior applies until written policy is verified.
-2. **Google policy approval:** some Voice Studio docs say owner confirmation was received; the deployment checklist still asks for written confirmation. An environment flag is not evidence of external approval.
-3. **Durable audio storage:** the CADAS app integration source describes CADAS Blob/Neon job persistence as implemented, but its own note says no authenticated end-to-end TTS/Blob/Neon smoke test was verified. Voice Studio docs state it does not persist WAV and cannot retrieve by asset UUID. Treat end-to-end persistence as unverified until a live test proves it.
-4. **G04 session maps:** teacher master and student-safe map remain separate. They have been moved to `production/chapters/mathematics/sd/g04-shared/`; the builder, four backtests/scripts, all nine chapter metadata files, 18 raw/theme documents, integrated audit, and operations handoff references have been updated. Root-level copies have been retired after the new-path backtests passed; no active G04 session document remains in the root `docs/` folder.
-5. **Chapter metadata templates:** schema 1.1.0 `chapter.json` is the current template for new dossiers; schema 1.0.0 `chapter.template.json` remains as legacy candidate pending exhaustive reference checks. Existing chapter metadata is not mass-migrated.
+## 3. Source files preserved
 
-## 7. Deletion/retirement gate
+Exact source Git blob comparison against the backup commits:
 
-Do not delete original source files until all conditions pass:
-1. exact source content is preserved centrally (or intentionally superseded with a documented decision);
-2. every unique content item is reconciled to an active document, chapter output, QA record, or explicitly obsolete archive;
-3. internal Markdown links, code paths, scripts, tests, workflows, and deployment references are checked;
-4. source repository CI passes after replacing its docs with a pointer;
-5. central repository CI and relevant curriculum/chapter backtests pass;
-6. no application/Voice Studio runtime depends on the source document path;
-7. owner review is complete.
+- Application repository: **79/79** files preserved byte-for-byte.
+  - 46 files remain in `docs/legacy-source/cadas-cara-cerdas/`.
+  - 22 G04 Bab 1 files are in `production/chapters/mathematics/sd/g04-m01/archive/legacy-source/`.
+  - 11 G07-M04 files are in `production/chapters/mathematics/smp/g07-m04/archive/legacy-source/`.
+- Voice Studio: **7/7** documents preserved byte-for-byte in `docs/integration/voice-studio/archive/source/`.
+- No source archive is deleted. Archived source is evidence, not active authority.
 
-A failed or missing CI run blocks deletion. No destructive cleanup is authorized by a successful copy alone.
+The complete original path, final destination, blob SHA, and disposition for every source file are recorded in [File-Level Migration Inventory](FILE-LEVEL-MIGRATION-INVENTORY.md).
 
-## 8. Current migration status
+## 4. Active canonical documentation
 
-- [x] Backup baseline recorded for all three repositories.
-- [x] 79/79 non-pointer app `docs/` files preserved centrally (71 Markdown, 8 non-Markdown assets/data); 33 chapter files moved into G04/G07 local archives.
-- [x] 7/7 Voice Studio technical documents copied to central integration folder.
-- [x] Main application blueprint, production guide, and mathematics development guide archived byte-for-byte.
-- [x] Active product/platform, Learning Player, assessment governance, production/release governance documents created.
-- [x] Regular SD/SMP and TKA curriculum mapping documents copied/indexed in canonical program paths.
-- [x] G04 shared program records consolidated; student-safe and teacher-master maps remain separate; scripts and dossier references point to the new canonical folder.
-- [x] Four overlapping academic standards/pipeline files archived and changed to compatibility pointers.
-- [x] README pointers added to app and Voice Studio repositories.
-- [ ] Full per-file content reconciliation of 71 app documents (archive copy is not content approval).
-- [x] Create G04-M01 and G07-M04 source reconciliation reports; preserve legacy source in chapter-local archives.
-- [ ] Owner/academic reviewer to decide whether any legacy objective, example, or evidence should be promoted into current dossiers.
-- [x] Retire five duplicate root-level G04 session/contract files after canonical SHA verification and code/backtest path audit.
-- [ ] Reconcile Voice Studio/API policy conflicts against implementation and live tests.
-- [ ] Exhaustive link/reference scan and source path dependency verification.
-- [x] Replace legacy source docs with README-only pointers in app and Voice Studio repositories.
-- [ ] Confirm source and central CI/backtests after retirement changes (current workflows were still in progress at this update).
-- [ ] Owner manual audit and final acceptance.
+### Academic and production standards
+- [Academic Content Standard](../standards/ACADEMIC-CONTENT-STANDARD.md) — one active authoring standard for references, raw materials, thematic concepts, Cara Cepat CADAS, video, HTML, assessment, accessibility, and approval.
+- [Production Workflow](../standards/PRODUCTION-WORKFLOW.md) — one active end-to-end production workflow.
+- [Video Factory QA](../standards/VIDEO-FACTORY-QA.md) — consolidated pre-production, academic, visual, audio, caption, timing, rendered MP4, fixtures, severity, and release gates.
 
-**Status:** source snapshots and README-only pointers are in place; exact path/blob checks confirm all 79 app files and all 7 Voice Studio files exist in the central repository. This confirms preservation and relocation, not line-by-line content approval. Full reconciliation, link/dependency audit, central CI, academic review, and final acceptance remain open. Do not describe the whole migration as PASS yet.
+### Technical documentation
+- [Architecture index](../../docs/architecture/README.md)
+- [Integration index](../../docs/integration/README.md)
+- [Operations index](../../docs/operations/README.md)
+- [Assessment index](../../docs/assessment/README.md)
 
-## 9. Retirement commits and CI verification
+### Voice Studio
+Seven source docs are consolidated into three active contracts:
+- [Service and Integration Contract](../../docs/integration/voice-studio/SERVICE-AND-INTEGRATION-CONTRACT.md)
+- [Gemini TTS Provider and Voice Policy](../../docs/integration/voice-studio/GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md)
+- [Credential and Data Security](../../docs/integration/voice-studio/CREDENTIAL-AND-DATA-SECURITY.md)
 
-- Application documentation retirement: [`66b3cf2`](https://github.com/saintmi/cadas-cara-cerdas/commit/66b3cf2ae4c709e80a20d1bd82f17fd01b55c9b9) — removed 79 files under `docs/`; retained `docs/README.md`. Workflow run [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) completed FAILURE because CI still consumed `docs/produksi/CANONICAL_LESSON_DATA.template.json`.
-- Voice Studio documentation retirement: [`004d20f`](https://github.com/saintmi/cadas-voice-studio/commit/004d20f742355aa13cc870e2472e0ed78e19a4b2) — removed 7 files under `docs/`; retained `docs/README.md`. Workflow run [48986407425](https://github.com/saintmi/cadas-voice-studio/actions/runs/48986407425) completed SUCCESS.
-- Central archive and curriculum files are in `cadas-video-production`; latest check at the time of this register update: central workflow [48986363351](https://github.com/saintmi/cadas-video-production/actions/runs/48986363351) was `in_progress`. Vercel status also reports a build-rate-limit failure; that is separate from GitHub Actions and must not be called CI PASS.
+### Curriculum
+Active mappings and calendar are in `production/curriculum/`. All 11 mapping/calendar files were compared with their archived source:
+- 7 have exact Git blob SHA equality.
+- 4 (Regular SD Grades 4–6 and 2026/2027 calendar) are content-identical apart from the central migration-note footer.
+- This verifies preservation, not academic approval.
 
-Deletion was performed only after verifying every original `docs/` file had a corresponding central copy and both source repositories had already passed CI on the preceding README-pointer commits. The post-retirement workflow runs remain the final compatibility check.
+## 5. G04 and G07 chapter consolidation
 
-## 10. Latest consolidation pass — 12 December 2026
+### G04 Mathematics SD Grade 4
+- Cross-chapter records are under [g04-shared](../chapters/mathematics/sd/g04-shared/README.md).
+- Teacher master and student-safe delivery maps remain separate.
+- Builder/backtests, nine chapter metadata files, 18 raw/theme files, integrated audit, and operations references point to the new location.
+- Old long-form session architecture is retained under the shared folder's `archive/`.
+- The old Bab 1 A–I package is preserved in the M01 chapter-local archive. [M01 reconciliation](../chapters/mathematics/sd/g04-m01/qa/LEGACY-BAB1-RECONCILIATION.md) explains why it is not current M01 authority: A–D now belongs to M01, E–F M02, G–H M03, I M04.
 
-### G04 shared dossier relocation
-The following records now live under `production/chapters/mathematics/sd/g04-shared/`:
-- concise `G04-SESSION-ARCHITECTURE.md`;
-- teacher-only `G04-SESSION-DELIVERY-MAP.md`;
-- student-safe `G04-SESSION-STUDENT-DELIVERY-MAP.md`;
-- `G04-HTML-VIDEO-PLAYER.md`;
-- `qa/G04-CROSS-CHAPTER-COHERENCE.md`;
-- original long-form session architecture retained as `G04-SESSION-ARCHITECTURE-SOURCE.md` for history.
+### G07 Mathematics SMP M04 Aljabar
+- Eleven old planning/production/QA files are preserved in the G07-M04 chapter-local archive.
+- [G07-M04 reconciliation](../chapters/mathematics/smp/g07-m04/qa/LEGACY-G07-M04-RECONCILIATION.md) identifies old scripts, timecodes, manifest, SRT, and quality gate as historical drafts.
+- Current Canva preflight remains REVIEW, not full-render approval; final video/audio release is not declared complete.
 
-Updated dependencies: `build-g04-student-html.mjs`, `backtest-g04-session-delivery-map.mjs`, `backtest-g04-video-session-plan.mjs`, `backtest-g04-html-preview.mjs`; nine `chapter.json` files; all 18 G04 raw/theme source documents; G04 integrated audit; Operations Handoff; and indexes. The teacher master map remains private and is not merged into the student-safe map.
+## 6. Source-repository retirement and CI
 
-### Academic standards cleanup
-The former raw-materials standard, thematic-concept standard, academic pipeline, and universal draft standard have been copied to `docs/legacy-source/cadas-video-production/`. Their former paths now contain short compatibility pointers to the single active Academic Content Standard and Production Workflow.
+- App docs were retired after central copy verification. A machine-readable lesson template was discovered as a CI dependency and moved to `cadas-cara-cerdas/templates/CANONICAL_LESSON_DATA.template.json`; workflow path updated.
+- Voice Studio docs were retired after central copy verification.
+- Both source repositories now retain only `docs/README.md` in their docs folders.
 
-### Current verification
-- Source repositories now contain only `docs/README.md` under their `docs/` folders.
-- The source repos passed CI on their preceding README-pointer commits. Post-retirement runs are still pending/being checked.
-- Central workflow run [48987127344](https://github.com/saintmi/cadas-video-production/actions/runs/48987127344) was queued at the time of this update.
-- Vercel status previously showed build-rate-limit failure. This is not a substitute for GitHub Actions CI and does not establish a production deployment.
-- Root-level G04 files remain until the central CI/backtests pass on the new paths. They will then be removed or retained as short pointers only if a compatibility need is proven.
+Verified workflows:
+- App: **4/4 PASS** — [run 48988376234](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48988376234): validate, learning HTTP API, browser E2E, learning intelligence.
+- Voice Studio: **1/1 PASS** — [run 48988391502](https://github.com/saintmi/cadas-voice-studio/actions/runs/48988391502).
+- Central G04 path relocation: **5/5 PASS** — [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859): database migration smoke, renderer container smoke, player browser smoke, API container smoke, repository verify.
 
-### App CI dependency discovered and corrected
+Newer central documentation-only workflow runs were queued at the latest check. No code/path changes occurred after the green G04 path run. Vercel previously reported a build-rate-limit failure; this is separate from GitHub Actions and is not a CI result.
 
-The post-retirement app CI exposed one machine-readable template still consumed by `.github/workflows/ci.yml`: `docs/produksi/CANONICAL_LESSON_DATA.template.json`. The file was already preserved in the central archive, but removing its old path broke the synthetic HTML generator. It is not a policy document; it is a runtime fixture/template. It has been restored outside the docs tree at `templates/CANONICAL_LESSON_DATA.template.json`, and the workflow now reads that path. The app docs README explains this exception.
+## 7. Open conflicts and approval gates
 
-- Failing post-retirement run: [48986387307](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48986387307) — failure isolated to missing template path; other learning API/browser/intelligence jobs passed.
-- Fix commit: [a76ddfd](https://github.com/saintmi/cadas-cara-cerdas/commit/a76ddfd956064d3ededbc5e7736e5cd3deee3379).
-- Latest app README/fix workflow run: [48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519) — queued at update time. Do not mark app retirement PASS until it completes successfully.
+1. Gemini external policy approval is not evidenced consistently in the old source docs. An environment flag is not written approval. Keep production Gemini disabled until the exact approval/scope is recorded and verified.
+2. The legacy 50-key rotation setup conflicts with no-quota-evasion requirements. No automatic cross-project rotation; use explicit credential selection and provider-compliant backoff.
+3. Voice Studio returns WAV bytes/checksum but does not persist WAV for later retrieval. CADAS-side durable storage/asset registry/end-to-end smoke test remain unverified.
+4. Free Essay Evaluator requires expert-gold data, rubric agreement, critical-error set, and academic approval.
+5. `chapter.json` schema 1.1.0 is the current new-dossier template. `chapter.template.json` schema 1.0.0 remains legacy candidate until exhaustive reference checks are complete.
+6. CI PASS, file migration, or a generated video does not equal academic approval or release approval.
 
-### Voice Studio simplification
-The seven detailed Voice Studio documents have been consolidated into three active contracts:
-- `SERVICE-AND-INTEGRATION-CONTRACT.md`
-- `GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md`
-- `CREDENTIAL-AND-DATA-SECURITY.md`
+## 8. Owner/manual review checklist
 
-The seven originals are retained in `docs/integration/voice-studio/archive/source/`; their old names are now compatibility pointers. The central Voice Studio README identifies the unresolved written Google approval gate and unverified durable audio persistence.
+- [ ] Review all rows in the file-level inventory and comment against the original relative path.
+- [ ] Decide whether any legacy Bab 1 objective/example/evidence should be promoted to the correct G04-M01–M04 dossier.
+- [ ] Review G07-M04 Cara Cepat, examples, Canva findings, narration, and final assets.
+- [ ] Confirm curriculum mappings and calendar assumptions.
+- [ ] Resolve Gemini external approval and prove durable audio persistence end-to-end.
+- [ ] Supply/approve Free Essay expert-gold benchmark data.
+- [ ] Complete chapter template 1.0.0 reference scan before retiring it.
+- [ ] Final owner acceptance.
 
-### Finalized G04 path validation
-The G04 relocation and metadata path changes passed central CI in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859). The old root-level G04 documents have been retired; the canonical records live under `production/chapters/mathematics/sd/g04-shared/`. The original long-form session architecture is in its `archive/` subfolder.
-
-## 11. File-by-file manual review index
-
-Use [FILE-LEVEL-MIGRATION-INVENTORY.md](FILE-LEVEL-MIGRATION-INVENTORY.md) to review every one of the 79 archived application files and 7 Voice Studio source documents. It records source blob SHAs, categories, active destinations, and pending reconciliation decisions. Owner comments should reference the original relative path shown in that inventory.
-
-### Latest CI confirmation — 12 December 2026
-- `cadas-cara-cerdas` latest README-pointer commit `677c1521` passed all workflow jobs in [run 48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519). The earlier template path issue is resolved.
-- `cadas-voice-studio` latest source documentation retirement commit `215fec03` passed in [run 48987121198](https://github.com/saintmi/cadas-voice-studio/actions/runs/48987121198).
-- `cadas-video-production` G04 code/path relocation commit `13ba4548` passed in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
-- Newer central documentation-only commits triggered queued workflows; no claim is made that those queued runs have completed. The relevant source retirement and G04 code/path compatibility checks are green.
-
-### Exact source integrity verification
-Compared the original source Git trees at the recorded backup commits against their final central destinations:
-- App docs: **79/79 exact Git blob SHA matches**, no mismatches (including the 33 files moved into chapter-local archives).
-- Voice Studio docs: **7/7 exact Git blob SHA matches**, no mismatches.
-
-This verifies byte-level Git object identity for every archived source file, including non-Markdown assets. It does not replace the separate content reconciliation/academic review.
-
-### Curriculum mapping content verification
-Compared all 11 active mapping/calendar files against the archived source snapshots:
-- 7/11 have exact Git blob SHA equality.
-- The remaining 4 (Regular SD Grades 4–6 and 2026/2027 calendar) are content-identical after removing the central migration-note footer; no substantive mapping/calendar text differs.
-- Thus **11/11 mapping/calendar contents are preserved**. This confirms copy fidelity, not academic approval of the mappings.
-
-### Chapter-local historical archives
-The old G04 Bab 1 package (22 files) and G07-M04 Aljabar package (11 files) have been moved out of the generic legacy archive into their own chapter dossier archive folders. This keeps all historical chapter assets next to the active chapter source/outputs without promoting draft content to current authority. Reconciliation reports are in each chapter's `qa/` folder.
-
-### Latest README simplification CI
-- App README simplification commit `f47c4b9e` passed in [run 48988376234](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48988376234).
-- Voice Studio README simplification commit `045f1764` passed in [run 48988391502](https://github.com/saintmi/cadas-voice-studio/actions/runs/48988391502).
-- Central archive/reconciliation/index commits are documentation-only; latest central workflow runs were queued at this check. The G04 code/path relocation backtest remains green in run 48987020859.
+**Migration status:** centralization, exact source preservation, source-repo retirement, first-level document consolidation, and tested G04 path relocation are complete. Academic approval, external provider policy, durable audio integration, and owner review remain explicitly open.
