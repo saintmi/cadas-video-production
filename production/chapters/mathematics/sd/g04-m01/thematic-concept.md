@@ -25,7 +25,9 @@
 | Teacher Test | Paket asesmen terpisah | Kunci/rubrik privat |
 | Mastery / Bridge | Adaptif | Diberikan berdasarkan bukti, bukan otomatis |
 
-**Angka kanonik untuk produksi baru:** 3.286, 7.003, dan 2.150 adalah contoh yang direncanakan pada materi ini. Jangan mengambil tantangan akhir 5.074, 5.608, atau 5.091 dari artefak H01 lama karena versi sumber berbeda; tantangan akhir harus dibuat baru dan diselaraskan antara video, HTML, serta kunci privat.\n\nJumlah ini masih PROPOSED. Bila uji beban menunjukkan tiga sesi mandiri tidak cukup, pecah materi; jangan memadatkan konten demi jumlah pertemuan.
+**Angka kanonik untuk produksi baru:** 3.286, 7.003, dan 2.150 adalah contoh yang direncanakan pada materi ini. Jangan mengambil tantangan akhir 5.074, 5.608, atau 5.091 dari artefak H01 lama karena versi sumber berbeda; tantangan akhir harus dibuat baru dan diselaraskan antara video, HTML, serta kunci privat.
+
+Jumlah ini masih PROPOSED. Bila uji beban menunjukkan tiga sesi mandiri tidak cukup, pecah materi; jangan memadatkan konten demi jumlah pertemuan.
 
 ## 4. Alur pengalaman siswa
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
