@@ -28,7 +28,7 @@ Contoh: 27 + □ = 40. Pikirkan “berapa yang perlu ditambahkan ke 27 agar menj
 
 ## 3. Cara Cepat CADAS — analisis kandidat
 
-Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Kandidat A: pasangan faktor berpasangan (uji sampai pasangan bertemu).**
 - Tipe: menemukan seluruh faktor positif dari bilangan kecil dalam domain kelas 4.
 - Prosedur: uji pembagi dari 1 ke atas; setiap pembagian tepat menghasilkan pasangan faktor (n ÷ d). Berhenti ketika d melewati pasangan yang sudah bertemu (secara praktis saat d×d > n).
