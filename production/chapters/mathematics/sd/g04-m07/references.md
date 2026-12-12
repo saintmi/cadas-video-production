@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Geometri datar dan ruang awal
-- Tema/judul siswa usulan: Misi Geometri datar dan ruang awal (PROPOSED)
+- Tema/judul siswa: Studio Desain Numeria: Bangun Kota dari Bentuk! (PROPOSED)Misi Geometri datar dan ruang awal (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
@@ -28,7 +28,7 @@ Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, ban
 Istilah yang dipakai dossier: segitiga, segiempat, persegi, persegi panjang, segi banyak, sisi lurus, titik sudut, bangun datar, bangun ruang, kubus, balok, tabung, kerucut, bola, komposisi, dan dekomposisi. Verifikasi istilah dan daftar bangun ruang terhadap buku/ATP resmi; “belah ketupat” hanya catatan guru/lanjutan sampai diajarkan secara eksplisit.
 
 ## Guardrail
-- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
+- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA.
 - Jangan menambah kompetensi di luar mapping.
 - Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
 - Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
