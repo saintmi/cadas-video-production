@@ -81,7 +81,7 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 - [ ] Tema dan bahasa layar direview guru/owner.
 - [ ] Semua aktivitas mengukur kompetensi A–D, bukan hanya kecepatan klik.
 - [ ] Video dan HTML konsisten dengan raw materials.
-- [ ] Teknik banding nilai tempat lolos uji item dan efisiensi.
+- [ ] Prosedur standar perbandingan nilai tempat lolos uji kasus nol internal/akhir dan awalan sama; jangan memasarkan prosedur ini sebagai shortcut khusus.
 - [ ] Tidak ada kunci/rubrik privat pada HTML publik.
 - [ ] QA mobile, keyboard, touch, reduced-motion, resume dan evidence lulus.
 
