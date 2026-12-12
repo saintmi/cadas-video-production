@@ -1,3 +1,8 @@
-# mathematics / tka
+# Matematika TKA — Kurikulum
 
-Folder ini adalah rumah kanonis untuk dokumen kurikulum lintas bab pada cakupan ini. Setiap bab yang sudah memiliki dossier aktif harus mengikuti keputusan terbaru pada `production/chapters/`. Jangan membuat salinan sumber yang sama.
+Mapping TKA dipisahkan dari program Regular walaupun beberapa kompetensi atau jenjang beririsan.
+
+- [TKA SD Kelas 6](sd/grade-6-mapping.md)
+- [TKA SMP Kelas 9](smp/grade-9-mapping.md)
+
+Gunakan source pin dan blueprint TKA yang tercatat pada masing-masing mapping. Jangan mengimpor scope Regular tanpa keputusan akademik.
