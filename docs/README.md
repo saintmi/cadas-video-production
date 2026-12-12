@@ -15,13 +15,7 @@ Dokumen aktif hasil konsolidasi berada di:
 - [CADAS Academic Content Standard](../production/standards/ACADEMIC-CONTENT-STANDARD.md)
 - [CADAS Production Workflow](../production/standards/PRODUCTION-WORKFLOW.md)
 
-Empat dokumen sumber lama yang menjadi bahan konsolidasi tetap dipertahankan sementara untuk pemeriksaan owner:
-- `RAW-MATERIALS-GENERATION-STANDARD.md`
-- `THEMATIC-CONCEPT-GENERATION-STANDARD.md`
-- `ACADEMIC-MATERIAL-PIPELINE.md`
-- `../production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md`
-
-Selama masa review, jangan menambah aturan baru ke dokumen lama tersebut. Jangan menghapusnya sebelum owner menyetujui konsolidasi dan seluruh referensi/CI diverifikasi.
+Empat dokumen sumber lama sudah dipindahkan ke [legacy-source](legacy-source/cadas-video-production/) dan path lamanya kini hanya berisi compatibility pointers. Jangan menambah aturan baru ke pointer tersebut; seluruh authoring rules dikelola pada satu standar aktif.
 
 ## Centralized application and service contracts
 
