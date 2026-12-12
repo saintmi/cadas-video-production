@@ -51,3 +51,8 @@ Repo Voice Studio lama tidak dihapus atau diarsipkan sebelum seluruh source, env
 ## 6. Status restrukturisasi
 
 Dokumen ini menetapkan struktur target dan aturan penempatan. Pemindahan/penggabungan file lama harus dilakukan setelah seluruh referensi silang, generator, workflow CI, dan deployment path diperiksa. Jangan menghapus atau memindahkan file hanya berdasarkan nama.
+
+
+## 7. Migration control
+
+See [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) for the authoritative source-to-destination map, version conflict policy, repository boundaries, and completion checklist.
