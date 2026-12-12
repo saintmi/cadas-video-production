@@ -63,6 +63,10 @@
 - [ ] Character/world/mission do not distort the mathematical relationship or quantities.
 - [ ] All cross-chapter changes trigger regression of affected chapters and their derivative assets.
 
-## 5. Status and next backtest
+## 5. M09 item-level integration retest
+
+The initial M09 item bank contained single-domain items despite the rule that each integrated challenge should combine at least two domains. The current revision changes Q01 to operations + target comparison; Q03 to area + number comparison; Q04 to fractions + data comparison; Q06 to division/multiplication + target comparison; and Q07 to shape composition + measured width. Q02 and Q08 already combine measurement and division; Q05 combines data interpretation and subtraction. The video-to-HTML transfer examples are revised in parallel. Recheck every item and answer key before declaring this sub-gate PASS.
+
+## 6. Status and next backtest
 
 This matrix is a proposed control artifact. It does not prove that all nine chapter contents already satisfy these relationships. The next internal pass must compare every raw-material example, thematic mechanic, planned video example and HTML task against this matrix, then record exact item/session IDs and any exception. External LLM audit must inspect this matrix together with the nine raw/theme pairs.
