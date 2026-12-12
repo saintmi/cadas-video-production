@@ -1,80 +1,101 @@
 # RAW MATERIALS — G04-M02
 
-**Judul:** Penjumlahan dan pengurangan sampai 1.000  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Penjumlahan dan pengurangan sampai 1.000  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — spesifikasi bab rinci belum ditemukan pada sumber yang dipin.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Makna operasi, strategi mental, algoritma, regrouping, estimasi, soal cerita satu dan dua langkah.
+## 1. Batas dan kompetensi
+Mapping Kelas 4 menetapkan: makna penjumlahan/pengurangan, strategi mental, algoritma, regrouping, estimasi, serta soal cerita satu dan dua langkah. Prasyarat: nilai tempat dan operasi dasar; memilih operasi dari konteks.
 
-**Prasyarat/titik sulit:** Nilai tempat dan operasi dasar; memilih operasi dari konteks.
+Kompetensi operasional draft:
+1. Menjelaskan penjumlahan sebagai penggabungan/penambahan dan pengurangan sebagai mengambil/menentukan selisih.
+2. Menyelesaikan penjumlahan dan pengurangan bilangan cacah dalam batas sampai 1.000.
+3. Memilih strategi mental atau algoritma tertulis sesuai bilangan dan konteks.
+4. Menjelaskan regrouping sebagai pertukaran 10 satuan ↔ 1 puluhan dan 10 puluhan ↔ 1 ratusan.
+5. Mengestimasi dan memeriksa kewajaran hasil.
+6. Memilih operasi untuk soal cerita satu dan dua langkah.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+**Catatan sumber:** rumusan rinci ini adalah operasionalisasi mapping CADAS, bukan kutipan spesifikasi buku bab terpisah. Jangan klaim ada canonical chapter 2 sebelum sumbernya ditemukan dan dicrosswalk.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## 2. Materi inti untuk siswa
+### Makna operasi
+- Penjumlahan menggabungkan dua kuantitas atau menambahkan kuantitas.
+- Pengurangan dapat berarti mengambil sebagian, mencari sisa, atau mencari selisih antara dua kuantitas.
+- Soal cerita harus dibaca untuk menentukan hubungan kuantitas; kata tertentu saja tidak selalu menentukan operasi.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Strategi nilai tempat dan algoritma
+Contoh penjumlahan: 248 + 135.
+- Ratusan: 200 + 100 = 300.
+- Puluhan: 40 + 30 = 70.
+- Satuan: 8 + 5 = 13.
+- Gabungkan: 300 + 70 + 13 = 383. Bentuk bersusun dapat menunjukkan regrouping 13 satuan menjadi 1 puluhan dan 3 satuan.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+Contoh pengurangan: 402 − 178.
+- 402 = 4 ratusan, 0 puluhan, 2 satuan.
+- Tukar 1 ratusan menjadi 10 puluhan; kemudian tukar 1 puluhan menjadi 10 satuan.
+- 12 − 8 = 4 satuan; 9 − 7 = 2 puluhan; 3 − 1 = 2 ratusan.
+- Hasil 224. Visual bundel harus menunjukkan pertukaran, bukan “meminjam angka” tanpa makna.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+### Strategi mental dan estimasi
+Pilih strategi berdasarkan struktur bilangan, lalu jelaskan alasan. Contoh kompensasi: 199 + 36 dapat dihitung sebagai 200 + 36 − 1 = 235. Teknik ini berlaku karena 199 dinaikkan 1 lalu hasil dikurangi 1; jangan mengubah satu suku tanpa kompensasi.
+Estimasi: 398 + 205 kira-kira 400 + 200 = 600; hasil tepat 603 masuk akal di sekitar 600.
+
+### Soal cerita
+Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 paket. Banyak paket akhir = 286 + 147 − 95 = 338. Siswa harus menuliskan urutan perubahan dan memeriksa kewajaran.
+
+## 3. Metode inti CADAS
+### Kandidat: kompensasi ke bilangan bulat puluhan/ratusan
+- **Tipe soal:** penjumlahan/pengurangan ketika salah satu bilangan dekat dengan puluhan/ratusan penuh.
+- **Contoh:** 199 + 36 = 200 + 36 − 1 = 235.
+- **Dasar:** jika (a=b-d), maka (a+c=(b+c)-d). Untuk pengurangan, kompensasi harus menjaga kesetaraan; misalnya (503-198=503-200+2=305).
+- **Syarat:** siswa memahami nilai tempat dan menjaga kompensasi dengan tanda yang benar.
+- **Non-contoh:** 199 + 36 ≠ 200 + 36; koreksi −1 wajib.
+- **Batas:** bukan metode tunggal untuk semua penjumlahan/pengurangan; tidak boleh dipakai tanpa menunjukkan kompensasi.
+- **Pembanding:** algoritma bersusun tetap valid dan lebih cocok bila bilangan tidak dekat nilai bulat atau siswa belum memahami kompensasi.
+- **Status:** CANDIDATE — belum diuji efisiensi, variasi item, atau disetujui reviewer. Jangan label APPROVED.
+
+### Uji wajib
+| Uji | Item/variasi | Status |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Penjumlahan dekat ratusan | 199+36; 398+125 | NEEDS_TEST |
+| Pengurangan dekat ratusan | 503−198; 700−299 | NEEDS_TEST |
+| Kompensasi tanda | bedakan +1 dan −1 | NEEDS_TEST |
+| Regrouping lintas nol | 402−178; 600−257 | NEEDS_TEST |
+| Efisiensi | bandingkan langkah mental vs algoritma | NEEDS_TEST |
+| Batas metode | bilangan tidak dekat kelipatan 10/100 | NEEDS_TEST |
+| Persetujuan | reviewer/owner | PENDING |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 4. Contoh item draft
+| ID | Prompt | Kunci/reasoning untuk review | Level |
+|---|---|---|---|
+| G04-M02-D01 | Hitung 326+142 dengan uraian nilai tempat. | 468; 300+100, 20+40, 6+2. | Dasar |
+| G04-M02-D02 | Hitung 704−281. | 423; kurangi per nilai tempat dengan regrouping sesuai kebutuhan. | Dasar |
+| G04-M02-M01 | Hitung 199+46 dengan kompensasi. | 200+46−1=245. | Menengah |
+| G04-M02-M02 | Hitung 602−298 dan jelaskan kompensasinya. | 602−300+2=304. | Menengah |
+| G04-M02-T01 | Gudang memiliki 385 kotak, menerima 168, lalu mengirim 219. Berapa sisa? | 385+168−219=334. | Transfer |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+Item dan kunci ini dikembangkan sebagai draft, bukan kutipan buku; wajib dicek independen dan kunci tetap privat.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M02-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M02-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M02-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M02-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
+## 5. Miskonsepsi, hint, feedback
+| Error ID | Pola salah | Penyebab yang diuji | Hint | Feedback |
+|---|---|---|---|---|
+| E01 | 199+36=281 | Tidak mengompensasi | “Jika 199 dinaikkan menjadi 200, apa yang berubah?” | Tambahkan 1 untuk memudahkan, lalu kurangi kembali 1. |
+| E02 | 503−198=303 | Mengurangi 200 tanpa koreksi | Bandingkan 198 dengan 200 | Mengurangi 200 terlalu banyak 2; tambahkan kembali 2. |
+| E03 | 402−178 gagal saat puluhan nol | Regrouping tidak dipahami | Gambar 4 ratusan dan 2 satuan; tukar bertahap | 1 ratusan menjadi 10 puluhan, lalu 1 puluhan menjadi 10 satuan. |
+| E04 | Memilih operasi hanya dari kata “lebih” | Membaca kata kunci, bukan relasi | Gambar kuantitas awal, perubahan, dan akhir | Tentukan hubungan kuantitas pada cerita sebelum memilih operasi. |
 
 ## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+Core Learning: makna operasi, model nilai tempat, regrouping dan kompensasi. Game Practice: bengkel stok dengan perubahan masuk/keluar, bukan sekadar lomba cepat. Teacher Test: soal multi-langkah dan penjelasan strategi. Mastery: pilih strategi paling efisien untuk bilangan bervariasi. Bridge: bundel basis sepuluh dan fakta operasi dasar.
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
+## 7. Peta sesi draft
+| Sesi | Fokus | Aktivitas | Evidence |
+|---|---|---|---|
+| H01 — Penerimaan Stok | Makna tambah/kurang dan model nilai tempat | Simulasi gudang masuk/keluar | Memilih operasi dari relasi |
+| H02 — Bengkel Regrouping | Algoritma dan pertukaran nilai tempat | Bundel satuan/puluhan/ratusan | Menjelaskan regrouping |
+| H03 — Jalur Pintas Aman | Strategi mental, kompensasi, estimasi, soal 1–2 langkah | Tantangan strategi dan cek kewajaran | Strategi benar + alasan kompensasi |
+| Teacher Clinic | Transfer | Soal konteks baru, siswa menjelaskan | Bukti lisan/tulisan |
 
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+Tiga sesi online + satu klinik adalah baseline CADAS; perlu uji beban dan review sumber sebelum dikunci.
+
+## 8. Status
+Mapping: tersedia. Materi rinci: draft berbasis mapping. Metode kompensasi: kandidat belum disetujui. Item: draft. Academic approval: PENDING.

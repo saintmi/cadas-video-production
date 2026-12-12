@@ -1,80 +1,125 @@
 # RAW MATERIALS — G04-M01
 
-**Judul:** Bilangan cacah sampai 10.000  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Bilangan cacah sampai 10.000  
+**Cakupan kerja dossier:** membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi, estimasi dan kewajaran bilangan.  
+**Status:** DRAFT AKADEMIK TERSTRUKTUR — belum academic lock.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Membaca/menulis, nilai tempat, membandingkan, mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.
+## 1. Batas cakupan dan crosswalk
 
-**Prasyarat/titik sulit:** Makna digit vs nilai tempat; nol di tengah/akhir; regrouping.
+Mapping CADAS menempatkan materi ini pada G04-M01. Sumber buku *Matematika untuk SD/MI Kelas IV* Bab 1 memuat bagian A–I; bagian E–I pada buku (operasi hitung, faktor/kelipatan) dipetakan CADAS ke G04-M02–G04-M04. Karena itu dossier ini hanya mengembangkan kompetensi bilangan A–D dan estimasi yang tercantum pada mapping G04-M01. Jangan memasukkan penjumlahan, pengurangan, perkalian, pembagian, faktor, atau kelipatan sebagai kompetensi inti bab ini. Crosswalk halaman dan pemetaan harus tetap ditinjau reviewer akademik.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+**Kompetensi**
+1. Membaca dan menulis bilangan cacah sampai 10.000, termasuk nol pada posisi tengah/akhir.
+2. Menentukan nilai digit berdasarkan posisi satuan, puluhan, ratusan, dan ribuan.
+3. Membandingkan dan mengurutkan bilangan dengan alasan nilai tempat.
+4. Menyusun dan mengurai bilangan dalam bentuk nilai tempat; menerima bentuk ekuivalen yang benar.
+5. Mengestimasi besaran dan menilai kewajaran bilangan/hasil sesuai konteks.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+**Prasyarat diagnostik:** membaca bilangan sampai 1.000; memahami urutan satuan–puluhan–ratusan; menghitung maju/mundur dan membandingkan bilangan yang lebih kecil.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+## 2. Materi inti untuk siswa
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### A. Membaca dan menulis bilangan
+Bilangan empat angka dibaca menurut nilai tempatnya. Contoh:
+- 3.286 dibaca *tiga ribu dua ratus delapan puluh enam*.
+- 7.003 dibaca *tujuh ribu tiga*; dua posisi kosong tidak dibaca sebagai angka yang diucapkan, tetapi nol tetap menjaga posisi.
+- 6.570 dibaca *enam ribu lima ratus tujuh puluh*.
+- 1.025 dibaca *seribu dua puluh lima*.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan, satuan. Jangan menghilangkan nol pada posisi yang tidak memiliki nilai.
+
+### B. Nilai tempat
+| Posisi | Nilai satu digit 2 pada posisi itu |
+|---|---:|
+| Ribuan | 2.000 |
+| Ratusan | 200 |
+| Puluhan | 20 |
+| Satuan | 2 |
+
+Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya.
+
+### C. Membandingkan dan mengurutkan
+Bandingkan dari posisi terbesar (ribuan), lalu bergerak ke kanan hanya jika digit sebelumnya sama. Contoh 4.582 dan 4.528: ribuan sama (4), ratusan sama (5), puluhan berbeda (8 > 2), maka 4.582 > 4.528. Untuk mengurutkan beberapa bilangan, gunakan aturan perbandingan yang sama secara berulang.
+
+### D. Komposisi dan dekomposisi
+Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
+- 6.849 = 6.000 + 800 + 40 + 9.
+- 4.052 = 4.000 + 50 + 2.
+- Bentuk ekuivalen 4.052 = 4.000 + 40 + 12 juga benar secara nilai, jika siswa dapat menjelaskan pengelompokan nilainya; jangan memaksa satu bentuk saja kecuali pertanyaan meminta bentuk standar.
+
+### E. Estimasi dan kewajaran
+Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks.
+
+## 3. Metode inti CADAS
+
+### Kandidat teknik: Bandingkan dari nilai tempat terbesar
+- **Tipe soal:** membandingkan dua bilangan cacah empat angka dan mengurutkan beberapa bilangan.
+- **Langkah umum:** membandingkan seluruh digit dari kiri ke kanan sampai ditemukan perbedaan.
+- **Teknik ringkas:** mulai dari ribuan; berhenti pada posisi pertama yang berbeda; tidak perlu memeriksa posisi di kanan untuk menentukan bilangan lebih besar.
+- **Dasar:** representasi desimal posisional. Jika digit pada posisi tertinggi yang berbeda adalah (a) dan (b), kontribusi selisih posisi itu sekurang-kurangnya 10 kali nilai maksimum gabungan posisi di kanannya, sehingga tanda perbandingan ditentukan oleh digit tersebut.
+- **Contoh:** 7.406 > 7.398 karena ribuan sama, ratusan 4 > 3; pemeriksaan berhenti pada ratusan.
+- **Non-contoh:** 7.406 dan 7.409 memiliki ribuan, ratusan, dan puluhan sama; harus memeriksa satuan.
+- **Batas:** hanya teknik membandingkan/mengurutkan, bukan teknik membaca atau mengurai bilangan. Tidak boleh dipakai untuk menyimpulkan besar bilangan dari digit paling kanan.
+- **Efisiensi:** mengurangi pemeriksaan digit setelah posisi pertama yang berbeda; manfaat waktu perlu diuji pada item setara.
+- **Status:** CANDIDATE — belum tervalidasi pada pilot siswa dan belum disetujui reviewer. Bukan klaim metode resmi atau shortcut yang sudah APPROVED.
+
+### Matriks validasi
+| Uji | Bukti/variasi | Status |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Bukti matematis | Argumen nilai tempat di atas | DRAFT |
+| Nol internal/akhir | 7.003 vs 7.030; 5.600 vs 5.060 | NEEDS_TEST |
+| Digit awal sama | 4.582 vs 4.528; 6.849 vs 6.894 | NEEDS_TEST |
+| Banyak bilangan | Urutkan 4–6 bilangan dengan awalan sama | NEEDS_TEST |
+| Efisiensi | Bandingkan jumlah digit yang diperiksa vs prosedur penuh | NEEDS_TEST |
+| Miskonsepsi | Membandingkan digit kanan lebih dahulu | NEEDS_TEST |
+| Persetujuan | Reviewer/owner dan tanggal | PENDING |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 4. Contoh latihan draft (bukan bank soal final)
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+| ID | Kompetensi | Prompt | Kunci untuk review | Alasan/validator | Level |
+|---|---|---|---|---|---|
+| G04-M01-D01 | Membaca | Tuliskan cara membaca 7.003. | tujuh ribu tiga | Nol menjaga posisi ratusan dan puluhan; jangan dibaca “tujuh ribu nol nol tiga”. | Dasar |
+| G04-M01-D02 | Nilai tempat | Berapa nilai digit 5 pada 4.052? | 50 | Digit 5 berada pada puluhan. | Dasar |
+| G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
+| G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
+| G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M01-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M01-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M01-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
 ## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M01-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
 
-Jangan mendiagnosis dari satu jawaban salah.
+| Error ID | Pola respons salah | Hipotesis yang diuji | Hint bertahap | Feedback korektif |
+|---|---|---|---|---|
+| E01 | Menulis 7.003 sebagai 7.3 | Nol dianggap tidak penting | Tampilkan empat kolom nilai tempat; tanyakan kolom mana yang kosong | Nol menjaga posisi ratusan dan puluhan; lambang 7.003 berbeda dari 703 atau 7.300. |
+| E02 | Menganggap digit 5 pada 4.052 bernilai 5 | Digit disamakan dengan nilai | Minta siswa menunjuk kolom digit 5 | Nilai digit ditentukan posisinya; 5 di puluhan bernilai 50. |
+| E03 | Membandingkan dari satuan | Strategi urutan digit keliru | Tutup kolom kanan dan bandingkan ribuan dahulu | Posisi terbesar menentukan lebih dahulu; lanjut ke kanan hanya bila sama. |
+| E04 | Mengurai 4.052 sebagai 4.000+500+2 | Posisi puluhan/ratusan tertukar | Susun digit ke tabel 4 kolom | 5 berada pada puluhan, jadi nilainya 50. |
+
+Satu kesalahan belum cukup untuk menetapkan diagnosis. Cari pola pada beberapa item dan respons siswa.
 
 ## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+- Core Learning: konsep nilai tempat, visual empat kolom, demonstrasi membaca/menulis, membandingkan, mengurai, checkpoint.
+- Game Practice: misi pemindai kode, pengurutan arsip, bongkar-pasang bilangan; skor game bukan keputusan mastery.
+- Teacher Test: siswa menjelaskan alasan nilai tempat dan menyelesaikan soal transfer baru.
+- Mastery: bilangan dengan nol internal, awalan digit sama, dan bentuk dekomposisi ekuivalen.
+- Reinforcement/Bridge: mulai dari bundel satuan/puluhan/ratusan dan tabel nilai tempat.
+- Kunci/rubrik privat tidak disimpan pada HTML publik.
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
+## 7. Peta sesi (usulan beban, belum dikunci)
+| Sesi | Tujuan | Aktivitas inti | Bukti |
+|---|---|---|---|
+| H01 — Pusat Kode | Membaca/menulis dan nol sebagai penjaga posisi | Video singkat + tabel empat kolom + scanner digit | Baca/tulis bilangan termasuk nol internal |
+| H02 — Menara Nilai | Menentukan nilai digit dan komposisi/dekomposisi | Manipulasi kartu digit/nilai, bongkar-pasang bilangan | Menjelaskan nilai digit dan mengurai bilangan |
+| H03 — Gerbang Urutan | Membandingkan, mengurutkan, estimasi/kewajaran | Duel bilangan, garis bilangan, tantangan konteks | Alasan perbandingan dan estimasi |
+| Teacher Clinic | Transfer dan klarifikasi | Guru meminta penjelasan strategi dan memberi item baru | Bukti lisan/tulisan dan keputusan tindak lanjut |
 
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi resmi buku. Uji beban perlu memastikan A–D dan estimasi realistis; jangan menambah video hanya untuk mengisi kuota.
+
+## 8. Status persetujuan
+- Cakupan mapping A–D: DRAFT CROSSWALK.
+- Materi dan contoh: DRAFT, perlu review guru.
+- Teknik banding nilai tempat: CANDIDATE, belum diuji efisiensi/pilot.
+- Item/kunci/rubrik: DRAFT; kunci tetap privat.
+- Beban sesi: PROPOSED.
+- Academic approval: PENDING.

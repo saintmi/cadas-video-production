@@ -1,80 +1,83 @@
 # RAW MATERIALS — G04-M03
 
-**Judul:** Perkalian dan pembagian sampai 100  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
+**Judul akademik:** Perkalian dan pembagian sampai 100  
+**Status:** DRAFT AKADEMIK BERBASIS MAPPING — spesifikasi bab rinci belum ditemukan pada sumber yang dipin.  
 **Sumber pengendali:** `references.md`
 
-## 1. Kompetensi dan batas
-Array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, sisa.
+## 1. Batas dan kompetensi
+Mapping CADAS menetapkan array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, dan sisa. Prasyarat: fakta perkalian dan memahami pembagian sebagai makna, bukan hanya prosedur.
 
-**Prasyarat/titik sulit:** Fakta perkalian; memahami pembagian bukan hanya prosedur.
+Kompetensi operasional draft:
+1. Membentuk kelompok sama banyak dan array.
+2. Menghubungkan model konkret/gambar dengan penjumlahan berulang dan kalimat perkalian.
+3. Memaknai pembagian sebagai membagi rata (partitif) dan menentukan banyak kelompok (quotitif).
+4. Menghubungkan perkalian dan pembagian sebagai operasi terkait.
+5. Menafsirkan sisa sesuai konteks.
+6. Menyelesaikan masalah dalam batas bilangan sampai 100 dan menjelaskan modelnya.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Materi inti untuk siswa
+### Perkalian sebagai kelompok dan array
+Contoh: 4 kantong berisi 6 kelereng per kantong. Banyak kelereng = 6+6+6+6 = 24 = 4×6. Pada array, empat baris dengan enam titik per baris juga berjumlah 24. Tegaskan makna faktor berdasarkan cerita; 4 kelompok, masing-masing 6.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+### Pembagian partitif dan quotitif
+- Partitif: 24 kelereng dibagi rata kepada 4 anak. Setiap anak menerima 6.
+- Quotitif: 24 kelereng dimasukkan ke kantong berisi 6. Diperlukan 4 kantong.
+Keduanya menghasilkan 24÷4=6 atau 24÷6=4, tetapi pertanyaan dan makna hasil berbeda. Gunakan gambar/benda sebelum simbol.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+### Hubungan kali-bagi
+Jika 4×6=24, maka 24÷4=6 dan 24÷6=4. Periksa pembagian dengan perkalian. Jangan menyimpulkan bahwa setiap pembagian dalam konteks selalu tanpa sisa.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+### Sisa
+Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan sisa 2. Apakah sisa dapat diabaikan, dibagikan lagi, atau memerlukan kantong tambahan bergantung pada pertanyaan. Siswa wajib menyatakan arti sisa dalam konteks.
 
-#### Matriks validasi shortcut
+## 3. Metode inti CADAS
+**Status: NEEDS_METHOD_DISCOVERY.** Belum ada bukti sumber rinci atau hasil pilot yang cukup untuk menyebut satu trik perkalian/pembagian sebagai Cara Cepat CADAS.
+- Kandidat pedagogis (bukan shortcut yang disetujui): model array/kelompok untuk memahami struktur; gunakan hubungan fakta perkalian yang sudah dikuasai untuk memeriksa pembagian.
+- Jangan mengklaim array selalu lebih cepat daripada fakta perkalian atau algoritma.
+- Jangan memakai trik distributif sebagai shortcut universal tanpa menetapkan domain, pembanding, bukti efisiensi dan uji kasus.
+- Keputusan sementara: **NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED** (belum ditemukan metode yang memenuhi standar bukti; bukan pernyataan bahwa shortcut mustahil ada).
+
+### Rencana penemuan dan validasi
 | Uji | Bukti wajib | Status |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Domain | Fakta perkalian, array, pembagian partitif/quotitif, sisa | NEEDS_TEST |
+| Kebenaran | Model dan relasi operasi | DRAFT |
+| Efisiensi | Bandingkan dengan strategi standar pada soal setara | NOT_TESTED |
+| Kasus batas | Faktor 1, hasil 0 bila relevan, pembagian tidak habis dan sisa | NEEDS_TEST |
+| Miskonsepsi | Banyak kelompok vs isi kelompok; sisa | NEEDS_TEST |
+| Persetujuan | Reviewer/owner | PENDING |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 4. Contoh item draft
+| ID | Prompt | Kunci/reasoning untuk review | Level |
+|---|---|---|---|
+| G04-M03-D01 | Gambarkan 3 kelompok, masing-masing berisi 8 benda. Tuliskan kalimat perkaliannya. | 3×8=24 | Dasar |
+| G04-M03-D02 | 28 benda dibagi rata kepada 4 anak. Berapa tiap anak? | 7 | Dasar |
+| G04-M03-M01 | Buat dua array berbeda yang menunjukkan 24. | 3×8 dan 4×6 | Menengah |
+| G04-M03-M02 | 26 benda dimasukkan ke kantong berisi 6. Berapa kantong penuh dan sisa? | 4 kantong penuh, sisa 2 | Menengah |
+| G04-M03-T01 | Panitia menyiapkan 7 meja dengan 6 kursi per meja. Ada 45 peserta. Berapa kursi kosong setelah semua peserta duduk? | 42 kursi; 3 peserta tidak mendapat kursi; konteks menunjukkan kapasitas kurang 3, bukan “sisa 3”. | Transfer |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G04-M03-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G04-M03-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G04-M03-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+Item draft bukan kutipan buku; validasi independen diperlukan. Simpan kunci di area privat.
 
 ## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G04-M03-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
+| Error ID | Pola salah | Penyebab yang diuji | Hint | Feedback |
+|---|---|---|---|---|
+| E01 | 4×6 ditafsirkan 4+6 | Faktor tidak dimaknai | Gambar 4 kelompok dengan 6 benda tiap kelompok | Perkalian menghitung total kelompok sama banyak, bukan menjumlahkan dua faktor. |
+| E02 | Jawaban partitif dan quotitif tertukar | Tidak membaca apa yang ditanyakan | Lingkari “berapa tiap anak?” atau “berapa kantong?” | Pembagian dapat mencari isi tiap kelompok atau banyak kelompok; baca satuan hasil. |
+| E03 | 26÷6=4 tanpa menyebut sisa | Sisa diabaikan | Susun 26 benda ke kelompok 6 | Ada 4 kelompok penuh dan 2 benda tersisa; jelaskan arti sisa. |
+| E04 | Menganggap 3×8 dan 8×3 punya cerita identik | Urutan faktor tidak dihubungkan ke model | Bandingkan 3 baris × 8 kolom dan 8 baris × 3 kolom | Total sama, tetapi interpretasi baris/kolom mengikuti konteks. |
 
 ## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+Core Learning: kelompok sama banyak, array, dua makna pembagian, hubungan kali-bagi. Game Practice: pabrik menyusun paket dan membagi pesanan; mekanik harus menunjukkan kelompok dan isi. Teacher Test: siswa menggambar model dan menafsirkan sisa. Mastery: masalah transfer dengan informasi kontekstual. Bridge: fakta perkalian/prasyarat pengelompokan.
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
+## 7. Peta sesi draft
+| Sesi | Fokus | Aktivitas | Evidence |
+|---|---|---|---|
+| H01 — Susun Paket | Kelompok sama banyak, array, penjumlahan berulang | Pabrik array | Gambar dan kalimat perkalian |
+| H02 — Bagi Pesanan | Partitif dan quotitif | Bagi rata vs isi kantong | Menjelaskan arti hasil bagi |
+| H03 — Audit Sisa | Hubungan kali-bagi dan sisa | Paket tidak habis dibagi, cek konteks | Interpretasi sisa |
+| Teacher Clinic | Transfer | Masalah paket baru dan penjelasan model | Bukti lisan/tulisan |
 
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+Tiga sesi online + satu klinik adalah baseline CADAS, bukan keputusan final. Uji beban dan review guru diperlukan.
+
+## 8. Status
+Mapping: tersedia. Materi: draft berbasis mapping. Metode inti: belum ditemukan/diuji. Item: draft. Academic approval: PENDING.

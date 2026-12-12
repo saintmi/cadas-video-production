@@ -1,63 +1,84 @@
 # THEMATIC CONCEPT — G04-M01
 
-## 1. Tema dan identitas
-- Judul akademik: Bilangan cacah sampai 10.000
-- Tema/judul pemikat usulan: **Misi Bilangan cacah sampai 10.000** (PROPOSED)
-- Jalur: Reguler · Kelas 4 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu membaca/menulis, nilai tempat, membandingkan, mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.
+## 1. Identitas tema
+- **Judul akademik:** Bilangan cacah sampai 10.000.
+- **Judul siswa:** **Operasi Arsip Rahasia: Buka Kode Kota Numeria**.
+- **Premis:** Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi *Codebreaker* yang harus membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.
+- **Janji belajar:** “Kamu bisa membaca petunjuk angka, menemukan posisi digit yang menentukan, dan membuktikan urutan kode—bukan sekadar menebak.”
+- **Keterkaitan tema:** setiap mekanik game adalah representasi kompetensi: scanner untuk membaca, rak empat tingkat untuk nilai tempat, gerbang duel untuk perbandingan, mesin bongkar-pasang untuk dekomposisi.
+- **Batas:** tema ini hanya meliputi G04-M01 (bilangan cacah); operasi hitung dan faktor/kelipatan menjadi misi bab lain.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Tokoh, konflik dan progres
+- Peran siswa: Codebreaker junior.
+- Pemandu: Nara, penjaga arsip yang memberi petunjuk singkat, bukan memberikan jawaban.
+- Konflik: label kode salah posisi menyebabkan paket salah masuk rak.
+- Progres: dapatkan empat lencana—Pembaca Kode, Ahli Posisi, Pengurut Arsip, Perakit Bilangan.
+- Reward bersifat kosmetik/progres permainan; tidak menjadi bukti mastery akademik.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Jumlah media dan sesi
+| Komponen | Keputusan draft | Dasar |
+|---|---|---|
+| Video utama | 1 video 4–6 menit, dipotong menjadi segmen | Mengajarkan konsep membaca bilangan dan nilai tempat; teknik lain diperagakan singkat di HTML |
+| Core Learning HTML | 1 modul dengan 3 checkpoint | Alur A–D dapat ditata dalam satu pengalaman; materi lengkap tetap tersedia tanpa video |
+| Game Practice | 1 paket dengan 3 misi/level | Scanner, rak nilai tempat, dan gerbang urutan |
+| Teacher Clinic | 1 sesi baseline | Observasi penjelasan dan transfer |
+| Teacher Test | Paket asesmen terpisah | Kunci/rubrik privat |
+| Mastery / Bridge | Adaptif | Diberikan berdasarkan bukti, bukan otomatis |
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+Jumlah ini masih PROPOSED. Bila uji beban menunjukkan tiga sesi mandiri tidak cukup, pecah materi; jangan memadatkan konten demi jumlah pertemuan.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
+## 4. Alur pengalaman siswa
+1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
+2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
+3. Explain: empat posisi angka dan fungsi nol.
+4. Demonstrasi: Nara mengurai satu kode ke tabel ribuan–ratusan–puluhan–satuan.
+5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
+6. Guided practice: siswa memindahkan digit ke rak yang tepat.
+7. Independent practice: membandingkan dan mengurutkan kode.
+8. Challenge/debrief: mengurai bilangan dengan lebih dari satu bentuk dan menjelaskan alasan.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
+## 5. Delivery video
+**Video 1 — “Kode yang Salah Rak”**
+- Tujuan: siswa membaca/menulis bilangan sampai 10.000 dan memahami nilai tempat.
+- Segmen 1: masalah kode paket dan empat rak posisi.
+- Segmen 2: membaca 3.286 dan 7.003; nol sebagai penjaga posisi.
+- Segmen 3: nilai digit pada 2.150.
+- Segmen 4: jeda prediksi; soal checkpoint berbeda dari contoh.
+- Penutup: arahkan ke latihan HTML, bukan klaim sudah menguasai.
+- Target durasi 4–6 menit; final durasi mengikuti hasil rekaman.
+- Video tertanam di Core Learning HTML. HTML harus tetap mengajarkan isi pokok bila video tidak diputar.
 
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
+## 6. Mekanik latihan dan umpan balik
+| Kompetensi | Mekanik | Umpan balik yang diberikan |
+|---|---|---|
+| Membaca/menulis | Scanner digit: pilih nama bilangan atau susun digit dari nama | Sorot posisi yang kosong; minta siswa mengisi nol yang menjaga tempat |
+| Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom |
+| Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda |
+| Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar |
+| Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa menyebutkan patokan pembulatan |
 
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stabil. Hint bertahap, bukan langsung menampilkan jawaban.
+
+## 7. Art direction
+- Gaya: ruang kendali arsip futuristik yang hangat, ramah anak kelas 4, bukan UI gelap/teknis.
+- Palet: warna CADAS sebagai aksen; latar terang, kontras teks tinggi, satu fokus visual per layar.
+- Visual wajib: empat rak posisi dengan label kata + simbol; jangan mengandalkan warna saja.
+- Gerak: kode berpindah ke rak, digit yang menentukan disorot; reduced-motion menyediakan transisi statis.
+- Bahasa: instruksi pendek, aktif, tidak kekanak-kanakan berlebihan.
+- Audio: efek scanner singkat opsional; semua instruksi penting tetap tampil sebagai teks.
+
+## 8. Peta sesi
+| Sesi | Hook/tujuan | Video | Aktivitas | Evidence |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| H01 — Scanner Arsip | “Baca kode sebelum paket hilang.” Membaca/menulis bilangan dan nol | Video 1 | Scanner digit + empat kolom | Baca/tulis kode 4 digit termasuk nol |
+| H02 — Rak Nilai | “Digit sama, nilai bisa berbeda.” Nilai tempat dan dekomposisi | Cuplikan segmen bila diperlukan; tidak wajib video baru | Rak nilai + mesin bongkar-pasang | Menjelaskan nilai digit dan bentuk uraian |
+| H03 — Gerbang Kode | “Kode mana yang lebih besar?” Banding, urut, estimasi | Tanpa video baru | Duel kode + urutan arsip + estimasi | Alasan perbandingan dan kewajaran |
+| Teacher Clinic | Menjelaskan strategi | Tidak wajib | Transfer task baru dan tanya-jawab | Bukti lisan/tulisan guru |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 9. Gate
+- [ ] Tema dan bahasa layar direview guru/owner.
+- [ ] Semua aktivitas mengukur kompetensi A–D, bukan hanya kecepatan klik.
+- [ ] Video dan HTML konsisten dengan raw materials.
+- [ ] Teknik banding nilai tempat lolos uji item dan efisiensi.
+- [ ] Tidak ada kunci/rubrik privat pada HTML publik.
+- [ ] QA mobile, keyboard, touch, reduced-motion, resume dan evidence lulus.
