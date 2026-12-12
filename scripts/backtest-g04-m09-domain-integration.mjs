@@ -27,6 +27,10 @@ for (const line of rows) {
   if (priorChapters.length < 2) failures.push(`${cells[0]} must cite at least two previously taught chapters`);
   if (cells[4].includes("M09")) failures.push(`${cells[0]} cannot cite M09 as its own prerequisite`);
 }
+const q04 = rows.find((line) => line.startsWith("| G04-M09-Q04 |"));
+if (!q04?.includes("setiap siswa memilih tepat satu olahraga")) failures.push("Q04 must state that each student selects exactly one sport to make category counts disjoint");
+if (!content.includes("masing-masing memilih tepat satu olahraga")) failures.push("M09 video example must state mutually exclusive survey choices");
+if (!content.includes("memilih tepat satu stan")) failures.push("M09 HTML fraction/data transfer must state mutually exclusive stall choices");
 if (failures.length) {
   console.error("G04-M09 domain integration backtest FAILED:");
   for (const failure of failures) console.error(`- ${failure}`);
