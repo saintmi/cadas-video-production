@@ -48,7 +48,7 @@ For each source, record: `source_id`, version/date, pages/sections checked, exac
 
 ## G04 production status — 2026-12-12
 
-- Owner review of all nine G04 raw-materials and thematic-concept dossiers was recorded in [G04 owner approval](../production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md). This is approval to produce drafts, not a public release or YouTube publication authorization.
+- Owner review of all nine G04 raw-materials and thematic-concept dossiers was recorded in [G04 owner approval](../../production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md). This is approval to produce drafts, not a public release or YouTube publication authorization.
 - Nine chapter-specific production packages (video narration/storyboard outline, student HTML learning path, three checkpoint prompts and asset gates) are stored in each chapter's `outputs/production/PRODUCTION-PACKAGE.md`.
 - The CI build now generates nine student HTML draft modules with reviewed lesson material, three open-response checkpoints each, per-student/per-class localStorage, and active-student-only reset. These are not auto-graded, and answer keys/rubrics are not embedded.
 - **HTML build:** [CI #462 — all five jobs PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484). The artifact `cadas-g04-student-html-cac0f4d4a5b8d239c825e2d55a151cec93a60a6d` contains the nine HTML files (retained for 30 days). A copy was downloaded and statically checked: 9/9 files, 3 checkpoints each, lesson content present, local progress save and active-student reset present.
@@ -94,12 +94,12 @@ Always verify the exact commit SHA, all five CI jobs, and the matching Vercel pr
 ## Comprehensive academic and thematic source revision — 2026-12-12
 
 The owner requested a full revision of all existing chapter `raw-materials.md` and `thematic-concept.md` dossiers, with special depth for G04-M01–M09. The governing standards are:
-- [Raw Materials Generation Standard](RAW-MATERIALS-GENERATION-STANDARD.md)
-- [Thematic Concept Generation Standard](THEMATIC-CONCEPT-GENERATION-STANDARD.md)
-- [G04 Revision & Audit Plan](G04-REVISION-AND-AUDIT-PLAN.md)
+- [Raw Materials Generation Standard](../../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [Thematic Concept Generation Standard](../../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [G04 Revision & Audit Plan](../../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md)
 
 Both canonical templates under `production/chapters/_template/` were expanded. This is a framework update only; existing chapter dossiers are not automatically complete or approved. All existing raw/thematic dossiers must be audited and revised with source evidence. The previous G04 owner approval authorizes production drafts only and does not replace new academic approval after this revision.
 
 The current owner-provided CADAS application guide was reread from `saintmi/cadas-cara-cerdas/docs/aplikasi/PANDUAN_UTAMA_APLIKASI_CADAS.md`. Governing learning constraints: human-led instruction; all student learning content in one integrated HTML package; YouTube embedded rather than assigned separately; AI supports assessment/analysis/reporting and is not the student's teacher; mastery dimensions remain separate; alternative valid methods are accepted; timer is configured, not globally compulsory; copy/paste and translation restrictions follow the platform's policy.
 
-The YouTube publishing contract remains governed by `docs/YOUTUBE-PUBLISHING.md`; channel branding/metadata must not be invented or finalized independently of the channel owner and the approved actual lesson. Metadata package defaults to `prepared_not_published`; publishing remains an explicit operator action.
+The YouTube publishing contract remains governed by `YOUTUBE-PUBLISHING.md`; channel branding/metadata must not be invented or finalized independently of the channel owner and the approved actual lesson. Metadata package defaults to `prepared_not_published`; publishing remains an explicit operator action.
