@@ -49,7 +49,7 @@ for (const line of manual) {
   for (const [name, value] of Object.entries({ evidenceSource, diagnostic, intervention, recheck, workload, followup })) {
     if (!value) failures.push(`${sessionId}: missing ${name}`);
   }
-  if (!/60 min/.test(workload ?? "")) failures.push(`${sessionId}: manual workload estimate must be 60 min`);
+  if (!/60 min/.test(workload ?? "")) failures.push(`${sessionId}: manual workload estimate must be 60 min`);\n  if (!/teacher mini-lesson\/demo max 15/.test(workload ?? "")) failures.push(`${sessionId}: direct teacher explanation/demo must be capped at 15 min`);\n  if (!/student practice 25/.test(workload ?? "") || !/technical discussion\/feedback 10/.test(workload ?? "")) failures.push(`${sessionId}: manual session must reserve time for student practice and technical discussion/feedback`);
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
 const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
