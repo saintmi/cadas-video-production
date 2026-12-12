@@ -27,8 +27,12 @@ for (let index = 1; index <= 9; index += 1) {
   if (manual.length !== expectedManual) failures.push(code + ": expected " + expectedManual + " manual sessions; found " + manual.length);
 
   const title = theme.match(/^\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim();
+  const premise = theme.match(/^- \*\*Premis:\*\*\s*(.+)$/m)?.[1]?.trim();
+  const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim();
   if (!html.includes("DRAFT PREVIEW — NOT FOR STUDENT RELEASE")) failures.push(code + ": missing draft/release hold banner");
   if (title && !html.includes(title)) failures.push(code + ": student title not derived from thematic concept");
+  if (premise && !html.includes(premise)) failures.push(code + ": thematic premise missing from student HTML");
+  if (learningPromise && !html.includes(learningPromise)) failures.push(code + ": thematic learning promise missing from student HTML");
   const features = [
     "<video", "lesson-video", "localStorage", "postMessage", "hint-button",
     "submit-response", "reset-session",
