@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const deliveryPath = path.resolve("docs/G04-SESSION-DELIVERY-MAP.md");
+const deliveryPath = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md");
 const content = fs.readFileSync(deliveryPath, "utf8");
 const online = content.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 const manual = content.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
@@ -54,7 +54,7 @@ for (const line of manual) {
   if (!/student practice 25/.test(workload ?? "") || !/technical discussion\/feedback 10/.test(workload ?? "")) failures.push(`${sessionId}: manual session must reserve time for student practice and technical discussion/feedback`);
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
-const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
+const studentMap = fs.readFileSync(path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
 const studentOnline = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 if (studentOnline.length !== 36) failures.push(`expected 36 student-safe online rows, found ${studentOnline.length}`);
 if (/Teacher key/.test(studentMap)) failures.push("student-safe map must not contain teacher-key columns");
