@@ -8,3 +8,17 @@ Dokumentasi teknis CADAS dipusatkan dalam repository ini. Mulai dari [production
 - `governance/`: kebijakan release, quality gates, blocker dan ownership.
 
 Setiap kontrak teknis hanya memiliki satu dokumen aktif. Dokumen lama yang digantikan harus diarsipkan atau dihapus setelah seluruh link, implementasi, test dan CI diperbarui. Jangan menyimpan salinan materi akademik di sini.
+
+## Konsolidasi authoring akademik
+
+Dokumen aktif hasil konsolidasi berada di:
+- [CADAS Academic Content Standard](../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [CADAS Production Workflow](../production/standards/PRODUCTION-WORKFLOW.md)
+
+Empat dokumen sumber lama yang menjadi bahan konsolidasi tetap dipertahankan sementara untuk pemeriksaan owner:
+- `RAW-MATERIALS-GENERATION-STANDARD.md`
+- `THEMATIC-CONCEPT-GENERATION-STANDARD.md`
+- `ACADEMIC-MATERIAL-PIPELINE.md`
+- `../production/standards/UNIVERSAL-RAW-AND-THEMATIC-STANDARD.md`
+
+Selama masa review, jangan menambah aturan baru ke dokumen lama tersebut. Jangan menghapusnya sebelum owner menyetujui konsolidasi dan seluruh referensi/CI diverifikasi.
