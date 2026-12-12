@@ -1,0 +1,39 @@
+# Batch 3 Findings & Backtest — G04-M07–M09
+
+## Revision record
+- M07: expanded raw materials and thematic concept with question-led video examples and distinct HTML transfer for orientation/classification, multiple compositions, and 3D object recognition. Cube feature question remains source hold.
+- M08: expanded raw materials and theme with table, pictogram, one-unit bar chart, and evidence-limited conclusion examples; each has new HTML transfer.
+- M09: expanded integrated problem-solving video sequence and new HTML transfer tasks for stock, measurement/division, fraction/data, and geometry.
+- All videos require short think prompt followed immediately by continuous narrated demonstration, answer check, misconception and variation; no long silent pause.
+
+## Backtest
+| Check | Calculation/result | Status |
+|---|---|---|
+| M07 triangle property | 3 straight sides and 3 vertices | PASS |
+| M07 orientation | rotation preserves shape properties | PASS |
+| M08 total responses | 8+5+7+3=23 | PASS |
+| M08 range | 8−3=5 | PASS |
+| M08 pictogram | 4×3=12 | PASS |
+| M08 bar comparison | 8−5=3 | PASS |
+| M09 stock | 248+175−96=327 | PASS |
+| M09 length | 2m=200cm; 200÷25=8 | PASS |
+| M09 fraction | 1/2×20=10 | PASS |
+| M09 data | 15−9=6kg | PASS |
+| M09 division | 29=4×6+5 | PASS |
+| M09 tape | 210=8×25+10; 10<25 | PASS |
+| M09 stock transfer | 315−128+47=234 | PASS |
+| M09 length transfer | 300=7×40+20 | PASS |
+| M09 fraction transfer | 3/4×24=18 | PASS |
+
+Backtest: **15/15 PASS** for the listed calculations and logic checks. This is not a source or academic PASS.
+
+## Remaining review points
+1. Verify chapter-specific official source pages and terminology.
+2. Confirm M07 3D-solids list and Q07 source hold.
+3. Confirm M08 terminology and one-unit scale.
+4. Review M09 assessment rubric against CADAS policy.
+5. Allocate real sessions and minutes from approved calendar and workload.
+6. Complete independent academic/instructional review.
+7. Run rendered HTML/player accessibility and full learner journey tests after batch approval.
+
+Batch 3 disposition: **REVISED — REVIEW PENDING**. No downstream generation.
