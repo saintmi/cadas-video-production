@@ -57,6 +57,8 @@ jobs:
         run: npm run server:build
       - name: Build G04 student HTML packages
         run: npm run html:g04:build
+      - name: Backtest G04 HTML preview synchronization and release hold
+        run: node scripts/backtest-g04-html-preview.mjs
       - name: Retain G04 student HTML packages
         uses: actions/upload-artifact@v4
         with:
