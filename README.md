@@ -36,6 +36,7 @@ Every chapter has a permanent dossier under `production/chapters/<subject>/<leve
 ## Documentation
 
 - [Application reference](docs/PRODUCT-REFERENCE.md)
+- [Canonical production links and owner handoff](docs/OPERATIONS-HANDOFF.md)
 - [Delivery plan P0–finalization](docs/DELIVERY-PLAN.md)
 - [Quality gates](docs/QUALITY-GATES.md)
 - [Integration contracts](docs/INTEGRATION-CONTRACTS.md)
