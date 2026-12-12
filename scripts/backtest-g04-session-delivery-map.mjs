@@ -55,6 +55,20 @@ if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session I
 const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
 if (!studentMap.includes("Independent prompt") || !studentMap.includes("Transfer prompt")) failures.push("student-safe delivery map is missing prompt columns");
 if (/Teacher key/.test(studentMap)) failures.push("student-safe delivery map must not contain teacher-key columns");
+const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
+const studentOnline = studentMap.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-O[123] \\|/.test(line));
+if (studentOnline.length !== 36) failures.push(`expected 36 student-safe online rows, found ${studentOnline.length}`);
+if (/Teacher key/.test(studentMap)) failures.push("student-safe map must not contain teacher-key columns");
+for (const line of online) {
+  const teacher = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  const studentLine = studentOnline.find((candidate) => candidate.startsWith(`| ${teacher[0]} |`));
+  if (!studentLine) { failures.push(`${teacher[0]}: missing student-safe delivery row`); continue; }
+  const student = studentLine.split("|").slice(1, -1).map((cell) => cell.trim());
+  const expected = [teacher[0], teacher[1], teacher[2], teacher[3], teacher[4], teacher[5], teacher[7], teacher[8], teacher[10], teacher[11], teacher[12], teacher[13]];
+  if (JSON.stringify(student) !== JSON.stringify(expected)) failures.push(`${teacher[0]}: student-safe row differs from teacher master prompts/IDs`);
+}
+const m09O3 = online.find((line) => line.startsWith("| M09-C1-O3 |"))?.split("|").slice(1, -1).map((cell) => cell.trim());
+if (!m09O3?.[5].includes("setiap orang memilih tepat satu stan")) failures.push("M09-C1-O3 must make visitor choices mutually exclusive");
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
 if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push("student HTML generator must read the student-safe delivery map");
 if (generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("student HTML generator must not read the teacher/QA master map");
