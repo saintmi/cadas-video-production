@@ -76,3 +76,42 @@ Batch 1 has owner acceptance but source/instructional checks remain open. Batche
 4. Calculate session workload against the actual Balikpapan 2026/2027 calendar and approved weekly delivery rhythm.
 5. Obtain independent academic and instructional review; record named role, date, evidence and decision.
 6. Only then update batch status and authorize derivative production.
+
+
+## 8. Source inventory — references dossier review
+
+The nine `references.md` files were read directly on `main`. Findings:
+- M01 has a detailed source package path in the mapping repository and names the official Grade 4 Mathematics student book and 2025 Mathematics Phase A–F guide. However, the A–D versus A–I crosswalk and printed page numbers are explicitly unverified. M01 remains source-review open.
+- M02 and M03 explicitly state that no chapter-specific canonical source package was found at the pinned mapping commit. Their worked examples are CADAS pedagogical drafts based on the mapping, not quotations from a separate official chapter specification.
+- M04–M09 each cite the pinned CADAS mapping as the controlling scope, but their own references.md files state that detailed chapter specifications/source crosswalks still need review. Specific open interpretation points are recorded for M05 (fraction wording), M06 (measurement terminology/scope), M07 (solid-shape list/Q07), M08 (representation terminology/scale) and M09 (assessment rubric).
+- The mapping repository main commit inspected is `cfd5aedd94476c491748a7e391342fe54757540e` (dated 2026-12-11); it is also the commit recorded by the dossier references. No later mapping commit was found at inspection time.
+
+**Decision:** mapping coverage is a valid CADAS operational baseline, but it is not sufficient by itself to claim textbook page-level alignment for M02–M09. Preserve that distinction. Where the mapping is the only controlling specification, label content as CADAS-designed material aligned to mapping, not as content sourced from a chapter in a textbook.
+
+## 9. Balikpapan 2026/2027 calendar evidence
+
+The official Disdikbud Kota Balikpapan calendar landing page was located:
+- https://disdikbud.balikpapan.go.id/kalender-pendidikan-tahun-ajaran-2026-2027
+- It displays two official calendar images: 5-day effective-learning week and 6-day effective-learning week.
+- The page links a Google Drive folder titled “KALDIK 2026-2027”.
+- The calendar image marks the first school day in July 2026, semester reporting/holidays, national/religious holidays, assessment windows and end-of-year reporting/holiday periods.
+- The 5-day image's numbered effective-learning days reach 121; the 6-day image reaches 136. These are day counters in the calendar graphic, not a direct count of weekly CADAS meetings.
+
+**Planning rule:** use the official 5-day or 6-day calendar version matching the partner school's actual schedule. Until the partner school's weekly schedule is confirmed, do not choose one silently. Calendar markings are school calendar evidence; CADAS tutoring sessions (one manual plus three online activities per subject per week) are a separate delivery layer and must be scheduled around school closures and assessment periods.
+
+The current mapping's month windows (M01 July; M02 July–August; M03 August; M04 September; M05 October; M06 January; M07 February; M08 March–April; M09 May) are pacing intentions. They must be reconciled to the selected calendar image and actual weekly tutoring availability before session counts are locked.
+
+## 10. Evidence ledger — next verification work
+
+| Area | Evidence currently available | Gap before closure |
+|---|---|---|
+| M01 | Official book and 2025 guide named; CADAS source-package path identified | Open exact official PDF and verify printed/page-image references plus A–D/A–I crosswalk |
+| M02–M03 | Pinned mapping and mathematical draft examples | Identify and pin official source/ATP support for each objective; distinguish curriculum-level alignment from textbook chapter sourcing |
+| M04 | Pinned mapping scope | Primary-source/curriculum evidence for simple factors, multiples, additive patterns and unknown values |
+| M05 | Pinned mapping scope and documented working interpretation | Reviewer decision on phrase “pecahan pembilang satu dan penyebut sama”; source terminology for decimal/percent concrete model |
+| M06 | Pinned mapping scope | Source confirmation for area/volume estimation and terminology |
+| M07 | Pinned mapping scope | Source confirmation of early 3D solids and whether cube property item Q07 is in scope |
+| M08 | Pinned mapping scope | Source confirmation of picture diagram/pictogram/bar chart one-unit scale terminology and expected interpretation |
+| M09 | Integrated mapping statement | Rubric and evidence criteria derived from component competencies, reviewed independently |
+| Calendar | Official Disdikbud Balikpapan calendar page and 5-/6-day calendar images | Confirm which calendar variant applies to the partner school and its actual weekly CADAS schedule |
+
