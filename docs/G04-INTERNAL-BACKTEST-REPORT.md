@@ -159,3 +159,19 @@ Additional checks completed:
 **Scope of this PASS:** internal deterministic backtests and CI only. It does not equal external audit, full academic approval or release approval.
 
 **Overall decision remains NOT PASS / HOLD for all three batches** because source/item-level academic review, workload pilot validation, external LLM reports and human academic approval remain open. The HTML remains a draft preview; final video assets and the interactive student player are not complete. Repository visibility is not an acceptance blocker for this academic/learning-quality audit.
+
+
+## Addendum — G04 academic/source and session-media reconciliation (2026-12-12)
+
+The latest internal work reconciled the earlier stale source and media findings:
+- Official textbook page crosswalks are now recorded in all M01–M08 reference dossiers: M01 A–D pp. 4–27; M02 E–F pp. 28–38; M03 G–H pp. 39–47; M04 Chapter 1 I pp. 48–54 plus Chapter 3 pp. 85–102; M05 Chapter 2 pp. 55–84; M06 Chapter 4 pp. 103–138; M07 Chapter 5 pp. 139–176; M08 Chapter 6 pp. 177–194. M09 is explicitly integrated from M01–M08. These ranges establish source location, not item-level academic approval.
+- 48-session baseline remains 36 online + 12 manual, distributed 4/8/8/4/8/4/4/4/4.
+- Workload estimates: online O1 20 min, O2 20 min, O3 25 min; manual 60 min. Manual direct teacher explanation/demo is now capped at 15 min, with at least 45 min for student practice, technical discussion, feedback and transfer recheck.
+- Video plan now reconciles 36 unique session-level segments and 204 planned video minutes across all nine chapters. CI includes a dedicated segment-count/duration regression.
+- M01's incorrect “10 times” place-value proof was corrected. Its left-to-right comparison is classified as a standard place-value routine, not a separate shortcut.
+- M05's unlike-denominator comparison guardrail was tightened; 2/3 vs 3/5 is teacher-only context, not a student task or algorithm.
+- The student HTML generator continues to read the student-safe map; learner-facing output must still be checked for answer-key leakage.
+
+Internal CI run #583 on commit `6f05574b37c596e576c90ba8830967be025d8af7` completed SUCCESS. Run #585 on commit `ffabfa1ad719225058c60057fa4a6b2c2c70fe8f` passed its verify job, including all deterministic backtests and the new manual-time/video-plan guards; the full workflow was still running when this note was prepared. Do not treat the verify job alone as full CI success.
+
+**Overall G04 remains NOT PASS / HOLD.** Batch 1 needs item-level source/academic review; Batch 2 needs M05 mapping interpretation and M06 terminology/scope decisions; Batch 3 needs Q07 source resolution and M09 rubric-policy approval. All batches still require learner-pilot timing, independent external LLM review and human academic approval. External Claude audit was attempted but Vercel AI Gateway returned HTTP 403 due payment-method requirement; no external report was produced. Final video assets and final interactive player are not yet produced.

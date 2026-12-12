@@ -115,3 +115,46 @@ The current mapping's month windows (M01 July; M02 July–August; M03 August; M0
 | M09 | Integrated mapping statement | Rubric and evidence criteria derived from component competencies, reviewed independently |
 | Calendar | Official Disdikbud Balikpapan calendar page and 5-/6-day calendar images | Confirm which calendar variant applies to the partner school and its actual weekly CADAS schedule |
 
+
+
+## 11. Authoritative retest addendum — current G04 baseline (2026-12-12)
+
+This addendum supersedes the earlier source-inventory statements in Sections 8 and 10 where they describe chapter crosswalks as missing. It does not supersede the item-level academic approval requirements.
+
+### Verified source crosswalks
+
+| CADAS chapter | Official Grade 4 textbook crosswalk | Current boundary |
+|---|---|---|
+| M01 | Chapter 1 A–D, printed pp. 4–27 | Number reading/writing, place value, compare/order, composition/decomposition |
+| M02 | Chapter 1 E–F, printed pp. 28–38 | Addition/subtraction to 1,000 |
+| M03 | Chapter 1 G–H, printed pp. 39–47 | Multiplication/division to 100 |
+| M04 | Chapter 1 I, printed pp. 48–54; Chapter 3, pp. 85–102 | Simple factors/multiples and additive/picture/number patterns |
+| M05 | Chapter 2, printed pp. 55–84 | Unit fractions, same-denominator comparison, equivalence, concrete decimals/percent |
+| M06 | Chapter 4, printed pp. 103–138; 2025 Fase B guide for length/mass units | Length/mass relations plus area/volume estimation; terminology remains under review |
+| M07 | Chapter 5, printed pp. 139–176; Fase A retrieval for familiar solids | Plane-shape properties and multiple compositions; no new formal 3D properties |
+| M08 | Chapter 6, printed pp. 177–194 | Tables, picture diagrams, pictographs and one-unit bar charts |
+| M09 | Integrated only from previously taught M01–M08 objectives | No new formula, algorithm or prerequisite |
+
+The page ranges were checked against the official 2022 Grade 4 textbook contents/section headings. This confirms section location, not each CADAS item, worked example, answer key or teaching method. The pinned CADAS mapping remains `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`.
+
+### Canonical session and media workload
+
+- 12 cycles, 48 sessions total: 36 online + 12 manual.
+- Chapter allocation: M01–M09 = 4/8/8/4/8/4/4/4/4 sessions.
+- Each cycle: O1 20 min, O2 20 min, O3 25 min, manual 60 min. Planning total = 125 min per cycle / 1,500 min (25 hours) across G04. These estimates have not been validated in a learner pilot.
+- Each online session has its own unique video ID and aligned HTML handoff. The nine thematic concepts now declare 36 session-level video segments with a planned total of 204 minutes across G04. Each cycle plans O1/O2/O3 video segments of 6/5/6 minutes. A chapter playlist/master may compile the segments but does not replace session-specific embeds.
+- Manual sessions cap direct teacher explanation/demo at 15 minutes and reserve at least 45 minutes for student practice, technical discussion, feedback and transfer recheck. CI enforces this in all 12 manual rows.
+
+### Internal backtest coverage
+
+CI now checks dossier standards, raw/theme row synchronization, arithmetic/worked-example fixtures, M09 cross-domain integration, the 48-session delivery map, student-safe map synchronization, session video IDs/segment counts/durations, manual instruction-time limits, preview generation/release hold, player/browser smoke, API/renderer containers and database migration smoke. The video/session-plan regression and manual 15-minute cap checks passed in the latest verify job available at the time of this addendum. The full workflow result must be taken from the latest completed run, not inferred from an individual job.
+
+### Current batch disposition
+
+- **Batch 1 (M01–M03): NOT PASS / HOLD.** Crosswalk ranges are now verified; M01 place-value proof corrected and its comparison procedure classified as standard (not a special shortcut); item-level source traceability, pilot validation and academic approval remain open.
+- **Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk ranges are now verified; M05 interpretation of the mapping phrase and M06 terminology/scope still require academic decision; candidate factor-pair method remains unapproved.
+- **Batch 3 (M07–M09): NOT PASS / HOLD.** Crosswalk ranges are now verified for M07/M08; Q07 remains held pending source evidence; M09 assessment rubric remains pending policy approval.
+
+External LLM audit has not run. A Claude Sonnet 4.6 request through Vercel AI Gateway returned HTTP 403 because AI Gateway credits require a payment method. No response was received and no external PASS is claimed. Human academic approval and learner-pilot timing are also outstanding. Final MP4/video assets and the final interactive student player are not produced; the current HTML output is a draft preview only.
+
+**Integrated G04 decision remains NOT READY FOR DERIVATIVE PRODUCTION / NOT PASS.** The source crosswalk and internal synchronization findings have been narrowed, but academic approval gates remain open.
