@@ -31,7 +31,7 @@ Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen
 
 ## 3. Cara Cepat CADAS — keputusan kandidat
 
-Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 **Langkah 0 — periksa penyebut dan keseluruhan terlebih dahulu:** pastikan kedua pecahan mempunyai penyebut sama dan merujuk pada keseluruhan yang sama. Jika berbeda, JANGAN membandingkan pembilang secara langsung; gunakan model/representasi dan samakan unit secara sah sebelum membandingkan.
 
 **Strategi efisien yang layak diuji:** hanya setelah langkah 0 lolos, untuk pecahan dengan penyebut sama dan keseluruhan yang sama, bandingkan pembilang saja.
