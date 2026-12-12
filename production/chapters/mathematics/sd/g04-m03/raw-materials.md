@@ -32,7 +32,7 @@ Contoh: 26 benda dimasukkan ke kantong berisi 6. Diperoleh 4 kantong penuh dan s
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
-## 3. Metode inti CADAS
+## 3. Metode inti / Cara Cepat CADAS
 **Status: NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED.** Belum ada bukti sumber rinci atau hasil pilot yang cukup untuk menyebut satu trik perkalian/pembagian sebagai Cara Cepat CADAS.
 - Kandidat pedagogis (bukan shortcut yang disetujui): model array/kelompok untuk memahami struktur; gunakan hubungan fakta perkalian yang sudah dikuasai untuk memeriksa pembagian.
 - Jangan mengklaim array selalu lebih cepat daripada fakta perkalian atau algoritma.
