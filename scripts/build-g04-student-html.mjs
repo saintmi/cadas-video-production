@@ -20,8 +20,9 @@ for (const code of chapterCodes) {
     .replace(/^\\*\\*Keamanan materi guru:\\*\\*.*$/gm, "")
     .replace(/\\*\\*/g, "")
     .trim();
-  const checkpointsBlock = extract(source, /## Checkpoints\n([\s\S]*?)(?=\n\n(?:Teacher|Keep|No |Assessment|$))/m, "");
-  const checkpoints = [...checkpointsBlock.matchAll(/^\d+\.\s+“?(.+?)”?$/gm)].map((match, index) => ({ id: `cp-${index + 1}`, prompt: match[1].replace(/[”"]$/g, "") }));
+  const checkpointHeading = source.search(/^## Checkpoint(?:s| prompts)[^\n]*\n/im);
+  const checkpointSection = checkpointHeading >= 0 ? source.slice(checkpointHeading).split(/\n## /, 2)[0] : "";
+  const checkpoints = [...checkpointSection.matchAll(/^\d+\.\s+(.+)$/gm)].map((match, index) => ({ id: `cp-${index + 1}`, prompt: match[1].replace(/^[“"]|[”"]$/g, "").trim() }));
   const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
   fs.mkdirSync(path.dirname(htmlPath), { recursive: true });
   const payload = JSON.stringify({ code, title, scope, checkpoints });
