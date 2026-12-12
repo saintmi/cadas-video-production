@@ -45,7 +45,7 @@ Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 pa
 
 ## 3. Cara Cepat CADAS — status kandidat
 
-Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
 ### Kandidat: kompensasi ke bilangan bulat puluhan/ratusan
 - **Tipe soal:** penjumlahan/pengurangan ketika salah satu bilangan dekat dengan puluhan/ratusan penuh.
 - **Contoh:** 199 + 36 = 200 + 36 − 1 = 235.
