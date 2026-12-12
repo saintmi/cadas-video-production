@@ -169,3 +169,9 @@ The G04 relocation and metadata path changes passed central CI in [run 489870208
 ## 11. File-by-file manual review index
 
 Use [FILE-LEVEL-MIGRATION-INVENTORY.md](FILE-LEVEL-MIGRATION-INVENTORY.md) to review every one of the 79 archived application files and 7 Voice Studio source documents. It records source blob SHAs, categories, active destinations, and pending reconciliation decisions. Owner comments should reference the original relative path shown in that inventory.
+
+### Latest CI confirmation — 12 December 2026
+- `cadas-cara-cerdas` latest README-pointer commit `677c1521` passed all workflow jobs in [run 48987709519](https://github.com/saintmi/cadas-cara-cerdas/actions/runs/48987709519). The earlier template path issue is resolved.
+- `cadas-voice-studio` latest source documentation retirement commit `215fec03` passed in [run 48987121198](https://github.com/saintmi/cadas-voice-studio/actions/runs/48987121198).
+- `cadas-video-production` G04 code/path relocation commit `13ba4548` passed in [run 48987020859](https://github.com/saintmi/cadas-video-production/actions/runs/48987020859).
+- Newer central documentation-only commits triggered queued workflows; no claim is made that those queued runs have completed. The relevant source retirement and G04 code/path compatibility checks are green.
