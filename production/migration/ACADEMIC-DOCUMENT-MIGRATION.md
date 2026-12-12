@@ -67,8 +67,8 @@ Mapping content was copied from the source documents. This is a location/ownersh
 | Mathematics development guide (58 KB) | Full source archived; curriculum maps/planning placed under curriculum; global academic rules distilled | Draft-only discussion and superseded decisions are not active |
 | Free Essay benchmark | Source archived | Benchmark thresholds require expert-gold dataset and academic approval; migrate/verify active benchmark procedure before feature activation |
 | Gemini 50-key setup | Source archived | Conflicts with strict no-quota-evasion/no-cross-project auto-rotation policy; do not use as production policy |
-| G04 Bab 1 legacy package | The 79 archived source files include the old Bab 1 package | Reconcile unique academic evidence against current G04-M01 dossier before retiring source |
-| G07-M04 Aljabar legacy package | Source documents archived | Reconcile unique academic decisions and production assets against current G07-M04 dossier before retiring source |
+| G04 Bab 1 legacy package | 22 files moved to `g04-m01/archive/legacy-source/`; [reconciliation report](../chapters/mathematics/sd/g04-m01/qa/LEGACY-BAB1-RECONCILIATION.md) documents the A–I vs M01–M04 scope split | Archive-only; owner may review any objective/evidence that should be mapped to M01–M04, but old package is not active authority |
+| G07-M04 Aljabar legacy package | 11 files moved to `g07-m04/archive/legacy-source/`; [reconciliation report](../chapters/mathematics/smp/g07-m04/qa/LEGACY-G07-M04-RECONCILIATION.md) records current draft/QA status | Archive-only; current three dossier documents and chapter QA control; old scripts/manifests/subtitles are not approved assets |
 | Preview readiness plan | Source archived | Historical branch/Hobby plan; not current release policy |
 | Voice Studio docs | Seven docs copied to central integration folder | Reconcile provider policy and CADAS-side persistence claims; do not assume external Google approval or durable storage without evidence |
 | Voice Studio app-to-app plan in app repo | Source archived | Conflicts with Voice Studio integration status on durable storage/asset retrieval; resolve against code and live smoke tests |
@@ -97,7 +97,7 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 ## 8. Current migration status
 
 - [x] Backup baseline recorded for all three repositories.
-- [x] 79/79 non-pointer app `docs/` files copied to central legacy archive (71 Markdown, 8 non-Markdown assets/data).
+- [x] 79/79 non-pointer app `docs/` files preserved centrally (71 Markdown, 8 non-Markdown assets/data); 33 chapter files moved into G04/G07 local archives.
 - [x] 7/7 Voice Studio technical documents copied to central integration folder.
 - [x] Main application blueprint, production guide, and mathematics development guide archived byte-for-byte.
 - [x] Active product/platform, Learning Player, assessment governance, production/release governance documents created.
@@ -106,7 +106,8 @@ A failed or missing CI run blocks deletion. No destructive cleanup is authorized
 - [x] Four overlapping academic standards/pipeline files archived and changed to compatibility pointers.
 - [x] README pointers added to app and Voice Studio repositories.
 - [ ] Full per-file content reconciliation of 71 app documents (archive copy is not content approval).
-- [ ] Reconcile G04 Bab 1 and G07-M04 unique content into current chapter dossiers.
+- [x] Create G04-M01 and G07-M04 source reconciliation reports; preserve legacy source in chapter-local archives.
+- [ ] Owner/academic reviewer to decide whether any legacy objective, example, or evidence should be promoted into current dossiers.
 - [x] Retire five duplicate root-level G04 session/contract files after canonical SHA verification and code/backtest path audit.
 - [ ] Reconcile Voice Studio/API policy conflicts against implementation and live tests.
 - [ ] Exhaustive link/reference scan and source path dependency verification.
