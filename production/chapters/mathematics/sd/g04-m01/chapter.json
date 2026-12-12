@@ -6,32 +6,33 @@
   "level": "sd",
   "grade": "Kelas 4 SD",
   "canonicalTitle": "Bilangan cacah sampai 10.000",
-  "thematicTitleProposal": "Misi Bilangan cacah sampai 10.000",
+  "thematicTitleProposal": "Operasi Arsip Rahasia: Buka Kode Kota Numeria",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
     "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
     "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
-    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md"
+    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md",
+    "academicSpecPath": "docs/materi/reguler/matematika/SD/Kelas 4/Semester 1/Bab 1 - Misi Kurir Angka/00-Academic-Spec/"
   },
   "scope": {
-    "mappingStatement": "Membaca/menulis, nilai tempat, membandingkan, mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.",
-    "prerequisites": "Makna digit vs nilai tempat; nol di tengah/akhir; regrouping."
+    "mappingStatement": "Membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.",
+    "prerequisites": "Membaca bilangan sampai 1.000; urutan nilai tempat; nol pada posisi tengah/akhir."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "ACADEMIC_DRAFT_NEEDS_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
-    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
-    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+    "videoCount": "PROPOSED_1",
+    "onlineSessionCount": "PROPOSED_3",
+    "manualSessionCount": "PROPOSED_1"
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_NEEDS_VALIDATION",
     "approvalRequired": true
   }
 }

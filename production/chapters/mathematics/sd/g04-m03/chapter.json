@@ -6,32 +6,33 @@
   "level": "sd",
   "grade": "Kelas 4 SD",
   "canonicalTitle": "Perkalian dan pembagian sampai 100",
-  "thematicTitleProposal": "Misi Perkalian dan pembagian sampai 100",
+  "thematicTitleProposal": "Pabrik Paket Numeria: Susun, Bagi, Kirim!",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
     "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
     "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
-    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md"
+    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md",
+    "chapterSpecStatus": "NOT_FOUND_IN_PINNED_SOURCE"
   },
   "scope": {
     "mappingStatement": "Array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, sisa.",
     "prerequisites": "Fakta perkalian; memahami pembagian bukan hanya prosedur."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "DRAFT_FROM_MAPPING_NEEDS_SOURCE_CROSSWALK",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
-    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
-    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+    "videoCount": "PROPOSED_1",
+    "onlineSessionCount": "PROPOSED_3",
+    "manualSessionCount": "PROPOSED_1"
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED",
     "approvalRequired": true
   }
 }

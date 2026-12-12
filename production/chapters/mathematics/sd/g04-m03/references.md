@@ -1,35 +1,27 @@
 # REFERENCES — G04-M03
 
 ## Identitas
-- Kode: G04-M03
-- Mata pelajaran: Matematika
-- Jalur: Reguler
-- Jenjang: Kelas 4 SD
-- Judul akademik: Perkalian dan pembagian sampai 100
-- Tema/judul siswa usulan: Misi Perkalian dan pembagian sampai 100 (PROPOSED)
-- Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
+- Judul akademik: Perkalian dan pembagian sampai 100.
+- Jalur: Matematika Reguler · Kelas 4 SD · Fase B.
+- Mapping pengendali: array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, sisa.
+- Status: SOURCE MAPPED; spesifikasi rinci per bab belum ditemukan pada commit sumber yang dipin.
 
-## Sumber akademik kanonis
-- Repository: saintmi/cadas-cara-cerdas
-- Ref/commit: `cfd5aedd94476c491748a7e391342fe54757540e`
-- Mapping: `docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md`
-- [Sumber pada commit yang dipin](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%204/MATERIAL-MAPPING-KELAS-4.md)
+## Sumber CADAS
+- Repository: [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas)
+- Commit: `cfd5aedd94476c491748a7e391342fe54757540e`
+- Mapping: [MATERIAL-MAPPING-KELAS-4.md](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%204/MATERIAL-MAPPING-KELAS-4.md)
 
-## Baris mapping pengendali
-| Field | Isi |
-|---|---|
-| Kode dan judul | G04-M03 — Perkalian dan pembagian sampai 100 |
-| Cakupan | Array, kelompok sama banyak, penjumlahan berulang, pembagian partitif/quotitif, hubungan kali-bagi, sisa. |
-| Prasyarat/titik sulit | Fakta perkalian; memahami pembagian bukan hanya prosedur. |
+## Catatan penelusuran sumber
+Pada commit tersebut ditemukan paket akademik rinci *Bab 1 — Bilangan Cacah sampai 10.000* dengan bagian A–I, tetapi tidak ditemukan dokumen bab terpisah yang khusus menguraikan G04-M03. Kompetensi G04-M03 berasal dari mapping CADAS. Contoh dan uraian operasional di `raw-materials.md` adalah draft pedagogis/matematis, bukan kutipan atau canonical chapter source.
 
-Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
+## Referensi primer yang tercantum dalam paket Bab 1
+1. Hobri dkk. (2022), *Matematika untuk SD/MI Kelas IV*, Pusat Perbukuan, Bab 1. PDF resmi: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf
+2. Pusat Kurikulum dan Pembelajaran (2025), *Panduan Mata Pelajaran Matematika Fase A–F*, revisi 3, Fase B. PDF resmi: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
 
-## Guardrail dan keputusan
-- Jangan menambah kompetensi di luar mapping.
-- Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
-- Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
-- Jumlah video, sesi online dan manual belum ditetapkan pada mapping. Tentukan setelah analisis materi dan beban latihan; jangan menebak.
-- Setiap bab Matematika wajib menjalani analisis Cara Cepat CADAS. Pilih shortcut yang sahih dan benar-benar mengurangi langkah/waktu. Jika tidak ada shortcut valid, catat NO_VALID_SHORTCUT beserta alasannya; jangan membuat trik semu. Metode harus diuji dan disetujui sebelum APPROVED.
-
-## Sinkronisasi
-Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan cakupan/prasyarat, catat commit baru, dan tandai output terdampak NEEDS_REVALIDATION.
+## Guardrail
+- Array dan benda konkret/gambar mendahului simbol abstrak.
+- Bedakan membagi rata (partitif) dari menentukan banyak kelompok (quotitif).
+- Sisa harus ditafsirkan menurut konteks.
+- Jangan menyamakan permainan dengan mastery.
+- Jangan mengklaim shortcut sebelum ada bukti domain, kebenaran, efisiensi, kasus batas, dan approval.
+- Reguler bukan TKA; perubahan sumber memicu NEEDS_REVALIDATION.
