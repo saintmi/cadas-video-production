@@ -39,7 +39,8 @@ Semua konteks berikut adalah data simulasi untuk pembelajaran.
 | G04-M09-Q04 | Dari 20 siswa, 1/2 memilih sepak bola. Berapa siswa? | 10 siswa | Keseluruhan 20, setengah = 10 |
 | G04-M09-Q05 | Data panen: kebun A 12 kg, B 9 kg, C 15 kg. Kebun mana paling banyak dan berapa selisih dengan B? | C; 15−9=6 kg | Banding data dan satuan sama |
 | G04-M09-Q06 | Paket berisi 6 pensil. Ada 29 pensil. Berapa paket penuh dan sisa? | 4 paket penuh, sisa 5 | 29=4×6+5; konteks menentukan sisa |
-| G04-M09-Q07 | Sebuah bangun tersusun dari 1 persegi panjang dan 1 segitiga. Sebutkan satu bentuk gabungan yang mungkin dan jelaskan bagian penyusunnya. | Banyak jawaban gambar valid | Bentuk komponen harus sesuai dan tersambung |\n| G04-M09-Q08 | Pita panjangnya 2 m 10 cm dipotong menjadi bagian 25 cm. Berapa potong penuh, berapa sisa, dan apakah sisa cukup untuk satu potong lagi? | 210 cm ÷ 25 cm = 8 potong penuh, sisa 10 cm; tidak cukup untuk satu potong lagi. | Konversi 2 m 10 cm = 210 cm; 8×25=200; 210−200=10; 10<25. | Transfer |
+| G04-M09-Q07 | Sebuah bangun tersusun dari 1 persegi panjang dan 1 segitiga. Sebutkan satu bentuk gabungan yang mungkin dan jelaskan bagian penyusunnya. | Banyak jawaban gambar valid | Bentuk komponen harus sesuai dan tersambung |
+| G04-M09-Q08 | Pita panjangnya 2 m 10 cm dipotong menjadi bagian 25 cm. Berapa potong penuh, berapa sisa, dan apakah sisa cukup untuk satu potong lagi? | 210 cm ÷ 25 cm = 8 potong penuh, sisa 10 cm; tidak cukup untuk satu potong lagi. | Konversi 2 m 10 cm = 210 cm; 8×25=200; 210−200=10; 10<25. | Transfer |
 
 ### Rubrik pemecahan masalah (0–3 per dimensi)
 - Memahami/pilah informasi: 0 tidak relevan; 1 sebagian; 2 tepat; 3 tepat dan menjelaskan data yang tidak diperlukan.
