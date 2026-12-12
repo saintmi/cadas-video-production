@@ -52,3 +52,25 @@ Gudang logistik cerah dengan rak, kartu stok, troli, dan peta rute. Hindari tamp
 
 ## 8. Gate
 Tema, media, metode, dan sesi masih DRAFT. Perlu sumber bab rinci, review guru, uji item, dan persetujuan owner sebelum produksi video/HTML.
+
+
+## 7A. Revisi choreography video → HTML (wajib sebelum produksi)
+
+H03 lama tidak lagi diperlakukan sebagai satu video/aktivitas tunggal. Tema gudang tetap dipertahankan, tetapi cluster belajar dipisah:
+
+### H03A — Bengkel Strategi
+- Video worked example: 199+36. Tampilkan soal; beri prompt “bilangan mana yang dekat dengan 200?”; langsung demonstrasikan 200+36−1; jelaskan mengapa koreksi −1 wajib; cek hasil 235.
+- Error beat: 200+36=236 (lupa koreksi). Tunjukkan cara menemukan selisih satu.
+- Variation: 602−298 = 602−300+2 = 304.
+- HTML practice baru: 298+47 dan 701−398; hint pertama meminta bilangan bulat terdekat, hint kedua meminta koreksi, feedback menjelaskan tanda koreksi.
+
+### H03B — Kasus Stok Masuk dan Keluar
+- Video worked example: 286 paket + 147 paket − 95 paket. Prompt singkat: “Apakah jumlah akhir bertambah atau berkurang dari stok awal?”
+- Demonstrasikan urutan perubahan: 286+147=433; 433−95=338. Jelaskan mengapa konteks menentukan operasi, bukan satu kata kunci.
+- Error beat: memilih operasi hanya dari kata “lebih” atau mengurangkan sebelum membaca urutan kejadian.
+- Variation: stok 425, masuk 138, keluar 267.
+- HTML practice baru: 425+138−267; hint memandu identifikasi stok awal/perubahan masuk/perubahan keluar; feedback memeriksa urutan dan satuan. Jawaban 296.
+
+Video harus menyambung tanpa jeda panjang antara soal dan demonstrasi. HTML tidak mengulang soal video; HTML memberi soal berbeda dengan konsep sama. Jangan menerbitkan jawaban/kunci guru pada halaman siswa.
+
+Status: choreography sudah diperinci sebagai rancangan, tetapi sumber primer, alokasi sesi aktual, naskah final, media, dan review akademik masih pending.
