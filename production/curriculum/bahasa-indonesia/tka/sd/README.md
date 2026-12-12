@@ -1,3 +1,5 @@
-# bahasa indonesia / tka / sd
+# Bahasa Indonesia TKA — SD
 
-Folder ini adalah rumah kanonis untuk dokumen kurikulum lintas bab pada cakupan ini. Setiap bab yang sudah memiliki dossier aktif harus mengikuti keputusan terbaru pada `production/chapters/`. Jangan membuat salinan sumber yang sama.
+- [Mapping TKA Kelas 6](grade-6-mapping.md)
+
+Sumber, kompetensi, bentuk teks, dan kisi-kisi harus diverifikasi pada referensi yang dipin. Jangan menurunkan mapping dari Matematika atau menganggap struktur TKA dua mata pelajaran identik.
