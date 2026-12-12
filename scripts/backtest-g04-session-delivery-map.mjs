@@ -56,7 +56,7 @@ const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVE
 if (!studentMap.includes("Independent prompt") || !studentMap.includes("Transfer prompt")) failures.push("student-safe delivery map is missing prompt columns");
 if (/Teacher key/.test(studentMap)) failures.push("student-safe delivery map must not contain teacher-key columns");
 const studentMap = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
-const studentOnline = studentMap.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-O[123] \\|/.test(line));
+const studentOnline = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 if (studentOnline.length !== 36) failures.push(`expected 36 student-safe online rows, found ${studentOnline.length}`);
 if (/Teacher key/.test(studentMap)) failures.push("student-safe map must not contain teacher-key columns");
 for (const line of online) {
