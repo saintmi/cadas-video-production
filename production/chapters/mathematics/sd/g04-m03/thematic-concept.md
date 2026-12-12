@@ -77,3 +77,8 @@ Tema dan alur merupakan DRAFT. Butuh sumber akademik bab rinci, review guru, uji
 ## Numeria continuity bridge — Pabrik bersama Nara dan Dira
 
 Nara brings the warehouse report from M02 to the Numeria factory. **Dira**, the production-line planner, guides the student through equal groups, arrays, packaging and division. Nara is a brief recurring coordinator, not the mathematics instructor; Dira is the local specialist. Remainders must be interpreted by the real context (leftover objects, an extra bus/table/package when everyone must be accommodated). The closing factory dispatch points to the Numeria pattern/maintenance district in M04. The story may not turn a remainder into a new rule or reward a mathematically incorrect grouping.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

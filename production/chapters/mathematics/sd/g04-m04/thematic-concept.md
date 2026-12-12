@@ -76,3 +76,8 @@ Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji 
 | M04-C1-MANUAL | Manual — Teacher Clinic | Menilai pembedaan faktor/kelipatan dan kemampuan menjelaskan aturan pola. | Tidak ada video wajib. | Guru memberi bilangan dan pola baru tanpa memberi tahu jenis strategi. | Hint tidak diberikan di awal; guru meminta siswa menjelaskan bukti. Feedback menanggapi alasan, bukan kecepatan. | Transfer dan keputusan penguatan. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

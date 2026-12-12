@@ -76,3 +76,8 @@ Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong
 | M05-C2-MANUAL | Manual — Teacher Clinic | Menilai transfer representasi dan memastikan siswa tidak memakai aturan yang tidak diajarkan. | Tidak ada video wajib. | Guru meminta siswa menjelaskan satu model baru dan mengoreksi satu representasi yang keliru. | Jangan menerima konversi hafalan tanpa bukti model. | Keputusan mastery/bridge dan catatan batas materi. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

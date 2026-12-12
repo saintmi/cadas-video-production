@@ -98,3 +98,8 @@ Status: choreography sudah diperinci sebagai rancangan, tetapi sumber primer, al
 ## Numeria continuity bridge — Gudang bersama Nara dan Danu
 
 Nara opens the mission with a dispatch from the city archive: the Numeria warehouse needs an accurate stock report before supplies are sent to the factory. **Danu**, the warehouse coordinator, is the local specialist who explains the stock board and the meaning of incoming/outgoing goods. Nara appears briefly at the opening/closing as the recurring city guide; Danu remains the chapter specialist. The student models each quantity change before choosing an operation. The closing report is handed to the factory district, creating a natural lead-in to M03 without adding a new operation or changing the chapter scope.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

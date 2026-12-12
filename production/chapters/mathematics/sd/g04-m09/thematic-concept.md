@@ -72,3 +72,8 @@ HTML menjadi pelatih penerapan: stok 315−128+47=234 dibanding target 250 (kura
 ## Numeria continuity bridge — Nara returns for the final mission
 
 Nara returns as the city coordinator and appoints the student **Mission Planner** for the Numeria festival. The student receives short reports from the established district specialists: Danu (warehouse), Dira (factory), Bima (pattern/festival systems), Lila (fraction studio), Raka (measurement expedition), Timo (shape studio), and Sita (data newsroom). The final mission is the culmination of M04's festival preparation, not a repeat of that chapter. Every task must be solvable using competencies already taught in M01–M08; the story must not introduce a new formula, operation, measurement rule or geometric property. Character dialogue may frame the context but may never change the quantities or mathematical conditions.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

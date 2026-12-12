@@ -69,3 +69,8 @@ Setiap adegan mengikuti soal → prompt singkat → demonstrasi langsung → ala
 | M08-C1-MANUAL | Manual — Teacher Clinic | Menguji pembacaan tabel/grafik dan ketepatan batas kesimpulan. | Tidak ada video wajib. | Siswa mempresentasikan satu klaim dan menunjukkan data pendukung serta batasnya. | Guru meminta siswa menyebutkan populasi yang benar-benar disurvei. | Interpretasi dan komunikasi berbasis data. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

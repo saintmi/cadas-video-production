@@ -69,3 +69,8 @@ Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah dem
 | M07-C1-MANUAL | Manual — Teacher Clinic | Menguji klasifikasi pada orientasi/bentuk baru, dua cara komposisi, dan retrieval model ruang yang sudah dikenal. | Tidak ada video wajib. | Guru memberi bentuk asing dan meminta siswa mengurai atau mengelompokkan. | Guru menerima alternatif yang memenuhi sifat, bukan hanya posisi gambar. | Catatan klasifikasi, representasi dan tindak lanjut. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.

@@ -104,3 +104,8 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 ## Numeria continuity bridge — Nara
 
 Nara is introduced as the penjaga arsip angka and is also the recurring city guide for the wider G04 Numeria universe. In later chapters she may deliver a short mission dispatch or receive a report, but she does not replace the local chapter specialist and does not introduce new mathematics. M01 remains the archive/code mission; the later chapters are separate districts in the same city.
+
+
+## Session delivery reference
+
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../docs/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
