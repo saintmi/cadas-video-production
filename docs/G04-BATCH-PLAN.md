@@ -11,6 +11,9 @@
 | Batch 2 | G04-M04, G04-M05, G04-M06 | Factors/patterns, fractions/representations, measurement |
 | Batch 3 | G04-M07, G04-M08, G04-M09 | Geometry, data, integrated problem solving |
 
+## Calendar/session-count rule
+The controlling Class 4 mapping defines **3 online sessions + 1 manual session per subject per week**, with chapter teaching windows by month. It does not assign exactly three online sessions to each chapter. Existing H01–H03 rows are topic clusters only. Final per-chapter sessions are allocated after the approved calendar weeks and content workload are reconciled. Manual cadence is shared across the weekly subject schedule, not automatically one additional clinic per chapter. See `docs/G04-SESSION-COUNT-AUDIT.md`.
+
 ## Work sequence inside each batch
 1. Verify source references and current mapping commit. Inspect official source pages directly; mark unverified page claims as pending.
 2. Complete the crosswalk: source → competency → subtopic → session → evidence.
