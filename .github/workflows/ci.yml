@@ -51,6 +51,15 @@ jobs:
         run: npm run player:build
       - name: Control-plane API compilation
         run: npm run server:build
+      - name: Build G04 student HTML packages
+        run: npm run html:g04:build
+      - name: Retain G04 student HTML packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-g04-student-html-${{ github.sha }}
+          path: production/chapters/mathematics/sd/g04-m*/outputs/student-html/
+          if-no-files-found: error
+          retention-days: 30
 
   player-browser-smoke:
     runs-on: ubuntu-latest
