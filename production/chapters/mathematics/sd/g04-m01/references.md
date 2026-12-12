@@ -56,6 +56,6 @@ Crosswalk halaman cetak buku resmi telah diperiksa ulang pada 2026-12-12 melalui
 
 ## Audit status — current
 
-**Batch 1 (M01–M03): NOT PASS / HOLD.** Official chapter-level source crosswalk is recorded. The place-value proof has been corrected; comparing left to right is classified as the standard place-value procedure, not a separate Cara Cepat. Remaining work: exact item-to-source traceability, complete numeric/key audit, learner timing and human academic review. M02's multi-step/context content and M03's partitive/quotitive division, remainders and scope must be checked item by item.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Pemeriksaan batas bilangan sampai 10.000, nilai tempat termasuk nol internal/akhir, perbandingan kiri-ke-kanan, dekomposisi ekuivalen, dan contoh estimasi tidak menemukan kesalahan hitung pada kasus yang ditelusuri. CI memverifikasi sesi dan fixture aritmetika. EXTERNAL REVIEW REQUIRED: item-to-source traceability dan persetujuan akademik; beban belajar belum diuji dengan siswa. Tidak ada shortcut khusus yang disetujui.
 
-Instructional rule: each online cycle contains O1 Explain, O2 Guided Practice, O3 Apply & Reason, plus a manual clinic. Video/HTML examples, item IDs and evidence must match the canonical delivery map. The cycle's video segments are planned 6/5/6 minutes; planned duration is not a produced asset or validated workload.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
