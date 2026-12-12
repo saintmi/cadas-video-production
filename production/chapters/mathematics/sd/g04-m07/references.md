@@ -63,6 +63,6 @@ The 2025 guide's Fase B CP (printed p. 13) specifies plane-shape characteristics
 
 ## Audit status — current
 
-**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS dengan pengecualian terkendali. Klasifikasi bangun datar berbasis sifat/orientasi dan komposisi alternatif konsisten. Bangun ruang hanya retrieval Fase A. Q07 (enam sisi persegi → kubus) tetap HOLD dan wajib dikecualikan dari materi/asesmen siswa sampai bukti sumber dan persetujuan akademik tersedia. EXTERNAL REVIEW REQUIRED: konfirmasi istilah dan daftar bentuk.
+**Internal content spot-check: PARTIAL PASS — 2026-12-12.** Klasifikasi bangun datar dan komposisi yang ditelusuri konsisten. Bangun ruang hanya retrieval Fase A; Q07 tetap HOLD dan dikecualikan dari seluruh aset siswa. Daftar istilah/bentuk dan bukti sumber harus disetujui reviewer akademik. Audit seluruh item dan academic lock masih PENDING.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
