@@ -24,7 +24,7 @@
 ## Crosswalk dan batas interpretasi
 Buku siswa Bab 1 memuat A–I, sedangkan mapping CADAS memisahkan G04-M01 sampai G04-M04. Dossier G04-M01 ini mengembangkan cakupan bilangan A–D; operasi dan faktor/kelipatan tidak boleh diduplikasi di bab ini. Review akademik harus memastikan halaman/aktivitas buku yang mendukung batas operasional tersebut. Dokumen master dan rekonstruksi sumber berstatus DRAFT, bukan academic lock.
 
-## Guardrail
+## Status verifikasi sumber halaman\nNomor halaman cetak A–I yang dikutip pada dokumen spesifikasi sumber belum diverifikasi ulang langsung dari PDF resmi dalam audit ini. Tandai seluruh rentang halaman sebagai `UNVERIFIED_UNTIL_PDF_CHECK`; jangan gunakan nomor halaman sebagai rujukan produksi atau academic lock sebelum tim membuka PDF resmi dan mencocokkannya. Struktur A–I tetap dicatat sebagai crosswalk yang perlu review.\n\n## Guardrail
 - Jangan menambah kompetensi di luar mapping.
 - Nol pada posisi tengah/akhir wajib diuji.
 - Bentuk dekomposisi ekuivalen yang benar harus dipertimbangkan.
