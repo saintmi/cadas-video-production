@@ -43,6 +43,8 @@ Estimasi: 398 + 205 kira-kira 400 + 200 = 600; hasil tepat 603 masuk akal di sek
 ### Soal cerita
 Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 paket. Banyak paket akhir = 286 + 147 − 95 = 338. Siswa harus menuliskan urutan perubahan dan memeriksa kewajaran.
 
+**Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
+
 ## 3. Cara Cepat CADAS — status kandidat
 
 Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../../../README.md); hasil hitung komputer bukan bukti kecepatan belajar siswa.
@@ -105,3 +107,12 @@ Tiga sesi online + satu klinik adalah baseline CADAS; perlu uji beban dan review
 
 ## 8. Status
 Mapping: tersedia. Materi rinci: draft berbasis mapping. Metode kompensasi: kandidat belum disetujui. Item: draft. Academic approval: PENDING.
+
+## Persyaratan aksesibilitas media dan HTML
+
+- Semua video menyediakan caption/subtitel yang disinkronkan dan transkrip teks; informasi penting tidak hanya disampaikan melalui audio.
+- Semua kontrol interaktif dapat dioperasikan dengan keyboard, memiliki fokus yang terlihat, label instruksional yang jelas, dan urutan fokus yang logis; drag-and-drop wajib memiliki alternatif tap/keyboard.
+- Jangan menggunakan warna sebagai satu-satunya pembeda; pastikan kontras teks/kontrol memadai dan teks dapat diperbesar tanpa kehilangan isi.
+- Visual matematika memiliki teks alternatif atau deskripsi yang menyampaikan informasi matematisnya; tabel/grafik menyediakan ringkasan tekstual.
+- Animasi tidak boleh menjadi satu-satunya cara memahami konsep; sediakan jeda/kontrol gerak dan hormati preferensi reduced-motion.
+- Uji checkpoint, hint, dan feedback dengan keyboard serta pembaca layar; kesalahan harus dapat diperbaiki tanpa bergantung pada warna atau suara.
