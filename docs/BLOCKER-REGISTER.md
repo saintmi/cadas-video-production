@@ -1,9 +1,10 @@
 # CADAS Video — Blocker Register and Release Audit
 
-**Last reviewed:** 2026-12-11  
+**Last reviewed:** 2026-12-12  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
-**Latest verified commit:** `264985354ed67fa0ac69fbbe6362b5c3e52716c9`  
+**Latest CI-verified baseline commit:** `d196a654d2a3aa7641f1563f5621d75d666ffb51`  
+**Verification note:** CI 5/5 PASS pada baseline tersebut. Perubahan setelah baseline ini sedang menunggu CI; jangan menafsirkan SHA baseline sebagai HEAD `main`.  
 **Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
 **Branch policy:** main only; one branch.
 
