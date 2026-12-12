@@ -52,7 +52,7 @@ Gunakan kisi 10×10 dan uang/konteks hanya sebagai representasi. Jelaskan persen
 
 Catatan Q06: kunci menilai alasan, bukan hanya pilihan. Contoh ini sengaja menguji kesalahan penalaran yang kebetulan menghasilkan kesimpulan benar.
 
-## 5. Miskonsepsi dan feedback
+### Rubrik mini Q06 (penilaian alasan, 0–2)\n- 0: hanya menyebut benar/salah tanpa penjelasan yang relevan.\n- 1: menyatakan bahwa alasan pembilang saja tidak cukup, tetapi belum menjelaskan keseluruhan/penyebut yang berbeda.\n- 2: menjelaskan bahwa 2/3 dan 3/5 memiliki ukuran bagian berbeda; pembilang tidak dapat dibandingkan langsung ketika penyebut berbeda, dan menyebut atau menunjukkan model/penyebut sama.\n\n## 5. Miskonsepsi dan feedback
 | ID | Kesalahan | Hint | Feedback |
 |---|---|---|---|
 | E01 | Mengira penyebut lebih besar selalu berarti pecahan lebih besar | Bayangkan satu pizza sama dibagi 2 atau 8 | Jika keseluruhan sama, lebih banyak potongan berarti tiap potongan lebih kecil. |
