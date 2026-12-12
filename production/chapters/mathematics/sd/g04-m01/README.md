@@ -13,3 +13,8 @@ Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim mate
 Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
 
 Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+
+## Audit dan sumber historis
+- [Rekonsiliasi paket Bab 1 lama](qa/LEGACY-BAB1-RECONCILIATION.md) — menjelaskan mengapa paket A–I lama tidak dipakai sebagai sumber M01.
+- [G04 shared program records](../g04-shared/README.md) — alokasi 48 sesi dan delivery map.
+- Arsip lama yang relevan tercatat pada [file-level migration inventory](../../../../../../migration/FILE-LEVEL-MIGRATION-INVENTORY.md).
