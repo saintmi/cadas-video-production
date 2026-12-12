@@ -19,7 +19,7 @@ Inputs: chapter references/raw materials/thematic concepts on main and pinned Cl
 | B2-A01 | MAJOR | M04 | Factor-pair “stop when pairs turn” candidate requires child comprehension pilot; square-root notation prohibited for student-facing teaching. Revision explicitly keeps it candidate and provides ordinary pair listing fallback. |
 | B2-A02 | MAJOR | M05 | Mapping phrase interpretation remains explicitly provisional. Academic reviewer must confirm source scope; do not expand into unlike-denominator algorithms or general percentage procedures. |
 | B2-A03 | MAJOR | M06 | Terminology “berat” vs mass and depth of area/volume standard units require exact source crosswalk. |
-| B2-A04 | MAJOR | M04–M06 | Original H01–H03 rows are topic clusters, not final sessions. M06 H03 split into area and volume clusters; actual allocation depends on calendar and workload. |
+| B2-A04 | MAJOR | M04–M06 | H01–H03 remain topic clusters, not session IDs. The dossiers are now mapped to the pinned 4/8/4 cycle baseline; exact dated placement and activity-level workload still require calendar reconciliation and learner-pilot validation. |
 | B2-A05 | MAJOR | M04–M06 | Source page-level PDF references and chapter-specific source crosswalk remain pending in references; mapping alone does not prove textbook page fidelity. |
 | B2-A06 | MINOR | M04–M06 | Candidate techniques must not be labelled APPROVED without pilot/reviewer evidence. M06 correctly records NO_VALID_SHORTCUT for a special shortcut. |
 

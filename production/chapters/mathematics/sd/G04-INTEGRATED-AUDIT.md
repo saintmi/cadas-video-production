@@ -37,8 +37,8 @@ The mapping states these explicit prerequisite relationships:
 The mapping provides month windows and minimum mastery evidence, not a locked number of sessions per chapter. Therefore:
 - H01/H02/H03 labels and their subdivisions remain topic clusters, not approved session counts.
 - Monthly windows (July through May) are pacing targets, not proof of available teaching weeks.
-- No final session count, video count, or total minutes is approved by this audit.
-- A calendar-backed allocation must calculate available instructional weeks after holidays, assessment windows and school events; then allocate manual, online, independent practice, remediation and assessment time separately.
+- The pinned Chapter Session Planning document establishes a **48-session planning baseline** for G04: 36 online + 12 manual, distributed 4/8/8/4/8/4/4/4/4 across M01–M09. This is an initial allocation, not a rigid quota or academic approval.
+- Exact dates and actual workload remain open. Reconcile the baseline to the partner school's selected 5-day/6-day calendar, holidays, assessment windows and school events; then validate manual, online, independent practice, remediation and assessment time separately.
 - Each proposed session must include objective IDs, prerequisite status, teacher minutes, student practice minutes, item count, feedback/retry time, and mastery evidence.
 
 **Status: OPEN — calendar and workload model required before locking sessions.**

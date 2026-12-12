@@ -15,7 +15,7 @@ Disposition: **REVISED — SOURCE/ACADEMIC REVIEW PENDING**
 2. M07 exact 3D-solid vocabulary and the Q07 cube-properties item remain pending source confirmation.
 3. M08 piktogram/diagram gambar terminology and exact one-unit scale convention require source crosswalk.
 4. M09 proposed rubric (0–3 dimensions) remains PENDING_ASSESSMENT_POLICY_REVIEW; do not use for official grading/mastery before assessment policy approval.
-5. H01–H03 are topic clusters, not final session counts. Session allocation requires actual school calendar, workload and weekly pacing analysis.
+5. H01–H03 are topic clusters, not session IDs. The dossiers are now mapped to the pinned 4/4/4 cycle baseline; exact dated placement and activity-level workload still require school-calendar reconciliation and learner-pilot validation.
 6. Cara Cepat CADAS status: M07/M08/M09 NO_VALID_SHORTCUT; do not invent shortcut claims.
 
 ## Mathematical / data retest
