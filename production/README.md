@@ -68,3 +68,7 @@ Lihat [Audit Dokumentasi dan Rekomendasi Penyederhanaan](migration/DOCUMENTATION
 - [CADAS Production Workflow](standards/PRODUCTION-WORKFLOW.md) adalah draft workflow ringkas; menunggu review owner.
 - [Backup baseline 12 Desember 2026](migration/BACKUP-BASELINE-2026-12-12.md) mencatat commit snapshot ketiga repository sebelum penyederhanaan.
 - Dokumen sumber lama tetap dipertahankan sebagai pembanding selama review; jangan mengeditnya paralel sebagai standar baru.
+
+## Video production QA
+
+- [Video Factory QA](standards/VIDEO-FACTORY-QA.md) defines academic, instructional, media, rendered-MP4, severity, and release checks.
