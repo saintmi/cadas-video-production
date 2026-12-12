@@ -97,9 +97,8 @@ New implementation work adds a permanent chapter folder convention under `produc
 ## Academic and thematic dossier revision — 2026-12-12
 
 New governing standards and expanded chapter templates have been committed:
-- `docs/RAW-MATERIALS-GENERATION-STANDARD.md`
-- `docs/THEMATIC-CONCEPT-GENERATION-STANDARD.md`
-- `docs/G04-REVISION-AND-AUDIT-PLAN.md`
+- [CADAS Academic Content Standard](../../production/standards/ACADEMIC-CONTENT-STANDARD.md)
+- [G04 Integrated Audit](../../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md)
 
 **Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. The chapter registry reports 78 dossier codes, while recursive tree inventory returned 79 chapter directories; reconcile the discrepancy before declaring complete coverage.
 
