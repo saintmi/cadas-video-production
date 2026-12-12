@@ -53,7 +53,7 @@ for (const line of manual) {
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
-if (generator.includes("G04-SESSION-DELIVERY-MAP")) failures.push("student HTML generator must not read the teacher-only delivery map or keys");
+if (!generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("student HTML generator must read the canonical delivery map for independent/transfer prompts");
 
 if (failures.length) {
   console.error("G04 session delivery-map backtest FAILED:");

@@ -13,6 +13,12 @@ const extractSection = (content, startPattern, endPattern) => {
   const end = lines.findIndex((line, index) => index > start && endPattern.test(line));
   return lines.slice(start + 1, end < 0 ? lines.length : end).join("\n").trim();
 };
+const parseDeliveryMap = (content) => new Map(content.split("\\n")
+  .filter((line) => /^\\| M\\d{2}-C\\d-O[123] \\|/.test(line))
+  .map((line) => {
+    const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+    return [cells[0], { videoId: cells[2], guidedId: cells[3], independentId: cells[4], independentPrompt: cells[5], transferId: cells[7], transferPrompt: cells[8], hints: cells[10], workload: cells[11] }];
+  }));
 const parseSessionRows = (content) => {
   const marker = "## Canonical session map — authoritative 48-session allocation";
   const start = content.indexOf(marker);
@@ -31,6 +37,8 @@ for (const code of chapterCodes) {
   const metadata = JSON.parse(fs.readFileSync(path.join(chapterDir, "chapter.json"), "utf8"));
   const raw = fs.readFileSync(path.join(chapterDir, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(chapterDir, "thematic-concept.md"), "utf8");
+  const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-DELIVERY-MAP.md"), "utf8");
+  const deliveryBySession = parseDeliveryMap(deliveryText);
   const studentTitle = studentTitleFrom(theme, metadata.thematicTitleProposal ?? metadata.canonicalTitle);
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
@@ -49,11 +57,18 @@ for (const code of chapterCodes) {
   const sessionCards = rows.map((row) => {
     const [sessionId, type, objective, videoPlan, htmlTask, hintFeedback, evidence] = row;
     const isOnline = type.startsWith("Online");
+    const delivery = deliveryBySession.get(sessionId);
+    if (isOnline && (!delivery || !videoPlan.includes(delivery.videoId) || !htmlTask.includes(delivery.guidedId))) {
+      throw new Error(`${code}/${sessionId}: delivery map video/guided IDs do not match raw-materials`);
+    }
     return `<article class="session">
       <div class="session-head"><span class="session-id">${escapeHtml(sessionId)}</span><span class="session-type">${escapeHtml(type)}</span></div>
       <p><strong>Tujuan:</strong> ${escapeHtml(objective)}</p>
       ${isOnline ? `<div class="stage"><strong>Video terencana</strong><p>${escapeHtml(videoPlan)}</p><p class="muted">Aset video final belum tersedia. Ini hanya rencana demonstrasi, bukan video yang dapat diputar.</p></div>
-      <div class="stage"><strong>Latihan HTML terencana</strong><p>${escapeHtml(htmlTask)}</p><p><strong>Hint/feedback:</strong> ${escapeHtml(hintFeedback)}</p></div>` : `<div class="stage"><strong>Teacher Clinic</strong><p>${escapeHtml(htmlTask)}</p><p><strong>Catatan guru:</strong> ${escapeHtml(hintFeedback)}</p></div>`}
+      <div class="stage"><strong>Latihan HTML terbimbing</strong><p>${escapeHtml(htmlTask)}</p></div>
+      <div class="stage"><strong>Latihan mandiri — ${escapeHtml(delivery.independentId)}</strong><p>${escapeHtml(delivery.independentPrompt)}</p></div>
+      <div class="stage"><strong>Transfer — ${escapeHtml(delivery.transferId)}</strong><p>${escapeHtml(delivery.transferPrompt)}</p></div>
+      <details class="stage"><summary>Hint bertahap dan feedback</summary><p>${escapeHtml(delivery.hints)}</p><p class="muted">Estimasi sesi: ${escapeHtml(delivery.workload)}</p></details>` : `<div class="stage"><strong>Teacher Clinic</strong><p>${escapeHtml(htmlTask)}</p><p><strong>Catatan guru:</strong> ${escapeHtml(hintFeedback)}</p></div>`}
       <p class="evidence"><strong>Bukti belajar:</strong> ${escapeHtml(evidence)}</p>
     </article>`;
   }).join("\n");
@@ -89,7 +104,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 <section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
 <section class="panel"><h2>Materi inti — preview</h2><pre class="material">${escapeHtml(learningText || "Bagian materi inti belum ditemukan.")}</pre></section>
 <section class="panel"><h2>Rencana alur video → latihan langsung</h2>
-<p class="muted">Tampilan ini dibuat dari raw materials dan thematic concept terbaru untuk audit sinkronisasi. Belum merupakan player final: belum ada aset video final, mesin hint bertahap, penilaian, penyimpanan jawaban siswa, atau release approval.</p>
+<p class="muted">Tampilan ini dibuat dari raw materials dan thematic concept terbaru untuk audit sinkronisasi. Belum merupakan player final: belum ada aset video final, interaksi hint/feedback yang dapat dipicu jawaban siswa, mesin penilaian, penyimpanan jawaban/progress siswa, atau release approval. Preview hanya menampilkan prompt; teacher keys tidak dimasukkan.</p>
 <p class="meta">${onlineRows.length} sesi online · ${manualRows.length} sesi manual</p>
 ${sessionCards}
 </section>
