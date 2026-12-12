@@ -87,9 +87,12 @@ jobs:
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
           npm run player:build
+          npm run html:g04:build
           apt-get update && apt-get install -y ffmpeg
       - name: Exercise checkpoint player in Chromium
         run: npm run player:browser-smoke
+      - name: Exercise integrated G04 student HTML in Chromium
+        run: node scripts/g04-html-browser-smoke.mjs
 
   api-container-smoke:
     runs-on: ubuntu-latest
