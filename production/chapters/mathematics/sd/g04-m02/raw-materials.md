@@ -73,11 +73,11 @@ Contoh draft: Gudang memiliki 286 paket, menerima 147 paket, lalu mengirim 95 pa
 | G04-M02-M01 | Hitung 199+46 dengan kompensasi. | 200+46−1=245. | Menengah |
 | G04-M02-M02 | Hitung 602−298 dan jelaskan kompensasinya. | 602−300+2=304. | Menengah |
 | G04-M02-T01 | Gudang memiliki 385 kotak, menerima 168, lalu mengirim 219. Berapa sisa? | 385+168−219=334. | Transfer |
+| G04-M02-T02 | Hitung 700−299 dengan strategi mental dan jelaskan koreksinya. | 401; 700−300+1. | Transfer |
+| G04-M02-T03 | Gudang memiliki 385 paket, menerima 168 paket, lalu mengirim 219. Berapa sisa paket? | 334; 385+168−219. | Transfer |
 
 Item dan kunci ini dikembangkan sebagai draft, bukan kutipan buku; wajib dicek independen dan kunci tetap privat.
 
-| G04-M02-T02 | Hitung 700−299 dengan strategi mental dan jelaskan koreksinya. | 401; 700−300+1. | Transfer |
-| G04-M02-T03 | Gudang memiliki 385 paket, menerima 168 paket, lalu mengirim 219. Berapa sisa paket? | 334; 385+168−219. | Transfer |
 
 ## 5. Miskonsepsi, hint, feedback
 | Error ID | Pola salah | Penyebab yang diuji | Hint | Feedback |
