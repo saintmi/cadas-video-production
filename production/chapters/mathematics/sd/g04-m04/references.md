@@ -56,6 +56,6 @@ Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan
 
 ## Audit status — current
 
-**Batch 2 (M04–M06): NOT PASS / HOLD.** Crosswalk: textbook Chapter 1 section I, pp. 48–54, and Chapter 3, pp. 85–102. Keep factors/multiples simple and patterns additive/visual; exclude formal KPK/FPB and prime-factor algorithms. Factor-pair turning remains unapproved until developmentally validated.
+**Internal content audit: PASS — 2026-12-12.** INTERNAL PASS. Faktor/kelipatan, pola aditif, dan nilai hilang telah diperiksa; contoh 12, 18, 30, 4/9/14, 7/11/15 dan persamaan kotak konsisten. Strategi pasangan faktor tetap CANDIDATE_NOT_APPROVED; instruksi siswa tidak memakai akar kuadrat atau faktorisasi formal. EXTERNAL REVIEW REQUIRED: keterpahaman strategi dan kecocokan perkembangan kelas 4; workload/pilot belum dilakukan.
 
-Instructional rule: one O1/O2/O3/manual cycle; verify factors vs multiples, more than one interval in patterns, and an explicit reason for every missing term. Planned video segments follow the session delivery map.
+**Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
