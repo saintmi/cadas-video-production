@@ -53,6 +53,8 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 
 ## 3. Cara Cepat CADAS — status kandidat
 
+Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [production/chapters/README.md](../README.md#protokol-evaluasi-strategi-efisiencara-cepat-versi-revisi-untuk-persetujuan-owner); hasil hitung komputer bukan bukti kecepatan belajar siswa.
+
 ### Kandidat teknik: Bandingkan dari nilai tempat terbesar
 - **Tipe soal:** membandingkan dua bilangan cacah empat angka dan mengurutkan beberapa bilangan.
 - **Langkah umum:** membandingkan seluruh digit dari kiri ke kanan sampai ditemukan perbedaan.
@@ -84,7 +86,7 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 | G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
 | G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
 | G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
-| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.850 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.850 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 50; ke 5.000 = 150. | Transfer |
+| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.860 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 50; ke 5.000 = 150. | Transfer |
 
 Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
