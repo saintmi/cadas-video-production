@@ -1,3 +1,5 @@
-# mathematics / tka / smp
+# Matematika TKA — SMP
 
-Folder ini adalah rumah kanonis untuk dokumen kurikulum lintas bab pada cakupan ini. Setiap bab yang sudah memiliki dossier aktif harus mengikuti keputusan terbaru pada `production/chapters/`. Jangan membuat salinan sumber yang sama.
+- [Mapping TKA Kelas 9](grade-9-mapping.md)
+
+Mapping TKA SMP tetap terpisah dari Matematika Regular SMP. Verifikasi sumber, cakupan, dan bentuk asesmen pada dokumen mapping sebelum membuat dossier.
