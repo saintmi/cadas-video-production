@@ -1,6 +1,6 @@
 # G04-M05 Production Script & Student HTML Blueprint
 
-Status: OWNER_APPROVED_FOR_PRODUCTION · assets/render pending
+Status: HOLD — superseded by raw-materials/thematic-concept/session-map revision; not authorized for final production
 Source: CADAS mapping commit cfd5aedd94476c491748a7e391342fe54757540e
 Scope: fractions as equal parts, unit fractions/same denominators, equivalent fractions, concrete fraction-decimal-percent links.
 
@@ -26,3 +26,8 @@ Scope: fractions as equal parts, unit fractions/same denominators, equivalent fr
 3. “Pada kisi 100 kotak, 40 kotak diarsir. Nyatakan sebagai pecahan per seratus dan persen.”
 
 Keep teacher scoring rubric private; evaluate reasoning where numerator-only rules are invalid.
+
+
+## Revalidation hold — 2026-12-12
+
+This package is a historical production draft. The latest raw-materials and thematic-concept dossiers now contain the canonical G04 session architecture and revised video-to-HTML task mappings. The previous owner approval does not authorize final production. Do not use this package to generate or publish final video, Canva, narration or student HTML until the chapter passes source, academic, instructional, arithmetic, session, video-to-HTML, cross-chapter, external LLM and renewed human approval gates. Rebuild this package from the latest approved dossiers after those gates pass.

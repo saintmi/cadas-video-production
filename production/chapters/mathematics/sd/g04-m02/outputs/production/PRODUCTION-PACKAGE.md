@@ -1,6 +1,6 @@
 # G04-M02 Production Script & Student HTML Blueprint
 
-Status: OWNER_APPROVED_FOR_PRODUCTION · assets/render pending
+Status: HOLD — superseded by raw-materials/thematic-concept/session-map revision; not authorized for final production
 Source: CADAS mapping commit cfd5aedd94476c491748a7e391342fe54757540e
 Scope: makna tambah/kurang sampai 1.000, strategi mental/algoritma, regrouping, estimasi, soal cerita 1–2 langkah.
 
@@ -29,3 +29,8 @@ Teacher keys/rubrics stay private. Use local per-student progress and active-stu
 
 ## Asset gates
 Canva page export, Charon WAV, measured timing, synchronized captions, MP4 decode/visual/audio QA and HTML browser smoke are required before release.
+
+
+## Revalidation hold — 2026-12-12
+
+This package is a historical production draft. The latest raw-materials and thematic-concept dossiers now contain the canonical G04 session architecture and revised video-to-HTML task mappings. The previous owner approval does not authorize final production. Do not use this package to generate or publish final video, Canva, narration or student HTML until the chapter passes source, academic, instructional, arithmetic, session, video-to-HTML, cross-chapter, external LLM and renewed human approval gates. Rebuild this package from the latest approved dossiers after those gates pass.
