@@ -39,6 +39,12 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 - **Aturan siswa yang diuji:** lanjutkan pasangan sampai pasangan mulai berulang/berbalik; jangan memakai notasi akar kuadrat sebagai instruksi siswa. Pada kuadrat sempurna tulis faktor tengah satu kali; pada bilangan prima tetap tulis pasangan 1×n; untuk n=1 tulis {1}.
 - **Kasus batas wajib:** n=36 (kuadrat sempurna; faktor 6 hanya sekali), n=17 dan 97 (prima; faktor {1,n}), serta n=1 (faktor {1}). Tandai sebagai NEEDS_TEST pada pilot pemahaman.
 
+| Kasus batas | Hasil yang harus diverifikasi | Status |
+|---|---|---|
+| n=36 | Faktor 6 hanya sekali; seluruh pasangan faktor lengkap | NEEDS_TEST |
+| n=17 dan n=97 | Bilangan prima; daftar faktor hanya {1,n} | NEEDS_TEST |
+| n=1 | Daftar faktor {1} | NEEDS_TEST |
+
 **Kandidat B: pola aditif dengan selisih tetap.** Cari selisih dua suku berurutan; uji selisih yang sama pada pasangan berikutnya. Ini bukan shortcut baru, melainkan strategi inspeksi yang efisien. Jangan gunakan jika selisih berubah atau pola bukan aditif.
 
 ## 4. Contoh soal draft dan validator
