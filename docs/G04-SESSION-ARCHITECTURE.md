@@ -95,7 +95,7 @@ Every cycle also has one manual session ID: `<chapter>-C<n>-MANUAL`. Manual sess
 3. Every O1 contains explicit teaching; no chapter begins with pre-test/drill in place of explanation.
 4. O2 is guided practice with progressive hints and explanatory feedback.
 5. O3 applies, reasons and transfers; it must not introduce an untaught concept.
-6. Manual session uses learner evidence for diagnosis and intervention; do not merely replay video.
+6. Manual session uses learner evidence for diagnosis and intervention; do not merely replay video. Direct teacher explanation/demo is capped at 15 minutes; at least 45 minutes are reserved for student practice, technical discussion, feedback and transfer recheck.
 7. Time estimates must be realistic and add up. Session count is not a proxy for video count.
 8. If source review or learner workload requires a change, update the canonical allocation and all affected dossiers together; record the rationale and rerun cross-chapter tests.
 9. This is a session architecture baseline, not evidence that the current 18 dossier files already pass. Batch acceptance requires dossier-by-dossier reconciliation.
