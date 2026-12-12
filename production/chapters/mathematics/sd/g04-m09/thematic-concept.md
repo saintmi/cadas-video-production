@@ -45,3 +45,10 @@ Peta kota festival yang konsisten dengan bab sebelumnya, dengan ikon khusus tiap
 
 ## 8. Gate
 Audit prasyarat tiap soal, cek semua satuan dan operasi, pastikan tidak ada kompetensi baru yang diselundupkan, dan uji rubrik komunikasi. Tema PROPOSED.
+
+
+## 9. Revisi video-to-HTML: demonstrasi dan transfer
+
+Video briefing memperkenalkan papan Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan, lalu langsung memperagakan satu kasus lengkap. Untuk setiap domain penting, gunakan micro-demo yang menampilkan soal, prompt berpikir singkat, langkah penyelesaian, alasan, jawaban dan cek, kesalahan umum, serta variasi. Hindari layar soal yang dibiarkan diam.
+
+HTML menjadi pelatih penerapan: stok 315−128+47; pita 3 m dipotong 40 cm; 3/4 dari 24; dan bidang dengan 12 ubin persegi. Semua berbeda dari angka/konteks video. Hint diberikan bertahap dan feedback menjelaskan representasi serta alasan, bukan hanya benar/salah. Siswa harus menjelaskan strategi; kunci guru tetap privat.
