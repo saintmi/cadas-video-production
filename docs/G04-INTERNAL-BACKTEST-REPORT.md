@@ -113,3 +113,30 @@ Do not release or generate final video/HTML from the current preview. Continue i
 An attempt to invoke Anthropic Claude Sonnet 4.6 through the connected Vercel AI Gateway was rejected with HTTP 403. The provider response states that a payment method must be added in the Vercel dashboard to enable AI Gateway credits. No audit response was produced; no report has been written or represented as PASS. A plugin-directory search did not surface a direct Claude/Anthropic repository-audit connector.
 
 For the requested *direct repository inspection*, the reliable fallback is to run the existing batch prompts in Claude Code with this repository opened and GitHub access enabled. The prompts are in `docs/G04-ITERATIVE-AUDIT-PROTOCOL.md`. Alternatively, after Vercel AI Gateway credits are enabled, the model can audit exact file snapshots fetched automatically from GitHub, but that method must be labelled snapshot-fed rather than live repository browsing.
+
+
+---
+
+## Addendum — internal retest after delivery-map integration
+
+**Retest commit:** `ee902563ce5289e59104ea74ffa24b2322a8462f`  
+**CI:** run #559 — **SUCCESS** (all five jobs: verify, player-browser-smoke, api-container-smoke, renderer-container-smoke, database-migration-smoke).
+
+### Additional verified evidence
+
+- Raw/theme session tables were fetched and compared directly: **18/18 dossiers** have identical session rows (IDs, type, objective, video plan, HTML handoff, hint/feedback and evidence).
+- Chapter session counts: M01=4, M02=8, M03=8, M04=4, M05=8, M06=4, M07=4, M08=4, M09=4; **48 unique sessions**.
+- Delivery master: **36 online + 12 manual**; 144 distinct online delivery IDs across video, guided HTML, independent practice and transfer.
+- Every online delivery row has prerequisites, separate independent/transfer prompts, H1/H2/H3 and explanatory feedback, workload estimate, teacher follow-up and evidence.
+- A separate `G04-SESSION-STUDENT-DELIVERY-MAP.md` now carries prompt/scaffold data without teacher-key columns. The student preview generator reads this file and does not read the teacher/QA master delivery map.
+- CI validates the delivery map and generated preview, and all jobs passed on the retest commit.
+
+### Limits and blockers that remain
+
+- CI success proves deterministic repository checks, not source correctness or academic approval.
+- The 20/25-minute online and 60-minute manual workloads are estimates, not measured learner-pilot results.
+- Generated HTML remains a labelled draft preview, not the required interactive player: it does not yet implement answer input, response-triggered hints/feedback, evidence persistence or final embedded video.
+- The repository is **PUBLIC** while the teacher/QA master delivery map contains answer keys. The separate student-safe map prevents the preview generator from reading the master, but does not protect the master file from public repository readers. Treat this as a release/privacy blocker; do not claim answer-key confidentiality until repository visibility or key storage is corrected.
+- All nine chapters still have `academicReview.status=PENDING` and `externalAudit.status=NOT_RUN`. The three batches therefore remain NOT PASS for academic/release acceptance.
+
+**Internal retest decision:** PASS for the new structural/session/delivery-map/preview CI sub-gates only. Overall G04 and all three batch acceptance decisions remain **NOT PASS / HOLD**.
