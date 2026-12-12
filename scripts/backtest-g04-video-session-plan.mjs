@@ -17,7 +17,7 @@ for (const line of online) {
     failures.push(`Malformed video delivery row: ${sessionId || line.slice(0, 80)}`);
     continue;
   }
-  const chapter = sessionId.slice(0, 7).toLowerCase();
+  const chapterMatch = sessionId.match(/^(M\\d{2})/);\n  if (!chapterMatch) { failures.push(`Invalid chapter session ID: ${sessionId}`); continue; }\n  const chapter = `g04-${chapterMatch[1].toLowerCase()}`;
   const entry = byChapter.get(chapter) ?? { ids: new Set(), minutes: 0, rows: 0 };
   if (entry.ids.has(videoId)) failures.push(`${chapter}: duplicate session video ID ${videoId}`);
   entry.ids.add(videoId);
