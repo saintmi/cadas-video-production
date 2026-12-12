@@ -40,8 +40,8 @@ for (const code of chapterCodes) {
   const deliveryText = fs.readFileSync(path.resolve("docs/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
   const deliveryBySession = parseDeliveryMap(deliveryText);
   const studentTitle = studentTitleFrom(theme, metadata.thematicTitleProposal ?? metadata.canonicalTitle);
-  const premise = theme.match(/^- \\*\\*Premis:\\*\\*\\s*(.+)$/m)?.[1]?.trim() ?? "";
-  const learningPromise = theme.match(/^- \\*\\*Janji belajar:\\*\\*\\s*(.+)$/m)?.[1]?.trim() ?? "";
+  const premise = theme.match(/^- \*\*Premis:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
+  const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
   const learningText = extractSection(raw, /^## 2\./, /^## 3\./);
