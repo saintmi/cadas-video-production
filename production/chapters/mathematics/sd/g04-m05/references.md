@@ -6,7 +6,7 @@
 - Jalur: Reguler
 - Jenjang: Kelas 4 SD
 - Judul akademik: Pecahan awal, desimal, persen
-- Tema/judul siswa usulan: Misi Pecahan awal, desimal, persen (PROPOSED)
+- Tema/judul siswa: Studio Rasa Numeria: Resep, Potongan, dan 100 Kotak (PROPOSED)Misi Pecahan awal, desimal, persen (PROPOSED)
 - Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
 
 ## Sumber akademik kanonis
@@ -28,7 +28,7 @@ Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, ban
 Frasa mapping “pecahan pembilang satu dan penyebut sama” dioperasionalkan sementara dalam dossier sebagai: pecahan satuan, perbandingan pecahan berpenyebut sama, dan pecahan senilai melalui model konkret. Ini adalah interpretasi kerja CADAS, bukan kutipan tambahan dari buku; perlu konfirmasi reviewer sebelum academic lock.
 
 ## Guardrail
-- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA. dan keputusan
+- Materi ini jalur **Matematika Reguler**, bukan TKA. Jangan mencampurkan blueprint, format, atau strategi asesmen TKA.
 - Jangan menambah kompetensi di luar mapping.
 - Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
 - Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
