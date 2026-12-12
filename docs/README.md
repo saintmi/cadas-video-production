@@ -16,7 +16,7 @@ Dokumen aktif hasil konsolidasi berada di:
 - [CADAS Academic Content Standard](../production/standards/ACADEMIC-CONTENT-STANDARD.md)
 - [CADAS Production Workflow](../production/standards/PRODUCTION-WORKFLOW.md)
 
-Empat dokumen sumber lama sudah dipindahkan ke [legacy-source](legacy-source/cadas-video-production/) dan path lamanya kini hanya berisi compatibility pointers. Jangan menambah aturan baru ke pointer tersebut; seluruh authoring rules dikelola pada satu standar aktif.
+Empat dokumen sumber lama sudah dipindahkan ke [legacy-source](legacy-source/cadas-video-production/README.md) dan path lamanya kini hanya berisi compatibility pointers. Jangan menambah aturan baru ke pointer tersebut; seluruh authoring rules dikelola pada satu standar aktif.
 
 ## Centralized application and service contracts
 
