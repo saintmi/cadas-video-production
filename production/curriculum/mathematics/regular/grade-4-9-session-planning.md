@@ -210,7 +210,88 @@ Sebuah bab baru boleh masuk produksi HTML jika:
 - [ ] Tema cerita tetap menguatkan konsep, tidak mengaburkan data matematika.
 - [ ] Aset thumbnail menggunakan logo CADAS resmi dan teks terbaca di layar ponsel.
 
-## 13. Batas dan tindak lanjut
+## 13. Kalender operasional dan fleksibilitas tahunan
+
+Session planning uses the following operational calendar assumptions. These are planning windows, not official school calendars or exact school-day calculations. Published government/Disdikbud/school calendars override these assumptions every year. Idulfitri and official TKA dates must be updated against the official annual schedules; production estimates must not be presented as official dates.
+
+## Prinsip tetap
+- Tidak menghitung hari efektif sekolah atau mengubah jumlah hari sekolah menjadi jumlah sesi.
+- Ritme normal CADAS: **1 sesi manual + 3 sesi online per mata pelajaran per minggu**.
+- Kalender ini adalah patokan tahunan. Jendela ujian dan libur sekolah dapat bergeser sekitar **1–2 minggu** dari baseline.
+- **Idulfitri merupakan pengecualian:** posisinya mengikuti kalender Hijriah sehingga dapat bergeser jauh antar tahun; kalender CADAS wajib menyesuaikan tanggal aktual setiap tahun.
+- Jadwal resmi pemerintah, Disdikbud, dan sekolah mitra mengalahkan estimasi baseline ini.
+- Tanggal TKA tidak boleh diklaim resmi sebelum jadwal tahunan diterbitkan.
+- Libur tidak otomatis menjadi kewajiban belajar. Mini-games/enrichment bersifat opsional dan menyenangkan.
+
+
+## Baseline kalender tahunan
+
+| Jendela tahunan (patokan umum) | Peristiwa / konteks | Mode CADAS dan target |
+|---|---|---|
+| Juli (awal tahun ajaran) | Awal tahun ajaran, orientasi/MPLS | Placement, pemetaan prasyarat, orientasi platform; mulai materi setelah kesiapan awal terbaca. |
+| Juli–Oktober | Pembelajaran semester 1 | Reguler intensif. Materi semester 1 berjalan bertahap; konsep sulit mendapat mastery sebelum lanjut. |
+| Akhir Oktober–November | Persiapan asesmen semester 1 | Review bertahap, latihan campuran dan remedial; kurangi pembukaan bab berat. |
+| Akhir November–awal Desember | Jendela umum SAS/UAS semester 1 | Assessment support dan konsolidasi. Target materi semester 1 sebaiknya sudah tuntas sebelum jendela ini. |
+| Pertengahan–akhir Desember hingga awal Januari | Libur semester 1 | Holiday mode: mini-games, challenge sukarela, proyek kreatif, puzzle, literasi/numerasi ringan. |
+| Januari | Semester 2 dimulai | Kembali ke reguler intensif; cek ulang prasyarat berdasarkan hasil semester 1. |
+| Januari–Februari | Pembelajaran semester 2 dan fondasi TKA | Materi reguler berlanjut. Kelas 6/9 menjalankan jalur TKA terpisah: diagnosis dan penguatan fondasi. |
+| Maret–April (jendela indikatif) | Perkiraan periode TKA SD/SMP; dapat beririsan dengan Idulfitri | Kelas 6/9: latihan aplikasi, penalaran, simulasi, dan analisis kesalahan sesuai jadwal resmi. Jika beririsan Idulfitri, sesuaikan beban dan jeda. |
+| Mei | Penuntasan materi dan review akhir tahun | Materi inti reguler ditargetkan tuntas; mulai latihan komprehensif dan remedial prioritas. |
+| Akhir Mei–Juni | Jendela umum ujian akhir tahun ajaran/asesmen akhir | Assessment support, simulasi, review lintas bab, refleksi penguasaan. Tanggal tiap sekolah dapat berbeda. |
+| Akhir Juni–pertengahan Juli | Libur panjang akhir tahun ajaran | Holiday mode penuh: mini-games, quest, proyek, eksplorasi, dan bridge ke kelas berikutnya; bukan penuntasan bab reguler wajib. |
+
+
+## Perlakuan khusus Idulfitri
+- Tidak ditetapkan pada bulan tetap di kalender baseline.
+- Setiap tahun, tanggal Idulfitri dan cuti bersama harus diperbarui berdasarkan keputusan resmi.
+- Buat jendela penyesuaian layanan yang mencakup hari libur dan perjalanan keluarga yang lazim terjadi; jangan memadatkan sesi yang tertunda ke pekan sebelum/sesudahnya.
+- Materi yang targetnya berdekatan dengan Idulfitri dapat dimajukan atau diundur, dengan toleransi penyesuaian kalender umum sekitar 1–2 minggu di luar pergeseran hari raya itu sendiri.
+
+
+## Jalur TKA kelas 6 dan 9
+- Jalur TKA terpisah dari jalur Reguler, baik dalam mapping materi, tujuan belajar, latihan, maupun evaluasi.
+- Baseline perencanaan: diagnosis dan penguatan prasyarat Januari–Februari; aplikasi dan penalaran Februari–Maret; simulasi dan evaluasi kesalahan menjelang jendela indikatif Maret–April.
+- Bulan tersebut hanya patokan produksi CADAS. Jadwal resmi TKA tahunan harus menggantikan estimasi ini saat diterbitkan.
+- Setelah TKA, jalur Reguler tetap berlanjut sesuai target kurikulum dan kebutuhan transisi kelas.
+
+
+## Aturan target materi per kelas
+- Setiap mapping materi harus memiliki target pengajaran utama dan target penguasaan/bukti belajar yang diletakkan pada jendela kalender.
+- Materi Reguler semester 1 dipetakan untuk tuntas sebelum SAS/UAS semester 1.
+- Materi Reguler semester 2 dipetakan untuk tuntas sebelum jendela ujian akhir tahun ajaran.
+- Kelas 6 dan 9 memiliki dua peta paralel: Reguler sepanjang tahun ajaran dan TKA dengan jendela persiapan tersendiri.
+- Materi sulit/prasyarat harus diberi waktu mastery tambahan; jangan menganggap satu baris materi sama dengan satu sesi atau satu minggu.
+- Estimasi jumlah sesi tiap bab ditentukan berdasarkan cakupan, kedalaman, kesulitan, prasyarat, serta bukti diagnosis, lalu ditempatkan pada jendela kalender.
+
+
+## Mode layanan CADAS
+### Reguler intensif
+Satu sesi manual + tiga sesi online per mata pelajaran per minggu. Fokus pada materi inti sesuai mapping dan target penguasaan.
+
+### Skill mastery
+Latihan bertahap, variasi representasi, retrieval, transfer konteks, dan evaluasi miskonsepsi untuk materi sulit atau prasyarat.
+
+### Review / assessment support
+Latihan campuran, kuis adaptif, simulasi, analisis kesalahan, dan remedial prioritas menjelang asesmen.
+
+### Holiday mode / mini-games
+Math quest, vocabulary hunt, reading detective, logic puzzle, daily streak, mini-project, scavenger hunt, dan creative challenge. Aktivitas bersifat opsional dan tidak diklaim menuntaskan bab inti kecuali memang dirancang dan divalidasi untuk tujuan tersebut.
+
+
+## Referensi kalender
+Untuk operasional Balikpapan, periksa kalender pendidikan Disdikbud Balikpapan dan kalender sekolah mitra setiap tahun. Dokumen tahun ajaran 2026/2027 yang menjadi titik pembanding:
+- https://disdikbud.balikpapan.go.id/kalender-pendidikan-tahun-ajaran-2026-2027
+- https://flipbook.so/flip/5bpD5IjV6sCC2erm4T0Z
+
+Tanggal pada dokumen tahun tertentu hanya menjadi referensi pembanding, bukan tanggal permanen kalender CADAS.
+
+
+> Migrated from `cadas-cara-cerdas` main (12 Dec 2026). Snapshot preservation only; validate against newer chapter dossiers and migration policy before treating as current.
+
+
+The grade-wise target windows and mastery evidence in Appendix A take precedence over generic month assumptions for the corresponding topic. When a calendar change affects chapter sequencing or number of available learning cycles, document the change in this session-planning source before updating downstream dossiers and HTML.
+
+## 14. Batas dan tindak lanjut
 1. Estimasi siklus ini merupakan baseline desain, belum diuji melalui pilot pada siswa. Setelah implementasi, kalibrasi berdasarkan data waktu pengerjaan, tingkat kesalahan, dan mastery.
 2. ATP sekolah mitra dapat mengubah urutan mikro; perubahan harus dicatat tanpa menghapus kompetensi CP/TKA yang relevan.
 3. Kalender tahunan mengatur jendela target, bukan menghitung hari efektif. Tanggal TKA/ujian harus diperbarui dari jadwal resmi.
@@ -222,7 +303,7 @@ Sebuah bab baru boleh masuk produksi HTML jika:
 - This document contains the complete Regular and TKA curriculum mapping and cross-grade prerequisite audit; previous separate mapping files are compatibility pointers only.
 
 
-## 14. Identitas tematik bab dan sistem cerita CADAS
+## 15. Identitas tematik bab dan sistem cerita CADAS
 
 Bagian ini menambahkan **lapisan editorial/cerita** pada fokus akademik yang sudah ditetapkan. Judul tematik tidak menggantikan nama kompetensi, kode bab, urutan, siklus, jumlah sesi, atau fokus O1 pada tabel di atas. Angka, data, satuan, dan kunci jawaban dalam materi/soal tetap tunduk pada pemeriksaan matematika; tema hanya menjadi konteks pembelajaran.
 
