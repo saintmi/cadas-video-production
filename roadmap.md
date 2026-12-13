@@ -6,8 +6,9 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
-**Audited main commit:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest checked CI before this refinement:** Run 1027 / 49116809767 — 5/5 jobs PASS; refinement CI Run 1031 is in progress at commit 66a502e20a25c4602e35a05db1faaaef0da3ee2f  
+**Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
+**Latest roadmap refinement commit:** 701e3a139afce55c6b5b4eb1cb2bf45ad092f026  
+**Latest checked CI before this refinement:** Run 1027 / 49116809767 — 5/5 jobs PASS. Latest roadmap CI: Run 1032 / 49129202244 — in progress at commit 701e3a139afce55c6b5b4eb1cb2bf45ad092f026.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
@@ -391,10 +392,10 @@ The phases below define the only authorized sequence. Independent infrastructure
 | Phase | Name | Purpose | Gate to exit |
 |---|---|---|---|
 | 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority | Owner accepts roadmap; inventory is reproducible and explicitly not treated as the product-scope ceiling |
-| 1 | G04 academic closure and source freeze | Resolve G04 holds, verify source claims, external audit, renew approval | All nine G04 dossiers have approved exact hashes and session plan |
+| 1 | First pilot source closure (Mathematics G04) | Resolve pilot holds, verify source claims, external audit, renew approval; establish repeatable subject-source gate | All nine G04 dossiers have approved exact hashes and session plan; gate can be reused through other subject adapters |
 | 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
 | 3 | Real provider asset pipeline | Canva export ingestion and Charon audio lifecycle | Actual immutable Canva pages and real Charon WAVs are stored/retrievable |
-| 4 | Learning design and AI scene planning | Deterministic compiler + G04 AI Learning Director pilot | Approved source produces traceable, benchmark-passing scene plan |
+| 4 | Subject-agnostic AI learning design and toolchain selection | General compiler, AI Material/Learning Director, academic backtest/refinement and capability registry; G04 is first pilot | Approved source produces traceable, benchmark-passing scene/video/HTML plan; subject adapters are extensible |
 | 5 | Pilot media, mandatory YouTube publishing and integrated HTML | Video, upload, processing verification, URL binding, QA, HTML and student/teacher packages | G04 pilot passes all gates, including verified YouTube-in-HTML instructional flow |
 | 6 | Review, release and CADAS integration | Separate approval, immutable release, app import and pilot | Teacher/student pilot accepted on exact released package |
 | 7 | Cross-subject rollout and scale | All registered and future approved subject/grade/curriculum queues | Each dossier passes shared platform gates and its own academic/production gates |
@@ -1015,7 +1016,7 @@ Common acceptance criteria for every chapter task:
   4. The exact verified YouTube video is embedded in the matching HTML lesson; private playback may only be an additional fallback, never a substitute for YouTube publication.
   5. No placeholder is presented as final media; video explains the lesson content and method, not merely a decorative introduction.
   6. Student package excludes answer keys, rubrics, teacher notes and internal reviewer data.
-   7. Video instructions/checkpoints guide the learner through concept understanding, technique execution and application at the planned moments.
+7. Video instructions/checkpoints guide the learner through concept understanding, technique execution and application at the planned moments.
   8. Checkpoints pause/collect responses and provide approved feedback without leaking answers.
   9. Progress/save/resume/reset is learner-scoped; reset cannot affect another learner.
   10. HTML works on supported desktop and mobile browsers and has a fallback when WebGL/media is unavailable.
