@@ -1,3 +1,428 @@
+# CADAS Automatic Material Generator — Master Execution Roadmap
+
+**Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
+**Repository:** saintmi/cadas-video-production  
+**Product owner:** CADAS owner  
+**Execution owner:** CADAS production lead  
+**Status:** REFINEMENT BASELINE — owner review required before freeze  
+**Audit snapshot:** 2026-12-13  
+**Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
+**Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. CI for the final roadmap refinement commit is tracked separately in GitHub Actions.  
+**Branch policy:** main only, as currently declared by repository governance  
+**Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
+
+---
+
+## 0. How this roadmap governs work
+
+### 0.1 Authority and boundaries
+
+This roadmap is the **program-level master execution contract** for the CADAS Automatic Material Generator across all subjects, grades, curricula and future material domains. It is maintained in `saintmi/cadas-video-production`, which owns generator orchestration, production manifests, assets, QA and release workflows. It governs integrated generator work in this repository and explicitly scoped integrations in supporting CADAS repositories; each supporting repository's own product/technical contracts remain authoritative for its implementation details. It governs:
+- what work is authorized;
+- why the work exists;
+- what is in scope and out of scope;
+- execution order and dependencies;
+- task owners and expected deliverables;
+- acceptance criteria and required tests;
+- current status, blockers, evidence, and next actions;
+- approved changes to scope, priority, or architecture.
+
+This roadmap does **not** replace canonical academic source documents or technical contracts. Those remain authoritative for their own domains:
+- Academic source and production navigation: **production/README.md**.
+- Curriculum/session allocation: the canonical planning document for the relevant subject/program; the existing Mathematics Regular/TKA planning document applies only to its stated Mathematics scope. Other subjects require their own canonical curriculum/session mappings and validators.
+- Per-chapter academic source: each chapter's **references.md**, **raw-materials.md**, and **thematic-concept.md**.
+- Production sequence: **production/standards/PRODUCTION-WORKFLOW.md**.
+- Production QA: **production/standards/VIDEO-FACTORY-QA.md**.
+- API/player/runtime contracts: relevant documents under **docs/architecture/** and **docs/integration/**.
+- Release and operations rules: relevant documents under **docs/operations/**.
+
+If this roadmap conflicts with an academic source, the academic source controls academic content. If it conflicts with a technical contract, the relevant technical contract controls implementation details. The roadmap must then be updated through change control; developers must not silently choose a third interpretation.
+
+No parallel roadmap, private task list, chat message, or developer interpretation may override this document. A task can link to supporting detail, but its scope and acceptance criteria must be represented here.
+
+### 0.2 Non-negotiable execution rules
+
+1. Read this roadmap and the task's linked canonical contracts before starting work.
+2. Every work item must have a stable task ID from this document.
+3. Before implementation, verify the current code, data, artifacts, CI, and connected service. Do not recreate existing capabilities.
+4. Work only within the stated scope. Anything else is a proposal, not authorized work.
+5. Do not change product requirements, academic scope, architecture boundaries, priority, or acceptance criteria without an approved change record.
+6. Do not mark a task PASS because code exists, a build succeeds, a mock works, or CI is green. PASS requires every criterion and its evidence.
+7. Distinguish repository implementation, automated test evidence, real-provider evidence, production deployment evidence, academic approval, and release approval.
+8. A failed gate blocks dependent work. Independent tasks may continue only if they do not rely on the failed result.
+9. Do not silently bypass a blocker with a mock, local file, temporary URL, manual file surgery, or alternative provider.
+10. Do not create duplicate source documents, parallel registries, duplicate voice documentation, or technical documents without an explicit task.
+11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
+12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
+13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
+14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
+15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
+16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
+17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
+18. At task completion, update this roadmap in the same change set with status, evidence, findings, and next task.
+19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
+20. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
+
+### 0.3 Status vocabulary
+
+Statuses are mutually exclusive. Use exactly these values:
+
+| Status | Meaning | May dependent task proceed? |
+|---|---|---|
+| NOT STARTED | No implementation work has begun. | No, unless dependency is explicitly optional. |
+| IN PROGRESS | Authorized work is actively being implemented. | Only independent tasks. |
+| BLOCKED | Work cannot proceed because a named dependency, decision, credential, or external action is missing. | No. |
+| IMPLEMENTED | Code/content/artifact exists, but acceptance evidence is incomplete. | No. |
+| TESTING | Required automated/manual/real-service checks are running. | No. |
+| FAILED | One or more acceptance criteria failed. A fix and retest are required. | No. |
+| PASS | All acceptance criteria for this task are met and evidence is recorded. | Yes, subject to approval gates. |
+| APPROVED | Required human/owner authority accepted the exact version/hash. | Yes, within the approved scope. |
+| RELEASED | Approved immutable package is available through the authorized student delivery path. | Yes, as a released product version. |
+| SUPERSEDED | Replaced by a later approved version; retained for history. | No new work against this version. |
+
+Additional evidence labels may be used in task notes but are not task statuses:
+- CODE_PRESENT
+- CI_VERIFIED
+- REAL_PROVIDER_VERIFIED
+- DEPLOYMENT_VERIFIED
+- ACADEMIC_APPROVED
+- PRODUCTION_APPROVED
+- OWNER_ACCEPTED
+
+A task is PASS only if all required evidence labels for its acceptance criteria are present. IMPLEMENTED is never equivalent to PASS. PASS is never equivalent to APPROVED or RELEASED.
+
+### 0.4 Task specification contract
+
+Every task in this roadmap must specify:
+- **ID:** stable, unique identifier;
+- **Objective:** measurable result;
+- **Current state:** verified state at the audit snapshot;
+- **Scope:** work explicitly authorized;
+- **Out of scope:** work that must not be added;
+- **Dependencies:** task IDs that must PASS/APPROVED first;
+- **Owner role:** responsible role, not an assumed individual;
+- **Deliverables:** exact code, data, documents, or artifacts;
+- **Acceptance criteria:** objective conditions for PASS;
+- **Verification:** exact automated/manual/real-service method;
+- **Evidence:** commit, CI, artifact, report, or approval record;
+- **Failure behavior:** what happens when a check fails;
+- **Next task:** task unlocked by completion.
+
+No task may be assigned only a vague title such as "finish AI", "complete G04", or "productionize pipeline".
+
+### 0.5 Work reporting and roadmap update format
+
+Every developer/agent must report in this format:
+
+~~~text
+Task ID:
+Status before:
+Status after:
+Scope completed:
+Changed paths:
+Existing implementation reused:
+Acceptance criteria:
+Test commands:
+Test results:
+CI run and commit:
+Real-service evidence:
+Artifact/evidence links:
+Blockers or exceptions:
+Roadmap lines/status updated:
+Next authorized task:
+Out-of-scope work not performed:
+~~~
+
+If a task fails, record the exact failed criterion, reproducible command/steps, failure output and affected artifact, severity, suspected cause (clearly labeled as hypothesis until verified), corrective task ID, and invalidated dependent artifacts.
+
+### 0.6 Change control and freeze policy
+
+The roadmap is frozen only after the owner accepts the refinement baseline and the freeze checklist in Section 20 passes.
+
+After freeze:
+- routine progress updates are allowed and required; they do not change scope;
+- status, commit SHA, CI evidence, artifact references, blocker details, and completed work may be updated;
+- scope, objective, acceptance criteria, dependency, priority, release policy, architecture boundary, or phase order may not be changed without a change request;
+- each change request must include ID, reason, evidence, affected tasks, scope impact, schedule/cost/risk impact, migration impact, regression tests, rollback plan, proposer, approver, and decision date;
+- rejected proposals remain recorded as rejected; they do not silently disappear;
+- the owner approves product/scope/academic/release changes; the technical lead may approve implementation detail changes only when they do not alter product behavior, academic meaning, security, privacy, or acceptance criteria;
+- no developer may approve their own scope expansion.
+
+"100% fixed" means the known scope is fully specified, dependencies are explicit, acceptance criteria are testable, current implementation is reconciled, and unresolved decisions are visible. It does not mean future evidence or owner-approved changes can never require an update.
+
+---
+
+## 1. Product objective and non-negotiable outcomes
+
+### 1.1 Product objective
+
+Build a repeatable, auditable production system that turns approved CADAS curriculum and chapter dossiers into complete, versioned learning packages:
+
+**Approved curriculum/source → chapter dossier → academic validation → learning design → scene plan → visual assets + narration → video + integrated student HTML → QA/backtest → separate human approvals → immutable release → CADAS assignment**
+
+Automation removes repetitive production effort; it does not remove academic responsibility or human release control.
+
+### 1.2 Primary student deliverable
+
+The primary deliverable is one integrated HTML learning experience. It must contain, as applicable to the approved session design:
+- student-facing lesson explanation;
+- the matching verified YouTube instructional video embedded in the HTML lesson;
+- audio and captions/transcript where appropriate;
+- worked examples and visual demonstrations;
+- guided practice;
+- independent practice;
+- transfer/application tasks;
+- checkpoints with student-safe prompts;
+- hints and explanatory feedback;
+- progress handling and completion state;
+- accessible interaction and graceful fallback.
+
+One online session normally maps to one integrated HTML package. The exact number of packages is derived from the canonical session-planning document, never guessed from a template or generator.
+
+The YouTube-hosted video is mandatory and must teach the session's concepts, subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application, with clear verbal/visual directions that guide students through applying the method. HTML embeds that exact video and adds interactive checkpoints, student instructions, practice, response capture, feedback and progress; it must not contradict the video.
+
+### 1.3 Distribution and system boundaries
+
+- CADAS Video Production owns production dossiers, manifests, jobs, assets, validation evidence, approval records, and release packages.
+- CADAS Voice Studio generates voice output. It is not a second academic source and does not require a separate documentation project.
+- Canva, Three.js, SVG, CSS/HTML animation, FFmpeg and other tools are implementation options, not mandated architecture. AI selects the most effective safe toolchain per subject, objective and scene, based on instructional value, correctness, accessibility, performance, cost, maintainability and fallback behavior. Preserve source/export bytes and provenance.
+- CADAS Learning Platform (cadas-cara-cerdas) owns users, teachers, classes, assignments, access, student evidence, assessment, and mastery.
+- YouTube is a mandatory instructional-media destination. The system uploads each approved video, verifies processing/playability and visibility, captures its canonical video ID/URL, and automatically binds it to the matching HTML lesson/session. HTML embeds the video and provides pause/checkpoint instructions and guided application. Private source assets remain retained in CADAS.
+- ChatGPT is an operator/review interface, not the authoritative store of production state.
+- OCR is one visual QA technique, not a standalone production objective.
+
+### 1.4 Out of scope unless approved by change control
+
+- Rebuilding the CADAS learning application inside this repository.
+- Creating a second student, class, gradebook, mastery, or assignment database.
+- Rewriting Voice Studio or creating a separate Voice Studio documentation suite.
+- Replacing canonical academic dossiers with unreviewed AI-generated content or rendered media. AI may audit and propose evidence-backed refinements; raw materials and thematic concepts remain canonical and require controlled academic approval.
+- Publishing student content automatically without exact-hash approval.
+- Uncontrolled bulk production/release before the reusable engine and quality gates are validated. The system architecture and roadmap scope cover all current and future CADAS subjects from the outset.
+- Adding unrelated OCR products, document digitization workflows, or generic content-management features.
+- Creating a new database/project or migrating production data without explicit owner approval.
+- Treating synthetic media, sample decks, thumbnails, or demo fixtures as real production evidence.
+
+---
+
+## 2. Verified repository baseline
+
+### 2.1 Audit identity
+
+| Item | Verified value |
+|---|---|
+| Repository | saintmi/cadas-video-production |
+| Default branch | main |
+| Audited commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
+| Roadmap before refinement | 530 lines; blob b0b37c7f801f2331dac9f3f4caf62ddf9555f71f |
+| Pre-refinement CI baseline | Run 1033, ID 49129267208 |
+| Pre-refinement CI result | 5/5 jobs PASS |
+| Pre-refinement CI commit | 6309d64b89dbd28ba008765a98d817da7f8bec72 |
+| Workflow | .github/workflows/ci.yml |
+| Branch policy recorded in roadmap | main only |
+
+Pre-refinement CI #1033 jobs:
+1. verify — PASS;
+2. api-container-smoke — PASS;
+3. database-migration-smoke — PASS;
+4. renderer-container-smoke — PASS;
+5. player-browser-smoke — PASS.
+
+CI evidence: https://github.com/saintmi/cadas-video-production/actions/runs/49129267208
+
+CI proves the checks executed in that workflow on that commit. It does not prove persistent production provisioning, real assets from the AI-selected visual provider, real Charon asset lifecycle, production worker operation, CADAS LMS integration, academic external review, or student release.
+
+### 2.2 Current implementation inventory
+
+| Area | Existing implementation | Verified boundary | Roadmap disposition |
+|---|---|---|---|
+| Chapter dossiers | production/chapters/ with references, raw materials, thematic concepts, chapter metadata | 78 registered chapters plus one _template; registry says legacy dossiers still need source audit/revision | Reuse; audit by chapter. Do not recreate dossiers. |
+| Session planning | Canonical Mathematics Regular G04–G09 and TKA G06/G09 plan | 48 G04 sessions: 36 online + 12 manual; overall planning document is a working baseline pending owner/academic approval | Reuse; reconcile all counts and approvals. |
+| G04 internal audit | G04-INTEGRATED-AUDIT.md and deterministic scripts | Internal content audit PASS for M01–M09; external review and final production hold remain | Preserve; close explicit holds. |
+| G04 HTML builder | scripts/build-g04-student-html.mjs | Builds draft HTML for nine G04 chapters from raw/theme and student delivery map; CI artifact is not an immutable production release | Reuse and extend only where acceptance gaps exist. |
+| G04 M01 animated experience | scripts/g04-m01-animated-experience.mjs | One chapter-specific animated experience path exists; it does not prove all G04 chapters have equivalent approved video/HTML | Reuse as pilot evidence; do not generalize without tests. |
+| Academic backtests | G04 session, arithmetic, M09 integration, delivery-map, video-plan and HTML-preview scripts | Covered by verify job in CI #1033 | Reuse and add tests only for identified gaps. |
+| Student player | src/player/, build script, Chromium smoke | Checkpoint pause/response, local progress, active learner reset, parent messaging are tested; LMS server persistence is not connected | Reuse; integrate only after package contract. |
+| Control-plane API | src/server/, auth, role-scoped routes, manifest, validation, approvals, release endpoints | OIDC/JWKS verification, signed actor context, project scope, RLS tests, transactional outbox enqueue exist in code/tests | Reuse; not a live production service. |
+| Database | db/migrations/0001–0007 | Disposable PostgreSQL migration/replay/RLS checks pass in CI; no persistent CADAS Video DB is provisioned by repository implementation | Do not repeat migrations; provision only after authorization. |
+| Renderer | worker/render.ts, worker/audit.ts, Dockerfile and smoke | Isolated FFmpeg worker builds and synthetic render/audit run in CI; no durable queue consumer or production storage integration | Reuse; connect to real queue/storage. |
+| Canva adapter | src/integrations/canva.ts | Normalizes design/page metadata and temporary thumbnails; evidence level explicitly metadata_and_thumbnails | Do not call export integration complete. Implement/agree immutable export ingestion. |
+| Voice integration | src/integrations/cadas-audio.ts, scripts/generate-narration.mjs | Authenticated TTS call, Gemini provider check, WAV validation, checksum comparison, FFprobe duration, local asset manifest/output | Reuse; real production E2E, durable storage/retrieval and queue integration remain unverified. |
+| YouTube package | scripts/youtube-package.mjs and metadata helpers | Local metadata/thumbnail package generation | Reuse. |
+| YouTube upload | scripts/youtube-publish.mjs | OAuth refresh, channel identity check, MP4 validation, resumable upload/publication record code exists | Do not claim upload code absent. Real channel upload, processing verification, durable record, retry/recovery and HTML binding E2E remain to be evidenced. |
+| Theme generation | src/creative/ and theme library | Initial G07-M04 theme-aware brief/storyboard integration; not a full subject-wide pattern library | Reuse and validate patterns; build reusable theme-selection capability for all subjects, while curating each subject's patterns through its own academic and age-fit review. |
+| AI Material/Learning Director | No dedicated subject-agnostic planner, academic refinement loop or benchmark suite verified | G04-specific fixtures exist; cross-subject capability remains unverified | Build reusable capability; validate first on G04, then expand through subject adapters. |
+| Asset storage | No production private immutable object-storage adapter/service verified | Local files and manifests are not durable production storage | P0 runtime dependency. |
+| Worker/outbox consumer | Database queue/outbox functions exist; no connected long-running publisher/consumer verified | CI validates disposable DB and worker container build/synthetic render only | P0 runtime dependency. |
+| Reviewer UI | API approval routes exist | No complete live reviewer workflow verified | Build only after real evidence and release contracts are ready. |
+| CADAS app integration | Package contract described in docs | No verified release/import/assignment/progress E2E | P1 after G04 package and control plane. |
+
+### 2.3 Repository inventory and count rules
+
+The current tree contains:
+- 79 chapter.json files;
+- 1 of those is production/chapters/_template/chapter.json;
+- 78 actual chapter dossiers;
+- 54 Mathematics Regular dossiers;
+- 16 Mathematics TKA dossiers;
+- 8 Bahasa Indonesia TKA dossiers.
+
+The authoritative list of 78 codes is production/chapters/CHAPTER-REGISTRY.md. Never count _template as a chapter. Never infer readiness from directory presence.
+
+### 2.4 G04 current academic and production status
+
+Verified G04 facts:
+- Scope: Mathematics Regular Grade 4 SD, Fase B.
+- Chapters: G04-M01 through G04-M09.
+- Internal content audit: PASS on 2026-12-12.
+- Session allocation: 48 total = 36 online (O1/O2/O3) + 12 manual clinics.
+- Teacher clinic standard: 60 minutes; teacher technique/explanation maximum 15 minutes.
+- Arithmetic regression suite: 64 deterministic fixtures across relevant G04 domains.
+- G04 M09 integration: eight integrated questions have domain-link and choice-structure checks.
+- Pre-refinement CI #1033 passed all five repository jobs.
+- G04 owner record dated 2026-12-12 authorizes draft production, not public release or YouTube publication.
+- G04 integrated audit explicitly says external academic review is required and final production is on hold.
+- Source owner verification for official source pages/claims remains outstanding as documented in operations handoff.
+- G04 chapter production-package documents currently carry HOLD / superseded-by-source-and-session-map-revision warnings. They must be rebuilt from current canonical sources after approval; do not use stale packages as production input.
+- CI-generated HTML artifacts are draft evidence, not a release. Do not claim integrated final video HTML until real approved media is embedded and tested.
+
+Known G04 academic holds that must remain visible:
+- M03 scope remains bounded to numbers up to 100 pending resolution of the Fase B wording discrepancy.
+- M02 compensation and M04 factor-pair scanning are candidate strategies, not approved Cara Cepat methods.
+- M07 Q07 formal cube-property inference from six square faces remains HOLD and must not be published/scored.
+- M06 real-object estimation tolerance requires teacher-defined tolerance based on the actual object/tool.
+- M09 rubric remains a proposal pending assessment-policy approval.
+- Workload values are estimates; learner timing/pilot has not passed.
+
+### 2.5 Baseline discrepancies corrected by this refinement
+
+1. The prior audit snapshot cited CI #1027; this refinement was verified by CI #1033, 5/5 PASS.
+2. The old roadmap said authenticated YouTube upload/scheduling was not implemented. scripts/youtube-publish.mjs now contains OAuth/resumable upload code. The missing proof is real end-to-end execution and production integration, not absence of the script.
+3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
+4. Canva metadata/page thumbnails are implemented; immutable export bytes are not. Canva is an optional provider, not a mandated authoring/rendering tool.
+5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
+6. production/README.md and canonical standards remain the academic/technical authority; this roadmap is the execution authority. Do not create a competing document hierarchy.
+
+---
+
+## 3. Product architecture and data ownership
+
+### 3.1 CADAS Video Production
+
+Owns:
+- chapter production records and source pins;
+- learning-design and scene-plan versions;
+- asset metadata and provenance;
+- provider adapter records;
+- manifests and dependency graph;
+- validation/backtest results;
+- durable job state and worker attempts;
+- preview and final media artifacts;
+- academic/production approvals;
+- immutable release packages and audit history.
+
+It does not own students, classes, assignments, gradebook, mastery, or canonical academic truth separate from the dossiers.
+
+### 3.2 CADAS Voice Studio
+
+Purpose: generate the required voice output. The pilot voice is Gemini Charon unless the owner approves a change.
+
+Required CADAS Video responsibilities:
+- send the exact approved narration script revision;
+- authenticate server-to-server;
+- verify provider/model/voice metadata;
+- verify returned WAV bytes and checksum;
+- measure actual WAV duration from bytes/FFprobe;
+- retain the actual audio asset and manifest in CADAS-controlled durable storage;
+- listen and complete pronunciation/pacing/completeness QA;
+- support segment-level regeneration without losing provenance.
+
+No separate Voice Studio documentation workstream is authorized.
+
+### 3.3 Visual authoring providers
+
+Canva is one supported editable design-authoring provider, not a mandatory production tool. A Canva deck URL, page metadata, thumbnail, or temporary signed thumbnail URL is not a final render asset.
+
+The AI-selected provider/toolchain must supply a reproducible source/project/scene bundle and verified render/export bytes through supported provider adapters or controlled intake. The ingestion process preserves provider/project/scene identity, dimensions, source revision, export timestamp, checksum, rights/ownership and scene mapping.
+
+### 3.4 CADAS-wide AI Material Director, Learning Designer and Toolchain Selector
+
+The AI system first backtests source dossiers, proposes evidence-backed refinements, and then compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid subject-appropriate methods/strategies and examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
+
+AI chooses the authoring/rendering toolchain per subject, objective, scene and device. Canva, Three.js, SVG, CSS/HTML animation, WebGL, FFmpeg and other approved capabilities may be selected or combined; none is mandatory by default. Decisions must be justified by instructional value, correctness, accessibility, maintainability, performance, cost and fallback. AI must plan mandatory YouTube upload/verification/URL binding and integrated HTML video checkpoints. It must never invent academic facts, silently edit canonical sources, approve its own work, execute arbitrary generated code or PASS an unverified video/link.
+
+### 3.4A Mandatory YouTube-to-HTML instructional delivery contract
+
+Every student-facing instructional session/package must contain its corresponding instructional video hosted on YouTube and embedded in student HTML, including sessions whose main activity is guided or independent practice. This is a hard release gate.
+
+Required sequence: AI derives a video teaching plan from approved raw materials and thematic concept (concept explanation, valid subject-appropriate method/strategy (Cara Cepat where relevant) or explicit NO_VALID_SHORTCUT/NO_SPECIAL_METHOD, worked examples, misconceptions and guided application); AI selects the best safe visual/animation toolchain per scene from approved capabilities (Canva, Three.js, SVG, CSS/HTML animation, FFmpeg or combinations); narration/captions/timing are generated and checked; the approved video is rendered with immutable assets, hashes, provenance and QA; it is uploaded to the authorized YouTube channel; processing and playability, exact video ID/URL, privacy/visibility, duration and metadata are verified; the verified ID/URL is automatically bound to the exact chapter/session HTML manifest; HTML embeds the video and orchestrates explanation, pause/continue instructions, checkpoints, guided practice and application; the video must directly instruct students what to observe, calculate/create/do, when to pause and how to apply the method. End-to-end tests verify mapping, playback, timestamp/checkpoint alignment, access policy and fallback.
+
+Upload API success alone is insufficient. Missing video, unverified processing, inaccessible/wrong video, wrong chapter/session binding, missing HTML embed, broken checkpoint mapping or mismatch with approved academic content is a hard FAIL and blocks release.
+
+### 3.4B AI academic and production backtest/refinement loop
+
+AI-assisted backtesting is a core platform capability. It audits source dossiers and generated student experiences, proposes evidence-backed refinements and reruns affected tests after changes. Audit layers: (1) official source validity and curriculum alignment; (2) raw-material factual/procedural correctness, examples, calculations, keys, rubrics, questions, ambiguity, misconceptions and progression; (3) thematic concept age/level fit, engagement, narrative coherence, sequence and source alignment; (4) video/script/narration/captions/timing and taught-claim correctness; (5) HTML rendered correctness, responsiveness, accessibility, interactions, checkpoints, student/teacher separation, answer leakage and progress; (6) asset provenance, hashes, chapter/session mapping and YouTube binding.
+
+Findings identify severity, evidence/source IDs, affected artifact/version, exact defect, recommended patch and regression tests. AI may prepare raw-materials/thematic-concept edits, but canonical changes require academic approval. Independent deterministic validators and qualified human review remain mandatory for high-impact claims. AI cannot self-certify correctness or approve release. Every accepted refinement triggers impact analysis and reruns all affected downstream backtests.
+
+### 3.5 Renderer, HTML composer and worker
+
+The API/control plane records requests and state. Long-running workers process durable jobs. Rendering must not depend on a browser tab, ChatGPT turn, or short serverless request.
+
+Renderer inputs must be declarative and validated. The worker uses allowlisted primitives and safe paths; arbitrary generated JavaScript is prohibited.
+
+### 3.6 CADAS Learning Platform
+
+The learning platform remains the system of record for:
+- teacher/student identities and roles;
+- classes and assignments;
+- access control;
+- student response/progress/submission;
+- assessment and mastery.
+
+CADAS Video sends immutable released package metadata and assets. The app pins assignments to a package version and records student evidence in its own system.
+
+---
+
+## 4. Global execution sequence and dependency gates
+
+The phases below define the only authorized sequence. Independent infrastructure work may run in parallel where dependencies permit. A later phase cannot be declared complete by completing only its code tasks.
+
+| Phase | Name | Purpose | Gate to exit |
+|---|---|---|---|
+| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority and align canonical workflow/QA contracts | Owner accepts roadmap; inventory is reproducible; provider-neutral QA and mandatory YouTube flow are reflected in canonical standards |
+| 1 | First pilot source closure (Mathematics G04) | AI/deterministic source backtest, verify source claims, independent external audit, resolve holds and renew approval; establish repeatable subject-source gate | All nine G04 dossiers have approved exact hashes and session plan; gate can be reused through other subject adapters |
+| 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
+| 3 | AI-selected visual and voice asset pipeline | Toolchain-selected visual source/render assets plus Charon narration lifecycle | Selected-provider assets and real Charon WAVs are immutable, provenance-linked and retrievable; Canva is one optional adapter, not a required tool |
+| 4 | Subject-agnostic AI learning design and toolchain selection | General compiler, AI Material/Learning Director, academic backtest/refinement and capability registry; G04 is first pilot | Approved source produces traceable, benchmark-passing scene/video/HTML plan; subject adapters are extensible |
+| 5 | Pilot media, mandatory YouTube publishing and integrated HTML | Video, upload, processing verification, URL binding, QA, HTML and student/teacher packages | G04 pilot passes all gates, including verified YouTube-in-HTML instructional flow |
+| 6 | Review, release and CADAS integration | Separate approval, immutable release, app import and pilot | Teacher/student pilot accepted on exact released package |
+| 7 | Cross-subject rollout and scale | All registered and future approved subject/grade/curriculum queues | Each dossier passes shared platform gates and its own academic/production gates |
+| 8 | Ongoing operations and improvement | Monitor, recover, revise, benchmark and govern change | Operational SLOs, incident/rollback and revision process are proven |
+
+### Parallelism rules
+
+Allowed parallel work:
+- Phase 2 runtime implementation can proceed while Phase 1 source audit runs, provided no persistent production provisioning occurs without authorization.
+- Phase 3 provider-adapter implementation can proceed against contract fixtures while real credentials/exports are pending; production acceptance and Phase 5 preflight remain blocked until GOV-005 aligns the canonical QA contract.
+- General AI source-audit, refinement, curriculum-adapter, modality-selection and benchmark design can proceed using G04 as the first fixture set; architecture remains subject-agnostic. It cannot approve content or generate final assets from unapproved sources.
+- Automated test improvements can proceed independently when they do not alter academic source or release policy.
+
+Not allowed:
+- Starting broad production rollout before the G04 pilot validates the shared engine. Platform architecture, AI audit framework, renderer capability registry, YouTube integration and subject adapters must be designed for all subjects from the outset.
+- Treating G04-specific scripts or Mathematics validators as universal subject rules.
+- Generating final media from a dossier marked HOLD or NEEDS_REVALIDATION.
+- Claiming provider integration PASS from mocks or metadata.
+- Releasing a package while any mandatory gate is pending or failed.
+- Expanding scope because a parallel developer has spare capacity.
+
+---
+
+## 5. Phase 0 — Governance and source baseline
+
+**Phase owner:** Production lead  
+**Current phase status:** IN PROGRESS — roadmap scope is refined; canonical workflow/QA alignment (GOV-005), owner freeze approval and final commit CI remain open.
+
 ### GOV-001 — Establish the master execution contract
 
 - **Objective:** make this roadmap the program-level master execution contract for the CADAS Automatic Material Generator across subjects and scoped supporting-repository integrations.
