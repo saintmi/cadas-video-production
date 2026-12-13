@@ -50,6 +50,8 @@ try {
   fs.mkdirSync(visualQaDir, { recursive: true });
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene.png"), fullPage: true });
   const first = page.locator('.session[data-session="M01-C1-O1"]');
+  await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
+  assert.match(await first.locator(".video-status").innerText(), /Gunakan scene animasi/);
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
   await first.locator(".hint-button").nth(0).click();
