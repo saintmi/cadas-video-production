@@ -51,6 +51,8 @@ Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
 ### E. Estimasi dan kewajaran
 Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Untuk bilangan cacah positif pada pembulatan ke puluhan/ratusan terdekat, jika tepat di titik tengah (digit berikutnya 5), gunakan kesepakatan sekolah: naik ke kelipatan sepuluh/ratusan yang lebih besar. Contoh: 4.850 ke ratusan terdekat menjadi 4.900; jaraknya sama-sama 50, sehingga aturan titik tengah perlu disebutkan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks. Contoh estimasi konteks terbuka: perkirakan banyak buku pada rak kelas; siswa menyebutkan strategi pengelompokan atau penghitungan sampel, bukan menebak tanpa alasan.
 
+**Item terbuka untuk Teacher Test (estimasi tanpa opsi jawaban):** "Rak buku kelas memiliki beberapa tingkat. Perkirakan banyak buku yang tersimpan. Jelaskan bagaimana kamu membuat perkiraan dan informasi apa yang akan kamu hitung atau gunakan sebagai pembanding." Tidak ada satu angka kunci universal; guru menilai apakah siswa menyebut strategi yang masuk akal (misalnya menghitung satu rak sebagai sampel, memperkirakan jumlah rak, lalu mengalikan), menyatakan asumsi, dan memeriksa kewajaran. Item ini menguji alasan estimasi, bukan ketepatan menebak jumlah sebenarnya.
+
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
 ## 3. Strategi standar — perbandingan nilai tempat (bukan shortcut)
