@@ -72,7 +72,7 @@ for (const code of chapterCodes) {
       <div class="session-head"><span class="session-id">${escapeHtml(sessionId)}</span><span class="session-type">${escapeHtml(type)}</span></div>
       <p><strong>Tujuan belajar:</strong> ${escapeHtml(objective)}</p>
       <section class="stage video-stage"><h3>Video pembelajaran · ${escapeHtml(delivery.videoId)}</h3><p class="video-note">${escapeHtml(videoDescription)}</p>
-        <video class="lesson-video" controls playsinline preload="none" aria-label="Video pembelajaran ${escapeHtml(sessionId)}"><source src="./media/${escapeHtml(delivery.videoId)}.mp4" type="video/mp4">Browser tidak mendukung pemutar video.</video>
+        <video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ${escapeHtml(sessionId)}"><source src="./media/${escapeHtml(delivery.videoId)}.mp4" type="video/mp4">Browser tidak mendukung pemutar video.</video>
         <p class="video-status" role="status">Aset video final belum tersedia. Video akan aktif setelah MP4 sesi ini ditempatkan di folder media.</p>
         <button type="button" class="preview-unlock" hidden>Buka aktivitas preview untuk QA (tanpa video)</button>
       </section>
