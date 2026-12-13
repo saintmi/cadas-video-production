@@ -231,7 +231,9 @@ Work:
 - Prioritize by curriculum dependency, teaching calendar and student need; keep TKA and Regular production queues distinct.
 - Build reusable theme patterns in the theme library; each subject/chapter adaptation requires its own academic review.
 - Add batch manifests, concurrency limits, cost/quota controls, resume-from-failed-stage, partial batch reports and rollback.
-- Keep YouTube upload as an optional, separately approved distribution step; CADAS HTML release remains the primary student-delivery gate.
+- Integrate YouTube Data API v3 publishing as a first-class post-QA distribution stage. Upload is automated through resumable uploads, but publication visibility is controlled by explicit policy and approval; CADAS HTML release remains the primary student-delivery gate.
+- Default lesson-video visibility to `unlisted` for HTML embedding, subject to channel policy and owner approval. Never rely on the API default because YouTube may default omitted privacy status to `public`.
+- Treat YouTube as a delivery mirror, not the canonical media store: retain the approved MP4 and checksum in CADAS private immutable storage even after upload.
 
 Exit gate:
 - Each chapter has its own complete dossier, session-derived package count, approved content, immutable assets, QA evidence and release record.
@@ -256,11 +258,54 @@ G04 is the first proving ground because nine chapter dossiers and a 48-session p
 11. Record separate academic and production approvals; release immutable package versions to CADAS app.
 12. Only after G04 end-to-end release passes, template the same process for G05 and subsequent queues.
 
+## 5A. Automated YouTube publishing and HTML video binding
+
+**Goal:** after a lesson video passes post-render QA and receives production approval, publish it to the designated CADAS YouTube channel and automatically bind the resulting video URL to the matching HTML lesson.
+
+### Pipeline
+
+1. Build metadata from the approved chapter/session manifest: title, description, tags, language, category, thumbnail, playlist target and chapter/session identifiers. Metadata must be reviewed or generated under the approved naming/SEO rules.
+2. Check the final MP4 checksum, duration, encoding and release approval. Only the exact approved artifact hash may be uploaded.
+3. Upload through YouTube Data API v3 `videos.insert` using OAuth 2.0 and resumable media upload. Store OAuth refresh credentials only in a server-side secret store; request the narrow `youtube.upload` scope unless a separately justified operation needs broader permissions.
+4. Set `status.privacyStatus=unlisted` explicitly by default. Never omit this field because the API's documented default can be `public`. Public publishing or scheduled publication requires a separate explicit policy/approval.
+5. Persist the returned YouTube video ID, canonical watch URL, channel ID, upload timestamp, privacy status, metadata revision and source MP4 checksum in the release record.
+6. Poll/verify YouTube processing status and confirm the video is playable before marking the distribution stage complete. Upload accepted is not the same as processing complete.
+7. Generate/update the HTML embed reference from the verified video ID, using a responsive YouTube player. The HTML must not hardcode a guessed URL or bind to an unverified upload.
+8. Run browser E2E against the released HTML: correct video ID, playback/embed availability, responsive layout, fallback message, and no exposure of OAuth credentials.
+9. If upload fails, keep the approved MP4 and HTML package in a blocked/pending-distribution state; retry resumably/idempotently without generating duplicate uploads. If the video is replaced, create a new artifact/version and update the release through an auditable supersession flow.
+
+### Required controls
+
+- **OAuth ownership:** connect the intended CADAS YouTube channel through an owner-authorized OAuth consent flow. Do not use an API key for upload; upload requires OAuth authorization.
+- **Secrets:** store client secret and refresh token server-side only; rotate/revoke credentials and log access without logging token values.
+- **Quota and throughput:** read current project quota and channel/API limits before batch publishing. Current Google documentation lists a default allowance of 100 video uploads/day for the upload bucket; verify current console quota and policy before rollout, and request an extension if the planned volume exceeds it.
+- **Resumability:** use resumable upload, bounded exponential backoff for transient failures, durable upload-session state, idempotency keys and operator-visible recovery.
+- **Visibility:** default `unlisted`; public and scheduled release require an explicit release policy and approval. Unlisted means anyone with the link can view/share it; it is not access-controlled student privacy.
+- **Rights and safety:** validate music, illustrations, third-party assets, student privacy and copyright before upload. No student-identifying data in title, description, thumbnail or public metadata.
+- **Channel organization:** create/use approved subject-grade playlists; write playlist membership only after the video ID exists and the required API permissions are available.
+- **Fallback:** if YouTube is unavailable or the owner chooses not to publish, the HTML package may use the approved private CADAS-hosted video delivery path. Do not block all lesson production on YouTube availability unless the target CADAS app explicitly requires YouTube.
+
+### YouTube release states
+
+`NOT_REQUESTED → READY_FOR_UPLOAD → UPLOADING → PROCESSING → VERIFIED_UNLISTED → EMBED_BOUND`
+
+Failure states include `UPLOAD_RETRY`, `PROCESSING_FAILED`, `EMBED_CHECK_FAILED`, `REVOKED` and `SUPERSEDED`. CADAS package release policy decides whether `VERIFIED_UNLISTED` is mandatory or whether private CADAS-hosted playback is an acceptable fallback.
+
+### Exit gate
+
+- A real approved MP4 uploads to the intended channel through OAuth and resumable upload.
+- The system verifies processing and stores the real video ID/URL and metadata.
+- The matching HTML embeds the verified video and passes browser playback/layout tests.
+- Retry, interrupted upload, duplicate job, quota exhaustion, revoked OAuth, processing failure and replacement are tested.
+- No video becomes public without explicit approval.
+- The source MP4 remains retained in CADAS immutable storage with its checksum.
+
 ## 6. Cross-repository API and package contract
 
 CADAS Video → CADAS app release payload must be versioned and schema-validated. Minimum logical fields:
 
 - `packageId`, `packageVersion`, `status=RELEASED`, `manifestSha256`;
+- `youtube` distribution object when requested: `videoId`, `watchUrl`, `embedUrl`, `channelId`, `privacyStatus`, `processingStatus`, `uploadedAt`, `metadataVersion`, and `sourceMp4Sha256`; otherwise an explicit `youtube.status=NOT_REQUESTED` or fallback media reference;
 - `subject`, `grade`, `program` (Regular/TKA), `chapterId`, `sessionId`;
 - `learningObjectives`, `competencyIds`, `prerequisiteIds`;
 - `sourceCommit`, `referencesVersion`, `rawMaterialsVersion`, `thematicConceptVersion`;
