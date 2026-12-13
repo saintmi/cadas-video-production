@@ -19,7 +19,8 @@
     "youtube:build": "node scripts/youtube-package.mjs",
     "chapter:youtube": "node scripts/youtube-package.mjs",
     "chapters:validate": "node scripts/validate-chapter-dossiers.mjs",
-    "html:g04:build": "node scripts/build-g04-student-html.mjs"
+    "html:g04:build": "node scripts/build-g04-student-html.mjs",
+    "youtube:publish": "node scripts/youtube-publish.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
