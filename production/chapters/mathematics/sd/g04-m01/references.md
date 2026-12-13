@@ -59,3 +59,25 @@ Crosswalk halaman cetak buku resmi telah diperiksa ulang pada 2026-12-12 melalui
 **Internal arithmetic/logic spot-check: PARTIAL PASS — 2026-12-12.** Kasus contoh yang ditelusuri tidak menunjukkan kesalahan hitung; ini bukan audit item-level penuh. Matriks `NEEDS_TEST` pada raw materials tetap terbuka sampai seluruh kasus batas, item, kunci, dan miskonsepsi diuji satu per satu. Academic lock, traceability semua item ke sumber, workload/pilot siswa, dan persetujuan akademik masih PENDING. Tidak ada shortcut khusus yang disetujui.
 
 **Release gate:** internal pass is not external academic approval. Do not mark final production approved until the external audit and required human/owner approvals are recorded.
+
+## Page-level source evidence — G04-M01 pilot verification (2026-12-14)
+
+The official Grade 4 student book was checked directly against the cited section headings and instructional examples. This verifies the source anchors below; it does **not** certify every CADAS-authored item, answer key, visual, or teaching script.
+
+| CADAS learning claim | Official source anchor | Disposition |
+|---|---|---|
+| Read/write whole numbers through 10,000; read zeros as place holders | *Matematika untuk SD/MI Kelas IV* (Hobri et al., 2022), Chapter 1 section A, printed pp. 4–11; examples include 3.286, 7.003 and 6.570 | VERIFIED as source anchor |
+| Place value (thousands, hundreds, tens, ones) and value of a digit | Same book, Chapter 1 section B, printed pp. 12–15; printed p. 14 explicitly works through 2.150 | VERIFIED as source anchor |
+| Compare/order four-digit numbers by checking place values from left to right | Same book, Chapter 1 section C, printed pp. 16–23; examples compare 4.352/4.365 and 4.352/4.355 | VERIFIED as source anchor |
+| Compose/decompose numbers by place value | Same book, Chapter 1 section D, printed pp. 24–27; examples include 6.348 and 6.849 | VERIFIED as source anchor |
+| Estimate and judge reasonableness | 2025 *Panduan Mata Pelajaran Matematika Fase A–F*, Fase B essential-material elaboration, printed p. 58; number-sense examples explicitly include estimation | VERIFIED as curriculum/pedagogical anchor; CADAS examples are original |
+| Round 4.860 to the nearest hundred | CADAS-authored application of the Fase B estimation/number-sense objective; no matching rounding lesson was identified in book Chapter 1 sections A–D | CADAS-authored; keep as an application, not a textbook quotation |
+
+### Source authority and boundary
+
+- The binding Fase B CP is in the 2025 Mathematics guide, printed p. 13. It includes number sense through 10,000, reading/writing/comparing/ordering, place value, composition and decomposition.
+- The 2025 guide's printed p. 58 elaborates estimation and reasonable estimates as part of Fase B number sense. Use this for the estimation objective; do not attribute the CADAS rounding example to the student book.
+- The 2022 student book is a learning-resource crosswalk. Its Chapter 1 A–D sections support the four-digit number content above. The book's later E–I sections are allocated to other CADAS chapter dossiers and must not be duplicated in M01.
+- The official PDF's table of contents and the relevant section text were inspected directly on 2026-12-14. Official source: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf . Official 2025 guide: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf .
+
+**Disposition:** source-anchor verification PARTIAL PASS for G04-M01. Remaining: trace each student-facing claim, worked example, independent/transfer item, key, hint and feedback to a source anchor or explicitly mark it CADAS-authored; then qualified academic review and owner approval. Do not change academicReview, externalAudit, ownerReview or productionStatus from their current HOLD/PENDING values.
