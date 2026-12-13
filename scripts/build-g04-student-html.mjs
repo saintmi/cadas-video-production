@@ -52,12 +52,16 @@ for (const code of chapterCodes) {
   const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
-  const learningSection = extractSection(raw, /^## 2\\./, /^## 3\\./);
+  const learningSection = extractSection(raw, /^## 2\./, /^## 3\./);
   // Teacher Test prompts, worked answer examples and regression keys are QA-only.
   // Keep the student-facing conceptual material, but stop before the teacher-only block.
+  if (!scope || !learningSection) throw new Error(`${code}: required student learning sections could not be extracted; refusing to build incomplete HTML`);
   const learningText = code === "G04-M01"
     ? learningSection.split("**Item terbuka untuk Teacher Test")[0].trim()
     : learningSection;
+  if (code === "G04-M01" && (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran"))) {
+    throw new Error(`${code}: student material extraction is incomplete; refusing to build HTML`);
+  }
   const rows = parseSessionRows(raw);
   if (!rows.length) throw new Error(`${code}: canonical session map missing; refusing to build preview`);
   const onlineRows = rows.filter((row) => row[1]?.startsWith("Online"));
@@ -225,7 +229,7 @@ ${sessionCards}
     const preview = card.querySelector(".preview-unlock");
     if (previewMode) preview.hidden = false;
     if (video) {
-      const showMissingMedia = () => { video.hidden = true; videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Gunakan scene animasi dan materi interaktif di halaman ini; slot video aktif setelah aset final tersedia."; };
+      const showMissingMedia = () => { video.hidden = true; preview.hidden = false; preview.textContent = "Video belum tersedia — lanjutkan dengan materi interaktif"; videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Siswa dapat mempelajari materi interaktif sebagai fallback; sesi video final tetap berstatus belum selesai."; };
       video.addEventListener("error", showMissingMedia);
       video.addEventListener("loadedmetadata", () => { video.hidden = false; videoStatus.textContent = "Video siap diputar."; });
       window.setTimeout(() => { if (video.readyState === 0) showMissingMedia(); }, 1500);
