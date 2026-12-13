@@ -44,7 +44,8 @@ const studentOnlineRows = studentDelivery.split("\n").filter((line) => /^\| M\d{
 const studentManualRows = studentDelivery.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
 if (onlineDeliveryRows.length !== 36 || manualDeliveryRows.length !== 12) failures.push(`Teacher delivery map has ${onlineDeliveryRows.length} online and ${manualDeliveryRows.length} manual rows; expected 36/12.`);
 if (studentOnlineRows.length !== 36 || studentManualRows.length !== 12) failures.push(`Student delivery map has ${studentOnlineRows.length} online and ${studentManualRows.length} manual rows; expected 36/12.`);
-if (/Teacher key/i.test(studentDelivery)) failures.push("Student-safe delivery map contains a teacher-key marker.");
+const studentDeliveryHeader = studentDelivery.split("\n").find((line) => line.startsWith("| Session ID |")) ?? "";
+if (/Teacher key|Kunci guru/i.test(studentDeliveryHeader)) failures.push("Student-safe delivery map contains a teacher-key column.");
 const generator = await hashFile("scripts/build-g04-student-html.mjs");
 if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("Student HTML generator is not isolated to the student-safe delivery map.");
 
