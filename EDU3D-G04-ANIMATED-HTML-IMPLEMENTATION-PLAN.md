@@ -17,7 +17,7 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [x] Do not mark academic approval, external audit, final video QA, or student release as passed without evidence and authorized review.
 - [x] Do not add a third repository or make Canva/Spline/paid 3D authoring tools mandatory.
 - [x] Prefer reusable 2D motion graphics and deterministic SVG/CSS animation for the first fast pilot; use 3D only where it improves conceptual understanding.
-- [x] Keep current CI, security boundaries, browser compatibility, accessibility, local progress, and student privacy intact. Existing learner controls were preserved; final browser verification remains pending.
+- [x] Keep current CI, security boundaries, browser compatibility, accessibility, local progress, and student privacy intact. Existing learner controls were preserved and desktop/mobile Chromium verification passed in run `49058533937`.
 
 ## Phase 0 — Baseline and design lock
 
@@ -39,7 +39,7 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [x] Add reduced-motion support, keyboard-accessible native buttons, readable labels, and static-content fallback when motion is reduced or scripting is unavailable.
 - [x] Integrate animation into the generated G04-M01 student HTML without leaking teacher answers or keys.
   - Evidence: `scripts/build-g04-student-html.mjs` includes the experience only for G04-M01; other chapters are unchanged.
-- [x] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset. Generator changes only inject the M01 scene; browser test remains the final verification gate.
+- [x] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset. Generator changes only inject the M01 scene; preservation was verified by the Chromium smoke in run `49058533937`.
 - [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [x] Run generator and G04 HTML backtest; fix all failures.
@@ -47,10 +47,10 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [x] Run the integrated HTML Chromium smoke and fix all failures.
   - Evidence: run `49058533937` passed; desktop and 390px mobile viewport checks, session interaction, media fallback, progress save/resume/reset, and screenshot capture all succeeded.
   - Latest finding: the missing-MP4 test timed out because the video used `preload=none`, so the browser did not request media and dispatch an error. Changed to `preload=metadata` in `2452bbeb`, but Chromium still did not initiate media loading. The learner start handler now explicitly calls `video.load()` in `3dbaab1`; browser still did not dispatch an error for the unavailable source. Added a 1.5-second no-metadata fallback and a `loadedmetadata` recovery path in `e767bd0`; Chromium now passes the fallback test. The screenshot was being captured before the fallback timer completed, so moved visual capture after all three video slots settle in `0a1d9f4`.
-- [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
-- [x] Review the first Chromium screenshot and record visual issues.
+- [x] Capture desktop and mobile visual QA artifacts. Chromium smoke writes `animated-numeria-scene.png` and `animated-numeria-scene-mobile.png`; CI retains both in the visual QA artifact.
+- [x] Review desktop and mobile Chromium screenshots and record visual issues.\n  - Evidence: desktop screenshot inspected; 390px mobile screenshot inspected and horizontal overflow assertion passed.
   - Finding: Numeria scene is visually coherent, but the page shell was too plain and missing MP4 slots showed black empty players.
-- [x] Improve the page shell and missing-media fallback.
+- [x] Improve the page shell and missing-media fallback.\n  - Evidence: polished responsive shell; missing MP4 slots hide after no-metadata timeout and display a helpful fallback; `loadedmetadata` restores a playable video.
   - Evidence: `scripts/build-g04-student-html.mjs` adds a polished responsive visual hierarchy and hides the empty player on media error while retaining a clear status message.
 
 ## Phase 2 — Shared scene-to-video output
