@@ -11,7 +11,7 @@ CADAS Video Production is the single workspace for CADAS academic materials, lea
 - **Canva:** visual authoring. Approved exports/snapshots used in production are tracked here.
 - **ChatGPT:** operator interface, not the authoritative store of production state.
 
-CADAS Voice Studio code remains a separate service repository. Its documentation has been centralized under `docs/integration/voice-studio/` here; the Voice Studio repository retains only a pointer README. This documentation consolidation does not claim that the service code, deployment, environment, or end-to-end runtime have been migrated.
+CADAS Voice Studio remains a separate audio-generation service. The production priority is verified voice output and its integration into lesson assets; no separate Voice Studio technical-documentation set is required for this workflow.
 
 ## Non-negotiable quality principle
 
@@ -25,6 +25,7 @@ A successful render, a green CI run, or an attractive theme is not evidence of a
 - [Reusable theme library](production/theme-library/README.md)
 - [Technical application documentation](docs/)
 - [FFmpeg worker documentation](worker/README.md)
+- [Edu3D / G04 animated HTML implementation plan](EDU3D-G04-ANIMATED-HTML-IMPLEMENTATION-PLAN.md)
 
 ## YouTube publishing package
 
