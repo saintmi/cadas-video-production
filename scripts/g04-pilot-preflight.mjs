@@ -3,8 +3,6 @@ import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
-const chaptersRoot = path.join(root, "production/chapters/mathematics/sd");
-const sharedRoot = path.join(chaptersRoot, "g04-shared");
 const chapterCodes = Array.from({ length: 9 }, (_, i) => `G04-M${String(i + 1).padStart(2, "0")}`);
 const expectedSessions = { "G04-M01": 4, "G04-M02": 8, "G04-M03": 8, "G04-M04": 4, "G04-M05": 8, "G04-M06": 4, "G04-M07": 4, "G04-M08": 4, "G04-M09": 4 };
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
