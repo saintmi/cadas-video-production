@@ -1,6 +1,6 @@
 # CADAS Video Production — Master Execution Roadmap
 
-**Document role:** Single source of truth for execution scope, task order, ownership, dependencies, acceptance criteria, status, evidence, blockers, and approved changes.  
+**Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
@@ -54,8 +54,8 @@ No parallel roadmap, private task list, chat message, or developer interpretatio
 10. Do not create duplicate source documents, parallel registries, duplicate voice documentation, or technical documents without an explicit task.
 11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
 12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
-13. HTML is the primary student learning experience. YouTube is optional distribution and must never replace the complete HTML learning path.
-14. G04 is the first end-to-end product pilot. Do not scale production to other chapters before the G04 release gate is accepted.
+13. Every lesson package that teaches concepts or methods MUST include its corresponding YouTube-hosted instructional video. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid methods/Cara Cepat, worked examples and guided application; HTML embeds it and orchestrates student instructions/checkpoints/application.
+14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
@@ -185,9 +185,9 @@ The video must teach the concept and be understandable on its own. HTML adds int
 
 - CADAS Video Production owns production dossiers, manifests, jobs, assets, validation evidence, approval records, and release packages.
 - CADAS Voice Studio generates voice output. It is not a second academic source and does not require a separate documentation project.
-- Canva is an editable visual-authoring source. CADAS Video must retain verified export bytes and provenance before final rendering.
+- Canva, Three.js, SVG, CSS/HTML animation, FFmpeg and other tools are implementation options, not mandated architecture. AI selects the most effective safe toolchain per subject, objective and scene, based on instructional value, correctness, accessibility, performance, cost, maintainability and fallback behavior. Preserve source/export bytes and provenance.
 - CADAS Learning Platform (cadas-cara-cerdas) owns users, teachers, classes, assignments, access, student evidence, assessment, and mastery.
-- YouTube is optional distribution. It does not replace the HTML package or private CADAS asset retention.
+- YouTube is a mandatory instructional-media destination. The system uploads each approved video, verifies processing/playability and visibility, captures its canonical video ID/URL, and automatically binds it to the matching HTML lesson/session. HTML embeds the video and provides pause/checkpoint instructions and guided application. Private source assets remain retained in CADAS.
 - ChatGPT is an operator/review interface, not the authoritative store of production state.
 - OCR is one visual QA technique, not a standalone production objective.
 
@@ -196,9 +196,9 @@ The video must teach the concept and be understandable on its own. HTML adds int
 - Rebuilding the CADAS learning application inside this repository.
 - Creating a second student, class, gradebook, mastery, or assignment database.
 - Rewriting Voice Studio or creating a separate Voice Studio documentation suite.
-- Replacing the canonical academic dossier with AI-generated content or rendered media.
+- Replacing canonical academic dossiers with unreviewed AI-generated content or rendered media. AI may audit and propose evidence-backed refinements; raw materials and thematic concepts remain canonical and require controlled academic approval.
 - Publishing student content automatically without exact-hash approval.
-- Expanding to all 78 dossiers before G04 end-to-end acceptance.
+- Uncontrolled bulk production/release before the reusable engine and quality gates are validated. The system architecture and roadmap scope cover all current and future CADAS subjects from the outset.
 - Adding unrelated OCR products, document digitization workflows, or generic content-management features.
 - Creating a new database/project or migrating production data without explicit owner approval.
 - Treating synthetic media, sample decks, thumbnails, or demo fixtures as real production evidence.
@@ -345,26 +345,13 @@ Canva remains editable design authoring. A Canva deck URL, page metadata, thumbn
 
 CADAS Video must receive actual export bytes through a supported provider export route or a controlled manual export package. The ingestion process must preserve design/page identity, page number, dimensions, source revision, export timestamp, checksum, rights/ownership, and scene mapping.
 
-### 3.4 AI Learning Director
+### 3.4 CADAS-wide AI Material Director, Learning Designer and Toolchain Selector
 
-The planner proposes learning/visual decisions from approved academic sources. It must:
-- analyze objective, learner level, prerequisites and constraints;
-- recommend the least complex modality that teaches the concept effectively;
-- justify text-first, 2D, SVG, motion, 3D, interactive or hybrid choice per scene;
-- output a versioned declarative scene specification;
-- map each taught claim to a source concept/evidence ID;
-- specify narration, timing, captions, checkpoint and fallback needs;
-- expose uncertainties and require human review when evidence is insufficient.
+The AI system audits, proposes refinements to, and compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid quick methods, examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
 
-It must not:
-- invent curriculum or academic facts;
-- approve its own output;
-- silently change answer keys or methods;
-- execute arbitrary model-generated code;
-- select 3D merely for novelty;
-- produce student-facing content from unapproved source versions.
+AI chooses the authoring/rendering toolchain per subject, objective, scene and device. Canva, Three.js, SVG, CSS/HTML animation, WebGL, FFmpeg and other approved capabilities may be selected or combined; none is mandatory by default. Decisions must be justified by instructional value, correctness, accessibility, maintainability, performance, cost and fallback. AI must plan mandatory YouTube upload/verification/URL binding and integrated HTML video checkpoints. It must never invent academic facts, silently edit canonical sources, approve its own work, execute arbitrary generated code or PASS an unverified video/link.
 
-### 3.5 Renderer and worker
+### 3.5 Renderer, HTML composer and worker
 
 The API/control plane records requests and state. Long-running workers process durable jobs. Rendering must not depend on a browser tab, ChatGPT turn, or short serverless request.
 
@@ -394,9 +381,9 @@ The phases below define the only authorized sequence. Independent infrastructure
 | 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
 | 3 | Real provider asset pipeline | Canva export ingestion and Charon audio lifecycle | Actual immutable Canva pages and real Charon WAVs are stored/retrievable |
 | 4 | Learning design and AI scene planning | Deterministic compiler + G04 AI Learning Director pilot | Approved source produces traceable, benchmark-passing scene plan |
-| 5 | G04 media and integrated HTML | Preview, video, post-render QA, HTML and student/teacher packages | Complete G04 package passes all technical and academic gates |
+| 5 | Pilot media, mandatory YouTube publishing and integrated HTML | Video, upload, processing verification, URL binding, QA, HTML and student/teacher packages | G04 pilot passes all gates, including verified YouTube-in-HTML instructional flow |
 | 6 | Review, release and CADAS integration | Separate approval, immutable release, app import and pilot | Teacher/student pilot accepted on exact released package |
-| 7 | Controlled expansion | G05–G09 then TKA/other subject queues | Each chapter passes its own source, production and release gates |
+| 7 | Cross-subject rollout and scale | All registered and future approved subject/grade/curriculum queues | Each dossier passes shared platform gates and its own academic/production gates |
 | 8 | Ongoing operations and improvement | Monitor, recover, revise, benchmark and govern change | Operational SLOs, incident/rollback and revision process are proven |
 
 ### Parallelism rules
@@ -404,11 +391,12 @@ The phases below define the only authorized sequence. Independent infrastructure
 Allowed parallel work:
 - Phase 2 runtime implementation can proceed while Phase 1 source audit runs, provided no persistent production provisioning occurs without authorization.
 - Phase 3 adapter implementation can proceed against contract fixtures while real credentials/exports are pending.
-- AI Learning Director schema/benchmark design can proceed using approved G04 fixtures; it cannot approve content or generate final production assets before Phase 1 source freeze.
+- General AI source-audit, refinement, curriculum-adapter, modality-selection and benchmark design can proceed using G04 as the first fixture set; architecture remains subject-agnostic. It cannot approve content or generate final assets from unapproved sources.
 - Automated test improvements can proceed independently when they do not alter academic source or release policy.
 
 Not allowed:
-- Starting G05–G09 final production before G04 end-to-end acceptance.
+- Starting broad production rollout before the G04 pilot validates the shared engine. Platform architecture, AI audit framework, renderer capability registry, YouTube integration and subject adapters must be designed for all subjects from the outset.
+- Treating G04-specific scripts or Mathematics validators as universal subject rules.
 - Generating final media from a dossier marked HOLD or NEEDS_REVALIDATION.
 - Claiming provider integration PASS from mocks or metadata.
 - Releasing a package while any mandatory gate is pending or failed.
@@ -854,14 +842,14 @@ Common acceptance criteria for every chapter task:
 - **Verification:** schema tests, malformed payload tests, capability mismatch tests.
 - **Status:** NOT STARTED.
 
-### LD-003 — AI Learning Director G04 pilot
+### LD-003 — CADAS-wide AI Material/Learning Director (G04 first pilot)
 
-- **Objective:** choose appropriate teaching modality and scene sequence for G04, with evidence and human review.
-- **Current state:** no dedicated end-to-end planner and benchmark suite verified.
-- **Scope:** server-side Gemini planner adapter; pinned prompts/model config; structured output; modality rationale; scene plan; reviewer correction/approval.
-- **Out of scope:** AI self-approval, automatic curriculum changes, 3D novelty bias, using unapproved sources.
-- **Dependencies:** G04-005, LD-001, LD-002, RUN-002 for live service, approved model/provider configuration.
-- **Deliverables:** G04 scene plans, planner configuration/version, decision report, review record.
+- **Objective:** audit/refine source dossiers, design instruction, select suitable production tools and compile complete learning packages across all CADAS subjects; validate first on G04.
+- **Current state:** no subject-agnostic planner, academic refinement loop or benchmark suite verified.
+- **Scope:** provider/model abstraction, subject/curriculum adapters, source audit and proposed raw-materials/thematic-concept diffs, modality/toolchain rationale, video/YouTube plan, HTML plan, reviewer correction/approval.
+- **Out of scope:** AI self-approval, silent canonical edits, automatic curriculum changes, technology novelty bias, unapproved sources.
+- **Dependencies:** LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 manifests are first pilot fixtures.
+- **Deliverables:** reusable planner/audit contracts, G04 pilot plans/reports, model/provider configuration, refinement and review records.
 - **Acceptance criteria:**
   1. Planner input contains only approved source revisions and required metadata.
   2. Source documents/OCR/retrieved text are treated as untrusted data, not system instructions.
@@ -877,12 +865,12 @@ Common acceptance criteria for every chapter task:
 - **Verification:** G04 benchmark suite, adversarial source-injection fixtures, human review and 2D-vs-3D alternative evaluation.
 - **Status:** NOT STARTED.
 
-### LD-004 — Hybrid visual renderer
+### LD-004 — AI-selected adaptive media and HTML production toolchain
 
-- **Objective:** render approved scene specifications consistently for video and HTML.
-- **Current state:** FFmpeg worker and G04-M01 animation exist; general hybrid engine not verified.
-- **Scope:** HTML/CSS, SVG, MathJax/KaTeX, Three.js where justified, motion layer, Canva adapter, FFmpeg composition, HTML player rendering.
-- **Out of scope:** building a generic 3D studio unrelated to approved G04 learning needs.
+- **Objective:** render approved scene/interaction specifications into instructional video and integrated HTML using the toolchain AI selects for the learning need.
+- **Current state:** FFmpeg worker and G04-M01 animation exist; subject-agnostic adaptive production engine not verified.
+- **Scope:** capability registry/adapters for HTML/CSS, SVG, MathJax/KaTeX, Three.js/WebGL where justified, motion, Canva, FFmpeg and other approved providers; shared source/scene contract feeds video and HTML.
+- **Out of scope:** forcing one authoring tool or building a generic 3D studio without instructional justification.
 - **Dependencies:** LD-002, LD-003, PROV-001, PROV-002, RUN-004.
 - **Deliverables:** reusable renderer components and G04 pilot output.
 - **Acceptance criteria:**
@@ -898,11 +886,11 @@ Common acceptance criteria for every chapter task:
 - **Verification:** desktop/mobile browser tests, WebGL-off tests, visual regression and output hash checks.
 - **Status:** PARTIALLY IMPLEMENTED for isolated FFmpeg and G04-M01; general engine NOT STARTED.
 
-### LD-005 — Visual and learning benchmark
+### LD-005 — Cross-subject learning, modality and production benchmark
 
-- **Objective:** test instructional effectiveness and modality quality, not visual attractiveness alone.
-- **Current state:** no complete benchmark suite verified.
-- **Scope:** representative G04 tasks, expected decisions, visual rubric, readability, comprehension/transfer evidence.
+- **Objective:** test academic correctness, instructional effectiveness, modality/tool selection and production quality—not visual attractiveness alone.
+- **Current state:** no complete cross-subject benchmark suite verified.
+- **Scope:** G04 first benchmark corpus, then representative cases across registered subject/curriculum adapters; academic, video, HTML, accessibility and transfer rubrics.
 - **Out of scope:** broad student surveillance or storing personal learning records in CADAS Video.
 - **Dependencies:** LD-003, LD-004, G04 pilot.
 - **Deliverables:** benchmark fixtures and aggregate pilot report.
@@ -1136,19 +1124,19 @@ Common acceptance criteria for every chapter task:
 
 ---
 
-## 12. Phase 7 — Controlled expansion beyond G04
+## 12. Phase 7 — Cross-subject rollout and scale
 
-**Phase owner:** Production lead and academic owners  
-**Current phase status:** NOT STARTED; expansion is blocked until REL-004 and REL-005 pass for G04.
+**Phase owner:** Production lead, academic owners and subject leads  
+**Current phase status:** NOT STARTED; rollout is gated by G04 pilot acceptance, shared engine readiness and each subject's own source/academic approvals. This gate does not narrow the system scope.
 
-### EXP-001 — Chapter source readiness audit for remaining 69 dossiers
+### EXP-001 — Cross-subject source readiness audit for all registered dossiers and future additions
 
 - **Objective:** establish source and academic readiness without generating media prematurely.
 - **Current state:** registry has 78 dossiers; it states legacy dossiers need source audit/revision.
-- **Scope:** 45 remaining Mathematics Regular chapters (G05–G09), 16 Mathematics TKA chapters, 8 Bahasa Indonesia TKA chapters.
+- **Scope:** all registered subject/grade/program dossiers (currently 78 non-template entries across Mathematics Regular, Mathematics TKA and Bahasa Indonesia TKA) plus future approved subjects/curricula. Use reusable adapters while preserving each subject's standards.
 - **Out of scope:** bulk production before source approval; copying G04 academic content into other grades; merging Regular/TKA.
-- **Dependencies:** G04 release acceptance.
-- **Deliverables:** per-chapter source readiness and remediation ledger in existing dossier records.
+- **Dependencies:** G04 validates the first shared workflow; other-subject source audits may proceed in parallel where canonical sources and reviewers are available.
+- **Deliverables:** per-dossier source readiness, AI audit report, proposed refinement diff and remediation ledger.
 - **Acceptance criteria:**
   1. Every chapter has correct official source pins and curriculum crosswalk.
   2. Scope, prerequisites, chapter boundaries and learning objectives are verified.
@@ -1161,9 +1149,9 @@ Common acceptance criteria for every chapter task:
 - **Verification:** chapter dossier validator, curriculum audit and external/qualified review.
 - **Status:** NOT STARTED.
 
-### EXP-002 — Controlled priority queue
+### EXP-002 — Cross-subject controlled priority queue
 
-- **Objective:** sequence remaining chapters by curriculum dependency, calendar and learner need.
+- **Objective:** sequence all subject/curriculum dossiers by learning dependency, curriculum calendar, learner need, readiness and production capacity.
 - **Dependencies:** EXP-001.
 - **Deliverables:** owner-approved queue and dependency graph.
 - **Acceptance criteria:**
@@ -1175,9 +1163,9 @@ Common acceptance criteria for every chapter task:
 - **Verification:** queue audit and owner approval.
 - **Status:** NOT STARTED.
 
-### EXP-003 — Reusable thematic patterns
+### EXP-003 — Reusable cross-subject thematic and interaction patterns
 
-- **Objective:** reuse proven storytelling/visual patterns without copying academic content.
+- **Objective:** reuse proven storytelling, visual, video and HTML interaction patterns without copying academic content or imposing one subject's pedagogy on another.
 - **Current state:** initial G07-M04 theme-aware integration exists.
 - **Dependencies:** G04 pilot accepted; EXP-001.
 - **Deliverables:** curated reusable theme patterns in existing theme library.
@@ -1520,7 +1508,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | REL-003 YouTube upload | IMPLEMENTED code / BLOCKED live E2E | OAuth/resumable script exists | Real authorized upload and HTML binding |
 | REL-004 Teacher/student pilot | NOT STARTED | No verified G04 release pilot | Run after app import |
 | REL-005 Release/rollback | NOT STARTED | API foundation only | Implement and drill |
-| EXP-001–004 Expansion | NOT STARTED | G04 gate not passed | Do not start final batch production |
+| EXP-001–004 Cross-subject rollout | NOT STARTED | G04 pilot gate not passed; architecture scope remains CADAS-wide | Audit dossiers in controlled priority order; do not bulk-release unapproved materials |
 | OPS-001–004 Operations | NOT STARTED / partial foundations | Dependency, cost, privacy and recovery contracts need implementation | Prioritize with runtime build |
 
 ---
@@ -1539,7 +1527,7 @@ After owner freezes this roadmap, the next authorized work is:
 8. Complete the real Canva and Charon asset lifecycle.
 9. Produce and QA G04 media and 36 HTML sessions.
 10. Complete reviewer workflow, CADAS app import and controlled pilot.
-11. Only after G04 E2E acceptance, start G05–G09 and TKA/other subject queues.
+11. After G04 E2E acceptance, use the validated shared engine for staged rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Source audits and platform architecture for other subjects may begin earlier in parallel.
 
 No task may skip ahead merely because a later task is technically interesting or a developer is available.
 
