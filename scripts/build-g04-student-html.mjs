@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { renderG04M01AnimatedExperience } from "./g04-m01-animated-experience.mjs";
 
 const root = path.resolve("production/chapters/mathematics/sd");
 const chapterCodes = Array.from({ length: 9 }, (_, index) => `G04-M${String(index + 1).padStart(2, "0")}`);
@@ -56,6 +57,7 @@ for (const code of chapterCodes) {
   const bannerText = releaseApproved
     ? "RELEASE APPROVAL RECORDED — FINAL MEDIA ASSET QA STILL REQUIRED"
     : "DRAFT PREVIEW — NOT FOR STUDENT RELEASE";
+  const animatedExperience = code === "G04-M01" ? renderG04M01AnimatedExperience() : "";
   const sessionCards = onlineRows.map((row) => {
     const [sessionId, type, objective, videoPlan, htmlTask, , evidence] = row;
     const delivery = deliveryBySession.get(sessionId);
@@ -120,6 +122,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 <div class="hold">${escapeHtml(bannerText)}</div>
 <h1>${escapeHtml(studentTitle)}</h1>
 <section class="panel"><h2>Misi pembelajaran</h2><p>${escapeHtml(premise)}</p><p><strong>Yang akan kamu kuasai:</strong> ${escapeHtml(learningPromise)}</p></section>
+${animatedExperience}
 <p class="meta"><strong>Judul akademik:</strong> ${escapeHtml(academicTitle)}</p>
 <p class="meta"><strong>Status metadata:</strong> ${escapeHtml(status)} · <strong>Siklus:</strong> ${metadata.sessionArchitecture?.cycles ?? "PENDING"} · <strong>Sesi online:</strong> ${onlineRows.length} · <strong>Manual:</strong> ${manualRows.length}</p>
 <section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
