@@ -3,7 +3,7 @@
 Dokumentasi teknis CADAS dipusatkan dalam repository ini. Mulai dari [production/README.md](../production/README.md) untuk semua materi, dan gunakan folder ini hanya untuk dokumentasi sistem:
 
 - `architecture/`: arsitektur aplikasi, worker dan data flow.
-- `integration/`: kontrak CADAS app, Learning Player, Voice Studio, API dan format data.
+
 - `operations/`: deployment, secrets, YouTube publishing, quality gates, blocker dan runbooks.
 - `assessment/`: evaluator governance dan benchmark.
 - `legacy-source/`: arsip snapshot sumber lama, bukan standar aktif.
@@ -25,7 +25,7 @@ Empat dokumen sumber lama sudah dipindahkan ke [legacy-source](legacy-source/cad
 - [Assessment and Evaluator Governance](assessment/ASSESSMENT-AND-EVALUATOR-GOVERNANCE.md)
 - [Production and Release Governance](operations/PRODUCTION-AND-RELEASE-GOVERNANCE.md)
 - [Integration index](integration/README.md)
-- [Voice Studio central documentation](integration/voice-studio/README.md)
+
 
 Long-form source blueprints are preserved under [legacy-source](legacy-source/README.md) for traceability; they are not maintained as parallel standards.
 
