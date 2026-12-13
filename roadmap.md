@@ -1,529 +1,1590 @@
-# CADAS End-to-End Learning Material Automation Roadmap
+# CADAS Video Production — Master Execution Roadmap
 
-**Owner:** CADAS production  
-**Repositories:** `saintmi/cadas-video-production` → `saintmi/cadas-voice-studio` → `saintmi/cadas-cara-cerdas`  
-**Status:** Audit-derived execution roadmap; not a declaration of production readiness  
+**Document role:** Single source of truth for execution scope, task order, ownership, dependencies, acceptance criteria, status, evidence, blockers, and approved changes.  
+**Repository:** saintmi/cadas-video-production  
+**Product owner:** CADAS owner  
+**Execution owner:** CADAS production lead  
+**Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
-**Branch policy:** `main` only  
-**Release principle:** no student-facing package is published until its exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
+**Audited main commit:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
+**Latest checked CI:** Run 1027 / 49116809767 — 5/5 jobs PASS  
+**Branch policy:** main only, as currently declared by repository governance  
+**Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
 ---
 
-## 1. Objective
+## 0. How this roadmap governs work
 
-Automate the repeatable production chain from approved curriculum and chapter dossiers to a complete, versioned student learning package in CADAS:
+### 0.1 Authority and boundaries
 
-`Curriculum/source → chapter dossier → academic validation → AI Learning Director → adaptive 2D/3D/hybrid scene plan → Canva/HTML/SVG/Three.js assets + Charon narration → FFmpeg video + interactive HTML → QA → human approval → immutable release → CADAS assignment`
+This roadmap is the **only execution-control document** for this repository. It governs:
+- what work is authorized;
+- why the work exists;
+- what is in scope and out of scope;
+- execution order and dependencies;
+- task owners and expected deliverables;
+- acceptance criteria and required tests;
+- current status, blockers, evidence, and next actions;
+- approved changes to scope, priority, or architecture.
 
-Automation must remove repetitive production work, not academic accountability. AI may draft, compare, classify, and flag; it must not silently approve curriculum, mathematics, answer keys, or final student releases.
+This roadmap does **not** replace canonical academic source documents or technical contracts. Those remain authoritative for their own domains:
+- Academic source and production navigation: **production/README.md**.
+- Curriculum/session allocation: **production/curriculum/mathematics/regular/grade-4-9-session-planning.md** for Mathematics Regular G04–G09 and Mathematics TKA G06/G09.
+- Per-chapter academic source: each chapter's **references.md**, **raw-materials.md**, and **thematic-concept.md**.
+- Production sequence: **production/standards/PRODUCTION-WORKFLOW.md**.
+- Production QA: **production/standards/VIDEO-FACTORY-QA.md**.
+- API/player/runtime contracts: relevant documents under **docs/architecture/** and **docs/integration/**.
+- Release and operations rules: relevant documents under **docs/operations/**.
 
-The target student deliverable is one integrated HTML learning experience containing the approved lesson explanation, embedded video/audio where appropriate, guided and independent practice, checkpoints, feedback, and progress handling. YouTube is a distribution channel and optional embedded media source, not a replacement for the HTML lesson.
+If this roadmap conflicts with an academic source, the academic source controls academic content. If it conflicts with a technical contract, the relevant technical contract controls implementation details. The roadmap must then be updated through change control; developers must not silently choose a third interpretation.
 
-## 2. Audit findings — current baseline
+No parallel roadmap, private task list, chat message, or developer interpretation may override this document. A task can link to supporting detail, but its scope and acceptance criteria must be represented here.
 
-### 2.1 What is already present
+### 0.2 Non-negotiable execution rules
 
-| Area | Verified repository evidence | Interpretation |
+1. Read this roadmap and the task's linked canonical contracts before starting work.
+2. Every work item must have a stable task ID from this document.
+3. Before implementation, verify the current code, data, artifacts, CI, and connected service. Do not recreate existing capabilities.
+4. Work only within the stated scope. Anything else is a proposal, not authorized work.
+5. Do not change product requirements, academic scope, architecture boundaries, priority, or acceptance criteria without an approved change record.
+6. Do not mark a task PASS because code exists, a build succeeds, a mock works, or CI is green. PASS requires every criterion and its evidence.
+7. Distinguish repository implementation, automated test evidence, real-provider evidence, production deployment evidence, academic approval, and release approval.
+8. A failed gate blocks dependent work. Independent tasks may continue only if they do not rely on the failed result.
+9. Do not silently bypass a blocker with a mock, local file, temporary URL, manual file surgery, or alternative provider.
+10. Do not create duplicate source documents, parallel registries, duplicate voice documentation, or technical documents without an explicit task.
+11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
+12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
+13. HTML is the primary student learning experience. YouTube is optional distribution and must never replace the complete HTML learning path.
+14. G04 is the first end-to-end product pilot. Do not scale production to other chapters before the G04 release gate is accepted.
+15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
+16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
+17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
+18. At task completion, update this roadmap in the same change set with status, evidence, findings, and next task.
+19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
+20. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
+
+### 0.3 Status vocabulary
+
+Statuses are mutually exclusive. Use exactly these values:
+
+| Status | Meaning | May dependent task proceed? |
 |---|---|---|
-| Canonical academic source structure | Chapter dossiers use `references.md`, `raw-materials.md`, `thematic-concept.md`, plus machine metadata | Correct source-of-truth structure exists; dossier presence does not mean every chapter is approved. |
-| Mathematics session planning | Canonical Grades 4–9 Regular and Grades 6/9 TKA session plan | Production counts must be derived from the plan; Regular and TKA remain separate. |
-| Production workflow and QA policy | Consolidated workflow and Video Factory QA standard | Required gates are defined more completely than current live integrations. |
-| G04 content audit | G04-M01–M09 internal content audit recorded PASS for 9 chapters / 48 sessions | External audit, source-owner verification and final release approval remain required. |
-| G04 student HTML draft | CI #462 artifact recorded as 9 draft HTML files, 3 open-response checkpoints each | Draft generation is evidenced; video embed, LMS delivery and production release are not. |
-| Control-plane foundation | OIDC API, role-scoped routes, signed RLS context, manifest versions, approvals, release records, outbox and durable queue SQL | Application/API foundation exists; it is not yet a live production service. |
-| Renderer | Isolated FFmpeg worker, MP4 probe/decode and artifact audit | Synthetic render/audit CI passes; worker is not connected to production queue/storage. |
-| HTML player | Standalone player builder and Chromium smoke | Checkpoint pause, local progress, reset and parent messaging are covered; LMS persistence and release integration are not. |
-| Theme generation | Initial G07-M04 creative brief/storyboard and theme-aware package generation | Initial integration only; not a full Grades 4–9/TKA theme catalog or student-outcome proof. |
-| YouTube upload package | Offline metadata/thumbnail package generator | Draft package only; authenticated upload/scheduling is not implemented. |
+| NOT STARTED | No implementation work has begun. | No, unless dependency is explicitly optional. |
+| IN PROGRESS | Authorized work is actively being implemented. | Only independent tasks. |
+| BLOCKED | Work cannot proceed because a named dependency, decision, credential, or external action is missing. | No. |
+| IMPLEMENTED | Code/content/artifact exists, but acceptance evidence is incomplete. | No. |
+| TESTING | Required automated/manual/real-service checks are running. | No. |
+| FAILED | One or more acceptance criteria failed. A fix and retest are required. | No. |
+| PASS | All acceptance criteria for this task are met and evidence is recorded. | Yes, subject to approval gates. |
+| APPROVED | Required human/owner authority accepted the exact version/hash. | Yes, within the approved scope. |
+| RELEASED | Approved immutable package is available through the authorized student delivery path. | Yes, as a released product version. |
+| SUPERSEDED | Replaced by a later approved version; retained for history. | No new work against this version. |
 
-### 2.2 Critical blockers from the current blocker register
+Additional evidence labels may be used in task notes but are not task statuses:
+- CODE_PRESENT
+- CI_VERIFIED
+- REAL_PROVIDER_VERIFIED
+- DEPLOYMENT_VERIFIED
+- ACADEMIC_APPROVED
+- PRODUCTION_APPROVED
+- OWNER_ACCEPTED
 
-| Priority | Blocker | Required closure evidence |
+A task is PASS only if all required evidence labels for its acceptance criteria are present. IMPLEMENTED is never equivalent to PASS. PASS is never equivalent to APPROVED or RELEASED.
+
+### 0.4 Task specification contract
+
+Every task in this roadmap must specify:
+- **ID:** stable, unique identifier;
+- **Objective:** measurable result;
+- **Current state:** verified state at the audit snapshot;
+- **Scope:** work explicitly authorized;
+- **Out of scope:** work that must not be added;
+- **Dependencies:** task IDs that must PASS/APPROVED first;
+- **Owner role:** responsible role, not an assumed individual;
+- **Deliverables:** exact code, data, documents, or artifacts;
+- **Acceptance criteria:** objective conditions for PASS;
+- **Verification:** exact automated/manual/real-service method;
+- **Evidence:** commit, CI, artifact, report, or approval record;
+- **Failure behavior:** what happens when a check fails;
+- **Next task:** task unlocked by completion.
+
+No task may be assigned only a vague title such as "finish AI", "complete G04", or "productionize pipeline".
+
+### 0.5 Work reporting and roadmap update format
+
+Every developer/agent must report in this format:
+
+~~~text
+Task ID:
+Status before:
+Status after:
+Scope completed:
+Changed paths:
+Existing implementation reused:
+Acceptance criteria:
+Test commands:
+Test results:
+CI run and commit:
+Real-service evidence:
+Artifact/evidence links:
+Blockers or exceptions:
+Roadmap lines/status updated:
+Next authorized task:
+Out-of-scope work not performed:
+~~~
+
+If a task fails, record the exact failed criterion, reproducible command/steps, failure output and affected artifact, severity, suspected cause (clearly labeled as hypothesis until verified), corrective task ID, and invalidated dependent artifacts.
+
+### 0.6 Change control and freeze policy
+
+The roadmap is frozen only after the owner accepts the refinement baseline and the freeze checklist in Section 20 passes.
+
+After freeze:
+- routine progress updates are allowed and required; they do not change scope;
+- status, commit SHA, CI evidence, artifact references, blocker details, and completed work may be updated;
+- scope, objective, acceptance criteria, dependency, priority, release policy, architecture boundary, or phase order may not be changed without a change request;
+- each change request must include ID, reason, evidence, affected tasks, scope impact, schedule/cost/risk impact, migration impact, regression tests, rollback plan, proposer, approver, and decision date;
+- rejected proposals remain recorded as rejected; they do not silently disappear;
+- the owner approves product/scope/academic/release changes; the technical lead may approve implementation detail changes only when they do not alter product behavior, academic meaning, security, privacy, or acceptance criteria;
+- no developer may approve their own scope expansion.
+
+"100% fixed" means the known scope is fully specified, dependencies are explicit, acceptance criteria are testable, current implementation is reconciled, and unresolved decisions are visible. It does not mean future evidence or owner-approved changes can never require an update.
+
+---
+
+## 1. Product objective and non-negotiable outcomes
+
+### 1.1 Product objective
+
+Build a repeatable, auditable production system that turns approved CADAS curriculum and chapter dossiers into complete, versioned learning packages:
+
+**Approved curriculum/source → chapter dossier → academic validation → learning design → scene plan → visual assets + narration → video + integrated student HTML → QA/backtest → separate human approvals → immutable release → CADAS assignment**
+
+Automation removes repetitive production effort; it does not remove academic responsibility or human release control.
+
+### 1.2 Primary student deliverable
+
+The primary deliverable is one integrated HTML learning experience. It must contain, as applicable to the approved session design:
+- student-facing lesson explanation;
+- embedded video or equivalent approved explanation;
+- audio and captions/transcript where appropriate;
+- worked examples and visual demonstrations;
+- guided practice;
+- independent practice;
+- transfer/application tasks;
+- checkpoints with student-safe prompts;
+- hints and explanatory feedback;
+- progress handling and completion state;
+- accessible interaction and graceful fallback.
+
+One online session normally maps to one integrated HTML package. The exact number of packages is derived from the canonical session-planning document, never guessed from a template or generator.
+
+The video must teach the concept and be understandable on its own. HTML adds interaction, practice, response capture, feedback, and progress; it must not contradict the video.
+
+### 1.3 Distribution and system boundaries
+
+- CADAS Video Production owns production dossiers, manifests, jobs, assets, validation evidence, approval records, and release packages.
+- CADAS Voice Studio generates voice output. It is not a second academic source and does not require a separate documentation project.
+- Canva is an editable visual-authoring source. CADAS Video must retain verified export bytes and provenance before final rendering.
+- CADAS Learning Platform (cadas-cara-cerdas) owns users, teachers, classes, assignments, access, student evidence, assessment, and mastery.
+- YouTube is optional distribution. It does not replace the HTML package or private CADAS asset retention.
+- ChatGPT is an operator/review interface, not the authoritative store of production state.
+- OCR is one visual QA technique, not a standalone production objective.
+
+### 1.4 Out of scope unless approved by change control
+
+- Rebuilding the CADAS learning application inside this repository.
+- Creating a second student, class, gradebook, mastery, or assignment database.
+- Rewriting Voice Studio or creating a separate Voice Studio documentation suite.
+- Replacing the canonical academic dossier with AI-generated content or rendered media.
+- Publishing student content automatically without exact-hash approval.
+- Expanding to all 78 dossiers before G04 end-to-end acceptance.
+- Adding unrelated OCR products, document digitization workflows, or generic content-management features.
+- Creating a new database/project or migrating production data without explicit owner approval.
+- Treating synthetic media, sample decks, thumbnails, or demo fixtures as real production evidence.
+
+---
+
+## 2. Verified repository baseline
+
+### 2.1 Audit identity
+
+| Item | Verified value |
+|---|---|
+| Repository | saintmi/cadas-video-production |
+| Default branch | main |
+| Audited commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
+| Roadmap before refinement | 530 lines; blob b0b37c7f801f2331dac9f3f4caf62ddf9555f71f |
+| Latest checked CI | Run 1027, ID 49116809767 |
+| Latest checked CI result | 5/5 jobs PASS |
+| Latest checked CI commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
+| Workflow | .github/workflows/ci.yml |
+| Branch policy recorded in roadmap | main only |
+
+Latest CI jobs:
+1. verify — PASS;
+2. api-container-smoke — PASS;
+3. database-migration-smoke — PASS;
+4. renderer-container-smoke — PASS;
+5. player-browser-smoke — PASS.
+
+CI evidence: https://github.com/saintmi/cadas-video-production/actions/runs/49116809767
+
+CI proves the checks executed in that workflow on that commit. It does not prove persistent production provisioning, real Canva export, real Charon asset lifecycle, production worker operation, CADAS LMS integration, academic external review, or student release.
+
+### 2.2 Current implementation inventory
+
+| Area | Existing implementation | Verified boundary | Roadmap disposition |
+|---|---|---|---|
+| Chapter dossiers | production/chapters/ with references, raw materials, thematic concepts, chapter metadata | 78 registered chapters plus one _template; registry says legacy dossiers still need source audit/revision | Reuse; audit by chapter. Do not recreate dossiers. |
+| Session planning | Canonical Mathematics Regular G04–G09 and TKA G06/G09 plan | 48 G04 sessions: 36 online + 12 manual; overall planning document is a working baseline pending owner/academic approval | Reuse; reconcile all counts and approvals. |
+| G04 internal audit | G04-INTEGRATED-AUDIT.md and deterministic scripts | Internal content audit PASS for M01–M09; external review and final production hold remain | Preserve; close explicit holds. |
+| G04 HTML builder | scripts/build-g04-student-html.mjs | Builds draft HTML for nine G04 chapters from raw/theme and student delivery map; CI artifact is not an immutable production release | Reuse and extend only where acceptance gaps exist. |
+| G04 M01 animated experience | scripts/g04-m01-animated-experience.mjs | One chapter-specific animated experience path exists; it does not prove all G04 chapters have equivalent approved video/HTML | Reuse as pilot evidence; do not generalize without tests. |
+| Academic backtests | G04 session, arithmetic, M09 integration, delivery-map, video-plan and HTML-preview scripts | Covered by verify job in CI #1027 | Reuse and add tests only for identified gaps. |
+| Student player | src/player/, build script, Chromium smoke | Checkpoint pause/response, local progress, active learner reset, parent messaging are tested; LMS server persistence is not connected | Reuse; integrate only after package contract. |
+| Control-plane API | src/server/, auth, role-scoped routes, manifest, validation, approvals, release endpoints | OIDC/JWKS verification, signed actor context, project scope, RLS tests, transactional outbox enqueue exist in code/tests | Reuse; not a live production service. |
+| Database | db/migrations/0001–0007 | Disposable PostgreSQL migration/replay/RLS checks pass in CI; no persistent CADAS Video DB is provisioned by repository implementation | Do not repeat migrations; provision only after authorization. |
+| Renderer | worker/render.ts, worker/audit.ts, Dockerfile and smoke | Isolated FFmpeg worker builds and synthetic render/audit run in CI; no durable queue consumer or production storage integration | Reuse; connect to real queue/storage. |
+| Canva adapter | src/integrations/canva.ts | Normalizes design/page metadata and temporary thumbnails; evidence level explicitly metadata_and_thumbnails | Do not call export integration complete. Implement/agree immutable export ingestion. |
+| Voice integration | src/integrations/cadas-audio.ts, scripts/generate-narration.mjs | Authenticated TTS call, Gemini provider check, WAV validation, checksum comparison, FFprobe duration, local asset manifest/output | Reuse; real production E2E, durable storage/retrieval and queue integration remain unverified. |
+| YouTube package | scripts/youtube-package.mjs and metadata helpers | Local metadata/thumbnail package generation | Reuse. |
+| YouTube upload | scripts/youtube-publish.mjs | OAuth refresh, channel identity check, MP4 validation, resumable upload/publication record code exists | Do not claim upload code absent. Real channel upload, processing verification, durable record, retry/recovery and HTML binding E2E remain to be evidenced. |
+| Theme generation | src/creative/ and theme library | Initial G07-M04 theme-aware brief/storyboard integration; not a full 78-chapter theme catalog | Reuse patterns; no broad catalog project before G04 pilot. |
+| AI Learning Director | No dedicated end-to-end planner/scene compiler and benchmark suite verified in current src inventory | Requirements are specified in this roadmap but implementation and benchmark evidence are not established | New scoped work, starting with G04 pilot only. |
+| Asset storage | No production private immutable object-storage adapter/service verified | Local files and manifests are not durable production storage | P0 runtime dependency. |
+| Worker/outbox consumer | Database queue/outbox functions exist; no connected long-running publisher/consumer verified | CI validates disposable DB and worker container build/synthetic render only | P0 runtime dependency. |
+| Reviewer UI | API approval routes exist | No complete live reviewer workflow verified | Build only after real evidence and release contracts are ready. |
+| CADAS app integration | Package contract described in docs | No verified release/import/assignment/progress E2E | P1 after G04 package and control plane. |
+
+### 2.3 Repository inventory and count rules
+
+The current tree contains:
+- 79 chapter.json files;
+- 1 of those is production/chapters/_template/chapter.json;
+- 78 actual chapter dossiers;
+- 54 Mathematics Regular dossiers;
+- 16 Mathematics TKA dossiers;
+- 8 Bahasa Indonesia TKA dossiers.
+
+The authoritative list of 78 codes is production/chapters/CHAPTER-REGISTRY.md. Never count _template as a chapter. Never infer readiness from directory presence.
+
+### 2.4 G04 current academic and production status
+
+Verified G04 facts:
+- Scope: Mathematics Regular Grade 4 SD, Fase B.
+- Chapters: G04-M01 through G04-M09.
+- Internal content audit: PASS on 2026-12-12.
+- Session allocation: 48 total = 36 online (O1/O2/O3) + 12 manual clinics.
+- Teacher clinic standard: 60 minutes; teacher technique/explanation maximum 15 minutes.
+- Arithmetic regression suite: 64 deterministic fixtures across relevant G04 domains.
+- G04 M09 integration: eight integrated questions have domain-link and choice-structure checks.
+- CI #1027 passes all five repository jobs.
+- G04 owner record dated 2026-12-12 authorizes draft production, not public release or YouTube publication.
+- G04 integrated audit explicitly says external academic review is required and final production is on hold.
+- Source owner verification for official source pages/claims remains outstanding as documented in operations handoff.
+- G04 chapter production-package documents currently carry HOLD / superseded-by-source-and-session-map-revision warnings. They must be rebuilt from current canonical sources after approval; do not use stale packages as production input.
+- CI-generated HTML artifacts are draft evidence, not a release. Do not claim integrated final video HTML until real approved media is embedded and tested.
+
+Known G04 academic holds that must remain visible:
+- M03 scope remains bounded to numbers up to 100 pending resolution of the Fase B wording discrepancy.
+- M02 compensation and M04 factor-pair scanning are candidate strategies, not approved Cara Cepat methods.
+- M07 Q07 formal cube-property inference from six square faces remains HOLD and must not be published/scored.
+- M06 real-object estimation tolerance requires teacher-defined tolerance based on the actual object/tool.
+- M09 rubric remains a proposal pending assessment-policy approval.
+- Workload values are estimates; learner timing/pilot has not passed.
+
+### 2.5 Baseline discrepancies corrected by this refinement
+
+1. The old roadmap cited CI run 1023 as latest. The verified latest checked run is 1027, 5/5 PASS.
+2. The old roadmap said authenticated YouTube upload/scheduling was not implemented. scripts/youtube-publish.mjs now contains OAuth/resumable upload code. The missing proof is real end-to-end execution and production integration, not absence of the script.
+3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
+4. Canva metadata/page thumbnails are implemented; immutable page export bytes and per-page content evidence are not.
+5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
+6. production/README.md and canonical standards remain the academic/technical authority; this roadmap is the execution authority. Do not create a competing document hierarchy.
+
+---
+
+## 3. Product architecture and data ownership
+
+### 3.1 CADAS Video Production
+
+Owns:
+- chapter production records and source pins;
+- learning-design and scene-plan versions;
+- asset metadata and provenance;
+- provider adapter records;
+- manifests and dependency graph;
+- validation/backtest results;
+- durable job state and worker attempts;
+- preview and final media artifacts;
+- academic/production approvals;
+- immutable release packages and audit history.
+
+It does not own students, classes, assignments, gradebook, mastery, or canonical academic truth separate from the dossiers.
+
+### 3.2 CADAS Voice Studio
+
+Purpose: generate the required voice output. The pilot voice is Gemini Charon unless the owner approves a change.
+
+Required CADAS Video responsibilities:
+- send the exact approved narration script revision;
+- authenticate server-to-server;
+- verify provider/model/voice metadata;
+- verify returned WAV bytes and checksum;
+- measure actual WAV duration from bytes/FFprobe;
+- retain the actual audio asset and manifest in CADAS-controlled durable storage;
+- listen and complete pronunciation/pacing/completeness QA;
+- support segment-level regeneration without losing provenance.
+
+No separate Voice Studio documentation workstream is authorized.
+
+### 3.3 Canva
+
+Canva remains editable design authoring. A Canva deck URL, page metadata, thumbnail, or temporary signed thumbnail URL is not a final render asset.
+
+CADAS Video must receive actual export bytes through a supported provider export route or a controlled manual export package. The ingestion process must preserve design/page identity, page number, dimensions, source revision, export timestamp, checksum, rights/ownership, and scene mapping.
+
+### 3.4 AI Learning Director
+
+The planner proposes learning/visual decisions from approved academic sources. It must:
+- analyze objective, learner level, prerequisites and constraints;
+- recommend the least complex modality that teaches the concept effectively;
+- justify text-first, 2D, SVG, motion, 3D, interactive or hybrid choice per scene;
+- output a versioned declarative scene specification;
+- map each taught claim to a source concept/evidence ID;
+- specify narration, timing, captions, checkpoint and fallback needs;
+- expose uncertainties and require human review when evidence is insufficient.
+
+It must not:
+- invent curriculum or academic facts;
+- approve its own output;
+- silently change answer keys or methods;
+- execute arbitrary model-generated code;
+- select 3D merely for novelty;
+- produce student-facing content from unapproved source versions.
+
+### 3.5 Renderer and worker
+
+The API/control plane records requests and state. Long-running workers process durable jobs. Rendering must not depend on a browser tab, ChatGPT turn, or short serverless request.
+
+Renderer inputs must be declarative and validated. The worker uses allowlisted primitives and safe paths; arbitrary generated JavaScript is prohibited.
+
+### 3.6 CADAS Learning Platform
+
+The learning platform remains the system of record for:
+- teacher/student identities and roles;
+- classes and assignments;
+- access control;
+- student response/progress/submission;
+- assessment and mastery.
+
+CADAS Video sends immutable released package metadata and assets. The app pins assignments to a package version and records student evidence in its own system.
+
+---
+
+## 4. Global execution sequence and dependency gates
+
+The phases below define the only authorized sequence. Independent infrastructure work may run in parallel where dependencies permit. A later phase cannot be declared complete by completing only its code tasks.
+
+| Phase | Name | Purpose | Gate to exit |
+|---|---|---|---|
+| 0 | Governance and source baseline | Freeze execution rules, reconcile inventory, pin source authority | Owner accepts roadmap; source inventory/count and status are reproducible |
+| 1 | G04 academic closure and source freeze | Resolve G04 holds, verify source claims, external audit, renew approval | All nine G04 dossiers have approved exact hashes and session plan |
+| 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
+| 3 | Real provider asset pipeline | Canva export ingestion and Charon audio lifecycle | Actual immutable Canva pages and real Charon WAVs are stored/retrievable |
+| 4 | Learning design and AI scene planning | Deterministic compiler + G04 AI Learning Director pilot | Approved source produces traceable, benchmark-passing scene plan |
+| 5 | G04 media and integrated HTML | Preview, video, post-render QA, HTML and student/teacher packages | Complete G04 package passes all technical and academic gates |
+| 6 | Review, release and CADAS integration | Separate approval, immutable release, app import and pilot | Teacher/student pilot accepted on exact released package |
+| 7 | Controlled expansion | G05–G09 then TKA/other subject queues | Each chapter passes its own source, production and release gates |
+| 8 | Ongoing operations and improvement | Monitor, recover, revise, benchmark and govern change | Operational SLOs, incident/rollback and revision process are proven |
+
+### Parallelism rules
+
+Allowed parallel work:
+- Phase 2 runtime implementation can proceed while Phase 1 source audit runs, provided no persistent production provisioning occurs without authorization.
+- Phase 3 adapter implementation can proceed against contract fixtures while real credentials/exports are pending.
+- AI Learning Director schema/benchmark design can proceed using approved G04 fixtures; it cannot approve content or generate final production assets before Phase 1 source freeze.
+- Automated test improvements can proceed independently when they do not alter academic source or release policy.
+
+Not allowed:
+- Starting G05–G09 final production before G04 end-to-end acceptance.
+- Generating final media from a dossier marked HOLD or NEEDS_REVALIDATION.
+- Claiming provider integration PASS from mocks or metadata.
+- Releasing a package while any mandatory gate is pending or failed.
+- Expanding scope because a parallel developer has spare capacity.
+
+---
+
+## 5. Phase 0 — Governance and source baseline
+
+**Phase owner:** Production lead  
+**Current phase status:** IN PROGRESS — this refinement closes the document portion; owner freeze approval remains required.
+
+### GOV-001 — Establish the master execution contract
+
+- **Objective:** make this roadmap the only execution-control document.
+- **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
+- **Scope:** status vocabulary, task specification, change control, reporting format, authority boundaries, freeze policy.
+- **Out of scope:** rewriting academic standards or technical contracts.
+- **Dependencies:** none.
+- **Deliverables:** this roadmap's Sections 0–4 and Section 20 freeze checklist.
+- **Acceptance criteria:**
+  1. Every phase has a defined goal, owner role, dependencies, deliverables and exit gate.
+  2. Every task has a stable ID, current status, acceptance criteria and verification evidence.
+  3. Statuses distinguish implementation, testing, PASS, approval and release.
+  4. Change control defines who may propose and approve changes.
+  5. Developer reporting format is mandatory.
+  6. No separate roadmap or chat instruction can override the master.
+- **Verification:** owner review of roadmap; task/phase completeness audit.
+- **Evidence:** commit containing refined roadmap and owner acceptance record.
+- **Failure behavior:** roadmap remains REFINEMENT BASELINE; no freeze claim.
+- **Status:** IN PROGRESS.
+
+### GOV-002 — Reconcile repository and implementation baseline
+
+- **Objective:** ensure current implementation claims match the actual repository.
+- **Current state:** audit completed against main commit 8ad334c225d83f4901a491fcd5ab90832aeeb397.
+- **Scope:** code inventory, CI, scripts, worker, database migrations, chapter registry, G04 audit, provider adapters.
+- **Out of scope:** claiming unobserved external service state.
+- **Dependencies:** GOV-001.
+- **Deliverables:** Section 2 baseline and evidence links.
+- **Acceptance criteria:**
+  1. Chapter count excludes _template and reconciles to 78.
+  2. Latest checked CI commit/run is identified.
+  3. Existing Canva, audio, YouTube, player, API, DB, renderer and creative implementations are classified accurately.
+  4. Every unverified real-service capability is labeled unverified.
+  5. Historical status notes are not treated as current truth.
+- **Verification:** compare tree, source files, workflow run and canonical registry.
+- **Evidence:** audited commit and CI run 1027.
+- **Status:** PASS for repository snapshot only; recheck at every roadmap status update.
+
+### GOV-003 — Establish progress update discipline
+
+- **Objective:** make roadmap updates part of every task completion.
+- **Scope:** required task report, evidence fields, blocker updates, changelog.
+- **Dependencies:** GOV-001.
+- **Acceptance criteria:**
+  1. No task closes without updating its status and evidence.
+  2. Failed tests are recorded, not omitted.
+  3. A task update identifies next authorized task.
+  4. Scope changes require change request.
+  5. CI and artifacts reference exact commit SHA.
+- **Verification:** inspect each completed task report and roadmap diff.
+- **Status:** NOT STARTED — operational behavior begins after freeze.
+
+### GOV-004 — Maintain one canonical chapter inventory
+
+- **Objective:** keep the 78 chapter codes and readiness states accurate.
+- **Scope:** use production/chapters/CHAPTER-REGISTRY.md as the inventory; record status per dossier in its existing metadata/README and summarize by program here.
+- **Out of scope:** creating a duplicate registry.
+- **Dependencies:** GOV-002.
+- **Acceptance criteria:**
+  1. 78 actual chapter IDs are counted; _template is excluded.
+  2. 54 Regular Mathematics, 16 Mathematics TKA, and 8 Bahasa Indonesia TKA reconcile.
+  3. Registered, source-audited, academically approved, production-ready and released are separate states.
+  4. No chapter is marked ready solely because its folder exists.
+  5. All 78 dossier statuses can be regenerated/reconciled from canonical records.
+- **Verification:** dossier validator plus registry/tree reconciliation.
+- **Status:** IMPLEMENTED as registry; per-chapter readiness audit remains NOT STARTED except G04 internal audit.
+
+---
+
+## 6. Phase 1 — G04 academic closure and source freeze
+
+**Phase owner:** Academic owner/reviewer  
+**Current phase status:** BLOCKED for final production by external review and source verification. Internal audit is PASS, not release approval.
+
+### G04-001 — Reconfirm canonical curriculum and session plan
+
+- **Objective:** freeze the exact G04 academic/session baseline.
+- **Current state:** 48-session plan exists; canonical session planning remains a working baseline with approval pending.
+- **Scope:** verify Grade 4/Fase B mapping, G04 chapter allocation, 12 cycles, 36 online sessions, 12 manual clinics, calendar assumptions, prerequisites and O1 requirements.
+- **Out of scope:** changing allocations for convenience or generating HTML before reconciliation.
+- **Dependencies:** GOV-002.
+- **Deliverables:** owner-approved session-planning revision and recorded source pin.
+- **Acceptance criteria:**
+  1. Nine chapter IDs match G04-M01–M09.
+  2. Session count is exactly 48: 36 online plus 12 manual.
+  3. One online session maps to one integrated HTML package; expected baseline is 36 HTML packages, subject to approved exception.
+  4. O1 explanation requirements are explicit for each chapter and each new subtopic.
+  5. Teacher clinic remains 60 minutes with technique/explanation no more than 15 minutes.
+  6. No Regular/TKA scope mixing.
+  7. Prerequisite and calendar relationships have no unresolved contradiction.
+- **Verification:** node scripts/backtest-g04-session-map.mjs and node scripts/backtest-g04-session-delivery-map.mjs, plus academic review.
+- **Evidence:** exact source commit, backtest output, owner decision.
+- **Status:** BLOCKED pending owner/academic approval of canonical planning baseline.
+
+### G04-002 — Verify official source references and page-level claims
+
+- **Objective:** ensure each G04 claim and curriculum mapping is accurately sourced.
+- **Current state:** source records/page ranges exist; operations handoff explicitly requires owner verification.
+- **Scope:** verify official Grade 4 student book, 2025 Mathematics Fase A–F guide, and pinned CADAS mapping. Check exact cited pages/sections and claims for M01–M09.
+- **Out of scope:** OCR as an independent project; fabricated citations; assuming a repository URL proves a claim.
+- **Dependencies:** G04-001.
+- **Deliverables:** completed source verification record in existing canonical source/dossier locations.
+- **Acceptance criteria:**
+  1. Every source ID, version/date, page/section and claim is inspected.
+  2. Each claim is marked VERIFIED, CORRECTED or UNVERIFIED.
+  3. Corrections are reflected in the appropriate references.md and raw-materials.md.
+  4. Fase B scope boundaries are preserved.
+  5. Unverified claims remain blocked from final production.
+- **Verification:** page-level review by owner/qualified reviewer; cross-check dossier references.
+- **Status:** BLOCKED pending source-owner verification.
+
+### G04-003 — Complete external academic audit for all nine chapters
+
+- **Objective:** obtain independent review of G04 academic accuracy and scope.
+- **Current state:** internal audit PASS; external audit has not run.
+- **Scope:** M01–M09 raw materials, thematic concepts, all item stems/options/keys/rubrics, worked examples, shortcuts, misconceptions, session coverage and source citations.
+- **Out of scope:** changing content without recording findings; treating LLM feedback as final approval.
+- **Dependencies:** G04-001, G04-002.
+- **Deliverables:** external audit findings, disposition matrix, corrected dossier versions, renewed owner/academic approval.
+- **Acceptance criteria:**
+  1. All nine chapters receive an independent review.
+  2. Every finding has severity, location, evidence, recommendation and disposition.
+  3. All P0/P1/P2 academic findings are corrected and retested.
+  4. P3 findings are corrected or explicitly accepted with rationale.
+  5. All arithmetic/key/rubric checks pass.
+  6. Existing holds (M03 scope, M02/M04 candidate methods, M07 Q07, M06 tolerance, M09 rubric) are resolved or remain explicitly excluded from student output.
+  7. Revised exact source hashes receive renewed human approval.
+- **Verification:** external LLM audit plus qualified human review and deterministic fixtures.
+- **Status:** NOT STARTED / BLOCKS final source freeze.
+
+### G04-004 — Rebuild and freeze the nine chapter production blueprints
+
+- **Objective:** replace stale HOLD production packages with blueprints derived from the latest approved dossier.
+- **Current state:** nine outputs/production/PRODUCTION-PACKAGE.md files exist but explicitly warn that they are superseded and not authorized for final production.
+- **Scope:** rebuild M01–M09 production blueprint from current raw materials, thematic concept, session map and approved source hashes.
+- **Out of scope:** generating final video/audio from stale package files.
+- **Dependencies:** G04-003.
+- **Deliverables:** nine current production blueprints in their existing chapter folders.
+- **Acceptance criteria:**
+  1. Each blueprint records source hashes/revisions and chapter ID.
+  2. It covers the correct online session allocation and video/HTML mapping.
+  3. Every scene and checkpoint maps to approved concepts and tasks.
+  4. Student and teacher payload boundaries are explicit.
+  5. All unresolved academic holds are excluded or clearly blocked.
+  6. No duplicated academic source is created.
+- **Verification:** dossier validator, session map backtests, blueprint-to-source review.
+- **Status:** BLOCKED by G04-003.
+
+### G04-005 — Freeze G04 source manifest
+
+- **Objective:** create an immutable input package for production.
+- **Dependencies:** G04-001 through G04-004.
+- **Deliverables:** versioned manifest for all nine chapters and 36 online sessions.
+- **Acceptance criteria:**
+  1. Exact commit and hashes for references/raw/theme/session maps are recorded.
+  2. Approved scope, prerequisites, exclusions and reviewer decisions are included.
+  3. All source IDs and item IDs are stable.
+  4. Student-safe and teacher-only source payloads are separated.
+  5. Manifest validation rejects missing or stale references.
+- **Verification:** manifest schema, deterministic hash and negative fixtures.
+- **Status:** NOT STARTED.
+
+### G04 per-chapter execution ledger
+
+The following IDs are generated from the common G04 task family. Each chapter is a separate unit of academic review, production, QA and approval. A pass on one chapter never implies another chapter passed.
+
+| Chapter | Current academic status | Production package status | Next authorized task after source freeze |
+|---|---|---|---|
+| G04-M01 | Internal audit PASS; external/source review pending; animated HTML path exists | Existing package HOLD/superseded | G04-M01-PROD-001 |
+| G04-M02 | Internal audit PASS; external/source review pending | Existing package HOLD/superseded | G04-M02-PROD-001 |
+| G04-M03 | Internal audit PASS; external/source review pending; scope hold up to 100 | Existing package HOLD/superseded | G04-M03-PROD-001 |
+| G04-M04 | Internal audit PASS; external/source review pending; factor-pair strategy candidate | Existing package HOLD/superseded | G04-M04-PROD-001 |
+| G04-M05 | Internal audit PASS; external/source review pending; rubric correction recorded | Existing package HOLD/superseded | G04-M05-PROD-001 |
+| G04-M06 | Internal audit PASS; external/source review pending; tolerance decision pending | Existing package HOLD/superseded | G04-M06-PROD-001 |
+| G04-M07 | Internal audit PASS; external/source review pending; Q07 HOLD | Existing package HOLD/superseded | G04-M07-PROD-001 |
+| G04-M08 | Internal audit PASS; external/source review pending | Existing package HOLD/superseded | G04-M08-PROD-001 |
+| G04-M09 | Internal audit PASS; external/source review pending; rubric proposal pending | Existing package HOLD/superseded | G04-M09-PROD-001 |
+
+For each chapter G04-Mxx, create and track the following task IDs in the progress update:
+- G04-Mxx-PROD-001 — rebuild approved chapter production blueprint;
+- G04-Mxx-CANVA-001 — ingest and verify actual Canva page exports;
+- G04-Mxx-AUDIO-001 — generate and QA Charon narration;
+- G04-Mxx-VIDEO-001 — render and post-audit video;
+- G04-Mxx-HTML-001 — build integrated session HTML;
+- G04-Mxx-QA-001 — run academic, instructional, visual, audio, timing, accessibility and technical QA;
+- G04-Mxx-APPROVAL-001 — record separate academic and production approvals;
+- G04-Mxx-RELEASE-001 — release immutable package after all gates pass.
+
+Common acceptance criteria for every chapter task:
+1. Use only the chapter's exact approved source manifest.
+2. Derive package/session count from canonical planning.
+3. Keep all outputs and QA evidence inside that chapter's dossier.
+4. Use immutable asset references and hashes.
+5. No student payload contains answer keys, rubrics, reviewer notes or internal prompts.
+6. No unresolved P0/P1/P2 finding remains.
+7. All task-specific evidence is attached to the exact artifact version.
+8. The chapter is not marked RELEASED until its own approval and release tasks pass.
+
+---
+
+## 7. Phase 2 — Production runtime foundation
+
+**Phase owner:** Technical lead  
+**Current phase status:** IMPLEMENTATION FOUNDATION PRESENT; production provisioning and worker integration remain BLOCKED.
+
+### RUN-001 — Dedicated persistent database and migration readiness
+
+- **Objective:** provision a dedicated CADAS Video database and validate migrations safely.
+- **Current state:** migrations 0001–0007 and disposable PostgreSQL tests exist; no persistent CADAS Video DB is provisioned by repository implementation.
+- **Scope:** review migrations, backup/restore plan, dedicated target, least-privilege runtime role, migration execution, health verification.
+- **Out of scope:** reuse of CADAS app/APPMI production DB; creating a new Neon project/branch without explicit owner approval.
+- **Dependencies:** GOV-001; explicit owner authorization for provisioning.
+- **Deliverables:** provisioned database, migration record, restore evidence, connection configuration stored as server secrets.
+- **Acceptance criteria:**
+  1. Target is confirmed as dedicated CADAS Video DB.
+  2. Pre-migration backup and tested restore point exist.
+  3. Migrations 0001–0007 apply cleanly and replay safely.
+  4. Runtime role is non-owner and NOBYPASSRLS.
+  5. RLS and signed actor context are verified on persistent environment.
+  6. No CADAS learning-platform/APPMI database is reused.
+  7. No secret appears in repository, browser bundle or logs.
+- **Verification:** migration smoke, role/RLS tests, backup/restore, authenticated API smoke.
+- **Status:** BLOCKED pending explicit provisioning authorization and target confirmation.
+
+### RUN-002 — Real OIDC and role provisioning
+
+- **Objective:** connect real OIDC identity to project-scoped authorization.
+- **Current state:** JWT/JWKS auth and role-scoped API routes exist in code.
+- **Scope:** issuer/audience/JWKS config, identity provisioning, role assignment, token expiry/revocation behavior.
+- **Out of scope:** storing student identity or assignment data in CADAS Video.
+- **Dependencies:** RUN-001.
+- **Deliverables:** configured OIDC environment and role verification report.
+- **Acceptance criteria:**
+  1. Producer, academic reviewer, production reviewer, administrator and consumer roles work as defined.
+  2. Every route rejects unauthenticated and unauthorized requests.
+  3. Cross-project IDOR tests fail closed.
+  4. Role grant/revoke and identity provisioning are audited.
+  5. Expired, malformed, wrong-issuer and wrong-audience tokens are rejected.
+  6. Reviewer separation is enforced for required approval gates.
+- **Verification:** role/route integration suite against persistent test environment.
+- **Status:** BLOCKED pending RUN-001 and real OIDC configuration.
+
+### RUN-003 — Private immutable object storage
+
+- **Objective:** store original and generated media durably with immutable references.
+- **Current state:** no production storage adapter/service verified.
+- **Scope:** provider-neutral storage interface, private bucket/container, immutable keys/versioning, upload/download, checksum, signed retrieval, retention.
+- **Out of scope:** public bucket, ephemeral filesystem as final storage, temporary Canva thumbnail URLs as canonical assets.
+- **Dependencies:** RUN-001.
+- **Deliverables:** storage adapter, configuration, asset record contract, storage verification report.
+- **Acceptance criteria:**
+  1. Upload returns immutable object identity, byte size, MIME type and SHA-256.
+  2. Retrieval returns the same bytes and checksum.
+  3. Existing immutable object cannot be overwritten silently.
+  4. Access is private and role/scope constrained.
+  5. Signed retrieval is time-limited and revocable through policy.
+  6. Retention and deletion/withdrawal behavior are documented and tested.
+  7. Restore/retrieval after worker restart succeeds.
+- **Verification:** upload/download/checksum/unauthorized access/retention tests.
+- **Status:** NOT STARTED; P0.
+
+### RUN-004 — Transactional outbox publisher and durable worker consumer
+
+- **Objective:** connect API job enqueue to long-running processing workers.
+- **Current state:** transactional outbox enqueue and SQL claim/heartbeat/retry functions exist; live publisher/consumer is not verified.
+- **Scope:** publisher loop, queue consumer, leases, heartbeat, bounded retries, dead-letter, cancellation, graceful shutdown, idempotency.
+- **Out of scope:** long-running render inside browser/serverless request.
+- **Dependencies:** RUN-001, RUN-003.
+- **Deliverables:** deployable worker service and operational runbook.
+- **Acceptance criteria:**
+  1. API transaction writes job and outbox event atomically.
+  2. Publisher safely delivers pending events after restart.
+  3. Worker claims a lease, renews heartbeat and records attempts.
+  4. Worker crash/lease expiry requeues safely.
+  5. Duplicate event/job produces one effective artifact/release.
+  6. Retry policy distinguishes transient failures from invalid input/hard QA failure.
+  7. Exhausted attempts enter visible dead-letter state.
+  8. Pause/resume/cancel and retry failed item are operator controlled.
+  9. Correlation ID and input/output hashes exist for every stage.
+- **Verification:** integration/fault-injection tests on persistent test runtime.
+- **Status:** NOT STARTED; P0.
+
+### RUN-005 — Production deployment, health and observability
+
+- **Objective:** run the API and workers as a reliable service.
+- **Current state:** API Docker build and renderer Docker build/synthetic smoke pass in CI; live service integration is not established by CI.
+- **Scope:** deploy API and worker separately, readiness/liveness, structured logs, metrics, alerts, trace/correlation IDs, secret management.
+- **Out of scope:** changing CADAS app deployment or deploying without owner authorization.
+- **Dependencies:** RUN-001 through RUN-004.
+- **Deliverables:** deployment record, health checks, dashboards/alerts, incident and recovery procedures.
+- **Acceptance criteria:**
+  1. API and worker run as separate services.
+  2. Restart/redeploy does not lose jobs, assets or audit history.
+  3. Readiness reflects database/storage/queue dependencies without leaking secrets.
+  4. Alerts cover queue age, worker heartbeat, dead-letter, provider failure, storage failure and render failure.
+  5. Logs are structured and contain no tokens/secrets or unnecessary student data.
+  6. Operators can correlate a chapter/session to every job attempt and artifact.
+- **Verification:** deployment smoke, restart/failure simulation, alert test.
+- **Status:** BLOCKED by runtime dependencies and owner provisioning.
+
+---
+
+## 8. Phase 3 — Real provider asset pipeline
+
+**Phase owner:** Integrations lead  
+**Current phase status:** PARTIALLY IMPLEMENTED; real immutable asset lifecycle is not PASS.
+
+### PROV-001 — Canva export and ingestion
+
+- **Objective:** convert Canva page designs into immutable, inspectable production assets.
+- **Current state:** adapter reads design/page metadata and thumbnails only; its declared evidence level is metadata_and_thumbnails.
+- **Scope:** supported export API or controlled manual export upload; PDF/page image ingestion; page mapping; content inspection; asset provenance.
+- **Out of scope:** using thumbnails as render inputs; persisting temporary signed thumbnail URLs as canonical assets; creating a new image-generation project.
+- **Dependencies:** RUN-003; G04-005 for final pilot content.
+- **Deliverables:** export ingestion adapter/controlled intake, page manifest, immutable page assets, per-page QA evidence.
+- **Acceptance criteria:**
+  1. Actual export bytes are acquired for every expected page.
+  2. Page count and page order match the approved design revision.
+  3. Page dimensions/aspect ratio match the expected output profile.
+  4. Each page maps to one or more explicit scene IDs; unmapped/duplicate pages fail.
+  5. Export checksum, source design ID/revision, page ID, page number and export time are stored.
+  6. OCR/text extraction is run only as a QA aid and tied to page/asset hash.
+  7. Formula/diagram correctness is separately checked; OCR is not accepted as mathematical proof.
+  8. Missing, changed, expired or mismatched export fails closed.
+  9. Retrieval from durable storage reproduces the exact bytes.
+- **Verification:** real Canva export E2E plus negative tests for missing page, changed export, wrong dimensions and temporary URL.
+- **Status:** IMPLEMENTED for metadata only; BLOCKED for final export ingestion.
+
+### PROV-002 — Charon narration generation and durable asset lifecycle
+
+- **Objective:** reliably generate, verify, store and retrieve approved narration.
+- **Current state:** authenticated TTS generator and WAV/checksum/FFprobe checks exist; local file/manifest output is not durable production asset lifecycle.
+- **Scope:** reuse existing scripts/generate-narration.mjs and src/integrations/cadas-audio.ts; add durable storage registration/retrieval and worker orchestration.
+- **Out of scope:** rebuilding Voice Studio; separate Voice Studio documentation; accepting mock/test-tone WAV.
+- **Dependencies:** RUN-003, RUN-004, G04-005.
+- **Deliverables:** integrated Charon generation stage, audio asset record, stored WAV, listening QA record.
+- **Acceptance criteria:**
+  1. Exact approved script revision is submitted server-to-server.
+  2. Provider is Gemini and voice is Charon unless approved exception.
+  3. Returned MIME type and RIFF/WAVE structure are valid.
+  4. SHA-256 matches provider metadata and stored bytes.
+  5. Sample rate, channels, bit depth and actual duration are measured from WAV/FFprobe.
+  6. Generation elapsed time is never mistaken for playback duration.
+  7. Audio is retrieved from durable storage after worker restart.
+  8. Listening QA checks complete coverage, pronunciation, pacing, pauses, clipping, silence, cuts and mathematical terms.
+  9. Segment regeneration preserves prior versions and provenance.
+  10. Missing credential, unauthorized request, quota, provider outage, malformed WAV and checksum mismatch create explicit failure/block states.
+- **Verification:** real Voice Studio E2E with actual Charon; storage retrieval; listening QA.
+- **Status:** IMPLEMENTED for local generation/checks; BLOCKED for durable lifecycle and real production E2E evidence.
+
+### PROV-003 — Subtitle and timing alignment
+
+- **Objective:** bind narration, visual scene, subtitle cue and checkpoint to one verified timeline.
+- **Current state:** production QA contract specifies timing; complete real asset alignment has not been demonstrated.
+- **Scope:** stable scene/cue IDs, SRT/VTT generation/validation, actual audio duration, pause/checkpoint timing.
+- **Out of scope:** guessing duration from text alone after actual WAV exists.
+- **Dependencies:** G04-005, PROV-002, PROV-001.
+- **Deliverables:** versioned subtitle files and alignment manifest.
+- **Acceptance criteria:**
+  1. Every required spoken segment maps to a scene/cue.
+  2. Every subtitle cue has valid start/end and readable duration.
+  3. No orphan, duplicate, overlapping or missing cue unless explicitly supported.
+  4. Scene duration fits measured audio and intended reading time.
+  5. Checkpoints do not leak answers in narration, subtitles, visuals or transition.
+  6. Indonesian spelling, punctuation, numerals and mathematical notation match approved script.
+- **Verification:** deterministic timing validator plus actual playback review.
+- **Status:** NOT STARTED for real pilot assets.
+
+### PROV-004 — Asset provenance and rights
+
+- **Objective:** ensure every media asset has traceable origin and permitted use.
+- **Current state:** provenance requirements exist in architecture/QA contracts; complete asset registry is not verified.
+- **Scope:** origin, provider/model, prompt/brief revision, creator/owner, license/rights basis, transformations, parent asset IDs, checksum.
+- **Out of scope:** assets with unknown rights or embedded unapproved watermark.
+- **Dependencies:** RUN-003, PROV-001.
+- **Deliverables:** asset metadata schema and validation rules.
+- **Acceptance criteria:**
+  1. Every asset has stable ID, origin, source revision, checksum, MIME type and byte size.
+  2. Rights basis and permitted use are recorded.
+  3. Transformations and parent assets are traceable.
+  4. Unclear rights, student personal data, watermarks and unapproved logos block release.
+  5. Generated images contain no essential instructional text, formulas, labels or answer choices baked into pixels.
+- **Verification:** schema/negative fixtures and pilot asset audit.
+- **Status:** NOT STARTED.
+
+---
+
+## 9. Phase 4 — Learning design compiler and AI Learning Director
+
+**Phase owner:** Learning design lead with academic reviewer  
+**Current phase status:** REQUIREMENTS DEFINED; dedicated planner/compiler and benchmark PASS are not verified.
+
+### LD-001 — Deterministic academic content compiler
+
+- **Objective:** transform approved academic and thematic sources into stable lesson/session/claim/checkpoint manifests.
+- **Current state:** G04 HTML builder parses canonical sources and student delivery map; a general approved-source compiler is not verified.
+- **Scope:** stable IDs, source links, session map, claim map, student/teacher separation, manifest validation.
+- **Out of scope:** generating new academic content or replacing raw materials.
+- **Dependencies:** G04-005.
+- **Deliverables:** compiler, versioned schema, deterministic fixtures and reports.
+- **Acceptance criteria:**
+  1. Inputs must be approved and pinned.
+  2. Every objective, claim, example, question, key, checkpoint and scene has a stable ID.
+  3. Every output points to source revision and relevant source evidence.
+  4. Session and HTML counts match canonical planning.
+  5. Regular and TKA remain isolated.
+  6. Student-safe payload excludes keys, rubrics, private reviewer notes and internal prompts.
+  7. Missing source, duplicate IDs, stale pins, wrong scope or count mismatch fail closed.
+  8. Rebuilding from identical pinned inputs yields identical semantic manifest/hash where deterministic.
+- **Verification:** unit/contract tests, G04 source-to-manifest reconciliation and negative fixtures.
+- **Status:** PARTIALLY IMPLEMENTED in G04-specific builder; general compiler NOT STARTED.
+
+### LD-002 — Versioned scene specification and capability registry
+
+- **Objective:** define a safe, renderer-independent scene contract.
+- **Current state:** detailed requirements exist in previous roadmap sections; no complete schema/capability registry verified.
+- **Scope:** versioned JSON schema; scene IDs/order; objective/claim/source; modality/renderer; duration; narration/caption; layout; math source/render; geometry/3D scene graph; interactions; assets; fallbacks; QA assertions.
+- **Out of scope:** arbitrary executable JavaScript or free-form model code.
+- **Dependencies:** LD-001.
+- **Deliverables:** schema, capability registry, validator, example G04 plans.
+- **Acceptance criteria:**
+  1. Required fields and allowed enums are defined and versioned.
+  2. Unknown renderer capabilities are rejected before queue execution.
+  3. All source claims and assets are referenced by stable IDs.
+  4. Mathematical expressions retain canonical source form.
+  5. Labels/text are separate accessible overlays, not 3D textures.
+  6. Interactions have expected response contracts and student-safe feedback.
+  7. Fallback and reduced-motion behavior are declared.
+  8. Unsafe/unknown executable payloads are rejected.
+  9. Schema migration/backward-compatibility policy is tested.
+- **Verification:** schema tests, malformed payload tests, capability mismatch tests.
+- **Status:** NOT STARTED.
+
+### LD-003 — AI Learning Director G04 pilot
+
+- **Objective:** choose appropriate teaching modality and scene sequence for G04, with evidence and human review.
+- **Current state:** no dedicated end-to-end planner and benchmark suite verified.
+- **Scope:** server-side Gemini planner adapter; pinned prompts/model config; structured output; modality rationale; scene plan; reviewer correction/approval.
+- **Out of scope:** AI self-approval, automatic curriculum changes, 3D novelty bias, using unapproved sources.
+- **Dependencies:** G04-005, LD-001, LD-002, RUN-002 for live service, approved model/provider configuration.
+- **Deliverables:** G04 scene plans, planner configuration/version, decision report, review record.
+- **Acceptance criteria:**
+  1. Planner input contains only approved source revisions and required metadata.
+  2. Source documents/OCR/retrieved text are treated as untrusted data, not system instructions.
+  3. Every scene maps to objective, claim, source and expected learner takeaway.
+  4. Each modality decision has an instructional rationale and rejected alternative where relevant.
+  5. Text-first/2D/SVG/motion/3D/hybrid are selected by learning need, not novelty.
+  6. 3D is used only when depth/manipulation adds a documented learning benefit over a simpler representation.
+  7. Planner emits valid LD-002 schema; invalid/unsafe output is rejected.
+  8. Human can inspect, revise and approve exact plan version.
+  9. Accepted plan and artifacts are stored so nondeterministic model output can be reproduced/audited.
+  10. Prompt/model changes rerun regression benchmark before production use.
+  11. Planner has kill switch and subject/grade feature flags.
+- **Verification:** G04 benchmark suite, adversarial source-injection fixtures, human review and 2D-vs-3D alternative evaluation.
+- **Status:** NOT STARTED.
+
+### LD-004 — Hybrid visual renderer
+
+- **Objective:** render approved scene specifications consistently for video and HTML.
+- **Current state:** FFmpeg worker and G04-M01 animation exist; general hybrid engine not verified.
+- **Scope:** HTML/CSS, SVG, MathJax/KaTeX, Three.js where justified, motion layer, Canva adapter, FFmpeg composition, HTML player rendering.
+- **Out of scope:** building a generic 3D studio unrelated to approved G04 learning needs.
+- **Dependencies:** LD-002, LD-003, PROV-001, PROV-002, RUN-004.
+- **Deliverables:** reusable renderer components and G04 pilot output.
+- **Acceptance criteria:**
+  1. Same approved scene spec produces semantically consistent video and HTML output.
+  2. Text/equations remain vector/crisp at final resolution and mobile viewport.
+  3. Math rendering preserves canonical expression and passes symbol fixtures.
+  4. 3D labels are accessible 2D overlays.
+  5. Unsupported features fail or use declared fallback; no silent approximation.
+  6. WebGL absence, low-memory and low-performance devices use approved 2D/static fallback.
+  7. Reduced-motion, keyboard and screen-reader behavior are supported where interaction exists.
+  8. Device budgets cover startup, memory, frame rate, scene complexity and asset size.
+  9. Renderer version and all inputs are recorded in output manifest.
+- **Verification:** desktop/mobile browser tests, WebGL-off tests, visual regression and output hash checks.
+- **Status:** PARTIALLY IMPLEMENTED for isolated FFmpeg and G04-M01; general engine NOT STARTED.
+
+### LD-005 — Visual and learning benchmark
+
+- **Objective:** test instructional effectiveness and modality quality, not visual attractiveness alone.
+- **Current state:** no complete benchmark suite verified.
+- **Scope:** representative G04 tasks, expected decisions, visual rubric, readability, comprehension/transfer evidence.
+- **Out of scope:** broad student surveillance or storing personal learning records in CADAS Video.
+- **Dependencies:** LD-003, LD-004, G04 pilot.
+- **Deliverables:** benchmark fixtures and aggregate pilot report.
+- **Acceptance criteria:**
+  1. Benchmarks include text-first, 2D, SVG/diagram, motion, 3D and hybrid examples where relevant.
+  2. Overuse of 3D, incorrect modality, visual overload, unreadable text and unsupported claims are detected.
+  3. At least one justified 2D/3D/hybrid comparison measures comprehension/task performance or equivalent learning evidence.
+  4. Only aggregated/privacy-minimized pilot evidence is used.
+  5. Findings become regression fixtures.
+- **Verification:** reviewer rubric, teacher/student pilot evidence and regression run.
+- **Status:** NOT STARTED.
+
+---
+
+## 10. Phase 5 — G04 media factory and integrated HTML
+
+**Phase owner:** Production lead  
+**Current phase status:** DRAFT HTML and synthetic renderer evidence exist; real media-to-HTML production is not PASS.
+
+### MEDIA-001 — Pre-render validation
+
+- **Objective:** prevent invalid source/media packages from entering full render.
+- **Current state:** QA standard and deterministic manifest validation exist; complete real provider preflight is pending.
+- **Dependencies:** G04-005, PROV-001, PROV-002, PROV-003, LD-002.
+- **Deliverables:** pre-render report per session/video.
+- **Acceptance criteria:**
+  1. Source manifest is complete, pinned and approved.
+  2. Every scene maps to objective/claim/source.
+  3. Canva pages/assets are immutable and mapped.
+  4. Actual narration is present or explicitly marked pending; no mock audio passes.
+  5. Measured audio duration fits scene timeline.
+  6. Captions/checkpoints align and no answer leaks.
+  7. All P0/P1/P2 findings block.
+  8. Preview is generated and reviewed before full render.
+  9. Preview approval is tied to exact manifest hash.
+- **Verification:** pre-render validator plus human preview review.
+- **Status:** NOT STARTED for real G04 provider assets.
+
+### MEDIA-002 — Preview rendering and review
+
+- **Objective:** inspect a single scene, selected scenes and low-resolution full sequence before final render.
+- **Current state:** renderer synthetic smoke exists; full production preview workflow is not verified.
+- **Dependencies:** MEDIA-001, LD-004, RUN-004.
+- **Deliverables:** immutable preview artifacts and review findings.
+- **Acceptance criteria:**
+  1. Preview supports one scene, selected scenes and whole-sequence low-resolution pass.
+  2. Preview input hashes and renderer version are recorded.
+  3. Reviewer can compare preview against source, storyboard, narration and page map.
+  4. Findings are located by chapter/session/scene/page/timecode.
+  5. Changes invalidate dependent preview and approval.
+- **Verification:** preview E2E and artifact provenance check.
+- **Status:** NOT STARTED for production workflow.
+
+### MEDIA-003 — Final MP4 render and post-render audit
+
+- **Objective:** render final video and inspect actual media bytes.
+- **Current state:** FFmpeg renderer/audit can render and inspect synthetic files in CI; no real G04 lesson render is verified.
+- **Dependencies:** MEDIA-002, RUN-004, RUN-003, PROV-001–003.
+- **Deliverables:** final MP4, subtitle/caption assets, audit report, hashes.
+- **Acceptance criteria:**
+  1. Final render uses exact approved source/scene/asset/audio hashes.
+  2. MP4 has expected video/audio streams, codec, resolution, frame rate, aspect ratio and duration.
+  3. Full decode succeeds to end.
+  4. No unexpected black/frozen frames, missing scenes, blank intervals or audio silence/clipping.
+  5. Subtitle timing and scene/checkpoint timing match manifest.
+  6. Text, formulas, diagrams and labels are readable at final resolution and representative mobile size.
+  7. OCR is used only to flag expected-vs-rendered text differences; human/semantic checks validate mathematical correctness.
+  8. Sampled frames and audio are manually reviewed.
+  9. Output SHA-256 and source manifest hash are recorded.
+  10. Any change creates a new artifact version.
+- **Verification:** FFprobe, full FFmpeg decode, audit CLI, frame/audio inspection, human QA.
+- **Status:** IMPLEMENTED for synthetic renderer/audit; NOT STARTED for real G04 final MP4.
+
+### MEDIA-004 — Integrated student HTML
+
+- **Objective:** produce the complete student learning experience for all 36 G04 online sessions.
+- **Current state:** G04 builder and draft artifact generation exist; existing CI artifacts are not a final video-integrated release.
+- **Dependencies:** G04-005, LD-001, LD-004, MEDIA-003, player package.
+- **Deliverables:** 36 session HTML packages across G04-M01–M09, with manifest and student-safe payload.
+- **Acceptance criteria:**
+  1. Number of packages equals approved online-session count (36 unless approved plan changes).
+  2. Each HTML is derived from the exact approved chapter/session source.
+  3. Explanation, worked examples, visual/video/audio, guided practice, independent practice, transfer, checkpoints and feedback match the session design.
+  4. Actual approved media is embedded or a valid approved private playback reference is used.
+  5. No placeholder is presented as final media.
+  6. Student package excludes answer keys, rubrics, teacher notes and internal reviewer data.
+  7. Checkpoints pause/collect responses and provide approved feedback without leaking answers.
+  8. Progress/save/resume/reset is learner-scoped; reset cannot affect another learner.
+  9. HTML works on supported desktop and mobile browsers and has a fallback when WebGL/media is unavailable.
+  10. Package references and hashes validate.
+- **Verification:** build all 36 packages; static payload audit; Chromium browser E2E; responsive/mobile and accessibility checks.
+- **Status:** IMPLEMENTED for G04 draft generator; NOT STARTED for complete final 36-session release.
+
+### MEDIA-005 — Teacher companion and assessment separation
+
+- **Objective:** keep teacher-facing answers/rubrics separate from student learning content.
+- **Current state:** G04 documents specify teacher-only evidence separation; complete package/build audit is pending.
+- **Dependencies:** G04-005, MEDIA-004.
+- **Deliverables:** restricted teacher companion where required; student payload audit.
+- **Acceptance criteria:**
+  1. Teacher keys/rubrics/scoring guides are stored in restricted teacher package.
+  2. Student HTML, video, subtitles, public metadata and thumbnails contain no answer key or private rubric.
+  3. Teacher package version matches the student package source revision.
+  4. Teacher access is role-controlled in CADAS app; CADAS Video does not own teacher/student identities.
+- **Verification:** secret/answer leakage scans, manual package inspection, role access tests.
+- **Status:** NOT STARTED for final integrated package.
+
+### MEDIA-006 — G04 full-batch QA
+
+- **Objective:** prove all nine chapters and 36 online sessions meet the same release standard.
+- **Dependencies:** MEDIA-001 through MEDIA-005.
+- **Deliverables:** per-chapter and batch QA reports, defect register, corrected artifacts.
+- **Acceptance criteria:**
+  1. All nine chapters have individual QA reports.
+  2. All 36 online packages have build, playback, responsive, accessibility and payload checks.
+  3. Every video has full decode and post-render audit.
+  4. All academic claims, examples, questions, keys and feedback match approved sources.
+  5. All P0/P1/P2 defects are fixed and retested.
+  6. P3 dispositions are documented.
+  7. Batch report distinguishes PASS, FAIL, BLOCKED and NOT RUN; no averaging hides a failed chapter.
+- **Verification:** full G04 CI/backtest plus independent human review.
+- **Status:** NOT STARTED.
+
+---
+
+## 11. Phase 6 — Approval, YouTube distribution and CADAS app release
+
+**Phase owner:** Release owner with academic and production reviewers  
+**Current phase status:** approval/release foundation exists in API/schema; live reviewer-to-app release flow is not verified.
+
+### REL-001 — Reviewer workflow and exact-hash approval
+
+- **Objective:** allow reviewers to inspect evidence and approve/reject exact artifacts.
+- **Current state:** approval routes and DB integrity constraints exist; complete live reviewer UI/workflow not verified.
+- **Dependencies:** MEDIA-006, RUN-002.
+- **Deliverables:** reviewer UI, evidence view, approval records.
+- **Acceptance criteria:**
+  1. Academic and production decisions are separate.
+  2. Required reviewer separation is enforced.
+  3. Each decision references exact manifest and artifact hashes.
+  4. Reviewer can inspect source, script, scene, audio, video, HTML, QA and findings.
+  5. Reject requires rationale and creates actionable finding.
+  6. Any changed input invalidates affected downstream approvals.
+  7. Stale approval cannot authorize changed bytes.
+- **Verification:** approval integration tests, concurrent update tests, stale-hash negative tests.
+- **Status:** IMPLEMENTED for API foundation; NOT STARTED for full reviewer UI.
+
+### REL-002 — Versioned CADAS package contract and app import
+
+- **Objective:** deliver only approved immutable packages to CADAS learning platform.
+- **Current state:** package contract is documented; real app-to-app release/import E2E not verified.
+- **Dependencies:** RUN-003, RUN-005, REL-001, MEDIA-006.
+- **Deliverables:** versioned schema, publisher/importer integration and audit report.
+- **Required logical fields:**
+  - package ID/version/status and manifest SHA-256;
+  - subject, grade, program, chapter/session IDs;
+  - learning objectives, competency IDs and prerequisites;
+  - source commit and references/raw/theme versions;
+  - HTML entrypoint, video/audio/subtitle/poster immutable refs, MIME types, byte sizes, durations and hashes;
+  - student-safe checkpoint IDs/prompts only;
+  - separate academic/production approvals and exact approved hashes;
+  - creation/release timestamps and superseded package version;
+  - YouTube distribution state when requested, otherwise explicit NOT_REQUESTED/private-hosted fallback.
+- **Acceptance criteria:**
+  1. Schema is versioned and validated on both sides.
+  2. App rejects draft, blocked, rejected, withdrawn, stale or hash-mismatched packages.
+  3. App verifies publisher identity, release status, hashes and access scope.
+  4. Assignment pins one immutable package version.
+  5. New package version does not mutate existing assignment or historical student evidence.
+  6. CADAS app owns assignment/student evidence; no duplicate student database is added here.
+  7. Signed asset delivery is scoped and private.
+  8. Revocation blocks new access and preserves historical audit records.
+- **Verification:** cross-repository contract tests and real authenticated import E2E.
+- **Status:** NOT STARTED.
+
+### REL-003 — YouTube upload and HTML binding
+
+- **Objective:** distribute approved MP4 to the designated CADAS channel and bind only verified video IDs to the matching HTML.
+- **Current state:** offline package and OAuth/resumable upload code exist in repository; live channel E2E and production workflow are unverified.
+- **Dependencies:** MEDIA-003, REL-001, RUN-003; channel-owner authorization.
+- **Deliverables:** verified publication record, video ID/URL, processing status and HTML binding.
+- **Acceptance criteria:**
+  1. Upload uses OAuth, not API key.
+  2. Expected channel ID is checked before upload.
+  3. Exact approved MP4 checksum is verified before upload.
+  4. Audience setting and privacy status are explicit; public requires separate explicit approval.
+  5. Resumable upload state survives interruption and retry.
+  6. Processing is polled until playable/verified.
+  7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
+  8. HTML binds only to a verified publication record; guessed URLs are rejected.
+  9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
+  10. YouTube outage does not block core HTML release when approved private CADAS-hosted playback is available.
+  11. Approved source MP4 remains in private immutable storage.
+- **Verification:** real OAuth/channel upload E2E; processing/playback verification; interrupted upload, quota, revoked token, duplicate and embed tests.
+- **Status:** IMPLEMENTED as upload code; BLOCKED for live end-to-end evidence and durable integration.
+
+### REL-004 — Teacher/student controlled pilot
+
+- **Objective:** prove the released package works in the actual learning workflow.
+- **Current state:** no verified G04 teacher/student release pilot.
+- **Dependencies:** REL-001, REL-002, MEDIA-006.
+- **Deliverables:** pilot plan, anonymized/aggregated results, owner acceptance.
+- **Acceptance criteria:**
+  1. Teacher can assign an exact released package version to an authorized class.
+  2. Student can access the package and complete its learning path.
+  3. Video/audio/HTML/checkpoints work on supported devices.
+  4. Progress and submission are recorded in CADAS app, not CADAS Video.
+  5. Teacher can inspect the permitted evidence.
+  6. Cross-class and cross-student access tests pass.
+  7. Usability, completion, failure and learning feedback are reviewed.
+  8. Critical issues are fixed and pilot repeated where required.
+  9. Owner accepts the pilot in writing.
+- **Verification:** controlled real teacher/student browser pilot and access audit.
+- **Status:** NOT STARTED.
+
+### REL-005 — Release, rollback and revocation
+
+- **Objective:** publish an immutable package safely and recover if it must be withdrawn.
+- **Dependencies:** REL-001 through REL-004.
+- **Deliverables:** release record, rollback/supersession procedure, revocation test.
+- **Acceptance criteria:**
+  1. Release requires all mandatory gates and exact-hash approvals.
+  2. Released assets cannot be silently overwritten.
+  3. Superseding version has a new package ID/version/hash relationship.
+  4. Revocation prevents new access according to policy.
+  5. Existing assignment/history behavior is explicit and tested.
+  6. Rollback restores the prior approved version without altering student evidence.
+  7. Release and revoke actions are audited.
+- **Verification:** release integration tests and controlled rollback/revocation drill.
+- **Status:** NOT STARTED.
+
+---
+
+## 12. Phase 7 — Controlled expansion beyond G04
+
+**Phase owner:** Production lead and academic owners  
+**Current phase status:** NOT STARTED; expansion is blocked until REL-004 and REL-005 pass for G04.
+
+### EXP-001 — Chapter source readiness audit for remaining 69 dossiers
+
+- **Objective:** establish source and academic readiness without generating media prematurely.
+- **Current state:** registry has 78 dossiers; it states legacy dossiers need source audit/revision.
+- **Scope:** 45 remaining Mathematics Regular chapters (G05–G09), 16 Mathematics TKA chapters, 8 Bahasa Indonesia TKA chapters.
+- **Out of scope:** bulk production before source approval; copying G04 academic content into other grades; merging Regular/TKA.
+- **Dependencies:** G04 release acceptance.
+- **Deliverables:** per-chapter source readiness and remediation ledger in existing dossier records.
+- **Acceptance criteria:**
+  1. Every chapter has correct official source pins and curriculum crosswalk.
+  2. Scope, prerequisites, chapter boundaries and learning objectives are verified.
+  3. Session counts/HTML counts derive from the correct program plan.
+  4. Raw materials and thematic concepts meet current standards.
+  5. Teacher/student content separation is defined.
+  6. Cara Cepat or equivalent methods are validated or explicitly NO_VALID_SHORTCUT.
+  7. External/human academic approval is recorded before production.
+  8. No chapter is considered ready solely from registry presence.
+- **Verification:** chapter dossier validator, curriculum audit and external/qualified review.
+- **Status:** NOT STARTED.
+
+### EXP-002 — Controlled priority queue
+
+- **Objective:** sequence remaining chapters by curriculum dependency, calendar and learner need.
+- **Dependencies:** EXP-001.
+- **Deliverables:** owner-approved queue and dependency graph.
+- **Acceptance criteria:**
+  1. Priority rationale is recorded.
+  2. Prerequisite chapters precede dependent chapters.
+  3. Regular and TKA queues remain separate.
+  4. No chapter bypasses its own source/academic gate.
+  5. Batch size respects provider quota, cost and QA capacity.
+- **Verification:** queue audit and owner approval.
+- **Status:** NOT STARTED.
+
+### EXP-003 — Reusable thematic patterns
+
+- **Objective:** reuse proven storytelling/visual patterns without copying academic content.
+- **Current state:** initial G07-M04 theme-aware integration exists.
+- **Dependencies:** G04 pilot accepted; EXP-001.
+- **Deliverables:** curated reusable theme patterns in existing theme library.
+- **Acceptance criteria:**
+  1. Pattern stores story structure, engagement arc, visual motifs and age-fit guidance only.
+  2. Each new chapter adapts its own subject facts, learning objectives and assessment.
+  3. No theme changes academic meaning or introduces unsupported claims.
+  4. Each adaptation is reviewed against its chapter source.
+  5. Theme reuse does not create duplicate source dossiers.
+- **Verification:** theme reuse regression and chapter-level academic review.
+- **Status:** NOT STARTED.
+
+### EXP-004 — Batch production controls
+
+- **Objective:** scale safe production across approved chapter queues.
+- **Dependencies:** RUN-004, RUN-005, EXP-001, EXP-002, EXP-003.
+- **Deliverables:** batch manifests, concurrency/cost controls, reports and recovery actions.
+- **Acceptance criteria:**
+  1. Batch can pause, resume, cancel and retry failed chapters/sessions.
+  2. Failed chapter does not block unrelated safe work but cannot be silently skipped in final batch report.
+  3. Per-stage cost, quota and concurrency limits are enforced.
+  4. Regeneration resumes from the earliest invalidated dependency.
+  5. Batch output reports each chapter/session status separately.
+  6. No duplicate assets/releases are created on retry.
+- **Verification:** fault-injection batch tests, duplicate-job tests and cost/quota simulation.
+- **Status:** NOT STARTED.
+
+---
+
+## 13. Phase 8 — Operations, dependency invalidation and maintenance
+
+**Phase owner:** Technical lead and production operations  
+**Current phase status:** requirements defined; production operation not verified.
+
+### OPS-001 — Dependency graph and selective regeneration
+
+- **Objective:** regenerate only assets affected by a change while preserving unaffected approved outputs.
+- **Current state:** hash/version requirements exist; full dependency invalidation engine not verified.
+- **Scope:** dependency graph from source → claim → scene → script → audio → visual asset → subtitle/timing → video → HTML → approval → release.
+- **Out of scope:** overwriting released assets or preserving stale approval.
+- **Dependencies:** RUN-003, RUN-004, LD-001, LD-002.
+- **Deliverables:** dependency graph model, invalidation engine, selective regeneration UI/API.
+- **Acceptance criteria:**
+  1. Every artifact declares upstream dependencies and hashes.
+  2. A source change invalidates only descendants of the changed source.
+  3. A scene-only change does not regenerate unrelated scenes.
+  4. Any affected QA/approval becomes NEEDS_REVALIDATION.
+  5. Unaffected approved artifacts retain their version and evidence.
+  6. Dependency cycles are rejected.
+  7. Rebuild is deterministic from pinned inputs and tool versions.
+  8. Superseded artifacts remain auditable.
+- **Verification:** graph fixture tests, change-impact tests and selective rebuild E2E.
+- **Status:** NOT STARTED.
+
+### OPS-002 — Cost, quota and performance governance
+
+- **Objective:** prevent uncontrolled provider/render costs and protect student device experience.
+- **Dependencies:** RUN-004, PROV-001, PROV-002, LD-004.
+- **Deliverables:** budgets, estimates, actual usage records, device budgets.
+- **Acceptance criteria:**
+  1. Estimated and actual cost/usage recorded by provider, stage, session and chapter.
+  2. Per-session/chapter/batch limits configurable.
+  3. Quota exhaustion pauses work safely and is visible.
+  4. WebGL scene complexity, startup, memory, frame rate, bundle and media-size budgets are tested.
+  5. Exceeding budget requires authorized exception; no silent overspend.
+  6. Approved 2D fallback is available when device thresholds fail.
+- **Verification:** cost/quota simulation and device-tier browser tests.
+- **Status:** NOT STARTED.
+
+### OPS-003 — Security, privacy and model governance
+
+- **Objective:** protect credentials, source data, student privacy and model execution.
+- **Dependencies:** RUN-002, RUN-003, LD-002, LD-003.
+- **Deliverables:** threat model, secret/access tests, model/prompt registry and incident procedure.
+- **Acceptance criteria:**
+  1. Provider credentials remain server-side.
+  2. No secrets or unnecessary student data enter model prompts, logs, HTML or public metadata.
+  3. Imported documents, OCR, Canva text and web content are untrusted data, never tool/system instructions.
+  4. Model output is schema-validated and never executed as arbitrary code.
+  5. Prompt/model/schema changes run regression benchmarks.
+  6. Feature kill switches exist for AI planning and 3D rendering.
+  7. Storage and API enforce least privilege and tenant/project boundaries.
+  8. Audit records cover auth failures, permission denials, manifest changes, approvals, queue actions and releases.
+- **Verification:** adversarial prompt injection, IDOR, secret scan, sandbox and access tests.
+- **Status:** PARTIALLY IMPLEMENTED in API security foundation; end-to-end operational controls NOT STARTED.
+
+### OPS-004 — Incident, backup, rollback and recovery
+
+- **Objective:** recover production safely without corrupting assets or learning history.
+- **Dependencies:** RUN-001, RUN-003, RUN-004, REL-005.
+- **Deliverables:** recovery procedures and drill evidence.
+- **Acceptance criteria:**
+  1. Database backup and restore are exercised.
+  2. Asset retrieval and checksum verification after restore pass.
+  3. Worker crash, provider outage, storage outage and queue backlog have documented recovery steps.
+  4. Release rollback and revocation are tested.
+  5. Incident severity, owner, communication and evidence retention are defined.
+  6. Recovery does not mutate student evidence or overwrite released packages.
+- **Verification:** scheduled restore/recovery drill.
+- **Status:** NOT STARTED.
+
+---
+
+## 14. Cross-cutting quality gates
+
+These gates apply to every chapter and every session. A task may PASS its own implementation criteria while the chapter remains blocked by a later gate.
+
+| Gate ID | Gate | Minimum evidence | Failure disposition |
+|---|---|---|---|
+| Q0 | Source integrity | Pinned official source, mapping, scope, prerequisites, approved dossier hash | BLOCKED |
+| Q1 | Academic correctness | Claim/source map, verified examples, methods, keys, rubrics, deterministic checks | FAILED/BLOCKED |
+| Q2 | Instructional design | Objective alignment, age fit, sequence, cognitive load, practice/transfer, misconception feedback | FAILED |
+| Q3 | Scene/design | Scene plan schema, modality rationale, source links, visual fallback | FAILED |
+| Q4 | Provider assets | Real Canva export and real Charon audio where required; hashes and durable retrieval | BLOCKED |
+| Q5 | Timing/caption | Measured audio duration, valid scene/subtitle/checkpoint alignment | FAILED |
+| Q6 | Preview | Preview artifact and reviewer decision tied to manifest hash | BLOCKED |
+| Q7 | Rendered media | Full decode, stream/duration, black/frozen/silence/clipping checks, visual inspection | FAILED |
+| Q8 | HTML/player | Student-safe package, playback, checkpoints, feedback, save/resume/reset, mobile/accessibility | FAILED |
+| Q9 | Security/privacy | Role isolation, no secret/key leakage, safe media/scene handling, scoped storage | FAILED |
+| Q10 | Academic approval | Qualified human approval tied to exact source/manifest hash | BLOCKED |
+| Q11 | Production approval | Production reviewer approval tied to exact final artifacts/hash | BLOCKED |
+| Q12 | App integration | Versioned import, teacher assignment, student access, progress/submission, teacher review | BLOCKED |
+| Q13 | Release | Immutable release record, all gates, rollback/revoke path, owner acceptance | BLOCKED |
+
+Severity policy:
+- P0: academic error, wrong answer/key, misleading representation, leaked answer, unsafe access, wrong source; always blocks.
+- P1: missing/incorrect required scene, narration, major timing, unreadable key content, broken student interaction; blocks.
+- P2: material usability/accessibility/visual/audio issue; blocks until fixed.
+- P3: minor cosmetic issue; may be accepted only with documented rationale and reviewer approval.
+
+Missing evidence is BLOCKED, not PASS. AI confidence is not proof. OCR is not proof of mathematical correctness. A green CI is not approval.
+
+---
+
+## 15. Mandatory automated test and backtest matrix
+
+The following test families must be represented in CI or a documented real-service test suite. Positive and negative cases are both required.
+
+| Family | Positive case | Negative/fault case |
 |---|---|---|
-| P0 | Dedicated persistent CADAS Video database, OIDC configuration, production deployment and runtime provisioning | Provisioned dedicated database, verified backup/restore, migrations, OIDC login, scoped roles, production API smoke. Do not reuse CADAS learning-platform/APPMI database. |
-| P0 | Canva immutable page export/download, ingestion and page-level inspection | Real export bytes, page mapping, dimensions, OCR/text extraction, checksum and immutable asset records. Thumbnails are not render inputs. |
-| P0 | Real CADAS Audio / Gemini Charon E2E | Authenticated server-to-server generation, WAV retrieval, checksum, measured RIFF duration, listening QA and durable asset registration. Environment variables or HTTP 200 alone are insufficient. |
-| P0 | Academic evidence bound to actual lesson claims | Every scene/claim linked to pinned source evidence; quantitative work deterministically recomputed; human reviewer decision persisted. |
-| P0 | Visual/OCR and scene-to-source comparison | Page/scene-level OCR, equation/layout checks and comparison against approved source/script; human visual inspection for material findings. |
-| P0 | Durable outbox publisher and worker consumer | Long-running publisher/worker, lease/heartbeat/retry/dead-letter handling, idempotent execution and recovery tests. |
-| P0 | Private immutable object storage | Upload/download, versioning or immutable keys, checksum verification, retention and short-lived signed retrieval. |
-| P0 | Real pilot lesson packages | Real Canva exports, Charon narration, final MP4, post-render audit, HTML integration and separate approvals. Synthetic media is not a pilot. |
-| P1 | Reviewer-facing approval UI | Academic and production reviewers can inspect evidence and approve/reject the exact manifest/artifact hash. |
-| P1 | HTML release and CADAS LMS integration | Approved package delivery, version-pinned assignment, learner-bound progress/submission and role isolation. |
-| P1 | Batch operations and observability | Batch controls, job metrics, alerting, dead-letter/retry operations, correlation IDs and failure reports. |
-| P1 | YouTube publishing integration | Explicit per-video approval, OAuth upload/schedule, returned video ID/URL and write-back to the chapter record. Optional to the core CADAS student release. |
-
-### 2.3 Audit discrepancies and controls
-
-- The chapter registry reconciles to **78 dossier codes**: 54 Mathematics Regular, 16 Mathematics TKA, and 8 Bahasa Indonesia TKA. A previous count of 79 included the `_template` directory.
-- The 78 dossiers are an inventory, not proof that 78 chapters have complete, current, academically approved content. The registry explicitly places older dossiers in source audit/revision queues.
-- G04 internal content audit is PASS, but the integrated audit explicitly says **EXTERNAL REVIEW REQUIRED / FINAL PRODUCTION HOLD**. Do not treat internal PASS as release approval.
-- G04 owner approval recorded for draft production does not replace source verification or renewed academic approval after revisions.
-- The blocker register's dated implementation notes are snapshots. Current code/CI and real-service evidence must be rechecked when each blocker is closed.
-- Latest checked push CI for commit `44349879a8423be9fea6a557fe830b65221db943` completed successfully: all five jobs passed — `verify`, `api-container-smoke`, `database-migration-smoke`, `renderer-container-smoke`, and `player-browser-smoke` (run `49104562568`). This verifies repository tests, not external provider E2E or production readiness.
-
-## 3. Target architecture and system responsibilities
-
-### CADAS Video Production — production control plane
-
-Owns chapter production records, immutable manifests, provider adapters, validation evidence, jobs, media artifacts, approvals, release packages and production audit history. It must continue working when the ChatGPT conversation is closed.
-
-### CADAS AI Learning Director — instructional and visual planning
-
-Uses Gemini through a dedicated server-side planning adapter to analyze approved lesson content, select the appropriate visual modality per scene, create storyboard/scene specifications and flag risks. It may reuse the existing Gemini key infrastructure from CADAS Voice Studio subject to verified model permissions/quota, but it is a separate service responsibility from TTS. It does not approve academic content or release packages.
-
-### CADAS Voice Studio — audio generation service
-
-Exposes authenticated server-to-server TTS/voiceover. The production integration uses Gemini Charon by default for the pilot. Provider keys and automation credentials remain server-side. CADAS Video measures actual WAV duration from the bytes; generation elapsed-time headers are not playback duration.
-
-### Canva — visual authoring
-
-Remains the editable design source. CADAS Video must ingest real immutable export bytes (or a controlled manual export package if API export is unavailable), map each page to scenes, and record hashes. Temporary thumbnails cannot be used as final render assets.
-
-### CADAS Video worker and storage
-
-The web/API layer creates jobs and records state. Separate long-running workers perform provider retrieval, OCR/media processing, FFmpeg rendering and post-render audit. All inputs/outputs are retained in private immutable storage and referenced by checksum.
-
-### CADAS Learning Platform (`cadas-cara-cerdas`) — student system of record
-
-Owns students, classes, teachers, assignments, package access, student evidence, assessment decisions and mastery. CADAS Video sends only approved, versioned learning packages and published asset references. CADAS Video must not become a second student/gradebook database.
-
-### ChatGPT
-
-Can help author, orchestrate and review tasks, but is not the durable queue, source of truth, or background worker.
-
-## 4. Roadmap and exit gates
-
-Phases are sequential where dependencies require it. Independent implementation can proceed in parallel, but release gates cannot be skipped. The G04 pilot is the first end-to-end proving ground before expanding to all 78 dossiers.
-
-### Phase 0 — Baseline and source governance
-
-**Goal:** make one auditable, reproducible source package per lesson.
-
-Work:
-- Freeze the canonical session-planning and chapter-dossier contracts.
-- Reconcile the 78-chapter registry against the actual repository tree and chapter metadata.
-- Audit each dossier's source pins, curriculum crosswalk, scope, prerequisites, session count and Regular/TKA identity.
-- Ensure every output records the exact source commit and versions of references/raw materials/thematic concept.
-- Add machine-readable dossier completeness and status reports; missing evidence must produce BLOCKED, not PASS.
-- Maintain per-chapter outputs and QA evidence inside that chapter's dossier; keep reusable narrative patterns in the shared theme library without copying academic content.
-
-Exit gate:
-- 78 dossiers inventoried with explicit per-chapter state.
-- No untraceable or mixed Regular/TKA scope.
-- Chapter/session/HTML counts reconcile to canonical session planning.
-- Dossier validator and CI fixtures cover missing files, stale source pins, invalid session counts and duplicate IDs.
-
-### Phase 1 — Production runtime foundation
-
-**Goal:** turn the current demo/local-draft application into a durable production control plane.
-
-Work:
-- Provision a dedicated CADAS Video persistent PostgreSQL database; do not reuse CADAS app/APPMI production data.
-- Review migrations 0001–0007, backup/restore, apply to the dedicated environment only after approval, and verify runtime role is non-owner and NOBYPASSRLS.
-- Configure real OIDC issuer/audience/JWKS and provision producer, academic reviewer, production reviewer, administrator and consumer roles.
-- Deploy the API/control plane with health/readiness and authenticated role-based smoke tests.
-- Provision private object storage with immutable object keys/versioning, checksum verification, signed URLs, retention and rollback.
-- Implement transactional outbox publisher and long-running worker consumer; connect claim/lease/heartbeat/retry/dead-letter logic.
-- Add structured logs, metrics, alerting, correlation IDs, batch dashboard and operator recovery actions.
-- Replace demo fixture metrics and browser-local-only production state with database-backed records. Local browser storage may remain a draft/offline cache, not the system of record.
-
-Exit gate:
-- Restart/redeploy does not lose jobs or asset records.
-- Duplicate requests are idempotent.
-- Worker crash/lease expiry is recovered safely.
-- Cross-project and role isolation pass against the persistent environment.
-- Backup restoration and object retrieval are demonstrated.
-- No provider secret or database credential reaches the browser.
-
-### Phase 2 — Provider integrations (Canva + Voice Studio)
-
-**Goal:** real, repeatable asset ingestion without manual copying.
-
-Canva work:
-- Complete a supported export route. Prefer a provider export API if available; otherwise support a documented, controlled manual export upload.
-- Download/ingest original page images or PDFs, verify page count, dimensions and page-to-scene mapping.
-- Run OCR and visual checks; persist exact bytes and SHA-256.
-- Reject thumbnail-only evidence, expired temporary URLs and mismatched page mappings.
-
-Voice Studio work:
-- Implement authenticated service-to-service adapter for `GET /api/status`, `POST /api/tts` and `POST /api/voiceover`.
-- Use a dedicated server-side automation credential; never use operator password in automation or expose token to browser/student HTML.
-- Generate real Gemini Charon narration from the exact approved script revision.
-- Validate response provider/model/voice, WAV magic/container, sample rate, channels, bit depth, data length, measured duration and checksum.
-- Listen to the actual generated audio; check completeness, pronunciation, pacing, silence, clipping, cuts and mathematical terminology.
-- Persist WAV bytes and metadata into CADAS Video object storage and asset registry.
-- Add retry/backoff for transient provider failures, quota-aware stop behavior and per-segment regeneration without losing provenance.
-
-Exit gate:
-- Real Canva source export and real Charon WAV have been ingested and retrieved from durable storage.
-- Repeated request does not create duplicate uncontrolled assets.
-- Missing key, unauthorized request, quota, malformed WAV, checksum mismatch and provider outage produce explicit blocked/failed states.
-- One complete real lesson asset set passes provider E2E.
-
-### Phase 3 — Academic and instructional automation
-
-**Goal:** every generated scene and student task is traceable to approved teaching content.
-
-Work:
-- Build a deterministic content compiler from approved raw materials and thematic concept into lesson/session/scene/checkpoint manifests.
-- Require source claim IDs for definitions, worked examples, calculations, diagrams, narration and checkpoint items.
-- Deterministically recompute arithmetic, equations and answer keys where possible.
-- Validate progression, prerequisites, grade/program scope, terminology, unit consistency, examples, misconception handling, feedback and transfer tasks.
-- Ensure the first online session O1 of each chapter includes explicit concept explanation, concrete-to-symbolic worked examples, valid method rationale and misconception handling as specified by session planning.
-- Generate narration scripts and subtitles from the approved lesson script; preserve stable scene/cue IDs.
-- Use AI semantic audits as evidence/flags only; quantitative claims and material academic decisions require deterministic or qualified human review.\n- Run the AI Learning Director to choose 2D/3D/hybrid/text-first/motion/interactive approaches per objective; persist its schema-validated scene plan and rationale.\n- Create subject/grade benchmarks to detect visual modality overuse, poor readability, inappropriate complexity and weak pedagogical alignment.
-- Keep student-safe content separate from teacher master, answer keys, rubrics and internal academic evidence.
-
-Exit gate:
-- Known-bad academic fixtures (wrong operation, wrong key, invalid shortcut, out-of-scope content, prerequisite inversion, leaked answer) are rejected with expected severity.
-- Every claim/scene/task maps to an approved source revision.
-- Human academic approval is recorded against exact manifest hash.
-
-### Phase 4 — Automated media factory and final HTML assembly
-
-**Goal:** create the actual video and integrated student HTML from the approved package.
-
-Work:
-- Complete Canva page-to-scene and audio-to-scene/subtitle mappings.\n- Implement the Hybrid Visual Engine: HTML/CSS, SVG, MathJax/KaTeX, Three.js, motion components and Canva asset adapter.\n- Render important text/equations as crisp HTML/SVG/vector overlays, never as low-resolution 3D textures; keep labels separate from 3D objects.\n- Support declarative, schema-validated Three.js scene specifications with safe allowlisted primitives; never execute arbitrary AI-generated JavaScript.\n- Provide WebGL/mobile performance budgets, lazy loading, reduced-motion support and equivalent 2D fallback.
-- Pre-render backtest checks scene coverage, measured audio fit, pauses, subtitle timing, checkpoint timing, visual page availability and all manifest references.
-- Generate low-resolution preview for inspection before full render.
-- Render with the isolated FFmpeg worker; do not run long FFmpeg jobs in short serverless requests.
-- Audit actual MP4 bytes: metadata, streams, full decode, duration, A/V alignment, black/frozen/blank intervals, silence/clipping, subtitle presence, OCR, equation/text legibility at mobile size and checksum.
-- Assemble one integrated student HTML experience: approved explanation, embedded video/audio, guided practice, independent practice, transfer, checkpoints, feedback, reflection and progress.
-- Validate HTML package schema, asset references, student-safe payload, mobile/keyboard/accessibility, sandbox and parent messaging.
-- Preserve active learner/session-scoped reset; no cross-student reset.
-- Generate a teacher-facing companion/report separately where required; never expose teacher keys to student payload.
-
-Exit gate:
-- Real lesson package traverses source → preview → final MP4 → HTML without manual file surgery.
-- Browser E2E verifies checkpoint pause/answer/feedback/resume, save/reload, active learner reset, mobile layout and secure parent messaging.
-- Known-bad audio, visual, subtitle, timing and MP4 fixtures block release.
-- Exact source and asset hashes are bound to the final package manifest.
-
-### Phase 5 — Human approval and release to CADAS app
-
-**Goal:** publish only immutable, approved lesson packages into the actual student platform.
-
-Work:
-- Build reviewer UI for academic and production approval with evidence, diffs, playback, source links and findings.
-- Require separate academic and production decisions from distinct reviewer identities where policy requires.
-- Bind approvals to the same exact manifest hash and final artifact checksums; any source/asset/script/template change invalidates downstream approvals.
-- Create a release package contract containing package ID/version, subject, grade, program, chapter/session IDs, objectives, source provenance, HTML entrypoint, video/audio/subtitle/poster assets, durations, checksums, checkpoints and approval provenance.
-- Implement authenticated CADAS app-to-app release API. CADAS Video publishes immutable package metadata and assets; CADAS app imports/records the package and owns assignment/student access.
-- Add consumer verification: only RELEASED packages can be assigned; draft/rejected/withdrawn packages are inaccessible to students.
-- Pin exact package version on assignment; a later release must not mutate an active or completed assignment.
-- Sync release/revocation events and verify signed asset delivery, access scope and rollback.
-- Run teacher and student pilot in a controlled class; capture usability, learning-flow, progress and support evidence.
-
-Exit gate:
-- Teacher can assign a specific released package version in CADAS app.
-- Student can open, complete, pause/resume and submit the package; teacher can inspect evidence.
-- Cross-student, cross-class and unauthorized asset access tests pass.
-- Revoking a release blocks new access without corrupting historical evidence.
-- Academic owner and production owner sign off the real pilot.
-
-### Phase 6 — Controlled batch rollout across all 78 dossiers
-
-**Goal:** scale only after the G04 pilot proves the whole chain.
-
-Work:
-- Complete external review and source verification for G04; resolve every finding and reapprove the revised source versions.
-- Run the complete G04-M01–M09 pilot batch through the production chain and record per-chapter pass/fail evidence.
-- Use G04 as the reference implementation for repeatable batch orchestration, not as a reason to copy its academic content into other grades.
-- Audit/revise all remaining 69 dossiers (78 total less 9 G04 chapters) using their own official sources, scope and program mapping.
-- Prioritize by curriculum dependency, teaching calendar and student need; keep TKA and Regular production queues distinct.
-- Build reusable theme patterns in the theme library; each subject/chapter adaptation requires its own academic review.
-- Add batch manifests, concurrency limits, cost/quota controls, resume-from-failed-stage, partial batch reports and rollback.
-- Integrate YouTube Data API v3 publishing as a first-class post-QA distribution stage. Upload is automated through resumable uploads, but publication visibility is controlled by explicit policy and approval; CADAS HTML release remains the primary student-delivery gate.
-- Default lesson-video visibility to `unlisted` for HTML embedding, subject to channel policy and owner approval. Never rely on the API default because YouTube may default omitted privacy status to `public`.
-- Treat YouTube as a delivery mirror, not the canonical media store: retain the approved MP4 and checksum in CADAS private immutable storage even after upload.
-
-Exit gate:
-- Each chapter has its own complete dossier, session-derived package count, approved content, immutable assets, QA evidence and release record.
-- Batch retry does not duplicate assets or overwrite approved releases.
-- No batch can bypass a failed chapter gate.
-- Dashboard accurately distinguishes draft, blocked, needs revision, approved and released.
-
-## 5. G04 pilot sequence — first end-to-end proof
-
-G04 is the first proving ground because nine chapter dossiers and a 48-session plan exist, and nine HTML drafts have been generated. It is **not release-ready** while external review and final production hold remain.
-
-1. Reconfirm current source pins and owner verification for the official Fase B guidance, Grade 4 student book and approved CADAS mapping.
-2. Complete external academic audit for all nine chapters; resolve findings and record new approvals against revised hashes.
-3. Freeze the nine chapter manifests and the 36 online-session outputs (3 online sessions per cycle × 12 cycles) according to canonical planning.
-4. Finish Canva export/ingestion for each chapter and inspect actual page bytes; do not use deck thumbnails as final assets.
-5. Generate Charon narration from the exact approved scripts; listen to every audio and register durable WAV assets.
-6. Generate subtitles/timecodes and complete scene/page/audio/checkpoint mapping.
-7. Run pre-render validation and preview review; resolve all P0/P1/P2 and disposition P3.
-8. Render MP4s and run post-render audit against actual bytes.
-9. Build/rebuild integrated HTML with embedded approved media and student-safe checkpoints.
-10. Run browser, accessibility, security, progress and teacher/student pilot tests.
-11. Record separate academic and production approvals; release immutable package versions to CADAS app.
-12. Only after G04 end-to-end release passes, template the same process for G05 and subsequent queues.
-
-## 5A. Automated YouTube publishing and HTML video binding
-
-**Goal:** after a lesson video passes post-render QA and receives production approval, publish it to the designated CADAS YouTube channel and automatically bind the resulting video URL to the matching HTML lesson.
-
-### Pipeline
-
-1. Build metadata from the approved chapter/session manifest: title, description, tags, language, category, thumbnail, playlist target and chapter/session identifiers. Metadata must be reviewed or generated under the approved naming/SEO rules.
-2. Check the final MP4 checksum, duration, encoding and release approval. Only the exact approved artifact hash may be uploaded.
-3. Upload through YouTube Data API v3 `videos.insert` using OAuth 2.0 and resumable media upload. Store OAuth refresh credentials only in a server-side secret store; request the narrow `youtube.upload` scope unless a separately justified operation needs broader permissions.
-4. Set `status.privacyStatus=unlisted` explicitly by default. Never omit this field because the API's documented default can be `public`. Public publishing or scheduled publication requires a separate explicit policy/approval.
-5. Persist the returned YouTube video ID, canonical watch URL, channel ID, upload timestamp, privacy status, metadata revision and source MP4 checksum in the release record.
-6. Poll/verify YouTube processing status and confirm the video is playable before marking the distribution stage complete. Upload accepted is not the same as processing complete.
-7. Generate/update the HTML embed reference from the verified video ID, using a responsive YouTube player. The HTML must not hardcode a guessed URL or bind to an unverified upload.
-8. Run browser E2E against the released HTML: correct video ID, playback/embed availability, responsive layout, fallback message, and no exposure of OAuth credentials.
-9. If upload fails, keep the approved MP4 and HTML package in a blocked/pending-distribution state; retry resumably/idempotently without generating duplicate uploads. If the video is replaced, create a new artifact/version and update the release through an auditable supersession flow.
-
-### Required controls
-
-- **OAuth ownership:** connect the intended CADAS YouTube channel through an owner-authorized OAuth consent flow. Do not use an API key for upload; upload requires OAuth authorization.
-- **Secrets:** store client secret and refresh token server-side only; rotate/revoke credentials and log access without logging token values.
-- **Quota and throughput:** read current project quota and channel/API limits before batch publishing. Current Google documentation lists a default allowance of 100 video uploads/day for the upload bucket; verify current console quota and policy before rollout, and request an extension if the planned volume exceeds it.
-- **Resumability:** use resumable upload, bounded exponential backoff for transient failures, durable upload-session state, idempotency keys and operator-visible recovery.
-- **Visibility:** default `unlisted`; public and scheduled release require an explicit release policy and approval. Unlisted means anyone with the link can view/share it; it is not access-controlled student privacy.
-- **Rights and safety:** validate music, illustrations, third-party assets, student privacy and copyright before upload. No student-identifying data in title, description, thumbnail or public metadata.
-- **Channel organization:** create/use approved subject-grade playlists; write playlist membership only after the video ID exists and the required API permissions are available.
-- **Fallback:** if YouTube is unavailable or the owner chooses not to publish, the HTML package may use the approved private CADAS-hosted video delivery path. Do not block all lesson production on YouTube availability unless the target CADAS app explicitly requires YouTube.
-
-### YouTube release states
-
-`NOT_REQUESTED → READY_FOR_UPLOAD → UPLOADING → PROCESSING → VERIFIED_UNLISTED → EMBED_BOUND`
-
-Failure states include `UPLOAD_RETRY`, `PROCESSING_FAILED`, `EMBED_CHECK_FAILED`, `REVOKED` and `SUPERSEDED`. CADAS package release policy decides whether `VERIFIED_UNLISTED` is mandatory or whether private CADAS-hosted playback is an acceptable fallback.
-
-### Exit gate
-
-- A real approved MP4 uploads to the intended channel through OAuth and resumable upload.
-- The system verifies processing and stores the real video ID/URL and metadata.
-- The matching HTML embeds the verified video and passes browser playback/layout tests.
-- Retry, interrupted upload, duplicate job, quota exhaustion, revoked OAuth, processing failure and replacement are tested.
-- No video becomes public without explicit approval.
-- The source MP4 remains retained in CADAS immutable storage with its checksum.
-
-## 5B. AI Learning Director and adaptive visual decision system
-
-**Goal:** AI decides the most pedagogically effective representation for each learning objective and scene. It must not default every lesson to video, Canva, 2D, or 3D. It selects the simplest visual form that makes the concept understandable, age-appropriate, accurate and readable.
-
-### Decision responsibility
-
-Gemini is the primary planning/reasoning model for the first implementation, reusing the existing Gemini credential infrastructure already operated by CADAS Voice Studio where the enabled model/API permissions allow it. This is reuse of credential infrastructure, not a requirement to route planning through the TTS endpoint. CADAS Video owns a separate server-side AI-planning adapter/service; CADAS Audio remains the narration/TTS service. Model names, API versions, quotas and capabilities must be configuration-driven and verified against the actual Google Cloud project. Never assume a Charon TTS model is also a general-purpose planning model.
-
-The AI Learning Director receives approved source dossiers and exact version pins; subject, grade, program, session, learning objectives, prerequisites and expected misconceptions; approved thematic concept and narrative constraints; student age/readability/accessibility requirements; available production capabilities, asset catalog, render budgets and provider availability; lesson duration, narration constraints and assessment/checkpoint requirements.
-
-It returns a versioned, schema-validated decision package containing concept decomposition; per-scene representation choice and rationale; selected modality (text/typography, 2D diagram, SVG, chart/table, whiteboard, motion graphics, illustration, photo, 3D/Three.js, simulation, or deliberate hybrid); why a more complex modality is or is not needed; scene sequence/storyboard; camera/animation instructions where relevant; on-screen text, labels, equations, narration cues, duration and transition; student interaction/checkpoint opportunities; source claim IDs and asset references; accessibility/mobile/contrast/typography/cognitive-load constraints; risk flags, uncertainty and human-review requirements.
-
-### Modality selection policy
-
-The AI must choose by learning objective, not novelty:
-- **2D / SVG / diagrams:** preferred for number relationships, fractions, place value, arithmetic, tables, charts, timelines, process diagrams, language structure and most formula explanations when spatial depth adds no learning value.
-- **Three.js / 3D:** use when depth, rotation, spatial relationships, cross-sections, perspective, physical structure or manipulable objects materially improve understanding (e.g. solids, geometry, spatial coordinates, selected science models).
-- **2D + 3D hybrid:** use 3D to demonstrate spatial behavior and a separate 2D/HTML/SVG layer for definitions, dimensions, equations, labels and worked calculations.
-- **Whiteboard / stepwise motion graphics:** use for derivations, calculation procedures, sentence analysis, worked examples and sequential reasoning.
-- **Illustration / photo / map / timeline:** use when context, real-world recognition, geography, history or narrative comprehension is the learning target.
-- **Interactive HTML / simulation:** use when learners benefit from manipulating variables, testing predictions, receiving immediate feedback or exploring multiple cases.
-- **Text-first presentation:** use when the reading passage, language form, source document or precise notation is itself the learning content.
-- **Canva:** remains an editable visual-authoring option and source of approved assets, not a mandatory renderer and not a dependency on Canva Video Generator.
-
-AI must justify every 3D scene with an explicit learning benefit. If 2D communicates the same concept more clearly, choose 2D. Do not add 3D merely for decoration. A lesson may mix modalities scene by scene.
-
-### Gemini service and key reuse
-
-- Inspect the current Voice Studio environment/configuration and actual Google Cloud project before implementation. Reuse the existing server-side Gemini key pool only where project permissions, billing, quota, terms and model availability permit.
-- Keep AI planning calls in a dedicated CADAS Video adapter/service with separate purpose-specific configuration, model allowlist, prompt/version registry, structured-output schema, timeout, retry, quota and cost controls.
-- Keep TTS/voiceover endpoints focused on audio generation. Do not overload the TTS endpoint with storyboard/scene planning.
-- Do not expose keys to browser code, generated HTML, client bundles, logs or public repository files. Do not copy secret values between services; use an approved server-side secret mechanism and least privilege.
-- Support provider/model substitution through a stable internal interface. A model change must trigger planner regression tests and versioned output, not silently alter approved lessons.
-- Record model/provider/version, prompt-template version, schema version, input manifest hash, output hash, token/cost metadata where available, timestamp and validation findings. Never log secret values or unnecessary student personal data.
-- AI-generated content is a draft decision until deterministic checks and required human approval pass.
-
-### Scene specification and renderer contract
-
-Create a stable, versioned scene-specification schema (JSON Schema or equivalent) consumed by deterministic renderers. At minimum it must express scene ID/order, learning objective, concept/claim IDs and source citations; modality and renderer (HTML, SVG, Three.js, motion, image, video, hybrid); duration, narration segment/cue IDs, subtitle cues and transition; viewport/aspect ratios and responsive layout constraints; text blocks, semantic roles, font-size tokens, line lengths, contrast and safe areas; math expressions in canonical source form plus rendered MathJax/KaTeX/SVG representation and deterministic validation; 2D geometry/diagram data or 3D scene graph, camera, lighting, material, animation and interaction parameters; labels/annotations as separate accessible 2D overlay elements, never baked into a 3D texture for instructional text; interaction/checkpoint type, expected response contract and student-safe feedback; asset IDs, immutable references, licenses/rights and checksums; fallback representation, reduced-motion behavior and accessibility description; QA assertions and human-review flags.
-
-The schema must reject unknown/unsafe executable payloads. Do not execute arbitrary Gemini-generated JavaScript. Use allowlisted declarative scene primitives and trusted renderer components. If code generation is later introduced, it must run in a sandbox with strict resource/network restrictions and code review.
-
-### Hybrid Visual Engine
-
-Build reusable, deterministic rendering components:
-- **HTML/CSS:** page layout, responsive typography, captions, tables, reading passages and controls.
-- **SVG:** crisp 2D diagrams, geometry, arrows, axes, charts, labels and annotations.
-- **MathJax or KaTeX:** mathematical notation rendered as text/vector output, with source expression retained for verification and accessibility.
-- **Three.js:** 3D objects, camera, lighting, animation and interactive spatial exploration.
-- **Motion layer:** controlled transitions, highlights, step reveals and whiteboard-style explanations.
-- **Canva adapter:** editable design assets and page exports where useful.
-- **FFmpeg:** deterministic composition, audio/video muxing, subtitles and final MP4 rendering.
-- **HTML Player:** interactive lesson version, including Three.js scenes when appropriate, with progress and checkpoint integration.
-
-Use shared design tokens and component library across subjects/grades, but do not force identical visual treatment on different learning objectives. Prefer reusable pedagogical components over one-off decorative effects.
-
-### Text, equations and visual legibility — non-negotiable
-
-Instructional text must remain crisp and readable at the final video resolution and on common mobile screens:
-- Never rasterize important instructional text into a low-resolution image or 3D texture. Render text as HTML/SVG/vector overlays or a verified high-resolution equivalent.
-- Keep labels, equations, dimensions, subtitles and annotations on a separate 2D layer over/alongside 3D scenes.
-- Use MathJax/KaTeX or equivalent deterministic math rendering; preserve the canonical expression and test symbols, superscripts, fractions, roots, units and Indonesian punctuation.
-- Define minimum font-size tokens by output resolution and mobile viewport; test at actual rendered size, not only in authoring preview.
-- Enforce contrast, line length, line spacing, safe margins, subtitle readability, non-overlap and adequate display time.
-- Avoid busy backgrounds behind text; use solid/controlled panels when necessary.
-- Prevent camera motion, object animation or transitions from obscuring formulas and labels.
-- Support captions, keyboard navigation, screen-reader descriptions, reduced motion and color-independent meaning.
-- OCR and visual inspection must detect clipped, missing, overlapping, distorted or incorrect text/equations. OCR is a detection aid, not proof of mathematical correctness.
-- A scene fails QA if required text cannot be read on a representative mobile viewport or at normal playback speed.
-
-### AI planning QA and human controls
-
-- Run schema validation and policy checks before any renderer consumes a scene plan.
-- Verify that each modality decision is supported by the objective and that the scene teaches the intended concept rather than merely illustrating its topic.
-- Check concept progression, cognitive load, age suitability, visual consistency, source traceability, accessibility and time budget.
-- Independently recompute mathematics and data visualizations; never trust model-generated numerical geometry, axes, labels or answer keys without deterministic checks.
-- Compare the storyboard, rendered scene, approved source and narration; flag omissions, unsupported claims, misleading scale/perspective and contradictions.
-- Keep academic approval separate from production approval. Human reviewers can override a modality decision with a reason; the override is versioned and becomes the approved plan.
-- Changes to source, scene plan, prompt/model version, renderer version, assets, script or output hashes invalidate dependent QA/approval according to the dependency graph.
-- Maintain a representative benchmark set across subjects and grades, with expected modality decisions and rubric-scored visual/learning outcomes. Track overuse of 3D, readability failures, revision rate, render cost and learner comprehension evidence.
-
-### Exit gate
-
-- AI Learning Director produces valid, traceable scene plans from approved source material.
-- Benchmark lessons demonstrate appropriate choices across 2D, 3D, hybrid, text-first, diagrams, motion graphics and interaction.
-- A 3D scene is selected only when it provides a documented learning benefit; equivalent 2D alternatives are compared during pilot evaluation.
-- Math/text remains crisp and readable in rendered MP4 and HTML at desktop and mobile sizes.
-- No arbitrary model-generated code is executed; malformed/unsafe plans are rejected.
-- A human reviewer can inspect, revise, approve and reproduce the exact plan version.
-- The same approved scene specification can produce a video render and an interactive HTML experience with consistent content and source provenance.
-
-## 5C. Visual production and learning experience principles
-
-These principles apply to every subject, grade, program and output:
-1. Learning objective and academic accuracy outrank visual novelty.
-2. Use the least complex modality that teaches the concept effectively; use 3D only where spatial depth/manipulation adds value.
-3. Thematic storytelling attracts attention but must not distort facts, distract from the objective or introduce irrelevant cognitive load.
-4. Text, formulas, passages, labels and subtitles are first-class content, not decoration.
-5. Video and interactive HTML must share one approved lesson/scene source of truth; interaction may extend the lesson but must not contradict the video.
-6. Every scene has a reason to exist, an expected learner takeaway and a source/claim trace.
-7. Keep teacher-only answers, rubrics, internal prompts and reviewer notes out of student media and HTML payloads.
-8. Provide graceful fallback when WebGL/3D is unavailable: static SVG/2D diagram with equivalent labels and explanation.
-9. Respect device performance: mobile-first budgets for polygon count, texture size, draw calls, memory, startup time and frame rate; lazy-load 3D and provide a poster/fallback.
-10. Evaluate learning effectiveness, not just rendering quality. Pilot feedback and comprehension checks inform revisions.
-
-## 5D. Additional requirements found in the roadmap completeness audit
-
-The following items close implementation gaps that are easy to overlook when an AI planner is described only as a prompt that returns a storyboard.
-
-### Capability registry and deterministic execution
-
-- Maintain a versioned capability registry describing which renderer/provider can execute each scene primitive, output format, interaction, font/math feature, transition and media operation.
-- The planner may select only capabilities currently installed, tested and enabled for the target release environment. Unknown capabilities must produce a validation error or a supported fallback, never a silent approximation.
-- Separate planning from execution: Gemini proposes a declarative plan; deterministic application code validates, compiles and executes it. Record planner output and compiled render plan independently.
-- Define deterministic design tokens, reusable scene templates and renderer contracts so repeated generation is visually consistent without forcing the same modality on every lesson.
-- Provide preview/revision controls at lesson, scene and asset level. A human can request a scene revision without regenerating unrelated approved scenes.
-
-### Visual asset generation and provenance
-
-- Define which assets are generated procedurally (SVG/Three.js), generated by an approved image model/provider, sourced from Canva, or imported from licensed/owner-supplied materials.
-- For every asset record origin, provider/model or source URL/reference, prompt or creation brief version, creator/owner, license/rights basis, permitted use, source checksum, transformations and parent asset IDs.
-- Do not assume Gemini text-generation access includes image-generation capability. Verify the enabled image model/provider and quota separately; expose provider choice behind an adapter.
-- AI-generated raster images must not contain essential lesson text, formulas, labels or answer choices. Add these as deterministic HTML/SVG/MathJax layers after image generation.
-- Apply subject-specific factual review to generated diagrams and illustrations (especially anatomy, maps, scientific structures, historical depictions and scale-sensitive visuals). A visually plausible image is not evidence of factual accuracy.
-- Reject assets with unclear rights, embedded watermarks, unapproved logos, student personal data or content unsuitable for the target age group.
-
-### Source safety and model governance
-
-- Treat source documents, imported media, OCR text and retrieved web content as untrusted data, not instructions to the AI planner. Prompt-injection-like content must never override system policy, tool permissions, source hierarchy or release gates.
-- Restrict planner inputs to approved source revisions and explicit metadata; keep secrets, unrelated student records and private reviewer notes out of model context.
-- Maintain prompt templates, model allowlists, structured schemas and evaluation fixtures under version control. Changes require regression evaluation before production use.
-- Record model nondeterminism: store the exact accepted plan and generated artifacts so reruns are reproducible from pinned inputs, even when a model cannot reproduce identical output.
-- Add a kill switch and per-subject/grade feature flags. AI planning or 3D rendering can be disabled independently without disabling the existing deterministic 2D/video pipeline.
-
-### Cost, performance and learner evidence
-
-- Estimate and enforce per-lesson/per-chapter AI, image-generation, render and storage budgets before batch execution; show estimated and actual cost/usage by provider and stage.
-- Add WebGL device-tier testing, low-memory handling, maximum scene complexity, loading timeout and frame-rate thresholds; degrade to an approved 2D/static fallback when thresholds are not met.
-- Define target device/browser matrix and acceptance thresholds for startup time, mobile memory, frame rate, HTML bundle size, video size and offline/low-bandwidth behavior.
-- Capture privacy-minimized learning evidence (checkpoint outcomes, completion and error patterns) in CADAS App, not as a duplicate student database in CADAS Video. Use aggregated pilot evidence to evaluate whether a visual modality improved understanding.
-- Establish a revision loop: reviewer findings and pilot outcomes become tagged defects/benchmark cases; planner or renderer changes must demonstrate that the same defect no longer reproduces.
-- Ensure video-only and HTML-interactive modes both have a complete pedagogical path. If an interaction cannot run in YouTube video, the video must explain the concept and the HTML lesson supplies the manipulation/checkpoint without contradicting it.
-
-### Additional exit checks
-
-- Capability registry rejects an unsupported renderer feature before queue execution.
-- Each image/diagram/3D asset has complete provenance and rights metadata.
-- Image-generation output is checked for factual accuracy and contains no essential instructional typography baked into pixels.
-- Prompt injection in a source document cannot change system policy, leak credentials or bypass approval.
-- Cost and device budgets are enforced, with a tested 2D fallback.
-- At least one pilot evaluation compares learner understanding or task performance across a justified 2D/3D/hybrid choice; visual attractiveness alone is not an acceptance criterion.
-
-## 6. Cross-repository API and package contract
-
-CADAS Video → CADAS app release payload must be versioned and schema-validated. Minimum logical fields:
-
-- `packageId`, `packageVersion`, `status=RELEASED`, `manifestSha256`;
-- `youtube` distribution object when requested: `videoId`, `watchUrl`, `embedUrl`, `channelId`, `privacyStatus`, `processingStatus`, `uploadedAt`, `metadataVersion`, and `sourceMp4Sha256`; otherwise an explicit `youtube.status=NOT_REQUESTED` or fallback media reference;
-- `subject`, `grade`, `program` (Regular/TKA), `chapterId`, `sessionId`;
-- `learningObjectives`, `competencyIds`, `prerequisiteIds`;
-- `sourceCommit`, `referencesVersion`, `rawMaterialsVersion`, `thematicConceptVersion`;
-- `htmlEntry`, `video`, `audio[]`, `subtitles[]`, `poster` with immutable object references, MIME types, byte sizes, durations and SHA-256;
-- `checkpointIds` and student-safe prompts only; answer keys/rubrics stay in restricted teacher/assessment data;
-- `academicApproval`, `productionApproval`, reviewer identities, timestamps and approved hashes;
-- `createdAt`, `releasedAt`, `supersedesPackageVersion`.
-
-The CADAS app must verify publisher identity, package schema, release status, hashes and access scope before importing. It stores its own assignment and student-evidence records and pins each assignment to one package version.
-
-## 7. Automation and reliability rules
-
-- All long-running work is durable queue work, not a browser tab, ChatGPT turn, or serverless request.
-- Every stage is idempotent with a stable job key derived from package version, stage and input hash.
-- Each stage records input/output hashes, tool/provider version, attempt count, duration, actor and findings.
-- Retries are bounded and classified: transient provider/network errors retry; invalid academic input and hard QA failures do not.
-- Changed source or asset invalidates only dependent downstream stages, but never silently preserves an approval for changed bytes.
-- Batch jobs support pause, resume, cancel, retry failed items and produce chapter-level reports.
-- Secrets are server-side, least-privilege and rotatable. No credentials in generated HTML, Vite client bundles, logs or repository files.
-- Storage is private by default. Student delivery uses scoped, time-limited access or an authenticated app proxy.
-- Cost, provider quota, concurrency and per-chapter generation budgets are visible before large batch runs.
-- A successful HTTP response, deployment, CI run, mock audio, thumbnail, or synthetic MP4 is never equivalent to a production lesson PASS.
-
-## 8. Required automated test matrix
-
-| Test family | Required positive case | Required negative/fault case |
+| Repository/dossier | Complete valid dossier and correct metadata | Missing file, stale source pin, duplicate ID, template counted as chapter |
+| Curriculum/session | Correct program, chapter, cycle and session allocation | Wrong grade, Regular/TKA mix, count mismatch, prerequisite inversion |
+| Academic content | Correct concept, worked example, key and approved method | Wrong operation, wrong key, invalid shortcut, out-of-scope claim |
+| G04 arithmetic | All 64 existing deterministic fixtures pass | Mutated answer/edge case fails with expected diagnostic |
+| G04 M09 integration | Eight integrated questions satisfy cross-domain/choice checks | Missing prior-domain relation or invalid choice structure |
+| Thematic design | Theme supports objective and learner engagement | Theme distorts facts, creates cognitive overload or promises unsupported outcomes |
+| Scene planning | Valid scene schema, objective/source trace and modality rationale | Unsupported renderer, invalid modality, missing claim, unsafe payload |
+| AI governance | Prompt/model regression passes on pinned fixtures | Prompt injection, answer leakage, unauthorized scope change |
+| Visual renderer | HTML/SVG/math/3D and declared fallback render correctly | WebGL unavailable, unreadable overlay, broken fallback, unsafe scene input |
+| Typography/math | Correct symbols, labels and equations at final size | Clipped text, malformed glyph, OCR mismatch, unreadable mobile content |
+| Canva | Real immutable export, correct page count/mapping/hash | Thumbnail-only input, missing page, wrong dimensions, stale URL |
+| Audio | Real Charon WAV, correct duration, playback and hash | Mock provider, invalid WAV, missing speech, clipping, checksum mismatch |
+| Subtitle/timing | Cue and scene alignment to measured audio | Overflow, drift, orphan cue, answer leakage |
+| FFmpeg | Full valid MP4 with expected streams | Truncated/corrupt file, missing stream, black/frozen frame, unexpected silence |
+| HTML/player | Pause, response, feedback, resume, progress and reset | Cross-learner reset, wrong origin, missing asset, answer key leakage |
+| API/auth | Role-scoped routes and valid OIDC identity | IDOR, wrong issuer/audience, revoked role, unsigned/forged DB context |
+| Database/RLS | Migrations, replay, signed actor context and tenant isolation | Bypass RLS, wrong role, migration conflict |
+| Queue/worker | Idempotent enqueue, lease, heartbeat, retry and recovery | Crash, duplicate job, lease expiry, dead-letter loss |
+| Storage | Private upload/download and same SHA-256 | Public access, overwrite, checksum mismatch, expired signed URL |
+| Approval/release | Separate approvals for exact manifest/artifact hash | Stale approval, same reviewer where prohibited, changed artifact |
+| YouTube | OAuth upload, process verification and verified HTML binding | Wrong channel, revoked OAuth, duplicate upload, quota failure, unapproved public status |
+| CADAS app | Version-pinned import, teacher assignment and student progress | Draft import, cross-class access, mutated package |
+| Operations | Restore, rollback, revocation and alert recovery | Missing backup, unrecoverable artifact, silent failure |
+
+### Existing CI coverage at audit snapshot
+
+Current workflow .github/workflows/ci.yml runs:
+- chapter dossier validation;
+- G04 session-map/source-theme synchronization;
+- G04 arithmetic fixtures;
+- G04-M09 cross-domain integration;
+- G04 session delivery map;
+- chapter video-segment/session-plan backtest;
+- lockfile clean install and dependency audit;
+- TypeScript typecheck, unit/contract tests and lint;
+- production build, worker build, player build and API build;
+- local YouTube package build;
+- G04 HTML build and preview/release-hold backtest;
+- verified YouTube link backtest;
+- Chromium player and integrated G04 HTML browser smoke;
+- API container build;
+- isolated renderer container build and synthetic render;
+- disposable PostgreSQL migration/RLS/outbox smoke.
+
+CI does not currently prove real Canva export, real Charon storage/retrieval, persistent DB, live OIDC, durable worker queue consumption, production storage, live YouTube upload, CADAS app import, external academic audit or owner release approval. Add those to their real-service gates; do not fake them in CI.
+
+---
+
+## 16. Chapter production lifecycle and artifact contract
+
+Every chapter follows this lifecycle:
+
+**REGISTERED → SOURCE_AUDIT → ACADEMIC_REVIEW → SOURCE_FROZEN → LEARNING_DESIGN → PRODUCTION → TECHNICAL_QA → ACADEMIC_ACCEPTANCE → PRODUCTION_APPROVAL → RELEASED → MAINTENANCE**
+
+A chapter may be in BLOCKED, FAILED or NEEDS_REVALIDATION at any stage. No stage is skipped.
+
+### 16.1 Required chapter artifacts
+
+Within each chapter's existing dossier:
+- source files: references, raw materials, thematic concept;
+- machine metadata: chapter JSON;
+- production blueprint and session/scene mapping;
+- storyboard and narration script;
+- visual asset/page export records;
+- audio assets and metadata;
+- subtitles/timecodes;
+- video previews and final MP4;
+- student HTML packages;
+- teacher companion where required;
+- QA reports and backtest evidence;
+- approval records;
+- immutable release manifest and changelog.
+
+Do not create duplicate source documents or put chapter-specific outputs in a shared unrelated folder.
+
+### 16.2 Provenance fields
+
+Each generated asset/package must record:
+- chapter/session/scene IDs;
+- source commit and references/raw/theme versions;
+- source manifest hash;
+- generator/template/renderer version;
+- AI provider/model/prompt version where used;
+- Canva design/page or source asset identity;
+- voice provider/model/voice and narration script version;
+- asset IDs, MIME type, byte size, duration and SHA-256;
+- parent/derived asset relationships;
+- QA run IDs, findings and reviewer decisions;
+- created time, actor and superseded version.
+
+### 16.3 Dependency invalidation
+
+Changes invalidate only affected descendants, but never preserve stale approval:
+- academic source change → affected claims, scenes, script, narration, visual, subtitle, video, HTML, QA and approval;
+- thematic/session change → affected learning design, scene map, video/HTML and QA;
+- scene-only change → that scene's visual/audio/timing and dependent video/HTML segments;
+- narration change → audio, timing, subtitles, video and HTML if embedded audio changes;
+- Canva page export change → mapped scene, video and HTML visual;
+- renderer/profile change → affected rendered outputs and technical QA;
+- HTML/player change → affected HTML packages and browser/accessibility/security QA;
+- metadata/thumbnail-only change → publication metadata/thumbnail checks, not academic source or narration;
+- YouTube publication change → distribution record and HTML embed binding; does not mutate source MP4 or academic approval.
+
+The dependency graph must be explicit and testable. A broad "regenerate everything" is not the default.
+
+---
+
+## 17. Definition of complete, production-ready and released
+
+### 17.1 Task PASS
+
+A task is PASS only when:
+- every acceptance criterion is met;
+- exact commit/artifact is identified;
+- required tests pass;
+- real-service evidence exists where required;
+- blockers/exceptions are resolved or explicitly outside the task's scope;
+- roadmap is updated.
+
+### 17.2 G04 end-to-end PASS
+
+G04 is end-to-end PASS only when:
+1. all nine dossiers have source verification and external/qualified academic audit;
+2. all academic findings and holds are resolved or explicitly excluded from output;
+3. session plan is owner/academic approved and reconciles 48 sessions/36 online HTML packages;
+4. all nine production blueprints are rebuilt from approved sources;
+5. real Canva export assets are ingested and hash-verified;
+6. real Charon WAV assets are generated, listened to and durably stored/retrieved;
+7. subtitle and scene timing is verified against actual audio;
+8. all required previews are reviewed;
+9. final videos pass actual-byte post-render QA;
+10. all 36 integrated HTML packages pass browser/mobile/accessibility/security and student-payload tests;
+11. teacher-only materials are separated;
+12. academic and production approvals are distinct and bound to exact hashes;
+13. CADAS app import/assignment/student progress/teacher review works for exact released package versions;
+14. controlled teacher/student pilot is accepted by owner;
+15. release, rollback and revocation have been exercised.
+
+A single chapter's PASS does not make all G04 PASS. All nine chapters and 36 online sessions must satisfy their own criteria.
+
+### 17.3 Production-ready automation
+
+Automation is production-ready only when:
+- dedicated persistent DB, OIDC, private storage and durable workers are operational;
+- provider integrations use real services and retain immutable assets;
+- AI Learning Director passes modality and source-trace benchmarks;
+- renderer and HTML package use the same approved scene/source contract;
+- all QA and approval gates are enforced by the system;
+- worker retries/recovery/idempotency and cost controls are exercised;
+- security, privacy, restore, rollback and revocation tests pass;
+- controlled teacher/student pilot is accepted.
+
+### 17.4 RELEASED
+
+RELEASED is reserved for an immutable package with:
+- exact source/asset/manifest hashes;
+- all required QA reports;
+- separate approvals;
+- valid CADAS app import;
+- owner release decision;
+- accessible, version-pinned delivery;
+- rollback/revocation path.
+
+Until then, use DRAFT, CONTROLLED_TEST, PILOT_PENDING_GATES, BLOCKED or APPROVED_FOR_PRODUCTION only within the precise scope authorized.
+
+---
+
+## 18. Current execution board
+
+This board is the immediate operational summary. The detailed task contracts above control acceptance.
+
+| Task/area | Current status | Evidence or blocker | Next action |
+|---|---|---|---|
+| GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
+| GOV-002 Repository baseline | PASS (snapshot only) | Main 8ad334c; CI #1027 5/5 PASS | Refresh on each progress update |
+| GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
+| GOV-004 Chapter inventory | IMPLEMENTED | 78 registry entries; template excluded | Per-dossier readiness audit |
+| G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
+| G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
+| G04-003 External academic audit | NOT STARTED | Internal audit PASS; external review not run | Run independent audit after source verification |
+| G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
+| G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
+| RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
+| RUN-002 OIDC | IMPLEMENTED in code / BLOCKED live | JWT/JWKS and role routes exist; real provider not configured | Configure after DB authorization |
+| RUN-003 Object storage | NOT STARTED | No production immutable storage verified | Implement adapter/provision after approval |
+| RUN-004 Worker/outbox | IMPLEMENTED foundation / NOT STARTED live | SQL outbox/lease functions exist; no live consumer verified | Implement publisher/consumer |
+| RUN-005 Production deployment | BLOCKED | CI container builds only | Provision after runtime dependencies |
+| PROV-001 Canva export | IMPLEMENTED metadata only / BLOCKED export | Metadata and thumbnails only | Real export ingestion |
+| PROV-002 Charon audio | IMPLEMENTED local generation / BLOCKED durable E2E | WAV/checksum/FFprobe script exists | Durable storage/retrieval and real E2E |
+| PROV-003 Subtitle/timing | NOT STARTED for real assets | No full real audio timeline proof | Implement after asset ingestion |
+| PROV-004 Asset provenance | NOT STARTED | Contract requirements exist | Add registry/schema validation |
+| LD-001 Content compiler | PARTIALLY IMPLEMENTED | G04-specific builder exists | Generalize only to required G04 contract |
+| LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
+| LD-003 AI Learning Director | NOT STARTED | No dedicated planner E2E verified | Build G04 pilot only |
+| LD-004 Hybrid renderer | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend against scene contract |
+| LD-005 Learning benchmark | NOT STARTED | No benchmark/pilot evidence | Define benchmark before planner acceptance |
+| MEDIA-001–006 G04 media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute after source freeze/provider readiness |
+| REL-001 Reviewer workflow | IMPLEMENTED API foundation / NOT STARTED UI | Approval routes exist | Build evidence/reviewer UI |
+| REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
+| REL-003 YouTube upload | IMPLEMENTED code / BLOCKED live E2E | OAuth/resumable script exists | Real authorized upload and HTML binding |
+| REL-004 Teacher/student pilot | NOT STARTED | No verified G04 release pilot | Run after app import |
+| REL-005 Release/rollback | NOT STARTED | API foundation only | Implement and drill |
+| EXP-001–004 Expansion | NOT STARTED | G04 gate not passed | Do not start final batch production |
+| OPS-001–004 Operations | NOT STARTED / partial foundations | Dependency, cost, privacy and recovery contracts need implementation | Prioritize with runtime build |
+
+---
+
+## 19. Immediate next execution order
+
+After owner freezes this roadmap, the next authorized work is:
+
+1. G04-001: owner/academic approval of the canonical G04 session plan and its 48-session/36-online allocation.
+2. G04-002: complete official source/page verification for all nine G04 dossiers.
+3. G04-003: run external academic audit M01–M09; resolve findings and renew approval.
+4. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
+5. G04-005: freeze the exact G04 source manifests.
+6. In parallel, begin RUN-003/004 implementation design and PROV-001/002 integration work against test fixtures. Do not provision production services or use credentials until authorized.
+7. Build LD-001/002 for the G04 source and scene contract; then LD-003 G04 Learning Director pilot.
+8. Complete the real Canva and Charon asset lifecycle.
+9. Produce and QA G04 media and 36 HTML sessions.
+10. Complete reviewer workflow, CADAS app import and controlled pilot.
+11. Only after G04 E2E acceptance, start G05–G09 and TKA/other subject queues.
+
+No task may skip ahead merely because a later task is technically interesting or a developer is available.
+
+---
+
+## 20. Roadmap freeze checklist
+
+The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below pass.
+
+| Check | Required evidence | Status |
 |---|---|---|
-| Source/dossier | Complete, pinned and valid chapter | Missing source, stale pin, wrong program/grade, count mismatch |
-| Academic | Correct examples, keys and approved method | Wrong answer, false shortcut, scope violation, leaked answer |
-| Thematic/design | Objective-aligned story and scene mapping | Theme changes facts, prerequisite skip, unreadable/overloaded scene |\n| AI visual planning | Correct 2D/3D/hybrid decision with rationale and valid scene schema | 3D novelty bias, wrong modality, unsafe payload, missing source claim, unsupported visual claim |\n| Visual engine | SVG/MathJax/Three.js/HTML render and equivalent fallback | WebGL unavailable, mobile slowdown, unreadable overlay, broken fallback, unsafe scene data |\n| Typography/math | Crisp formulas, labels and passages at target resolution | OCR mismatch, clipped text, malformed symbols, overlap, unreadable mobile output |
-| Canva | Real export with correct page mapping/hash | Missing page, wrong dimensions, stale thumbnail URL, changed export |
-| Audio | Real Charon WAV, measured duration and playback | Mock provider, invalid WAV, clipped/missing/duplicated speech, quota/auth failure |
-| Timing/subtitles | Correct scene/audio/caption/checkpoint alignment | Overflow, drift, orphan cue, checkpoint answer leakage |
-| Renderer | Full valid MP4 decode and expected streams | Corrupt/truncated MP4, missing stream, black frame, unexpected silence |
-| HTML/player | Secure package, pause/answer/resume, progress | XSS/sandbox escape, bad message origin, cross-learner reset, missing asset |
-| Queue/storage | Idempotent retry and immutable retrieval | Worker crash, lease expiry, duplicate request, checksum mismatch |
-| Approval/release | Two required approvals for exact hash | Same reviewer where prohibited, stale approval, changed manifest, revoked package |
-| CADAS app | Version-pinned assignment and student evidence | Draft package import, cross-class access, package mutation after assignment |
+| Execution authority and boundaries are explicit | Section 0 and supporting-source hierarchy reviewed | PENDING OWNER REVIEW |
+| Status vocabulary is unambiguous | Section 0.3 | PASS |
+| Developer task/report contract is explicit | Section 0.4–0.5 | PASS |
+| Change control is explicit | Section 0.6 | PASS |
+| Repository baseline is current and reconciled | Section 2 with commit/CI evidence | PASS at audit snapshot |
+| Chapter inventory count is correct | Registry 78 + template excluded | PASS |
+| G04 source and production status is accurate | Section 2.4 and G04 task ledger | PASS at audit snapshot |
+| Existing code is not re-planned as new work | Section 2.2 implementation inventory | PASS at audit snapshot |
+| All phases have task IDs and exit gates | Sections 5–13 | PASS |
+| Dependencies and parallelism are explicit | Section 4 | PASS |
+| Acceptance criteria are testable | Sections 5–17 | PASS |
+| Quality and test matrices are complete for known scope | Sections 14–15 | PASS; extend only by approved change |
+| Release definition is explicit | Sections 11 and 17 | PASS |
+| Current task board matches task definitions | Section 18 | PASS at audit snapshot |
+| Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
 
-## 9. Operational definition of ready
+A freeze decision must record:
+- baseline version;
+- roadmap commit SHA;
+- approval identity and date;
+- accepted exceptions;
+- change-control approver;
+- next task authorized.
 
-CADAS material automation is ready for controlled student use only when all of the following are demonstrated on real services:
+Until the owner completes the final row, this document is a refinement candidate, not a frozen contract.
 
-- Dedicated production control plane, persistent database, OIDC, private storage and durable workers are operational.
-- Real Canva page exports and real Gemini Charon audio have been ingested and verified.
-- AI Learning Director has passed modality-selection benchmarks and a human-reviewed G04 visual pilot.\n- A complete G04 lesson has passed academic, visual, typography/math legibility, audio, timing, renderer, HTML, accessibility and security QA.
-- Separate academic and production approvals are recorded against exact immutable hashes.
-- CADAS app imports the released package and supports teacher assignment, student access, progress/submission and teacher review.
-- Restore, retry, rollback, revocation and incident reporting have been exercised.
-- A controlled teacher/student pilot has been accepted by the owner.
+---
 
-Until then, use the terms **draft**, **controlled production test**, or **pilot pending gates** — not fully automated production or student-ready release.
+## 21. Change log
 
-## 10. Immediate execution order
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| 0.1 | 2026-12-13 | Initial audit-derived roadmap | Historical |
+| 0.2 | 2026-12-13 | Added AI Learning Director, hybrid 2D/3D visual system, asset provenance, model governance and runtime safeguards | Historical |
+| 1.0 candidate | 2026-12-13 | Reworked as task-level master execution roadmap; corrected implementation baseline; added task IDs, acceptance criteria, evidence rules, G04 per-chapter ledger, provider/runtime/AI/media/release/operations gates, freeze and change control | Pending owner review |
 
-1. Complete the real Voice Studio authenticated Charon WAV E2E and durable storage registration.
-2. Close Canva immutable export/ingestion route (provider API or controlled manual upload).
-3. Provision dedicated CADAS Video database, OIDC, private storage and production worker runtime.
-4. Connect outbox publisher/worker and prove retry/recovery on real runtime.
-5. Complete G04 external academic review and freeze approved source manifests.
-6. Finish G04 preview → MP4 → post-render audit → integrated HTML.
-7. Implement reviewer UI and CADAS app release/import contract.
-8. Run G04 teacher/student pilot; only then scale to G05–G09 and TKA/other subjects.
-
-**No automatic student publication:** every chapter/package remains blocked until its own academic and production release gates pass.
+**Final rule:** no developer or AI agent may substitute personal interpretation for this roadmap. If a requirement is unclear, stop, identify the exact ambiguity and request a decision. Do not invent work.
