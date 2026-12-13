@@ -58,6 +58,16 @@ const studentMap = fs.readFileSync(path.resolve("production/chapters/mathematics
 const studentOnline = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 if (studentOnline.length !== 36) failures.push(`expected 36 student-safe online rows, found ${studentOnline.length}`);
 if (/Teacher key/.test(studentMap)) failures.push("student-safe map must not contain teacher-key columns");
+const teacherManual = manual;
+const studentManual = studentMap.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-MANUAL \\|/.test(line));
+if (studentManual.length !== 12) failures.push(`expected 12 student-safe manual rows, found ${studentManual.length}`);
+for (const line of teacherManual) {
+  const teacher = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  const studentLine = studentManual.find((candidate) => candidate.startsWith(`| ${teacher[0]} |`));
+  if (!studentLine) { failures.push(`${teacher[0]}: missing student-safe manual row`); continue; }
+  const student = studentLine.split("|").slice(1, -1).map((cell) => cell.trim());
+  if (student[5] !== teacher[5]) failures.push(`${teacher[0]}: student/teacher manual workload mismatch`);
+}
 for (const line of online) {
   const teacher = line.split("|").slice(1, -1).map((cell) => cell.trim());
   const studentLine = studentOnline.find((candidate) => candidate.startsWith(`| ${teacher[0]} |`));
