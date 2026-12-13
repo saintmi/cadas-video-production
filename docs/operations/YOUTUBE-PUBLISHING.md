@@ -60,3 +60,9 @@ Each chapter has its own permanent folder under `production/chapters/`. Do not u
 - thumbnail, metadata, tags, upload checklist and package report.
 
 Use a new artifact/version folder for new video/HTML iterations. Keep prior approved/released artifacts immutable. The GitHub Actions artifact is a convenient retained copy; for durable repository history, reviewed chapter outputs must be committed to their dossier. A CI pass is not academic approval.
+
+## Publication verification gate
+
+The live publisher does not mark an upload `published_verified` immediately after YouTube returns a video ID. It polls the YouTube Data API until `processingDetails.processingStatus=succeeded` and `status.uploadStatus=processed`, confirms the returned channel ID, and compares YouTube's processed duration with the local MP4 duration (default tolerance: 2 seconds). Processing timeout, failed/rejected upload, channel mismatch or duration mismatch blocks creation of the publication record. The timeout and polling interval can be controlled with `YOUTUBE_PROCESSING_TIMEOUT_SECONDS` and `YOUTUBE_PROCESSING_POLL_SECONDS`.
+
+The G04 HTML builder accepts only publication records containing the matching chapter/session ID, video ID/URLs, completed processing/upload statuses, positive processed duration and the source MP4 SHA-256. This is machine-side processing evidence; it does **not** replace playback testing from a representative student account/device or owner approval of visibility and audience settings.
