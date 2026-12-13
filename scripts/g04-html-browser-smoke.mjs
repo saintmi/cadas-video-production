@@ -34,6 +34,16 @@ try {
 
   await openChapter("g04-m01", "Siswa Uji", "4A");
   assert.equal(await page.locator(".session[data-session]").count(), 3, "M01 must expose its three online sessions");
+  const numeria = page.locator('[data-numeria-scene="G04-M01"]');
+  assert.equal(await numeria.count(), 1, "M01 must render its animated Numeria scene");
+  assert.equal(await numeria.locator("#numeria-number").innerText(), "3.286");
+  await numeria.locator('[data-number="7003"]').click();
+  assert.equal(await numeria.locator("#numeria-number").innerText(), "7.003", "selecting an example must update the place-value display");
+  assert.equal(await numeria.locator('[data-value="1"]').innerText(), "0", "zero must remain visible in the hundreds place");
+  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 7.000 + 0 + 0 + 3");
+  await numeria.locator("#numeria-compare-button").click();
+  assert.match(await numeria.locator("#numeria-compare-result").innerText(), /5.308 < 5.380/);
+  await numeria.locator('[data-number="3286"]').click();
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
