@@ -21,7 +21,14 @@ jobs:
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
       - name: G04 pilot production preflight and source hash manifest
-        run: npm run g04:preflight -- --output production/chapters/mathematics/sd/outputs/qa/g04-pilot-preflight.json
+        run: npm run g04:preflight -- --output production/chapters/mathematics/sd/g04-shared/qa/G04-PILOT-PREFLIGHT.json
+      - name: Retain G04 pilot preflight evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-g04-pilot-preflight-${{ github.sha }}
+          path: production/chapters/mathematics/sd/g04-shared/qa/G04-PILOT-PREFLIGHT.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Backtest G04 session map and raw/theme synchronization
         run: node scripts/backtest-g04-session-map.mjs
       - name: Backtest G04 arithmetic and worked-example fixtures
