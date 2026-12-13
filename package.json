@@ -23,7 +23,8 @@
     "youtube:publish": "node scripts/youtube-publish.mjs",
     "youtube:html-backtest": "node scripts/backtest-g04-youtube-html.mjs",
     "voice:generate": "node scripts/generate-narration.mjs",
-    "g04:preflight": "node scripts/g04-pilot-preflight.mjs"
+    "g04:preflight": "node scripts/g04-pilot-preflight.mjs",
+    "g04:ai-audit": "node scripts/g04-gemini-source-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
