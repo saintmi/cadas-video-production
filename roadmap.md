@@ -7,7 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest roadmap refinement commit:** c0c216120c77e227525481645c2df2055cc11e76  
+**Latest roadmap refinement commit:** 5aa6602d3ffd808de55c5866d5e7f09641879d9a  
 **Latest checked CI:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
@@ -1010,10 +1010,10 @@ Common acceptance criteria for every chapter task:
 
 ### REL-003 — YouTube upload and HTML binding
 
-- **Objective:** distribute approved MP4 to the designated CADAS channel and bind only verified video IDs to the matching HTML.
+- **Objective:** upload the approved MP4 to the designated CADAS channel and create a verified publication record automatically keyed to the exact lesson/session manifest for HTML composition.
 - **Current state:** offline package and OAuth/resumable upload code exist in repository; live channel E2E and production workflow are unverified.
 - **Dependencies:** MEDIA-003, RUN-003; channel-owner authorization and exact MP4-hash approval for upload. This is pre-HTML video distribution; final whole-package approval remains REL-001 after MEDIA-006.
-- **Deliverables:** verified publication record, video ID/URL, processing status and HTML binding.
+- **Deliverables:** verified publication record, video ID/URL, processing status and machine-readable lesson/session binding input consumed by the HTML composer.
 - **Acceptance criteria:**
   1. Upload uses OAuth, not API key.
   2. Expected channel ID is checked before upload.
@@ -1022,7 +1022,7 @@ Common acceptance criteria for every chapter task:
   5. Resumable upload state survives interruption and retry.
   6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
   7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
-  8. The verified publication record is bound automatically to the matching HTML using stable chapter/session IDs and exact source/video hashes; manual copy-paste is not an accepted production path, and guessed URLs are rejected.
+  8. The verified publication record is automatically bound to the exact lesson/session manifest using stable chapter/session IDs and source/video hashes; MEDIA-004 must consume that record and embed the video in the generated HTML. Manual copy-paste is not an accepted production path, and guessed URLs are rejected.
   9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
   10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
   11. Approved source MP4 remains in private immutable storage.
@@ -1528,7 +1528,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit be0dc88; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 5aa6602; CI #1033 5/5 PASS | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
