@@ -25,7 +25,7 @@ try {
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   async function openChapter(slug, learnerName, learnerClass) {
-    await page.goto("http://127.0.0.1:" + address.port + "/" + slug + "/index.html?preview=1");
+    await page.goto("http://127.0.0.1:" + address.port + "/" + slug + "/index.html");
     await page.locator("#student-name").fill(learnerName);
     await page.locator("#student-class").fill(learnerClass);
     await page.locator("#start-learning").click();
@@ -48,7 +48,7 @@ try {
   await numeria.locator('[data-number="3286"]').click();
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
-  assert.match(await first.locator(".video-status").innerText(), /Gunakan scene animasi/);
+  assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);\n  assert.equal(await first.locator(".preview-unlock").isVisible(), true, "missing MP4 must expose a student continuation control");\n  assert.match(await first.locator(".preview-unlock").innerText(), /Video belum tersedia/);
   for (const video of await page.locator(".lesson-video").all()) {
     await video.waitFor({ state: "hidden", timeout: 5000 });
   }
