@@ -43,7 +43,8 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [ ] Run generator, G04 HTML backtest, and Chromium browser smoke; fix all failures. (CI run pending after commit `9903a50`.)
-- [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.\n- [ ] Review the screenshot at desktop and mobile widths; adjust layout/readability if needed.
+- [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
+- [x] Review the first Chromium screenshot and record visual issues.\n  - Finding: Numeria scene is visually coherent, but the page shell was too plain and missing MP4 slots showed black empty players.\n- [x] Improve the page shell and missing-media fallback.\n  - Evidence: `scripts/build-g04-student-html.mjs` adds a polished responsive visual hierarchy and hides the empty player on media error while retaining a clear status message.
 
 ## Phase 2 — Shared scene-to-video output
 
@@ -92,4 +93,4 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - Canonical session planning and both shared maps read; G04-M01 allocation recorded above.
 - Implemented the first HTML-only animated Numeria scene and added deterministic and Chromium assertions. These tests are authored but not yet verified by CI.
 - Important limitation: this is animated 2D/CSS/JS, not 3D and not yet MP4 animation. The existing worker still renders still images plus audio.
-- Next action: verify CI/browser behavior, inspect generated HTML artifact, then iterate visual polish and shared HTML/MP4 scene contract.
+- Next action: verify CI/browser behavior, inspect generated HTML artifact, then verify the updated visual styling and fallback in the next CI/browser run; after that implement the shared HTML/MP4 scene contract.
