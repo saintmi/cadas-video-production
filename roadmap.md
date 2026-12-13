@@ -7,7 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-14  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. CI for the final roadmap refinement commit is tracked separately in GitHub Actions.  
+**Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. **Latest roadmap refinement CI:** Run 1056 / 49135032224 — completed SUCCESS for commit 0bc5628188f660e256877018ce12bf9b77224589.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
@@ -403,6 +403,27 @@ CADAS Video sends immutable released package metadata and assets. The app pins a
 ---
 
 ## 4. Global execution sequence and dependency gates
+
+### 4.0 G04 PILOT FAST TRACK — PRIORITY OVERRIDE
+
+**This section is the immediate execution priority and takes precedence over the generic CADAS-wide phase order for the first G04 pilot only.** The master roadmap retains the long-term multi-subject architecture, but work that is not required to generate, verify and automatically package G04 materials must not delay this pilot.
+
+**Pilot outcome:** an operator can submit one approved G04 chapter/session batch to the production system; the system then runs the required AI tasks, creates the visual/video/audio/HTML outputs, uploads and verifies the YouTube video, binds that exact video to the matching HTML session, runs backtests, and presents a reviewable package. A failed academic or technical gate stops only the affected package and reports the reason. No unapproved package is published to students.
+
+**Minimum work required before the first automated G04 batch**
+1. **Use existing G04 foundations.** Reuse the nine existing G04 dossiers, session plan, audit scripts, HTML builder, M01 animation example, player, API, worker and YouTube upload code. Do not rebuild them or start cross-subject generalization.
+2. **Close G04 source gates.** Complete G04-001 through G04-005: confirm the 48-session plan (36 online + 12 manual), verify official source references, finish source/content backtests and independent academic review, resolve holds, rebuild the nine chapter blueprints and freeze exact approved source hashes. Existing internal PASS is not a substitute for source verification or academic approval.
+3. **Enable only the minimum AI path.** Complete GOV-006 and GOV-007; use the approved Gemini general model and one owner-authorized server-side key. Implement only the gateway/task contracts needed for the pilot under GOV-008 / LD-007–LD-009. Keep source audit/refinement, lesson/video/HTML design and rendered-output evaluation as distinct prompts, schemas and backtests. Do not wait for a separate Gemini evaluator if qualified human review and deterministic checks cover the pilot acceptance gates.
+4. **Generate from approved G04 sources.** Complete the minimum LD-001–LD-004 path: validated source/session input → structured lesson and scene plan → approved visual toolchain → Charon narration via existing Voice Studio workflow → video and student HTML. Reuse the existing G04 HTML builder and renderer where they pass; change only demonstrated gaps.
+5. **Automate the real production chain.** Complete only the runtime/provider pieces required for repeatable jobs: authorized API/worker execution, durable storage of outputs and manifests, retry/idempotency, real Charon audio retrieval, actual video render, YouTube upload, processing/playability verification, canonical video ID capture and automatic exact-session HTML binding. Use existing services where verified; do not create a new database/project.
+6. **Run the full G04 package backtest.** Verify source-to-claim traceability, answer/key correctness, video/audio duration and timing, scene/session mapping, actual render bytes, YouTube availability, exact HTML embed, checkpoint timestamps, browser/mobile behavior, accessibility, student/teacher separation and package hashes.
+7. **Human approval and controlled handoff.** Academic reviewer approves content; production reviewer approves technical/media quality; owner authorizes the controlled G04 pilot. CADAS LMS import and broad student release remain a later gate unless separately authorized.
+
+**Pilot scope is deliberately limited:** G04 M01–M09 and its approved online sessions only. Do not start other subjects, all-78-chapter audits, a universal source registry, a full cross-subject benchmark suite, a generalized renderer marketplace, advanced evaluator routing, analytics dashboards, or broad CADAS LMS integration before the G04 automated package path is demonstrated.
+
+**Required execution order:** G04-001 → G04-002 → G04-003 → G04-004 → G04-005; then minimum GOV-006 → GOV-007 → GOV-008/LD-007–009; then minimum runtime/provider tasks; then G04 generation and YouTube/HTML E2E; then academic/production/owner approvals. Independent work may proceed in parallel only when it does not bypass these dependencies.
+
+**Definition of G04 automation-ready:** at least one complete real G04 online session has been generated end-to-end by the system from approved source hashes, using real Gemini output, real Charon audio, real visual/video assets, real YouTube publication and automatic exact-session HTML binding, with all deterministic/browser/media backtests PASS and review evidence attached. Then run the same pipeline across the remaining approved G04 online sessions. A synthetic render, manual YouTube URL, manually edited HTML, or CI-only fixture does not satisfy this gate.
 
 The phases below define the only authorized sequence. Independent infrastructure work may run in parallel where dependencies permit. A later phase cannot be declared complete by completing only its code tasks.
 
@@ -2691,22 +2712,36 @@ This board is the immediate operational summary. The detailed task contracts abo
 
 ---
 
-## 19. Immediate next execution order
+## 19. Immediate next execution order — G04 first
 
-After owner reviews and freezes this roadmap, the first execution order is:
-1. GOV-006: approve the Gemini model matrix and lifecycle. Initial recommendation: `gemini-3.8-flash` for general AI reasoning/planning; `gemini-3.8-flash-lite-tts` + Charon remains the separate Voice Studio TTS baseline; verify `gemini-4-argon` or another genuinely independent evaluator.
-2. GOV-007: authorize one secure Vercel credential bridge; remediate readable-secret warnings; do not copy the 35-key pool or bypass quota limits.
-3. GOV-008: approve the server/worker AI gateway and canonical versioned prompt registry.
-4. GOV-009: approve official source registry and subject-specific evidence adapters.
-5. GOV-010: approve 2D-default renderer rubric and 3D justification criteria.
-6. GOV-003: enforce progress reporting and same-change-set roadmap updates.
-7. GOV-005: align canonical workflow/QA standards with provider-neutral selection and mandatory YouTube-to-HTML binding.
-8. G04-001–005: close G04 academic sources and approved source manifests; G04 is the first pilot only.
-9. Implement LD-007–LD-013 and run task-specific source refinement, lesson-content, renderer-selection, prompt/model and rendered-output backtests.
-10. Continue runtime/provider work and G04 video/YouTube/HTML E2E only after their dependencies pass.
+The execution priority is the G04 PILOT FAST TRACK in Section 4.0. Do not execute the former broad governance-first sequence. The following is the only immediate queue:
 
+| Order | Task | Required result | What is deliberately deferred |
+|---|---|---|---|
+| 1 | G04-001 | Approve/reconcile G04 curriculum and the 48-session allocation (36 online + 12 manual). | Other subjects' curriculum mapping. |
+| 2 | G04-002 | Verify official references and source evidence for G04-M01–M09. | CADAS-wide source-registry implementation; use existing chapter references for this pilot. |
+| 3 | G04-003 | Complete deterministic backtests, task-specific AI audit/refinement and independent qualified academic review; resolve all holds. | Full cross-subject AI benchmark suite and optional second-model evaluator, unless a concrete G04 risk requires it. |
+| 4 | G04-004 and G04-005 | Rebuild the nine G04 blueprints from approved source revisions and freeze source/session hashes. | Generalized blueprint compiler beyond what G04 needs. |
+| 5 | GOV-006 and GOV-007 | Pin the Gemini model/API and securely authorize one server-side key for Video Production. | Model catalogue expansion, model migration framework and key-pool consolidation. |
+| 6 | GOV-008 + LD-007–LD-009 | Implement the smallest secure Gemini gateway, versioned prompts, task schemas and run manifest needed for G04. | Full AI platform feature set and advanced evaluator routing. |
+| 7 | Minimum RUN/PROV tasks | Enable the existing API/worker, durable asset storage, retries/idempotency, real Charon audio retrieval and selected visual/video provider for the pilot. | Full observability platform, broad infrastructure scaling and unrelated deployment modernization. |
+| 8 | LD-001–LD-004 + MEDIA-001–006 | Generate G04 lesson/scene plans, visuals, narration, videos and HTML by reusing existing builders and renderers. | Cross-subject generalization and renderer marketplace. |
+| 9 | REL-003 | Upload every required instructional video to YouTube, verify processing/playability and automatically bind the exact video ID to its matching HTML session. | CADAS LMS integration and broad student distribution. |
+| 10 | G04 E2E QA + academic/production/owner gates | Prove one real session end-to-end, then process the remaining approved G04 online sessions; retain hashes, reports and approvals. | Other-grade/subject production and scale operations. |
 
-No task may skip ahead merely because a later task is technically interesting or a developer is available.
+### Deferred until the G04 automation-ready gate passes
+
+These tasks remain in the master roadmap; they are **not cancelled**, but they must not block the first G04 production run unless an actual dependency is discovered and recorded:
+- GOV-009 universal official-source registry and adapters for all subjects. For G04, verify and use the existing official references in each chapter dossier.
+- GOV-010 full weighted renderer rubric and cross-device modality benchmark. For G04, use a small deterministic policy: 2D/static by default; 3D only where a documented learning objective cannot be served adequately by simpler approved options; enforce capability/accessibility/performance checks.
+- LD-005 cross-subject benchmark suite; LD-010 generalized source registry; broad LD-011/LD-012/LD-013 capabilities beyond the minimum G04 tasks.
+- EXP-001–004 cross-subject rollout, all-78-chapter audits and bulk production.
+- REL-002 full CADAS app import and REL-004 broad teacher/student pilot, except the minimum package handoff needed to validate the G04 output.
+- Advanced dashboards, generalized cost optimization, multi-provider failover and scale/operations work not required for safe G04 generation.
+
+### Priority change rule
+
+A deferred item may be pulled forward only when a G04 task demonstrates that it is a hard dependency for correctness, security, reproducibility or the mandatory YouTube-to-HTML flow. Record the exact evidence, affected G04 task, smallest required scope and owner decision in this roadmap. Do not promote an item merely because it is architecturally interesting.
 
 ---
 
@@ -2758,3 +2793,4 @@ Until the owner completes the final row, this document is a refinement candidate
 
 | 1.0 candidate — checkable execution plan | 2026-12-14 | Added sequential P0–P8 and PF checkable plan with detailed sub-phase steps, exit gates, checkbox semantics and mandatory same-change-set roadmap maintenance for every fix/revision/audit finding/decision | Pending owner review |
 | 1.0 candidate — AI platform research | 2026-12-14 | Added Gemini model matrix, Vercel credential bridge findings, AI gateway/prompt architecture, task-specific refinement/backtest suites, official source registry policy and 2D/3D renderer decision rubric; added GOV-006–010 and LD-007–013 checkable tasks | Pending owner review |
+| 1.0 candidate — G04-first execution reprioritization | 2026-12-14 | Added a G04 pilot fast track and replaced the broad governance-first immediate queue with the minimum ordered path to real automated G04 generation, YouTube verification and exact HTML binding; explicitly deferred cross-subject platform expansion until the G04 automation-ready gate | Pending owner review |
