@@ -55,7 +55,7 @@ No parallel roadmap, private task list, chat message, or developer interpretatio
 10. Do not create duplicate source documents, parallel registries, duplicate voice documentation, or technical documents without an explicit task.
 11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
 12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
-13. Every lesson package that teaches concepts or methods MUST include its corresponding YouTube-hosted instructional video. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid methods/Cara Cepat, worked examples and guided application; HTML embeds it and orchestrates student instructions/checkpoints/application.
+13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid methods/Cara Cepat, worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
 14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
@@ -180,7 +180,7 @@ The primary deliverable is one integrated HTML learning experience. It must cont
 
 One online session normally maps to one integrated HTML package. The exact number of packages is derived from the canonical session-planning document, never guessed from a template or generator.
 
-The YouTube-hosted video is mandatory and must teach the session's concepts, methods/Cara Cepat where valid, worked examples and guided application. HTML embeds that exact video and adds interactive checkpoints, student instructions, practice, response capture, feedback and progress; it must not contradict the video.
+The YouTube-hosted video is mandatory and must teach the session's concepts, methods/Cara Cepat where valid, worked examples and guided application, with clear verbal/visual directions that guide students through applying the method. HTML embeds that exact video and adds interactive checkpoints, student instructions, practice, response capture, feedback and progress; it must not contradict the video.
 
 ### 1.3 Distribution and system boundaries
 
@@ -231,7 +231,7 @@ Latest CI jobs:
 
 CI evidence: https://github.com/saintmi/cadas-video-production/actions/runs/49129267208
 
-CI proves the checks executed in that workflow on that commit. It does not prove persistent production provisioning, real Canva export, real Charon asset lifecycle, production worker operation, CADAS LMS integration, academic external review, or student release.
+CI proves the checks executed in that workflow on that commit. It does not prove persistent production provisioning, real assets from the AI-selected visual provider, real Charon asset lifecycle, production worker operation, CADAS LMS integration, academic external review, or student release.
 
 ### 2.2 Current implementation inventory
 
@@ -242,7 +242,7 @@ CI proves the checks executed in that workflow on that commit. It does not prove
 | G04 internal audit | G04-INTEGRATED-AUDIT.md and deterministic scripts | Internal content audit PASS for M01–M09; external review and final production hold remain | Preserve; close explicit holds. |
 | G04 HTML builder | scripts/build-g04-student-html.mjs | Builds draft HTML for nine G04 chapters from raw/theme and student delivery map; CI artifact is not an immutable production release | Reuse and extend only where acceptance gaps exist. |
 | G04 M01 animated experience | scripts/g04-m01-animated-experience.mjs | One chapter-specific animated experience path exists; it does not prove all G04 chapters have equivalent approved video/HTML | Reuse as pilot evidence; do not generalize without tests. |
-| Academic backtests | G04 session, arithmetic, M09 integration, delivery-map, video-plan and HTML-preview scripts | Covered by verify job in CI #1027 | Reuse and add tests only for identified gaps. |
+| Academic backtests | G04 session, arithmetic, M09 integration, delivery-map, video-plan and HTML-preview scripts | Covered by verify job in CI #1033 | Reuse and add tests only for identified gaps. |
 | Student player | src/player/, build script, Chromium smoke | Checkpoint pause/response, local progress, active learner reset, parent messaging are tested; LMS server persistence is not connected | Reuse; integrate only after package contract. |
 | Control-plane API | src/server/, auth, role-scoped routes, manifest, validation, approvals, release endpoints | OIDC/JWKS verification, signed actor context, project scope, RLS tests, transactional outbox enqueue exist in code/tests | Reuse; not a live production service. |
 | Database | db/migrations/0001–0007 | Disposable PostgreSQL migration/replay/RLS checks pass in CI; no persistent CADAS Video DB is provisioned by repository implementation | Do not repeat migrations; provision only after authorization. |
@@ -300,7 +300,7 @@ Known G04 academic holds that must remain visible:
 1. The prior audit snapshot cited CI #1027; this refinement was verified by CI #1033, 5/5 PASS.
 2. The old roadmap said authenticated YouTube upload/scheduling was not implemented. scripts/youtube-publish.mjs now contains OAuth/resumable upload code. The missing proof is real end-to-end execution and production integration, not absence of the script.
 3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
-4. Canva metadata/page thumbnails are implemented; immutable page export bytes and per-page content evidence are not.
+4. Canva metadata/page thumbnails are implemented; immutable export bytes are not. Canva is an optional provider, not a mandated authoring/rendering tool.
 5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
 6. production/README.md and canonical standards remain the academic/technical authority; this roadmap is the execution authority. Do not create a competing document hierarchy.
 
@@ -340,11 +340,11 @@ Required CADAS Video responsibilities:
 
 No separate Voice Studio documentation workstream is authorized.
 
-### 3.3 Canva
+### 3.3 Visual authoring providers
 
-Canva remains editable design authoring. A Canva deck URL, page metadata, thumbnail, or temporary signed thumbnail URL is not a final render asset.
+Canva is one supported editable design-authoring provider, not a mandatory production tool. A Canva deck URL, page metadata, thumbnail, or temporary signed thumbnail URL is not a final render asset.
 
-CADAS Video must receive actual export bytes through a supported provider export route or a controlled manual export package. The ingestion process must preserve design/page identity, page number, dimensions, source revision, export timestamp, checksum, rights/ownership, and scene mapping.
+The AI-selected provider/toolchain must supply a reproducible source/project/scene bundle and verified render/export bytes through supported provider adapters or controlled intake. The ingestion process preserves provider/project/scene identity, dimensions, source revision, export timestamp, checksum, rights/ownership and scene mapping.
 
 ### 3.4 CADAS-wide AI Material Director, Learning Designer and Toolchain Selector
 
@@ -354,9 +354,9 @@ AI chooses the authoring/rendering toolchain per subject, objective, scene and d
 
 ### 3.4A Mandatory YouTube-to-HTML instructional delivery contract
 
-Every lesson/session package that teaches concepts or methods must contain its corresponding instructional video hosted on YouTube and embedded in student HTML. This is a hard release gate.
+Every student-facing instructional session/package must contain its corresponding instructional video hosted on YouTube and embedded in student HTML, including sessions whose main activity is guided or independent practice. This is a hard release gate.
 
-Required sequence: AI derives a video teaching plan from approved raw materials and thematic concept (concept explanation, valid method/Cara Cepat or explicit NO_VALID_SHORTCUT, worked examples, misconceptions and guided application); AI selects the best safe visual/animation toolchain per scene from approved capabilities (Canva, Three.js, SVG, CSS/HTML animation, FFmpeg or combinations); narration/captions/timing are generated and checked; the approved video is rendered with immutable assets, hashes, provenance and QA; it is uploaded to the authorized YouTube channel; processing and playability, exact video ID/URL, privacy/visibility, duration and metadata are verified; the verified ID/URL is automatically bound to the exact chapter/session HTML manifest; HTML embeds the video and orchestrates explanation, pause/continue instructions, checkpoints, guided practice and application; end-to-end tests verify mapping, playback, timestamp/checkpoint alignment, access policy and fallback.
+Required sequence: AI derives a video teaching plan from approved raw materials and thematic concept (concept explanation, valid method/Cara Cepat or explicit NO_VALID_SHORTCUT, worked examples, misconceptions and guided application); AI selects the best safe visual/animation toolchain per scene from approved capabilities (Canva, Three.js, SVG, CSS/HTML animation, FFmpeg or combinations); narration/captions/timing are generated and checked; the approved video is rendered with immutable assets, hashes, provenance and QA; it is uploaded to the authorized YouTube channel; processing and playability, exact video ID/URL, privacy/visibility, duration and metadata are verified; the verified ID/URL is automatically bound to the exact chapter/session HTML manifest; HTML embeds the video and orchestrates explanation, pause/continue instructions, checkpoints, guided practice and application; the video must directly instruct students what to observe, calculate/create/do, when to pause and how to apply the method. End-to-end tests verify mapping, playback, timestamp/checkpoint alignment, access policy and fallback.
 
 Upload API success alone is insufficient. Missing video, unverified processing, inaccessible/wrong video, wrong chapter/session binding, missing HTML embed, broken checkpoint mapping or mismatch with approved academic content is a hard FAIL and blocks release.
 
@@ -459,7 +459,7 @@ Not allowed:
   4. Every unverified real-service capability is labeled unverified.
   5. Historical status notes are not treated as current truth.
 - **Verification:** compare tree, source files, workflow run and canonical registry.
-- **Evidence:** audited commit and CI run 1027.
+- **Evidence:** audited commit and CI run 1033.
 - **Status:** PASS for repository snapshot only; recheck at every roadmap status update.
 
 ### GOV-003 — Establish progress update discipline
@@ -948,7 +948,7 @@ Common acceptance criteria for every chapter task:
 
 ---
 
-## 10. Phase 5 — G04 media factory and integrated HTML
+## 10. Phase 5 — G04 media factory, YouTube publishing and integrated HTML
 
 **Phase owner:** Production lead  
 **Current phase status:** DRAFT HTML and synthetic renderer evidence exist; real selected-toolchain video-to-YouTube-to-HTML production is not PASS.
@@ -1007,6 +1007,27 @@ Common acceptance criteria for every chapter task:
 - **Verification:** FFprobe, full FFmpeg decode, audit CLI, frame/audio inspection, human QA.
 - **Status:** IMPLEMENTED for synthetic renderer/audit; NOT STARTED for real G04 final MP4.
 
+### REL-003 — YouTube upload and HTML binding
+
+- **Objective:** distribute approved MP4 to the designated CADAS channel and bind only verified video IDs to the matching HTML.
+- **Current state:** offline package and OAuth/resumable upload code exist in repository; live channel E2E and production workflow are unverified.
+- **Dependencies:** MEDIA-003, RUN-003; channel-owner authorization and exact MP4-hash approval for upload. This is pre-HTML video distribution; final whole-package approval remains REL-001 after MEDIA-006.
+- **Deliverables:** verified publication record, video ID/URL, processing status and HTML binding.
+- **Acceptance criteria:**
+  1. Upload uses OAuth, not API key.
+  2. Expected channel ID is checked before upload.
+  3. Exact approved MP4 checksum is verified before upload.
+  4. Audience setting and privacy status are explicit; unlisted is the default unless owner approves another visibility; public requires separate explicit approval. Private visibility is permitted only if every intended student viewer is granted access and playback is E2E verified.
+  5. Resumable upload state survives interruption and retry.
+  6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
+  7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
+  8. HTML binds only to a verified publication record; guessed URLs are rejected.
+  9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
+  10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
+  11. Approved source MP4 remains in private immutable storage.
+- **Verification:** real OAuth/channel upload E2E; processing/playback verification; interrupted upload, quota, revoked token, duplicate and embed tests.
+- **Status:** IMPLEMENTED as upload code; BLOCKED for live end-to-end evidence and durable integration.
+
 ### MEDIA-004 — Integrated student HTML
 
 - **Objective:** produce the complete student learning experience for all 36 G04 online sessions.
@@ -1060,7 +1081,7 @@ Common acceptance criteria for every chapter task:
 
 ---
 
-## 11. Phase 6 — Approval, YouTube distribution and CADAS app release
+## 11. Phase 6 — Approval, CADAS app release
 
 **Phase owner:** Release owner with academic and production reviewers  
 **Current phase status:** approval/release foundation exists in API/schema; live reviewer-to-app release flow is not verified.
@@ -1109,27 +1130,6 @@ Common acceptance criteria for every chapter task:
   8. Revocation blocks new access and preserves historical audit records.
 - **Verification:** cross-repository contract tests and real authenticated import E2E.
 - **Status:** NOT STARTED.
-
-### REL-003 — YouTube upload and HTML binding
-
-- **Objective:** distribute approved MP4 to the designated CADAS channel and bind only verified video IDs to the matching HTML.
-- **Current state:** offline package and OAuth/resumable upload code exist in repository; live channel E2E and production workflow are unverified.
-- **Dependencies:** MEDIA-003, REL-001, RUN-003; channel-owner authorization.
-- **Deliverables:** verified publication record, video ID/URL, processing status and HTML binding.
-- **Acceptance criteria:**
-  1. Upload uses OAuth, not API key.
-  2. Expected channel ID is checked before upload.
-  3. Exact approved MP4 checksum is verified before upload.
-  4. Audience setting and privacy status are explicit; unlisted is the default unless owner approves another visibility; public requires separate explicit approval. Private visibility is permitted only if every intended student viewer is granted access and playback is E2E verified.
-  5. Resumable upload state survives interruption and retry.
-  6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
-  7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
-  8. HTML binds only to a verified publication record; guessed URLs are rejected.
-  9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
-  10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
-  11. Approved source MP4 remains in private immutable storage.
-- **Verification:** real OAuth/channel upload E2E; processing/playback verification; interrupted upload, quota, revoked token, duplicate and embed tests.
-- **Status:** IMPLEMENTED as upload code; BLOCKED for live end-to-end evidence and durable integration.
 
 ### REL-004 — Teacher/student controlled pilot
 
@@ -1394,7 +1394,7 @@ Current workflow `.github/workflows/ci.yml` runs:
 - isolated renderer container build and synthetic render;
 - disposable PostgreSQL migration/RLS/outbox smoke.
 
-CI does not currently prove real Canva export, real Charon storage/retrieval, persistent DB, live OIDC, durable worker queue consumption, production storage, live YouTube upload, CADAS app import, external academic audit or owner release approval. Add those to their real-service gates; do not fake them in CI.
+CI does not currently prove real selected-provider asset ingestion, real Charon storage/retrieval, persistent DB, live OIDC, durable worker queue consumption, production storage, live YouTube upload, CADAS app import, external academic audit or owner release approval. Add those to their real-service gates; do not fake them in CI.
 
 ---
 
@@ -1526,7 +1526,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 0b19b2e; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 3247e18; CI #1033 5/5 PASS | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
@@ -1546,7 +1546,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | LD-001 Content compiler | PARTIALLY IMPLEMENTED | G04-specific builder exists | Generalize to subject-agnostic source/session contracts while preserving subject-specific adapters |
 | LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified | Build reusable engine; G04 is first pilot |
-| LD-004 Hybrid renderer | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend against scene contract |
+| LD-004 AI-selected media/HTML toolchain | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend AI-selected toolchain against scene contract |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence | Establish G04 baseline, then add subject-adapter benchmarks |
 | LD-006 AI academic source audit/refinement | NOT STARTED | G04 internal audit exists; reusable cross-subject engine not verified | Build evidence-backed raw-materials/thematic-concept audit and refinement loop |
 | MEDIA-001–006 G04 pilot media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, mandatory YouTube publication and integrated HTML binding |
