@@ -2729,6 +2729,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | Dependencies and parallelism are explicit | Section 4 | PASS |
 | Acceptance criteria are testable | Sections 5–17 | PASS |
 | Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PASS — reviewed in refinement audit |
+| Gemini model/API surface, Vercel credential bridge, prompt/API architecture, official source registry and 2D/3D decision policy are explicit | GOV-006–010, LD-007–013 and AI platform research ADR | PENDING OWNER REVIEW |
 | Release definition is explicit | Sections 11 and 17 | PASS |
 | Current task board matches task definitions | Section 18 reconciled against all task IDs, dependencies and phase order | PASS — final commit CI remains a per-commit execution gate |
 | Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
