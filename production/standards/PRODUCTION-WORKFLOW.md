@@ -12,13 +12,13 @@ Required sequence: session-planning read → dossier source/crosswalk lock → r
 **Version:** 1.0.0  
 **Status:** CONSOLIDATED WORKING WORKFLOW — pending owner review
 
-Dokumen ini hanya mengatur urutan kerja dan gerbang produksi. Standar isi akademik berada di [CADAS Academic Content Standard](ACADEMIC-CONTENT-STANDARD.md). Kontrak teknis aplikasi/player berada di `docs/integration/`.
+Dokumen ini hanya mengatur urutan kerja dan gerbang produksi. Standar isi akademik berada di [CADAS Academic Content Standard](ACADEMIC-CONTENT-STANDARD.md). Kontrak teknis aplikasi/player berada di dokumentasi sistem yang relevan. Voice generation adalah kapabilitas produksi; tidak diperlukan dokumentasi arsitektur Voice Studio terpisah.
 
 ## 1. Sumber kerja per bab
 
 Satu bab menggunakan tiga sumber: `references.md`, `raw-materials.md`, dan `thematic-concept.md`, ditambah metadata mesin `chapter.json`. Output produksi dan bukti QA berada di subfolder bab; bukan dokumen kebijakan tambahan.
 
-Jangan membuat jumlah sesi/video berdasarkan template bab lain. Tetapkan setelah source mapping, kompetensi, prasyarat, kompleksitas, beban latihan, kalender, dan pola tatap muka/online dianalisis. Regular dan TKA tetap memiliki mapping dan scope terpisah.
+Jumlah sesi dan HTML Matematika harus diturunkan dari [single canonical session-planning document](../curriculum/mathematics/regular/grade-4-9-session-planning.md), yang wajib dibaca sebelum produksi. Dokumen tersebut memuat mapping lengkap Reguler 4–9 dan TKA 6/9, prasyarat, kalender dan allocation cycles. Satu sesi online menjadi satu paket HTML terpadu kecuali pengecualian akademik terdokumentasi. Regular dan TKA tetap terpisah.
 
 ## 2. Alur kerja
 
