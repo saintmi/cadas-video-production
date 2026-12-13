@@ -390,7 +390,7 @@ The phases below define the only authorized sequence. Independent infrastructure
 
 | Phase | Name | Purpose | Gate to exit |
 |---|---|---|---|
-| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority | Owner accepts roadmap; inventory is reproducible and explicitly not treated as the product-scope ceiling |
+| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority and align canonical workflow/QA contracts | Owner accepts roadmap; inventory is reproducible; provider-neutral QA and mandatory YouTube flow are reflected in canonical standards |
 | 1 | First pilot source closure (Mathematics G04) | AI/deterministic source backtest, verify source claims, independent external audit, resolve holds and renew approval; establish repeatable subject-source gate | All nine G04 dossiers have approved exact hashes and session plan; gate can be reused through other subject adapters |
 | 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
 | 3 | AI-selected visual and voice asset pipeline | Toolchain-selected visual source/render assets plus Charon narration lifecycle | Selected-provider assets and real Charon WAVs are immutable, provenance-linked and retrievable; Canva is one optional adapter, not a required tool |
@@ -404,7 +404,7 @@ The phases below define the only authorized sequence. Independent infrastructure
 
 Allowed parallel work:
 - Phase 2 runtime implementation can proceed while Phase 1 source audit runs, provided no persistent production provisioning occurs without authorization.
-- Phase 3 adapter implementation can proceed against contract fixtures while real credentials/exports are pending.
+- Phase 3 provider-adapter implementation can proceed against contract fixtures while real credentials/exports are pending; production acceptance and Phase 5 preflight remain blocked until GOV-005 aligns the canonical QA contract.
 - General AI source-audit, refinement, curriculum-adapter, modality-selection and benchmark design can proceed using G04 as the first fixture set; architecture remains subject-agnostic. It cannot approve content or generate final assets from unapproved sources.
 - Automated test improvements can proceed independently when they do not alter academic source or release policy.
 
@@ -421,7 +421,7 @@ Not allowed:
 ## 5. Phase 0 — Governance and source baseline
 
 **Phase owner:** Production lead  
-**Current phase status:** IN PROGRESS — this refinement closes the document portion; owner freeze approval remains required.
+**Current phase status:** IN PROGRESS — roadmap scope is refined; canonical workflow/QA alignment (GOV-005), owner freeze approval and final commit CI remain open.
 
 ### GOV-001 — Establish the master execution contract
 
@@ -489,6 +489,33 @@ Not allowed:
   5. All 78 dossier statuses can be regenerated/reconciled from canonical records.
 - **Verification:** dossier validator plus registry/tree reconciliation.
 - **Status:** IMPLEMENTED as registry; per-chapter readiness audit remains NOT STARTED except G04 internal audit.
+
+
+### GOV-005 — Align canonical workflow and QA contracts with AI-selected tools and mandatory YouTube delivery
+
+- **Objective:** remove the conflict between the CADAS-wide AI-selected authoring/rendering architecture and the current Canva-centric QA wording, while making YouTube publication and HTML binding an explicit canonical production gate.
+- **Current state:** `production/standards/VIDEO-FACTORY-QA.md` is canonical and applies to all subjects, but its required pre-production inputs and visual gate explicitly require Canva design/page mapping. The current workflow and QA standard do not yet define the complete mandatory YouTube upload → processing/playability verification → automatic HTML binding path.
+- **Scope:** align `production/README.md`, `production/standards/PRODUCTION-WORKFLOW.md`, and `production/standards/VIDEO-FACTORY-QA.md`; replace unconditional Canva requirements with an AI-selected visual-provider manifest; define conditional Canva-specific checks only when Canva is selected; define equivalent source/reproducibility, mapping, render, accessibility, fallback and provenance checks for Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg and other approved providers; add YouTube upload, visibility/access, processing/playability, video-to-session mapping, automatic HTML binding and timestamp/checkpoint verification to the canonical workflow.
+- **Out of scope:** lowering existing academic, instructional, accessibility, security, visual or release standards; making Canva or Three.js mandatory; changing canonical academic content; allowing an unverified YouTube link or private CADAS playback to substitute for YouTube publication.
+- **Dependencies:** GOV-001, GOV-002.
+- **Owner role:** Production QA lead with CADAS product owner and academic standards owner approval.
+- **Deliverables:** revised canonical workflow/QA contracts, updated production navigation flow, provider-specific QA applicability matrix, positive/negative test fixtures, owner approval record.
+- **Acceptance criteria:**
+  1. The canonical QA contract requires a versioned AI toolchain-selection record and provider-neutral source/project/scene manifest.
+  2. Canva design/page mapping is required only when Canva is selected; its current page-count, dimension, mapping, formula/diagram, legibility, provenance and immutable-export checks are preserved conditionally.
+  3. Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg and future providers have equivalent applicable checks for source/reproducibility bundle, scene mapping, output integrity, readability, accessibility, safe fallback and immutable provenance.
+  4. AI may choose different tools for video animation and interactive HTML; the standard verifies semantic consistency between the approved lesson source, video and HTML rather than forcing one implementation.
+  5. Every student-facing instructional session requires a YouTube-hosted video; the workflow specifies upload, channel/visibility policy, processing/playability verification, student-context playback check, canonical video ID/URL, stable session mapping and automatic HTML binding.
+  6. The standard requires timestamp-aligned video instructions/checkpoints and verifies that the video guides concept understanding, valid subject-appropriate methods and application.
+  7. Missing video, unverified processing, wrong/inaccessible video, mismatched session, missing HTML embed or broken checkpoint mapping blocks release.
+  8. All existing academic, instructional, audio, caption, cross-modal, visual, accessibility, technical, severity and human-approval checks remain intact; no quality gate is weakened.
+  9. Positive and negative fixtures cover Canva-selected and non-Canva-selected pipelines plus YouTube publication/binding failures.
+  10. Canonical changes are reviewed and approved by the designated owner; the updated documents cross-reference each other without duplicating academic source material.
+- **Verification:** standards diff audit; fixture/backtest execution; repository search proving no unconditional Canva-only requirement remains in the canonical flow; owner review of exact document hashes.
+- **Evidence:** commit SHA, changed canonical document paths, fixture outputs, review/approval record and CI run.
+- **Failure behavior:** keep the current canonical standards authoritative, mark provider-neutral production and YouTube-integrated release BLOCKED, and do not bypass the conflict with manual exceptions.
+- **Next task:** once approved, unblock PROV-001 integration and MEDIA-001 preflight; then continue the G04 pilot gates.
+- **Status:** NOT STARTED — required standards-alignment task identified by roadmap refinement.
 
 ---
 
@@ -736,7 +763,7 @@ Common acceptance criteria for every chapter task:
 - **Current state:** Canva adapter reads design/page metadata and thumbnails only; other toolchain adapters and a generic immutable asset-ingestion contract are not fully verified.
 - **Scope:** provider-neutral capability adapters and controlled intake for Canva, Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg composition and future approved tools; scene/page/asset mapping; content inspection; provenance; immutable storage. This task builds the adapter foundation; AI tool selection and HTML/video orchestration are specified in LD-003/LD-004.
 - **Out of scope:** mandating Canva or Three.js, using thumbnails as final render inputs, persisting temporary signed URLs as canonical assets, or building unrelated authoring products.
-- **Dependencies:** RUN-003; G04-005 for final pilot content. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
+- **Dependencies:** RUN-003, GOV-005; G04-005 for final pilot content. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
 - **Deliverables:** provider capability registry integration, source/project/render ingestion adapters, scene-to-asset manifest, immutable source and output assets, per-scene QA evidence.
 - **Acceptance criteria:**
   1. For production jobs, the AI selection record explains why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected; adapter contract tests may use fixed fixtures.
@@ -956,7 +983,7 @@ Common acceptance criteria for every chapter task:
 
 - **Objective:** prevent invalid source/media packages from entering full render.
 - **Current state:** QA standard and deterministic manifest validation exist; complete real provider preflight is pending.
-- **Dependencies:** G04-005, PROV-001, PROV-002, PROV-003, LD-002.
+- **Dependencies:** G04-005, GOV-005, PROV-001, PROV-002, PROV-003, LD-002.
 - **Deliverables:** pre-render report per session/video.
 - **Acceptance criteria:**
   1. Source manifest is complete, pinned and approved.
@@ -1530,6 +1557,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; roadmap is maintained at main HEAD; pre-refinement CI #1033 5/5 PASS; final refinement CI tracked by commit | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
+| GOV-005 Canonical workflow/QA alignment | NOT STARTED | VIDEO-FACTORY-QA still requires Canva-specific inputs and does not yet define mandatory YouTube-to-HTML E2E | Align README, PRODUCTION-WORKFLOW and VIDEO-FACTORY-QA with provider-neutral AI selection and mandatory YouTube binding |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
 | G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
 | G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, independent external LLM audit and human review after source verification |
@@ -1588,6 +1616,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | Check | Required evidence | Status |
 |---|---|---|
 | CADAS-wide scope and execution authority are explicit | Section 0, product objective and supporting-source hierarchy reviewed | PASS — owner freeze approval still pending |
+| Canonical workflow/QA standards align with AI-selected tools and mandatory YouTube | GOV-005; production README, workflow and QA contracts | PENDING GOV-005 and owner approval |
 | Status vocabulary is unambiguous | Section 0.3 | PASS |
 | Developer task/report contract is explicit | Section 0.4–0.5 | PASS |
 | Change control is explicit | Section 0.6 | PASS |
