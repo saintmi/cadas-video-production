@@ -202,7 +202,7 @@ ${sessionCards}
     const name = nameInput.value.trim(); const className = classInput.value.trim();
     if (!name || !className) { status.textContent = "Nama dan kelas wajib diisi."; return; }
     learner = { name, className }; content.hidden = false;
-    cards.forEach(restore); status.textContent = "Progres dimuat untuk " + name + " · " + className + ".";
+    cards.forEach((card) => { restore(card); card.querySelector(".lesson-video").load(); }); status.textContent = "Progres dimuat untuk " + name + " · " + className + ".";
     notify("CADAS_VIDEO_STARTED", { chapter, learnerClass: className });
   });
   cards.forEach((card) => {
