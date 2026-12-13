@@ -38,6 +38,7 @@ const deliveryPath = "production/chapters/mathematics/sd/g04-shared/G04-SESSION-
 const studentDeliveryPath = "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md";
 const delivery = await hashFile(deliveryPath);
 const studentDelivery = await hashFile(studentDeliveryPath);
+warnings.push("SECURITY RELEASE BLOCKER: the teacher/QA delivery map contains answer keys in this public repository. Keep student release blocked until the repository is made private or teacher keys are moved to private storage.");
 const onlineDeliveryRows = delivery.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 const manualDeliveryRows = delivery.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
 const studentOnlineRows = studentDelivery.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
@@ -109,6 +110,7 @@ const report = {
   blockers: {
     sourceAndSessionStructure: failures,
     humanAcademicAndOwnerApprovals: warnings,
+    teacherAnswerKeyExposure: "Teacher/QA answer keys remain in the public repository; student release is blocked until repository access or key storage is secured.",
     realMediaAndYouTube: "No media or YouTube publication is inferred from this preflight. Each session requires a real render, verified publication record and exact HTML binding."
   }
 };
