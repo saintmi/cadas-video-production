@@ -44,7 +44,8 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [x] Run generator and G04 HTML backtest; fix all failures.
   - Evidence: CI verify job passed in run `49057961060`; all nine G04 chapter HTML packages were generated and integrated G04 HTML backtest passed.
-- [x] Run the integrated HTML Chromium smoke and fix all failures.\n  - Evidence: run `49058533937` passed; desktop and 390px mobile viewport checks, session interaction, media fallback, progress save/resume/reset, and screenshot capture all succeeded.
+- [x] Run the integrated HTML Chromium smoke and fix all failures.
+  - Evidence: run `49058533937` passed; desktop and 390px mobile viewport checks, session interaction, media fallback, progress save/resume/reset, and screenshot capture all succeeded.
   - Latest finding: the missing-MP4 test timed out because the video used `preload=none`, so the browser did not request media and dispatch an error. Changed to `preload=metadata` in `2452bbeb`, but Chromium still did not initiate media loading. The learner start handler now explicitly calls `video.load()` in `3dbaab1`; browser still did not dispatch an error for the unavailable source. Added a 1.5-second no-metadata fallback and a `loadedmetadata` recovery path in `e767bd0`; Chromium now passes the fallback test. The screenshot was being captured before the fallback timer completed, so moved visual capture after all three video slots settle in `0a1d9f4`.
 - [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
 - [x] Review the first Chromium screenshot and record visual issues.
@@ -81,10 +82,12 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 ## Definition of done
 
-- [x] G04-M01 student HTML is visually polished, responsive, interactive, and usable without MP4.\n  - Evidence: generated HTML artifact and Chromium desktop/mobile QA in run `49058533937`; MP4 absence triggers a visible fallback instead of a blank player.
+- [x] G04-M01 student HTML is visually polished, responsive, interactive, and usable without MP4.
+  - Evidence: generated HTML artifact and Chromium desktop/mobile QA in run `49058533937`; MP4 absence triggers a visible fallback instead of a blank player.
 - [ ] Animated scenes accurately teach the mapped mathematics and are not merely decorative.
 - [ ] MP4 and HTML share the same scene source and are demonstrably synchronized.
-- [x] All automated checks and browser tests pass.\n  - Evidence: all five jobs succeeded in run `49058533937`.
+- [x] All automated checks and browser tests pass.
+  - Evidence: all five jobs succeeded in run `49058533937`.
 - [ ] Media assets are real, playable, and QA-verified; no placeholder is represented as final.
 - [ ] Academic review, external audit, and owner approval are explicitly recorded before student release.
 
@@ -99,4 +102,9 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - Canonical session planning and both shared maps read; G04-M01 allocation recorded above.
 - Implemented the first HTML-only animated Numeria scene and added deterministic and Chromium assertions. These tests are authored but not yet verified by CI.
 - Important limitation: this is animated 2D/CSS/JS, not 3D and not yet MP4 animation. The existing worker still renders still images plus audio.
-- Next action: verify CI/browser behavior, inspect generated HTML artifact, then verify the updated visual styling and fallback in the next CI/browser run; after that implement the shared HTML/MP4 scene contract.
+- CI run `49058533937` passed all five jobs: verify, Chromium player/browser smoke, renderer container, API container, and database migration smoke.
+- Generated and retained nine G04 student HTML chapter packages; G04-M01 has one animated Numeria scene and three online session/video slots. The chapter allocation remains 4 sessions total (3 online + 1 manual).
+- Desktop and 390px mobile screenshots were inspected. The mobile test confirmed no horizontal overflow and all four place-value racks remain present.
+- HTML preview package: `cadas-g04-student-html-d6c7125157e38d56259c8f663ac915c247b3724a`; visual QA package: `cadas-g04-m01-animated-visual-qa-d6c7125157e38d56259c8f663ac915c247b3724a`.
+- Release status remains DRAFT / HOLD: no final MP4 assets, no shared HTML/MP4 scene manifest, no external academic audit, and no renewed owner/teacher approval yet.
+- Next action: define the shared scene/timeline contract and use it to produce the first animated MP4 from the same source as the HTML scene.
