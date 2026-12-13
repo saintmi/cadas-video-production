@@ -74,7 +74,7 @@ for (const code of chapterCodes) {
   const allocation = metadata.sessionArchitecture ?? {};
   if (allocation.cycles !== expectedCycles || allocation.onlineSessions !== expectedCycles * 3 || allocation.manualSessions !== expectedCycles || allocation.totalSessions !== expected) failures.push(`${code}: chapter.json session allocation does not match ${expected} expected sessions.`);
   if (metadata.sourceOfTruth?.commit !== "cfd5aedd94476c491748a7e391342fe54757540e") warnings.push(`${code}: source-of-truth commit differs from the currently pinned G04 source baseline.`);
-  if (!/repos\.kemendikdasmen\.go\.id|kurikulum\.kemendikdasmen\.go\.id/.test(references)) warnings.push(`${code}: references.md does not visibly contain a recognized official Kemendikdasmen source URL; verify source evidence manually.`);
+  if (!/repositori\.kemendikdasmen\.go\.id|kurikulum\.kemendikdasmen\.go\.id/.test(references)) warnings.push(`${code}: references.md does not visibly contain a recognized official Kemendikdasmen source URL; verify source evidence manually.`);
   if (metadata.academicReview?.status !== "APPROVED") warnings.push(`${code}: academic review is ${metadata.academicReview?.status ?? "MISSING"}.`);
   if (metadata.externalAudit?.status !== "PASS") warnings.push(`${code}: external audit is ${metadata.externalAudit?.status ?? "MISSING"}.`);
   if (metadata.ownerReview?.status !== "APPROVED") warnings.push(`${code}: owner review is ${metadata.ownerReview?.status ?? "MISSING"}.`);
