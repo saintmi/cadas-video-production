@@ -17,7 +17,7 @@ try {
   mkdirSync(publicationDir, { recursive: true });
   for (const [sessionId, videoId] of fixtures) {
     writeFileSync(path.join(publicationDir, sessionId + ".json"), JSON.stringify({
-      status: "published_verified", sessionId, videoId,
+      status: "published_verified", sessionId, videoId, processingStatus: "succeeded", uploadStatus: "processed", durationSeconds: 330, sourceVideoSha256: "a".repeat(64),
       watchUrl: "https://www.youtube.com/watch?v=" + videoId,
       embedUrl: "https://www.youtube-nocookie.com/embed/" + videoId
     }, null, 2) + "\n");
@@ -35,7 +35,7 @@ try {
     assert.ok(card.includes("lesson-youtube"), "iframe is rendered: " + sessionId);
     assert.ok(!card.includes("lesson-video"), "published card must not retain local video slot: " + sessionId);
   }
-  process.stdout.write("G04 YouTube HTML integration fixture self-test PASS (3 synthetic session links; no real publication records verified)\n");
+  process.stdout.write("G04 YouTube HTML integration fixture self-test PASS (3 synthetic records with completed-processing contract; no real publication records verified)\n");
 } finally {
   rmSync(publicationDir, { recursive: true, force: true });
 }
