@@ -64,7 +64,7 @@ for (let index = 1; index <= 9; index += 1) {
     'data-field="guided"', 'data-field="independent"', 'data-field="transfer"',
   ];
   for (const feature of features) if (!html.includes(feature)) failures.push(code + ": integrated player missing " + feature);
-  if (!html.includes("Aset video final belum tersedia") || !html.includes("Gunakan scene animasi")) failures.push(code + ": missing honest video-asset fallback status");
+  if (!html.includes("Aset video final belum tersedia") || !html.includes("Siswa dapat mempelajari materi interaktif sebagai fallback") || !html.includes("Video belum tersedia — lanjutkan dengan materi interaktif")) failures.push(code + ": missing honest video-asset fallback and student continuation path");
   if (!html.includes("Kunci jawaban guru tidak dibaca atau dipublikasikan")) failures.push(code + ": missing teacher-key separation notice");
   if (code === "G04-M01") {
     for (const feature of ['data-numeria-scene="G04-M01"', "Aktifkan Scanner Nilai Tempat!", "RIBUAN", "RATUSAN", "PULUHAN", "SATUAN", "7.003", "Tepat! 5.380 lebih besar", "prefers-reduced-motion"]) {
