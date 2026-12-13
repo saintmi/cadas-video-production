@@ -1,5 +1,10 @@
 # CADAS Academic & Production Sources
 
+
+## Mandatory session planning gate — Mathematics
+
+Before creating or revising any Mathematics Regular or TKA chapter, read the complete [single Session Planning and Curriculum Mapping document](mathematics/regular/grade-4-9-session-planning.md). It consolidates Regular Grades 4–9 and TKA Grades 6/9. The number of online sessions in that document determines the baseline number of integrated HTML packages for the chapter. Record the cited row and all session allocation decisions in the chapter dossier. This is a mandatory production gate, not optional background reading.
+
 **Pusat tunggal dokumen materi dan produksi CADAS:** [production/](../README.md).
 
 Mulai pekerjaan kurikulum, raw materials, thematic concept, video, HTML, audio, QA, backtest, approval, dan rilis dari lokasi ini. Jangan membuat salinan editable di repository aplikasi atau Voice Studio.
