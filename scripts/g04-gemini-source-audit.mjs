@@ -22,7 +22,6 @@ const [metadataText, rawMaterials, thematicConcept, references, systemInstructio
   readFile(files.references, "utf8"),
   readFile(promptPath, "utf8")
 ]);
-const metadata = JSON.parse(metadataText);
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const prompt = [
   "AUDIT TARGET: " + chapterCode,
