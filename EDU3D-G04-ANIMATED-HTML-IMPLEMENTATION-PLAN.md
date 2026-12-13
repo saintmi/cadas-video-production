@@ -42,7 +42,10 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [x] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset. Generator changes only inject the M01 scene; browser test remains the final verification gate.
 - [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
-- [x] Run generator and G04 HTML backtest; fix all failures.\n  - Evidence: CI verify job passed in run `49057961060`; all nine G04 chapter HTML packages were generated and integrated G04 HTML backtest passed.\n- [ ] Run the integrated HTML Chromium smoke and fix all failures.\n  - Latest finding: the missing-MP4 test timed out because the video used `preload=none`, so the browser did not request media and dispatch an error. Changed to `preload=metadata` in commit `2452bbeb`; browser rerun pending.
+- [x] Run generator and G04 HTML backtest; fix all failures.
+  - Evidence: CI verify job passed in run `49057961060`; all nine G04 chapter HTML packages were generated and integrated G04 HTML backtest passed.
+- [ ] Run the integrated HTML Chromium smoke and fix all failures.
+  - Latest finding: the missing-MP4 test timed out because the video used `preload=none`, so the browser did not request media and dispatch an error. Changed to `preload=metadata` in `2452bbeb`, but Chromium still did not initiate media loading. The learner start handler now explicitly calls `video.load()` in `3dbaab1`; browser rerun pending.
 - [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
 - [x] Review the first Chromium screenshot and record visual issues.
   - Finding: Numeria scene is visually coherent, but the page shell was too plain and missing MP4 slots showed black empty players.
