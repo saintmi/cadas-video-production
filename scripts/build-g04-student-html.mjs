@@ -209,7 +209,10 @@ ${sessionCards}
     const video = card.querySelector(".lesson-video"); const videoStatus = card.querySelector(".video-status");
     const preview = card.querySelector(".preview-unlock");
     if (previewMode) preview.hidden = false;
-    video.addEventListener("error", () => { video.hidden = true; videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Gunakan scene animasi dan materi interaktif di halaman ini; slot video aktif setelah aset final tersedia."; });
+    const showMissingMedia = () => { video.hidden = true; videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Gunakan scene animasi dan materi interaktif di halaman ini; slot video aktif setelah aset final tersedia."; };
+    video.addEventListener("error", showMissingMedia);
+    video.addEventListener("loadedmetadata", () => { video.hidden = false; videoStatus.textContent = "Video siap diputar."; });
+    window.setTimeout(() => { if (video.readyState === 0) showMissingMedia(); }, 1500);
     video.addEventListener("ended", () => { unlock(card, true); videoStatus.textContent = "Video selesai. Lanjutkan latihan dan tantangan transfer."; notify("CADAS_VIDEO_COMPLETED", { chapter, sessionId: card.dataset.session, videoCompleted: true }); });
     video.addEventListener("timeupdate", () => { if (learner && Math.floor(video.currentTime) > 0 && Math.floor(video.currentTime) % 5 === 0 && card.dataset.lastSavedSecond !== String(Math.floor(video.currentTime))) { card.dataset.lastSavedSecond = String(Math.floor(video.currentTime)); save(card); } });
     preview.addEventListener("click", () => { unlock(card, false); videoStatus.textContent = "Mode QA preview aktif; video belum dianggap selesai."; });
