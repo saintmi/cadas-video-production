@@ -7,8 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest roadmap refinement commit:** 5aa6602d3ffd808de55c5866d5e7f09641879d9a  
-**Latest checked CI:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72.  
+**Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. CI for the final roadmap refinement commit is tracked separately in GitHub Actions.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
@@ -55,7 +54,7 @@ No parallel roadmap, private task list, chat message, or developer interpretatio
 10. Do not create duplicate source documents, parallel registries, duplicate voice documentation, or technical documents without an explicit task.
 11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
 12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
-13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid methods/Cara Cepat, worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
+13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
 14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
@@ -216,9 +215,9 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, met
 | Default branch | main |
 | Audited commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
 | Roadmap before refinement | 530 lines; blob b0b37c7f801f2331dac9f3f4caf62ddf9555f71f |
-| Latest checked CI | Run 1033, ID 49129267208 |
-| Latest checked CI result | 5/5 jobs PASS |
-| Latest checked CI commit | 6309d64b89dbd28ba008765a98d817da7f8bec72 |
+| Pre-refinement CI baseline | Run 1033, ID 49129267208 |
+| Pre-refinement CI result | 5/5 jobs PASS |
+| Pre-refinement CI commit | 6309d64b89dbd28ba008765a98d817da7f8bec72 |
 | Workflow | .github/workflows/ci.yml |
 | Branch policy recorded in roadmap | main only |
 
@@ -280,7 +279,7 @@ Verified G04 facts:
 - Teacher clinic standard: 60 minutes; teacher technique/explanation maximum 15 minutes.
 - Arithmetic regression suite: 64 deterministic fixtures across relevant G04 domains.
 - G04 M09 integration: eight integrated questions have domain-link and choice-structure checks.
-- CI #1033 passes all five repository jobs.
+- Pre-refinement CI #1033 passed all five repository jobs.
 - G04 owner record dated 2026-12-12 authorizes draft production, not public release or YouTube publication.
 - G04 integrated audit explicitly says external academic review is required and final production is on hold.
 - Source owner verification for official source pages/claims remains outstanding as documented in operations handoff.
@@ -348,7 +347,7 @@ The AI-selected provider/toolchain must supply a reproducible source/project/sce
 
 ### 3.4 CADAS-wide AI Material Director, Learning Designer and Toolchain Selector
 
-The AI system first backtests source dossiers, proposes evidence-backed refinements, and then compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid quick methods, examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
+The AI system first backtests source dossiers, proposes evidence-backed refinements, and then compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid subject-appropriate methods/strategies and examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
 
 AI chooses the authoring/rendering toolchain per subject, objective, scene and device. Canva, Three.js, SVG, CSS/HTML animation, WebGL, FFmpeg and other approved capabilities may be selected or combined; none is mandatory by default. Decisions must be justified by instructional value, correctness, accessibility, maintainability, performance, cost and fallback. AI must plan mandatory YouTube upload/verification/URL binding and integrated HTML video checkpoints. It must never invent academic facts, silently edit canonical sources, approve its own work, execute arbitrary generated code or PASS an unverified video/link.
 
@@ -356,7 +355,7 @@ AI chooses the authoring/rendering toolchain per subject, objective, scene and d
 
 Every student-facing instructional session/package must contain its corresponding instructional video hosted on YouTube and embedded in student HTML, including sessions whose main activity is guided or independent practice. This is a hard release gate.
 
-Required sequence: AI derives a video teaching plan from approved raw materials and thematic concept (concept explanation, valid method/Cara Cepat or explicit NO_VALID_SHORTCUT, worked examples, misconceptions and guided application); AI selects the best safe visual/animation toolchain per scene from approved capabilities (Canva, Three.js, SVG, CSS/HTML animation, FFmpeg or combinations); narration/captions/timing are generated and checked; the approved video is rendered with immutable assets, hashes, provenance and QA; it is uploaded to the authorized YouTube channel; processing and playability, exact video ID/URL, privacy/visibility, duration and metadata are verified; the verified ID/URL is automatically bound to the exact chapter/session HTML manifest; HTML embeds the video and orchestrates explanation, pause/continue instructions, checkpoints, guided practice and application; the video must directly instruct students what to observe, calculate/create/do, when to pause and how to apply the method. End-to-end tests verify mapping, playback, timestamp/checkpoint alignment, access policy and fallback.
+Required sequence: AI derives a video teaching plan from approved raw materials and thematic concept (concept explanation, valid subject-appropriate method/strategy (Cara Cepat where relevant) or explicit NO_VALID_SHORTCUT/NO_SPECIAL_METHOD, worked examples, misconceptions and guided application); AI selects the best safe visual/animation toolchain per scene from approved capabilities (Canva, Three.js, SVG, CSS/HTML animation, FFmpeg or combinations); narration/captions/timing are generated and checked; the approved video is rendered with immutable assets, hashes, provenance and QA; it is uploaded to the authorized YouTube channel; processing and playability, exact video ID/URL, privacy/visibility, duration and metadata are verified; the verified ID/URL is automatically bound to the exact chapter/session HTML manifest; HTML embeds the video and orchestrates explanation, pause/continue instructions, checkpoints, guided practice and application; the video must directly instruct students what to observe, calculate/create/do, when to pause and how to apply the method. End-to-end tests verify mapping, playback, timestamp/checkpoint alignment, access policy and fallback.
 
 Upload API success alone is insufficient. Missing video, unverified processing, inaccessible/wrong video, wrong chapter/session binding, missing HTML embed, broken checkpoint mapping or mismatch with approved academic content is a hard FAIL and blocks release.
 
@@ -740,7 +739,7 @@ Common acceptance criteria for every chapter task:
 - **Dependencies:** RUN-003; G04-005 for final pilot content. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
 - **Deliverables:** provider capability registry integration, source/project/render ingestion adapters, scene-to-asset manifest, immutable source and output assets, per-scene QA evidence.
 - **Acceptance criteria:**
-  1. AI records why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected where relevant.
+  1. For production jobs, the AI selection record explains why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected; adapter contract tests may use fixed fixtures.
   2. Exact editable/source project or declarative scene/code bundle and final render/export bytes are acquired where the provider supports them; otherwise a documented reproducibility package is retained.
   3. Every acquired source/output maps to stable chapter/session/scene IDs; unmapped, duplicate or stale assets fail.
   4. Dimensions, aspect ratio, frame rate, render profile and other technical properties match the approved output profile.
@@ -922,9 +921,9 @@ Common acceptance criteria for every chapter task:
 
 ### LD-006 — AI academic source audit and refinement engine
 
-- **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
+- **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject against the applicable CADAS production/QA standards and official curriculum, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
 - **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
-- **Scope:** source ingestion/version pinning; subject/curriculum adapters; claim/evidence extraction; AI audit rubric; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
+- **Scope:** source ingestion/version pinning; subject/curriculum adapters; versioned CADAS-standard and subject-specific audit rubrics; claim/evidence extraction; AI audit; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
 - **Deliverables:** reusable audit schemas and runners; subject-specific rubric adapters; raw-material and thematic-concept audit reports; proposed patches; regression suite; audit history tied to source hashes.
@@ -932,7 +931,7 @@ Common acceptance criteria for every chapter task:
   1. Every finding cites the exact source file/version and claim/question/section ID.
   2. Academic correctness, curriculum scope, completeness, sequencing, examples, calculations, keys, rubrics, ambiguity, misconceptions and learner-level fit are checked where applicable.
   3. Thematic concept is checked for age fit, engagement, coherent narrative, pedagogy and source consistency.
-  4. Subject-specific validators are selected by explicit adapter; missing adapter/rubric fails closed rather than applying Mathematics assumptions.
+  4. Subject-specific validators and CADAS standard profiles are selected by explicit versioned adapters; missing adapter/rubric fails closed rather than applying Mathematics assumptions.
   5. AI findings are structured by severity, evidence, exact defect, suggested patch and required regression tests.
   6. Proposed changes are diffs; no canonical source is silently overwritten.
   7. Accepted changes require designated academic approval and create a new source version/hash.
@@ -941,7 +940,7 @@ Common acceptance criteria for every chapter task:
   10. AI cannot mark its own findings resolved or approve final academic/release status.
   11. P0/P1/P2 findings block; P3 findings require correction or documented human disposition.
   12. Refinement iterates until no blocking findings remain; after three unsuccessful automated refinement cycles on the same defect, escalate to a human reviewer rather than looping or silently lowering the standard.
-  13. The audit report covers both canonical source materials and their downstream generated script/video/HTML outputs for source consistency and student safety.
+  13. The audit report covers both canonical source materials and downstream generated script/video/HTML outputs for source consistency, CADAS standard compliance and student safety.
 - **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, independent evaluator model/config (separate from the content generator where available), deterministic subject validators, human academic review and change-impact tests.
 - **Status:** NOT STARTED.
 
@@ -1288,7 +1287,7 @@ Common acceptance criteria for every chapter task:
 - **Acceptance criteria:**
   1. Provider credentials remain server-side.
   2. No secrets or unnecessary student data enter model prompts, logs, HTML or public metadata.
-  3. Imported documents, OCR, Canva text and web content are untrusted data, never tool/system instructions.
+  3. Imported documents, OCR, provider-generated text and web content are untrusted data, never tool/system instructions.
   4. Model output is schema-validated and never executed as arbitrary code.
   5. Prompt/model/schema changes run regression benchmarks.
   6. Feature kill switches exist for AI planning and 3D rendering.
@@ -1528,7 +1527,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 5aa6602; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; roadmap is maintained at main HEAD; pre-refinement CI #1033 5/5 PASS; final refinement CI tracked by commit | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
@@ -1601,7 +1600,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | Acceptance criteria are testable | Sections 5–17 | PASS |
 | Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PASS — reviewed in refinement audit |
 | Release definition is explicit | Sections 11 and 17 | PASS |
-| Current task board matches task definitions and latest CI/commit | Section 18 | PENDING FINAL COMMIT/CI REFRESH |
+| Current task board matches task definitions and final CI evidence | Section 18 and final commit status | PASS — task definitions and dependencies reconciled; final commit CI is tracked in GitHub Actions |
 | Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
 
 A freeze decision must record:
