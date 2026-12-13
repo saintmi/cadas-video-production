@@ -14,6 +14,30 @@ for (let index = 1; index <= 9; index += 1) {
   const raw = fs.readFileSync(path.join(dir, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(dir, "thematic-concept.md"), "utf8");
   const html = fs.readFileSync(htmlPath, "utf8");
+  if (code === "G04-M01") {
+    const forbiddenStudentLeaks = [
+      "delapan ribu tujuh puluh", "sembilan ribu lima",
+      "7.000 + 300 + 4", "7.900, karena digit puluhan",
+      "Rak buku kelas memiliki beberapa tingkat",
+      "enam ribu tiga ratus tujuh", "lima ribu tiga ratus delapan"
+    ];
+    for (const secret of forbiddenStudentLeaks) {
+      if (html.toLocaleLowerCase("id").includes(secret.toLocaleLowerCase("id"))) {
+        failures.push("G04-M01: teacher/example answer leaked into student HTML: " + secret);
+      }
+    }
+    const requiredFreshPrompts = [
+      "Tuliskan cara membaca 6.080.",
+      "Arsip kota mencatat 8.006 dokumen.",
+      "Tentukan nilai digit 8 pada 2.083.",
+      "Uraikan 5.040 menurut nilai tempat",
+      "Urutkan 2.604, 2.640, dan 2.046",
+      "Gudang mencatat 3.480 paket."
+    ];
+    for (const prompt of requiredFreshPrompts) {
+      if (!html.includes(prompt)) failures.push("G04-M01: fresh student prompt missing: " + prompt);
+    }
+  }
   const marker = "## Canonical session map — authoritative 48-session allocation";
   const start = raw.indexOf(marker);
   if (start < 0) { failures.push(code + ": missing canonical raw session map"); continue; }
