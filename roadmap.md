@@ -347,7 +347,7 @@ The AI-selected provider/toolchain must supply a reproducible source/project/sce
 
 ### 3.4 CADAS-wide AI Material Director, Learning Designer and Toolchain Selector
 
-The AI system first backtests source dossiers, proposes evidence-backed refinements, and then compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid subject-appropriate methods/strategies and examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
+The AI system first backtests source dossiers, proposes evidence-backed refinements, and then compiles complete learning packages from approved source dossiers across all subjects/curricula through subject-specific adapters. Each subject adapter must map its own official curriculum and CADAS academic/production standard profile; Mathematics-specific rules must never be applied as universal defaults. It must inspect official references, curriculum mapping, prerequisites, raw materials and thematic concepts; audit factual/academic correctness, scope, completeness, sequencing, examples, questions, keys, rubrics, misconceptions, difficulty and age/level fit; propose evidence-backed source diffs; design explanations, valid subject-appropriate methods/strategies and examples, narration, video scenes, captions, HTML interactions, guided/independent practice and assessment; map every taught claim to source evidence; and expose uncertainty for human review.
 
 AI chooses the authoring/rendering toolchain per subject, objective, scene and device. Canva, Three.js, SVG, CSS/HTML animation, WebGL, FFmpeg and other approved capabilities may be selected or combined; none is mandatory by default. Decisions must be justified by instructional value, correctness, accessibility, maintainability, performance, cost and fallback. AI must plan mandatory YouTube upload/verification/URL binding and integrated HTML video checkpoints. It must never invent academic facts, silently edit canonical sources, approve its own work, execute arbitrary generated code or PASS an unverified video/link.
 
@@ -1068,7 +1068,7 @@ Common acceptance criteria for every chapter task:
 - **Owner role:** AI evaluation lead and subject academic leads.
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
-- **Next task:** G04-003 pilot source audit and EXP-001 cross-subject source readiness once the reusable runner is ready.
+- **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
 - **Status:** NOT STARTED.
 
 
@@ -1810,17 +1810,19 @@ This board is the immediate operational summary. The detailed task contracts abo
 
 After owner freezes this roadmap, the next authorized work is:
 
-1. G04-001: owner/academic approval of the canonical G04 session plan and its 48-session/36-online allocation.
-2. G04-002: complete official source/page verification for all nine G04 dossiers.
-3. G04-003: run AI/deterministic source backtests on M01–M09, then independent external LLM audit and qualified human review; resolve findings, apply approved diffs and rerun affected backtests.
-4. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
-5. G04-005: freeze the exact G04 source manifests.
-6. In parallel, begin RUN-003/004 implementation design and PROV-001/002 integration work against test fixtures. Do not provision production services or use credentials until authorized.
-7. Build LD-001/002 subject-agnostic source and scene contracts; then LD-003 AI Material/Learning Director and LD-006 AI academic audit/refinement engine, using G04 as the first pilot corpus.
-8. Complete the AI-selected visual-provider and Charon asset lifecycle.
-9. Produce and QA G04 media and 36 HTML sessions.
-10. Complete reviewer workflow, CADAS app import and controlled pilot.
-11. After G04 E2E acceptance, use the validated shared engine for staged production rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Other-subject source audits, adapter design and benchmark-corpus preparation may proceed earlier in parallel without releasing unapproved content.
+1. GOV-003: apply the task-reporting and same-commit roadmap update discipline to every work item.
+2. GOV-005: align production/README.md, PRODUCTION-WORKFLOW.md and VIDEO-FACTORY-QA.md with provider-neutral AI tool selection and mandatory YouTube upload/verification/HTML binding. This can proceed in parallel with G04 source closure, but must PASS before provider production acceptance and MEDIA-001 preflight.
+3. G04-001: owner/academic approval of the canonical G04 session plan and its 48-session/36-online allocation.
+4. G04-002: complete official source/page verification for all nine G04 dossiers.
+5. G04-003: run the pilot AI/deterministic source backtest using the approved rubric and fixtures, then independent external LLM audit and qualified human review; resolve findings, apply approved diffs and rerun affected backtests. This pilot audit may use controlled prompts/reports before LD-006 is fully automated; the reusable engine must later reproduce the checks.
+6. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
+7. G04-005: freeze the exact G04 source manifests.
+8. In parallel, begin RUN-003/004 implementation design and PROV-001/002 adapter work against test fixtures. Do not provision production services or use credentials until authorized.
+9. Build LD-001/002 subject-agnostic source and scene contracts; then LD-003 AI Material/Learning Director and LD-006 AI academic audit/refinement engine, using G04 as the first pilot corpus.
+10. Complete the AI-selected visual-provider and Charon asset lifecycle.
+11. Produce and QA G04 media and 36 HTML sessions, including mandatory YouTube publication and automatic lesson-manifest/HTML binding.
+12. Complete reviewer workflow, CADAS app import and controlled pilot.
+13. After G04 E2E acceptance, use the validated shared engine for staged production rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Other-subject source audits, adapter design and benchmark-corpus preparation may proceed earlier in parallel without releasing unapproved content.
 
 No task may skip ahead merely because a later task is technically interesting or a developer is available.
 
