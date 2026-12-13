@@ -2,7 +2,7 @@
 
 **Tanggal:** 12 Desember 2026  
 **Rumah dokumentasi tunggal:** `saintmi/cadas-video-production`  
-**Status:** Konsolidasi struktur dan migrasi tahap pertama selesai; review akademik/owner dan beberapa integrasi eksternal tetap menjadi gate.
+**Status:** Struktur dan konsolidasi kurikulum sesuai arahan owner diterapkan; CI final, link/dependency scan lengkap, dan review akademik tetap menjadi gate.
 
 ## 1. Hasil utama
 
@@ -44,12 +44,9 @@ Dokumen teknis telah dikelompokkan menurut fungsi dan diberi indeks:
 
 Tiga monolit aplikasi/produksi/matematika dari repo aplikasi disimpan sebagai snapshot historis. Informasi yang masih berlaku dipilah ke kontrak produk, HTML Learning Player, assessment, operations/release, curriculum, dan standar produksi.
 
-### Voice Studio
+### Voice/audio generation
 
-Tujuh dokumen lama dikonsolidasikan menjadi tiga kontrak aktif:
-- [Service and Integration Contract](../../docs/integration/voice-studio/SERVICE-AND-INTEGRATION-CONTRACT.md)
-- [Gemini TTS Provider and Voice Policy](../../docs/integration/voice-studio/GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md)
-- [Credential and Data Security](../../docs/integration/voice-studio/CREDENTIAL-AND-DATA-SECURITY.md)
+Voice generation diperlakukan sebagai kapabilitas produksi, bukan domain dokumentasi teknis tersendiri. Instruksi operator yang benar-benar diperlukan dicantumkan di Production Workflow atau Video Factory QA. Folder dokumentasi Voice Studio tidak lagi menjadi bagian dari docs aktif.
 
 ## 4. Kurikulum dan dossier bab
 
@@ -112,3 +109,26 @@ Targeted relative-link checks passed for the repository root README, production 
 3. Session planning is a mandatory read before chapter design and HTML production. HTML package count is derived from online-session count; each online session is one integrated HTML learning experience unless a documented academic exception is approved.
 4. The calendar baseline should not be maintained as a separate active document. Relevant target windows and flexibility assumptions are incorporated in session planning; retire the separate baseline after link/reference and QA checks, preserving history in the source archive.
 5. Status: implementation committed; link/dependency scan and CI verification remain to be confirmed. Academic approval remains an owner gate.
+
+
+## 10. Arahan owner — penyederhanaan lanjutan 13 Desember 2026
+
+### A. Voice Studio
+
+Dokumentasi teknis Voice Studio tidak diperlukan. Hapus dari dokumentasi aktif arsitektur, API, credential/key security, deployment, dan integrasi layanan. Kemampuan menghasilkan voice tetap digunakan sebagai kapabilitas produksi; cukup dokumentasikan langkah operator yang diperlukan pada Production Workflow atau Video Factory QA.
+
+### B. Satu sumber mapping/session planning Matematika
+
+Seluruh mapping Matematika Reguler kelas 4–9 dan TKA kelas 6/9 dikonsolidasikan ke [grade-4-9-session-planning.md](../curriculum/mathematics/regular/grade-4-9-session-planning.md). Appendix A memuat tabel cakupan, kompetensi, prasyarat, target kalender, mastery, dan blueprint TKA dari delapan mapping lama. Delapan file mapping lama kini pointer saja, tidak boleh dipelihara sebagai sumber paralel.
+
+### C. Wajib dibaca sebelum produksi HTML
+
+Session planning adalah prasyarat wajib sebelum desain bab maupun produksi/revisi HTML. Alokasi sesi online menjadi baseline jumlah HTML terpadu per bab. Dossier harus mencatat program, kelas, kode bab/domain, siklus, sesi online/manual, prasyarat, target, dan fokus O1. Pengecualian harus didokumentasikan dengan keputusan akademik.
+
+### D. Kalender
+
+Asumsi kalender umum, jendela target, penyesuaian Idulfitri, dan TKA sudah dimasukkan ke session planning. File kalender baseline terpisah telah menjadi pointer historis dan dihapus dari navigasi kurikulum aktif.
+
+### E. Status verifikasi
+
+Perubahan struktur dan isi telah dikomit ke main. Namun CI terbaru dan pemeriksaan seluruh tautan/dependensi masih harus dibuktikan; status keseluruhan belum PASS. Dokumen session planning berstatus working baseline sampai review owner/akademik diselesaikan.
