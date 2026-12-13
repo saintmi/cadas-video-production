@@ -366,6 +366,23 @@ AI-assisted backtesting is a core platform capability. It audits source dossiers
 
 Findings identify severity, evidence/source IDs, affected artifact/version, exact defect, recommended patch and regression tests. AI may prepare raw-materials/thematic-concept edits, but canonical changes require academic approval. Independent deterministic validators and qualified human review remain mandatory for high-impact claims. AI cannot self-certify correctness or approve release. Every accepted refinement triggers impact analysis and reruns all affected downstream backtests.
 
+
+### 3.4C AI model, gateway, prompt and evidence architecture
+
+The initial general-purpose CADAS AI model recommendation is `gemini-3.8-flash` on the Gemini Developer API. The initial Voice Studio TTS baseline remains the separate `gemini-3.8-flash-lite-tts` model with Charon. Do not confuse TTS with text reasoning. Source refinement, learning design/HTML content selection, renderer selection, script/storyboard generation and rendered-output evaluation are separate AI tasks with separate prompt versions, schemas, effort settings, datasets and acceptance gates. They may initially share the same base general-purpose model; they are not one generic prompt or one generic backtest.
+
+The independent evaluator candidate is `gemini-4-argon` on the Gemini platform API surface, conditional on a real credential/API-surface, billing, region, latency and benchmark verification. An additional call to the same model is a self-critique, not an independent evaluator. If Argon cannot be used with an approved credential path, use a genuinely separate external evaluator model/provider.
+
+The AI gateway belongs in the CADAS Video Production server/control plane and durable workers. Proposed implementation boundaries are `src/server/ai/` for model routing, credential resolution, task contracts, schemas and request validation; `worker/ai/` for long-running AI jobs; and one canonical versioned prompt registry at `prompts/ai/<task>/<version>.md`. Confirm exact current paths before implementation; do not create duplicate prompt stores. Browser code and student HTML must never call Gemini directly.
+
+The model returns validated structured lesson/scene data, not arbitrary executable HTML or JavaScript. Deterministic compilers produce student HTML and render jobs from approved, versioned lesson/scene manifests. Every run records model ID/API surface, prompt ID/version/hash, schema version, thinking level, input source hashes, request ID, token usage, cost estimate, result hash and reviewer disposition.
+
+Every subject requires authoritative curriculum and subject-appropriate evidence. Use a versioned source registry and chapter-level `references.md` pins; retain permitted source snapshots/excerpts only when licensing/access terms allow. Do not embed an indiscriminate copy of all textbooks and official documents into the application.
+
+2D/static is the default. 3D is selected only when spatial depth, rotation, perspective, volume or manipulable spatial relationships materially improve the learning objective and simpler alternatives are inadequate. AI proposes; deterministic capability, accessibility, device, security, performance and cost gates validate or reject the proposal.
+
+The detailed research and decision record is `docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md`; its decisions remain pending owner approval.
+
 ### 3.5 Renderer, HTML composer and worker
 
 The API/control plane records requests and state. Long-running workers process durable jobs. Rendering must not depend on a browser tab, ChatGPT turn, or short serverless request.
@@ -468,6 +485,63 @@ This is the **operational checklist** for the entire program. It is intentionall
 - [ ] Keep Mathematics-only planning rules scoped to Mathematics; require subject-specific curriculum/session adapters elsewhere.
 - [ ] Obtain owner approval for canonical contract changes and record exact commit/evidence.
 - [ ] Pass workflow/QA contract tests before provider production acceptance and MEDIA-001 preflight.
+
+
+**P0.6 — Gemini model policy and lifecycle (GOV-006)**
+- [ ] Approve `gemini-3.8-flash` as the initial general-purpose Gemini Developer API model for CADAS text/multimodal reasoning.
+- [ ] Pin exact model IDs and API surfaces; do not use a moving latest alias.
+- [ ] Set task-level effort policy: source refinement HIGH; lesson design/content selection MEDIUM; extraction and renderer recommendation LOW/MEDIUM, subject to benchmark.
+- [ ] Keep TTS separate: `gemini-3.8-flash-lite-tts` with Charon remains the Voice Studio baseline.
+- [ ] Benchmark `gemini-3.5-flash-lite` only for low-risk extraction/normalization before any adoption.
+- [ ] Evaluate `gemini-4-argon` as an independent evaluator candidate; prove API surface, credentials, billing, region, cost and task benchmark before production use.
+- [ ] If the independent Gemini evaluator cannot be used, choose an independent external model/provider; do not label same-model self-critique as independent.
+- [ ] Record lifecycle/retirement monitoring, model migration tests, rollback and monthly review.
+- [x] Publish the dated model/architecture research record with official source links and current Voice Studio model configuration in `docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md`.
+
+**P0.7 — Secure Gemini credential bridge between Vercel projects (GOV-007)**
+- [ ] Verify owner, Google project, API restriction, billing association, active status and consumer for the selected Voice Studio key; do not infer validity from the variable name.
+- [ ] Select one authorized key for the first Video Production pilot; do not copy the 35-key pool or rotate keys/projects to evade quotas.
+- [ ] Choose project-scoped sensitive secret or team Shared Environment Variable linked only to the approved project(s).
+- [ ] Standardize Video Production server-side variable name as `GEMINI_API_KEY`; keep TTS-only variables and `CADAS_AUTOMATION_TOKEN` separate.
+- [ ] Restrict the key to Gemini API and store it as Vercel Sensitive/Secret, never readable/config.
+- [ ] Configure only required Preview/Production/Development targets and redeploy after variable changes.
+- [ ] Run a non-sensitive Preview smoke test and record model/request/usage metadata without exposing the secret.
+- [ ] Audit Voice Studio's 35 numbered key variables; remediate the 32 Vercel `readable-secret` flags and rotate only where exposure is confirmed.
+- [ ] Verify quota/rate-limit behavior is fail-closed with provider-compliant backoff; no automatic key/project rotation.
+- [ ] Record explicit owner authorization and evidence; no secret transfer is implied by this roadmap item.
+
+**P0.8 — AI API gateway and prompt architecture (GOV-008)**
+- [ ] Approve server/control-plane plus durable-worker architecture; no browser or student-HTML Gemini calls.
+- [ ] Define provider/model registry and task-level model routing.
+- [ ] Define task contracts, structured input/output schemas, validation and abstention/error behavior.
+- [ ] Define one canonical version-controlled prompt registry and immutable prompt IDs/versions/hashes.
+- [ ] Separate system instructions, task prompts, user/source data and untrusted retrieved content.
+- [ ] Define run manifest fields: model/API surface, prompt/schema versions, effort, source hashes, request ID, token/cost, output hash and reviewer state.
+- [ ] Define auth, rate limits, budget limits, retries/backoff, idempotency, timeout, logging redaction and audit retention.
+- [ ] Define deterministic compilation from validated lesson/scene JSON; prohibit arbitrary generated JavaScript/HTML execution.
+- [ ] Approve implementation boundaries `src/server/ai/`, `worker/ai/` and `prompts/ai/` after confirming exact repository paths.
+- [ ] Add a fail-closed test for missing credentials, invalid schema, prompt injection, quota errors and unavailable model.
+
+**P0.9 — Official source registry and subject adapters (GOV-009)**
+- [ ] Require an authoritative current curriculum source for every subject/program/grade.
+- [ ] Define a versioned source registry with issuer, title/document ID, jurisdiction, subject, grade/program, date/effective date, URL, exact page/section, license/permission, retrieval date, hash and verification status.
+- [ ] Require each chapter's existing `references.md` to pin only the sources used by that chapter.
+- [ ] Define subject-specific evidence profiles; do not apply Mathematics rules or sources to other subjects.
+- [ ] Include official CP and subject guidance; add domain authorities as relevant (e.g. Badan Bahasa EYD/KBBI, SIBI textbooks, official statistics/primary records).
+- [ ] Define rights-aware local snapshot/excerpt policy; do not bulk-embed all textbooks or copyrighted documents into the application.
+- [ ] Define retrieval/citation behavior and fail-closed handling for unavailable, conflicting, outdated or unverified sources.
+- [ ] Define refresh/revalidation and source-change invalidation policy.
+- [ ] Add representative source fixtures for Mathematics, Bahasa Indonesia, IPA, IPS/History/Geography and English/other language adapters.
+
+**P0.10 — Renderer and modality selection policy (GOV-010)**
+- [ ] Approve 2D/static as the default and require explicit learning benefit before 3D.
+- [ ] Approve a weighted rubric for learning-objective fit, conceptual correctness, accessibility/fallback, device/performance, reproducibility and cost/maintenance.
+- [ ] Define capability boundaries for HTML/CSS/DOM, SVG, Canvas 2D, Three.js WebGL2/WebGPU, Canva and FFmpeg.
+- [ ] Require AI to compare a simpler alternative before selecting 3D or a complex provider.
+- [ ] Require accessibility, reduced-motion, keyboard/touch, screen-reader description and static/2D fallback where applicable.
+- [ ] Require device/performance budgets and WebGL-off/low-memory tests.
+- [ ] Require a scene-level selection record with rationale, rejected alternatives, provider/model/prompt versions, risks and fallback.
+- [ ] Add positive/negative benchmark fixtures for appropriate 2D, appropriate 3D, overuse of 3D and misleading animation.
 
 **P0 exit gate**
 - [ ] All P0 tasks are PASS or APPROVED as required by their contracts.
@@ -691,6 +765,69 @@ This is the **operational checklist** for the entire program. It is intentionall
 - [ ] Rerun deterministic validators, AI evaluator and affected downstream tests.
 - [ ] Verify bounded refinement cycles and escalation for unresolved disagreement.
 - [ ] Verify the generator/evaluator separation and no AI self-approval.
+
+
+**P4.7 — Gemini gateway and task router (LD-007)**
+- [ ] Implement server-only Gemini client/gateway using the approved API surface and secret.
+- [ ] Implement model registry and task-to-model/effort routing.
+- [ ] Implement durable worker jobs, idempotency, timeout, bounded retry/backoff and quota stop behavior.
+- [ ] Implement request/usage/cost metadata, redacted logs and model-run manifests.
+- [ ] Validate structured outputs against versioned schemas before persistence or compilation.
+- [ ] Test missing/invalid credentials, 401/403/429, timeout, malformed output and duplicate jobs.
+- [ ] Prove no Gemini credential or direct model request exists in browser/student HTML.
+
+**P4.8 — Versioned AI prompt registry (LD-008)**
+- [ ] Create one canonical prompt registry in the approved repository path.
+- [ ] Add separate prompts for source audit, source refinement, learning design, HTML content selection, renderer selection, script/storyboard and rendered-output audit.
+- [ ] Give each prompt an immutable ID, version, hash, task contract, input schema, output schema and failure/abstention behavior.
+- [ ] Separate trusted system instructions from untrusted chapter source/retrieval content.
+- [ ] Add prompt fixtures and adversarial injection cases.
+- [ ] Verify prompt/model/schema changes invalidate the correct benchmark approvals.
+
+**P4.9 — AI model and prompt evaluation harness (LD-009)**
+- [ ] Build versioned task-specific benchmark datasets with human-approved gold/expected outcomes.
+- [ ] Compare candidate model IDs, effort levels and prompt versions head-to-head.
+- [ ] Measure factual/source support, schema validity, completeness, unsupported claims, critical false acceptance, latency and cost.
+- [ ] Use deterministic checks for computable truth conditions and a separate evaluator for semantic criteria.
+- [ ] Verify evaluator independence; same-model self-critique must be labeled separately.
+- [ ] Run old-vs-new regression before any model/prompt rollout.
+- [ ] Set task-specific acceptance thresholds and hard-fail conditions; no single generic AI score.
+
+**P4.10 — Official source registry and evidence retrieval (LD-010)**
+- [ ] Implement the approved source registry schema and subject-specific source profiles.
+- [ ] Store issuer, version/date, jurisdiction, subject/program/grade, exact page/section, URL, rights, retrieval date and hash.
+- [ ] Bind every chapter to its own pinned `references.md` sources.
+- [ ] Implement evidence retrieval with exact citation IDs and source snapshots only where permitted.
+- [ ] Detect stale, conflicting, missing and unlicensed sources.
+- [ ] Verify all subject adapters use their own curriculum/source policy; no Math-only assumptions leak into other subjects.
+- [ ] Add source update monitoring and downstream invalidation tests.
+
+**P4.11 — Learning design and HTML content selection agent (LD-011)**
+- [ ] Implement a distinct learning-design task and prompt, separate from source refinement.
+- [ ] Select only approved concepts, examples, methods, questions and keys from pinned sources.
+- [ ] Generate a structured lesson AST/content manifest: objectives, concept sequence, video segments, practice, response types, checkpoints, hints, feedback and assessment.
+- [ ] Validate age/grade/program fit, objective coverage, progression, practice balance, workload and transfer.
+- [ ] Preserve approved source wording/meaning and mark uncertainty rather than inventing content.
+- [ ] Run dedicated lesson-plan/HTML-content benchmark and human instructional review.
+- [ ] Compile HTML deterministically from validated AST; do not ask the model to emit executable HTML/JavaScript.
+
+**P4.12 — Renderer/modality decision engine (LD-012)**
+- [ ] Implement the approved 2D-default weighted rubric and hard-fail constraints.
+- [ ] Ask AI to recommend a renderer and compare simpler alternatives per scene.
+- [ ] Validate the recommendation against the capability registry, objective, age/device profile, accessibility, performance and cost.
+- [ ] Use HTML/CSS for layout/simple motion; SVG for crisp labelled vector diagrams; Canvas 2D for suitable high-frequency 2D scenes; Three.js WebGL2/WebGPU only for justified true 3D; Canva/FFmpeg for their applicable authoring/media roles.
+- [ ] Require scene-level selection rationale, provider/model/prompt version and fallback.
+- [ ] Run positive/negative modality benchmarks, including unnecessary 3D and misleading animation.
+- [ ] Verify low-end/mobile/WebGL-off/reduced-motion fallback and actual rendered visual correctness.
+
+**P4.13 — Separate AI refinement and rendered-output backtests (LD-013)**
+- [ ] Implement source/curriculum audit, source-refinement regression, lesson-design/HTML-content selection, renderer selection, prompt/model regression and rendered video/HTML acceptance as separate suites.
+- [ ] Verify every finding has source/artifact hash, evidence, severity, exact defect, suggested patch and regression scope.
+- [ ] Verify AI refinements produce diffs only; canonical edits require human academic approval.
+- [ ] Verify bounded refinement loop and human escalation after three unsuccessful cycles on the same defect.
+- [ ] Inspect actual rendered video frames/audio/captions and browser-rendered HTML/interaction traces.
+- [ ] Invalidate and rerun all affected descendant tests after source, prompt, model, schema or renderer changes.
+- [ ] Produce per-task reports and a combined chapter evidence manifest without collapsing distinct PASS states.
 
 **P4 exit gate**
 - [ ] G04 demonstrates the reusable compiler, scene contract, AI director and academic refinement loop end-to-end.
@@ -1078,6 +1215,87 @@ Not allowed:
 - **Evidence:** commit SHA, changed canonical document paths, fixture outputs, review/approval record and CI run.
 - **Failure behavior:** keep the current canonical standards authoritative, mark provider-neutral production and YouTube-integrated release BLOCKED, and do not bypass the conflict with manual exceptions.
 - **Next task:** once approved, unblock provider-neutral production acceptance and MEDIA-001 preflight; then continue the G04 pilot media gates.
+- **Status:** NOT STARTED.
+
+
+### GOV-006 — Approve Gemini model matrix and lifecycle policy
+
+- **Objective:** pin the initial Gemini models and routing policy for each CADAS AI task.
+- **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified.
+- **Scope:** model/API surface matrix, effort settings, model lifecycle, benchmark-based migration, TTS separation and independent evaluator direction.
+- **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-argon` is accessible through existing AI Studio keys.
+- **Dependencies:** GOV-001, GOV-002.
+- **Deliverables:** approved model matrix and model lifecycle register in the AI research decision record.
+- **Acceptance criteria:** each AI task has a pinned model/API surface, effort level, reason, task benchmark and fallback; the independent evaluator is genuinely separate; TTS remains separate from text reasoning; model migration is benchmark-gated.
+- **Verification:** compare official model catalogue/lifecycle/pricing; run task-specific head-to-head tests; verify actual endpoint/authentication for any Gemini platform model.
+- **Evidence:** research report, owner decision, benchmark reports, exact model IDs and API smoke-test records.
+- **Failure behavior:** keep AI production jobs BLOCKED; do not silently substitute a model or call same-model critique independent.
+- **Owner role:** CADAS owner, AI systems lead and finance/operations owner.
+- **Next task:** GOV-007 credential bridge and GOV-008 AI gateway.
+- **Status:** NOT STARTED.
+
+### GOV-007 — Establish secure Vercel Gemini credential bridge
+
+- **Objective:** let CADAS Video Production use an owner-authorized Gemini key without exposing or copying Voice Studio's entire key pool.
+- **Current state:** read-only Vercel inspection found 35 numbered Google key variables in `cadas-voice-studio`; `cadas-video-production` has no project-scoped variables. 32 Voice Studio key variables have Vercel `readable-secret` warnings. Secret values were not decrypted or tested.
+- **Scope:** select one valid approved key; confirm Google project/API restrictions/billing; configure a sensitive `GEMINI_API_KEY` in Video Production using a narrowly linked shared variable or project-scoped secret; Preview smoke test; security remediation.
+- **Out of scope:** copying all 35 keys, quota circumvention, revealing key values, changing Voice Studio's TTS pool or deploying production AI without approval.
+- **Dependencies:** GOV-006 and explicit owner authorization for credential use.
+- **Deliverables:** secure Vercel environment configuration, credential ownership record, Preview smoke-test evidence and key remediation report.
+- **Acceptance criteria:** only authorized server-side code can access the secret; API restriction is Gemini-only; variable is Sensitive/Secret; required deployment targets are configured; no key appears in client code/logs; quota errors back off/fail closed.
+- **Verification:** Vercel metadata inspection, secret redaction audit, Preview model smoke test and negative browser-bundle/log scans.
+- **Evidence:** Vercel variable metadata (never the value), key owner/project/restriction record, smoke-test request ID and commit/deployment ID.
+- **Failure behavior:** do not copy or use a key whose ownership, restrictions or validity cannot be verified; AI job creation remains BLOCKED.
+- **Owner role:** CADAS owner and Vercel/security administrator.
+- **Next task:** LD-007 Gemini AI gateway.
+- **Status:** NOT STARTED.
+
+### GOV-008 — Approve AI API gateway and prompt registry architecture
+
+- **Objective:** define one secure, versioned AI service architecture with separate task prompts and schemas.
+- **Current state:** current repository has API/control-plane and worker foundations, but no verified central Gemini gateway/prompt registry.
+- **Scope:** model/task routing, server-only credentials, prompt versioning, structured output, schema validation, job manifests, observability, budget/retry policy and deterministic compilation.
+- **Out of scope:** direct browser calls, arbitrary generated code execution, unversioned prompts hidden in environment variables or duplicated prompt libraries.
+- **Dependencies:** GOV-006, GOV-007, RUN-002, RUN-004.
+- **Deliverables:** architecture contract, task registry, prompt registry layout, model-run manifest schema and security test plan.
+- **Acceptance criteria:** every AI task has a distinct contract/prompt/schema/benchmark; prompts are pinned by version/hash; source inputs are treated as untrusted data; outputs are validated; model calls run in durable server/worker context; costs and request IDs are auditable.
+- **Verification:** architecture review, schema fixtures, prompt injection tests, credential isolation and worker idempotency tests.
+- **Evidence:** approved architecture ADR, prompt registry and schema contract, security/contract test reports.
+- **Failure behavior:** no production AI task may be implemented as ad-hoc direct model calls.
+- **Owner role:** AI systems lead, API lead and security lead.
+- **Next task:** LD-007–LD-009.
+- **Status:** NOT STARTED.
+
+### GOV-009 — Approve CADAS-wide official source registry policy
+
+- **Objective:** ensure every subject has traceable curriculum and domain sources without indiscriminate document embedding.
+- **Current state:** chapter `references.md` already pins official sources; no cross-subject source registry/evidence retrieval contract is verified.
+- **Scope:** source metadata, subject-specific source profiles, permitted snapshots, rights, retrieval/citation, version refresh and invalidation.
+- **Out of scope:** copying every public/private textbook into the app or treating web search snippets as approved academic sources.
+- **Dependencies:** GOV-001, GOV-004.
+- **Deliverables:** source registry schema and subject-source profile policy.
+- **Acceptance criteria:** every subject/program/grade has an authoritative curriculum source; every chapter claim can trace to exact pinned source evidence; license/permission is recorded; conflicting or missing evidence is marked UNVERIFIED/NEEDS_REVIEW; source changes invalidate dependent outputs.
+- **Verification:** representative source registry fixtures for Mathematics, Bahasa Indonesia, IPA, IPS/History/Geography and English; source hash and citation tests.
+- **Evidence:** approved registry/schema, source profile examples, rights audit and fixtures.
+- **Failure behavior:** a chapter without approved curriculum/source pins cannot enter AI refinement or production.
+- **Owner role:** Academic standards owner and subject curriculum leads.
+- **Next task:** LD-010 source registry implementation and G04-002.
+- **Status:** NOT STARTED.
+
+### GOV-010 — Approve renderer/modality decision rubric
+
+- **Objective:** make AI visual-tool selection educationally justified, reproducible and safe.
+- **Current state:** roadmap states provider-neutral selection but lacks an explicit weighted selection rubric and hard-fail thresholds.
+- **Scope:** 2D default, 3D justification, renderer capability matrix, accessibility/device/performance fallback and scene-level selection record.
+- **Out of scope:** mandating Three.js, Canva or any single renderer; selecting 3D for novelty.
+- **Dependencies:** GOV-008, LD-002.
+- **Deliverables:** approved renderer decision rubric and capability applicability matrix.
+- **Acceptance criteria:** decision record includes objective fit, correctness, accessibility, performance, reproducibility and cost; 3D must demonstrate advantage over simpler alternatives; unsupported/unsafe selection fails closed.
+- **Verification:** benchmark scenes, pairwise alternatives, WebGL-off/mobile/reduced-motion/accessibility tests and reviewer inspection.
+- **Evidence:** approved rubric, capability registry and modality benchmark report.
+- **Failure behavior:** use the simplest already-approved fallback or block the scene; do not let AI bypass the renderer capability registry.
+- **Owner role:** Learning architecture lead, rendering lead and academic design lead.
+- **Next task:** LD-012 renderer decision engine and LD-005 benchmark.
 - **Status:** NOT STARTED.
 
 ---
@@ -1618,6 +1836,119 @@ Common acceptance criteria for every chapter task:
 - **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
 - **Status:** NOT STARTED.
 
+
+
+### LD-007 — Gemini AI gateway and task router
+
+- **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
+- **Current state:** the API/control plane and durable worker foundations exist; a central Gemini gateway is not verified.
+- **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
+- **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
+- **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
+- **Deliverables:** Gemini gateway, task router, model registry, run manifest and contract tests.
+- **Acceptance criteria:** server-only secret; pinned model/API surface; task-specific effort; structured schema validation; idempotent durable jobs; bounded retry/backoff; 429 fail-closed behavior; request/cost metadata; no secret in logs/client bundle.
+- **Verification:** mocked contract tests plus real non-sensitive Preview smoke test; auth, schema, quota, timeout and duplicate-job negative fixtures.
+- **Evidence:** source commit, tests, Vercel deployment ID, redacted request IDs and usage records.
+- **Failure behavior:** block AI job creation on missing/invalid credentials or unapproved model/API surface; do not fall back to an unapproved provider.
+- **Owner role:** API/AI platform lead and security lead.
+- **Next task:** LD-008 prompt registry and LD-009 evaluation harness.
+- **Status:** NOT STARTED.
+
+### LD-008 — Versioned prompt registry and task contracts
+
+- **Objective:** make all production prompts inspectable, testable and versioned in Git.
+- **Current state:** no canonical AI prompt registry is verified.
+- **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
+- **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
+- **Dependencies:** GOV-008, LD-001, LD-002.
+- **Deliverables:** canonical prompt directory and task contract files for all AI tasks.
+- **Acceptance criteria:** source audit, refinement, learning design, HTML content selection, renderer selection, script/storyboard and rendered-output audit have distinct prompt/schema contracts; all runs pin exact versions; prompt injection and malformed output are handled safely.
+- **Verification:** prompt/schema lint, snapshot tests, adversarial injection fixtures and prompt hash verification.
+- **Evidence:** prompt files, schema files, registry index, test reports and run manifests.
+- **Failure behavior:** reject a run if its prompt/schema version is missing, changed or not approved for the target environment.
+- **Owner role:** AI systems lead and academic prompt owners.
+- **Next task:** LD-009 benchmark harness and LD-011/LD-012 task agents.
+- **Status:** NOT STARTED.
+
+### LD-009 — Task-specific model and prompt evaluation harness
+
+- **Objective:** prove which model/prompt/effort configuration is best for each CADAS AI task on CADAS data.
+- **Current state:** generic AI evaluation service documentation exists; a CADAS-specific benchmark harness is not verified.
+- **Scope:** datasets, gold labels, metrics, head-to-head model/prompt comparison, regression, evaluator independence and cost/latency.
+- **Out of scope:** choosing models from public leaderboards alone or using one generic score for all tasks.
+- **Dependencies:** GOV-006, LD-007, LD-008, LD-006.
+- **Deliverables:** task benchmark corpus, runner, reports, threshold config and model migration gate.
+- **Acceptance criteria:** each task has its own corpus/rubric; critical false acceptance is tracked; deterministic criteria are computed deterministically; evaluator identity/config is separate and recorded; model/prompt changes cannot deploy without regression pass.
+- **Verification:** repeatable old-vs-new benchmark runs, gold-set audit, independent evaluator and human review.
+- **Evidence:** dataset/version hashes, evaluator model/config, benchmark report, cost/latency results and approval record.
+- **Failure behavior:** keep candidate model/prompt disabled for production; retain last approved configuration.
+- **Owner role:** AI evaluation lead, subject leads and owner delegate.
+- **Next task:** LD-010–LD-013.
+- **Status:** NOT STARTED.
+
+### LD-010 — Subject-specific official source registry and evidence retrieval
+
+- **Objective:** make curriculum and subject-source evidence reusable and traceable across all CADAS subjects.
+- **Current state:** each chapter has a `references.md`; no unified machine-readable source registry is verified.
+- **Scope:** source registry, rights-aware snapshot handling, subject profiles, evidence retrieval, exact citations and source refresh/invalidation.
+- **Out of scope:** bulk copying all textbooks or treating generated AI text/search snippets as canonical sources.
+- **Dependencies:** GOV-009, RUN-003, LD-001.
+- **Deliverables:** registry schema, ingestion/verification pipeline, retrieval adapter and subject profile fixtures.
+- **Acceptance criteria:** source metadata and hashes are complete; every material claim cites pinned page/section; access/rights policy is enforced; stale/conflicting sources fail closed; every subject adapter is independent.
+- **Verification:** source fixture tests across Mathematics, Bahasa Indonesia, IPA, IPS/History/Geography and English; hash/citation/rights tests.
+- **Evidence:** registry records, source manifest, retrieval traces, subject adapter tests and audit report.
+- **Failure behavior:** block source audit/refinement and content generation when authoritative curriculum/source evidence is missing or unverified.
+- **Owner role:** Academic data lead and subject curriculum leads.
+- **Next task:** LD-006 refinement engine and LD-011 content selection.
+- **Status:** NOT STARTED.
+
+### LD-011 — Learning design and HTML content selection agent
+
+- **Objective:** select and structure approved lesson content for the exact student session without rewriting academic truth.
+- **Current state:** G04-specific HTML generation exists; a reusable AI content-selection agent is not verified.
+- **Scope:** lesson AST generation, objective coverage, sequencing, examples, response types, practice, hints, feedback and checkpoint mapping.
+- **Out of scope:** direct canonical-source edits or raw executable HTML/JavaScript generation.
+- **Dependencies:** LD-001, LD-002, LD-007, LD-008, LD-009, LD-010 and approved source manifest.
+- **Deliverables:** learning-design/content-selection agent, lesson AST schema and benchmark reports.
+- **Acceptance criteria:** only approved source IDs are selected; objective and session mapping are complete; practice and checkpoints are coherent with video; age/grade fit and student/teacher separation pass; output is deterministic-schema-valid and compiles through the trusted renderer.
+- **Verification:** gold lesson-plan fixtures, schema/coverage tests, HTML browser E2E and human instructional review.
+- **Evidence:** pinned prompt/model/schema, lesson AST, source trace, benchmark and browser reports.
+- **Failure behavior:** block HTML composition when selected content is untraceable, incomplete or mismatched to the session.
+- **Owner role:** Learning design lead and subject academic leads.
+- **Next task:** LD-012 renderer selection and MEDIA-004.
+- **Status:** NOT STARTED.
+
+### LD-012 — Renderer/modality selection engine
+
+- **Objective:** choose the simplest safe and instructionally effective rendering technology per scene.
+- **Current state:** provider-neutral intent exists; weighted rubric and automated decision engine are not verified.
+- **Scope:** AI recommendations, deterministic rubric/capability validation, alternative comparison, scene-level decision records and fallbacks.
+- **Out of scope:** technology novelty as a selection criterion or mandatory 3D.
+- **Dependencies:** GOV-010, LD-002, LD-007, LD-008, LD-009.
+- **Deliverables:** decision engine, rubric config, capability registry integration and benchmark scenes.
+- **Acceptance criteria:** 2D/static default; 3D requires documented learning benefit; unsupported capabilities rejected; accessibility/device/performance/cost and fallback are checked; selected choice is recorded and reproducible.
+- **Verification:** paired 2D/3D scenes, mobile/low-memory/WebGL-off/reduced-motion tests, visual QA and human reviewer scoring.
+- **Evidence:** selection records, scene manifests, device/browser reports, benchmark and visual QA artifacts.
+- **Failure behavior:** use approved simpler fallback or block scene; never silently accept unsupported output.
+- **Owner role:** Rendering lead, AI toolchain lead and academic design lead.
+- **Next task:** LD-004 adaptive production and LD-005 modality benchmark.
+- **Status:** NOT STARTED.
+
+### LD-013 — Separate AI refinement and production backtest orchestration
+
+- **Objective:** run the correct independent backtest suites for each AI task and each generated artifact.
+- **Current state:** source audits and media QA requirements exist; unified task-specific orchestration and regression invalidation are not verified.
+- **Scope:** source/curriculum audit, source-refinement regression, learning-design/content selection, renderer choice, prompt/model regression, rendered video/HTML acceptance and dependency invalidation.
+- **Out of scope:** a single blended AI score or AI self-approval.
+- **Dependencies:** LD-006, LD-008, LD-009, LD-010, LD-011, LD-012, OPS-001.
+- **Deliverables:** backtest runners, task-specific rubrics, finding codes, evidence reports and impact/retest orchestration.
+- **Acceptance criteria:** every suite has its own data/rubric/pass gate; AI proposals are diffs; human approval required for canonical academic changes; actual rendered artifacts are inspected; affected descendants and approvals are invalidated and retested; three failed refinement cycles escalate to human review.
+- **Verification:** positive/negative fixtures per suite, source mutation tests, prompt/model migration tests, actual browser/media inspections and audit-trail review.
+- **Evidence:** task reports, exact model/prompt/source/artifact hashes, reviewer decisions and regression results.
+- **Failure behavior:** block only the affected task and its dependent outputs; do not mark a combined package PASS when any mandatory suite is blocked.
+- **Owner role:** AI evaluation lead, QA lead and subject academic leads.
+- **Next task:** G04 pilot source-to-HTML/video E2E and cross-subject benchmark rollout.
+- **Status:** NOT STARTED.
 
 ---
 
@@ -2322,6 +2653,13 @@ This board is the immediate operational summary. The detailed task contracts abo
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | GOV-005 Canonical workflow/QA alignment | NOT STARTED | VIDEO-FACTORY-QA still requires Canva-specific inputs and does not yet define mandatory YouTube-to-HTML E2E | Align README, PRODUCTION-WORKFLOW and VIDEO-FACTORY-QA with provider-neutral AI selection and mandatory YouTube binding |
+
+| GOV-006 Gemini model policy | NOT STARTED | Research record recommends `gemini-3.8-flash` for general AI and separate `gemini-3.8-flash-lite-tts` for Voice Studio; owner approval and evaluator endpoint test pending | Approve model matrix, effort levels and evaluator direction |
+| GOV-007 Vercel credential bridge | NOT STARTED | Voice Studio has 35 numbered key variables; Video Production has no project-scoped envs; 32 keys have readable-secret warnings; no values were decrypted | Select one authorized key, remediate storage and configure sensitive Video secret |
+| GOV-008 AI gateway/prompt architecture | NOT STARTED | Research ADR defines server/worker gateway and versioned prompt registry; implementation not verified | Approve architecture then implement LD-007/LD-008 |
+| GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified | Approve source policy and build subject adapters |
+| GOV-010 Renderer decision rubric | NOT STARTED | 2D-default weighted proposal documented; owner approval and benchmark pending | Approve rubric and implement LD-012 |
+| LD-007–LD-013 AI platform | NOT STARTED | No central Gemini gateway, prompt registry, task-specific benchmark orchestration or content/renderer agents verified | Implement after GOV-006–010 approval |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
 | G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
 | G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, independent external LLM audit and human review after source verification |
@@ -2355,21 +2693,18 @@ This board is the immediate operational summary. The detailed task contracts abo
 
 ## 19. Immediate next execution order
 
-After owner freezes this roadmap, the next authorized work is:
+After owner reviews and freezes this roadmap, the first execution order is:
+1. GOV-006: approve the Gemini model matrix and lifecycle. Initial recommendation: `gemini-3.8-flash` for general AI reasoning/planning; `gemini-3.8-flash-lite-tts` + Charon remains the separate Voice Studio TTS baseline; verify `gemini-4-argon` or another genuinely independent evaluator.
+2. GOV-007: authorize one secure Vercel credential bridge; remediate readable-secret warnings; do not copy the 35-key pool or bypass quota limits.
+3. GOV-008: approve the server/worker AI gateway and canonical versioned prompt registry.
+4. GOV-009: approve official source registry and subject-specific evidence adapters.
+5. GOV-010: approve 2D-default renderer rubric and 3D justification criteria.
+6. GOV-003: enforce progress reporting and same-change-set roadmap updates.
+7. GOV-005: align canonical workflow/QA standards with provider-neutral selection and mandatory YouTube-to-HTML binding.
+8. G04-001–005: close G04 academic sources and approved source manifests; G04 is the first pilot only.
+9. Implement LD-007–LD-013 and run task-specific source refinement, lesson-content, renderer-selection, prompt/model and rendered-output backtests.
+10. Continue runtime/provider work and G04 video/YouTube/HTML E2E only after their dependencies pass.
 
-1. GOV-003: apply the task-reporting and same-commit roadmap update discipline to every work item.
-2. GOV-005: align production/README.md, PRODUCTION-WORKFLOW.md and VIDEO-FACTORY-QA.md with provider-neutral AI tool selection and mandatory YouTube upload/verification/HTML binding. This can proceed in parallel with G04 source closure, but must PASS before provider production acceptance and MEDIA-001 preflight.
-3. G04-001: owner/academic approval of the canonical G04 session plan and its 48-session/36-online allocation.
-4. G04-002: complete official source/page verification for all nine G04 dossiers.
-5. G04-003: run the pilot AI/deterministic source backtest using the approved rubric and fixtures, then independent external LLM audit and qualified human review; resolve findings, apply approved diffs and rerun affected backtests. This pilot audit may use controlled prompts/reports before LD-006 is fully automated; the reusable engine must later reproduce the checks.
-6. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
-7. G04-005: freeze the exact G04 source manifests.
-8. In parallel, begin RUN-003/004 implementation design and PROV-001/002 adapter work against test fixtures. Do not provision production services or use credentials until authorized.
-9. Build LD-001/002 subject-agnostic source and scene contracts; then LD-003 AI Material/Learning Director and LD-006 AI academic audit/refinement engine, using G04 as the first pilot corpus.
-10. Complete the AI-selected visual-provider and Charon asset lifecycle.
-11. Produce and QA G04 media and 36 HTML sessions, including mandatory YouTube publication and automatic lesson-manifest/HTML binding.
-12. Complete reviewer workflow, CADAS app import and controlled pilot.
-13. After G04 E2E acceptance, use the validated shared engine for staged production rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Other-subject source audits, adapter design and benchmark-corpus preparation may proceed earlier in parallel without releasing unapproved content.
 
 No task may skip ahead merely because a later task is technically interesting or a developer is available.
 
@@ -2420,4 +2755,4 @@ Until the owner completes the final row, this document is a refinement candidate
 
 **Final rule:** no developer or AI agent may substitute personal interpretation for this roadmap. If a requirement is unclear, stop, identify the exact ambiguity and request a decision. Do not invent work.
 
-| 1.0 candidate — checkable execution plan | 2026-12-14 | Added sequential P0–P8 and PF checkable plan with detailed sub-phase steps, exit gates, checkbox semantics and mandatory same-change-set roadmap maintenance for every fix/revision/audit finding/decision | Pending owner review |
+| 1.0 candidate — checkable execution plan | 2026-12-14 | Added sequential P0–P8 and PF checkable plan with detailed sub-phase steps, exit gates, checkbox semantics and mandatory same-change-set roadmap maintenance for every fix/revision/audit finding/decision | Pending owner review |\n| 1.0 candidate — AI platform research | 2026-12-14 | Added Gemini model matrix, Vercel credential bridge findings, AI gateway/prompt architecture, task-specific refinement/backtest suites, official source registry policy and 2D/3D renderer decision rubric; added GOV-006–010 and LD-007–013 checkable tasks | Pending owner review |
