@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -38,7 +38,7 @@ const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams"
 const audio = probe.streams?.find((stream) => stream.codec_type === "audio");
 const durationSeconds = Number(probe.format?.duration);
 if (!audio || !(durationSeconds > 0)) throw new Error("Generated WAV failed audio stream/duration verification.");
-await writeFile(wavPath, wav);
+await rename(tempPath, wavPath);
 const manifest = {
   status: "generated_verified", assetId: response.headers.get("x-cadas-asset-id"),
   provider, model: response.headers.get("x-tts-model"), voice: response.headers.get("x-tts-voice"),
