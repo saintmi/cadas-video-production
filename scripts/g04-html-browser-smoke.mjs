@@ -44,6 +44,9 @@ try {
   await numeria.locator("#numeria-compare-button").click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /5.308 < 5.380/);
   await numeria.locator('[data-number="3286"]').click();
+  const visualQaDir = path.join(root, "g04-m01", "outputs", "qa");
+  fs.mkdirSync(visualQaDir, { recursive: true });
+  await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene.png"), fullPage: true });
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
