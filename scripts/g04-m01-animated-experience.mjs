@@ -48,7 +48,7 @@ export function renderG04M01AnimatedExperience() {
       <div class="numeria-rack"><div class="numeria-rack-label">SATUAN</div><div class="numeria-digit" data-digit="3">6</div><div class="numeria-value" data-value="3">6</div></div>
     </div>
     <p class="numeria-decomp" id="numeria-decomp" aria-live="polite">3.286 = 3.000 + 200 + 80 + 6</p>
-    <div class="numeria-compare"><div><strong>Gerbang perbandingan</strong><div class="numeria-compare-result" id="numeria-compare-result" aria-live="polite">Bandingkan 5.308 dan 5.380 dari kiri ke kanan.</div></div><button type="button" id="numeria-compare-button">Buka gerbang</button></div>
+    <div class="numeria-compare"><div><strong>Gerbang perbandingan</strong><div class="numeria-compare-result" id="numeria-compare-result" aria-live="polite">Pilih kode yang lebih besar: 5.308 atau 5.380?</div></div><div class="numeria-examples" role="group" aria-label="Pilih kode yang lebih besar"><button class="numeria-example" type="button" data-compare-choice="5308">5.308</button><button class="numeria-example" type="button" data-compare-choice="5380">5.380</button></div></div>
   </div>
   <p class="numeria-note">Perhatikan: pada 7.003, dua digit nol tetap menjaga posisi ratusan dan puluhan. Nol tidak menambah nilai, tetapi tidak boleh dihilangkan.</p>
 </section>
@@ -80,9 +80,12 @@ export function renderG04M01AnimatedExperience() {
     });
     decomposition.textContent = item.label + " = " + item.sum;
   }));
-  root.querySelector("#numeria-compare-button").addEventListener("click", () => {
-    root.querySelector("#numeria-compare-result").textContent = "5.308 < 5.380. Ribuan sama (5), ratusan sama (3), lalu puluhan berbeda: 0 < 8. Digit pertama yang berbeda menentukan hasil.";
-  });
+  root.querySelectorAll("[data-compare-choice]").forEach((button) => button.addEventListener("click", () => {
+    const result = root.querySelector("#numeria-compare-result");
+    result.textContent = button.dataset.compareChoice === "5380"
+      ? "Tepat! 5.380 lebih besar. Ribuan dan ratusan sama; pada puluhan, 8 lebih besar daripada 0."
+      : "Belum tepat. Bandingkan dari kiri: ribuan sama, ratusan sama, lalu lihat puluhan. Coba lagi!";
+  }));
 })();
 </script>`;
 }
