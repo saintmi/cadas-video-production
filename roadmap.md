@@ -179,7 +179,7 @@ The primary deliverable is one integrated HTML learning experience. It must cont
 
 One online session normally maps to one integrated HTML package. The exact number of packages is derived from the canonical session-planning document, never guessed from a template or generator.
 
-The YouTube-hosted video is mandatory and must teach the session's concepts, methods/Cara Cepat where valid, worked examples and guided application, with clear verbal/visual directions that guide students through applying the method. HTML embeds that exact video and adds interactive checkpoints, student instructions, practice, response capture, feedback and progress; it must not contradict the video.
+The YouTube-hosted video is mandatory and must teach the session's concepts, subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application, with clear verbal/visual directions that guide students through applying the method. HTML embeds that exact video and adds interactive checkpoints, student instructions, practice, response capture, feedback and progress; it must not contradict the video.
 
 ### 1.3 Distribution and system boundaries
 
@@ -221,7 +221,7 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, met
 | Workflow | .github/workflows/ci.yml |
 | Branch policy recorded in roadmap | main only |
 
-Latest CI jobs:
+Pre-refinement CI #1033 jobs:
 1. verify — PASS;
 2. api-container-smoke — PASS;
 3. database-migration-smoke — PASS;
@@ -1041,7 +1041,7 @@ Common acceptance criteria for every chapter task:
   4. The exact verified YouTube video is embedded in the matching HTML lesson; private playback may only be an additional fallback, never a substitute for YouTube publication.
   5. No placeholder is presented as final media; video explains the lesson content and method, not merely a decorative introduction.
   6. Student package excludes answer keys, rubrics, teacher notes and internal reviewer data.
-7. Video instructions/checkpoints guide the learner through concept understanding, technique execution and application at the planned moments.
+   7. Video instructions/checkpoints guide the learner through concept understanding, technique execution and application at the planned moments.
   8. Checkpoints pause/collect responses and provide approved feedback without leaking answers.
   9. Progress/save/resume/reset is learner-scoped; reset cannot affect another learner.
   10. HTML works on supported desktop and mobile browsers and has a fallback when WebGL/media is unavailable.
@@ -1600,7 +1600,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | Acceptance criteria are testable | Sections 5–17 | PASS |
 | Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PASS — reviewed in refinement audit |
 | Release definition is explicit | Sections 11 and 17 | PASS |
-| Current task board matches task definitions and final CI evidence | Section 18 and final commit status | PASS — task definitions and dependencies reconciled; final commit CI is tracked in GitHub Actions |
+| Current task board matches task definitions | Section 18 reconciled against all task IDs, dependencies and phase order | PASS — final commit CI remains a per-commit execution gate |
 | Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
 
 A freeze decision must record:
