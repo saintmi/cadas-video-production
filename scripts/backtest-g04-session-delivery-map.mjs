@@ -59,7 +59,7 @@ const studentOnline = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[
 if (studentOnline.length !== 36) failures.push(`expected 36 student-safe online rows, found ${studentOnline.length}`);
 if (/Teacher key/.test(studentMap)) failures.push("student-safe map must not contain teacher-key columns");
 const teacherManual = manual;
-const studentManual = studentMap.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-MANUAL \\|/.test(line));
+const studentManual = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
 if (studentManual.length !== 12) failures.push(`expected 12 student-safe manual rows, found ${studentManual.length}`);
 for (const line of teacherManual) {
   const teacher = line.split("|").slice(1, -1).map((cell) => cell.trim());
