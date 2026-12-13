@@ -56,7 +56,7 @@ Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak ha
 
 ## 6. Status restrukturisasi
 
-Restrukturisasi tahap pertama sudah diterapkan: dokumentasi aplikasi dan Voice Studio dipusatkan, repository sumber menyisakan pointer, pemetaan kurikulum disusun per program/jenjang, dan dokumen lintas bab G04 dipindahkan ke shared dossier. Rekonsiliasi isi unik dan pemeriksaan CI lanjutan dicatat pada [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) dan [File-Level Inventory](migration/FILE-LEVEL-MIGRATION-INVENTORY.md). Jangan menghapus arsip sumber hanya berdasarkan nama.
+Restrukturisasi dokumentasi materi/produksi dan aplikasi sudah dilakukan. Audio/voice adalah kapabilitas produksi; dokumentasi teknis internal Voice Studio tidak menjadi deliverable dokumentasi aktif. Mapping Matematika Reguler kelas 4–9 dan TKA kelas 6/9 disatukan di session planning kanonis yang wajib dibaca sebelum produksi. Rekonsiliasi isi unik dan pemeriksaan CI lanjutan dicatat pada [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) dan [File-Level Inventory](migration/FILE-LEVEL-MIGRATION-INVENTORY.md). Jangan menghapus arsip sumber hanya berdasarkan nama.
 
 
 ## 7. Migration control
