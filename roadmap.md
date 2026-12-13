@@ -1330,7 +1330,7 @@ Not allowed:
 ### G04-001 — Reconfirm canonical curriculum and session plan
 
 - **Objective:** freeze the exact G04 academic/session baseline.
-- **Current state:** 48-session plan exists; canonical session planning remains a working baseline with approval pending.
+- **Current state:** 48-session plan exists; canonical session planning remains a working baseline with approval pending. A new `g04:preflight` command now consolidates the structural/session checks and emits source hashes plus explicit human/media release blockers; its CI verification is pending.
 - **Scope:** verify Grade 4/Fase B mapping, G04 chapter allocation, 12 cycles, 36 online sessions, 12 manual clinics, calendar assumptions, prerequisites and O1 requirements.
 - **Out of scope:** changing allocations for convenience or generating HTML before reconciliation.
 - **Dependencies:** GOV-002.
@@ -1343,7 +1343,7 @@ Not allowed:
   5. Teacher clinic remains 60 minutes with technique/explanation no more than 15 minutes.
   6. No Regular/TKA scope mixing.
   7. Prerequisite and calendar relationships have no unresolved contradiction.
-- **Verification:** node scripts/backtest-g04-session-map.mjs and node scripts/backtest-g04-session-delivery-map.mjs, plus academic review.
+- **Verification:** `npm run g04:preflight` plus `node scripts/backtest-g04-session-map.mjs` and `node scripts/backtest-g04-session-delivery-map.mjs`, plus academic review. Preflight is a structural/source-hash check, not owner or academic approval.
 - **Evidence:** exact source commit, backtest output, owner decision.
 - **Owner role:** Mathematics curriculum owner and academic reviewer.
 - **Failure behavior:** Keep G04-002 through G04-005 and all downstream G04 production BLOCKED; do not guess session counts or modify the canonical plan silently.
@@ -2719,12 +2719,13 @@ The execution priority is the G04 PILOT FAST TRACK in Section 4.0. Do not execut
 
 | Order | Task | Required result | What is deliberately deferred |
 |---|---|---|---|
-| 1 | G04-001 | Approve/reconcile G04 curriculum and the 48-session allocation (36 online + 12 manual). | Other subjects' curriculum mapping. |
-| 2 | G04-002 | Verify official references and source evidence for G04-M01–M09. | CADAS-wide source-registry implementation; use existing chapter references for this pilot. |
-| 3 | GOV-006 and GOV-007 | Pin the Gemini model/API and securely authorize one server-side key for Video Production. | Model catalogue expansion, model migration framework and key-pool consolidation. |
-| 4 | GOV-008 + LD-007–LD-009 | Implement the smallest secure Gemini gateway, versioned prompts, task schemas and run manifest needed for G04. | Full AI platform feature set and advanced evaluator routing. |
-| 5 | G04-003 | Complete deterministic backtests, task-specific AI audit/refinement and independent qualified academic review; resolve all holds. | Full cross-subject AI benchmark suite and optional second-model evaluator, unless a concrete G04 risk requires it. |
-| 6 | G04-004 and G04-005 | Rebuild the nine G04 blueprints from approved source revisions and freeze source/session hashes. | Generalized blueprint compiler beyond what G04 needs. |
+| 1 | G04-000 | Run the consolidated G04 preflight; retain the source-hash manifest and confirm structural invariants before editing any chapter. | Cross-subject validation. |
+| 2 | G04-001 | Obtain owner/academic approval for the reconciled curriculum and 48-session allocation (36 online + 12 manual). | Other subjects' curriculum mapping. |
+| 3 | G04-002 | Verify official references and source evidence for G04-M01–M09. | CADAS-wide source-registry implementation; use existing chapter references for this pilot. |
+| 4 | GOV-006 and GOV-007 | Pin the Gemini model/API and securely authorize one server-side key for Video Production. | Model catalogue expansion, model migration framework and key-pool consolidation. |
+| 5 | GOV-008 + LD-007–LD-009 | Implement the smallest secure Gemini gateway, versioned prompts, task schemas and run manifest needed for G04. | Full AI platform feature set and advanced evaluator routing. |
+| 6 | G04-003 | Complete deterministic backtests, task-specific AI audit/refinement and independent qualified academic review; resolve all holds. | Full cross-subject AI benchmark suite and optional second-model evaluator, unless a concrete G04 risk requires it. |
+| 7 | G04-004 and G04-005 | Rebuild the nine G04 blueprints from approved source revisions and freeze source/session hashes. | Generalized blueprint compiler beyond what G04 needs. |
 | 7 | Minimum RUN/PROV tasks | Enable the existing API/worker, durable asset storage, retries/idempotency, real Charon audio retrieval and selected visual/video provider for the pilot. | Full observability platform, broad infrastructure scaling and unrelated deployment modernization. |
 | 8 | LD-001–LD-004 + MEDIA-001–006 | Generate G04 lesson/scene plans, visuals, narration, videos and HTML by reusing existing builders and renderers. | Cross-subject generalization and renderer marketplace. |
 | 9 | REL-003 | Upload every required instructional video to YouTube, verify processing/playability and automatically bind the exact video ID to its matching HTML session. | CADAS LMS integration and broad student distribution. |
@@ -2795,3 +2796,4 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — checkable execution plan | 2026-12-14 | Added sequential P0–P8 and PF checkable plan with detailed sub-phase steps, exit gates, checkbox semantics and mandatory same-change-set roadmap maintenance for every fix/revision/audit finding/decision | Pending owner review |
 | 1.0 candidate — AI platform research | 2026-12-14 | Added Gemini model matrix, Vercel credential bridge findings, AI gateway/prompt architecture, task-specific refinement/backtest suites, official source registry policy and 2D/3D renderer decision rubric; added GOV-006–010 and LD-007–013 checkable tasks | Pending owner review |
 | 1.0 candidate — G04-first execution reprioritization | 2026-12-14 | Added a G04 pilot fast track and replaced the broad governance-first immediate queue with the minimum ordered path to real automated G04 generation, YouTube verification and exact HTML binding; explicitly deferred cross-subject platform expansion until the G04 automation-ready gate | Pending owner review |
+| 1.0 candidate — G04 preflight implementation | 2026-12-14 | Added `g04:preflight` to reconcile all nine chapter metadata/session maps, 48-session allocation, teacher/student delivery-map separation and exact source hashes; CI now retains the machine-readable preflight evidence. Owner approval and page-level academic verification remain separate and pending | CI verification pending |
