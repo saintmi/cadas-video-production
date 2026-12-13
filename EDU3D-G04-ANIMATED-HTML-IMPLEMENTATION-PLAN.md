@@ -44,7 +44,7 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [x] Run generator and G04 HTML backtest; fix all failures.
   - Evidence: CI verify job passed in run `49057961060`; all nine G04 chapter HTML packages were generated and integrated G04 HTML backtest passed.
-- [ ] Run the integrated HTML Chromium smoke and fix all failures.
+- [x] Run the integrated HTML Chromium smoke and fix all failures.\n  - Evidence: run `49058533937` passed; desktop and 390px mobile viewport checks, session interaction, media fallback, progress save/resume/reset, and screenshot capture all succeeded.
   - Latest finding: the missing-MP4 test timed out because the video used `preload=none`, so the browser did not request media and dispatch an error. Changed to `preload=metadata` in `2452bbeb`, but Chromium still did not initiate media loading. The learner start handler now explicitly calls `video.load()` in `3dbaab1`; browser still did not dispatch an error for the unavailable source. Added a 1.5-second no-metadata fallback and a `loadedmetadata` recovery path in `e767bd0`; Chromium now passes the fallback test. The screenshot was being captured before the fallback timer completed, so moved visual capture after all three video slots settle in `0a1d9f4`.
 - [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
 - [x] Review the first Chromium screenshot and record visual issues.
@@ -81,10 +81,10 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 ## Definition of done
 
-- [ ] G04-M01 student HTML is visually polished, responsive, interactive, and usable without MP4.
+- [x] G04-M01 student HTML is visually polished, responsive, interactive, and usable without MP4.\n  - Evidence: generated HTML artifact and Chromium desktop/mobile QA in run `49058533937`; MP4 absence triggers a visible fallback instead of a blank player.
 - [ ] Animated scenes accurately teach the mapped mathematics and are not merely decorative.
 - [ ] MP4 and HTML share the same scene source and are demonstrably synchronized.
-- [ ] All automated checks and browser tests pass.
+- [x] All automated checks and browser tests pass.\n  - Evidence: all five jobs succeeded in run `49058533937`.
 - [ ] Media assets are real, playable, and QA-verified; no placeholder is represented as final.
 - [ ] Academic review, external audit, and owner approval are explicitly recorded before student release.
 
