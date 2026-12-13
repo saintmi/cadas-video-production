@@ -5,7 +5,7 @@
 
 **Before starting or revising any Mathematics chapter production, read the complete [Chapter Session Planning — Matematika CADAS Kelas 4–9](../curriculum/mathematics/regular/grade-4-9-session-planning.md).** It is the single source for Regular Grades 4–9 and TKA Grades 6/9 mapping, prerequisite sequence, chapter/domain codes, cycle/session allocation, online/manual split, O1 teaching focus, target calendar windows, mastery evidence, and thematic proposals.
 
-The number of HTML learning packages per chapter is derived from the number of online sessions in that planning source. One online session equals one integrated student HTML package unless an explicitly recorded academic decision approves an exception. The dossier must record the relevant planning row and allocation before the HTML build. Do not infer HTML counts from a generator, prior chapter, or template.
+Jumlah paket HTML per bab dihitung dari jumlah sesi online pada dokumen tersebut (jumlah siklus × 3). One online session equals one integrated student HTML package unless an explicitly recorded academic decision approves an exception. The dossier must record the relevant planning row and allocation before the HTML build. Do not infer HTML counts from a generator, prior chapter, or template.
 
 Required sequence: session-planning read → dossier source/crosswalk lock → raw materials → academic review → thematic concept/session breakdown → HTML/video/audio production → Video Factory QA and backtests → approval/release. A mismatch requires updating the canonical session planning first, then affected chapter sources and outputs.
 
