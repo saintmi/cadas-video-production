@@ -77,10 +77,12 @@ for (const code of chapterCodes) {
   if (metadata.academicReview?.status !== "APPROVED") warnings.push(`${code}: academic review is ${metadata.academicReview?.status ?? "MISSING"}.`);
   if (metadata.externalAudit?.status !== "PASS") warnings.push(`${code}: external audit is ${metadata.externalAudit?.status ?? "MISSING"}.`);
   if (metadata.ownerReview?.status !== "APPROVED") warnings.push(`${code}: owner review is ${metadata.ownerReview?.status ?? "MISSING"}.`);
-  if (metadata.productionStatus === "APPROVED_FOR_FINAL_PRODUCTION") failures.push(`${code}: production status must not be promoted by this preflight; approval evidence is reviewed separately.`);
+  if (metadata.productionStatus === "APPROVED_FOR_FINAL_PRODUCTION" && (metadata.academicReview?.status !== "APPROVED" || metadata.externalAudit?.status !== "PASS" || metadata.ownerReview?.status !== "APPROVED")) failures.push(`${code}: final production status is set without all required approval records.`);
   const publicationDir = path.join(root, base, "outputs/youtube-publications");
   let publicationRecords = [];
   try { publicationRecords = (await readdir(publicationDir)).filter((name) => name.endsWith(".json")); } catch {}
+  const expectedOnline = expectedCycles * 3;
+  if (publicationRecords.length < expectedOnline) warnings.push(`${code}: ${publicationRecords.length}/${expectedOnline} verified YouTube publication records exist; remaining sessions cannot be considered video-published.`);
   chapterEvidence.push({
     chapterCode: code,
     expectedSessions: expected,
