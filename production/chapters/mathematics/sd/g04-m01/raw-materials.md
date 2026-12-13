@@ -40,7 +40,7 @@ Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan
 Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya.
 
 ### C. Membandingkan dan mengurutkan
-Bandingkan dari posisi terbesar (ribuan), lalu bergerak ke kanan hanya jika digit sebelumnya sama. Contoh 4.582 dan 4.528: ribuan sama (4), ratusan sama (5), puluhan berbeda (8 > 2), maka 4.582 > 4.528. Untuk mengurutkan beberapa bilangan, gunakan aturan perbandingan yang sama secara berulang.
+Bandingkan dari posisi terbesar (ribuan), lalu bergerak ke kanan hanya jika digit sebelumnya sama. Materi inti bab ini berfokus pada dua bilangan empat angka. Sebagai pengingat batas prasyarat, jika jumlah digit berbeda, bilangan dengan lebih banyak digit lebih besar untuk bilangan cacah positif: 987 = 0987 < 1.003. Jangan menerapkan aturan digit pertama berbeda tanpa terlebih dahulu menyamakan panjang representasi. Contoh 4.582 dan 4.528: ribuan sama (4), ratusan sama (5), puluhan berbeda (8 > 2), maka 4.582 > 4.528. Untuk mengurutkan beberapa bilangan, gunakan aturan perbandingan yang sama secara berulang.
 
 ### D. Komposisi dan dekomposisi
 Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
@@ -49,7 +49,7 @@ Komposisi menggabungkan nilai tempat; dekomposisi mengurai bilangan. Contoh:
 - Bentuk ekuivalen 4.052 = 4.000 + 40 + 12 juga benar secara nilai, jika siswa dapat menjelaskan pengelompokan nilainya; jangan memaksa satu bentuk saja kecuali pertanyaan meminta bentuk standar.
 
 ### E. Estimasi dan kewajaran
-Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks.
+Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat saat nilai tepat diminta. Pembulatan harus menyebutkan patokan (misalnya ke puluhan/ratusan terdekat) dan alasan. Untuk bilangan cacah positif pada pembulatan ke puluhan/ratusan terdekat, jika tepat di titik tengah (digit berikutnya 5), gunakan kesepakatan sekolah: naik ke kelipatan sepuluh/ratusan yang lebih besar. Contoh: 4.850 ke ratusan terdekat menjadi 4.900; jaraknya sama-sama 50, sehingga aturan titik tengah perlu disebutkan. Siswa memeriksa apakah jawaban masuk akal dibandingkan besaran awal dan konteks. Contoh estimasi konteks terbuka: perkirakan banyak buku pada rak kelas; siswa menyebutkan strategi pengelompokan atau penghitungan sampel, bukan menebak tanpa alasan.
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
