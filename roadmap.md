@@ -2410,7 +2410,7 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ---
 
-## 22. Change log
+## 21. Change log
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
