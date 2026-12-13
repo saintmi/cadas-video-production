@@ -33,7 +33,7 @@ const loadYoutubePublication = (chapterDir, sessionId) => {
   const recordPath = path.join(chapterDir, "outputs/youtube-publications", sessionId + ".json");
   if (!fs.existsSync(recordPath)) return null;
   const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
-  if (record.status !== "published_verified" || record.sessionId !== sessionId || typeof record.videoId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(record.videoId) || record.watchUrl !== "https://www.youtube.com/watch?v=" + record.videoId || record.embedUrl !== "https://www.youtube-nocookie.com/embed/" + record.videoId) throw new Error(sessionId + ": invalid or unverified YouTube publication record");
+  if (record.status !== "published_verified" || record.sessionId !== sessionId || typeof record.videoId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(record.videoId) || record.watchUrl !== "https://www.youtube.com/watch?v=" + record.videoId || record.embedUrl !== "https://www.youtube-nocookie.com/embed/" + record.videoId || record.processingStatus !== "succeeded" || record.uploadStatus !== "processed" || !(Number(record.durationSeconds) > 0) || !/^[a-f0-9]{64}$/i.test(record.sourceVideoSha256 ?? "")) throw new Error(sessionId + ": invalid or unverified YouTube publication record");
   return record;
 };
 const studentTitleFrom = (theme, fallback) =>
