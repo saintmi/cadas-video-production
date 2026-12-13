@@ -1790,7 +1790,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | RUN-005 Production deployment | BLOCKED | CI container builds only | Provision after runtime dependencies |
 | PROV-001 Visual provider ingestion | IMPLEMENTED | Canva metadata/thumbnails only; provider-neutral source/render ingestion not verified | Build AI-selected provider adapters; do not mandate Canva |
 | PROV-002 Charon audio | IMPLEMENTED | WAV/checksum/FFprobe script exists | Durable storage/retrieval and real E2E |
-| PROV-003 Subtitle/timing | NOT STARTED for real assets | No full real audio timeline proof | Implement after asset ingestion |
+| PROV-003 Subtitle/timing | NOT STARTED | No full real audio timeline proof | Implement after asset ingestion |
 | PROV-004 Asset provenance | NOT STARTED | Contract requirements exist | Add registry/schema validation |
 | LD-001 Content compiler | IMPLEMENTED | G04-specific builder exists | Generalize to subject-agnostic source/session contracts while preserving subject-specific adapters |
 | LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
