@@ -9,6 +9,7 @@ Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, 
 | Kebutuhan | Lokasi kanonis |
 |---|---|
 | Standar akademik tunggal (raw materials + thematic concept) | [ACADEMIC-CONTENT-STANDARD.md](standards/ACADEMIC-CONTENT-STANDARD.md) |
+| **WAJIB DIBACA: session planning Matematika Reguler kelas 4–9 + TKA kelas 6/9 (mapping dan dasar jumlah HTML/sesi)** | [Grade 4–9 Session Planning — single source](curriculum/mathematics/regular/grade-4-9-session-planning.md) |
 | Workflow produksi tunggal | [PRODUCTION-WORKFLOW.md](standards/PRODUCTION-WORKFLOW.md) |
 | Acuan dan dossier setiap bab | [chapters/](chapters/) |
 | Daftar bab dan status registrasi | [chapters/CHAPTER-REGISTRY.md](chapters/CHAPTER-REGISTRY.md) |
@@ -30,6 +31,16 @@ Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 **Dilarang:** membuat salinan raw materials atau thematic concepts di folder produksi lain; membuat dokumen acuan bab kedua; menyalin keputusan yang sama ke banyak dokumen; menganggap output video/HTML sebagai sumber akademik.
 
 ## 3. Alur kerja wajib
+
+### 3.1 Gate wajib sebelum produksi HTML Matematika
+
+**Setiap produser, penulis materi, instructional designer, dan reviewer WAJIB membaca seluruh dokumen [Chapter Session Planning — Matematika CADAS Kelas 4–9](curriculum/mathematics/regular/grade-4-9-session-planning.md) sebelum memulai atau merevisi produksi HTML.** Dokumen tersebut adalah satu-satunya sumber mapping lintas kelas untuk Matematika Reguler kelas 4–9 dan TKA kelas 6/9.
+
+Session planning menentukan baseline kode bab/domain, urutan materi, jumlah siklus, jumlah sesi online/manual, fokus penjelasan O1, jendela kalender, prasyarat, bukti mastery, serta identitas tematik yang diusulkan. Karena itu, jumlah paket HTML per bab diturunkan dari alokasi sesi pada session planning: satu sesi online membutuhkan satu pengalaman HTML terpadu, kecuali ada keputusan akademik terdokumentasi yang menyatakan pengecualian. Jangan menentukan jumlah HTML dari kebiasaan, template, atau perkiraan generator.
+
+Sebelum produksi dimulai, dossier bab wajib mencatat rujukan session planning, program (Reguler/TKA), kelas, kode bab/domain, jumlah siklus, sesi online dan manual, kalender target, prasyarat, batas cakupan, serta fokus O1. Perubahan jumlah sesi atau urutannya harus terlebih dahulu mengubah dokumen session planning kanonis, kemudian thematic concept, baru output HTML terkait diregenerasi dan diuji ulang.
+
+Gate ini berlaku untuk produksi HTML baru maupun revisi besar. Produksi tidak boleh dimulai bila mapping/sesi belum dapat ditelusuri ke dokumen kanonis atau jalur Reguler dan TKA tercampur.
 
 `REFERENCES` → `RAW MATERIALS` → `THEMATIC CONCEPT` → `VIDEO / HTML / AUDIO` → `QA / BACKTEST` → `APPROVAL` → `RELEASE`.
 
