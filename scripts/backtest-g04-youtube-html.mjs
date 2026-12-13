@@ -35,7 +35,7 @@ try {
     assert.ok(card.includes("lesson-youtube"), "iframe is rendered: " + sessionId);
     assert.ok(!card.includes("lesson-video"), "published card must not retain local video slot: " + sessionId);
   }
-  process.stdout.write("G04 verified YouTube-to-HTML integration PASS (3 session links)\n");
+  process.stdout.write("G04 YouTube HTML integration fixture self-test PASS (3 synthetic session links; no real publication records verified)\n");
 } finally {
   rmSync(publicationDir, { recursive: true, force: true });
 }
