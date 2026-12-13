@@ -1,0 +1,328 @@
+# CADAS End-to-End Learning Material Automation Roadmap
+
+**Owner:** CADAS production  
+**Repositories:** `saintmi/cadas-video-production` → `saintmi/cadas-voice-studio` → `saintmi/cadas-cara-cerdas`  
+**Status:** Audit-derived execution roadmap; not a declaration of production readiness  
+**Audit snapshot:** 2026-12-13  
+**Branch policy:** `main` only  
+**Release principle:** no student-facing package is published until its exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
+
+---
+
+## 1. Objective
+
+Automate the repeatable production chain from approved curriculum and chapter dossiers to a complete, versioned student learning package in CADAS:
+
+`Curriculum/source → chapter dossier → academic validation → learning design → Canva assets + narration → video → HTML lesson → QA → human approval → immutable release → CADAS assignment`
+
+Automation must remove repetitive production work, not academic accountability. AI may draft, compare, classify, and flag; it must not silently approve curriculum, mathematics, answer keys, or final student releases.
+
+The target student deliverable is one integrated HTML learning experience containing the approved lesson explanation, embedded video/audio where appropriate, guided and independent practice, checkpoints, feedback, and progress handling. YouTube is a distribution channel and optional embedded media source, not a replacement for the HTML lesson.
+
+## 2. Audit findings — current baseline
+
+### 2.1 What is already present
+
+| Area | Verified repository evidence | Interpretation |
+|---|---|---|
+| Canonical academic source structure | Chapter dossiers use `references.md`, `raw-materials.md`, `thematic-concept.md`, plus machine metadata | Correct source-of-truth structure exists; dossier presence does not mean every chapter is approved. |
+| Mathematics session planning | Canonical Grades 4–9 Regular and Grades 6/9 TKA session plan | Production counts must be derived from the plan; Regular and TKA remain separate. |
+| Production workflow and QA policy | Consolidated workflow and Video Factory QA standard | Required gates are defined more completely than current live integrations. |
+| G04 content audit | G04-M01–M09 internal content audit recorded PASS for 9 chapters / 48 sessions | External audit, source-owner verification and final release approval remain required. |
+| G04 student HTML draft | CI #462 artifact recorded as 9 draft HTML files, 3 open-response checkpoints each | Draft generation is evidenced; video embed, LMS delivery and production release are not. |
+| Control-plane foundation | OIDC API, role-scoped routes, signed RLS context, manifest versions, approvals, release records, outbox and durable queue SQL | Application/API foundation exists; it is not yet a live production service. |
+| Renderer | Isolated FFmpeg worker, MP4 probe/decode and artifact audit | Synthetic render/audit CI passes; worker is not connected to production queue/storage. |
+| HTML player | Standalone player builder and Chromium smoke | Checkpoint pause, local progress, reset and parent messaging are covered; LMS persistence and release integration are not. |
+| Theme generation | Initial G07-M04 creative brief/storyboard and theme-aware package generation | Initial integration only; not a full Grades 4–9/TKA theme catalog or student-outcome proof. |
+| YouTube upload package | Offline metadata/thumbnail package generator | Draft package only; authenticated upload/scheduling is not implemented. |
+
+### 2.2 Critical blockers from the current blocker register
+
+| Priority | Blocker | Required closure evidence |
+|---|---|---|
+| P0 | Dedicated persistent CADAS Video database, OIDC configuration, production deployment and runtime provisioning | Provisioned dedicated database, verified backup/restore, migrations, OIDC login, scoped roles, production API smoke. Do not reuse CADAS learning-platform/APPMI database. |
+| P0 | Canva immutable page export/download, ingestion and page-level inspection | Real export bytes, page mapping, dimensions, OCR/text extraction, checksum and immutable asset records. Thumbnails are not render inputs. |
+| P0 | Real CADAS Audio / Gemini Charon E2E | Authenticated server-to-server generation, WAV retrieval, checksum, measured RIFF duration, listening QA and durable asset registration. Environment variables or HTTP 200 alone are insufficient. |
+| P0 | Academic evidence bound to actual lesson claims | Every scene/claim linked to pinned source evidence; quantitative work deterministically recomputed; human reviewer decision persisted. |
+| P0 | Visual/OCR and scene-to-source comparison | Page/scene-level OCR, equation/layout checks and comparison against approved source/script; human visual inspection for material findings. |
+| P0 | Durable outbox publisher and worker consumer | Long-running publisher/worker, lease/heartbeat/retry/dead-letter handling, idempotent execution and recovery tests. |
+| P0 | Private immutable object storage | Upload/download, versioning or immutable keys, checksum verification, retention and short-lived signed retrieval. |
+| P0 | Real pilot lesson packages | Real Canva exports, Charon narration, final MP4, post-render audit, HTML integration and separate approvals. Synthetic media is not a pilot. |
+| P1 | Reviewer-facing approval UI | Academic and production reviewers can inspect evidence and approve/reject the exact manifest/artifact hash. |
+| P1 | HTML release and CADAS LMS integration | Approved package delivery, version-pinned assignment, learner-bound progress/submission and role isolation. |
+| P1 | Batch operations and observability | Batch controls, job metrics, alerting, dead-letter/retry operations, correlation IDs and failure reports. |
+| P1 | YouTube publishing integration | Explicit per-video approval, OAuth upload/schedule, returned video ID/URL and write-back to the chapter record. Optional to the core CADAS student release. |
+
+### 2.3 Audit discrepancies and controls
+
+- The chapter registry reconciles to **78 dossier codes**: 54 Mathematics Regular, 16 Mathematics TKA, and 8 Bahasa Indonesia TKA. A previous count of 79 included the `_template` directory.
+- The 78 dossiers are an inventory, not proof that 78 chapters have complete, current, academically approved content. The registry explicitly places older dossiers in source audit/revision queues.
+- G04 internal content audit is PASS, but the integrated audit explicitly says **EXTERNAL REVIEW REQUIRED / FINAL PRODUCTION HOLD**. Do not treat internal PASS as release approval.
+- G04 owner approval recorded for draft production does not replace source verification or renewed academic approval after revisions.
+- The blocker register's dated implementation notes are snapshots. Current code/CI and real-service evidence must be rechecked when each blocker is closed.
+- Latest checked push CI for commit `44349879a8423be9fea6a557fe830b65221db943` completed successfully: all five jobs passed — `verify`, `api-container-smoke`, `database-migration-smoke`, `renderer-container-smoke`, and `player-browser-smoke` (run `49104562568`). This verifies repository tests, not external provider E2E or production readiness.
+
+## 3. Target architecture and system responsibilities
+
+### CADAS Video Production — production control plane
+
+Owns chapter production records, immutable manifests, provider adapters, validation evidence, jobs, media artifacts, approvals, release packages and production audit history. It must continue working when the ChatGPT conversation is closed.
+
+### CADAS Voice Studio — audio generation service
+
+Exposes authenticated server-to-server TTS/voiceover. The production integration uses Gemini Charon by default for the pilot. Provider keys and automation credentials remain server-side. CADAS Video measures actual WAV duration from the bytes; generation elapsed-time headers are not playback duration.
+
+### Canva — visual authoring
+
+Remains the editable design source. CADAS Video must ingest real immutable export bytes (or a controlled manual export package if API export is unavailable), map each page to scenes, and record hashes. Temporary thumbnails cannot be used as final render assets.
+
+### CADAS Video worker and storage
+
+The web/API layer creates jobs and records state. Separate long-running workers perform provider retrieval, OCR/media processing, FFmpeg rendering and post-render audit. All inputs/outputs are retained in private immutable storage and referenced by checksum.
+
+### CADAS Learning Platform (`cadas-cara-cerdas`) — student system of record
+
+Owns students, classes, teachers, assignments, package access, student evidence, assessment decisions and mastery. CADAS Video sends only approved, versioned learning packages and published asset references. CADAS Video must not become a second student/gradebook database.
+
+### ChatGPT
+
+Can help author, orchestrate and review tasks, but is not the durable queue, source of truth, or background worker.
+
+## 4. Roadmap and exit gates
+
+Phases are sequential where dependencies require it. Independent implementation can proceed in parallel, but release gates cannot be skipped. The G04 pilot is the first end-to-end proving ground before expanding to all 78 dossiers.
+
+### Phase 0 — Baseline and source governance
+
+**Goal:** make one auditable, reproducible source package per lesson.
+
+Work:
+- Freeze the canonical session-planning and chapter-dossier contracts.
+- Reconcile the 78-chapter registry against the actual repository tree and chapter metadata.
+- Audit each dossier's source pins, curriculum crosswalk, scope, prerequisites, session count and Regular/TKA identity.
+- Ensure every output records the exact source commit and versions of references/raw materials/thematic concept.
+- Add machine-readable dossier completeness and status reports; missing evidence must produce BLOCKED, not PASS.
+- Maintain per-chapter outputs and QA evidence inside that chapter's dossier; keep reusable narrative patterns in the shared theme library without copying academic content.
+
+Exit gate:
+- 78 dossiers inventoried with explicit per-chapter state.
+- No untraceable or mixed Regular/TKA scope.
+- Chapter/session/HTML counts reconcile to canonical session planning.
+- Dossier validator and CI fixtures cover missing files, stale source pins, invalid session counts and duplicate IDs.
+
+### Phase 1 — Production runtime foundation
+
+**Goal:** turn the current demo/local-draft application into a durable production control plane.
+
+Work:
+- Provision a dedicated CADAS Video persistent PostgreSQL database; do not reuse CADAS app/APPMI production data.
+- Review migrations 0001–0007, backup/restore, apply to the dedicated environment only after approval, and verify runtime role is non-owner and NOBYPASSRLS.
+- Configure real OIDC issuer/audience/JWKS and provision producer, academic reviewer, production reviewer, administrator and consumer roles.
+- Deploy the API/control plane with health/readiness and authenticated role-based smoke tests.
+- Provision private object storage with immutable object keys/versioning, checksum verification, signed URLs, retention and rollback.
+- Implement transactional outbox publisher and long-running worker consumer; connect claim/lease/heartbeat/retry/dead-letter logic.
+- Add structured logs, metrics, alerting, correlation IDs, batch dashboard and operator recovery actions.
+- Replace demo fixture metrics and browser-local-only production state with database-backed records. Local browser storage may remain a draft/offline cache, not the system of record.
+
+Exit gate:
+- Restart/redeploy does not lose jobs or asset records.
+- Duplicate requests are idempotent.
+- Worker crash/lease expiry is recovered safely.
+- Cross-project and role isolation pass against the persistent environment.
+- Backup restoration and object retrieval are demonstrated.
+- No provider secret or database credential reaches the browser.
+
+### Phase 2 — Provider integrations (Canva + Voice Studio)
+
+**Goal:** real, repeatable asset ingestion without manual copying.
+
+Canva work:
+- Complete a supported export route. Prefer a provider export API if available; otherwise support a documented, controlled manual export upload.
+- Download/ingest original page images or PDFs, verify page count, dimensions and page-to-scene mapping.
+- Run OCR and visual checks; persist exact bytes and SHA-256.
+- Reject thumbnail-only evidence, expired temporary URLs and mismatched page mappings.
+
+Voice Studio work:
+- Implement authenticated service-to-service adapter for `GET /api/status`, `POST /api/tts` and `POST /api/voiceover`.
+- Use a dedicated server-side automation credential; never use operator password in automation or expose token to browser/student HTML.
+- Generate real Gemini Charon narration from the exact approved script revision.
+- Validate response provider/model/voice, WAV magic/container, sample rate, channels, bit depth, data length, measured duration and checksum.
+- Listen to the actual generated audio; check completeness, pronunciation, pacing, silence, clipping, cuts and mathematical terminology.
+- Persist WAV bytes and metadata into CADAS Video object storage and asset registry.
+- Add retry/backoff for transient provider failures, quota-aware stop behavior and per-segment regeneration without losing provenance.
+
+Exit gate:
+- Real Canva source export and real Charon WAV have been ingested and retrieved from durable storage.
+- Repeated request does not create duplicate uncontrolled assets.
+- Missing key, unauthorized request, quota, malformed WAV, checksum mismatch and provider outage produce explicit blocked/failed states.
+- One complete real lesson asset set passes provider E2E.
+
+### Phase 3 — Academic and instructional automation
+
+**Goal:** every generated scene and student task is traceable to approved teaching content.
+
+Work:
+- Build a deterministic content compiler from approved raw materials and thematic concept into lesson/session/scene/checkpoint manifests.
+- Require source claim IDs for definitions, worked examples, calculations, diagrams, narration and checkpoint items.
+- Deterministically recompute arithmetic, equations and answer keys where possible.
+- Validate progression, prerequisites, grade/program scope, terminology, unit consistency, examples, misconception handling, feedback and transfer tasks.
+- Ensure the first online session O1 of each chapter includes explicit concept explanation, concrete-to-symbolic worked examples, valid method rationale and misconception handling as specified by session planning.
+- Generate narration scripts and subtitles from the approved lesson script; preserve stable scene/cue IDs.
+- Use AI semantic audits as evidence/flags only; quantitative claims and material academic decisions require deterministic or qualified human review.
+- Keep student-safe content separate from teacher master, answer keys, rubrics and internal academic evidence.
+
+Exit gate:
+- Known-bad academic fixtures (wrong operation, wrong key, invalid shortcut, out-of-scope content, prerequisite inversion, leaked answer) are rejected with expected severity.
+- Every claim/scene/task maps to an approved source revision.
+- Human academic approval is recorded against exact manifest hash.
+
+### Phase 4 — Automated media factory and final HTML assembly
+
+**Goal:** create the actual video and integrated student HTML from the approved package.
+
+Work:
+- Complete Canva page-to-scene and audio-to-scene/subtitle mappings.
+- Pre-render backtest checks scene coverage, measured audio fit, pauses, subtitle timing, checkpoint timing, visual page availability and all manifest references.
+- Generate low-resolution preview for inspection before full render.
+- Render with the isolated FFmpeg worker; do not run long FFmpeg jobs in short serverless requests.
+- Audit actual MP4 bytes: metadata, streams, full decode, duration, A/V alignment, black/frozen/blank intervals, silence/clipping, subtitle presence, OCR and checksum.
+- Assemble one integrated student HTML experience: approved explanation, embedded video/audio, guided practice, independent practice, transfer, checkpoints, feedback, reflection and progress.
+- Validate HTML package schema, asset references, student-safe payload, mobile/keyboard/accessibility, sandbox and parent messaging.
+- Preserve active learner/session-scoped reset; no cross-student reset.
+- Generate a teacher-facing companion/report separately where required; never expose teacher keys to student payload.
+
+Exit gate:
+- Real lesson package traverses source → preview → final MP4 → HTML without manual file surgery.
+- Browser E2E verifies checkpoint pause/answer/feedback/resume, save/reload, active learner reset, mobile layout and secure parent messaging.
+- Known-bad audio, visual, subtitle, timing and MP4 fixtures block release.
+- Exact source and asset hashes are bound to the final package manifest.
+
+### Phase 5 — Human approval and release to CADAS app
+
+**Goal:** publish only immutable, approved lesson packages into the actual student platform.
+
+Work:
+- Build reviewer UI for academic and production approval with evidence, diffs, playback, source links and findings.
+- Require separate academic and production decisions from distinct reviewer identities where policy requires.
+- Bind approvals to the same exact manifest hash and final artifact checksums; any source/asset/script/template change invalidates downstream approvals.
+- Create a release package contract containing package ID/version, subject, grade, program, chapter/session IDs, objectives, source provenance, HTML entrypoint, video/audio/subtitle/poster assets, durations, checksums, checkpoints and approval provenance.
+- Implement authenticated CADAS app-to-app release API. CADAS Video publishes immutable package metadata and assets; CADAS app imports/records the package and owns assignment/student access.
+- Add consumer verification: only RELEASED packages can be assigned; draft/rejected/withdrawn packages are inaccessible to students.
+- Pin exact package version on assignment; a later release must not mutate an active or completed assignment.
+- Sync release/revocation events and verify signed asset delivery, access scope and rollback.
+- Run teacher and student pilot in a controlled class; capture usability, learning-flow, progress and support evidence.
+
+Exit gate:
+- Teacher can assign a specific released package version in CADAS app.
+- Student can open, complete, pause/resume and submit the package; teacher can inspect evidence.
+- Cross-student, cross-class and unauthorized asset access tests pass.
+- Revoking a release blocks new access without corrupting historical evidence.
+- Academic owner and production owner sign off the real pilot.
+
+### Phase 6 — Controlled batch rollout across all 78 dossiers
+
+**Goal:** scale only after the G04 pilot proves the whole chain.
+
+Work:
+- Complete external review and source verification for G04; resolve every finding and reapprove the revised source versions.
+- Run the complete G04-M01–M09 pilot batch through the production chain and record per-chapter pass/fail evidence.
+- Use G04 as the reference implementation for repeatable batch orchestration, not as a reason to copy its academic content into other grades.
+- Audit/revise all remaining 69 dossiers (78 total less 9 G04 chapters) using their own official sources, scope and program mapping.
+- Prioritize by curriculum dependency, teaching calendar and student need; keep TKA and Regular production queues distinct.
+- Build reusable theme patterns in the theme library; each subject/chapter adaptation requires its own academic review.
+- Add batch manifests, concurrency limits, cost/quota controls, resume-from-failed-stage, partial batch reports and rollback.
+- Keep YouTube upload as an optional, separately approved distribution step; CADAS HTML release remains the primary student-delivery gate.
+
+Exit gate:
+- Each chapter has its own complete dossier, session-derived package count, approved content, immutable assets, QA evidence and release record.
+- Batch retry does not duplicate assets or overwrite approved releases.
+- No batch can bypass a failed chapter gate.
+- Dashboard accurately distinguishes draft, blocked, needs revision, approved and released.
+
+## 5. G04 pilot sequence — first end-to-end proof
+
+G04 is the first proving ground because nine chapter dossiers and a 48-session plan exist, and nine HTML drafts have been generated. It is **not release-ready** while external review and final production hold remain.
+
+1. Reconfirm current source pins and owner verification for the official Fase B guidance, Grade 4 student book and approved CADAS mapping.
+2. Complete external academic audit for all nine chapters; resolve findings and record new approvals against revised hashes.
+3. Freeze the nine chapter manifests and the 36 online-session outputs (3 online sessions per cycle × 12 cycles) according to canonical planning.
+4. Finish Canva export/ingestion for each chapter and inspect actual page bytes; do not use deck thumbnails as final assets.
+5. Generate Charon narration from the exact approved scripts; listen to every audio and register durable WAV assets.
+6. Generate subtitles/timecodes and complete scene/page/audio/checkpoint mapping.
+7. Run pre-render validation and preview review; resolve all P0/P1/P2 and disposition P3.
+8. Render MP4s and run post-render audit against actual bytes.
+9. Build/rebuild integrated HTML with embedded approved media and student-safe checkpoints.
+10. Run browser, accessibility, security, progress and teacher/student pilot tests.
+11. Record separate academic and production approvals; release immutable package versions to CADAS app.
+12. Only after G04 end-to-end release passes, template the same process for G05 and subsequent queues.
+
+## 6. Cross-repository API and package contract
+
+CADAS Video → CADAS app release payload must be versioned and schema-validated. Minimum logical fields:
+
+- `packageId`, `packageVersion`, `status=RELEASED`, `manifestSha256`;
+- `subject`, `grade`, `program` (Regular/TKA), `chapterId`, `sessionId`;
+- `learningObjectives`, `competencyIds`, `prerequisiteIds`;
+- `sourceCommit`, `referencesVersion`, `rawMaterialsVersion`, `thematicConceptVersion`;
+- `htmlEntry`, `video`, `audio[]`, `subtitles[]`, `poster` with immutable object references, MIME types, byte sizes, durations and SHA-256;
+- `checkpointIds` and student-safe prompts only; answer keys/rubrics stay in restricted teacher/assessment data;
+- `academicApproval`, `productionApproval`, reviewer identities, timestamps and approved hashes;
+- `createdAt`, `releasedAt`, `supersedesPackageVersion`.
+
+The CADAS app must verify publisher identity, package schema, release status, hashes and access scope before importing. It stores its own assignment and student-evidence records and pins each assignment to one package version.
+
+## 7. Automation and reliability rules
+
+- All long-running work is durable queue work, not a browser tab, ChatGPT turn, or serverless request.
+- Every stage is idempotent with a stable job key derived from package version, stage and input hash.
+- Each stage records input/output hashes, tool/provider version, attempt count, duration, actor and findings.
+- Retries are bounded and classified: transient provider/network errors retry; invalid academic input and hard QA failures do not.
+- Changed source or asset invalidates only dependent downstream stages, but never silently preserves an approval for changed bytes.
+- Batch jobs support pause, resume, cancel, retry failed items and produce chapter-level reports.
+- Secrets are server-side, least-privilege and rotatable. No credentials in generated HTML, Vite client bundles, logs or repository files.
+- Storage is private by default. Student delivery uses scoped, time-limited access or an authenticated app proxy.
+- Cost, provider quota, concurrency and per-chapter generation budgets are visible before large batch runs.
+- A successful HTTP response, deployment, CI run, mock audio, thumbnail, or synthetic MP4 is never equivalent to a production lesson PASS.
+
+## 8. Required automated test matrix
+
+| Test family | Required positive case | Required negative/fault case |
+|---|---|---|
+| Source/dossier | Complete, pinned and valid chapter | Missing source, stale pin, wrong program/grade, count mismatch |
+| Academic | Correct examples, keys and approved method | Wrong answer, false shortcut, scope violation, leaked answer |
+| Thematic/design | Objective-aligned story and scene mapping | Theme changes facts, prerequisite skip, unreadable/overloaded scene |
+| Canva | Real export with correct page mapping/hash | Missing page, wrong dimensions, stale thumbnail URL, changed export |
+| Audio | Real Charon WAV, measured duration and playback | Mock provider, invalid WAV, clipped/missing/duplicated speech, quota/auth failure |
+| Timing/subtitles | Correct scene/audio/caption/checkpoint alignment | Overflow, drift, orphan cue, checkpoint answer leakage |
+| Renderer | Full valid MP4 decode and expected streams | Corrupt/truncated MP4, missing stream, black frame, unexpected silence |
+| HTML/player | Secure package, pause/answer/resume, progress | XSS/sandbox escape, bad message origin, cross-learner reset, missing asset |
+| Queue/storage | Idempotent retry and immutable retrieval | Worker crash, lease expiry, duplicate request, checksum mismatch |
+| Approval/release | Two required approvals for exact hash | Same reviewer where prohibited, stale approval, changed manifest, revoked package |
+| CADAS app | Version-pinned assignment and student evidence | Draft package import, cross-class access, package mutation after assignment |
+
+## 9. Operational definition of ready
+
+CADAS material automation is ready for controlled student use only when all of the following are demonstrated on real services:
+
+- Dedicated production control plane, persistent database, OIDC, private storage and durable workers are operational.
+- Real Canva page exports and real Gemini Charon audio have been ingested and verified.
+- A complete G04 lesson has passed academic, visual, audio, timing, renderer, HTML, accessibility and security QA.
+- Separate academic and production approvals are recorded against exact immutable hashes.
+- CADAS app imports the released package and supports teacher assignment, student access, progress/submission and teacher review.
+- Restore, retry, rollback, revocation and incident reporting have been exercised.
+- A controlled teacher/student pilot has been accepted by the owner.
+
+Until then, use the terms **draft**, **controlled production test**, or **pilot pending gates** — not fully automated production or student-ready release.
+
+## 10. Immediate execution order
+
+1. Complete the real Voice Studio authenticated Charon WAV E2E and durable storage registration.
+2. Close Canva immutable export/ingestion route (provider API or controlled manual upload).
+3. Provision dedicated CADAS Video database, OIDC, private storage and production worker runtime.
+4. Connect outbox publisher/worker and prove retry/recovery on real runtime.
+5. Complete G04 external academic review and freeze approved source manifests.
+6. Finish G04 preview → MP4 → post-render audit → integrated HTML.
+7. Implement reviewer UI and CADAS app release/import contract.
+8. Run G04 teacher/student pilot; only then scale to G05–G09 and TKA/other subjects.
+
+**No automatic student publication:** every chapter/package remains blocked until its own academic and production release gates pass.
