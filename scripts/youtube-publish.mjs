@@ -1,9 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+import { execFileSync } from "node:child_process";
 const [videoArgument, metadataArgument, outputArgument] = process.argv.slice(2);
 const required = ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_EXPECTED_CHANNEL_ID", "YOUTUBE_PRIVACY_STATUS", "YOUTUBE_MADE_FOR_KIDS"];
 for (const key of required) if (!process.env[key]) throw new Error("Missing required environment variable: " + key);
@@ -19,6 +17,10 @@ const video = await readFile(videoPath);
 if (!video.length) throw new Error("Video file is empty.");
 const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
 if (typeof metadata.title !== "string" || !metadata.title.trim() || typeof metadata.description !== "string" || !Array.isArray(metadata.tags)) throw new Error("Invalid YouTube metadata package.");
+const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", videoPath], { encoding: "utf8" }));
+if (!probe.streams?.some((stream) => stream.codec_type === "video")) throw new Error("Final MP4 has no video stream.");
+if (!probe.streams?.some((stream) => stream.codec_type === "audio")) throw new Error("Final MP4 has no audio stream; refusing to upload a silent lesson.");
+if (!(Number(probe.format?.duration) > 0)) throw new Error("Final MP4 duration could not be verified.");
 const hash = createHash("sha256").update(video).digest("hex");
 const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
   method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
