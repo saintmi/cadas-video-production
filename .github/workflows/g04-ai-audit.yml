@@ -1,0 +1,60 @@
+name: G04 AI Source Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: G04 chapter dossier to audit
+        required: true
+        type: choice
+        options:
+          - G04-M01
+          - G04-M02
+          - G04-M03
+          - G04-M04
+          - G04-M05
+          - G04-M06
+          - G04-M07
+          - G04-M08
+          - G04-M09
+
+permissions:
+  contents: read
+
+concurrency:
+  group: g04-ai-audit-${{ inputs.chapter }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL_ID: gemini-3.8-flash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Require authorized Gemini secret
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Add one owner-authorized GEMINI_API_KEY repository secret before running the G04 AI audit."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: npm ci
+      - name: Run G04 source audit
+        run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
+      - name: Retain AI audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: g04-ai-source-audit-${{ inputs.chapter }}-${{ github.sha }}
+          path: production/chapters/mathematics/sd/${{ inputs.chapter }}/outputs/qa/gemini-source-audit-v1.json
+          if-no-files-found: error
+          retention-days: 30
