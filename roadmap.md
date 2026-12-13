@@ -1476,12 +1476,13 @@ G04 is end-to-end PASS only when:
 7. subtitle and scene timing is verified against actual audio;
 8. all required previews are reviewed;
 9. final videos pass actual-byte post-render QA;
-10. all 36 integrated HTML packages pass browser/mobile/accessibility/security and student-payload tests;
+10. all 36 integrated HTML packages pass browser/mobile/accessibility/security and student-payload tests, with the exact verified YouTube video embedded and student checkpoints/instructions aligned to the video;
 11. teacher-only materials are separated;
 12. academic and production approvals are distinct and bound to exact hashes;
-13. CADAS app import/assignment/student progress/teacher review works for exact released package versions;
-14. controlled teacher/student pilot is accepted by owner;
-15. release, rollback and revocation have been exercised.
+13. every lesson video has a verified YouTube publication record automatically bound to the correct chapter/session HTML, and concept/method/application instruction and checkpoints work end-to-end;
+14. CADAS app import/assignment/student progress/teacher review works for exact released package versions;
+15. controlled teacher/student pilot is accepted by owner;
+16. release, rollback and revocation have been exercised.
 
 A single chapter's PASS does not make all G04 PASS. All nine chapters and 36 online sessions must satisfy their own criteria.
 
@@ -1540,7 +1541,8 @@ This board is the immediate operational summary. The detailed task contracts abo
 | LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified | Build reusable engine; G04 is first pilot |
 | LD-004 Hybrid renderer | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend against scene contract |
-| LD-005 Learning benchmark | NOT STARTED | No benchmark/pilot evidence | Define benchmark before planner acceptance |
+| LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence | Establish G04 baseline, then add subject-adapter benchmarks |
+| LD-006 AI academic source audit/refinement | NOT STARTED | G04 internal audit exists; reusable cross-subject engine not verified | Build evidence-backed raw-materials/thematic-concept audit and refinement loop |
 | MEDIA-001–006 G04 pilot media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute with mandatory YouTube publication and integrated HTML binding |
 | REL-001 Reviewer workflow | IMPLEMENTED API foundation / NOT STARTED UI | Approval routes exist | Build evidence/reviewer UI |
 | REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
@@ -1562,7 +1564,7 @@ After owner freezes this roadmap, the next authorized work is:
 4. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
 5. G04-005: freeze the exact G04 source manifests.
 6. In parallel, begin RUN-003/004 implementation design and PROV-001/002 integration work against test fixtures. Do not provision production services or use credentials until authorized.
-7. Build LD-001/002 for the G04 source and scene contract; then LD-003 G04 Learning Director pilot.
+7. Build LD-001/002 subject-agnostic source and scene contracts; then LD-003 AI Material/Learning Director and LD-006 AI academic audit/refinement engine, using G04 as the first pilot corpus.
 8. Complete the real Canva and Charon asset lifecycle.
 9. Produce and QA G04 media and 36 HTML sessions.
 10. Complete reviewer workflow, CADAS app import and controlled pilot.
