@@ -54,10 +54,6 @@ Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak ha
 - Dokumen arsitektur aplikasi, API, database, deployment, worker, dan integrasi teknis berada di `docs/`.
 - Catatan investigasi sementara tidak menjadi dokumen permanen. Keputusan final dipindahkan ke dokumen kanonis, lalu catatan sementara ditutup/diarsipkan sesuai kebutuhan audit.
 
-## 5. Penggabungan CADAS Voice Studio
-
-CADAS Voice Studio tetap merupakan layanan kode terpisah. Seluruh dokumentasi arsitektur, API, integrasi, TTS, keamanan key, dan deployment dipusatkan di [docs/integration/voice-studio/](../docs/integration/voice-studio/README.md). Repository Voice Studio hanya menyimpan kode dan README pointer; migrasi kode/hosting adalah pekerjaan terpisah dan tidak dilakukan oleh konsolidasi dokumen ini.
-
 ## 6. Status restrukturisasi
 
 Restrukturisasi tahap pertama sudah diterapkan: dokumentasi aplikasi dan Voice Studio dipusatkan, repository sumber menyisakan pointer, pemetaan kurikulum disusun per program/jenjang, dan dokumen lintas bab G04 dipindahkan ke shared dossier. Rekonsiliasi isi unik dan pemeriksaan CI lanjutan dicatat pada [Migration Register](migration/ACADEMIC-DOCUMENT-MIGRATION.md) dan [File-Level Inventory](migration/FILE-LEVEL-MIGRATION-INVENTORY.md). Jangan menghapus arsip sumber hanya berdasarkan nama.
