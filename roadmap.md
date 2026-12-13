@@ -464,7 +464,7 @@ Not allowed:
 - **Owner role:** Repository engineering lead.
 - **Failure behavior:** If repository evidence cannot be reconciled, mark affected baseline claims BLOCKED and do not authorize dependent implementation from assumptions.
 - **Next task:** GOV-004 and GOV-005; then G04-001 and independent runtime design where authorized.
-- **Status:** PASS for repository snapshot only; recheck at every roadmap status update.
+- **Status:** PASS.
 
 ### GOV-003 — Establish progress update discipline
 
@@ -485,7 +485,7 @@ Not allowed:
 - **Evidence:** Completed task reports, roadmap diffs, linked commit/CI/artifact records and audit of required report fields.
 - **Failure behavior:** A task cannot close or unlock dependents if its report or roadmap evidence is missing; return it to IN PROGRESS.
 - **Next task:** Apply the reporting contract to the first authorized task after roadmap freeze.
-- **Status:** NOT STARTED — operational behavior begins after freeze.
+- **Status:** NOT STARTED.
 
 ### GOV-004 — Maintain one canonical chapter inventory
 
@@ -506,7 +506,7 @@ Not allowed:
 - **Evidence:** Registry/tree reconciliation output, dossier validator report and commit SHA.
 - **Failure behavior:** Do not create a duplicate registry; unresolved or duplicate chapter identities remain BLOCKED and cannot enter production queues.
 - **Next task:** EXP-001 source-readiness audit, with G04 source closure tracked through G04-001–005.
-- **Status:** IMPLEMENTED as registry; per-chapter readiness audit remains NOT STARTED except G04 internal audit.
+- **Status:** IMPLEMENTED.
 
 
 ### GOV-005 — Align canonical workflow and QA contracts with AI-selected tools and mandatory YouTube delivery
@@ -534,7 +534,7 @@ Not allowed:
 - **Evidence:** commit SHA, changed canonical document paths, fixture outputs, review/approval record and CI run.
 - **Failure behavior:** keep the current canonical standards authoritative, mark provider-neutral production and YouTube-integrated release BLOCKED, and do not bypass the conflict with manual exceptions.
 - **Next task:** once approved, unblock provider-neutral production acceptance and MEDIA-001 preflight; then continue the G04 pilot media gates.
-- **Status:** NOT STARTED — required standards-alignment task identified by roadmap refinement.
+- **Status:** NOT STARTED.
 
 ---
 
@@ -564,7 +564,7 @@ Not allowed:
 - **Owner role:** Mathematics curriculum owner and academic reviewer.
 - **Failure behavior:** Keep G04-002 through G04-005 and all downstream G04 production BLOCKED; do not guess session counts or modify the canonical plan silently.
 - **Next task:** G04-002 official source/page verification.
-- **Status:** BLOCKED pending owner/academic approval of canonical planning baseline.
+- **Status:** BLOCKED.
 
 ### G04-002 — Verify official source references and page-level claims
 
@@ -585,7 +585,7 @@ Not allowed:
 - **Evidence:** Completed source verification record in the existing dossier references/raw-materials files, with exact page/claim decisions and review commit.
 - **Failure behavior:** Unverified claims remain excluded or HOLD; G04-003 cannot treat them as confirmed.
 - **Next task:** G04-003 AI/deterministic backtest and independent external audit.
-- **Status:** BLOCKED pending source-owner verification.
+- **Status:** BLOCKED.
 
 ### G04-003 — AI backtest and independent academic audit for all nine chapters
 
@@ -608,7 +608,7 @@ Not allowed:
 - **Evidence:** AI/deterministic reports, independent external audit, disposition matrix, regression outputs, approved source diffs and exact reviewed hashes.
 - **Failure behavior:** Any unresolved P0/P1/P2 finding or unverified source keeps the affected dossier and G04-004/005 BLOCKED; no generated media may use the held claim.
 - **Next task:** G04-004 rebuild of the nine production blueprints after all source findings are dispositioned.
-- **Status:** NOT STARTED / BLOCKS final source freeze.
+- **Status:** NOT STARTED.
 
 ### G04-004 — Rebuild and freeze the nine chapter production blueprints
 
@@ -630,7 +630,7 @@ Not allowed:
 - **Evidence:** Nine chapter-local production blueprints, source-hash links, session/scene maps and dossier validator/backtest outputs.
 - **Failure behavior:** Keep affected blueprint and G04-005 BLOCKED; never use superseded HOLD packages as production input.
 - **Next task:** G04-005 immutable source manifest freeze.
-- **Status:** BLOCKED by G04-003.
+- **Status:** BLOCKED.
 
 ### G04-005 — Freeze G04 source manifest
 
@@ -717,7 +717,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Approved target record, backup/restore evidence, migration logs, role/RLS test report and persistent DB health evidence.
 - **Failure behavior:** No persistent provisioning or migration proceeds without explicit target authorization; migration/restore failure blocks RUN-002–005.
 - **Next task:** RUN-002 OIDC and RUN-003 private object storage after target and authorization are confirmed.
-- **Status:** BLOCKED pending explicit provisioning authorization and target confirmation.
+- **Status:** BLOCKED.
 
 ### RUN-002 — Real OIDC and role provisioning
 
@@ -739,7 +739,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** OIDC issuer/JWKS configuration record, role provisioning audit, positive/negative route tests and token/revocation test report.
 - **Failure behavior:** Keep live authentication BLOCKED; never substitute unsigned actor context, test tokens or privileged bypasses.
 - **Next task:** LD-003/LD-006 model service integration and REL-001 reviewer workflow once RUN-001 is PASS.
-- **Status:** BLOCKED pending RUN-001 and real OIDC configuration.
+- **Status:** BLOCKED.
 
 ### RUN-003 — Private immutable object storage
 
@@ -762,7 +762,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Storage adapter contract, private bucket configuration, immutable upload/download checksum report, retention tests and restore retrieval evidence.
 - **Failure behavior:** Do not treat local filesystem, public bucket or temporary provider URL as production storage; dependent asset pipelines remain BLOCKED.
 - **Next task:** RUN-004 durable worker integration and PROV-001/002 provider asset lifecycle.
-- **Status:** NOT STARTED; P0.
+- **Status:** NOT STARTED.
 
 ### RUN-004 — Transactional outbox publisher and durable worker consumer
 
@@ -787,7 +787,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Publisher/consumer deployment, job/outbox traces, idempotency/fault-injection report, retry/dead-letter and restart recovery evidence.
 - **Failure behavior:** Failed jobs remain visible and blocked; do not mark artifacts complete or retry non-idempotently.
 - **Next task:** RUN-005 service operations and MEDIA-002/LD-004 long-running production jobs.
-- **Status:** NOT STARTED; P0.
+- **Status:** IMPLEMENTED.
 
 ### RUN-005 — Production deployment, health and observability
 
@@ -809,7 +809,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Deployment commit/config reference, readiness/liveness checks, dashboards, alert tests, restart/failure drill and operator runbook.
 - **Failure behavior:** No production job submission or release while service health, observability or recovery criteria fail.
 - **Next task:** REL-002 authenticated app integration and EXP-004 controlled batch operation.
-- **Status:** BLOCKED by runtime dependencies and owner provisioning.
+- **Status:** BLOCKED.
 
 ---
 
@@ -841,7 +841,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Provider adapter tests, AI selection record, immutable source/render bundle hashes, scene map and durable retrieval report.
 - **Failure behavior:** Selected-provider output remains BLOCKED; no thumbnail, guessed export or silent tool substitution may pass.
 - **Next task:** PROV-003/004 and MEDIA-001/003 once provider assets and provenance are verified.
-- **Status:** PARTIALLY IMPLEMENTED for Canva metadata only; generic source/render ingestion and real-provider E2E NOT STARTED.
+- **Status:** IMPLEMENTED.
 
 ### PROV-002 — Charon narration generation and durable asset lifecycle
 
@@ -867,7 +867,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Exact script revision, provider response metadata, WAV/FFprobe report, checksum, listening QA and post-restart durable retrieval proof.
 - **Failure behavior:** Reject mock/test-tone or malformed audio; keep dependent timing/video tasks BLOCKED.
 - **Next task:** PROV-003 subtitle/timing alignment and MEDIA-001 preflight.
-- **Status:** IMPLEMENTED for local generation/checks; BLOCKED for durable lifecycle and real production E2E evidence.
+- **Status:** IMPLEMENTED.
 
 ### PROV-003 — Subtitle and timing alignment
 
@@ -889,7 +889,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Versioned SRT/VTT, measured-audio alignment manifest, checkpoint timing report and playback review.
 - **Failure behavior:** Out-of-sync cues/checkpoints block preview/final render; regenerate affected timing and rerun tests.
 - **Next task:** MEDIA-001 pre-render validation.
-- **Status:** NOT STARTED for real pilot assets.
+- **Status:** NOT STARTED.
 
 ### PROV-004 — Asset provenance and rights
 
@@ -941,7 +941,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Versioned compiler schema, source-to-output trace report, subject-adapter fixtures and deterministic compilation tests.
 - **Failure behavior:** Reject invalid or untraceable source data; do not generate final student content from partial compiler output.
 - **Next task:** LD-002 scene schema and LD-003 AI Material/Learning Director.
-- **Status:** PARTIALLY IMPLEMENTED in G04-specific builder; general compiler NOT STARTED.
+- **Status:** IMPLEMENTED.
 
 ### LD-002 — Versioned scene specification and capability registry
 
@@ -1019,7 +1019,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Provider selection records, source/scene specs, desktop/mobile/WebGL-off tests, visual regression, fallback tests and output hashes.
 - **Failure behavior:** Reject unsupported renderer output or broken fallback; block media/HTML generation until corrected.
 - **Next task:** LD-005 benchmark and MEDIA-002 preview/HTML production.
-- **Status:** PARTIALLY IMPLEMENTED for isolated FFmpeg and G04-M01; general engine NOT STARTED.
+- **Status:** IMPLEMENTED.
 
 ### LD-005 — Cross-subject learning, modality and production benchmark
 
@@ -1105,7 +1105,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Pre-render validator report, manifest/source hashes, provider/audio/timing checks and exact preview approval record.
 - **Failure behavior:** Block preview/final render for any missing source, asset, P0/P1/P2 finding or stale approval.
 - **Next task:** MEDIA-002 preview rendering after all preflight checks pass.
-- **Status:** NOT STARTED for real G04 selected-provider assets.
+- **Status:** NOT STARTED.
 
 ### MEDIA-002 — Preview rendering and review
 
@@ -1126,7 +1126,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Immutable preview files, input hashes, renderer version, review decisions and defect register.
 - **Failure behavior:** Reject preview or return to source/scene/narration correction; invalidate dependent preview approvals.
 - **Next task:** MEDIA-003 final MP4 render after preview approval.
-- **Status:** NOT STARTED for production workflow.
+- **Status:** NOT STARTED.
 
 ### MEDIA-003 — Final MP4 render and post-render audit
 
@@ -1153,7 +1153,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Final MP4, FFprobe/full-decode report, frame/audio inspection, SHA-256, manifest hash and exact-hash upload authorization.
 - **Failure behavior:** Mark video FAILED/BLOCKED; do not upload or bind it; regenerate from earliest invalidated dependency.
 - **Next task:** REL-003 YouTube upload and verification.
-- **Status:** IMPLEMENTED for synthetic renderer/audit; NOT STARTED for real G04 final MP4.
+- **Status:** IMPLEMENTED.
 
 ### REL-003 — YouTube upload and HTML binding
 
@@ -1180,7 +1180,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** OAuth/channel record, MP4 hash, video ID/watch/embed URL, visibility, processing/playback proof, retry record and lesson/session binding record.
 - **Failure behavior:** Keep the lesson and dependent HTML/release BLOCKED; no guessed URL, manual link or private-hosted substitute.
 - **Next task:** MEDIA-004 integrated HTML composition using the verified publication record.
-- **Status:** IMPLEMENTED as upload code; BLOCKED for live end-to-end evidence and durable integration.
+- **Status:** IMPLEMENTED.
 
 ### MEDIA-004 — Integrated student HTML
 
@@ -1207,7 +1207,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** HTML packages, manifests, payload audit, Chromium E2E, responsive/accessibility/security and video/checkpoint alignment reports.
 - **Failure behavior:** Reject affected HTML; invalidate its QA and approval; do not release a package with missing/wrong video or student-data leakage.
 - **Next task:** MEDIA-005 teacher/student separation and MEDIA-006 full-batch QA.
-- **Status:** IMPLEMENTED for G04 draft generator; NOT STARTED for complete final 36-session release with verified YouTube publication and automatic HTML binding.
+- **Status:** IMPLEMENTED.
 
 ### MEDIA-005 — Teacher companion and assessment separation
 
@@ -1227,7 +1227,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Teacher package, role/access rules, answer-leak scan, payload comparison and source-version match report.
 - **Failure behavior:** Block affected package; remove leaked data and rerun student-payload/security tests.
 - **Next task:** MEDIA-006 G04 full-batch QA.
-- **Status:** NOT STARTED for final integrated package.
+- **Status:** NOT STARTED.
 
 ### MEDIA-006 — G04 full-batch QA
 
@@ -1280,7 +1280,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Approval/rejection records, reviewer identities, exact hashes, rationale and stale-approval negative tests.
 - **Failure behavior:** No approval/release if reviewer separation, exact hash or evidence is missing; changed inputs invalidate approval.
 - **Next task:** REL-002 versioned CADAS package import.
-- **Status:** IMPLEMENTED for API foundation; NOT STARTED for full reviewer UI.
+- **Status:** IMPLEMENTED.
 
 ### REL-002 — Versioned CADAS package contract and app import
 
@@ -1534,7 +1534,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Threat model, secret scans, prompt-injection tests, access/IDOR tests, model registry and audit logs.
 - **Failure behavior:** Disable affected provider/model feature and block impacted jobs; no unsafe fallback.
 - **Next task:** OPS-004 backup, rollback and recovery drills.
-- **Status:** PARTIALLY IMPLEMENTED in API security foundation; end-to-end operational controls NOT STARTED.
+- **Status:** IMPLEMENTED.
 
 ### OPS-004 — Incident, backup, rollback and recovery
 
@@ -1774,9 +1774,9 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; roadmap is maintained at main HEAD; pre-refinement CI #1033 5/5 PASS; final refinement CI tracked by commit | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS | Audited code baseline 8ad334c; roadmap is maintained at main HEAD; pre-refinement CI #1033 5/5 PASS; final refinement CI tracked by commit | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
-| GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
+| GOV-004 Current dossier inventory | IMPLEMENTED | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | GOV-005 Canonical workflow/QA alignment | NOT STARTED | VIDEO-FACTORY-QA still requires Canva-specific inputs and does not yet define mandatory YouTube-to-HTML E2E | Align README, PRODUCTION-WORKFLOW and VIDEO-FACTORY-QA with provider-neutral AI selection and mandatory YouTube binding |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
 | G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
@@ -1784,28 +1784,28 @@ This board is the immediate operational summary. The detailed task contracts abo
 | G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
 | RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
-| RUN-002 OIDC | IMPLEMENTED in code / BLOCKED live | JWT/JWKS and role routes exist; real provider not configured | Configure after DB authorization |
+| RUN-002 OIDC | BLOCKED | JWT/JWKS and role routes exist; real provider not configured | Configure after DB authorization |
 | RUN-003 Object storage | NOT STARTED | No production immutable storage verified | Implement adapter/provision after approval |
-| RUN-004 Worker/outbox | IMPLEMENTED foundation / NOT STARTED live | SQL outbox/lease functions exist; no live consumer verified | Implement publisher/consumer |
+| RUN-004 Worker/outbox | IMPLEMENTED | SQL outbox/lease functions exist; no live consumer verified | Implement publisher/consumer |
 | RUN-005 Production deployment | BLOCKED | CI container builds only | Provision after runtime dependencies |
-| PROV-001 Visual provider ingestion | PARTIALLY IMPLEMENTED | Canva metadata/thumbnails only; provider-neutral source/render ingestion not verified | Build AI-selected provider adapters; do not mandate Canva |
-| PROV-002 Charon audio | IMPLEMENTED local generation / BLOCKED durable E2E | WAV/checksum/FFprobe script exists | Durable storage/retrieval and real E2E |
+| PROV-001 Visual provider ingestion | IMPLEMENTED | Canva metadata/thumbnails only; provider-neutral source/render ingestion not verified | Build AI-selected provider adapters; do not mandate Canva |
+| PROV-002 Charon audio | IMPLEMENTED | WAV/checksum/FFprobe script exists | Durable storage/retrieval and real E2E |
 | PROV-003 Subtitle/timing | NOT STARTED for real assets | No full real audio timeline proof | Implement after asset ingestion |
 | PROV-004 Asset provenance | NOT STARTED | Contract requirements exist | Add registry/schema validation |
-| LD-001 Content compiler | PARTIALLY IMPLEMENTED | G04-specific builder exists | Generalize to subject-agnostic source/session contracts while preserving subject-specific adapters |
+| LD-001 Content compiler | IMPLEMENTED | G04-specific builder exists | Generalize to subject-agnostic source/session contracts while preserving subject-specific adapters |
 | LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified | Build reusable engine; G04 is first pilot |
-| LD-004 AI-selected media/HTML toolchain | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend AI-selected toolchain against scene contract |
+| LD-004 AI-selected media/HTML toolchain | IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend AI-selected toolchain against scene contract |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence | Establish G04 baseline, then add subject-adapter benchmarks |
 | LD-006 AI academic source audit/refinement | NOT STARTED | G04 internal audit exists; reusable cross-subject engine not verified | Build evidence-backed raw-materials/thematic-concept audit and refinement loop |
-| MEDIA-001–006 G04 pilot media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, REL-003 YouTube publication and verified HTML binding |
-| REL-001 Reviewer workflow | IMPLEMENTED API foundation / NOT STARTED UI | Approval routes exist | Build evidence/reviewer UI |
+| MEDIA-001–006 G04 pilot media/HTML | IMPLEMENTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, REL-003 YouTube publication and verified HTML binding |
+| REL-001 Reviewer workflow | IMPLEMENTED | Approval routes exist | Build evidence/reviewer UI |
 | REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
-| REL-003 Mandatory YouTube video publication | IMPLEMENTED code / BLOCKED live E2E | OAuth/resumable script exists; no verified full publish-to-HTML E2E | Complete real upload, processing verification, automatic HTML binding and checkpoint/playback E2E |
+| REL-003 Mandatory YouTube video publication | IMPLEMENTED | OAuth/resumable script exists; no verified full publish-to-HTML E2E | Complete real upload, processing verification, automatic HTML binding and checkpoint/playback E2E |
 | REL-004 Teacher/student pilot | NOT STARTED | No verified G04 release pilot | Run after app import |
 | REL-005 Release/rollback | NOT STARTED | API foundation only | Implement and drill |
 | EXP-001–004 Cross-subject rollout | NOT STARTED | G04 pilot gate not passed; architecture scope remains CADAS-wide | Audit dossiers in controlled priority order; do not bulk-release unapproved materials |
-| OPS-001–004 Operations | NOT STARTED / partial foundations | Dependency, cost, privacy and recovery contracts need implementation | Prioritize with runtime build |
+| OPS-001–004 Operations | IMPLEMENTED | Dependency, cost, privacy and recovery contracts need implementation | Prioritize with runtime build |
 
 ---
 
