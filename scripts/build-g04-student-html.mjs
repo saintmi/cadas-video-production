@@ -115,6 +115,36 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 .stage{background:#f5f8fa;border-radius:10px;padding:12px;margin:10px 0}
 .evidence{font-size:14px;color:#43576a}.meta{font-size:14px;color:#526577}
 .identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video{display:block;width:100%;max-height:62vh;background:#101820;border-radius:12px;margin:12px 0}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 12% 0%,#e2effa 0,transparent 34%),linear-gradient(180deg,#f5f8fc 0%,#edf3f8 100%);color:#172b40;padding:clamp(14px,3vw,34px)}
+.wrap{max-width:1160px}
+header{padding:14px 4px 18px;border-bottom:1px solid #cbd9e6}
+.brand{color:#145b8d;font-size:12px;letter-spacing:.16em}
+h1{font-size:clamp(30px,5vw,48px);font-weight:950;letter-spacing:-.045em;color:#142f4c;margin:24px 0 18px;max-width:900px}
+h2{font-size:clamp(20px,2.4vw,25px);font-weight:850;letter-spacing:-.025em;color:#193a59}
+.panel{padding:clamp(18px,3vw,28px);border:1px solid #d7e2ec;border-radius:20px;box-shadow:0 12px 30px #1c426014}
+.hold{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;background:linear-gradient(100deg,#fff1d6,#fff8e9);border:1px solid #edcf95;box-shadow:0 5px 14px #7c571014;font-size:13px;letter-spacing:.02em}
+.material{font-size:15px;line-height:1.8;color:#344d65;white-space:pre-wrap}
+.muted{font-size:15px;line-height:1.65;color:#536b82}
+.meta{font-size:13px;line-height:1.6;color:#61768a}
+.session{position:relative;padding:clamp(16px,2.5vw,24px);border:1px solid #d6e2ec;border-radius:20px;box-shadow:0 10px 24px #183d5c0d}
+.session-head{align-items:center;margin-bottom:10px}
+.session-id{font-size:14px;color:#155b8b;letter-spacing:.02em}
+.session-type{font-size:12px;font-weight:750;padding:5px 9px;border-radius:999px;background:#eaf2f8;color:#45627c}
+.stage{padding:16px;border-radius:15px;background:#f3f7fa;border:1px solid #e1eaf1}
+.video-stage{background:linear-gradient(145deg,#f0f6fb,#e8f1f8);border-color:#dce7f0}
+.lesson-video{max-height:60vh;border-radius:14px;box-shadow:0 8px 22px #0b1c2a25}
+.lesson-video[hidden]{display:none!important}
+.video-status{padding:9px 11px;border-radius:9px;background:#fff5e6;border:1px solid #f0d8ad;font-size:13px}
+.response{background:#fff;border:1px solid #bdcbd8;border-radius:12px;line-height:1.5}
+button{border-radius:11px;font-weight:800;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 5px 14px #173d5a20}
+button:active{transform:translateY(0)}
+#start-learning{background:linear-gradient(100deg,#17679b,#214b78);color:#fff;padding:12px 18px}
+.session-actions button,.hint-button{padding:10px 14px}
+@media(max-width:640px){body{padding:12px}.panel{border-radius:16px}.session{border-radius:16px}.material{font-size:14px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
 </style></head>
 <body><div class="wrap">
 <header><span class="brand">CADAS · MATEMATIKA REGULER</span><span class="meta">${escapeHtml(code)} · Kelas 4 SD</span></header>
@@ -179,7 +209,7 @@ ${sessionCards}
     const video = card.querySelector(".lesson-video"); const videoStatus = card.querySelector(".video-status");
     const preview = card.querySelector(".preview-unlock");
     if (previewMode) preview.hidden = false;
-    video.addEventListener("error", () => { videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Aktivitas hanya dapat dibuka dalam mode QA preview."; });
+    video.addEventListener("error", () => { video.hidden = true; videoStatus.textContent = "MP4 belum tersedia: " + video.querySelector("source").getAttribute("src") + ". Gunakan scene animasi dan materi interaktif di halaman ini; slot video aktif setelah aset final tersedia."; });
     video.addEventListener("ended", () => { unlock(card, true); videoStatus.textContent = "Video selesai. Lanjutkan latihan dan tantangan transfer."; notify("CADAS_VIDEO_COMPLETED", { chapter, sessionId: card.dataset.session, videoCompleted: true }); });
     video.addEventListener("timeupdate", () => { if (learner && Math.floor(video.currentTime) > 0 && Math.floor(video.currentTime) % 5 === 0 && card.dataset.lastSavedSecond !== String(Math.floor(video.currentTime))) { card.dataset.lastSavedSecond = String(Math.floor(video.currentTime)); save(card); } });
     preview.addEventListener("click", () => { unlock(card, false); videoStatus.textContent = "Mode QA preview aktif; video belum dianggap selesai."; });
