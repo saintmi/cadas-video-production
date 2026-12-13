@@ -1,5 +1,7 @@
-# Matematika TKA — Kurikulum
+# Matematika TKA — Pointer ke Session Planning Kanonis
 
-**Satu-satunya sumber mapping dan alokasi:** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../../regular/grade-4-9-session-planning.md)
+**Tidak ada mapping TKA aktif di folder ini.** Seluruh mapping TKA Matematika kelas 6 SD dan kelas 9 SMP, termasuk domain, prasyarat, kalender, alokasi sesi, mastery evidence, dan blueprint latihan, berada di satu dokumen kanonis:
 
-Baca dokumen tersebut sebelum membuat dossier, video, atau HTML. Dokumen kanonis mencakup mapping Reguler kelas 4–9 serta TKA kelas 6/9, termasuk kompetensi, prasyarat, alokasi siklus/sesi, kalender target, mastery evidence, dan blueprint asesmen. Jumlah sesi online menjadi dasar jumlah paket HTML terpadu per bab. File mapping terpisah sudah dipensiunkan sebagai pointer; jangan memelihara mapping paralel.
+[Chapter Session Planning — Matematika CADAS Kelas 4–9](../../regular/grade-4-9-session-planning.md)
+
+Baca dokumen tersebut sebelum membuat dossier, video, atau HTML. Jangan membuat, menyalin, atau memelihara mapping TKA paralel di folder ini. File ini hanya dipertahankan sebagai pointer navigasi.
