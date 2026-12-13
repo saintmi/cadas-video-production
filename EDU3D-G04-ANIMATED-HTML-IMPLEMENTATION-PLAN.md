@@ -129,4 +129,17 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - [ ] Update this plan and the chapter dossiers with exact upload IDs, URLs, artifact hashes, and test evidence. Release remains HOLD until the academic, video, YouTube, and human approval gates pass.
 
 **Release rule:** “YouTube package generated” is not “video uploaded”; “video uploaded” is not “HTML linked”; and “HTML contains a link” is not proof that the link resolves to the correct public/private-accessible lesson. All three states must be separately verified.
+### Implementation progress — YouTube upload and HTML handoff (2026-12-13)
+
+- [x] Add an operator-run resumable YouTube upload command with refresh-token authentication, strict expected-channel ID check, privacy gate, explicit made-for-kids setting, source MP4 SHA-256, post-upload resource verification, thumbnail upload, and playlist assignment. Code: `scripts/youtube-publish.mjs`; npm command: `npm run youtube:publish -- <final.mp4> <youtube-metadata.json> <publication-record.json>`.
+- [x] Add verified publication-record consumption to the G04 HTML builder. Only a record with `status=published_verified`, matching session ID, an 11-character YouTube video ID, and exact canonical watch/embed URLs is allowed to render. The HTML then embeds the privacy-enhanced YouTube player and adds a direct watch link. Invalid records fail the build; absent records retain the explicit pending/local-media fallback.
+- [x] Add the publishing CLI to package scripts.
+- [ ] Add and pass deterministic mocked upload lifecycle tests, including failure/retry, thumbnail, playlist and channel mismatch cases.
+- [ ] Configure YouTube OAuth credentials and refresh token in the deployment/secure operator environment; confirm the expected CADAS channel ID. Do not put tokens in GitHub files, HTML, or logs.
+- [ ] Generate the three canonical G04-M01 narration audio files and MP4s from the approved/revised source dossiers; verify actual voice files, measured durations, captions, scene timing, and final media QA. Current dossier status remains draft; current M01 MP4 assets are not available.
+- [ ] Run a real private/unlisted channel smoke upload and verify playback, audio, thumbnail, playlist, and privacy from YouTube.
+- [ ] After authorized academic/owner release approval, publish with explicit public-release approval; then rebuild HTML and browser-test each session's direct link and embedded playback.
+- [ ] Extend the same verified pipeline to G04-M02 through G04-M09 only after the M01 pilot passes all gates.
+
+**Important boundary:** the code path is now present, but no actual G04 video/audio has been uploaded or published. CI can validate the offline pipeline; only a real authorized YouTube upload and playback check can prove release.
 
