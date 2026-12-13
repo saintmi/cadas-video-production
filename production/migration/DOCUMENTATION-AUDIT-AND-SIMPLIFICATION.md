@@ -103,3 +103,12 @@ Dokumen lintas bab kini berada di [G04 shared program records](../chapters/mathe
 ## 8. Link integrity check
 
 Targeted relative-link checks passed for the repository root README, production README, technical documentation indexes, operations handoff/blocker register, Voice Studio active contracts/index, G04 shared/M01 records, G07-M04 QA records, legacy archive indexes, and migration/audit documents. No broken local links were found in those checked files. This is a targeted check, not a claim that every archived historical document has working links.
+
+
+## Owner-directed revision — 13 December 2026
+
+1. Voice Studio architecture/API/security/deployment documentation is outside the user's required documentation scope. Voice generation remains a production capability; only necessary operator instructions should appear in the main Production Workflow or Video Factory QA. No active Voice Studio technical-doc folder remains under `docs/`.
+2. All mathematics mapping for Regular Grades 4–9 and TKA Grades 6/9 is consolidated into [grade-4-9-session-planning.md](../curriculum/mathematics/regular/grade-4-9-session-planning.md), including the previous eight grade-level mapping tables, prerequisites, calendar windows, mastery evidence and TKA practice blueprint. Prior grade mapping paths are pointer-only compatibility files.
+3. Session planning is a mandatory read before chapter design and HTML production. HTML package count is derived from online-session count; each online session is one integrated HTML learning experience unless a documented academic exception is approved.
+4. The calendar baseline should not be maintained as a separate active document. Relevant target windows and flexibility assumptions are incorporated in session planning; retire the separate baseline after link/reference and QA checks, preserving history in the source archive.
+5. Status: implementation committed; link/dependency scan and CI verification remain to be confirmed. Academic approval remains an owner gate.
