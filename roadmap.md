@@ -7,7 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
 **Audited main commit:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest checked CI:** Run 1027 / 49116809767 — 5/5 jobs PASS  
+**Latest checked CI before this refinement:** Run 1027 / 49116809767 — 5/5 jobs PASS; refinement CI Run 1031 is in progress at commit 66a502e20a25c4602e35a05db1faaaef0da3ee2f  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
@@ -250,7 +250,7 @@ CI proves the checks executed in that workflow on that commit. It does not prove
 | Voice integration | src/integrations/cadas-audio.ts, scripts/generate-narration.mjs | Authenticated TTS call, Gemini provider check, WAV validation, checksum comparison, FFprobe duration, local asset manifest/output | Reuse; real production E2E, durable storage/retrieval and queue integration remain unverified. |
 | YouTube package | scripts/youtube-package.mjs and metadata helpers | Local metadata/thumbnail package generation | Reuse. |
 | YouTube upload | scripts/youtube-publish.mjs | OAuth refresh, channel identity check, MP4 validation, resumable upload/publication record code exists | Do not claim upload code absent. Real channel upload, processing verification, durable record, retry/recovery and HTML binding E2E remain to be evidenced. |
-| Theme generation | src/creative/ and theme library | Initial G07-M04 theme-aware brief/storyboard integration; not a full 78-chapter theme catalog | Reuse patterns; no broad catalog project before G04 pilot. |
+| Theme generation | src/creative/ and theme library | Initial G07-M04 theme-aware brief/storyboard integration; not a full subject-wide pattern library | Reuse and validate patterns; build reusable theme-selection capability for all subjects, while curating each subject's patterns through its own academic and age-fit review. |
 | AI Material/Learning Director | No dedicated subject-agnostic planner, academic refinement loop or benchmark suite verified | G04-specific fixtures exist; cross-subject capability remains unverified | Build reusable capability; validate first on G04, then expand through subject adapters. |
 | Asset storage | No production private immutable object-storage adapter/service verified | Local files and manifests are not durable production storage | P0 runtime dependency. |
 | Worker/outbox consumer | Database queue/outbox functions exist; no connected long-running publisher/consumer verified | CI validates disposable DB and worker container build/synthetic render only | P0 runtime dependency. |
@@ -390,7 +390,7 @@ The phases below define the only authorized sequence. Independent infrastructure
 
 | Phase | Name | Purpose | Gate to exit |
 |---|---|---|---|
-| 0 | Governance and source baseline | Freeze execution rules, reconcile inventory, pin source authority | Owner accepts roadmap; source inventory/count and status are reproducible |
+| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority | Owner accepts roadmap; inventory is reproducible and explicitly not treated as the product-scope ceiling |
 | 1 | G04 academic closure and source freeze | Resolve G04 holds, verify source claims, external audit, renew approval | All nine G04 dossiers have approved exact hashes and session plan |
 | 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
 | 3 | Real provider asset pipeline | Canva export ingestion and Charon audio lifecycle | Actual immutable Canva pages and real Charon WAVs are stored/retrievable |
@@ -876,7 +876,7 @@ Common acceptance criteria for every chapter task:
   9. Accepted plan and artifacts are stored so nondeterministic model output can be reproduced/audited.
   10. Prompt/model changes rerun regression benchmark before production use.
   11. Planner has kill switch and subject/grade feature flags.
-- **Verification:** G04 benchmark suite, adversarial source-injection fixtures, human review and 2D-vs-3D alternative evaluation.
+- **Verification:** subject-agnostic benchmark contract beginning with G04, adversarial source-injection fixtures, human review and modality/toolchain alternative evaluation; add representative subject adapters before declaring cross-subject readiness.
 - **Status:** NOT STARTED.
 
 ### LD-004 — AI-selected adaptive media and HTML production toolchain
@@ -886,7 +886,7 @@ Common acceptance criteria for every chapter task:
 - **Scope:** capability registry/adapters for HTML/CSS, SVG, MathJax/KaTeX, Three.js/WebGL where justified, motion, Canva, FFmpeg and other approved providers; shared source/scene contract feeds video and HTML.
 - **Out of scope:** forcing one authoring tool or building a generic 3D studio without instructional justification.
 - **Dependencies:** LD-002, LD-003, PROV-001, PROV-002, RUN-004.
-- **Deliverables:** reusable renderer components and G04 pilot output.
+- **Deliverables:** reusable renderer/capability adapters and G04 pilot output; later subject outputs must use the same contract with subject-specific extensions where justified.
 - **Acceptance criteria:**
   1. Same approved scene spec produces semantically consistent video and HTML output.
   2. Text/equations remain vector/crisp at final resolution and mobile viewport.
@@ -904,7 +904,7 @@ Common acceptance criteria for every chapter task:
 
 - **Objective:** test academic correctness, instructional effectiveness, modality/tool selection and production quality—not visual attractiveness alone.
 - **Current state:** no complete cross-subject benchmark suite verified.
-- **Scope:** G04 first benchmark corpus, then representative cases across registered subject/curriculum adapters; academic, video, HTML, accessibility and transfer rubrics.
+- **Scope:** G04 first benchmark corpus, then representative cases across registered and newly approved subject/curriculum adapters; academic, video, HTML, accessibility and transfer rubrics.
 - **Out of scope:** broad student surveillance or storing personal learning records in CADAS Video.
 - **Dependencies:** LD-003, LD-004, G04 pilot.
 - **Deliverables:** benchmark fixtures and aggregate pilot report.
