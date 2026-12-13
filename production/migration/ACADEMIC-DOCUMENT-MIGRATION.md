@@ -1,6 +1,6 @@
 # CADAS Documentation Migration Register
 
-**Updated:** 12 December 2026  
+**Updated:** 13 December 2026  
 **Canonical documentation home:** `saintmi/cadas-video-production`  
 **Policy:** all CADAS product, technical, academic, curriculum, production, and QA documentation is maintained in this repository.
 
@@ -8,7 +8,7 @@
 
 | Repository | Responsibility | Documentation policy |
 |---|---|---|
-| `cadas-video-production` | Sole documentation home | Active technical docs under `docs/`; academic/production docs under `production/` |
+| `cadas-video-production` | Sole documentation home | Active application/system documentation under `docs/`; academic/curriculum/production/QA under `production/`; Voice Studio architecture documentation is out of scope |
 | `cadas-cara-cerdas` | Application code | `docs/README.md` pointer only; machine template remains in `templates/` because code/CI consumes it |
 | `cadas-voice-studio` | Voice Studio service code | `docs/README.md` pointer only |
 
@@ -34,8 +34,8 @@ Exact source Git blob comparison against the backup commits:
   - 46 files remain in `docs/legacy-source/cadas-cara-cerdas/`.
   - 22 G04 Bab 1 files are in `production/chapters/mathematics/sd/g04-m01/archive/legacy-source/`.
   - 11 G07-M04 files are in `production/chapters/mathematics/smp/g07-m04/archive/legacy-source/`.
-- Voice Studio: **7/7** documents preserved byte-for-byte in `docs/integration/voice-studio/archive/source/`.
-- No source archive is deleted. Archived source is evidence, not active authority.
+- Voice Studio: **7/7** documents were byte-preserved during the original migration. Per owner direction, Voice Studio technical documentation is not an active deliverable and the central Voice Studio folder has now been removed from `docs/`.
+- Original source copies remain recoverable from the pre-change Git baseline commit; they are not surfaced as active CADAS documentation.
 
 The complete original path, final destination, blob SHA, and disposition for every source file are recorded in [File-Level Migration Inventory](FILE-LEVEL-MIGRATION-INVENTORY.md).
 
@@ -52,17 +52,8 @@ The complete original path, final destination, blob SHA, and disposition for eve
 - [Operations index](../../docs/operations/README.md)
 - [Assessment index](../../docs/assessment/README.md)
 
-### Voice Studio
-Seven source docs are consolidated into three active contracts:
-- [Service and Integration Contract](../../docs/integration/voice-studio/SERVICE-AND-INTEGRATION-CONTRACT.md)
-- [Gemini TTS Provider and Voice Policy](../../docs/integration/voice-studio/GEMINI-TTS-PROVIDER-AND-VOICE-POLICY.md)
-- [Credential and Data Security](../../docs/integration/voice-studio/CREDENTIAL-AND-DATA-SECURITY.md)
-
-### Curriculum
-Active mappings and calendar are in `production/curriculum/`. All 11 mapping/calendar files were compared with their archived source:
-- 7 have exact Git blob SHA equality.
-- 4 (Regular SD Grades 4–6 and 2026/2027 calendar) are content-identical apart from the central migration-note footer.
-- This verifies preservation, not academic approval.
+### Voice/audio generation
+Voice generation is a production capability only. Operator steps required to generate narration should be described briefly where used in the main Production Workflow and Video Factory QA; no separate Voice Studio technical documentation is maintained.
 
 ## 5. G04 and G07 chapter consolidation
 
@@ -121,3 +112,12 @@ Newer central documentation-only workflow runs were queued at the latest check. 
 - The session-planning document is a mandatory pre-production read. `production/README.md`, Academic Content Standard, Production Workflow, chapter dossier rules, and curriculum indexes state this gate. The online-session allocation is the baseline for the number of integrated HTML packages per chapter; exceptions require a documented academic decision.
 - Calendar-baseline page is to be retired from active navigation after its relevant assumptions have been preserved in session planning. Historical snapshots remain in the legacy archive for audit/recovery.
 - Content consolidation is a working baseline pending owner/academic approval. CI runs triggered by the final file changes were queued at the last check; no all-green CI claim is made.
+
+
+## 12. Owner-directed simplification — 13 December 2026
+
+- The single active mathematics curriculum/mapping/session-planning source is [Chapter Session Planning — Matematika CADAS Kelas 4–9](../curriculum/mathematics/regular/grade-4-9-session-planning.md). Appendix A contains the previous eight Regular and TKA grade mappings; all former grade-wise mapping files are pointer-only.
+- The same document includes calendar operating assumptions and target windows. The standalone 2026–2027 calendar file has been converted to a historical pointer; active curriculum navigation no longer lists it as a separate source.
+- Reading the full session-planning document is mandatory before Mathematics chapter design and HTML production. Online-session allocation is the baseline number of integrated HTML packages per chapter; deviations require a recorded academic decision.
+- Voice Studio documentation is removed from the active `docs/` tree. Voice generation remains available as a production capability; no architecture/API/security/deployment documentation is required as a separate CADAS documentation deliverable.
+- Latest central GitHub Actions workflows triggered by the file-level operations were queued at the last check; final CI and local-link/dependency verification remain pending. No overall PASS is claimed.
