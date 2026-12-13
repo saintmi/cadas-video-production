@@ -529,6 +529,7 @@ Not allowed:
   8. All existing academic, instructional, audio, caption, cross-modal, visual, accessibility, technical, severity and human-approval checks remain intact; no quality gate is weakened.
   9. Positive and negative fixtures cover Canva-selected and non-Canva-selected pipelines plus YouTube publication/binding failures.
   10. Canonical changes are reviewed and approved by the designated owner; the updated documents cross-reference each other without duplicating academic source material.
+  11. The workflow keeps Mathematics session planning specific to Mathematics and requires each other subject/program to use its own canonical curriculum/session map and validator; no Mathematics-specific allocation or pedagogy becomes a global default.
 - **Verification:** standards diff audit; fixture/backtest execution; repository search proving no unconditional Canva-only requirement remains in the canonical flow; owner review of exact document hashes.
 - **Evidence:** commit SHA, changed canonical document paths, fixture outputs, review/approval record and CI run.
 - **Failure behavior:** keep the current canonical standards authoritative, mark provider-neutral production and YouTube-integrated release BLOCKED, and do not bypass the conflict with manual exceptions.
@@ -1064,7 +1065,9 @@ Common acceptance criteria for every chapter task:
   11. P0/P1/P2 findings block; P3 findings require correction or documented human disposition.
   12. Refinement iterates until no blocking findings remain; after three unsuccessful automated refinement cycles on the same defect, escalate to a human reviewer rather than looping or silently lowering the standard.
   13. The audit report covers both canonical source materials and downstream generated script/video/HTML outputs for source consistency, CADAS standard compliance and student safety.
-- **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, independent evaluator model/config (separate from the content generator where available), deterministic subject validators, human academic review and change-impact tests.
+  14. HTML audit inspects actual browser-rendered output and interaction traces, and video audit inspects actual frames/audio/captions against the approved script/source; source-code or metadata inspection alone cannot PASS a rendered-content audit.
+  15. If a required rendered/browser/media inspection artifact is unavailable, the corresponding audit result is BLOCKED rather than inferred from source text.
+- **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, independent evaluator model/config (separate from the content generator where available), browser-rendered HTML inspection, actual video-frame/audio/caption inspection, deterministic subject validators, human academic review and change-impact tests.
 - **Owner role:** AI evaluation lead and subject academic leads.
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
@@ -1602,7 +1605,7 @@ The following test families must be represented in CI or a documented real-servi
 | Thematic design | Theme supports objective and learner engagement | Theme distorts facts, creates cognitive overload or promises unsupported outcomes |
 | Scene planning | Valid scene schema, objective/source trace and modality rationale | Unsupported renderer, invalid modality, missing claim, unsafe payload |
 | AI governance | Prompt/model regression passes on pinned fixtures; independent evaluator checks generated content | Prompt injection, answer leakage, unauthorized scope change or evaluator/generator contamination |
-| AI academic audit/refinement | Raw materials and thematic concepts are checked against official sources; accepted diffs rerun all affected downstream tests | Fabricated citations, missed academic error, silent source overwrite, stale PASS after source change or unresolved P0/P1/P2 finding |
+| AI academic audit/refinement | Raw materials and thematic concepts are checked against official sources; actual video/HTML outputs are inspected; accepted diffs rerun all affected downstream tests | Fabricated citations, missed academic error, silent source overwrite, stale PASS after source change or unresolved P0/P1/P2 finding |
 | Visual renderer | HTML/SVG/math/3D and declared fallback render correctly | WebGL unavailable, unreadable overlay, broken fallback, unsafe scene input |
 | Typography/math | Correct symbols, labels and equations at final size | Clipped text, malformed glyph, OCR mismatch, unreadable mobile content |
 | AI-selected visual providers | Selected provider source/render bytes, correct scene mapping and hashes | Missing/stale output, unsupported feature, wrong scene mapping, thumbnail-only evidence or provider fallback without approval |
