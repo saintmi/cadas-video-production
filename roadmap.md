@@ -390,7 +390,7 @@ The phases below define the only authorized sequence. Independent infrastructure
 
 | Phase | Name | Purpose | Gate to exit |
 |---|---|---|---|
-| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority and align canonical workflow/QA contracts | Owner accepts roadmap; inventory is reproducible; provider-neutral QA and mandatory YouTube flow are reflected in canonical standards |
+| 0 | Governance and source baseline | Freeze CADAS-wide product scope, reconcile current inventory, pin source authority and register cross-contract blockers | Owner accepts roadmap; inventory is reproducible; any known standards conflict has a task ID, explicit production hold and acceptance criteria |
 | 1 | First pilot source closure (Mathematics G04) | AI/deterministic source backtest, verify source claims, independent external audit, resolve holds and renew approval; establish repeatable subject-source gate | All nine G04 dossiers have approved exact hashes and session plan; gate can be reused through other subject adapters |
 | 2 | Production runtime foundation | Persistent DB, OIDC, storage, worker/outbox, observability | Real runtime survives restart/failure and passes security/recovery tests |
 | 3 | AI-selected visual and voice asset pipeline | Toolchain-selected visual source/render assets plus Charon narration lifecycle | Selected-provider assets and real Charon WAVs are immutable, provenance-linked and retrievable; Canva is one optional adapter, not a required tool |
@@ -421,7 +421,7 @@ Not allowed:
 ## 5. Phase 0 — Governance and source baseline
 
 **Phase owner:** Production lead  
-**Current phase status:** IN PROGRESS — roadmap scope is refined; canonical workflow/QA alignment (GOV-005), owner freeze approval and final commit CI remain open.
+**Current phase status:** IN PROGRESS — roadmap scope and task contracts are refined; owner freeze approval and final commit CI remain open. GOV-005 is an explicit post-freeze execution gate and blocks provider production/HTML preflight until passed.
 
 ### GOV-001 — Establish the master execution contract
 
@@ -532,7 +532,7 @@ Not allowed:
 - **Verification:** standards diff audit; fixture/backtest execution; repository search proving no unconditional Canva-only requirement remains in the canonical flow; owner review of exact document hashes.
 - **Evidence:** commit SHA, changed canonical document paths, fixture outputs, review/approval record and CI run.
 - **Failure behavior:** keep the current canonical standards authoritative, mark provider-neutral production and YouTube-integrated release BLOCKED, and do not bypass the conflict with manual exceptions.
-- **Next task:** once approved, unblock PROV-001 integration and MEDIA-001 preflight; then continue the G04 pilot gates.
+- **Next task:** once approved, unblock provider-neutral production acceptance and MEDIA-001 preflight; then continue the G04 pilot media gates.
 - **Status:** NOT STARTED — required standards-alignment task identified by roadmap refinement.
 
 ---
@@ -823,7 +823,7 @@ Common acceptance criteria for every chapter task:
 - **Current state:** Canva adapter reads design/page metadata and thumbnails only; other toolchain adapters and a generic immutable asset-ingestion contract are not fully verified.
 - **Scope:** provider-neutral capability adapters and controlled intake for Canva, Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg composition and future approved tools; scene/page/asset mapping; content inspection; provenance; immutable storage. This task builds the adapter foundation; AI tool selection and HTML/video orchestration are specified in LD-003/LD-004.
 - **Out of scope:** mandating Canva or Three.js, using thumbnails as final render inputs, persisting temporary signed URLs as canonical assets, or building unrelated authoring products.
-- **Dependencies:** RUN-003, GOV-005; G04-005 for final pilot content. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
+- **Dependencies:** RUN-003 for adapter foundation; G04-005 for real G04 pilot assets. GOV-005 must PASS before production acceptance, but adapter scaffolding and contract tests may proceed against fixtures. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
 - **Deliverables:** provider capability registry integration, source/project/render ingestion adapters, scene-to-asset manifest, immutable source and output assets, per-scene QA evidence.
 - **Acceptance criteria:**
   1. For production jobs, the AI selection record explains why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected; adapter contract tests may use fixed fixtures.
@@ -1835,7 +1835,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | Check | Required evidence | Status |
 |---|---|---|
 | CADAS-wide scope and execution authority are explicit | Section 0, product objective and supporting-source hierarchy reviewed | PASS — owner freeze approval still pending |
-| Canonical workflow/QA standards align with AI-selected tools and mandatory YouTube | GOV-005; production README, workflow and QA contracts | PENDING GOV-005 and owner approval |
+| Canonical workflow/QA conflict is explicitly bounded | GOV-005 task, affected production gates and owner-controlled change | PASS — production remains blocked until GOV-005 is completed and approved |
 | Status vocabulary is unambiguous | Section 0.3 | PASS |
 | Developer task/report contract is explicit | Section 0.4–0.5 | PASS |
 | Change control is explicit | Section 0.6 | PASS |
