@@ -46,12 +46,15 @@ try {
   await numeria.locator('[data-compare-choice="5380"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Tepat!/);
   await numeria.locator('[data-number="3286"]').click();
-  const visualQaDir = path.join(root, "g04-m01", "outputs", "qa");
-  fs.mkdirSync(visualQaDir, { recursive: true });
-  await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene.png"), fullPage: true });
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
   assert.match(await first.locator(".video-status").innerText(), /Gunakan scene animasi/);
+  for (const video of await page.locator(".lesson-video").all()) {
+    await video.waitFor({ state: "hidden", timeout: 5000 });
+  }
+  const visualQaDir = path.join(root, "g04-m01", "outputs", "qa");
+  fs.mkdirSync(visualQaDir, { recursive: true });
+  await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene.png"), fullPage: true });
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
   await first.locator(".hint-button").nth(0).click();
