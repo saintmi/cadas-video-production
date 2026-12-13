@@ -97,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cadas-g04-m01-animated-visual-qa-${{ github.sha }}
-          path: production/chapters/mathematics/sd/g04-m01/outputs/qa/animated-numeria-scene.png
+          path: production/chapters/mathematics/sd/g04-m01/outputs/qa/*.png
           if-no-files-found: error
           retention-days: 30
 
