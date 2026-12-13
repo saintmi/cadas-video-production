@@ -5,7 +5,7 @@
 
 Untuk setiap produksi bab Matematika Reguler kelas 4–9 atau TKA kelas 6/9, seluruh tim **wajib membaca** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../curriculum/mathematics/regular/grade-4-9-session-planning.md) sebelum menulis atau merevisi raw materials, thematic concept, video, maupun HTML. Dokumen itu merupakan satu-satunya mapping program lintas kelas dan sumber baseline jumlah siklus/sesi.
 
-Session planning harus dirujuk secara eksplisit dalam `references.md` dan `thematic-concept.md`. Catat program, kelas, kode bab/domain, alokasi siklus, jumlah sesi online/manual, target kalender, prasyarat, pengecualian, dan fokus O1. Jumlah paket HTML diturunkan dari jumlah sesi online; satu sesi online direalisasikan sebagai satu pengalaman HTML terpadu kecuali keputusan akademik yang terdokumentasi menetapkan bentuk lain. Produksi HTML tanpa pencatatan ini berstatus BLOCKED.
+Session planning harus dirujuk secara eksplisit dalam `references.md` dan `thematic-concept.md`. Catat program, kelas, kode bab/domain, alokasi siklus, jumlah sesi online/manual, target kalender, prasyarat, pengecualian, dan fokus O1. Jumlah HTML baseline sama dengan jumlah sesi online (jumlah siklus × 3); satu sesi online direalisasikan sebagai satu pengalaman HTML terpadu. Pengecualian wajib mengubah session planning secara terdokumentasi sebelum produksi. Produksi HTML tanpa pencatatan ini berstatus BLOCKED.
 
 **Version:** 1.0.0  
 **Status:** CONSOLIDATED WORKING STANDARD — pending owner review  
