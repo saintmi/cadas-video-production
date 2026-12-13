@@ -52,7 +52,12 @@ for (const code of chapterCodes) {
   const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
-  const learningText = extractSection(raw, /^## 2\./, /^## 3\./);
+  const learningSection = extractSection(raw, /^## 2\\./, /^## 3\\./);
+  // Teacher Test prompts, worked answer examples and regression keys are QA-only.
+  // Keep the student-facing conceptual material, but stop before the teacher-only block.
+  const learningText = code === "G04-M01"
+    ? learningSection.split("**Item terbuka untuk Teacher Test")[0].trim()
+    : learningSection;
   const rows = parseSessionRows(raw);
   if (!rows.length) throw new Error(`${code}: canonical session map missing; refusing to build preview`);
   const onlineRows = rows.filter((row) => row[1]?.startsWith("Online"));
