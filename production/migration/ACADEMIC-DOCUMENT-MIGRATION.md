@@ -112,3 +112,12 @@ Newer central documentation-only workflow runs were queued at the latest check. 
 - [ ] Final owner acceptance.
 
 **Migration status:** centralization, exact source preservation, source-repo retirement, first-level document consolidation, and tested G04 path relocation are complete. Academic approval, external provider policy, durable audio integration, and owner review remain explicitly open.
+
+
+## Owner-directed documentation scope update — 13 December 2026
+
+- Voice Studio technical documentation is not an active CADAS documentation deliverable. Voice generation is treated as a production capability; operator-facing steps belong in the relevant production workflow/QA only. The former central Voice Studio documentation directory has been removed from `docs/`.
+- `production/curriculum/mathematics/regular/grade-4-9-session-planning.md` is the single active Mathematics mapping/session-planning source for Regular Grades 4–9 and TKA Grades 6/9. The eight prior grade-wise mapping files now contain pointers only; their substantive mapping content was consolidated into Appendix A of the session-planning document.
+- The session-planning document is a mandatory pre-production read. `production/README.md`, Academic Content Standard, Production Workflow, chapter dossier rules, and curriculum indexes state this gate. The online-session allocation is the baseline for the number of integrated HTML packages per chapter; exceptions require a documented academic decision.
+- Calendar-baseline page is to be retired from active navigation after its relevant assumptions have been preserved in session planning. Historical snapshots remain in the legacy archive for audit/recovery.
+- Content consolidation is a working baseline pending owner/academic approval. CI runs triggered by the final file changes were queued at the last check; no all-green CI claim is made.
