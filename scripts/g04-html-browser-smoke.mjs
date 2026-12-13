@@ -48,7 +48,9 @@ try {
   await numeria.locator('[data-number="3286"]').click();
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
-  assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);\n  assert.equal(await first.locator(".preview-unlock").isVisible(), true, "missing MP4 must expose a student continuation control");\n  assert.match(await first.locator(".preview-unlock").innerText(), /Video belum tersedia/);
+  assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);
+  assert.equal(await first.locator(".preview-unlock").isVisible(), true, "missing MP4 must expose a student continuation control");
+  assert.match(await first.locator(".preview-unlock").innerText(), /Video belum tersedia/);
   for (const video of await page.locator(".lesson-video").all()) {
     await video.waitFor({ state: "hidden", timeout: 5000 });
   }
