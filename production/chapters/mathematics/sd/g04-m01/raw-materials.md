@@ -87,7 +87,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 | Nol internal/akhir | 7.003 vs 7.030; 5.600 vs 5.060 | NEEDS_TEST |
 | Digit awal sama | 4.582 vs 4.528; 6.849 vs 6.894 | NEEDS_TEST |
 | Panjang digit berbeda | 987 < 1.003; bandingkan banyak digit sebelum posisi | NEEDS_TEST |
-| Titik tengah pembulatan | 4.850 → 4.900 (ratusan); 3.850 → 3.860 (puluhan), aturan half-up positif | NEEDS_TEST |
+| Titik tengah pembulatan | 4.850 → 4.900 (ratusan); 3.855 → 3.860 (puluhan), aturan half-up positif | NEEDS_TEST |
 | Banyak bilangan | Urutkan 4–6 bilangan dengan awalan sama | NEEDS_TEST |
 | Akurasi batas | Nol internal/akhir, awalan sama, dan digit pertama berbeda | NEEDS_TEST |
 | Miskonsepsi | Membandingkan digit kanan lebih dahulu | NEEDS_TEST |
