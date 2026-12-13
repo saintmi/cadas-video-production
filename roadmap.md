@@ -5,7 +5,7 @@
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
-**Audit snapshot:** 2026-12-13  
+**Audit snapshot:** 2026-12-14  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
 **Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. CI for the final roadmap refinement commit is tracked separately in GitHub Actions.  
 **Branch policy:** main only, as currently declared by repository governance  
@@ -59,9 +59,10 @@ No parallel roadmap, private task list, chat message, or developer interpretatio
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
-18. At task completion, update this roadmap in the same change set with status, evidence, findings, and next task.
+18. At task completion, update this roadmap in the same change set with status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory and must be reconciled after every fix, revision, audit finding or decision.
 19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
-20. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
+20. Every new fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this roadmap; add a task/sub-phase/checklist item if no existing item covers it. Never leave execution progress only in chat, a commit message or a separate tracker.
+21. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
 
 ### 0.3 Status vocabulary
 
@@ -401,6 +402,549 @@ The phases below define the only authorized sequence. Independent infrastructure
 | 8 | Ongoing operations and improvement | Monitor, recover, revise, benchmark and govern change | Operational SLOs, incident/rollback and revision process are proven |
 
 ### Parallelism rules
+
+### 4.1 Master checkable execution plan — P0 through final release
+
+This is the **operational checklist** for the entire program. It is intentionally more granular than the task ledger. The task contracts in Phases 0–8 remain authoritative for scope and acceptance; this checklist makes the required execution sequence visible and checkable. Do not tick an item merely because a file or script exists. Tick it only after the stated action is completed and its evidence is linked in the relevant task record/roadmap update.
+
+**Checkbox semantics**
+- `[ ]` Not completed or evidence not yet verified.
+- `[x]` Completed and evidence recorded. A checked item must include a commit, CI/test run, artifact/report, or explicit approval reference.
+- If a checked item becomes invalidated by a source, code, provider, configuration, or requirement change, reopen it to `[ ]` and record the invalidation reason.
+- Task status remains governed by Section 0.3. A set of checked steps does not automatically make a task PASS; every task acceptance criterion and exit gate must also pass.
+- Work may run in parallel only where Section 4 allows it. The numbered order within a sub-phase is the default execution order.
+
+#### P0 — Governance, scope and verified baseline (Phase 0)
+
+**P0.1 — Establish the execution contract (GOV-001)**
+- [ ] Confirm this roadmap is the sole program-level execution source of truth.
+- [ ] Confirm CADAS-wide scope: all subjects, grades, curricula/programs and future approved domains.
+- [ ] Confirm G04 is the first controlled pilot, not the product scope limit.
+- [ ] Confirm mandatory video publication to YouTube and automatic exact-session HTML binding.
+- [ ] Confirm AI selects the visual, animation, video and HTML technology per learning objective; no provider is globally mandatory.
+- [ ] Confirm AI academic audit/refinement covers raw materials, thematic concepts and generated outputs, with human approval for canonical academic changes.
+- [ ] Confirm repository boundaries, canonical source hierarchy, owner authority and no-deployment/no-migration authorization rules.
+- [ ] Confirm every task has a stable ID, testable acceptance criteria, evidence, failure behavior and next-task dependency.
+- [ ] Record owner decision, approved baseline version, commit and approval date when explicitly granted.
+
+**P0.2 — Reconcile actual repository state (GOV-002)**
+- [ ] Read current `main` HEAD and verify working-tree/repository state through GitHub.
+- [ ] Inventory current production chapters, templates, registries and chapter dossier files.
+- [ ] Inventory all relevant source, generator, renderer, player, API, worker, database, CI and deployment code.
+- [ ] Map existing tests/backtests to the capability they actually prove.
+- [ ] Separate code-present, CI-verified, real-provider-verified, deployment-verified and owner-approved evidence.
+- [ ] Identify stale, superseded, HOLD, duplicate or orphaned artifacts without deleting approved history.
+- [ ] Reconcile every inventory claim and count in Section 2 against the repository.
+- [ ] Record baseline commit, workflow run, job results, changed paths and unresolved discrepancies.
+
+**P0.3 — Enforce continuous roadmap reporting (GOV-003)**
+- [ ] Require each work item to start from a roadmap task ID and declared dependencies.
+- [ ] Record status before work and status after work.
+- [ ] Record scope completed, changed paths and existing implementation reused.
+- [ ] Record exact test commands, test outputs, CI run and commit SHA.
+- [ ] Record real-provider/service evidence separately from mocks and CI fixtures.
+- [ ] Record artifact/report links, blockers, exceptions and invalidated descendants.
+- [ ] Update the task status, evidence, blocker and next action in `roadmap.md` in the same change set as the implementation/revision.
+- [ ] Add a dated/versioned Change log entry whenever roadmap requirements, phase/sub-phase structure, acceptance criteria, dependencies, priorities or execution order change.
+- [ ] Reconcile the execution board, detailed task ledger and checkboxes after every update.
+- [ ] Verify no completed checkbox lacks evidence and no failed/invalidated item remains checked.
+
+**P0.4 — Maintain canonical dossier inventory (GOV-004)**
+- [ ] Reconcile the chapter registry with actual chapter folders and required source files.
+- [ ] Exclude templates from production chapter counts and label legacy/incomplete dossiers accurately.
+- [ ] Confirm every chapter has stable subject, program, grade, chapter and session identity.
+- [ ] Confirm future subject/curriculum additions can be registered without changing the CADAS-wide product scope.
+- [ ] Record missing dossiers, missing source files, duplicate IDs and orphaned artifacts as explicit tasks.
+
+**P0.5 — Align canonical production contracts (GOV-005)**
+- [ ] Audit `production/README.md`, `PRODUCTION-WORKFLOW.md` and `VIDEO-FACTORY-QA.md` against this roadmap.
+- [ ] Remove any assumption that Canva is mandatory; retain Canva-specific checks conditionally when Canva is selected.
+- [ ] Specify provider-neutral source, design, render, asset and provenance contracts.
+- [ ] Specify YouTube upload authorization, upload, processing/playability verification and durable video record.
+- [ ] Specify automatic binding of the verified YouTube video to the exact chapter/session HTML manifest.
+- [ ] Specify timestamp-aligned video instructions, student checkpoints and guided application.
+- [ ] Add provider fixtures for Canva, Three.js/WebGL, SVG/CSS/HTML, motion/FFmpeg and other approved paths.
+- [ ] Add negative fixtures for missing/wrong/unplayable YouTube video, incorrect session binding and timestamp mismatch.
+- [ ] Keep Mathematics-only planning rules scoped to Mathematics; require subject-specific curriculum/session adapters elsewhere.
+- [ ] Obtain owner approval for canonical contract changes and record exact commit/evidence.
+- [ ] Pass workflow/QA contract tests before provider production acceptance and MEDIA-001 preflight.
+
+**P0 exit gate**
+- [ ] All P0 tasks are PASS or APPROVED as required by their contracts.
+- [ ] Baseline inventory and CI evidence match current `main`.
+- [ ] Known canonical conflicts have explicit task IDs and production holds.
+- [ ] No unresolved P0/P1 governance or scope ambiguity remains.
+- [ ] Owner freeze decision is recorded before the roadmap is labeled FROZEN.
+
+#### P1 — G04 academic closure and source freeze (Phase 1)
+
+**P1.1 — Confirm curriculum and session map (G04-001)**
+- [ ] Retrieve the canonical Mathematics G04 planning source and verify its current version.
+- [ ] Reconcile the total 48 sessions and 36 online HTML sessions with the canonical plan.
+- [ ] Reconcile online/manual split, session order, objectives, duration and assessment mapping.
+- [ ] Check every chapter/session ID against the G04 dossier registry and delivery map.
+- [ ] Resolve any count, scope, sequencing or objective mismatch.
+- [ ] Obtain owner/academic approval of the exact plan version and hash.
+
+**P1.2 — Verify source references and claims (G04-002)**
+- [ ] Verify official source identity, edition, publication details and accessible source location for each dossier.
+- [ ] Verify page/section-level support for each material academic claim.
+- [ ] Check definitions, facts, notation, examples, worked solutions and answer keys.
+- [ ] Check age/grade suitability, prerequisite assumptions and curriculum alignment.
+- [ ] Record unsupported, ambiguous, outdated or conflicting claims as findings.
+- [ ] Resolve each finding with source-backed correction or explicit exclusion.
+- [ ] Obtain required academic/source verification sign-off for all nine G04 chapters.
+
+**P1.3 — AI and independent academic backtest (G04-003)**
+- [ ] Run deterministic validators on all nine G04 raw-materials and thematic-concept dossiers.
+- [ ] Run AI academic audit using the approved rubric and source evidence.
+- [ ] Check correctness, completeness, progression, misconceptions, examples, practice balance and language clarity.
+- [ ] Check thematic concept appeal and whether the theme supports rather than distracts from learning.
+- [ ] Obtain independent external LLM review using a separate evaluator/prompt configuration where available.
+- [ ] Obtain qualified human academic review; AI must not approve its own changes.
+- [ ] Classify findings by severity and block on unresolved P0/P1/P2 findings.
+- [ ] Prepare evidence-backed proposed edits with before/after diffs and source citations.
+- [ ] Obtain approval before changing canonical raw-materials or thematic-concept files.
+- [ ] Apply approved changes and rerun all affected deterministic and AI backtests.
+- [ ] Record final reports, model/evaluator details, prompt/rubric versions and unresolved exceptions.
+
+**P1.4 — Rebuild chapter production blueprints (G04-004)**
+- [ ] Confirm all nine dossiers use approved current source versions.
+- [ ] Rebuild each chapter blueprint from canonical source and approved session map.
+- [ ] Verify objectives, prerequisite links, session allocation and assessment intent.
+- [ ] Verify scene/segment mapping covers every required instructional concept and technique.
+- [ ] Verify narration and student-facing language are age-appropriate and consistent.
+- [ ] Verify planned video instructions/checkpoints lead students through applying the taught method.
+- [ ] Remove stale HOLD/superseded output from active manifests without deleting history.
+- [ ] Run blueprint/schema and source-to-blueprint synchronization backtests for all nine chapters.
+- [ ] Record per-chapter blueprint hash and validation evidence.
+
+**P1.5 — Freeze source manifests (G04-005)**
+- [ ] Generate immutable source manifest for each G04 chapter.
+- [ ] Bind references, raw materials, thematic concept, approved session map and blueprint versions.
+- [ ] Compute and verify source file hashes.
+- [ ] Verify manifest completeness and absence of unapproved source edits.
+- [ ] Record source freeze approval and invalidate descendants when a source changes.
+
+**P1 per-chapter completion sweep**
+- [ ] G04-M01 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M02 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M03 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M04 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M05 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M06 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M07 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M08 source, audit, approval, blueprint and manifest complete.
+- [ ] G04-M09 source, audit, approval, blueprint and manifest complete.
+
+**P1 exit gate**
+- [ ] All nine chapters have verified sources, completed audit, approved revisions and frozen manifests.
+- [ ] G04 session allocation is approved and reconciled.
+- [ ] No unresolved academic P0/P1/P2 finding is carried into production.
+- [ ] Every downstream blueprint references the approved source hashes.
+
+#### P2 — Production runtime foundation (Phase 2)
+
+**P2.1 — Persistent database and migration readiness (RUN-001)**
+- [ ] Confirm the explicitly authorized existing target database; do not create a replacement project/database.
+- [ ] Compare repository migrations with the target schema and migration history.
+- [ ] Verify backup/snapshot and tested restore point before any migration.
+- [ ] Verify least-privilege runtime roles, grants and RLS policies.
+- [ ] Run migration/replay/rollback tests against disposable PostgreSQL.
+- [ ] Obtain explicit owner authorization before persistent production migration.
+- [ ] Apply only approved migrations and verify schema, RLS and data integrity.
+
+**P2.2 — Identity and authorization (RUN-002)**
+- [ ] Configure the approved OIDC issuer, audience, JWKS and key-rotation behavior.
+- [ ] Verify signature, issuer, audience, expiry and required claims.
+- [ ] Verify actor context is cryptographically bound and cannot be forged by request payload.
+- [ ] Verify role and project/class scope on every protected route.
+- [ ] Test unauthenticated, expired, revoked, wrong-role and cross-tenant requests.
+- [ ] Verify audit events contain actor and correlation identity without leaking secrets.
+
+**P2.3 — Private immutable storage (RUN-003)**
+- [ ] Define storage adapter contract and provider capability requirements.
+- [ ] Configure private buckets/containers and least-privilege access.
+- [ ] Implement upload/download, signed URL expiry and content-type validation.
+- [ ] Verify SHA-256 on upload and retrieval.
+- [ ] Enforce immutable versioning/no silent overwrite for approved assets.
+- [ ] Test unauthorized access, expired links, corruption and recovery.
+- [ ] Verify backup/retention and deletion/retention policy.
+
+**P2.4 — Durable jobs and workers (RUN-004)**
+- [ ] Verify transactional outbox enqueue is atomic with state change.
+- [ ] Implement publisher polling/claiming and durable queue delivery.
+- [ ] Implement worker claim, lease, heartbeat, timeout and idempotency.
+- [ ] Implement bounded retry, backoff, dead-letter and operator recovery.
+- [ ] Test worker crash, duplicate delivery, expired lease and partial failure.
+- [ ] Verify job outputs are immutable and linked to input manifest hashes.
+- [ ] Verify no job can bypass academic, QA or approval gates.
+
+**P2.5 — Deploy and observe runtime (RUN-005)**
+- [ ] Define authorized deployment target and environment separation.
+- [ ] Configure secrets outside source control and verify rotation.
+- [ ] Deploy API, worker and supporting services only after dependencies pass.
+- [ ] Verify health/readiness/liveness endpoints and structured logs.
+- [ ] Verify metrics, tracing, alerting and operational dashboards.
+- [ ] Run smoke tests against the deployed environment.
+- [ ] Exercise rollback and confirm previous approved version remains recoverable.
+
+**P2 exit gate**
+- [ ] Persistent DB, OIDC, private storage and durable worker runtime are verified in the authorized target.
+- [ ] Security, tenant isolation, recovery and observability checks pass.
+- [ ] No production credential or service is represented by a mock as real evidence.
+
+#### P3 — AI-selected visual and voice asset pipeline (Phase 3)
+
+**P3.1 — Provider-neutral visual ingestion (PROV-001)**
+- [ ] Define provider capability declaration and normalized scene/asset output contract.
+- [ ] Select provider/toolchain per scene using instructional value, correctness, accessibility, performance, cost and maintainability.
+- [ ] Record why the selected toolchain is appropriate; do not force Canva or Three.js globally.
+- [ ] Implement adapters only for approved providers required by the pilot.
+- [ ] Ingest editable source/project metadata where the provider supports it.
+- [ ] Export actual visual assets and verify MIME type, dimensions, duration and checksum.
+- [ ] Verify scene/page mapping and source provenance.
+- [ ] Test unsupported capability, provider outage and approved fallback behavior.
+- [ ] Inspect actual rendered frames/visual output; metadata or thumbnails alone are insufficient.
+
+**P3.2 — Charon voice lifecycle (PROV-002)**
+- [ ] Validate narration script against approved source and learning blueprint.
+- [ ] Generate actual Charon voice output using the approved configuration.
+- [ ] Verify WAV structure, sample rate, channels, duration and non-silence.
+- [ ] Listen to the full audio for pronunciation, pacing, clipping and completeness.
+- [ ] Store audio durably and verify retrieval checksum.
+- [ ] Record voice/model/configuration and source script hash.
+- [ ] Test retry and regeneration without overwriting approved audio.
+
+**P3.3 — Subtitle and timing (PROV-003)**
+- [ ] Generate transcript/captions from the final approved narration.
+- [ ] Align cue timings to measured audio duration.
+- [ ] Verify scene/slide and checkpoint timestamp mapping.
+- [ ] Check readability, overflow, punctuation and terminology.
+- [ ] Inspect synchronization in actual playback.
+- [ ] Rerun timing QA whenever audio or scene sequence changes.
+
+**P3.4 — Asset provenance and rights (PROV-004)**
+- [ ] Record source/provider/project/asset identity for every visual and audio asset.
+- [ ] Record creator/model/tool version, prompt/configuration and creation time where applicable.
+- [ ] Record license/usage rights and restrictions.
+- [ ] Record parent/derived relationships and content hashes.
+- [ ] Verify provenance completeness before render/release.
+- [ ] Block unlicensed, unverifiable or hash-mismatched assets.
+
+**P3 exit gate**
+- [ ] Real selected-provider visual assets and real Charon audio are durably stored and hash-verified.
+- [ ] Scene mapping, subtitles and timing pass actual-output inspection.
+- [ ] Provenance and rights are complete for every asset used in the pilot.
+
+#### P4 — Learning design compiler and AI Material/Learning Director (Phase 4)
+
+**P4.1 — Deterministic source compiler (LD-001)**
+- [ ] Define subject-neutral input/output contract for approved curriculum and chapter dossiers.
+- [ ] Preserve subject-specific curriculum rules in explicit adapters.
+- [ ] Compile canonical session plans into deterministic lesson structures.
+- [ ] Validate required fields, objective coverage, session counts and source references.
+- [ ] Verify compiler output is reproducible from the same inputs/version.
+- [ ] Backtest against G04 without hard-coding Mathematics rules into other subjects.
+
+**P4.2 — Scene schema and capability registry (LD-002)**
+- [ ] Define versioned scene schema for explanation, demonstration, practice, interaction and assessment.
+- [ ] Define modality/renderer capabilities and constraints.
+- [ ] Define accessibility, device, performance and fallback requirements.
+- [ ] Validate schema compatibility and migration rules.
+- [ ] Add fixtures for static, animated, interactive, 2D and 3D scenes.
+- [ ] Reject invalid or unsupported scene plans before production.
+
+**P4.3 — AI Material/Learning Director (LD-003)**
+- [ ] Define inputs: approved source, curriculum adapter, student level, session objective and constraints.
+- [ ] Generate structured learning sequence and explain its pedagogical rationale.
+- [ ] Ensure concept explanation, valid methods, worked examples and guided application are covered.
+- [ ] Ensure video directions and HTML interactions form one coherent learner path.
+- [ ] Validate that AI does not invent source claims or change canonical academic content.
+- [ ] Run G04 pilot plans through deterministic and independent evaluator backtests.
+- [ ] Record prompt/model/version and reproducibility evidence.
+- [ ] Obtain human approval for canonical learning-design changes where required.
+
+**P4.4 — Adaptive visual/video/HTML toolchain (LD-004)**
+- [ ] Select appropriate visual/animation/HTML implementation per scene, not by global default.
+- [ ] Compare candidate modalities against learning goal, accessibility, device support, cost and performance.
+- [ ] Generate normalized scene artifacts and HTML composition instructions.
+- [ ] Verify video and HTML use the same approved scene/source contract.
+- [ ] Test responsive layout, keyboard/touch interaction and low-capability fallback.
+- [ ] Verify provider failure does not silently substitute an unapproved output.
+
+**P4.5 — Cross-subject benchmarks (LD-005)**
+- [ ] Establish G04 pilot benchmark cases and expected outcomes.
+- [ ] Add at least one representative benchmark per additional subject adapter before claiming cross-subject readiness.
+- [ ] Test concept correctness, progression, method validity, modality choice and student engagement.
+- [ ] Test edge cases, misconceptions and accessibility constraints.
+- [ ] Compare generated output with independent evaluator and human review.
+- [ ] Record pass thresholds, failures and regression baselines.
+
+**P4.6 — AI academic source audit/refinement engine (LD-006)**
+- [ ] Ingest raw materials, thematic concepts, references and subject-specific academic standards.
+- [ ] Trace each finding to exact source claim/file/section.
+- [ ] Audit correctness, coverage, age suitability, pedagogy, theme relevance and internal consistency.
+- [ ] Produce proposed diffs; never silently overwrite canonical sources.
+- [ ] Route academic edits to authorized human approval.
+- [ ] Apply only approved revisions and retain prior versions.
+- [ ] Rerun deterministic validators, AI evaluator and affected downstream tests.
+- [ ] Verify bounded refinement cycles and escalation for unresolved disagreement.
+- [ ] Verify the generator/evaluator separation and no AI self-approval.
+
+**P4 exit gate**
+- [ ] G04 demonstrates the reusable compiler, scene contract, AI director and academic refinement loop end-to-end.
+- [ ] Cross-subject adapters remain isolated and have benchmark evidence before being declared ready.
+- [ ] Every canonical source edit has human approval and a reproducible audit trail.
+
+#### P5 — G04 video factory, mandatory YouTube publication and integrated HTML (Phase 5)
+
+**P5.1 — Pre-render readiness (MEDIA-001)**
+- [ ] Confirm P0.5 canonical workflow/QA alignment has passed.
+- [ ] Confirm P1 source manifests and blueprints are approved/frozen.
+- [ ] Confirm all scene assets, voice, transcript, captions and timing are present.
+- [ ] Verify duration, scene/page mapping, source hashes and checkpoint plan.
+- [ ] Verify video instructional content covers concepts, methods and guided application.
+- [ ] Block render on any missing, stale, unapproved or mismatched input.
+
+**P5.2 — Preview render and review (MEDIA-002)**
+- [ ] Render preview from the approved manifest using the selected toolchain.
+- [ ] Inspect every scene for visual correctness, legibility and consistency.
+- [ ] Listen to narration and verify timing/captions.
+- [ ] Check pacing, transitions, examples and student directions.
+- [ ] Record findings by scene/timecode and apply approved corrections.
+- [ ] Re-render and re-review changed scenes.
+
+**P5.3 — Final video render and byte-level QA (MEDIA-003)**
+- [ ] Render final MP4 from the approved, versioned inputs.
+- [ ] Verify container/streams, duration, resolution, frame rate and audio.
+- [ ] Inspect actual frames for black/frozen/missing/corrupt scenes.
+- [ ] Listen to full audio and verify no unexpected silence/clipping.
+- [ ] Verify final MP4 SHA-256 and manifest binding.
+- [ ] Obtain exact-hash review/authorization before upload.
+
+**P5.4 — YouTube publication and exact HTML binding (REL-003)**
+- [ ] Confirm authorized YouTube channel and OAuth permissions.
+- [ ] Upload only the exact approved MP4 hash.
+- [ ] Apply approved title, description, thumbnail and visibility policy.
+- [ ] Verify YouTube processing has completed and video is playable.
+- [ ] Verify the intended audience can access the selected visibility setting.
+- [ ] Capture durable video ID, canonical watch/embed URL, visibility, upload state and MP4 hash.
+- [ ] Bind the verified video record automatically to the exact chapter/session lesson manifest.
+- [ ] Verify HTML composer consumes the manifest record; no manual copy/paste URL path.
+- [ ] Verify embedded video is the correct chapter/session and actually plays in the target player/browser.
+- [ ] Verify timestamp-aligned instructions/checkpoints guide the student through the technique and application.
+- [ ] Test missing, wrong, unplayable, private/inaccessible, duplicate and mismatched-video failure paths.
+- [ ] Block HTML approval/release if YouTube verification or exact binding fails.
+
+**P5.5 — Integrated student HTML (MEDIA-004)**
+- [ ] Generate HTML from the same approved source/scene/session manifest as the video.
+- [ ] Embed the exact verified YouTube video automatically.
+- [ ] Verify explanation, worked examples, guided practice and independent practice.
+- [ ] Verify checkpoints pause/guide the student at the correct video timestamps.
+- [ ] Verify answer capture, hints, feedback, progress, resume and reset.
+- [ ] Verify no answer-key leakage or teacher-only content in student payload.
+- [ ] Verify responsive/mobile, keyboard, accessibility and browser compatibility.
+- [ ] Verify offline/failure fallback behavior without bypassing required video gate.
+- [ ] Run browser E2E against actual generated HTML, not only a mock/template.
+
+**P5.6 — Teacher companion and assessment separation (MEDIA-005)**
+- [ ] Generate teacher-only guidance and answer/rubric material where required.
+- [ ] Verify teacher content is not exposed in student HTML or public assets.
+- [ ] Verify teacher material matches the approved student session and assessment.
+- [ ] Verify permissions and delivery boundaries.
+
+**P5.7 — Full G04 batch QA (MEDIA-006)**
+- [ ] Verify all nine chapters have complete required media/HTML outputs.
+- [ ] Verify all 36 online session packages map to the approved 48-session plan.
+- [ ] Verify every online session has its own correct verified YouTube video binding.
+- [ ] Run academic, asset, timing, HTML, player, accessibility, security and provenance tests.
+- [ ] Run full browser E2E and regression matrix.
+- [ ] Resolve all P0/P1/P2 findings and rerun impacted checks.
+- [ ] Produce one batch evidence report and exact release-candidate manifest.
+
+**P5 exit gate**
+- [ ] Every required G04 online session has a QA-passed video, verified YouTube publication and matching integrated HTML.
+- [ ] No package is accepted on the basis of a mock, metadata-only check, thumbnail or unplayable link.
+- [ ] Full batch QA report passes and all output hashes are recorded.
+
+#### P6 — Approval, CADAS app integration and controlled release (Phase 6)
+
+**P6.1 — Reviewer workflow and exact-hash approval (REL-001)**
+- [ ] Separate academic, technical QA and production approval roles.
+- [ ] Present source, video, HTML, QA evidence and manifest hashes to reviewers.
+- [ ] Prevent self-approval and enforce reviewer permissions.
+- [ ] Invalidate approvals when any approved hash changes.
+- [ ] Record reviewer identity, decision, timestamp, scope and reason.
+
+**P6.2 — CADAS package contract and import (REL-002)**
+- [ ] Validate package schema and version compatibility with CADAS app.
+- [ ] Import only approved immutable package versions.
+- [ ] Verify teacher assignment targets the intended class/session.
+- [ ] Verify student access is authorization-scoped.
+- [ ] Verify student progress/evidence is associated with the exact package version.
+- [ ] Verify teacher review and reporting paths.
+- [ ] Test rejected draft, stale version, wrong class and unauthorized access.
+
+**P6.3 — Controlled teacher/student pilot (REL-004)**
+- [ ] Define pilot cohort, success measures, support process and rollback criteria.
+- [ ] Obtain owner authorization for pilot release.
+- [ ] Verify teacher onboarding and assignment workflow.
+- [ ] Verify student access, video playback, HTML interactions and progress capture.
+- [ ] Collect observed usability, learning and technical issues.
+- [ ] Resolve blocking findings and rerun affected tests.
+- [ ] Obtain explicit owner acceptance of pilot outcomes.
+
+**P6.4 — Release, rollback and revocation (REL-005)**
+- [ ] Build immutable release manifest from approved hashes.
+- [ ] Verify release authorization and target audience.
+- [ ] Publish version-pinned package through the authorized CADAS delivery path.
+- [ ] Verify live access and end-to-end playback/interaction.
+- [ ] Exercise rollback to previous approved package.
+- [ ] Exercise revocation of a package/video/asset and verify access is denied.
+- [ ] Record release ID, time, approver, artifacts and rollback evidence.
+
+**P6 exit gate**
+- [ ] Academic, QA and production approvals are distinct and bound to exact hashes.
+- [ ] CADAS app import, assignment, student experience and teacher review pass E2E.
+- [ ] Owner accepts the controlled pilot.
+- [ ] Release, rollback and revocation drills pass before RELEASED status.
+
+#### P7 — Cross-subject rollout and scale (Phase 7)
+
+**P7.1 — Cross-subject source readiness (EXP-001)**
+- [ ] Inventory all currently registered subject/program/grade/chapter dossiers.
+- [ ] Identify missing canonical curriculum/session maps and subject-specific standards.
+- [ ] Audit raw materials, thematic concepts and references by subject-specific rubric.
+- [ ] Run AI and independent academic review for each prioritized dossier.
+- [ ] Record source readiness and blockers per chapter; do not infer readiness from G04.
+- [ ] Add newly approved future dossiers through the same registration and audit path.
+
+**P7.2 — Controlled production priority queue (EXP-002)**
+- [ ] Define transparent priority criteria and owner-approved batch order.
+- [ ] Check dependencies and source readiness before scheduling a chapter.
+- [ ] Prevent unapproved or blocked dossiers entering production.
+- [ ] Track queue state, capacity, provider availability and cost.
+- [ ] Reprioritize only through recorded decision/change control.
+
+**P7.3 — Reusable thematic and interaction patterns (EXP-003)**
+- [ ] Identify successful patterns from accepted G04 outputs.
+- [ ] Record transferable design principles separately from subject-specific content.
+- [ ] Validate candidate patterns with the target subject's academic adapter.
+- [ ] Test engagement, clarity, accessibility and learning outcomes.
+- [ ] Reuse only patterns that pass the target subject's review.
+
+**P7.4 — Batch production controls (EXP-004)**
+- [ ] Configure bounded batch size and concurrency.
+- [ ] Enforce per-chapter source, asset, video, HTML and approval gates.
+- [ ] Verify retries are idempotent and failed items do not corrupt successful items.
+- [ ] Generate per-chapter and batch evidence summaries.
+- [ ] Release only individually approved packages; batch completion is not blanket approval.
+
+**P7 exit gate**
+- [ ] Each additional subject has its own approved curriculum/session adapter and academic rubric.
+- [ ] Each chapter independently passes source, production, video, HTML, QA and approval gates.
+- [ ] Cross-subject benchmarks and batch controls pass without weakening G04 quality gates.
+
+#### P8 — Operations, reliability, governance and maintenance (Phase 8)
+
+**P8.1 — Dependency graph and selective regeneration (OPS-001)**
+- [ ] Map source-to-blueprint-to-scene-to-asset-to-video-to-YouTube-to-HTML dependencies.
+- [ ] Implement explicit invalidation rules for every artifact type.
+- [ ] Verify source edits invalidate affected descendants and stale approvals.
+- [ ] Verify unrelated chapters/assets are not unnecessarily regenerated.
+- [ ] Test reproducible regeneration from immutable manifests.
+
+**P8.2 — Cost, quota and performance (OPS-002)**
+- [ ] Track model/provider/YouTube/render/storage costs per job, chapter and batch.
+- [ ] Enforce budget, quota, timeout and concurrency limits.
+- [ ] Measure render duration, queue latency, HTML load and playback performance.
+- [ ] Define alert thresholds and graceful stop behavior.
+- [ ] Verify provider fallback requires explicit policy and preserves provenance.
+
+**P8.3 — Security, privacy and model governance (OPS-003)**
+- [ ] Audit secrets, access control, tenant isolation and least privilege.
+- [ ] Verify student data minimization and retention boundaries.
+- [ ] Verify prompt injection/untrusted source handling and output validation.
+- [ ] Record model/provider/prompt versions and evaluator independence.
+- [ ] Verify AI cannot self-approve source changes, QA exceptions or releases.
+- [ ] Run security/privacy regression and document remediation evidence.
+
+**P8.4 — Incident, backup, rollback and recovery (OPS-004)**
+- [ ] Define incident severity, owner, escalation and communication path.
+- [ ] Verify backup schedule, retention and integrity checks.
+- [ ] Perform restore drill for database, manifests and immutable assets.
+- [ ] Perform worker/queue outage and retry recovery drill.
+- [ ] Perform YouTube visibility/deletion/revocation incident drill and HTML fallback behavior.
+- [ ] Verify rollback and package revocation under incident conditions.
+- [ ] Record recovery time, data loss window and corrective actions.
+
+**P8 exit gate**
+- [ ] Dependency invalidation, cost controls, security/privacy and recovery are tested in the authorized environment.
+- [ ] Operational runbooks and alert ownership are current.
+- [ ] No unresolved critical operational/security incident blocks production.
+
+#### PF — Final production acceptance and release (program final gate)
+
+**PF.1 — Final evidence reconciliation**
+- [ ] Reconcile all Phase P0–P8 task statuses against their task contracts.
+- [ ] Verify every checked item has evidence and every failed/invalidated item is reopened.
+- [ ] Verify all required CI workflows are green on the exact release candidate commit.
+- [ ] Verify real-provider, real-YouTube, deployed-runtime and CADAS-app evidence are present where required.
+- [ ] Verify all academic findings, QA blockers and owner decisions are closed or explicitly excluded by approved scope.
+- [ ] Verify all released package, video, HTML, source and asset hashes match the release manifest.
+
+**PF.2 — Final owner decision**
+- [ ] Present final readiness report with scope, evidence, known limitations, risks and rollback plan.
+- [ ] Obtain explicit owner approval for the exact release candidate and audience.
+- [ ] Record approval identity, date, commit, manifest hash and authorized release target.
+- [ ] Confirm no unapproved change occurred after approval.
+
+**PF.3 — Final release and post-release verification**
+- [ ] Publish the exact approved immutable release.
+- [ ] Verify student and teacher access through the real CADAS delivery path.
+- [ ] Verify every required lesson's YouTube video plays and matches its HTML session.
+- [ ] Verify HTML interactions, progress capture and teacher review in the released environment.
+- [ ] Verify monitoring, support and rollback readiness after publication.
+- [ ] Mark RELEASED only after all final checks pass; otherwise keep the release blocked.
+
+**Program final gate**
+- [ ] P0 through P8 exit gates all PASS.
+- [ ] PF.1 through PF.3 all PASS.
+- [ ] Owner approval is recorded against the exact release candidate.
+- [ ] Release manifest, CI, audit and operational evidence are retained and linked from this roadmap.
+
+### 4.2 Mandatory roadmap maintenance on every change
+
+The roadmap is a living execution record. The following update is mandatory for **every implementation fix, content correction, revision, test failure, audit finding, dependency change, provider/toolchain change, newly discovered requirement or owner decision**:
+
+1. Before work, identify the affected task ID(s) and checklist item(s). If none exists, create a proposed task/sub-phase entry before expanding scope.
+2. During work, do not mark a checkbox complete until the action and its evidence are verified.
+3. In the same change set as the implementation or canonical content revision, update the affected task's status, current state, changed paths, test evidence, findings, blocker, next action and impacted checklist items.
+4. If the change modifies phase order, scope, objective, acceptance criteria, dependencies, priority or release gates, add a change-request record and obtain the required approval before implementation.
+5. If an upstream source/artifact changes, reopen all affected downstream checkboxes and invalidate stale approvals according to Section 16.3.
+6. Update the Current execution board, Immediate next execution order and Change log whenever their facts or sequencing change.
+7. Reconcile all checkbox states against the detailed task ledger; no contradictory status is allowed.
+8. Run roadmap consistency checks and the repository CI required for the changed paths. Record exact commit and workflow run.
+9. A roadmap-only revision must still receive structural validation and CI; it must not claim implementation progress.
+10. Do not freeze or call the program complete while any required checkbox, task acceptance criterion or exit gate is open.
+
+**Required per-change record**
+- Change/finding ID:
+- Date:
+- Trigger (audit, test, implementation, owner decision, provider change):
+- Affected phase/sub-phase/task IDs:
+- Checklist items closed/reopened/added:
+- Changed paths:
+- Scope/acceptance/dependency impact:
+- Evidence and test/CI:
+- Approval (if required):
+- Commit:
+- Next authorized step:
+
+**No silent roadmap drift:** if work was performed but the roadmap was not updated, the work is not considered complete for program tracking. The next task must first reconcile the missing record.
+
+
 
 Allowed parallel work:
 - Phase 2 runtime implementation can proceed while Phase 1 source audit runs, provided no persistent production provisioning occurs without authorization.
@@ -1866,7 +2410,7 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ---
 
-## 21. Change log
+## 22. Change log
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
@@ -1875,3 +2419,5 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate | 2026-12-13 | CADAS-wide generator scope; mandatory YouTube-to-HTML instruction flow; AI-selected visual/video/HTML toolchains; AI academic source audit/refinement; cross-subject rollout; provider-neutral asset contracts; task IDs, test gates and change control | Pending owner review |
 
 **Final rule:** no developer or AI agent may substitute personal interpretation for this roadmap. If a requirement is unclear, stop, identify the exact ambiguity and request a decision. Do not invent work.
+
+| 1.0 candidate — checkable execution plan | 2026-12-14 | Added sequential P0–P8 and PF checkable plan with detailed sub-phase steps, exit gates, checkbox semantics and mandatory same-change-set roadmap maintenance for every fix/revision/audit finding/decision | Pending owner review |
