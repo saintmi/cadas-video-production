@@ -53,6 +53,16 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 
 **Item terbuka untuk Teacher Test (estimasi tanpa opsi jawaban):** "Rak buku kelas memiliki beberapa tingkat. Perkirakan banyak buku yang tersimpan. Jelaskan bagaimana kamu membuat perkiraan dan informasi apa yang akan kamu hitung atau gunakan sebagai pembanding." Tidak ada satu angka kunci universal; guru menilai apakah siswa menyebut strategi yang masuk akal (misalnya menghitung satu rak sebagai sampel, memperkirakan jumlah rak, lalu mengalikan), menyatakan asumsi, dan memeriksa kewajaran. Item ini menguji alasan estimasi, bukan ketepatan menebak jumlah sebenarnya.
 
+**Contoh kerja tambahan untuk latihan dan regresi aritmetika**
+- **Membaca 8.070:** delapan ribu tujuh puluh. Nol pada ratusan dan satuan menjaga posisi digit.
+- **Nilai digit pada 4.062:** digit 6 berada pada puluhan, sehingga nilainya 60.
+- **Membandingkan 5.308 dan 5.380:** ribuan sama (5), ratusan sama (3), puluhan 0 < 8; jadi 5.308 < 5.380.
+- **Membaca 9.005:** sembilan ribu lima. Dua nol internal tidak diucapkan, tetapi wajib ditulis.
+- **Dekomposisi 7.304:** 7.000 + 300 + 4; nol puluhan tetap menjaga posisi.
+- **Pembulatan 7.940 ke ratusan terdekat:** 7.900, karena digit puluhan 4 kurang dari 5.
+- **Membaca 7.040:** tujuh ribu empat puluh; nol ratusan dan satuan tetap dipertahankan.
+- **Membandingkan 6.307 dan 6.370:** ribuan dan ratusan sama; puluhan 0 < 7, jadi 6.307 < 6.370.
+
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
 ## 3. Strategi standar — perbandingan nilai tempat (bukan shortcut)
