@@ -1,8 +1,5 @@
 # Matematika TKA — Kurikulum
 
-Mapping TKA dipisahkan dari program Regular walaupun beberapa kompetensi atau jenjang beririsan.
+**Satu-satunya sumber mapping dan alokasi:** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../../regular/grade-4-9-session-planning.md)
 
-- [TKA SD Kelas 6](sd/grade-6-mapping.md)
-- [TKA SMP Kelas 9](smp/grade-9-mapping.md)
-
-Gunakan source pin dan blueprint TKA yang tercatat pada masing-masing mapping. Jangan mengimpor scope Regular tanpa keputusan akademik.
+Baca dokumen tersebut sebelum membuat dossier, video, atau HTML. Dokumen kanonis mencakup mapping Reguler kelas 4–9 serta TKA kelas 6/9, termasuk kompetensi, prasyarat, alokasi siklus/sesi, kalender target, mastery evidence, dan blueprint asesmen. Jumlah sesi online menjadi dasar jumlah paket HTML terpadu per bab. File mapping terpisah sudah dipensiunkan sebagai pointer; jangan memelihara mapping paralel.
