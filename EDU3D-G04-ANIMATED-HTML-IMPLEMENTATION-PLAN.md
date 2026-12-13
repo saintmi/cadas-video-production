@@ -23,19 +23,25 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 - [x] Inspect current renderer, production manifest, player, G04 HTML generator, G04-M01 dossier, and current CI baseline.
   - Evidence: current source reviewed on 2026-12-13; baseline commit `91c6943dd3c28f8e193a3bd0a9d3ad30bdad3d8c`; CI run `49054493209` succeeded.
-- [x] Read canonical session planning and shared G04 delivery maps; record exact G04-M01 session/video/HTML mapping.\n  - Evidence: G04-M01 = 1 cycle / 4 total sessions / 3 online (O1/O2/O3) + 1 manual; one chapter HTML experience contains the three online session video/activity flows. Student-safe IDs: V-G04-M01-C1-O1/O2/O3. Source: canonical session plan, G04-SESSION-ARCHITECTURE.md, G04-SESSION-STUDENT-DELIVERY-MAP.md.
-- [x] Inspect all G04-M01 academic examples, student tasks, thematic storyboard, and release gates; identify which content can be animated without altering its mathematics.\n  - Evidence: used the approved-in-draft examples 3.286, 7.003, 2.150; place-value columns; zero placeholders; and left-to-right comparison 5.308 vs 5.380. No scope expansion or answer-key content added.
+- [x] Read canonical session planning and shared G04 delivery maps; record exact G04-M01 session/video/HTML mapping.
+  - Evidence: G04-M01 = 1 cycle / 4 total sessions / 3 online (O1/O2/O3) + 1 manual; one chapter HTML experience contains the three online session video/activity flows. Student-safe IDs: V-G04-M01-C1-O1/O2/O3. Source: canonical session plan, G04-SESSION-ARCHITECTURE.md, G04-SESSION-STUDENT-DELIVERY-MAP.md.
+- [x] Inspect all G04-M01 academic examples, student tasks, thematic storyboard, and release gates; identify which content can be animated without altering its mathematics.
+  - Evidence: used the approved-in-draft examples 3.286, 7.003, 2.150; place-value columns; zero placeholders; and left-to-right comparison 5.308 vs 5.380. No scope expansion or answer-key content added.
 - [ ] Define an animation scene contract that can be rendered in both HTML and MP4 from the same scene/timeline data. (Not started; current pilot is HTML-only and must not be represented as dual-output.)
-- [x] Record the initial visual direction for “Operasi Arsip Rahasia: Buka Kode Kota Numeria” (Nara guide, Codebreaker learner role, scanner, place-value racks, comparison gate, number decomposition machine).\n  - Evidence: implemented Nara guide, animated Numeria console, four place-value racks, example selector, decomposition display, and comparison gate in `scripts/g04-m01-animated-experience.mjs`.
+- [x] Record the initial visual direction for “Operasi Arsip Rahasia: Buka Kode Kota Numeria” (Nara guide, Codebreaker learner role, scanner, place-value racks, comparison gate, number decomposition machine).
+  - Evidence: implemented Nara guide, animated Numeria console, four place-value racks, example selector, decomposition display, and comparison gate in `scripts/g04-m01-animated-experience.mjs`.
 
 ## Phase 1 — Animated HTML pilot
 
-- [x] Implement a self-contained, responsive animated scene runtime for G04-M01 using browser-native CSS/JS (no remote runtime dependency).\n  - Evidence: `scripts/g04-m01-animated-experience.mjs`; CSS motion, responsive rack layout, interactive example selection, comparison gate, and reduced-motion fallback.
+- [x] Implement a self-contained, responsive animated scene runtime for G04-M01 using browser-native CSS/JS (no remote runtime dependency).
+  - Evidence: `scripts/g04-m01-animated-experience.mjs`; CSS motion, responsive rack layout, interactive example selection, comparison gate, and reduced-motion fallback.
 - [ ] Implement at least these concept-aligned scenes: (1) Numeria mission hook, (2) four place-value racks, (3) zero as a position holder, (4) compare numbers by the first differing place, (5) compose/decompose numbers.
 - [ ] Add reduced-motion support, keyboard-accessible controls, readable labels, and non-animation/static fallback.
-- [x] Integrate animation into the generated G04-M01 student HTML without leaking teacher answers or keys.\n  - Evidence: `scripts/build-g04-student-html.mjs` includes the experience only for G04-M01; other chapters are unchanged.
+- [x] Integrate animation into the generated G04-M01 student HTML without leaking teacher answers or keys.
+  - Evidence: `scripts/build-g04-student-html.mjs` includes the experience only for G04-M01; other chapters are unchanged.
 - [ ] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset.
-- [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.\n  - Evidence: `scripts/backtest-g04-html-preview.mjs`.
+- [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.
+  - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [ ] Run generator, G04 HTML backtest, and Chromium browser smoke; fix all failures. (CI run pending after commit `9903a50`.)
 - [ ] Capture a visual QA artifact (screenshots or equivalent) and review at desktop and mobile widths.
 
@@ -83,4 +89,7 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - Confirmed current FFmpeg worker builds each scene from a still image plus audio; it does not currently create animated scene motion.
 - Confirmed the G04 generator already produces integrated HTML for 9 chapter dossiers and 36 online video slots, with student response flows and local persistence checks.
 - Confirmed G04-M01 is not academically release-approved: chapter metadata has academic review pending, external audit not run, and production hold.
-- Canonical session planning and both shared maps read; G04-M01 allocation recorded above.\n- Implemented the first HTML-only animated Numeria scene and added deterministic and Chromium assertions. These tests are authored but not yet verified by CI.\n- Important limitation: this is animated 2D/CSS/JS, not 3D and not yet MP4 animation. The existing worker still renders still images plus audio.\n- Next action: verify CI/browser behavior, inspect generated HTML artifact, then iterate visual polish and shared HTML/MP4 scene contract.
+- Canonical session planning and both shared maps read; G04-M01 allocation recorded above.
+- Implemented the first HTML-only animated Numeria scene and added deterministic and Chromium assertions. These tests are authored but not yet verified by CI.
+- Important limitation: this is animated 2D/CSS/JS, not 3D and not yet MP4 animation. The existing worker still renders still images plus audio.
+- Next action: verify CI/browser behavior, inspect generated HTML artifact, then iterate visual polish and shared HTML/MP4 scene contract.
