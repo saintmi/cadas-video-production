@@ -4,17 +4,17 @@
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
-**Latest fully verified G04-focused CI commit:** `9d2d99b1282df3ded0a4d07a0d151fccdbbaaf28`  
+**Latest fully verified G04-focused CI commit:** `9e19454198a75db5a6925680792d063c1647f479`  
 **Verification note:** CI 5/5 PASS pada baseline `cac0f4d` (run [48933408484](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484)); run tersebut juga membangun dan menyimpan sembilan HTML draft G04. Commit dokumentasi setelah baseline ini tetap harus diverifikasi dengan run CI-nya sendiri.  
 **Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
 **Branch policy:** main only; one branch.
 
 ## Current G04 pilot status — 2026-12-14
 
-**Latest fully completed CI:** [#1075 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49164264640), commit `9d2d99b1282df3ded0a4d07a0d151fccdbbaaf28`. Newer Gemini/preflight/security commits are still subject to their own CI runs.
+**Latest fully completed CI:** [#1087 PASS — 5/5 jobs, 86 tests](https://github.com/saintmi/cadas-video-production/actions/runs/49164573125), commit `9e19454198a75db5a6925680792d063c1647f479`. The exact run verified G04 preflight, Gemini client/CLI and prompt files, YouTube processing gate, API, database, renderer and Chromium player.
 
 **Verified by CI #1075:**
-- G04 structural preflight passed for 9 chapter dossiers and exactly 48 sessions: 36 online and 12 manual.
+- G04 structural preflight passed for 9 chapter dossiers and exactly 48 sessions: 36 online and 12 manual. The preflight emits source hashes and explicitly reports human approvals, zero real YouTube records and public teacher-key exposure as release gates.
 - All nine chapter metadata/session maps, raw-materials/thematic-concept session alignment, delivery maps, student-safe map boundary and source input hashes were checked.
 - YouTube processing helper, publication publisher, HTML publication-record gate and regression tests are included in the verified commit.
 - All five CI jobs passed: verify, API container, disposable database migration, Chromium player and renderer container.
@@ -32,8 +32,8 @@
 |---|---|---|---|
 | G04-01 | P0 | Curriculum/session approval | Structural baseline is 9 chapters, 12 cycles, 48 sessions (36 online + 12 manual). Owner/qualified academic approval of the exact session plan is still pending. |
 | G04-02 | P0 | Official source and claim traceability | G04-M01 has a partial direct page-level crosswalk to the official Grade IV book and 2025 Fase B guide. M02–M09 still need claim-level source dispositions and qualified review. |
-| G04-03 | P0 | AI audit and academic review | Gemini JSON client, G04 source-audit prompt v1 and CLI runner are implemented. Live run has not happened; independent external LLM and qualified human review remain outstanding. |
-| G04-04 | P0 | Gemini credential/model | One owner-authorized server-side Gemini key and approved model/API configuration must be made available. No key values have been read, copied or changed. Do not copy the Voice Studio key pool or rotate keys to evade quotas. |
+| G04-03 | P0 | AI audit and academic review | Gemini JSON client, G04 source-audit prompt v1 and CLI runner are implemented and covered by mock contract tests. Live run has not happened; independent external LLM and qualified human review remain outstanding. |
+| G04-04 | P0 | Gemini credential/model | One owner-authorized server-side Gemini key and approved model/API configuration must be made available. Voice Studio currently has 35 numbered keys: 3 are Sensitive and 32 still carry readable-secret warnings; Video Production has no project-scoped environment variables. No key values have been decrypted, copied or changed. Do not copy the Voice Studio key pool or rotate keys to evade quotas. |
 | G04-05 | P0 | Teacher answer-key exposure | Teacher/QA answer keys remain in this public repository. Student release is blocked until the repository is made private or teacher keys are moved to an access-controlled private store. No visibility change was made. |
 | G04-06 | P0 | Charon narration | Existing Voice Studio integration script requires authenticated CADAS Audio access and verifies real Gemini WAV output. Live generation/retrieval for G04 has not yet been demonstrated. |
 | G04-07 | P0 | Final video/render pipeline | M01 has an animated HTML experience and the repository has FFmpeg worker foundations; a real approved G04 instructional MP4 with source/scene/audio QA is not yet evidenced. |
