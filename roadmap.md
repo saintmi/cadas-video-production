@@ -216,9 +216,9 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, met
 | Default branch | main |
 | Audited commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
 | Roadmap before refinement | 530 lines; blob b0b37c7f801f2331dac9f3f4caf62ddf9555f71f |
-| Latest checked CI | Run 1027, ID 49116809767 |
+| Latest checked CI | Run 1033, ID 49129267208 |
 | Latest checked CI result | 5/5 jobs PASS |
-| Latest checked CI commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
+| Latest checked CI commit | 6309d64b89dbd28ba008765a98d817da7f8bec72 |
 | Workflow | .github/workflows/ci.yml |
 | Branch policy recorded in roadmap | main only |
 
@@ -535,7 +535,7 @@ Not allowed:
 - **Verification:** page-level review by owner/qualified reviewer; cross-check dossier references.
 - **Status:** BLOCKED pending source-owner verification.
 
-### G04-003 — Complete external academic audit for all nine chapters
+### G04-003 — AI backtest and independent academic audit for all nine chapters
 
 - **Objective:** run AI/deterministic source backtests and obtain independent review of G04 academic accuracy and scope.
 - **Current state:** internal deterministic audit PASS; the expanded AI backtest/refinement run and independent external audit have not been evidenced.
@@ -884,21 +884,21 @@ Common acceptance criteria for every chapter task:
 
 - **Objective:** render approved scene/interaction specifications into instructional video and integrated HTML using the toolchain AI selects for the learning need.
 - **Current state:** FFmpeg worker and G04-M01 animation exist; subject-agnostic adaptive production engine not verified.
-- **Scope:** capability registry/adapters for HTML/CSS, SVG, MathJax/KaTeX, Three.js/WebGL where justified, motion, Canva, FFmpeg and other approved providers; shared source/scene contract feeds video and HTML.
+- **Scope:** capability registry/adapters for HTML/CSS, SVG, MathJax/KaTeX, Three.js/WebGL where justified, motion, Canva, FFmpeg and other approved providers; shared source/scene contract feeds video and HTML. AI may choose different tools for video animation and the interactive HTML runtime; for example, Canva may supply visual assets/video scenes while Three.js powers an interactive HTML model, or another justified combination.
 - **Out of scope:** forcing one authoring tool or building a generic 3D studio without instructional justification.
 - **Dependencies:** LD-002, LD-003, PROV-001, PROV-002, RUN-004.
-- **Deliverables:** reusable renderer/capability adapters and G04 pilot output; later subject outputs must use the same contract with subject-specific extensions where justified.
+- **Deliverables:** reusable renderer/capability adapters and G04 pilot output; later subject outputs use the same contract with subject-specific extensions where justified.
 - **Acceptance criteria:**
   1. AI explicitly selects the appropriate video-animation and HTML-rendering approach per subject, learning objective, scene and target device; Canva, Three.js/WebGL, SVG, CSS/HTML, FFmpeg or other approved capabilities may be used or combined, and no single tool is mandatory.
-  3. Same approved scene spec produces semantically consistent video and HTML output.
-  2. Text/equations remain vector/crisp at final resolution and mobile viewport.
-  3. Math rendering preserves canonical expression and passes symbol fixtures.
-  4. 3D labels are accessible 2D overlays.
-  5. Unsupported features fail or use declared fallback; no silent approximation.
-  6. WebGL absence, low-memory and low-performance devices use approved 2D/static fallback.
-  7. Reduced-motion, keyboard and screen-reader behavior are supported where interaction exists.
-  8. Device budgets cover startup, memory, frame rate, scene complexity and asset size.
-  9. Renderer version and all inputs are recorded in output manifest.
+  2. Same approved scene specification produces semantically consistent video and HTML output.
+  3. Text/equations remain vector/crisp at final resolution and mobile viewport.
+  4. Math rendering preserves canonical expression and passes symbol fixtures.
+  5. 3D labels are accessible 2D overlays.
+  6. Unsupported features fail or use declared fallback; no silent approximation.
+  7. WebGL absence, low-memory and low-performance devices use approved 2D/static fallback.
+  8. Reduced-motion, keyboard and screen-reader behavior are supported where interaction exists.
+  9. Device budgets cover startup, memory, frame rate, scene complexity and asset size.
+  10. Renderer/toolchain version, selection rationale and all inputs are recorded in output manifest.
 - **Verification:** desktop/mobile browser tests, WebGL-off tests, visual regression, AI tool-selection benchmark and output hash checks.
 - **Status:** PARTIALLY IMPLEMENTED for isolated FFmpeg and G04-M01; general engine NOT STARTED.
 
@@ -922,9 +922,9 @@ Common acceptance criteria for every chapter task:
 
 ### LD-006 — AI academic source audit and refinement engine
 
-- **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject and generate traceable, reviewable refinement proposals before production.
+- **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
 - **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
-- **Scope:** source ingestion/version pinning; subject/curriculum adapters; claim/evidence extraction; AI audit rubric; deterministic validators; structured findings; proposed source diffs; reviewer workflow; impact/dependency invalidation; regression backtests.
+- **Scope:** source ingestion/version pinning; subject/curriculum adapters; claim/evidence extraction; AI audit rubric; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
 - **Deliverables:** reusable audit schemas and runners; subject-specific rubric adapters; raw-material and thematic-concept audit reports; proposed patches; regression suite; audit history tied to source hashes.
@@ -939,7 +939,10 @@ Common acceptance criteria for every chapter task:
   8. Source changes invalidate affected video, HTML, assessment and QA artifacts through a tested dependency graph.
   9. Regression backtests rerun on changed and dependent outputs; prior PASS is invalidated when relevant inputs change.
   10. AI cannot mark its own findings resolved or approve final academic/release status.
-- **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, deterministic subject validators, human academic review and change-impact tests.
+  11. P0/P1/P2 findings block; P3 findings require correction or documented human disposition.
+  12. Refinement iterates until no blocking findings remain; after three unsuccessful automated refinement cycles on the same defect, escalate to a human reviewer rather than looping or silently lowering the standard.
+  13. The audit report covers both canonical source materials and their downstream generated script/video/HTML outputs for source consistency and student safety.
+- **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, independent evaluator model/config (separate from the content generator where available), deterministic subject validators, human academic review and change-impact tests.
 - **Status:** NOT STARTED.
 
 
@@ -1317,19 +1320,19 @@ These gates apply to every chapter and every session. A task may PASS its own im
 | Gate ID | Gate | Minimum evidence | Failure disposition |
 |---|---|---|---|
 | Q0 | Source integrity | Pinned official source, mapping, scope, prerequisites, approved dossier hash | BLOCKED |
-| Q1 | Academic correctness | Claim/source map, verified examples, methods, keys, rubrics, deterministic checks | FAILED/BLOCKED |
+| Q1 | Academic correctness and AI backtest | AI audit report plus claim/source map, verified examples, methods, keys, rubrics, deterministic checks and disposition of findings | FAILED/BLOCKED |
 | Q2 | Instructional design | Objective alignment, age fit, sequence, cognitive load, practice/transfer, misconception feedback | FAILED |
 | Q3 | Scene/design | Scene plan schema, modality rationale, source links, visual fallback | FAILED |
 | Q4 | Provider assets | Real assets from the AI-selected visual toolchain and real Charon audio where required; hashes and durable retrieval | BLOCKED |
 | Q5 | Timing/caption | Measured audio duration, valid scene/subtitle/checkpoint alignment | FAILED |
 | Q6 | Preview | Preview artifact and reviewer decision tied to manifest hash | BLOCKED |
 | Q7 | Rendered media | Full decode, stream/duration, black/frozen/silence/clipping checks, visual inspection | FAILED |
-| Q8 | HTML/player | Student-safe package, playback, checkpoints, feedback, save/resume/reset, mobile/accessibility | FAILED |
+| Q8 | HTML/player | Exact verified YouTube embed, timestamp-aligned instructions/checkpoints, student-safe playback, feedback, save/resume/reset, mobile/accessibility | FAILED |
 | Q9 | Security/privacy | Role isolation, no secret/key leakage, safe media/scene handling, scoped storage | FAILED |
 | Q10 | Academic approval | Qualified human approval tied to exact source/manifest hash | BLOCKED |
 | Q11 | Production approval | Production reviewer approval tied to exact final artifacts/hash | BLOCKED |
 | Q12 | App integration | Versioned import, teacher assignment, student access, progress/submission, teacher review | BLOCKED |
-| Q13 | Release | Immutable release record, all gates, rollback/revoke path, owner acceptance | BLOCKED |
+| Q13 | Release | Immutable release record, mandatory verified YouTube publication/HTML binding, all gates, rollback/revoke path, owner acceptance | BLOCKED |
 
 Severity policy:
 - P0: academic error, wrong answer/key, misleading representation, leaked answer, unsafe access, wrong source; always blocks.
@@ -1493,7 +1496,8 @@ A single chapter's PASS does not make all G04 PASS. All nine chapters and 36 onl
 Automation is production-ready only when:
 - dedicated persistent DB, OIDC, private storage and durable workers are operational;
 - provider integrations use real services and retain immutable assets;
-- AI Learning Director passes modality and source-trace benchmarks;
+- AI Material/Learning Director and AI academic audit/refinement engine pass cross-subject source-trace, correctness, refinement and modality-selection benchmarks;
+- every released lesson has a verified YouTube instructional video automatically embedded in its matching HTML;
 - renderer and HTML package use the same approved scene/source contract;
 - all QA and approval gates are enforced by the system;
 - worker retries/recovery/idempotency and cost controls are exercised;
@@ -1522,7 +1526,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 6309d64; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 0b19b2e; CI #1033 5/5 PASS | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
@@ -1616,6 +1620,6 @@ Until the owner completes the final row, this document is a refinement candidate
 |---|---|---|---|
 | 0.1 | 2026-12-13 | Initial audit-derived roadmap | Historical |
 | 0.2 | 2026-12-13 | Added AI Learning Director, hybrid 2D/3D visual system, asset provenance, model governance and runtime safeguards | Historical |
-| 1.0 candidate | 2026-12-13 | Reworked as task-level master execution roadmap; corrected implementation baseline; added task IDs, acceptance criteria, evidence rules, G04 per-chapter ledger, provider/runtime/AI/media/release/operations gates, freeze and change control | Pending owner review |
+| 1.0 candidate | 2026-12-13 | CADAS-wide generator scope; mandatory YouTube-to-HTML instruction flow; AI-selected visual/video/HTML toolchains; AI academic source audit/refinement; cross-subject rollout; provider-neutral asset contracts; task IDs, test gates and change control | Pending owner review |
 
 **Final rule:** no developer or AI agent may substitute personal interpretation for this roadmap. If a requirement is unclear, stop, identify the exact ambiguity and request a decision. Do not invent work.
