@@ -426,7 +426,7 @@ Not allowed:
 
 ### GOV-001 — Establish the master execution contract
 
-- **Objective:** make this roadmap the only execution-control document.
+- **Objective:** make this roadmap the program-level master execution contract for the CADAS Automatic Material Generator across subjects and scoped supporting-repository integrations.
 - **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
 - **Scope:** status vocabulary, task specification, change control, reporting format, authority boundaries, freeze policy.
 - **Out of scope:** rewriting academic standards or technical contracts.
@@ -1048,7 +1048,7 @@ Common acceptance criteria for every chapter task:
   10. HTML works on supported desktop and mobile browsers and has a fallback when WebGL/media is unavailable.
   11. Package references and hashes validate.
 - **Verification:** build all 36 packages; static payload audit; Chromium browser E2E; responsive/mobile and accessibility checks.
-- **Status:** IMPLEMENTED for G04 draft generator; NOT STARTED for complete final 36-session release.
+- **Status:** IMPLEMENTED for G04 draft generator; NOT STARTED for complete final 36-session release with verified YouTube publication and automatic HTML binding.
 
 ### MEDIA-005 — Teacher companion and assessment separation
 
@@ -1358,14 +1358,15 @@ The following test families must be represented in CI or a documented real-servi
 | G04 M09 integration | Eight integrated questions satisfy cross-domain/choice checks | Missing prior-domain relation or invalid choice structure |
 | Thematic design | Theme supports objective and learner engagement | Theme distorts facts, creates cognitive overload or promises unsupported outcomes |
 | Scene planning | Valid scene schema, objective/source trace and modality rationale | Unsupported renderer, invalid modality, missing claim, unsafe payload |
-| AI governance | Prompt/model regression passes on pinned fixtures | Prompt injection, answer leakage, unauthorized scope change |
+| AI governance | Prompt/model regression passes on pinned fixtures; independent evaluator checks generated content | Prompt injection, answer leakage, unauthorized scope change or evaluator/generator contamination |
+| AI academic audit/refinement | Raw materials and thematic concepts are checked against official sources; accepted diffs rerun all affected downstream tests | Fabricated citations, missed academic error, silent source overwrite, stale PASS after source change or unresolved P0/P1/P2 finding |
 | Visual renderer | HTML/SVG/math/3D and declared fallback render correctly | WebGL unavailable, unreadable overlay, broken fallback, unsafe scene input |
 | Typography/math | Correct symbols, labels and equations at final size | Clipped text, malformed glyph, OCR mismatch, unreadable mobile content |
 | AI-selected visual providers | Selected provider source/render bytes, correct scene mapping and hashes | Missing/stale output, unsupported feature, wrong scene mapping, thumbnail-only evidence or provider fallback without approval |
 | Audio | Real Charon WAV, correct duration, playback and hash | Mock provider, invalid WAV, missing speech, clipping, checksum mismatch |
 | Subtitle/timing | Cue and scene alignment to measured audio | Overflow, drift, orphan cue, answer leakage |
 | FFmpeg | Full valid MP4 with expected streams | Truncated/corrupt file, missing stream, black/frozen frame, unexpected silence |
-| HTML/player | Pause, response, feedback, resume, progress and reset | Cross-learner reset, wrong origin, missing asset, answer key leakage |
+| HTML/player | Exact verified YouTube embed, timestamp-aligned student instructions/checkpoints, pause, response, feedback, resume, progress and reset | Wrong/missing video, timestamp mismatch, cross-learner reset, wrong origin, missing asset or answer-key leakage |
 | API/auth | Role-scoped routes and valid OIDC identity | IDOR, wrong issuer/audience, revoked role, unsigned/forged DB context |
 | Database/RLS | Migrations, replay, signed actor context and tenant isolation | Bypass RLS, wrong role, migration conflict |
 | Queue/worker | Idempotent enqueue, lease, heartbeat, retry and recovery | Crash, duplicate job, lease expiry, dead-letter loss |
@@ -1527,12 +1528,12 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 79d92a2; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit be0dc88; CI #1033 5/5 PASS | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
 | G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
-| G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, external LLM audit and human review after source verification |
+| G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, independent external LLM audit and human review after source verification |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
 | RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
@@ -1550,7 +1551,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | LD-004 AI-selected media/HTML toolchain | PARTIALLY IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend AI-selected toolchain against scene contract |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence | Establish G04 baseline, then add subject-adapter benchmarks |
 | LD-006 AI academic source audit/refinement | NOT STARTED | G04 internal audit exists; reusable cross-subject engine not verified | Build evidence-backed raw-materials/thematic-concept audit and refinement loop |
-| MEDIA-001–006 G04 pilot media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, mandatory YouTube publication and integrated HTML binding |
+| MEDIA-001–006 G04 pilot media/HTML | DRAFT/NOT STARTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, REL-003 YouTube publication and verified HTML binding |
 | REL-001 Reviewer workflow | IMPLEMENTED API foundation / NOT STARTED UI | Approval routes exist | Build evidence/reviewer UI |
 | REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
 | REL-003 Mandatory YouTube video publication | IMPLEMENTED code / BLOCKED live E2E | OAuth/resumable script exists; no verified full publish-to-HTML E2E | Complete real upload, processing verification, automatic HTML binding and checkpoint/playback E2E |
@@ -1587,7 +1588,7 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 
 | Check | Required evidence | Status |
 |---|---|---|
-| Execution authority and boundaries are explicit | Section 0 and supporting-source hierarchy reviewed | PENDING OWNER REVIEW |
+| CADAS-wide scope and execution authority are explicit | Section 0, product objective and supporting-source hierarchy reviewed | PASS — owner freeze approval still pending |
 | Status vocabulary is unambiguous | Section 0.3 | PASS |
 | Developer task/report contract is explicit | Section 0.4–0.5 | PASS |
 | Change control is explicit | Section 0.6 | PASS |
@@ -1598,9 +1599,9 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | All phases have task IDs and exit gates | Sections 5–13 | PASS |
 | Dependencies and parallelism are explicit | Section 4 | PASS |
 | Acceptance criteria are testable | Sections 5–17 | PASS |
-| Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PENDING CONSISTENCY AUDIT |
+| Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PASS — reviewed in refinement audit |
 | Release definition is explicit | Sections 11 and 17 | PASS |
-| Current task board matches task definitions and latest CI/commit | Section 18 | PENDING REFRESH AFTER FINAL REFINEMENT |
+| Current task board matches task definitions and latest CI/commit | Section 18 | PENDING FINAL COMMIT/CI REFRESH |
 | Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
 
 A freeze decision must record:
