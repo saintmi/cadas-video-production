@@ -12,11 +12,13 @@ const narrationPath = path.resolve(scriptArgument);
 const wavPath = path.resolve(wavArgument);
 const manifestPath = path.resolve(manifestArgument ?? wavPath.replace(/\.wav$/i, ".asset.json"));
 const narration = (await readFile(narrationPath, "utf8")).trim();
+const credentialSlot = process.env.CADAS_TTS_CREDENTIAL_SLOT == null ? undefined : Number(process.env.CADAS_TTS_CREDENTIAL_SLOT);
+if (credentialSlot !== undefined && (!Number.isInteger(credentialSlot) || credentialSlot < 1 || credentialSlot > 152)) throw new Error("CADAS_TTS_CREDENTIAL_SLOT must be an integer from 1 to 152.");
 if (narration.length < 80) throw new Error("Narration is too short; provide the reviewed full lesson script.");
 const response = await fetch(new URL("/api/tts", baseUrl), {
   method: "POST",
   headers: { "content-type": "application/json", "x-cadas-automation-token": token },
-  body: JSON.stringify({ text: narration, voice: process.env.CADAS_TTS_VOICE ?? "Charon", model: process.env.CADAS_TTS_MODEL ?? "gemini-3.8-flash-lite-tts" })
+  body: JSON.stringify({ text: narration, voice: process.env.CADAS_TTS_VOICE ?? "Charon", model: process.env.CADAS_TTS_MODEL ?? "gemini-3.8-flash-lite-tts", ...(credentialSlot === undefined ? {} : { credentialSlot }) })
 });
 if (!response.ok) {
   const message = await response.text();
@@ -41,7 +43,7 @@ if (!audio || !(durationSeconds > 0)) throw new Error("Generated WAV failed audi
 await rename(tempPath, wavPath);
 const manifest = {
   status: "generated_verified", assetId: response.headers.get("x-cadas-asset-id"),
-  provider, model: response.headers.get("x-tts-model"), voice: response.headers.get("x-tts-voice"),
+  provider, model: response.headers.get("x-tts-model"), voice: response.headers.get("x-tts-voice"), credentialSlot: credentialSlot ?? null,
   segments: Number(response.headers.get("x-tts-segments")), durationSeconds, bytes: wav.length,
   sha256, narrationSha256: createHash("sha256").update(narration).digest("hex"),
   sourceScript: narrationPath, generatedAt: new Date().toISOString()
