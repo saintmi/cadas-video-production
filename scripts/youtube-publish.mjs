@@ -1,3 +1,4 @@
+import { waitForYouTubeProcessing } from "./lib/youtube-processing.mjs";
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -50,9 +51,22 @@ const uploadResponse = await fetch(uploadUrl, { method: "PUT", headers: { "conte
 const uploadBody = await uploadResponse.json().catch(() => ({}));
 if (!uploadResponse.ok || !uploadBody.id) throw new Error("YouTube video upload did not complete: HTTP " + uploadResponse.status);
 const videoId = uploadBody.id;
-const verified = await api("https://www.googleapis.com/youtube/v3/videos?part=id,snippet,status,contentDetails&id=" + encodeURIComponent(videoId));
-const publishedVideo = verified.items?.[0];
-if (!publishedVideo || publishedVideo.id !== videoId || publishedVideo.snippet?.channelId !== channelInfo.id) throw new Error("Uploaded video could not be verified against the authorized channel.");
+const processingTimeoutSeconds = Number(process.env.YOUTUBE_PROCESSING_TIMEOUT_SECONDS ?? 900);
+const processingPollSeconds = Number(process.env.YOUTUBE_PROCESSING_POLL_SECONDS ?? 15);
+if (!Number.isInteger(processingTimeoutSeconds) || processingTimeoutSeconds < 30 || processingTimeoutSeconds > 3600) throw new Error("YOUTUBE_PROCESSING_TIMEOUT_SECONDS must be an integer from 30 to 3600.");
+if (!Number.isInteger(processingPollSeconds) || processingPollSeconds < 5 || processingPollSeconds > 60) throw new Error("YOUTUBE_PROCESSING_POLL_SECONDS must be an integer from 5 to 60.");
+const processing = await waitForYouTubeProcessing({
+  videoId,
+  expectedChannelId: channelInfo.id,
+  expectedDurationSeconds: Number(probe.format.duration),
+  timeoutMs: processingTimeoutSeconds * 1000,
+  pollIntervalMs: processingPollSeconds * 1000,
+  getVideo: async (id) => {
+    const verified = await api("https://www.googleapis.com/youtube/v3/videos?part=id,snippet,status,contentDetails,processingDetails&id=" + encodeURIComponent(id));
+    return verified.items?.[0] ?? null;
+  }
+});
+const publishedVideo = processing.video;
 const thumbnailPath = path.join(path.dirname(metadataPath), "youtube-thumbnail.png");
 try {
   const thumbnail = await readFile(thumbnailPath);
@@ -79,6 +93,8 @@ const record = {
   watchUrl: "https://www.youtube.com/watch?v=" + videoId,
   embedUrl: "https://www.youtube-nocookie.com/embed/" + videoId,
   playlistId, sourceVideoSha256: hash, sourceVideoBytes: video.length,
+  processingStatus: processing.processingStatus, uploadStatus: processing.uploadStatus,
+  durationSeconds: processing.durationSeconds,
   thumbnailStatus: "uploaded", verifiedAt: new Date().toISOString()
 };
 await mkdir(path.dirname(outputPath), { recursive: true });
