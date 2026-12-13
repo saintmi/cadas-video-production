@@ -1275,7 +1275,7 @@ Not allowed:
 ### GOV-008 — Approve AI API gateway and prompt registry architecture
 
 - **Objective:** define one secure, versioned AI service architecture with separate task prompts and schemas.
-- **Current state:** current repository has API/control-plane and worker foundations, but no verified central Gemini gateway/prompt registry.
+- **Current state:** a server-side Gemini REST client, one versioned G04 source-audit prompt and a CLI report runner now exist under scripts/prompts. This is a pilot-only CLI path, not yet the durable central API/worker gateway or full task registry.
 - **Scope:** model/task routing, server-only credentials, prompt versioning, structured output, schema validation, job manifests, observability, budget/retry policy and deterministic compilation.
 - **Out of scope:** direct browser calls, arbitrary generated code execution, unversioned prompts hidden in environment variables or duplicated prompt libraries.
 - **Dependencies:** GOV-006, GOV-007, RUN-002, RUN-004.
@@ -1286,7 +1286,7 @@ Not allowed:
 - **Failure behavior:** no production AI task may be implemented as ad-hoc direct model calls.
 - **Owner role:** AI systems lead, API lead and security lead.
 - **Next task:** LD-007–LD-009.
-- **Status:** NOT STARTED.
+- **Status:** IN PROGRESS — pilot CLI only; central gateway and owner approval pending.
 
 ### GOV-009 — Approve CADAS-wide official source registry policy
 
@@ -1374,7 +1374,7 @@ Not allowed:
 ### G04-003 — AI backtest and independent academic audit for all nine chapters
 
 - **Objective:** run AI/deterministic source backtests and obtain independent review of G04 academic accuracy and scope.
-- **Current state:** internal deterministic audit PASS; the expanded AI backtest/refinement run and independent external audit have not been evidenced.
+- **Current state:** deterministic fixtures and G04 Gemini audit tooling exist. No live Gemini audit has been run because GEMINI_API_KEY is not yet configured for this repository/runtime; official source-page contents are not included in the dossier input, so the audit runner is designed to HOLD rather than infer source verification. Independent external LLM and qualified human reviews remain pending.
 - **Scope:** run AI-assisted and deterministic backtests over M01–M09 raw materials, thematic concepts, item stems/options/keys/rubrics, worked examples, methods/Cara Cepat, misconceptions, session coverage and source citations; then run independent external LLM audit and qualified human review. AI findings are proposals, not approval.
 - **Out of scope:** changing content without recording findings; treating LLM feedback as final approval.
 - **Dependencies:** G04-001, G04-002.
@@ -1863,7 +1863,7 @@ Common acceptance criteria for every chapter task:
 ### LD-007 — Gemini AI gateway and task router
 
 - **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
-- **Current state:** the API/control plane and durable worker foundations exist; a central Gemini gateway is not verified.
+- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` is a pilot CLI consumer. Central durable API/worker routing, approved credential configuration and live Preview smoke test remain pending.
 - **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
 - **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
 - **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
@@ -1874,12 +1874,12 @@ Common acceptance criteria for every chapter task:
 - **Failure behavior:** block AI job creation on missing/invalid credentials or unapproved model/API surface; do not fall back to an unapproved provider.
 - **Owner role:** API/AI platform lead and security lead.
 - **Next task:** LD-008 prompt registry and LD-009 evaluation harness.
-- **Status:** NOT STARTED.
+- **Status:** IN PROGRESS — G04 pilot CLI prototype; not production gateway.
 
 ### LD-008 — Versioned prompt registry and task contracts
 
 - **Objective:** make all production prompts inspectable, testable and versioned in Git.
-- **Current state:** no canonical AI prompt registry is verified.
+- **Current state:** one versioned G04 source-audit prompt is stored at `prompts/ai/g04-source-audit-v1.md`; the full task registry and prompt-version test suite are not yet implemented.
 - **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
 - **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
 - **Dependencies:** GOV-008, LD-001, LD-002.
@@ -1890,7 +1890,7 @@ Common acceptance criteria for every chapter task:
 - **Failure behavior:** reject a run if its prompt/schema version is missing, changed or not approved for the target environment.
 - **Owner role:** AI systems lead and academic prompt owners.
 - **Next task:** LD-009 benchmark harness and LD-011/LD-012 task agents.
-- **Status:** NOT STARTED.
+- **Status:** IN PROGRESS — first G04 audit prompt only.
 
 ### LD-009 — Task-specific model and prompt evaluation harness
 
@@ -2678,13 +2678,14 @@ This board is the immediate operational summary. The detailed task contracts abo
 
 | GOV-006 Gemini model policy | NOT STARTED | Research record recommends `gemini-3.8-flash` for general AI and separate `gemini-3.8-flash-lite-tts` for Voice Studio; owner approval and evaluator endpoint test pending | Approve model matrix, effort levels and evaluator direction |
 | GOV-007 Vercel credential bridge | NOT STARTED | Voice Studio has 35 numbered key variables; Video Production has no project-scoped envs; 32 keys have readable-secret warnings; no values were decrypted | Select one authorized key, remediate storage and configure sensitive Video secret |
-| GOV-008 AI gateway/prompt architecture | NOT STARTED | Research ADR defines server/worker gateway and versioned prompt registry; implementation not verified | Approve architecture then implement LD-007/LD-008 |
+| GOV-008 AI gateway/prompt architecture | IN PROGRESS | Secure Gemini REST client + G04 audit CLI/prompt implemented; no central worker gateway or live credential smoke test | Finish central gateway only if required for automated G04 runtime; run with one owner-authorized key |
 | GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified | Approve source policy and build subject adapters |
 | GOV-010 Renderer decision rubric | NOT STARTED | 2D-default weighted proposal documented; owner approval and benchmark pending | Approve rubric and implement LD-012 |
-| LD-007–LD-013 AI platform | NOT STARTED | No central Gemini gateway, prompt registry, task-specific benchmark orchestration or content/renderer agents verified | Implement after GOV-006–010 approval |
-| G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
-| G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
-| G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, independent external LLM audit and human review after source verification |
+| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | Gemini REST client and one G04 source-audit prompt/runner exist; no live Gemini run, lesson-design agent or task benchmark harness yet | Configure authorized key, execute M01 audit, then implement only the lesson-design task needed for first automated session |
+| G04-000 Pilot preflight | PASS — CI #1074 | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; human/media/security release gates remain open | Rerun after every source change |
+| G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline; owner/academic approval still absent | Owner/academic approval |
+| G04-002 Source verification | IN PROGRESS — M01 partial | M01 official textbook/CP page anchors documented; M02–M09 claim-level evidence and qualified review remain open | Complete claim-level source disposition for all nine dossiers |
+| G04-003 AI backtest + external academic audit | IN PROGRESS — tooling only | G04 Gemini source-audit runner exists; no API key configured and no live audit report; independent external review not run | Configure authorized key, run M01 audit with official evidence, disposition findings, then continue M02–M09 |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
 | RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
@@ -2799,3 +2800,4 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — G04-first execution reprioritization | 2026-12-14 | Added a G04 pilot fast track and replaced the broad governance-first immediate queue with the minimum ordered path to real automated G04 generation, YouTube verification and exact HTML binding; explicitly deferred cross-subject platform expansion until the G04 automation-ready gate | Pending owner review |
 | 1.0 candidate — G04 preflight implementation | 2026-12-14 | Added `g04:preflight` to reconcile all nine chapter metadata/session maps, 48-session allocation, teacher/student delivery-map separation and exact source hashes; CI now retains the machine-readable preflight evidence. Owner approval and page-level academic verification remain separate and pending | CI verification pending |
 | 1.0 candidate — G04 source and YouTube verification hardening | 2026-12-14 | Added direct page-level source evidence for G04-M01; hardened YouTube publication to wait for completed processing, verify channel and duration, record immutable MP4 hash, and reject unprocessed publication records during HTML composition; added regression tests | CI verification pending; live YouTube/student playback E2E pending |
+| 1.0 candidate — G04 Gemini audit tooling | 2026-12-14 | Added a server-side Gemini JSON client, G04 source-audit prompt v1 and CLI report runner with source/prompt hashes, usage metadata and fail-closed HOLD when official page content is not supplied; no key was configured and no live AI audit was run | CI verification pending; credential and live audit pending |
