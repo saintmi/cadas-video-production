@@ -42,6 +42,14 @@ for (let index = 1; index <= 9; index += 1) {
   for (const feature of features) if (!html.includes(feature)) failures.push(code + ": integrated player missing " + feature);
   if (!html.includes("Aset video final belum tersedia")) failures.push(code + ": missing honest video-asset status");
   if (!html.includes("Kunci jawaban guru tidak dibaca atau dipublikasikan")) failures.push(code + ": missing teacher-key separation notice");
+  if (code === "G04-M01") {
+    for (const feature of ['data-numeria-scene="G04-M01"', "Aktifkan Scanner Nilai Tempat!", "RIBUAN", "RATUSAN", "PULUHAN", "SATUAN", "7.003", "5.308 < 5.380", "prefers-reduced-motion"]) {
+      if (!html.includes(feature)) failures.push(code + ": animated learning scene missing " + feature);
+    }
+    if (!html.includes('id="numeria-compare-button"') || !html.includes('data-number="7003"')) failures.push(code + ": interactive place-value/compare controls missing");
+  } else if (html.includes('data-numeria-scene="G04-M01"')) {
+    failures.push(code + ": M01-specific animation leaked into another chapter");
+  }
   if (html.includes("Teacher Clinic")) failures.push(code + ": manual teacher clinic leaked into student HTML");
 
   for (const line of online) {
