@@ -38,6 +38,6 @@ try {
   process.stdout.write("G04 verified YouTube-to-HTML integration PASS (3 session links)\n");
 } finally {
   rmSync(publicationDir, { recursive: true, force: true });
-  const rebuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
-  if (rebuild.status !== 0) throw new Error("Could not restore non-published HTML preview: " + (rebuild.stderr || rebuild.stdout));
 }
+const rebuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+if (rebuild.status !== 0) throw new Error("Could not restore non-published HTML preview: " + (rebuild.stderr || rebuild.stdout));
