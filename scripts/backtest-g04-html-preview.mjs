@@ -46,7 +46,7 @@ for (let index = 1; index <= 9; index += 1) {
     for (const feature of ['data-numeria-scene="G04-M01"', "Aktifkan Scanner Nilai Tempat!", "RIBUAN", "RATUSAN", "PULUHAN", "SATUAN", "7.003", "5.308 < 5.380", "prefers-reduced-motion"]) {
       if (!html.includes(feature)) failures.push(code + ": animated learning scene missing " + feature);
     }
-    if (!html.includes('id="numeria-compare-button"') || !html.includes('data-number="7003"')) failures.push(code + ": interactive place-value/compare controls missing");
+    if (!html.includes('data-compare-choice="5380"') || !html.includes('data-number="7003"')) failures.push(code + ": interactive place-value/compare controls missing");
   } else if (html.includes('data-numeria-scene="G04-M01"')) {
     failures.push(code + ": M01-specific animation leaked into another chapter");
   }
