@@ -143,3 +143,5 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 **Important boundary:** the code path is now present, but no actual G04 video/audio has been uploaded or published. CI can validate the offline pipeline; only a real authorized YouTube upload and playback check can prove release.
 
+- [x] Add a CADAS Voice Studio narration client that downloads actual WAV bytes, rejects mock/test-tone provider output, verifies RIFF/WAVE structure, checks returned SHA-256 against actual bytes, probes audio stream/duration, and writes an asset manifest. Command: `npm run voice:generate -- <narration.txt> <output.wav> [asset-manifest.json]`.
+- [ ] Voice generation remains blocked until the Voice Studio's Gemini policy gate is legitimately approved and the server is configured for Gemini (not mock), with valid server-side automation token and provider credentials.
