@@ -7,7 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest roadmap refinement commit:** 701e3a139afce55c6b5b4eb1cb2bf45ad092f026  
+**Latest roadmap refinement commit:** 213bfd70b52e18dfd620562289bc4b1cb5a7ed95  
 **Latest checked CI:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
@@ -537,8 +537,8 @@ Not allowed:
 
 ### G04-003 — Complete external academic audit for all nine chapters
 
-- **Objective:** obtain independent review of G04 academic accuracy and scope.
-- **Current state:** internal audit PASS; external audit has not run.
+- **Objective:** run AI/deterministic source backtests and obtain independent review of G04 academic accuracy and scope.
+- **Current state:** internal deterministic audit PASS; the expanded AI backtest/refinement run and independent external audit have not been evidenced.
 - **Scope:** run AI-assisted and deterministic backtests over M01–M09 raw materials, thematic concepts, item stems/options/keys/rubrics, worked examples, methods/Cara Cepat, misconceptions, session coverage and source citations; then run independent external LLM audit and qualified human review. AI findings are proposals, not approval.
 - **Out of scope:** changing content without recording findings; treating LLM feedback as final approval.
 - **Dependencies:** G04-001, G04-002.
@@ -731,26 +731,26 @@ Common acceptance criteria for every chapter task:
 **Phase owner:** Integrations lead  
 **Current phase status:** PARTIALLY IMPLEMENTED; real immutable asset lifecycle is not PASS.
 
-### PROV-001 — Canva export and ingestion
+### PROV-001 — AI-selected visual authoring/rendering provider ingestion
 
-- **Objective:** convert Canva page designs into immutable, inspectable production assets.
-- **Current state:** adapter reads design/page metadata and thumbnails only; its declared evidence level is metadata_and_thumbnails.
-- **Scope:** supported export API or controlled manual export upload; PDF/page image ingestion; page mapping; content inspection; asset provenance.
-- **Out of scope:** using thumbnails as render inputs; persisting temporary signed thumbnail URLs as canonical assets; creating a new image-generation project.
-- **Dependencies:** RUN-003; G04-005 for final pilot content.
-- **Deliverables:** export ingestion adapter/controlled intake, page manifest, immutable page assets, per-page QA evidence.
+- **Objective:** acquire, validate and retain the exact source project, scene/code bundle, exports and rendered assets produced by the AI-selected visual toolchain.
+- **Current state:** Canva adapter reads design/page metadata and thumbnails only; other toolchain adapters and a generic immutable asset-ingestion contract are not fully verified.
+- **Scope:** provider-neutral capability adapters and controlled intake for Canva, Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg composition and future approved tools; scene/page/asset mapping; content inspection; provenance; immutable storage.
+- **Out of scope:** mandating Canva or Three.js, using thumbnails as final render inputs, persisting temporary signed URLs as canonical assets, or building unrelated authoring products.
+- **Dependencies:** LD-002, LD-003, LD-004, RUN-003; G04-005 for final pilot content.
+- **Deliverables:** provider capability registry integration, source/project/render ingestion adapters, scene-to-asset manifest, immutable source and output assets, per-scene QA evidence.
 - **Acceptance criteria:**
-  1. Actual export bytes are acquired for every expected page.
-  2. Page count and page order match the approved design revision.
-  3. Page dimensions/aspect ratio match the expected output profile.
-  4. Each page maps to one or more explicit scene IDs; unmapped/duplicate pages fail.
-  5. Export checksum, source design ID/revision, page ID, page number and export time are stored.
-  6. OCR/text extraction is run only as a QA aid and tied to page/asset hash.
-  7. Formula/diagram correctness is separately checked; OCR is not accepted as mathematical proof.
-  8. Missing, changed, expired or mismatched export fails closed.
-  9. Retrieval from durable storage reproduces the exact bytes.
-- **Verification:** real Canva export E2E plus negative tests for missing page, changed export, wrong dimensions and temporary URL.
-- **Status:** IMPLEMENTED for metadata only; BLOCKED for final export ingestion.
+  1. AI records why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected where relevant.
+  2. Exact editable/source project or declarative scene/code bundle and final render/export bytes are acquired where the provider supports them; otherwise a documented reproducibility package is retained.
+  3. Every acquired source/output maps to stable chapter/session/scene IDs; unmapped, duplicate or stale assets fail.
+  4. Dimensions, aspect ratio, frame rate, render profile and other technical properties match the approved output profile.
+  5. Provider, project/design/revision/job IDs, model/tool version, prompt/scene revision, export time and hashes are stored.
+  6. OCR/text extraction is only a QA aid; formula/diagram correctness is checked independently.
+  7. Missing, changed, expired or mismatched provider output fails closed.
+  8. Retrieval from durable storage reproduces exact bytes and provenance.
+  9. A provider outage or unsupported feature triggers an approved alternative/fallback decision; it never silently changes the instructional design.
+- **Verification:** provider-adapter contract tests, real selected-provider E2E for G04, asset mapping/hash/retrieval checks and negative tests for stale/missing/mismatched outputs.
+- **Status:** PARTIALLY IMPLEMENTED for Canva metadata only; generic source/render ingestion and real-provider E2E NOT STARTED.
 
 ### PROV-002 — Charon narration generation and durable asset lifecycle
 
@@ -947,7 +947,7 @@ Common acceptance criteria for every chapter task:
 ## 10. Phase 5 — G04 media factory and integrated HTML
 
 **Phase owner:** Production lead  
-**Current phase status:** DRAFT HTML and synthetic renderer evidence exist; real media-to-HTML production is not PASS.
+**Current phase status:** DRAFT HTML and synthetic renderer evidence exist; real selected-toolchain video-to-YouTube-to-HTML production is not PASS.
 
 ### MEDIA-001 — Pre-render validation
 
@@ -1526,7 +1526,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
 | G04-002 Source verification | BLOCKED | Operations handoff lists owner source checks | Verify official sources page-by-page |
-| G04-003 External academic audit | NOT STARTED | Internal audit PASS; external review not run | Run independent audit after source verification |
+| G04-003 AI backtest + external academic audit | NOT STARTED | Existing deterministic audit PASS; expanded AI refinement and independent external review not run | Run source backtest, external LLM audit and human review after source verification |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
 | RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
