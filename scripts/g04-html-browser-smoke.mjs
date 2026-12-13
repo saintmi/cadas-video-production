@@ -55,6 +55,11 @@ try {
   const visualQaDir = path.join(root, "g04-m01", "outputs", "qa");
   fs.mkdirSync(visualQaDir, { recursive: true });
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene.png"), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileMetrics = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
+  assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.width + 1, "M01 HTML must not overflow horizontally on a mobile viewport");
+  assert.equal(await numeria.locator(".numeria-rack").count(), 4, "all four place-value racks must remain visible on mobile");
+  await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene-mobile.png"), fullPage: true });
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
   await first.locator(".hint-button").nth(0).click();
