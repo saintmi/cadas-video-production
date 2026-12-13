@@ -93,6 +93,13 @@ jobs:
         run: npm run player:browser-smoke
       - name: Exercise integrated G04 student HTML in Chromium
         run: node scripts/g04-html-browser-smoke.mjs
+      - name: Retain G04-M01 animated scene visual QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-g04-m01-animated-visual-qa-${{ github.sha }}
+          path: production/chapters/mathematics/sd/g04-m01/outputs/qa/animated-numeria-scene.png
+          if-no-files-found: error
+          retention-days: 30
 
   api-container-smoke:
     runs-on: ubuntu-latest
