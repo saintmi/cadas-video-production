@@ -1353,7 +1353,7 @@ Not allowed:
 ### G04-002 — Verify official source references and page-level claims
 
 - **Objective:** ensure each G04 claim and curriculum mapping is accurately sourced.
-- **Current state:** source records/page ranges exist; operations handoff explicitly requires owner verification.
+- **Current state:** source records/page ranges exist. G04-M01 now has a direct page-level official-book/CP crosswalk and a documented CADAS-authored estimation example; M02–M09 still require the same claim-level disposition and qualified review. The preflight hashes all nine dossiers but does not certify their academic claims.
 - **Scope:** verify official Grade 4 student book, 2025 Mathematics Fase A–F guide, and pinned CADAS mapping. Check exact cited pages/sections and claims for M01–M09.
 - **Out of scope:** OCR as an independent project; fabricated citations; assuming a repository URL proves a claim.
 - **Dependencies:** G04-001.
@@ -2055,7 +2055,7 @@ Common acceptance criteria for every chapter task:
 ### REL-003 — YouTube upload and HTML binding
 
 - **Objective:** upload the approved MP4 to the designated CADAS channel and create a verified publication record automatically keyed to the exact lesson/session manifest for HTML composition.
-- **Current state:** offline package and OAuth/resumable upload code exist in repository; live channel E2E and production workflow are unverified.
+- **Current state:** OAuth/resumable upload code now waits for YouTube processingStatus=succeeded and uploadStatus=processed, verifies the processed duration against the local MP4 and the expected channel, and writes the publication record only after those checks. HTML composition rejects records without processing proof, duration and source MP4 SHA-256. Live channel E2E and representative student-context playback remain unverified.
 - **Dependencies:** MEDIA-003, RUN-003; channel-owner authorization and exact MP4-hash approval for upload. This is pre-HTML video distribution; final whole-package approval remains REL-001 after MEDIA-006.
 - **Deliverables:** verified publication record, video ID/URL, processing status and machine-readable lesson/session binding input consumed by the HTML composer.
 - **Acceptance criteria:**
@@ -2064,9 +2064,9 @@ Common acceptance criteria for every chapter task:
   3. Exact approved MP4 checksum is verified before upload.
   4. Audience setting and privacy status are explicit; unlisted is the default unless owner approves another visibility; public requires separate explicit approval. Private visibility is permitted only if every intended student viewer is granted access and playback is E2E verified.
   5. Resumable upload state survives interruption and retry.
-  6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
+  6. Processing is polled until processingStatus=succeeded and uploadStatus=processed; returned duration must match the local MP4 within the configured tolerance. Playback is then tested from a representative intended student context rather than only the uploader account.
   7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
-  8. The verified publication record is automatically bound to the exact lesson/session manifest using stable chapter/session IDs and source/video hashes; MEDIA-004 must consume that record and embed the video in the generated HTML. Manual copy-paste is not an accepted production path, and guessed URLs are rejected.
+  8. The verified publication record includes processing/upload status, processed duration, source MP4 SHA-256 and exact chapter/session IDs. MEDIA-004 rejects records without these fields and automatically embeds only the matching verified video in the generated HTML. Manual copy-paste is not an accepted production path, and guessed URLs are rejected.
   9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
   10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
   11. Approved source MP4 remains in private immutable storage.
@@ -2077,7 +2077,7 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** OAuth/channel record, MP4 hash, video ID/watch/embed URL, visibility, processing/playback proof, retry record and lesson/session binding record.
 - **Failure behavior:** Keep the lesson and dependent HTML/release BLOCKED; no guessed URL, manual link or private-hosted substitute.
 - **Next task:** MEDIA-004 integrated HTML composition using the verified publication record.
-- **Status:** IMPLEMENTED.
+- **Status:** IN PROGRESS — code gate implemented; real upload and student-context playback E2E pending.
 
 ### MEDIA-004 — Integrated student HTML
 
@@ -2705,7 +2705,8 @@ This board is the immediate operational summary. The detailed task contracts abo
 | MEDIA-001–006 G04 pilot media/HTML | IMPLEMENTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, REL-003 YouTube publication and verified HTML binding |
 | REL-001 Reviewer workflow | IMPLEMENTED | Approval routes exist | Build evidence/reviewer UI |
 | REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
-| REL-003 Mandatory YouTube video publication | IMPLEMENTED | OAuth/resumable script exists; no verified full publish-to-HTML E2E | Complete real upload, processing verification, automatic HTML binding and checkpoint/playback E2E |
+| G04-000 Pilot preflight | IMPLEMENTED — CI pending | Added consolidated 9-chapter/48-session/source-hash preflight and retained CI evidence | Confirm latest CI PASS and keep report current after every source change |
+| REL-003 Mandatory YouTube video publication | IN PROGRESS | Publisher now polls processing and verifies channel, duration and source hash; HTML rejects incomplete publication records | Complete real upload, processing verification, automatic HTML binding and representative student-context playback E2E |
 | REL-004 Teacher/student pilot | NOT STARTED | No verified G04 release pilot | Run after app import |
 | REL-005 Release/rollback | NOT STARTED | API foundation only | Implement and drill |
 | EXP-001–004 Cross-subject rollout | NOT STARTED | G04 pilot gate not passed; architecture scope remains CADAS-wide | Audit dossiers in controlled priority order; do not bulk-release unapproved materials |
@@ -2797,3 +2798,4 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — AI platform research | 2026-12-14 | Added Gemini model matrix, Vercel credential bridge findings, AI gateway/prompt architecture, task-specific refinement/backtest suites, official source registry policy and 2D/3D renderer decision rubric; added GOV-006–010 and LD-007–013 checkable tasks | Pending owner review |
 | 1.0 candidate — G04-first execution reprioritization | 2026-12-14 | Added a G04 pilot fast track and replaced the broad governance-first immediate queue with the minimum ordered path to real automated G04 generation, YouTube verification and exact HTML binding; explicitly deferred cross-subject platform expansion until the G04 automation-ready gate | Pending owner review |
 | 1.0 candidate — G04 preflight implementation | 2026-12-14 | Added `g04:preflight` to reconcile all nine chapter metadata/session maps, 48-session allocation, teacher/student delivery-map separation and exact source hashes; CI now retains the machine-readable preflight evidence. Owner approval and page-level academic verification remain separate and pending | CI verification pending |
+| 1.0 candidate — G04 source and YouTube verification hardening | 2026-12-14 | Added direct page-level source evidence for G04-M01; hardened YouTube publication to wait for completed processing, verify channel and duration, record immutable MP4 hash, and reject unprocessed publication records during HTML composition; added regression tests | CI verification pending; live YouTube/student playback E2E pending |
