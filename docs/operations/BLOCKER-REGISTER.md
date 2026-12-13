@@ -1,59 +1,69 @@
 # CADAS Video — Blocker Register and Release Audit
 
-**Last reviewed:** 2026-12-12  
+**Last reviewed:** 2026-12-14  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
-**Latest CI-verified baseline commit:** `cac0f4d4a5b8d239c825e2d55a151cec93a60a6d`  
+**Latest fully verified G04-focused CI commit:** `9d2d99b1282df3ded0a4d07a0d151fccdbbaaf28`  
 **Verification note:** CI 5/5 PASS pada baseline `cac0f4d` (run [48933408484](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484)); run tersebut juga membangun dan menyimpan sembilan HTML draft G04. Commit dokumentasi setelah baseline ini tetap harus diverifikasi dengan run CI-nya sendiri.  
 **Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
 **Branch policy:** main only; one branch.
 
-## Verified release foundation
+## Current G04 pilot status — 2026-12-14
 
-CI #206 completed all five jobs successfully:
+**Latest fully completed CI:** [#1075 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49164264640), commit `9d2d99b1282df3ded0a4d07a0d151fccdbbaaf28`. Newer Gemini/preflight/security commits are still subject to their own CI runs.
 
-1. `verify`: npm install, blocking high/critical audit, TypeScript typecheck, unit/contract tests, lint, production build, renderer build, student player build, and API build.
-2. `api-container-smoke`: standalone control-plane API container builds.
-3. `database-migration-smoke`: migrations 0001–0007 apply and replay on disposable PostgreSQL; signed RLS, queue lifecycle, API CRUD, idempotency, user provisioning, project-admin grant/revoke and cross-project isolation pass.
-4. `renderer-container-smoke`: isolated non-root FFmpeg worker renders a synthetic video, audits the actual MP4, and rejects symlink path escapes.
-5. `player-browser-smoke`: Chromium verifies checkpoint pause, answer capture, local progress, parent messaging, and active-student reset.
+**Verified by CI #1075:**
+- G04 structural preflight passed for 9 chapter dossiers and exactly 48 sessions: 36 online and 12 manual.
+- All nine chapter metadata/session maps, raw-materials/thematic-concept session alignment, delivery maps, student-safe map boundary and source input hashes were checked.
+- YouTube processing helper, publication publisher, HTML publication-record gate and regression tests are included in the verified commit.
+- All five CI jobs passed: verify, API container, disposable database migration, Chromium player and renderer container.
 
-The repository still has exactly one branch: main. CI #231 completed all five jobs successfully on the thematic-generator commit. Its verify job passed typecheck, lint, production build, 69 automated tests, thumbnail/package generation and artifact upload; API container, disposable database migration, FFmpeg renderer and Chromium player smoke jobs also passed. The new generated thematic package artifact is retained for 14 days.
+**Not yet proven by CI or live services:**
+- No real Gemini audit has run; no authorized Gemini secret is configured for this execution path.
+- No real Charon narration or final instructional MP4 has been generated and accepted.
+- No real YouTube publication record exists for G04 (0/36 verified online sessions at the last preflight).
+- No representative student-account/device playback test has been completed.
+- Academic and owner approvals remain pending/invalidated; CI PASS is not academic approval.
 
-## Current blocker register
+## Current blocker register — G04 first
 
 | ID | Priority | Area | Current evidence and remaining work |
 |---|---|---|---|
-| B-01 | P0 | Persistent control plane | OIDC/JWKS API, signed database identity context, project/video/manifest/validation/render/approval/release routes, user provisioning and membership APIs are implemented. A dedicated persistent database and real OIDC provider are not provisioned or connected. |
-| B-02 | P0 | Canva page export | Canva design page metadata and thumbnails can be read. Immutable page export/download, ingestion, OCR and asset registration are not complete. |
-| B-03 | P0 | CADAS Audio | WAV/media inspection exists. Live Charon generation, authenticated retrieval, retry and real asset registration have not been verified. |
-| B-04 | P0 | Academic evidence | Manifest rules and artifact-bound approval APIs exist. Real lesson claims still need source evidence, reviewer decisions and evidence persisted against the final manifest. |
-| B-05 | P0 | Visual/OCR audit | Actual MP4 probe/decode, black-frame and audio metrics exist. OCR, math/layout inspection and scene-by-scene comparison against the Canva source remain. |
-| B-06 | P0 | Durable worker runtime | SQL claim/heartbeat/retry/finish functions and transactional outbox enqueue are tested. A long-running outbox publisher and FFmpeg queue consumer are not yet connected to the API. |
-| B-07 | P0 | Object storage | Private immutable S3-compatible storage, upload intents, checksum verification, retention and signed downloads are not implemented or provisioned. |
-| B-08 | P0 | Two G07-M04 pilot videos | No real Canva exports, Charon narration, final MP4s, production approvals or release packages have been verified. Synthetic CI media is not a pilot deliverable. |
-| B-09 | P1 | Approval UI | Artifact-bound approval routes and database reviewer-separation triggers exist. A reviewer-facing UI and live authenticated workflow remain. |
-| B-10 | P1 | HTML Player release integration | Standalone player package and Chromium checkpoint tests pass. The release API/storage pipeline does not yet publish the generated package or connect student progress to the LMS backend. |
-| B-11 | P1 | Batch/reliability operations | Dead-letter operations UI, worker fleet metrics, alerting, fault injection and batch controls remain. |
-| B-13 | P1 | YouTube publishing assets | Local offline pack generator CI verified: official CADAS logo bundled, four themes, 1280×720 PNG, title/description/tags/hashtags/category/playlist suggestion/validated chapter timecodes, public-text sanitization, 500-character weighted tag budget, upload decision checklist, JSON/TXT/CSV reports and thumbnail SHA-256. CI #204 retains a downloadable example package for 14 days. Actual example PNG was visually inspected. Human review for each real lesson remains; YouTube OAuth upload/scheduling/playlist creation not implemented. |
-| B-12 | P0 | Production provisioning | No dedicated CADAS Video database, OIDC secrets, private storage, production worker or production deployment has been provisioned. |
+| G04-01 | P0 | Curriculum/session approval | Structural baseline is 9 chapters, 12 cycles, 48 sessions (36 online + 12 manual). Owner/qualified academic approval of the exact session plan is still pending. |
+| G04-02 | P0 | Official source and claim traceability | G04-M01 has a partial direct page-level crosswalk to the official Grade IV book and 2025 Fase B guide. M02–M09 still need claim-level source dispositions and qualified review. |
+| G04-03 | P0 | AI audit and academic review | Gemini JSON client, G04 source-audit prompt v1 and CLI runner are implemented. Live run has not happened; independent external LLM and qualified human review remain outstanding. |
+| G04-04 | P0 | Gemini credential/model | One owner-authorized server-side Gemini key and approved model/API configuration must be made available. No key values have been read, copied or changed. Do not copy the Voice Studio key pool or rotate keys to evade quotas. |
+| G04-05 | P0 | Teacher answer-key exposure | Teacher/QA answer keys remain in this public repository. Student release is blocked until the repository is made private or teacher keys are moved to an access-controlled private store. No visibility change was made. |
+| G04-06 | P0 | Charon narration | Existing Voice Studio integration script requires authenticated CADAS Audio access and verifies real Gemini WAV output. Live generation/retrieval for G04 has not yet been demonstrated. |
+| G04-07 | P0 | Final video/render pipeline | M01 has an animated HTML experience and the repository has FFmpeg worker foundations; a real approved G04 instructional MP4 with source/scene/audio QA is not yet evidenced. |
+| G04-08 | P0 | YouTube publication and HTML binding | Publisher now waits for processingStatus=succeeded and uploadStatus=processed, checks channel and duration, and records source MP4 SHA-256. HTML rejects incomplete records. Live OAuth upload, student-context playback and exact session E2E remain unverified. |
+| G04-09 | P0 | Durable automated runtime/storage | Existing API/worker foundations are not yet proven as a durable G04 job pipeline with retries, idempotency and immutable asset storage. Use the smallest existing runtime path; do not provision a new database/project without approval. |
+| G04-10 | P1 | Visual/media QA | Actual MP4 decode, audio and scene/session checks are required. OCR is not a G04 prerequisite. Canva export is optional; use the simplest renderer that satisfies the learning objective and QA. |
+| G04-11 | P1 | Student/teacher package handoff | Draft HTML generation and browser player tests exist. Final HTML must consume verified publication records, exclude teacher keys and pass real-device/student-context testing. |
 
-## Important boundaries
+## Scope boundaries for the first G04 run
 
-- CI uses disposable PostgreSQL only. Migrations 0001–0007 have **not** been applied to a persistent database.
-- No CADAS learning-platform or APPMI database has been reused.
-- No new Neon project/branch has been created.
-- No production deployment or public release has been made.
-- A synthetic MP4 passing FFmpeg audit is technical evidence only; it is not a lesson-quality or academic sign-off.
-- YouTube CI uses an example brief and synthetic/local logo composition. It does not establish that real pilot video titles, descriptions, chapters or thumbnail framing have been human-approved.
-- The standalone HTML Player currently stores progress locally per learner name/class. It does not claim server-side gradebook persistence.
-- YouTube publishing output is a local draft. It does not upload or publish a video, create a playlist, or schedule a release.
+- Do not treat OCR, Canva export, a universal renderer framework, all-subject source registry, broad LMS integration or dashboard work as G04 blockers unless a concrete G04 dependency is demonstrated.
+- Use the official Grade IV mathematics textbook and 2025 Fase B curriculum guide as pinned references. The textbook is a learning-resource crosswalk; CP is the scope authority.
+- M03's multiplication/division boundary remains 100 until the CP/essential-material wording discrepancy is resolved by academic authority.
+- M07 Q07 remains HOLD and excluded from student-facing outputs.
+- Do not mark a chapter approved because an HTML page, MP4 or CI artifact exists.
+- Do not publish a student package while teacher answer keys remain accessible through the public repository.
+
+## Environment and release boundaries
+
+- CI database is disposable only; no production database migration has been run.
+- No new Neon project/branch has been created and no production deployment has been made.
+- No Vercel secret values have been decrypted, copied, changed or exposed.
+- YouTube processing verification is machine evidence, not proof of student playback or permission to make videos public.
+- A synthetic render or fixture is test evidence only, not a real lesson deliverable.
 
 ## Exit criteria
 
-A blocker closes only when implementation, regression tests, CI for the exact commit, and required real-service evidence all exist. Provider credentials/provisioning are dependencies only for their respective E2E steps; repository implementation should continue independently.
+Close each blocker only with implementation, regression tests, CI for the exact commit, and any required real-service/academic evidence. Continue building the G04 path while external approvals and credentials are pending, but keep publication and student release blocked until all P0 gates pass.
 
+---
 
 ## Thematic learning experience handoff (current implementation; CI pending)
 
