@@ -1,5 +1,10 @@
 # Production chapter dossiers
 
+
+## Mandatory Mathematics session planning reference
+
+For all Mathematics Regular Grades 4–9 and TKA Grades 6/9, **read the [single canonical Session Planning and Curriculum Mapping](../curriculum/mathematics/regular/grade-4-9-session-planning.md) before beginning chapter authoring or HTML production**. It decides the baseline chapter/domain scope and allocation, including how many online sessions—and therefore how many integrated HTML packages—a chapter requires. Each dossier must record this source and its specific class/program/chapter row, cycle count, online/manual session count, target window, prerequisite, exclusions, and O1 focus. Do not maintain parallel grade-wise mapping documents or invent session/HTML counts in a dossier.
+
 Gunakan [CHAPTER-REGISTRY.md](CHAPTER-REGISTRY.md) sebagai inventaris seluruh bab/domain yang terpetakan.
 
 ## Standar setiap dossier: tepat tiga dokumen kerja
