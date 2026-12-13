@@ -14,6 +14,15 @@ const quotient = (dividend, divisor) => ({
 });
 const checks = [
   { chapter: "g04-m01", label: "round 4,860 to nearest hundred", evidence: ["4.860", "4.900"], actual: Math.round(4860 / 100) * 100, expected: 4900 },
+  { chapter: "g04-m01", label: "read 8,070", evidence: ["8.070"], actual: 8000 + 70, expected: 8070 },
+  { chapter: "g04-m01", label: "digit value 6 in 4,062", evidence: ["4.062"], actual: 6 * 10, expected: 60 },
+  { chapter: "g04-m01", label: "compare 5,308 and 5,380", evidence: ["5.308", "5.380"], actual: 5308 < 5380, expected: true },
+  { chapter: "g04-m01", label: "read 9,005", evidence: ["9.005"], actual: 9000 + 5, expected: 9005 },
+  { chapter: "g04-m01", label: "decompose 7,304", evidence: ["7.304"], actual: 7000 + 300 + 4, expected: 7304 },
+  { chapter: "g04-m01", label: "round 7,940 to nearest hundred", evidence: ["7.940", "7.900"], actual: Math.round(7940 / 100) * 100, expected: 7900 },
+  { chapter: "g04-m01", label: "read 7,040", evidence: ["7.040"], actual: 7000 + 40, expected: 7040 },
+  { chapter: "g04-m01", label: "compare 6,307 and 6,370", evidence: ["6.307", "6.370"], actual: 6307 < 6370, expected: true },
+  { chapter: "g04-m01", label: "equivalent decomposition 4,052", evidence: ["4.052", "4.000 + 40 + 12"], actual: 4000 + 40 + 12, expected: 4052 },
   { chapter: "g04-m02", label: "248 + 135", evidence: ["248 + 135 = 383"], actual: 248 + 135, expected: 383 },
   { chapter: "g04-m02", label: "326 + 142", evidence: ["326+142"], actual: 326 + 142, expected: 468 },
   { chapter: "g04-m02", label: "402 - 178", evidence: ["402−178"], actual: 402 - 178, expected: 224 },
