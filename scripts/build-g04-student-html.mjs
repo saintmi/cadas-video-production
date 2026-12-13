@@ -29,6 +29,13 @@ const parseSessionRows = (content) => {
     .filter((line) => /^\| M\d{2}-C\d-(?:O[123]|MANUAL) \|/.test(line))
     .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
 };
+const loadYoutubePublication = (chapterDir, sessionId) => {
+  const recordPath = path.join(chapterDir, "outputs/youtube-publications", sessionId + ".json");
+  if (!fs.existsSync(recordPath)) return null;
+  const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
+  if (record.status !== "published_verified" || record.sessionId !== sessionId || typeof record.videoId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(record.videoId) || record.watchUrl !== "https://www.youtube.com/watch?v=" + record.videoId || record.embedUrl !== "https://www.youtube-nocookie.com/embed/" + record.videoId) throw new Error(sessionId + ": invalid or unverified YouTube publication record");
+  return record;
+};
 const studentTitleFrom = (theme, fallback) =>
   theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
 
@@ -65,6 +72,10 @@ for (const code of chapterCodes) {
       throw new Error(`${code}/${sessionId}: delivery map video/guided IDs do not match raw-materials`);
     }
     const videoDescription = videoPlan.replace(/^V-[^:]+:\s*/, "");
+    const publication = loadYoutubePublication(chapterDir, sessionId);
+    const videoMarkup = publication
+      ? '<iframe class="lesson-youtube" src="' + escapeHtml(publication.embedUrl) + '" title="Video pembelajaran ' + escapeHtml(sessionId) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="youtube-direct-link"><a href="' + escapeHtml(publication.watchUrl) + '" target="_blank" rel="noopener noreferrer">Tonton video ' + escapeHtml(sessionId) + ' langsung di YouTube</a></p>'
+      : '<video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ' + escapeHtml(sessionId) + '"><source src="./media/' + escapeHtml(delivery.videoId) + '.mp4" type="video/mp4">Browser tidak mendukung video.</video><p class="video-status" role="status">Video YouTube final belum terbit/terverifikasi. Slot video lokal akan aktif setelah aset final tersedia.</p>';
     const hintParts = [...delivery.hints.matchAll(/H([123]):\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g)];
     const feedback = delivery.hints.split("Feedback:")[1]?.trim() ?? "Periksa kembali alasan dan satuan jawabanmu.";
     const hintMarkup = hintParts.map((match, index) => `<button type="button" class="hint-button" data-hint-index="${index}">Petunjuk ${index + 1}</button><p class="hint-text" data-hint-text="${index}" hidden>${escapeHtml(match[2].trim())}</p>`).join("");
@@ -72,8 +83,7 @@ for (const code of chapterCodes) {
       <div class="session-head"><span class="session-id">${escapeHtml(sessionId)}</span><span class="session-type">${escapeHtml(type)}</span></div>
       <p><strong>Tujuan belajar:</strong> ${escapeHtml(objective)}</p>
       <section class="stage video-stage"><h3>Video pembelajaran · ${escapeHtml(delivery.videoId)}</h3><p class="video-note">${escapeHtml(videoDescription)}</p>
-        <video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ${escapeHtml(sessionId)}"><source src="./media/${escapeHtml(delivery.videoId)}.mp4" type="video/mp4">Browser tidak mendukung pemutar video.</video>
-        <p class="video-status" role="status">Aset video final belum tersedia. Video akan aktif setelah MP4 sesi ini ditempatkan di folder media.</p>
+        ${videoMarkup}
         <button type="button" class="preview-unlock" hidden>Buka aktivitas preview untuk QA (tanpa video)</button>
       </section>
       <section class="activities" hidden>
@@ -114,7 +124,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 .session-id{font-weight:800;color:#17547c}.session-type{color:#526577}
 .stage{background:#f5f8fa;border-radius:10px;padding:12px;margin:10px 0}
 .evidence{font-size:14px;color:#43576a}.meta{font-size:14px;color:#526577}
-.identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video{display:block;width:100%;max-height:62vh;background:#101820;border-radius:12px;margin:12px 0}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
+.identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video,.lesson-youtube{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;background:#101820;border:0;border-radius:12px;margin:12px 0}.youtube-direct-link{font-weight:750;margin:8px 0}.youtube-direct-link a{color:#145b8d;text-decoration:underline;text-underline-offset:3px}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
 </style>
 <style>
 body{background:radial-gradient(ellipse at 12% 0%,#e2effa 0,transparent 34%),linear-gradient(180deg,#f5f8fc 0%,#edf3f8 100%);color:#172b40;padding:clamp(14px,3vw,34px)}
