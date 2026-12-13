@@ -44,7 +44,10 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [ ] Run generator, G04 HTML backtest, and Chromium browser smoke; fix all failures. (CI run pending after commit `9903a50`.)
 - [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.
-- [x] Review the first Chromium screenshot and record visual issues.\n  - Finding: Numeria scene is visually coherent, but the page shell was too plain and missing MP4 slots showed black empty players.\n- [x] Improve the page shell and missing-media fallback.\n  - Evidence: `scripts/build-g04-student-html.mjs` adds a polished responsive visual hierarchy and hides the empty player on media error while retaining a clear status message.
+- [x] Review the first Chromium screenshot and record visual issues.
+  - Finding: Numeria scene is visually coherent, but the page shell was too plain and missing MP4 slots showed black empty players.
+- [x] Improve the page shell and missing-media fallback.
+  - Evidence: `scripts/build-g04-student-html.mjs` adds a polished responsive visual hierarchy and hides the empty player on media error while retaining a clear status message.
 
 ## Phase 2 — Shared scene-to-video output
 
