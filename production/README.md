@@ -8,15 +8,15 @@ Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, 
 
 | Kebutuhan | Lokasi kanonis |
 |---|---|
-| Standar akademik tunggal (raw materials + thematic concept) | [ACADEMIC-CONTENT-STANDARD.md](standards/ACADEMIC-CONTENT-STANDARD.md) |
-| **WAJIB DIBACA: session planning Matematika Reguler kelas 4–9 + TKA kelas 6/9 (mapping dan dasar jumlah HTML/sesi)** | [Grade 4–9 Session Planning — single source](curriculum/mathematics/regular/grade-4-9-session-planning.md) |
-| Workflow produksi tunggal | [PRODUCTION-WORKFLOW.md](standards/PRODUCTION-WORKFLOW.md) |
+| **WAJIB DIBACA sebelum produksi Matematika Reguler/TKA** — mapping lengkap, prasyarat, kalender, jumlah siklus/sesi dan dasar jumlah HTML | [Chapter Session Planning — Matematika CADAS Kelas 4–9](curriculum/mathematics/regular/grade-4-9-session-planning.md) |
+| Standar akademik (raw materials + thematic concept) | [Academic Content Standard](standards/ACADEMIC-CONTENT-STANDARD.md) |
+| Workflow produksi | [Production Workflow](standards/PRODUCTION-WORKFLOW.md) |
+| Pemeriksaan produksi video/audio/HTML dan release | [Video Factory QA](standards/VIDEO-FACTORY-QA.md) |
 | Acuan dan dossier setiap bab | [chapters/](chapters/) |
-| Daftar bab dan status registrasi | [chapters/CHAPTER-REGISTRY.md](chapters/CHAPTER-REGISTRY.md) |
-| Aturan dossier dan template bab | [chapters/README.md](chapters/README.md) dan [chapters/_template/](chapters/_template/) |
-| Tema lintas mata pelajaran yang dapat digunakan ulang | [theme-library/](theme-library/) |
-| Hasil produksi per bab | Di dalam `outputs/` pada dossier bab yang bersangkutan |
-| QA dan bukti backtest per bab | Di dalam `qa/` pada dossier bab yang bersangkutan |
+| Daftar bab dan status registrasi | [Chapter Registry](chapters/CHAPTER-REGISTRY.md) |
+| Aturan dossier dan template bab | [Chapters README and template](chapters/README.md) |
+| Tema lintas mata pelajaran | [Theme Library](theme-library/) |
+| Output produksi dan bukti QA | Di dalam folder `outputs/` dan `qa/` dossier bab masing-masing |
 
 ## 2. Aturan sumber kebenaran materi
 
