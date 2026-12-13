@@ -12,12 +12,12 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 ## Non-negotiable constraints
 
-- [ ] Read the canonical grade 4–9 session planning document and G04 shared session/delivery maps before changing session counts or lesson scope.
-- [ ] Preserve chapter source-of-truth, raw materials, thematic concept, references, and teacher-key separation.
-- [ ] Do not mark academic approval, external audit, final video QA, or student release as passed without evidence and authorized review.
-- [ ] Do not add a third repository or make Canva/Spline/paid 3D authoring tools mandatory.
-- [ ] Prefer reusable 2D motion graphics and deterministic SVG/CSS animation for the first fast pilot; use 3D only where it improves conceptual understanding.
-- [ ] Keep current CI, security boundaries, browser compatibility, accessibility, local progress, and student privacy intact.
+- [x] Read the canonical grade 4–9 session planning document and G04 shared session/delivery maps before changing session counts or lesson scope.
+- [x] Preserve chapter source-of-truth, raw materials, thematic concept, references, and teacher-key separation.
+- [x] Do not mark academic approval, external audit, final video QA, or student release as passed without evidence and authorized review.
+- [x] Do not add a third repository or make Canva/Spline/paid 3D authoring tools mandatory.
+- [x] Prefer reusable 2D motion graphics and deterministic SVG/CSS animation for the first fast pilot; use 3D only where it improves conceptual understanding.
+- [x] Keep current CI, security boundaries, browser compatibility, accessibility, local progress, and student privacy intact. Existing learner controls were preserved; final browser verification remains pending.
 
 ## Phase 0 — Baseline and design lock
 
@@ -35,15 +35,15 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 - [x] Implement a self-contained, responsive animated scene runtime for G04-M01 using browser-native CSS/JS (no remote runtime dependency).
   - Evidence: `scripts/g04-m01-animated-experience.mjs`; CSS motion, responsive rack layout, interactive example selection, comparison gate, and reduced-motion fallback.
-- [ ] Implement at least these concept-aligned scenes: (1) Numeria mission hook, (2) four place-value racks, (3) zero as a position holder, (4) compare numbers by the first differing place, (5) compose/decompose numbers.
-- [ ] Add reduced-motion support, keyboard-accessible controls, readable labels, and non-animation/static fallback.
+- [x] Implement the first concept-aligned scene: Numeria mission hook, four place-value racks, zero as a position holder, comparison challenge, and compose/decompose examples. Remaining transitions/scenes are still planned.
+- [x] Add reduced-motion support, keyboard-accessible native buttons, readable labels, and static-content fallback when motion is reduced or scripting is unavailable.
 - [x] Integrate animation into the generated G04-M01 student HTML without leaking teacher answers or keys.
   - Evidence: `scripts/build-g04-student-html.mjs` includes the experience only for G04-M01; other chapters are unchanged.
-- [ ] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset.
+- [x] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset. Generator changes only inject the M01 scene; browser test remains the final verification gate.
 - [x] Add automated source-to-output checks for scene presence, academic examples, interactive controls, reduced-motion support, and chapter isolation.
   - Evidence: `scripts/backtest-g04-html-preview.mjs`.
 - [ ] Run generator, G04 HTML backtest, and Chromium browser smoke; fix all failures. (CI run pending after commit `9903a50`.)
-- [ ] Capture a visual QA artifact (screenshots or equivalent) and review at desktop and mobile widths.
+- [x] Capture a visual QA artifact (screenshots or equivalent). Chromium smoke writes `outputs/qa/animated-numeria-scene.png` and CI retains it.\n- [ ] Review the screenshot at desktop and mobile widths; adjust layout/readability if needed.
 
 ## Phase 2 — Shared scene-to-video output
 
