@@ -1,6 +1,6 @@
 # Chapter Session Planning — Matematika CADAS Kelas 4–9
-Status: CONSOLIDATED WORKING BASELINE — mandatory reference; owner/academic approval still pending.
-Tahap: acuan kurikulum, session planning, dan prasyarat desain; wajib dibaca sebelum memulai desain bab, produksi video, atau produksi HTML.
+Status: CANONICAL CONSOLIDATED WORKING BASELINE — mandatory academic and production reference; owner/academic approval pending.
+Tahap: satu-satunya acuan mapping Matematika CADAS Reguler kelas 4–9 dan TKA kelas 6/9, urutan prasyarat, kalender target, serta alokasi sesi/HTML. Wajib dibaca utuh sebelum desain bab atau produksi video/HTML.
 
 ## 1. Aturan wajib desain sesi
 
@@ -34,7 +34,7 @@ Jika suatu bab memerlukan lebih dari satu siklus, siklus berikutnya tidak mengul
 - 1 bab dengan 1 siklus = 4 sesi; 2 siklus = 8 sesi; 3 siklus = 12 sesi.
 - Angka di bawah adalah estimasi awal produksi, bukan kuota kaku. Tambah siklus jika bukti mastery belum cukup; kurangi hanya jika diagnosis menunjukkan penguasaan yang stabil, tanpa menghilangkan O1.
 - Bab sulit/prasyarat diberi alokasi lebih besar. Sesi integrasi tidak boleh dipakai untuk menutupi konsep inti yang belum diajarkan.
-- Penempatan bulan mengikuti kalender baseline dan mapping; bukan konversi hari efektif sekolah.
+- Penempatan bulan mengikuti jendela target per kelas/program pada Appendix A dokumen ini; bukan konversi hari efektif sekolah.
 - Libur sekolah/Idulfitri tidak dipadatkan dengan memaksa bab baru. Gunakan holiday mode opsional.
 
 ## 2. Chapter Session Planning — Reguler Kelas 4 SD
@@ -212,7 +212,7 @@ Sebuah bab baru boleh masuk produksi HTML jika:
 
 ## 13. Kalender operasional dan fleksibilitas tahunan
 
-Session planning uses the following operational calendar assumptions. These are planning windows, not official school calendars or exact school-day calculations. Published government/Disdikbud/school calendars override these assumptions every year. Idulfitri and official TKA dates must be updated against the official annual schedules; production estimates must not be presented as official dates.
+Bagian ini menetapkan prinsip kalender saja. Jendela target per kelas dan per domain TKA yang menjadi dasar produksi hanya berada pada Appendix A dokumen ini. Tidak ada dokumen calendar baseline terpisah yang menjadi sumber aktif. Semua tanggal/jendela adalah asumsi operasional CADAS, bukan kalender resmi atau hitungan hari efektif; kalender pemerintah/Disdikbud/sekolah mitra dan jadwal TKA resmi yang terbaru selalu mengungguli asumsi ini.
 
 ## Prinsip tetap
 - Tidak menghitung hari efektif sekolah atau mengubah jumlah hari sekolah menjadi jumlah sesi.
@@ -224,7 +224,7 @@ Session planning uses the following operational calendar assumptions. These are 
 - Libur tidak otomatis menjadi kewajiban belajar. Mini-games/enrichment bersifat opsional dan menyenangkan.
 
 
-## Baseline kalender tahunan
+## Prinsip jendela kalender tahunan
 
 | Jendela tahunan (patokan umum) | Peristiwa / konteks | Mode CADAS dan target |
 |---|---|---|
@@ -915,3 +915,12 @@ The mapping set was audited against:
 - BSKAP Regulation 047/H/AN/2025 TKA assessment framework for SD/MI and SMP/MTs.
 
 The eight mapping tables have been consolidated in this appendix. Previous grade-wise files are compatibility pointers only and must not be maintained independently. Official source links are retained in the grade-level sections above.
+
+
+## 15. Aturan otoritas dokumen dan jumlah HTML
+
+Dokumen ini adalah satu-satunya sumber mapping lintas kelas untuk Matematika Reguler kelas 4–9 dan TKA kelas 6/9. Seluruh tabel mapping, urutan kompetensi, prasyarat, batas cakupan, target kalender, bukti mastery, alokasi siklus/sesi, serta blueprint TKA yang dibutuhkan untuk keputusan produksi harus tercatat di sini. Dokumen pointer, audit historis, dossier bab, raw materials, thematic concept, video, dan HTML tidak boleh membuat mapping atau alokasi tandingan.
+
+**Rumus baseline produksi:** `jumlah HTML terpadu per bab/domain = jumlah sesi online yang dialokasikan pada tabel session planning`. Dengan ritme satu siklus empat sesi = tiga online + satu manual, jumlah HTML baseline adalah `jumlah siklus × 3`. Setiap HTML merupakan satu pengalaman belajar terpadu untuk satu sesi online, mencakup penjelasan/latihan/video tertanam sesuai peran sesinya. Pecah satu sesi menjadi beberapa HTML hanya jika ada keputusan akademik tertulis yang mengubah session planning terlebih dahulu.
+
+Sebelum produksi, dossier mencatat kelas/program/kode bab, alokasi siklus, sesi online, sesi manual, jumlah HTML hasil perhitungan, jendela kalender, prasyarat, batas cakupan, dan fokus O1. Jika alokasi berubah, revisi dokumen ini terlebih dahulu; lalu perbarui dossier/thematic concept dan regenerasi seluruh output terdampak. Pointer lama harus tetap menunjuk ke dokumen ini, bukan disalin ulang.
