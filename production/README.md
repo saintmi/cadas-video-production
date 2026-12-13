@@ -38,7 +38,7 @@ Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 
 Session planning menentukan baseline kode bab/domain, urutan materi, jumlah siklus, jumlah sesi online/manual, fokus penjelasan O1, jendela kalender, prasyarat, bukti mastery, serta identitas tematik yang diusulkan. Karena itu, jumlah paket HTML per bab diturunkan dari alokasi sesi pada session planning: satu sesi online membutuhkan satu pengalaman HTML terpadu, kecuali ada keputusan akademik terdokumentasi yang menyatakan pengecualian. Jangan menentukan jumlah HTML dari kebiasaan, template, atau perkiraan generator.
 
-Sebelum produksi dimulai, dossier bab wajib mencatat rujukan session planning, program (Reguler/TKA), kelas, kode bab/domain, jumlah siklus, sesi online dan manual, kalender target, prasyarat, batas cakupan, serta fokus O1. Perubahan jumlah sesi atau urutannya harus terlebih dahulu mengubah dokumen session planning kanonis, kemudian thematic concept, baru output HTML terkait diregenerasi dan diuji ulang.
+Sebelum produksi dimulai, dossier bab wajib mencatat rujukan session planning, program (Reguler/TKA), kelas, kode bab/domain, jumlah siklus, sesi online dan manual, hasil hitung jumlah HTML, kalender target, prasyarat, batas cakupan, serta fokus O1. Perubahan jumlah sesi atau urutannya harus terlebih dahulu mengubah dokumen session planning kanonis, kemudian thematic concept, baru output HTML terkait diregenerasi dan diuji ulang.
 
 Gate ini berlaku untuk produksi HTML baru maupun revisi besar. Produksi tidak boleh dimulai bila mapping/sesi belum dapat ditelusuri ke dokumen kanonis atau jalur Reguler dan TKA tercampur.
 
