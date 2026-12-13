@@ -1,5 +1,7 @@
-# Matematika Regular — Kurikulum
+# Matematika Reguler + TKA — Indeks Pointer
 
-**Satu-satunya sumber mapping dan alokasi:** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../regular/grade-4-9-session-planning.md)
+**Satu-satunya sumber aktif:** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../regular/grade-4-9-session-planning.md)
 
-Baca dokumen tersebut sebelum membuat dossier, video, atau HTML. Dokumen kanonis mencakup mapping Reguler kelas 4–9 serta TKA kelas 6/9, termasuk kompetensi, prasyarat, alokasi siklus/sesi, kalender target, mastery evidence, dan blueprint asesmen. Jumlah sesi online menjadi dasar jumlah paket HTML terpadu per bab. File mapping terpisah sudah dipensiunkan sebagai pointer; jangan memelihara mapping paralel.
+Mapping Reguler kelas 4–9 dan TKA kelas 6/9, alokasi siklus/sesi, jumlah HTML, prasyarat, target kalender, mastery evidence, dan blueprint TKA seluruhnya dipusatkan di dokumen tersebut. Folder ini hanya menyediakan pointer kompatibilitas per jenjang; tidak ada mapping aktif terpisah.
+
+Wajib membaca dokumen kanonis sebelum membuat atau merevisi dossier, raw materials, thematic concept, video, maupun HTML.
