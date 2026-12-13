@@ -1003,7 +1003,8 @@ Common acceptance criteria for every chapter task:
   7. OCR is used only to flag expected-vs-rendered text differences; human/semantic checks validate mathematical correctness.
   8. Sampled frames and audio are manually reviewed.
   9. Output SHA-256 and source manifest hash are recorded.
-  10. Any change creates a new artifact version.
+  10. A designated production reviewer records upload authorization against the exact MP4 hash; this is not final whole-package release approval.
+  11. Any change creates a new artifact version.
 - **Verification:** FFprobe, full FFmpeg decode, audit CLI, frame/audio inspection, human QA.
 - **Status:** IMPLEMENTED for synthetic renderer/audit; NOT STARTED for real G04 final MP4.
 
@@ -1021,7 +1022,7 @@ Common acceptance criteria for every chapter task:
   5. Resumable upload state survives interruption and retry.
   6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
   7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
-  8. HTML binds only to a verified publication record; guessed URLs are rejected.
+  8. The verified publication record is bound automatically to the matching HTML using stable chapter/session IDs and exact source/video hashes; manual copy-paste is not an accepted production path, and guessed URLs are rejected.
   9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
   10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
   11. Approved source MP4 remains in private immutable storage.
@@ -1472,7 +1473,7 @@ A task is PASS only when:
 ### 17.2 G04 end-to-end PASS
 
 G04 is end-to-end PASS only when:
-1. all nine dossiers have source verification and external/qualified academic audit;
+1. all nine dossiers have source verification, AI/deterministic backtest and independent external/qualified academic audit;
 2. all academic findings and holds are resolved or explicitly excluded from output;
 3. session plan is owner/academic approved and reconciles 48 sessions/36 online HTML packages;
 4. all nine production blueprints are rebuilt from approved sources;
@@ -1484,7 +1485,7 @@ G04 is end-to-end PASS only when:
 10. all 36 integrated HTML packages pass browser/mobile/accessibility/security and student-payload tests, with the exact verified YouTube video embedded and student checkpoints/instructions aligned to the video;
 11. teacher-only materials are separated;
 12. academic and production approvals are distinct and bound to exact hashes;
-13. every lesson video has a verified YouTube publication record automatically bound to the correct chapter/session HTML, and concept/method/application instruction and checkpoints work end-to-end;
+13. every video-to-HTML checkpoint is timestamp-mapped and the instruction/application path is verified end-to-end;
 14. CADAS app import/assignment/student progress/teacher review works for exact released package versions;
 15. controlled teacher/student pilot is accepted by owner;
 16. release, rollback and revocation have been exercised.
@@ -1526,7 +1527,7 @@ This board is the immediate operational summary. The detailed task contracts abo
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 3247e18; CI #1033 5/5 PASS | Refresh on each progress update |
+| GOV-002 Repository baseline | PASS (snapshot only) | Audited code baseline 8ad334c; latest roadmap commit 79d92a2; CI #1033 5/5 PASS | Refresh on each progress update |
 | GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
 | GOV-004 Current dossier inventory | IMPLEMENTED snapshot | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
 | G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline | Owner/academic approval |
