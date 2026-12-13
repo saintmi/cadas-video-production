@@ -13,14 +13,14 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 - Mapping: SOURCE_PINNED; keterlacakan ke sumber resmi tetap harus diverifikasi auditor.
 - Materi dan metode: DRAFT AKADEMIK; belum academic lock.
 - Tema: PROPOSED; implementasi visual pilot “Operasi Arsip Rahasia: Buka Kode Kota Numeria” tersedia.
-- HTML: animated draft preview; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01.
+- HTML: draft preview terintegrasi; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01, materi inti, tiga sesi online, latihan, hint, penyimpanan progres lokal, dan fallback aktivitas bila MP4 belum tersedia. Fallback tidak menandai video sebagai selesai.
 - CI terakhir yang terverifikasi: run [#1014](https://github.com/saintmi/cadas-video-production/actions/runs/49102010396) PASS pada commit `7e5c2680d86e6a9cc8b8360b5cc445faa5164157`. Ini bukti teknis pada commit tersebut, bukan bukti academic approval.
 - Video MP4/audio final: NOT AVAILABLE; slot video belum berisi media final yang lolos QA.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
 - Release: HOLD.
 
 ## Audit independen — siap dijalankan
-- [External Audit Prompt](qa/EXTERNAL-AUDIT-PROMPT.md) adalah instruksi audit independen, evidence-first, mencakup audit item matematika, kurikulum, pedagogi, cross-map, keamanan HTML, aksesibilitas, media, YouTube, dan uji mutasi validator.
+- [External Audit Prompt](qa/EXTERNAL-AUDIT-PROMPT.md) adalah instruksi audit independen, evidence-first, untuk **repository `saintmi/cadas-video-production` saja**. Audit mencakup item matematika, kurikulum, pedagogi, cross-map, keamanan HTML, aksesibilitas, media, YouTube, dan uji mutasi validator.
 - Auditor harus mengaudit commit terbaru, menjalankan perintah repo sendiri, dan menulis hasil ke [qa/EXTERNAL-AUDIT-REPORT.md](qa/EXTERNAL-AUDIT-REPORT.md).
 - Prompt meminta auditor tidak meminta owner melakukan audit manual dan tidak mengklaim PASS untuk pengujian yang tidak dijalankan.
 - Status “siap diaudit” berarti ruang lingkup dan instruksi audit sudah disiapkan; **bukan** berarti materi sudah lulus atau siap rilis.
