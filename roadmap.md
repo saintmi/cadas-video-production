@@ -7,7 +7,7 @@
 **Status:** REFINEMENT BASELINE — owner review required before freeze  
 **Audit snapshot:** 2026-12-13  
 **Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Latest roadmap refinement commit:** 213bfd70b52e18dfd620562289bc4b1cb5a7ed95  
+**Latest roadmap refinement commit:** c0c216120c77e227525481645c2df2055cc11e76  
 **Latest checked CI:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
@@ -735,9 +735,9 @@ Common acceptance criteria for every chapter task:
 
 - **Objective:** acquire, validate and retain the exact source project, scene/code bundle, exports and rendered assets produced by the AI-selected visual toolchain.
 - **Current state:** Canva adapter reads design/page metadata and thumbnails only; other toolchain adapters and a generic immutable asset-ingestion contract are not fully verified.
-- **Scope:** provider-neutral capability adapters and controlled intake for Canva, Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg composition and future approved tools; scene/page/asset mapping; content inspection; provenance; immutable storage.
+- **Scope:** provider-neutral capability adapters and controlled intake for Canva, Three.js/WebGL, SVG, CSS/HTML animation, FFmpeg composition and future approved tools; scene/page/asset mapping; content inspection; provenance; immutable storage. This task builds the adapter foundation; AI tool selection and HTML/video orchestration are specified in LD-003/LD-004.
 - **Out of scope:** mandating Canva or Three.js, using thumbnails as final render inputs, persisting temporary signed URLs as canonical assets, or building unrelated authoring products.
-- **Dependencies:** LD-002, LD-003, LD-004, RUN-003; G04-005 for final pilot content.
+- **Dependencies:** RUN-003; G04-005 for final pilot content. The provider-neutral artifact contract is independently versioned; integration with LD-002/003/004 occurs when those contracts are ready, avoiding a circular phase dependency.
 - **Deliverables:** provider capability registry integration, source/project/render ingestion adapters, scene-to-asset manifest, immutable source and output assets, per-scene QA evidence.
 - **Acceptance criteria:**
   1. AI records why the selected provider/toolchain is appropriate for the learning objective and why material alternatives were rejected where relevant.
@@ -889,7 +889,8 @@ Common acceptance criteria for every chapter task:
 - **Dependencies:** LD-002, LD-003, PROV-001, PROV-002, RUN-004.
 - **Deliverables:** reusable renderer/capability adapters and G04 pilot output; later subject outputs must use the same contract with subject-specific extensions where justified.
 - **Acceptance criteria:**
-  1. Same approved scene spec produces semantically consistent video and HTML output.
+  1. AI explicitly selects the appropriate video-animation and HTML-rendering approach per subject, learning objective, scene and target device; Canva, Three.js/WebGL, SVG, CSS/HTML, FFmpeg or other approved capabilities may be used or combined, and no single tool is mandatory.
+  3. Same approved scene spec produces semantically consistent video and HTML output.
   2. Text/equations remain vector/crisp at final resolution and mobile viewport.
   3. Math rendering preserves canonical expression and passes symbol fixtures.
   4. 3D labels are accessible 2D overlays.
@@ -898,7 +899,7 @@ Common acceptance criteria for every chapter task:
   7. Reduced-motion, keyboard and screen-reader behavior are supported where interaction exists.
   8. Device budgets cover startup, memory, frame rate, scene complexity and asset size.
   9. Renderer version and all inputs are recorded in output manifest.
-- **Verification:** desktop/mobile browser tests, WebGL-off tests, visual regression and output hash checks.
+- **Verification:** desktop/mobile browser tests, WebGL-off tests, visual regression, AI tool-selection benchmark and output hash checks.
 - **Status:** PARTIALLY IMPLEMENTED for isolated FFmpeg and G04-M01; general engine NOT STARTED.
 
 ### LD-005 — Cross-subject learning, modality and production benchmark
@@ -966,7 +967,7 @@ Common acceptance criteria for every chapter task:
   8. Preview is generated and reviewed before full render.
   9. Preview approval is tied to exact manifest hash.
 - **Verification:** pre-render validator plus human preview review.
-- **Status:** NOT STARTED for real G04 provider assets.
+- **Status:** NOT STARTED for real G04 selected-provider assets.
 
 ### MEDIA-002 — Preview rendering and review
 
@@ -1116,13 +1117,13 @@ Common acceptance criteria for every chapter task:
   1. Upload uses OAuth, not API key.
   2. Expected channel ID is checked before upload.
   3. Exact approved MP4 checksum is verified before upload.
-  4. Audience setting and privacy status are explicit; public requires separate explicit approval.
+  4. Audience setting and privacy status are explicit; unlisted is the default unless owner approves another visibility; public requires separate explicit approval. Private visibility is permitted only if every intended student viewer is granted access and playback is E2E verified.
   5. Resumable upload state survives interruption and retry.
-  6. Processing is polled until playable/verified.
+  6. Processing is polled until playable/verified, and playback is tested from a representative intended student context rather than only the uploader account.
   7. Returned video ID/watch URL/embed URL are persisted against exact chapter/session and MP4 hash.
   8. HTML binds only to a verified publication record; guessed URLs are rejected.
   9. Upload retry is idempotent and does not create duplicate uncontrolled videos.
-  10. YouTube publication and verified HTML binding are mandatory for release. A temporary YouTube outage blocks final PASS/release until the required video is verified; any private playback fallback is only a continuity mechanism and does not waive the YouTube requirement.
+  10. YouTube publication and verified HTML binding are mandatory for every instructional lesson/session and release. A temporary YouTube outage blocks final PASS/release until the required video is verified; private CADAS playback is only an additional continuity mechanism and never waives YouTube publication.
   11. Approved source MP4 remains in private immutable storage.
 - **Verification:** real OAuth/channel upload E2E; processing/playback verification; interrupted upload, quota, revoked token, duplicate and embed tests.
 - **Status:** IMPLEMENTED as upload code; BLOCKED for live end-to-end evidence and durable integration.
@@ -1319,7 +1320,7 @@ These gates apply to every chapter and every session. A task may PASS its own im
 | Q1 | Academic correctness | Claim/source map, verified examples, methods, keys, rubrics, deterministic checks | FAILED/BLOCKED |
 | Q2 | Instructional design | Objective alignment, age fit, sequence, cognitive load, practice/transfer, misconception feedback | FAILED |
 | Q3 | Scene/design | Scene plan schema, modality rationale, source links, visual fallback | FAILED |
-| Q4 | Provider assets | Real Canva export and real Charon audio where required; hashes and durable retrieval | BLOCKED |
+| Q4 | Provider assets | Real assets from the AI-selected visual toolchain and real Charon audio where required; hashes and durable retrieval | BLOCKED |
 | Q5 | Timing/caption | Measured audio duration, valid scene/subtitle/checkpoint alignment | FAILED |
 | Q6 | Preview | Preview artifact and reviewer decision tied to manifest hash | BLOCKED |
 | Q7 | Rendered media | Full decode, stream/duration, black/frozen/silence/clipping checks, visual inspection | FAILED |
@@ -1472,7 +1473,7 @@ G04 is end-to-end PASS only when:
 2. all academic findings and holds are resolved or explicitly excluded from output;
 3. session plan is owner/academic approved and reconciles 48 sessions/36 online HTML packages;
 4. all nine production blueprints are rebuilt from approved sources;
-5. real Canva export assets are ingested and hash-verified;
+5. real assets from the AI-selected visual toolchain are ingested and hash-verified;
 6. real Charon WAV assets are generated, listened to and durably stored/retrieved;
 7. subtitle and scene timing is verified against actual audio;
 8. all required previews are reviewed;
@@ -1561,15 +1562,15 @@ After owner freezes this roadmap, the next authorized work is:
 
 1. G04-001: owner/academic approval of the canonical G04 session plan and its 48-session/36-online allocation.
 2. G04-002: complete official source/page verification for all nine G04 dossiers.
-3. G04-003: run external academic audit M01–M09; resolve findings and renew approval.
+3. G04-003: run AI/deterministic source backtests on M01–M09, then independent external LLM audit and qualified human review; resolve findings, apply approved diffs and rerun affected backtests.
 4. G04-004: rebuild nine production blueprints from approved current sources; do not use stale HOLD packages.
 5. G04-005: freeze the exact G04 source manifests.
 6. In parallel, begin RUN-003/004 implementation design and PROV-001/002 integration work against test fixtures. Do not provision production services or use credentials until authorized.
 7. Build LD-001/002 subject-agnostic source and scene contracts; then LD-003 AI Material/Learning Director and LD-006 AI academic audit/refinement engine, using G04 as the first pilot corpus.
-8. Complete the real Canva and Charon asset lifecycle.
+8. Complete the AI-selected visual-provider and Charon asset lifecycle.
 9. Produce and QA G04 media and 36 HTML sessions.
 10. Complete reviewer workflow, CADAS app import and controlled pilot.
-11. After G04 E2E acceptance, use the validated shared engine for staged rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Source audits and platform architecture for other subjects may begin earlier in parallel.
+11. After G04 E2E acceptance, use the validated shared engine for staged production rollout across all registered and newly approved subjects/curricula; each dossier still requires its own source and academic gate. Other-subject source audits, adapter design and benchmark-corpus preparation may proceed earlier in parallel without releasing unapproved content.
 
 No task may skip ahead merely because a later task is technically interesting or a developer is available.
 
@@ -1577,7 +1578,7 @@ No task may skip ahead merely because a later task is technically interesting or
 
 ## 20. Roadmap freeze checklist
 
-The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below pass.
+The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below pass, including the consistency review of the CADAS-wide scope, mandatory YouTube flow, AI-selected authoring/rendering tools and AI academic backtest/refinement loop.
 
 | Check | Required evidence | Status |
 |---|---|---|
@@ -1592,9 +1593,9 @@ The roadmap may be marked **FROZEN — BASELINE 1.0** only when all checks below
 | All phases have task IDs and exit gates | Sections 5–13 | PASS |
 | Dependencies and parallelism are explicit | Section 4 | PASS |
 | Acceptance criteria are testable | Sections 5–17 | PASS |
-| Quality and test matrices are complete for known scope | Sections 14–15 | PASS; extend only by approved change |
+| Quality and test matrices cover academic AI backtesting, provider-neutral tool selection, mandatory YouTube and integrated HTML | Sections 14–15 | PENDING CONSISTENCY AUDIT |
 | Release definition is explicit | Sections 11 and 17 | PASS |
-| Current task board matches task definitions | Section 18 | PASS at audit snapshot |
+| Current task board matches task definitions and latest CI/commit | Section 18 | PENDING REFRESH AFTER FINAL REFINEMENT |
 | Owner accepts priorities, scope and constraints | Explicit owner approval | PENDING OWNER REVIEW |
 
 A freeze decision must record:
