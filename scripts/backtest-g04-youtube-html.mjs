@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = process.cwd();
+const chapterDir = path.join(root, "production/chapters/mathematics/sd/g04-m01");
+const publicationDir = path.join(chapterDir, "outputs/youtube-publications");
+const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
+if (existsSync(publicationDir)) throw new Error("Refusing to overwrite existing YouTube publication records in a test.");
+const fixtures = [
+  ["M01-C1-O1", "aaaaaaaaaaa"],
+  ["M01-C1-O2", "bbbbbbbbbbb"],
+  ["M01-C1-O3", "ccccccccccc"]
+];
+try {
+  mkdirSync(publicationDir, { recursive: true });
+  for (const [sessionId, videoId] of fixtures) {
+    writeFileSync(path.join(publicationDir, sessionId + ".json"), JSON.stringify({
+      status: "published_verified", sessionId, videoId,
+      watchUrl: "https://www.youtube.com/watch?v=" + videoId,
+      embedUrl: "https://www.youtube-nocookie.com/embed/" + videoId
+    }, null, 2) + "\n");
+  }
+  const build = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  assert.equal(build.status, 0, build.stderr || build.stdout);
+  const html = readFileSync(htmlPath, "utf8");
+  for (const [sessionId, videoId] of fixtures) {
+    const start = html.indexOf('data-session="' + sessionId + '"');
+    assert.notEqual(start, -1, "session card exists: " + sessionId);
+    const end = html.indexOf("</article>", start);
+    const card = html.slice(start, end);
+    assert.ok(card.includes("https://www.youtube-nocookie.com/embed/" + videoId), "correct embed URL: " + sessionId);
+    assert.ok(card.includes("https://www.youtube.com/watch?v=" + videoId), "correct direct watch URL: " + sessionId);
+    assert.ok(card.includes("lesson-youtube"), "iframe is rendered: " + sessionId);
+    assert.ok(!card.includes("lesson-video"), "published card must not retain local video slot: " + sessionId);
+  }
+  process.stdout.write("G04 verified YouTube-to-HTML integration PASS (3 session links)\n");
+} finally {
+  rmSync(publicationDir, { recursive: true, force: true });
+  const rebuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  if (rebuild.status !== 0) throw new Error("Could not restore non-published HTML preview: " + (rebuild.stderr || rebuild.stdout));
+}
