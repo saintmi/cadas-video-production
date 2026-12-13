@@ -1,0 +1,86 @@
+# EDU3D / G04 Animated HTML Implementation Plan
+
+**Status:** IN PROGRESS  
+**Canonical scope:** G04-M01 pilot first; expand to the remaining G04 chapters only after the pilot passes.  
+**Owner:** CADAS Video Production  
+**Last updated:** 2026-12-13  
+**Rule:** Update this checklist in the same work cycle whenever implementation, evidence, a blocker, or a gate changes. A checked item must point to a verifiable artifact, test, or review result. CI green is not academic approval.
+
+## Outcome
+
+Deliver a student-ready, visually engaging G04 HTML learning experience with animated instructional scenes, embedded lesson video when the MP4 asset is available, interactive practice/checkpoints, learner-specific progress persistence, and clear fallback behavior. The HTML must remain usable when video media is unavailable. Academic content must remain derived from the chapter's approved source dossiers and canonical session planning.
+
+## Non-negotiable constraints
+
+- [ ] Read the canonical grade 4–9 session planning document and G04 shared session/delivery maps before changing session counts or lesson scope.
+- [ ] Preserve chapter source-of-truth, raw materials, thematic concept, references, and teacher-key separation.
+- [ ] Do not mark academic approval, external audit, final video QA, or student release as passed without evidence and authorized review.
+- [ ] Do not add a third repository or make Canva/Spline/paid 3D authoring tools mandatory.
+- [ ] Prefer reusable 2D motion graphics and deterministic SVG/CSS animation for the first fast pilot; use 3D only where it improves conceptual understanding.
+- [ ] Keep current CI, security boundaries, browser compatibility, accessibility, local progress, and student privacy intact.
+
+## Phase 0 — Baseline and design lock
+
+- [x] Inspect current renderer, production manifest, player, G04 HTML generator, G04-M01 dossier, and current CI baseline.
+  - Evidence: current source reviewed on 2026-12-13; baseline commit `91c6943dd3c28f8e193a3bd0a9d3ad30bdad3d8c`; CI run `49054493209` succeeded.
+- [ ] Read canonical session planning and shared G04 delivery maps; record exact G04-M01 session/video/HTML mapping.
+- [ ] Inspect all G04-M01 academic examples, student tasks, thematic storyboard, and release gates; identify which content can be animated without altering its mathematics.
+- [ ] Define an animation scene contract that can be rendered in both HTML and MP4 from the same scene/timeline data.
+- [ ] Record the initial visual direction for “Operasi Arsip Rahasia: Buka Kode Kota Numeria” (Nara guide, Codebreaker learner role, scanner, place-value racks, comparison gate, number decomposition machine).
+
+## Phase 1 — Animated HTML pilot
+
+- [ ] Implement a self-contained, responsive animated scene runtime for G04-M01 using browser-native SVG/CSS/JS (no remote runtime dependency).
+- [ ] Implement at least these concept-aligned scenes: (1) Numeria mission hook, (2) four place-value racks, (3) zero as a position holder, (4) compare numbers by the first differing place, (5) compose/decompose numbers.
+- [ ] Add reduced-motion support, keyboard-accessible controls, readable labels, and non-animation/static fallback.
+- [ ] Integrate animation into the generated G04-M01 student HTML without leaking teacher answers or keys.
+- [ ] Preserve existing guided, independent, transfer activities, hints, feedback, save/resume, and active-learner-only reset.
+- [ ] Add automated source-to-output checks for scene count, academic examples, session IDs, media slots, student-safe content, and fallback behavior.
+- [ ] Run generator, G04 HTML backtest, and Chromium browser smoke; fix all failures.
+- [ ] Capture a visual QA artifact (screenshots or equivalent) and review at desktop and mobile widths.
+
+## Phase 2 — Shared scene-to-video output
+
+- [ ] Extend the scene contract to describe timing, visual state, narration/audio reference, captions, and checkpoint moments.
+- [ ] Add deterministic renderer support for animated SVG/HTML scene frames or an equivalent headless-browser capture path; do not label still-image rendering as animation.
+- [ ] Render a short G04-M01 MP4 proof with narration and synchronized scene timing.
+- [ ] Verify MP4 duration, dimensions, frame rate, audio stream, caption timing, scene coverage, and playback in Chromium.
+- [ ] Ensure HTML and MP4 are generated from the same scene manifest and pass a synchronization backtest.
+- [ ] If Voice Studio output is used, verify actual WAV bytes/duration/hash and durable asset storage; do not rely only on declared metadata.
+
+## Phase 3 — G04-M01 release-quality QA
+
+- [ ] Academic deterministic backtest: arithmetic, place value, examples, equivalence, comparison logic, and all prompts.
+- [ ] Human academic review of the revised instructional experience and visual representations.
+- [ ] Thematic/engagement review: narrative clarity, child-appropriate pacing, visual hierarchy, and reward not confused with mastery.
+- [ ] HTML functional QA: all activities, progress persistence, reset isolation, video fallback, accessibility, and responsive layout.
+- [ ] Video QA: visual quality, narration clarity, audio sync, captions, encoding, and no placeholder assets.
+- [ ] External LLM audit using a prepared evidence bundle; resolve findings.
+- [ ] Renewed owner/teacher approval after the current raw/theme/session revisions.
+- [ ] Update chapter dossier, production package, and this plan with exact artifact references and final gate outcomes.
+
+## Phase 4 — Expand across G04
+
+- [ ] Reuse the validated scene system for G04-M02 through G04-M09, following canonical session planning and each chapter's raw materials/thematic concept.
+- [ ] Generate the exact HTML/video deliverable count required by the canonical session plan; do not infer counts from a generic template.
+- [ ] Run chapter-level academic, media, HTML, and browser backtests for every chapter.
+- [ ] Confirm all G04 chapter packages are independently stored in their chapter folders and cross-referenced.
+
+## Definition of done
+
+- [ ] G04-M01 student HTML is visually polished, responsive, interactive, and usable without MP4.
+- [ ] Animated scenes accurately teach the mapped mathematics and are not merely decorative.
+- [ ] MP4 and HTML share the same scene source and are demonstrably synchronized.
+- [ ] All automated checks and browser tests pass.
+- [ ] Media assets are real, playable, and QA-verified; no placeholder is represented as final.
+- [ ] Academic review, external audit, and owner approval are explicitly recorded before student release.
+
+## Progress log
+
+### 2026-12-13 — Plan created; baseline inspected
+- Repository baseline: `91c6943`.
+- Latest inspected CI baseline: run `49054493209`, conclusion `success`.
+- Confirmed current FFmpeg worker builds each scene from a still image plus audio; it does not currently create animated scene motion.
+- Confirmed the G04 generator already produces integrated HTML for 9 chapter dossiers and 36 online video slots, with student response flows and local persistence checks.
+- Confirmed G04-M01 is not academically release-approved: chapter metadata has academic review pending, external audit not run, and production hold.
+- Next action: lock the G04-M01 session map and implement the first animated HTML scenes without changing academic scope.
