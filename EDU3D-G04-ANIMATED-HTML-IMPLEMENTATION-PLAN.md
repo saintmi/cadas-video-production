@@ -108,3 +108,25 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 - HTML preview package: `cadas-g04-student-html-d6c7125157e38d56259c8f663ac915c247b3724a`; visual QA package: `cadas-g04-m01-animated-visual-qa-d6c7125157e38d56259c8f663ac915c247b3724a`.
 - Release status remains DRAFT / HOLD: no final MP4 assets, no shared HTML/MP4 scene manifest, no external academic audit, and no renewed owner/teacher approval yet.
 - Next action: define the shared scene/timeline contract and use it to produce the first animated MP4 from the same source as the HTML scene.
+
+## YouTube publishing → student HTML link integration (required release dependency)
+
+**Audit status (2026-12-13): NOT COMPLETE — publishing and HTML URL handoff are not yet wired end to end.**
+
+- [x] Inspect the current YouTube package generator, Google API adapter, CI workflow, and G04 HTML generator.
+  - Evidence: `scripts/youtube-package.mjs` generates a 1280×720 thumbnail, metadata, tags, and an upload checklist; its report is explicitly `prepared_not_published`. CI runs only `youtube:build` against a sample and asserts that same non-published status.
+  - Evidence: `src/youtube/google-api.ts` contains OAuth URL/state, code exchange, refresh, channel lookup, and resumable-upload session initialization helpers. It does not implement the complete upload-byte transfer, upload completion/status verification, thumbnail upload, playlist assignment, or persistence of the resulting video ID/watch URL.
+  - Evidence: `src/server/api.ts` has no YouTube OAuth/publish routes. `scripts/build-g04-student-html.mjs` currently points each video slot to a local `./media/<videoId>.mp4` path and does not inject a YouTube watch URL or embed URL.
+  - Evidence: current CI verifies local package generation only; it does not authenticate to a YouTube channel or verify an uploaded video.
+- [ ] Complete the server-side YouTube OAuth connection flow with encrypted refresh-token storage, channel identity confirmation, least-privilege scopes, and safe token refresh. Credentials and tokens must never enter student HTML or browser bundles.
+- [ ] Implement the complete resumable upload lifecycle: transfer video bytes, finalize upload, fetch and verify the resulting video resource, upload the generated thumbnail, apply metadata, and assign/create the intended playlist. Default uploads to private; public/unlisted visibility requires explicit operator approval and correct audience/disclosure/license decisions.
+- [ ] Persist a verified per-session publication record containing chapter/session ID, YouTube video ID, canonical watch URL, embed URL, privacy status, upload status, thumbnail status, and source artifact hash. Never synthesize a video ID or URL from a filename.
+- [ ] Connect final MP4 QA approval to the YouTube publish queue. A missing/failed upload must remain visibly pending and must not be reported as published.
+- [ ] Update the G04 HTML generator to consume only verified publication records. Provide a direct “Tonton video di YouTube” link and an embedded YouTube player when a verified URL exists; retain the local-media/friendly fallback path when it does not. Ensure links are per-session and point to the correct video.
+- [ ] Add deterministic tests for OAuth callback/state validation, token refresh, resumable upload completion/failure/retry, thumbnail/metadata/playlist application, publication-record validation, and HTML URL injection. Add browser tests that click/resolve each session link and verify the correct video ID.
+- [ ] Add a credential-free mocked YouTube integration test to CI. Keep a separate operator-run private-channel smoke test for real credentials; never expose credentials in CI logs. Do not claim real YouTube publishing is verified until this test has been performed against the authorized CADAS channel.
+- [ ] Backtest all nine G04 HTML outputs: every published online session has the correct direct YouTube URL; unpublished sessions show an explicit pending state and no dead or guessed link.
+- [ ] Update this plan and the chapter dossiers with exact upload IDs, URLs, artifact hashes, and test evidence. Release remains HOLD until the academic, video, YouTube, and human approval gates pass.
+
+**Release rule:** “YouTube package generated” is not “video uploaded”; “video uploaded” is not “HTML linked”; and “HTML contains a link” is not proof that the link resolves to the correct public/private-accessible lesson. All three states must be separately verified.
+
