@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
+      - name: G04 pilot production preflight and source hash manifest
+        run: npm run g04:preflight -- --output production/chapters/mathematics/sd/outputs/qa/g04-pilot-preflight.json
       - name: Backtest G04 session map and raw/theme synchronization
         run: node scripts/backtest-g04-session-map.mjs
       - name: Backtest G04 arithmetic and worked-example fixtures
