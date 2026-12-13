@@ -145,3 +145,7 @@ Deliver a student-ready, visually engaging G04 HTML learning experience with ani
 
 - [x] Add a CADAS Voice Studio narration client that downloads actual WAV bytes, rejects mock/test-tone provider output, verifies RIFF/WAVE structure, checks returned SHA-256 against actual bytes, probes audio stream/duration, and writes an asset manifest. Command: `npm run voice:generate -- <narration.txt> <output.wav> [asset-manifest.json]`.
 - [ ] Voice generation remains blocked until the Voice Studio's Gemini policy gate is legitimately approved and the server is configured for Gemini (not mock), with valid server-side automation token and provider credentials.
+
+- [x] Add a CI backtest that injects temporary verified YouTube publication fixtures for all three G04-M01 online sessions, builds the HTML, checks each embed/watch URL maps to the exact session, then removes fixtures and restores the non-published preview. CI step: `npm run youtube:html-backtest`.
+- [x] Make the learner runtime tolerate YouTube iframe cards as well as local MP4 cards; local video time/progress handlers are guarded, and YouTube playback is explicitly not misreported as tracked completion. The learner can manually open activities after watching.
+- [ ] Latest code CI after lint fix: run [49061435544](https://github.com/saintmi/cadas-video-production/actions/runs/49061435544) is queued/in progress; do not mark PASS until all jobs finish.
