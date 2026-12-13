@@ -65,7 +65,7 @@ Close each blocker only with implementation, regression tests, CI for the exact 
 
 ---
 
-## Thematic learning experience handoff (current implementation; CI pending)
+## Historical G07 thematic learning experience handoff — not current G04 pilot scope
 
 The canonical curriculum title for G07-M04 is **Bentuk Aljabar dan Persamaan Linear**. **Laboratorium Kode Aljabar** is a proposed creative story wrapper only; the source curriculum does not approve this as the official theme. CADAS Video now has:
 - a typed thematic chapter catalog entry for the pilot;
@@ -79,7 +79,7 @@ The canonical curriculum title for G07-M04 is **Bentuk Aljabar dan Persamaan Lin
 This is an initial G07-M04 integration, not yet the complete class 4–9 theme catalog. It does not claim live Canva illustration generation or final lesson-video E2E. Mathematical examples, answer keys, and diagrams remain subject to source-linked academic validation and human approval.
 
 
-## Thematic learning experience handoff — verified CI scope
+## Historical G07 thematic learning experience handoff — verified prior CI scope
 
 CI #231 on commit 264985354ed67fa0ac69fbbe6362b5c3e52716c9 passed all five jobs. The verify job passed 69 tests across 13 test files, including the new creative-brief, storyboard, production-manifest theme fields, and YouTube package tests. The workflow uploaded artifact **cadas-youtube-sample-264985354ed67fa0ac69fbbe6362b5c3e52716c9** (157,132 bytes; expires 2026-12-25).
 
@@ -99,7 +99,7 @@ Not verified by this CI:
 - Student/teacher usability evidence that the new stories improve interest and understanding.
 
 
-## Chapter dossier and reusable theme storage (CI pending)
+## Historical chapter dossier and reusable theme storage notes
 
 New implementation work adds a permanent chapter folder convention under `production/chapters/<subject>/<level>/<grade>-<chapter-code>/`, with a G07-M04 dossier, pinned curriculum source references, decision log, output map, QA folder and changelog. The generator can route registered chapter packages into that folder and writes input snapshot, source provenance and reusable theme reference alongside the generated assets. A separate shared theme library allows narrative patterns to be reused across Mathematics, Science, languages and Social Studies without copying subject content. This work is not marked verified until CI passes.
 
