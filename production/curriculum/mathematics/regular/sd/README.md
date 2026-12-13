@@ -1,7 +1,5 @@
 # Matematika Regular — SD
 
-- [Kelas 4](grade-4-mapping.md)
-- [Kelas 5](grade-5-mapping.md)
-- [Kelas 6](grade-6-mapping.md)
+**Satu-satunya sumber mapping dan alokasi:** [Chapter Session Planning — Matematika CADAS Kelas 4–9](../regular/grade-4-9-session-planning.md)
 
-Dossier bab aktif berada di `production/chapters/mathematics/sd/`. Mapping ini lintas bab; keputusan dan materi per bab berada di dossier masing-masing.
+Baca dokumen tersebut sebelum membuat dossier, video, atau HTML. Dokumen kanonis mencakup mapping Reguler kelas 4–9 serta TKA kelas 6/9, termasuk kompetensi, prasyarat, alokasi siklus/sesi, kalender target, mastery evidence, dan blueprint asesmen. Jumlah sesi online menjadi dasar jumlah paket HTML terpadu per bab. File mapping terpisah sudah dipensiunkan sebagai pointer; jangan memelihara mapping paralel.
