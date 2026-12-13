@@ -80,11 +80,11 @@ Semua mapping Reguler sudah mempunyai target bulan pengajaran dan bukti penguasa
 
 ## Status dan batas audit
 
-**Selesai:** audit cakupan dokumen mapping, pengisian kompetensi yang hilang/terlalu umum, penataan urutan prasyarat, pemisahan jalur Reguler/TKA, dan penempatan target kalender.
+**Status:** audit historis 8 Desember 2026. Temuan dan keputusan yang masih berlaku telah dipindahkan ke session planning kanonis. File ini dipertahankan sebagai bukti proses, bukan sumber mapping aktif.
 
 **Belum menjadi klaim final:** urutan per kelas tidak dapat ditetapkan sebagai satu-satunya urutan nasional karena CP Fase B/C/D berlaku per fase. Urutan CADAS adalah baseline produk dan harus disesuaikan bila ATP sekolah mitra menunjukkan distribusi berbeda. Validasi ini bukan alasan menunda tahap berikutnya; perbedaan ATP dapat ditangani sebagai konfigurasi sekolah.
 
-**Tahap berikutnya:** Chapter Session Planning untuk 8 mapping ini. Estimasi sesi ditentukan per topik berdasarkan keluasan submateri, kedalaman kompetensi, prasyarat, kesulitan, bukti penguasaan dan kalender. Pola layanan normal adalah 1 sesi manual + 3 sesi online per mata pelajaran per minggu; tidak boleh mengasumsikan satu baris mapping = satu sesi atau satu pekan.
+**Tahap berikutnya saat audit ini ditulis:** Chapter Session Planning untuk delapan mapping. Estimasi sesi ditentukan per topik berdasarkan keluasan submateri, kedalaman kompetensi, prasyarat, kesulitan, bukti penguasaan dan kalender. Pola layanan normal adalah 1 sesi manual + 3 sesi online per mata pelajaran per minggu; tidak boleh mengasumsikan satu baris mapping = satu sesi atau satu pekan.
 
 ## Sumber resmi
 
