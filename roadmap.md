@@ -13,7 +13,7 @@
 
 Automate the repeatable production chain from approved curriculum and chapter dossiers to a complete, versioned student learning package in CADAS:
 
-`Curriculum/source → chapter dossier → academic validation → learning design → Canva assets + narration → video → HTML lesson → QA → human approval → immutable release → CADAS assignment`
+`Curriculum/source → chapter dossier → academic validation → AI Learning Director → adaptive 2D/3D/hybrid scene plan → Canva/HTML/SVG/Three.js assets + Charon narration → FFmpeg video + interactive HTML → QA → human approval → immutable release → CADAS assignment`
 
 Automation must remove repetitive production work, not academic accountability. AI may draft, compare, classify, and flag; it must not silently approve curriculum, mathematics, answer keys, or final student releases.
 
@@ -67,6 +67,10 @@ The target student deliverable is one integrated HTML learning experience contai
 ### CADAS Video Production — production control plane
 
 Owns chapter production records, immutable manifests, provider adapters, validation evidence, jobs, media artifacts, approvals, release packages and production audit history. It must continue working when the ChatGPT conversation is closed.
+
+### CADAS AI Learning Director — instructional and visual planning
+
+Uses Gemini through a dedicated server-side planning adapter to analyze approved lesson content, select the appropriate visual modality per scene, create storyboard/scene specifications and flag risks. It may reuse the existing Gemini key infrastructure from CADAS Voice Studio subject to verified model permissions/quota, but it is a separate service responsibility from TTS. It does not approve academic content or release packages.
 
 ### CADAS Voice Studio — audio generation service
 
@@ -168,7 +172,7 @@ Work:
 - Validate progression, prerequisites, grade/program scope, terminology, unit consistency, examples, misconception handling, feedback and transfer tasks.
 - Ensure the first online session O1 of each chapter includes explicit concept explanation, concrete-to-symbolic worked examples, valid method rationale and misconception handling as specified by session planning.
 - Generate narration scripts and subtitles from the approved lesson script; preserve stable scene/cue IDs.
-- Use AI semantic audits as evidence/flags only; quantitative claims and material academic decisions require deterministic or qualified human review.
+- Use AI semantic audits as evidence/flags only; quantitative claims and material academic decisions require deterministic or qualified human review.\n- Run the AI Learning Director to choose 2D/3D/hybrid/text-first/motion/interactive approaches per objective; persist its schema-validated scene plan and rationale.\n- Create subject/grade benchmarks to detect visual modality overuse, poor readability, inappropriate complexity and weak pedagogical alignment.
 - Keep student-safe content separate from teacher master, answer keys, rubrics and internal academic evidence.
 
 Exit gate:
@@ -181,11 +185,11 @@ Exit gate:
 **Goal:** create the actual video and integrated student HTML from the approved package.
 
 Work:
-- Complete Canva page-to-scene and audio-to-scene/subtitle mappings.
+- Complete Canva page-to-scene and audio-to-scene/subtitle mappings.\n- Implement the Hybrid Visual Engine: HTML/CSS, SVG, MathJax/KaTeX, Three.js, motion components and Canva asset adapter.\n- Render important text/equations as crisp HTML/SVG/vector overlays, never as low-resolution 3D textures; keep labels separate from 3D objects.\n- Support declarative, schema-validated Three.js scene specifications with safe allowlisted primitives; never execute arbitrary AI-generated JavaScript.\n- Provide WebGL/mobile performance budgets, lazy loading, reduced-motion support and equivalent 2D fallback.
 - Pre-render backtest checks scene coverage, measured audio fit, pauses, subtitle timing, checkpoint timing, visual page availability and all manifest references.
 - Generate low-resolution preview for inspection before full render.
 - Render with the isolated FFmpeg worker; do not run long FFmpeg jobs in short serverless requests.
-- Audit actual MP4 bytes: metadata, streams, full decode, duration, A/V alignment, black/frozen/blank intervals, silence/clipping, subtitle presence, OCR and checksum.
+- Audit actual MP4 bytes: metadata, streams, full decode, duration, A/V alignment, black/frozen/blank intervals, silence/clipping, subtitle presence, OCR, equation/text legibility at mobile size and checksum.
 - Assemble one integrated student HTML experience: approved explanation, embedded video/audio, guided practice, independent practice, transfer, checkpoints, feedback, reflection and progress.
 - Validate HTML package schema, asset references, student-safe payload, mobile/keyboard/accessibility, sandbox and parent messaging.
 - Preserve active learner/session-scoped reset; no cross-student reset.
@@ -300,6 +304,111 @@ Failure states include `UPLOAD_RETRY`, `PROCESSING_FAILED`, `EMBED_CHECK_FAILED`
 - No video becomes public without explicit approval.
 - The source MP4 remains retained in CADAS immutable storage with its checksum.
 
+## 5B. AI Learning Director and adaptive visual decision system
+
+**Goal:** AI decides the most pedagogically effective representation for each learning objective and scene. It must not default every lesson to video, Canva, 2D, or 3D. It selects the simplest visual form that makes the concept understandable, age-appropriate, accurate and readable.
+
+### Decision responsibility
+
+Gemini is the primary planning/reasoning model for the first implementation, reusing the existing Gemini credential infrastructure already operated by CADAS Voice Studio where the enabled model/API permissions allow it. This is reuse of credential infrastructure, not a requirement to route planning through the TTS endpoint. CADAS Video owns a separate server-side AI-planning adapter/service; CADAS Audio remains the narration/TTS service. Model names, API versions, quotas and capabilities must be configuration-driven and verified against the actual Google Cloud project. Never assume a Charon TTS model is also a general-purpose planning model.
+
+The AI Learning Director receives approved source dossiers and exact version pins; subject, grade, program, session, learning objectives, prerequisites and expected misconceptions; approved thematic concept and narrative constraints; student age/readability/accessibility requirements; available production capabilities, asset catalog, render budgets and provider availability; lesson duration, narration constraints and assessment/checkpoint requirements.
+
+It returns a versioned, schema-validated decision package containing concept decomposition; per-scene representation choice and rationale; selected modality (text/typography, 2D diagram, SVG, chart/table, whiteboard, motion graphics, illustration, photo, 3D/Three.js, simulation, or deliberate hybrid); why a more complex modality is or is not needed; scene sequence/storyboard; camera/animation instructions where relevant; on-screen text, labels, equations, narration cues, duration and transition; student interaction/checkpoint opportunities; source claim IDs and asset references; accessibility/mobile/contrast/typography/cognitive-load constraints; risk flags, uncertainty and human-review requirements.
+
+### Modality selection policy
+
+The AI must choose by learning objective, not novelty:
+- **2D / SVG / diagrams:** preferred for number relationships, fractions, place value, arithmetic, tables, charts, timelines, process diagrams, language structure and most formula explanations when spatial depth adds no learning value.
+- **Three.js / 3D:** use when depth, rotation, spatial relationships, cross-sections, perspective, physical structure or manipulable objects materially improve understanding (e.g. solids, geometry, spatial coordinates, selected science models).
+- **2D + 3D hybrid:** use 3D to demonstrate spatial behavior and a separate 2D/HTML/SVG layer for definitions, dimensions, equations, labels and worked calculations.
+- **Whiteboard / stepwise motion graphics:** use for derivations, calculation procedures, sentence analysis, worked examples and sequential reasoning.
+- **Illustration / photo / map / timeline:** use when context, real-world recognition, geography, history or narrative comprehension is the learning target.
+- **Interactive HTML / simulation:** use when learners benefit from manipulating variables, testing predictions, receiving immediate feedback or exploring multiple cases.
+- **Text-first presentation:** use when the reading passage, language form, source document or precise notation is itself the learning content.
+- **Canva:** remains an editable visual-authoring option and source of approved assets, not a mandatory renderer and not a dependency on Canva Video Generator.
+
+AI must justify every 3D scene with an explicit learning benefit. If 2D communicates the same concept more clearly, choose 2D. Do not add 3D merely for decoration. A lesson may mix modalities scene by scene.
+
+### Gemini service and key reuse
+
+- Inspect the current Voice Studio environment/configuration and actual Google Cloud project before implementation. Reuse the existing server-side Gemini key pool only where project permissions, billing, quota, terms and model availability permit.
+- Keep AI planning calls in a dedicated CADAS Video adapter/service with separate purpose-specific configuration, model allowlist, prompt/version registry, structured-output schema, timeout, retry, quota and cost controls.
+- Keep TTS/voiceover endpoints focused on audio generation. Do not overload the TTS endpoint with storyboard/scene planning.
+- Do not expose keys to browser code, generated HTML, client bundles, logs or public repository files. Do not copy secret values between services; use an approved server-side secret mechanism and least privilege.
+- Support provider/model substitution through a stable internal interface. A model change must trigger planner regression tests and versioned output, not silently alter approved lessons.
+- Record model/provider/version, prompt-template version, schema version, input manifest hash, output hash, token/cost metadata where available, timestamp and validation findings. Never log secret values or unnecessary student personal data.
+- AI-generated content is a draft decision until deterministic checks and required human approval pass.
+
+### Scene specification and renderer contract
+
+Create a stable, versioned scene-specification schema (JSON Schema or equivalent) consumed by deterministic renderers. At minimum it must express scene ID/order, learning objective, concept/claim IDs and source citations; modality and renderer (HTML, SVG, Three.js, motion, image, video, hybrid); duration, narration segment/cue IDs, subtitle cues and transition; viewport/aspect ratios and responsive layout constraints; text blocks, semantic roles, font-size tokens, line lengths, contrast and safe areas; math expressions in canonical source form plus rendered MathJax/KaTeX/SVG representation and deterministic validation; 2D geometry/diagram data or 3D scene graph, camera, lighting, material, animation and interaction parameters; labels/annotations as separate accessible 2D overlay elements, never baked into a 3D texture for instructional text; interaction/checkpoint type, expected response contract and student-safe feedback; asset IDs, immutable references, licenses/rights and checksums; fallback representation, reduced-motion behavior and accessibility description; QA assertions and human-review flags.
+
+The schema must reject unknown/unsafe executable payloads. Do not execute arbitrary Gemini-generated JavaScript. Use allowlisted declarative scene primitives and trusted renderer components. If code generation is later introduced, it must run in a sandbox with strict resource/network restrictions and code review.
+
+### Hybrid Visual Engine
+
+Build reusable, deterministic rendering components:
+- **HTML/CSS:** page layout, responsive typography, captions, tables, reading passages and controls.
+- **SVG:** crisp 2D diagrams, geometry, arrows, axes, charts, labels and annotations.
+- **MathJax or KaTeX:** mathematical notation rendered as text/vector output, with source expression retained for verification and accessibility.
+- **Three.js:** 3D objects, camera, lighting, animation and interactive spatial exploration.
+- **Motion layer:** controlled transitions, highlights, step reveals and whiteboard-style explanations.
+- **Canva adapter:** editable design assets and page exports where useful.
+- **FFmpeg:** deterministic composition, audio/video muxing, subtitles and final MP4 rendering.
+- **HTML Player:** interactive lesson version, including Three.js scenes when appropriate, with progress and checkpoint integration.
+
+Use shared design tokens and component library across subjects/grades, but do not force identical visual treatment on different learning objectives. Prefer reusable pedagogical components over one-off decorative effects.
+
+### Text, equations and visual legibility — non-negotiable
+
+Instructional text must remain crisp and readable at the final video resolution and on common mobile screens:
+- Never rasterize important instructional text into a low-resolution image or 3D texture. Render text as HTML/SVG/vector overlays or a verified high-resolution equivalent.
+- Keep labels, equations, dimensions, subtitles and annotations on a separate 2D layer over/alongside 3D scenes.
+- Use MathJax/KaTeX or equivalent deterministic math rendering; preserve the canonical expression and test symbols, superscripts, fractions, roots, units and Indonesian punctuation.
+- Define minimum font-size tokens by output resolution and mobile viewport; test at actual rendered size, not only in authoring preview.
+- Enforce contrast, line length, line spacing, safe margins, subtitle readability, non-overlap and adequate display time.
+- Avoid busy backgrounds behind text; use solid/controlled panels when necessary.
+- Prevent camera motion, object animation or transitions from obscuring formulas and labels.
+- Support captions, keyboard navigation, screen-reader descriptions, reduced motion and color-independent meaning.
+- OCR and visual inspection must detect clipped, missing, overlapping, distorted or incorrect text/equations. OCR is a detection aid, not proof of mathematical correctness.
+- A scene fails QA if required text cannot be read on a representative mobile viewport or at normal playback speed.
+
+### AI planning QA and human controls
+
+- Run schema validation and policy checks before any renderer consumes a scene plan.
+- Verify that each modality decision is supported by the objective and that the scene teaches the intended concept rather than merely illustrating its topic.
+- Check concept progression, cognitive load, age suitability, visual consistency, source traceability, accessibility and time budget.
+- Independently recompute mathematics and data visualizations; never trust model-generated numerical geometry, axes, labels or answer keys without deterministic checks.
+- Compare the storyboard, rendered scene, approved source and narration; flag omissions, unsupported claims, misleading scale/perspective and contradictions.
+- Keep academic approval separate from production approval. Human reviewers can override a modality decision with a reason; the override is versioned and becomes the approved plan.
+- Changes to source, scene plan, prompt/model version, renderer version, assets, script or output hashes invalidate dependent QA/approval according to the dependency graph.
+- Maintain a representative benchmark set across subjects and grades, with expected modality decisions and rubric-scored visual/learning outcomes. Track overuse of 3D, readability failures, revision rate, render cost and learner comprehension evidence.
+
+### Exit gate
+
+- AI Learning Director produces valid, traceable scene plans from approved source material.
+- Benchmark lessons demonstrate appropriate choices across 2D, 3D, hybrid, text-first, diagrams, motion graphics and interaction.
+- A 3D scene is selected only when it provides a documented learning benefit; equivalent 2D alternatives are compared during pilot evaluation.
+- Math/text remains crisp and readable in rendered MP4 and HTML at desktop and mobile sizes.
+- No arbitrary model-generated code is executed; malformed/unsafe plans are rejected.
+- A human reviewer can inspect, revise, approve and reproduce the exact plan version.
+- The same approved scene specification can produce a video render and an interactive HTML experience with consistent content and source provenance.
+
+## 5C. Visual production and learning experience principles
+
+These principles apply to every subject, grade, program and output:
+1. Learning objective and academic accuracy outrank visual novelty.
+2. Use the least complex modality that teaches the concept effectively; use 3D only where spatial depth/manipulation adds value.
+3. Thematic storytelling attracts attention but must not distort facts, distract from the objective or introduce irrelevant cognitive load.
+4. Text, formulas, passages, labels and subtitles are first-class content, not decoration.
+5. Video and interactive HTML must share one approved lesson/scene source of truth; interaction may extend the lesson but must not contradict the video.
+6. Every scene has a reason to exist, an expected learner takeaway and a source/claim trace.
+7. Keep teacher-only answers, rubrics, internal prompts and reviewer notes out of student media and HTML payloads.
+8. Provide graceful fallback when WebGL/3D is unavailable: static SVG/2D diagram with equivalent labels and explanation.
+9. Respect device performance: mobile-first budgets for polygon count, texture size, draw calls, memory, startup time and frame rate; lazy-load 3D and provide a poster/fallback.
+10. Evaluate learning effectiveness, not just rendering quality. Pilot feedback and comprehension checks inform revisions.
+
 ## 6. Cross-repository API and package contract
 
 CADAS Video → CADAS app release payload must be versioned and schema-validated. Minimum logical fields:
@@ -335,7 +444,7 @@ The CADAS app must verify publisher identity, package schema, release status, ha
 |---|---|---|
 | Source/dossier | Complete, pinned and valid chapter | Missing source, stale pin, wrong program/grade, count mismatch |
 | Academic | Correct examples, keys and approved method | Wrong answer, false shortcut, scope violation, leaked answer |
-| Thematic/design | Objective-aligned story and scene mapping | Theme changes facts, prerequisite skip, unreadable/overloaded scene |
+| Thematic/design | Objective-aligned story and scene mapping | Theme changes facts, prerequisite skip, unreadable/overloaded scene |\n| AI visual planning | Correct 2D/3D/hybrid decision with rationale and valid scene schema | 3D novelty bias, wrong modality, unsafe payload, missing source claim, unsupported visual claim |\n| Visual engine | SVG/MathJax/Three.js/HTML render and equivalent fallback | WebGL unavailable, mobile slowdown, unreadable overlay, broken fallback, unsafe scene data |\n| Typography/math | Crisp formulas, labels and passages at target resolution | OCR mismatch, clipped text, malformed symbols, overlap, unreadable mobile output |
 | Canva | Real export with correct page mapping/hash | Missing page, wrong dimensions, stale thumbnail URL, changed export |
 | Audio | Real Charon WAV, measured duration and playback | Mock provider, invalid WAV, clipped/missing/duplicated speech, quota/auth failure |
 | Timing/subtitles | Correct scene/audio/caption/checkpoint alignment | Overflow, drift, orphan cue, checkpoint answer leakage |
@@ -351,7 +460,7 @@ CADAS material automation is ready for controlled student use only when all of t
 
 - Dedicated production control plane, persistent database, OIDC, private storage and durable workers are operational.
 - Real Canva page exports and real Gemini Charon audio have been ingested and verified.
-- A complete G04 lesson has passed academic, visual, audio, timing, renderer, HTML, accessibility and security QA.
+- AI Learning Director has passed modality-selection benchmarks and a human-reviewed G04 visual pilot.\n- A complete G04 lesson has passed academic, visual, typography/math legibility, audio, timing, renderer, HTML, accessibility and security QA.
 - Separate academic and production approvals are recorded against exact immutable hashes.
 - CADAS app imports the released package and supports teacher assignment, student access, progress/submission and teacher review.
 - Restore, retry, rollback, revocation and incident reporting have been exercised.
