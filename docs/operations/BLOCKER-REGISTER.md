@@ -4,14 +4,12 @@
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
-**Latest fully verified G04-focused CI commit:** `9e19454198a75db5a6925680792d063c1647f479`  
-**Verification note:** CI 5/5 PASS pada baseline `cac0f4d` (run [48933408484](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484)); run tersebut juga membangun dan menyimpan sembilan HTML draft G04. Commit dokumentasi setelah baseline ini tetap harus diverifikasi dengan run CI-nya sendiri.  
-**Latest CI:** [#231 PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48693281142)  
+**Latest fully verified CI:** [#1166 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592), commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3` (main HEAD, 2026-12-14); runs #1164 (`d16ab2e…`) and #1165 (`1dd7a97…`) also passed. Historical verified baselines retained for reference only: #1087 (`9e194541…`, 86 tests), #462 (`cac0f4d…`, built the nine G04 HTML drafts), #231 (`2649853…`). Documentation commits after any baseline must still be verified by their own CI run.  
 **Branch policy:** main only; one branch.
 
 ## Current G04 pilot status — 2026-12-14
 
-**Latest fully completed CI:** [#1087 PASS — 5/5 jobs, 86 tests](https://github.com/saintmi/cadas-video-production/actions/runs/49164573125), commit `9e19454198a75db5a6925680792d063c1647f479`. The exact run verified G04 preflight, Gemini client/CLI and prompt files, YouTube processing gate, API, database, renderer and Chromium player.
+**Latest fully completed CI:** [#1166 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592), commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. The verify job runs G04 preflight, session/raw-theme synchronization, arithmetic fixtures, M09 integration, delivery-map and video-plan backtests, Gemini client/CLI and prompt contract tests, the YouTube processing gate, dossier validation, typecheck/unit/lint/build, the G04 HTML build with privacy backtest and the YouTube-HTML backtest; the other jobs cover API container, disposable database migration, renderer container and Chromium player smoke.
 
 **Verified by CI #1075:**
 - G04 structural preflight passed for 9 chapter dossiers and exactly 48 sessions: 36 online and 12 manual. The preflight emits source hashes and explicitly reports human approvals, zero real YouTube records and public teacher-key exposure as release gates.
@@ -20,7 +18,7 @@
 - All five CI jobs passed: verify, API container, disposable database migration, Chromium player and renderer container.
 
 **Not yet proven by CI or live services:**
-- No real Gemini audit has run; no authorized Gemini secret is configured for this execution path.
+- Live Gemini audits have run for G04-M01 only: 49221141766 (AUD-001–006) and follow-up 49224406963 (AUD-001–004, disposition HOLD). A third re-audit of the current revised hashes is pending owner dispatch; M02–M09 have not been audited; no authorized key is configured for a durable runtime path.
 - No real Charon narration or final instructional MP4 has been generated and accepted.
 - No real YouTube publication record exists for G04 (0/36 verified online sessions at the last preflight).
 - No representative student-account/device playback test has been completed.
@@ -32,9 +30,9 @@
 |---|---|---|---|
 | G04-01 | P0 | Curriculum/session approval | Structural baseline is 9 chapters, 12 cycles, 48 sessions (36 online + 12 manual). Owner/qualified academic approval of the exact session plan is still pending. |
 | G04-02 | P0 | Official source and claim traceability | G04-M01 has a partial direct page-level crosswalk to the official Grade IV book and 2025 Fase B guide. M02–M09 still need claim-level source dispositions and qualified review. |
-| G04-03 | P0 | AI audit and academic review | Gemini JSON client, G04 source-audit prompt v1, CLI runner and main-branch GitHub Actions workflow_dispatch are implemented and covered by mock contract tests. Live run has not happened; independent external LLM and qualified human review remain outstanding. |
+| G04-03 | P0 | AI audit and academic review | Gemini JSON client, G04 source-audit prompt v1, CLI runner and main-branch GitHub Actions workflow_dispatch are implemented and covered by mock contract tests. Two live M01 audits completed: 49221141766 (AUD-001–006) and 49224406963 (AUD-001–004, HOLD). Third re-audit of the revised hashes is pending owner dispatch; M02–M09 unaudited; independent external LLM and qualified human review remain outstanding. |
 | G04-04 | P0 | Gemini credential/model | One owner-authorized `GEMINI_API_KEY` GitHub Actions secret is required for the pilot audit workflow; a separate Vercel Sensitive secret will be needed for the later durable runtime. Voice Studio currently has 35 numbered keys: 3 are Sensitive and 32 still carry readable-secret warnings; Video Production has no project-scoped environment variables. No key values have been decrypted, copied or changed. Do not copy the Voice Studio key pool or rotate keys to evade quotas. |
-| G04-05 | P0 | Teacher answer-key exposure | Teacher/QA answer keys remain in this public repository. Student release is blocked until the repository is made private or teacher keys are moved to an access-controlled private store. No visibility change was made. |
+| G04-05 | P0 | Teacher answer-key exposure | Owner decision 2026-12-14: public-repository teacher-key exposure is an ACCEPTED OPERATIONAL RISK for an ordinary SD/SMP learning product, not a student-release blocker; no visibility change, key relocation or history rewrite is required. The structural boundary remains mandatory and CI-enforced: generated student HTML/video/public lesson assets must not expose teacher-only answer keys or private rubrics (HTML privacy backtest stays in the verify job). |
 | G04-06 | P0 | Charon narration | Existing Voice Studio integration script requires authenticated CADAS Audio access and verifies real Gemini WAV output. Live generation/retrieval for G04 has not yet been demonstrated. |
 | G04-07 | P0 | Final video/render pipeline | M01 has an animated HTML experience and the repository has FFmpeg worker foundations; a real approved G04 instructional MP4 with source/scene/audio QA is not yet evidenced. |
 | G04-08 | P0 | YouTube publication and HTML binding | Publisher now waits for processingStatus=succeeded and uploadStatus=processed, checks channel and duration, and records source MP4 SHA-256. HTML rejects incomplete records. Live OAuth upload, student-context playback and exact session E2E remain unverified. |
@@ -49,7 +47,7 @@
 - M03's multiplication/division boundary remains 100 until the CP/essential-material wording discrepancy is resolved by academic authority.
 - M07 Q07 remains HOLD and excluded from student-facing outputs.
 - Do not mark a chapter approved because an HTML page, MP4 or CI artifact exists.
-- Do not publish a student package while teacher answer keys remain accessible through the public repository.
+- Do not publish a student package whose generated HTML/video/public assets fail the student/teacher separation checks. Public-repository teacher-key exposure itself is an owner-accepted operational risk (G04-05, 2026-12-14) and does not block publication by itself.
 
 ## Environment and release boundaries
 
@@ -110,6 +108,6 @@ New governing standards and expanded chapter templates have been committed:
 - [CADAS Academic Content Standard](../../production/standards/ACADEMIC-CONTENT-STANDARD.md)
 - [G04 Integrated Audit](../../production/chapters/mathematics/sd/G04-INTEGRATED-AUDIT.md)
 
-**Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. The chapter registry reports 78 dossier codes, while recursive tree inventory returned 79 chapter directories; reconcile the discrepancy before declaring complete coverage.
+**Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. RESOLVED 2026-12-14: the earlier "78 registry codes vs 79 chapter directories" discrepancy was a counting-rule issue — the tree contains 79 `chapter.json` files of which one is `production/chapters/_template/chapter.json`; the authoritative count is 78 registered dossiers and `validate-chapter-dossiers.mjs` passes on that basis.
 
 The CADAS application guide establishes human-led learning, a single integrated HTML learning experience, embedded YouTube video, AI as assessment/analysis support rather than student teacher, distinct mastery dimensions, and package/teacher-configured timers. These are authoring constraints, not an excuse to invent missing academic source content.
