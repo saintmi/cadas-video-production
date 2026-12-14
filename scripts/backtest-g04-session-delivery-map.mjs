@@ -40,7 +40,7 @@ for (const line of manual) {
   sessionIds.push(sessionId);
   if (cells.length !== 7) failures.push(`${sessionId}: expected 7 columns, found ${cells.length}`);
   for (const [name, value] of Object.entries({ evidenceSource, diagnostic, intervention, recheck, workload, followup })) if (!value) failures.push(`${sessionId}: missing ${name}`);
-  if (!/60 min/.test(workload ?? "") || !/teacher mini-lesson\/demo max 15/.test(workload ?? "") || !/student practice 25/.test(workload ?? "") || !/technical discussion\/feedback 10/.test(workload ?? "")) failures.push(`${sessionId}: manual workload allocation incomplete`);
+  if (!/60 min/.test(workload ?? "") || !/student warm-up\/evidence check 5/.test(workload ?? "") || !/teacher instruction\/demo 10/.test(workload ?? "") || !/student practice 30/.test(workload ?? "") || !/feedback\/discussion 10/.test(workload ?? "") || !/transfer recheck 5/.test(workload ?? "")) failures.push(`${sessionId}: manual workload must be 5+10+30+10+5 minutes`);
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
@@ -48,4 +48,4 @@ if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push("s
 if (generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("generator references retired delivery source");
 if (content.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("canonical map references retired delivery source");
 if (failures.length) { console.error("G04 canonical session delivery-map backtest FAILED:"); for (const failure of failures) console.error(`- ${failure}`); process.exit(1); }
-console.log("G04 canonical session delivery-map backtest PASS: 36 online + 12 manual; prompts, IDs, hints, workload and follow-up synchronized.");
+console.log("G04 canonical session delivery-map backtest PASS: 36 online + 12 manual; prompts, IDs, hints, 60-minute manual timing and follow-up synchronized.");
