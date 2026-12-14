@@ -1,0 +1,117 @@
+import { createHash, createHmac } from "node:crypto";
+import { createReadStream } from "node:fs";
+import { mkdir, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { Readable } from "node:stream";
+
+export type S3Config = {
+  endpoint: string;
+  bucket: string;
+  region: string;
+  accessKey: string;
+  secretKey: string;
+};
+
+export function parseObjectUri(uri: string, expectedBucket: string): string {
+  const parsed = new URL(uri);
+  if (parsed.protocol !== "s3:" || parsed.hostname !== expectedBucket) {
+    throw new Error("Asset URI must use the configured private s3:// bucket.");
+  }
+  const key = decodeURIComponent(parsed.pathname.replace(/^\/+/, ""));
+  if (!key || key.split("/").some((part) => part === "." || part === "..") || key.includes("\0")) {
+    throw new Error("Object key is invalid.");
+  }
+  return key;
+}
+
+function sha256(value: string | Buffer): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+function hmac(key: Buffer | string, value: string): Buffer {
+  return createHmac("sha256", key).update(value).digest();
+}
+function signingKey(secret: string, date: string, region: string): Buffer {
+  return hmac(hmac(hmac(hmac("AWS4" + secret, date), region), "s3"), "aws4_request");
+}
+function encodedPath(value: string): string {
+  return value.split("/").map((part) => encodeURIComponent(part)).join("/");
+}
+async function fileHash(filePath: string): Promise<string> {
+  const hash = createHash("sha256");
+  await new Promise<void>((resolve, reject) => {
+    const stream = createReadStream(filePath);
+    stream.on("data", (chunk) => hash.update(chunk));
+    stream.once("error", reject);
+    stream.once("end", resolve);
+  });
+  return hash.digest("hex");
+}
+
+export class S3ObjectStorage {
+  private readonly endpoint: URL;
+  constructor(private readonly config: S3Config) {
+    this.endpoint = new URL(config.endpoint);
+    if (this.endpoint.protocol !== "https:" && this.endpoint.hostname !== "localhost" && this.endpoint.hostname !== "127.0.0.1") {
+      throw new Error("Object storage endpoint must use HTTPS outside localhost.");
+    }
+    if (!config.bucket || !config.region || !config.accessKey || !config.secretKey) {
+      throw new Error("Object storage bucket, region and credentials are required.");
+    }
+  }
+
+  private signedRequest(method: "GET" | "PUT", key: string, payloadHash: string, contentType?: string): { url: URL; headers: Record<string, string> } {
+    const url = new URL(this.endpoint);
+    const basePath = url.pathname.replace(/\/+$/, "");
+    url.pathname = basePath + "/" + encodedPath(this.config.bucket) + "/" + encodedPath(key);
+    const now = new Date();
+    const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
+    const date = amzDate.slice(0, 8);
+    const host = url.host;
+    const headers: Record<string, string> = {
+      host,
+      "x-amz-content-sha256": payloadHash,
+      "x-amz-date": amzDate
+    };
+    if (contentType) headers["content-type"] = contentType;
+    const signedHeaders = Object.keys(headers).sort().join(";");
+    const canonicalHeaders = Object.keys(headers).sort().map((name) => name + ":" + headers[name].trim() + "\n").join("");
+    const canonicalRequest = [method, url.pathname, "", canonicalHeaders, signedHeaders, payloadHash].join("\n");
+    const scope = date + "/" + this.config.region + "/s3/aws4_request";
+    const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, sha256(canonicalRequest)].join("\n");
+    const signature = createHmac("sha256", signingKey(this.config.secretKey, date, this.config.region)).update(stringToSign).digest("hex");
+    const authorization = "AWS4-HMAC-SHA256 Credential=" + this.config.accessKey + "/" + scope + ", SignedHeaders=" + signedHeaders + ", Signature=" + signature;
+    const requestHeaders = { ...headers, authorization };
+    delete requestHeaders.host;
+    return { url, headers: requestHeaders };
+  }
+
+  async download(uri: string, destination: string, expectedSha256: string): Promise<{ sha256: string; byteSize: number }> {
+    const key = parseObjectUri(uri, this.config.bucket);
+    const request = this.signedRequest("GET", key, sha256(""));
+    const response = await fetch(request.url, { method: "GET", headers: request.headers, signal: AbortSignal.timeout(120_000) });
+    if (!response.ok) throw new Error("Object storage GET failed with HTTP " + response.status + ".");
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const digest = sha256(bytes);
+    if (digest !== expectedSha256.toLowerCase()) throw new Error("Source asset checksum mismatch: " + key);
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, bytes, { flag: "wx" });
+    return { sha256: digest, byteSize: bytes.byteLength };
+  }
+
+  async uploadFile(source: string, key: string, contentType: string): Promise<{ uri: string; sha256: string; byteSize: number }> {
+    const info = await stat(source);
+    if (!info.isFile() || info.size <= 0) throw new Error("Artifact must be a non-empty regular file.");
+    const digest = await fileHash(source);
+    const request = this.signedRequest("PUT", key, digest, contentType);
+    const stream = Readable.toWeb(createReadStream(source));
+    const response = await fetch(request.url, {
+      method: "PUT",
+      headers: { ...request.headers, "content-length": String(info.size) },
+      body: stream as unknown as BodyInit,
+      duplex: "half",
+      signal: AbortSignal.timeout(30 * 60_000)
+    } as RequestInit & { duplex: "half" });
+    if (!response.ok) throw new Error("Object storage PUT failed with HTTP " + response.status + ".");
+    return { uri: "s3://" + this.config.bucket + "/" + key, sha256: digest, byteSize: info.size };
+  }
+}
