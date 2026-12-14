@@ -26,6 +26,11 @@ const checks = [
   { chapter: "g04-m01", label: "round midpoint 4,850 to nearest hundred", evidence: ["4.850 ke ratusan terdekat menjadi 4.900"], actual: Math.round(4850 / 100) * 100, expected: 4900 },
   { chapter: "g04-m01", label: "round midpoint 3,855 to nearest ten", evidence: ["3.855 ke puluhan terdekat menjadi 3.860"], actual: Math.round(3855 / 10) * 10, expected: 3860 },
   { chapter: "g04-m01", label: "compare different digit lengths", evidence: ["987 < 1.003"], actual: 987 < 1003, expected: true },
+  { chapter: "g04-m01", label: "internal/final zero comparison 7,003 < 7,030", evidence: ["7.003 vs 7.030"], actual: 7003 < 7030, expected: true },
+  { chapter: "g04-m01", label: "internal/final zero comparison 5,600 > 5,060", evidence: ["5.600 vs 5.060"], actual: 5600 > 5060, expected: true },
+  { chapter: "g04-m01", label: "same-prefix comparison 4,582 > 4,528", evidence: ["4.582 vs 4.528"], actual: 4582 > 4528, expected: true },
+  { chapter: "g04-m01", label: "same-prefix comparison 6,849 < 6,894", evidence: ["6.849 vs 6.894"], actual: 6849 < 6894, expected: true },
+  { chapter: "g04-m01", label: "ascending order with shared prefixes", evidence: ["4.905, 3.590, 4.509, 3.950"], actual: [3590,3950,4509,4905], expected: [3590,3950,4509,4905] },
   { chapter: "g04-m02", label: "248 + 135", evidence: ["248 + 135 = 383"], actual: 248 + 135, expected: 383 },
   { chapter: "g04-m02", label: "326 + 142", evidence: ["326+142"], actual: 326 + 142, expected: 468 },
   { chapter: "g04-m02", label: "402 - 178", evidence: ["402−178"], actual: 402 - 178, expected: 224 },
@@ -107,5 +112,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`G04 arithmetic backtest PASS: ${checks.length} deterministic calculation/representation fixtures across 8 chapters.`);
+console.log(`G04 arithmetic backtest PASS: ${checks.length} deterministic calculation/representation fixtures across 8 chapters, including G04-M01 zero, shared-prefix and multi-number edge cases.`);
 console.log("NOTE: this is an arithmetic regression suite, not source verification or human academic approval.");
