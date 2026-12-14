@@ -12,7 +12,7 @@ const authenticate = createOidcAuthenticator({
   jwksUrl: process.env.OIDC_JWKS_URL!
 });
 const bootstrapAdmins = new Set((process.env.PLATFORM_ADMIN_IDENTITIES ?? "").split(",").map((value) => value.trim()).filter(Boolean));
-const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET });
+const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET, queueEnabled: process.env.RENDER_QUEUE_ENABLED === "true" });
 const port = Number(process.env.API_PORT ?? 8787);
 server.listen(port, "0.0.0.0", () => process.stdout.write("CADAS Video API listening on " + port + "\n"));
 const shutdown = () => { server.close(() => { void pool.end().then(() => process.exit(0)); }); };
