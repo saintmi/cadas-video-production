@@ -61,7 +61,7 @@ Video bukan penjelasan satu arah. Untuk tiap teknik, tampilkan soal lengkap, aju
 - **Pola:** video melanjutkan 4,9,14; HTML melanjutkan 7,11,15.
 - **Nilai hilang:** video menyelesaikan 38+□=60 dengan cek substitusi; HTML menyelesaikan □−9=17.
 
-Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji pembagian tepat, atau menganggap faktor sama dengan kelipatan), bukan sekadar menampilkan jawaban benar. Jangan tampilkan kunci guru pada layar siswa.
+Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji pembagian tepat, atau menganggap faktor sama dengan kelipatan), bukan sekadar menampilkan jawaban benar. Setiap checkpoint meminta siswa mencoba dan menjelaskan strategi.
 
 
 ## Canonical session map — authoritative 48-session allocation
@@ -75,12 +75,12 @@ Tiap video menunjukkan kesalahan nyata (misalnya menyebut 8 faktor 30 tanpa uji 
 | M04-C1-O3 | Online O3 — Apply & Reason | Menemukan pola aditif dan nilai hilang, lalu memverifikasi aturan. | V-G04-M04-C1-O3: 4,9,14,... dan 38+□=60. | H-G04-M04-C1-O3: HTML-M04-PAT-01 (7,11,15,...) dan HTML-M04-UNK-01 (□−9=17). | Hint: uji selisih tetap dan substitusi kembali. Feedback: pola +4 menghasilkan 19,23; kotak bernilai 26. | Aturan pola dan verifikasi nilai. |
 | M04-C1-MANUAL | Manual — Teacher Clinic | Menilai pembedaan faktor/kelipatan dan kemampuan menjelaskan aturan pola. | Tidak ada video wajib. | Guru memberi bilangan dan pola baru tanpa memberi tahu jenis strategi. | Hint tidak diberikan di awal; guru meminta siswa menjelaskan bukti. Feedback menanggapi alasan, bukan kecepatan. | Transfer dan keputusan penguatan. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
 
 
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
