@@ -173,6 +173,13 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
   }
 }
 
+export async function runOneJob(pool: Pool, storage: S3ObjectStorage, workerId: string, secret: Buffer, workRoot: string): Promise<boolean> {
+  const job = await claim(pool, workerId, secret);
+  if (!job) return false;
+  await processJob(pool, storage, workerId, secret, job, workRoot);
+  return true;
+}
+
 async function main(): Promise<void> {
   const workerId = process.env.WORKER_ID?.trim() || "cadas-video-worker-" + randomUUID();
   const secret = workerSecret();

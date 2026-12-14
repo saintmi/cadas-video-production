@@ -62,7 +62,7 @@ export class S3ObjectStorage {
   private signedRequest(method: "GET" | "PUT", key: string, payloadHash: string, contentType?: string): { url: URL; headers: Record<string, string> } {
     const url = new URL(this.endpoint);
     const basePath = url.pathname.replace(/\/+$/, "");
-    url.pathname = basePath + "/" + encodedPath(this.config.bucket) + "/" + encodedPath(key);
+    url.pathname = basePath + "/" + encodedPath(this.config.bucket) + (key ? "/" + encodedPath(key) : "");
     const now = new Date();
     const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
     const date = amzDate.slice(0, 8);
@@ -83,6 +83,12 @@ export class S3ObjectStorage {
     const requestHeaders = { ...headers, authorization };
     delete requestHeaders.host;
     return { url, headers: requestHeaders };
+  }
+
+  async createBucket(): Promise<void> {
+    const request = this.signedRequest("PUT", "", sha256(""));
+    const response = await fetch(request.url, { method: "PUT", headers: request.headers, signal: AbortSignal.timeout(30_000) });
+    if (!response.ok && response.status !== 409 && response.status !== 400) throw new Error("Object storage bucket creation failed with HTTP " + response.status + ".");
   }
 
   async download(uri: string, destination: string, expectedSha256: string): Promise<{ sha256: string; byteSize: number }> {
