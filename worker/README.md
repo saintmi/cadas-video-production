@@ -44,7 +44,7 @@ The worker currently renders still-image scenes with audio into H.264/AAC MP4 an
 
 ## Queue and database boundary
 
-The renderer CLI is not itself a deployed queue consumer. Migration 0008 adds signed worker-context validation, a non-login `NOBYPASSRLS` database role, lease-bound artifact insertion, and authenticated claim/heartbeat/finish functions. CI exercises those database contracts with disposable PostgreSQL.
+The renderer CLI is not itself a deployed queue consumer. Migration 0008 adds signed worker-context validation, a non-login `NOBYPASSRLS` worker role, a separate non-login `BYPASSRLS` function-owner role with narrowly scoped grants, lease-bound artifact insertion, authenticated claim/heartbeat/finish functions, and DB lifecycle transitions. CI exercises those database contracts with disposable PostgreSQL.
 
 The API render enqueue route is disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Do not enable `RENDER_QUEUE_ENABLED=true` until a long-running consumer is connected to a verified object-storage adapter, processes real job inputs, persists artifacts and audit evidence, handles retries/lease loss, and passes end-to-end recovery tests. Do not set the legacy `app.worker_identity='true'` database setting.
 
