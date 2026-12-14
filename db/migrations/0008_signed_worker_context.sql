@@ -22,6 +22,19 @@ BEGIN
 END
 $role$;
 ALTER ROLE cadas_video_worker NOLOGIN NOBYPASSRLS;
+DO $role$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cadas_video_worker_fn') THEN
+    CREATE ROLE cadas_video_worker_fn NOLOGIN BYPASSRLS;
+  END IF;
+END
+$role$;
+ALTER ROLE cadas_video_worker_fn NOLOGIN BYPASSRLS;
+GRANT USAGE, CREATE ON SCHEMA cadas_video TO cadas_video_worker_fn;
+GRANT SELECT ON cadas_video.security_config TO cadas_video_worker_fn;
+GRANT SELECT, UPDATE ON cadas_video.render_jobs TO cadas_video_worker_fn;
+GRANT SELECT, INSERT, UPDATE ON cadas_video.render_job_attempts TO cadas_video_worker_fn;
+GRANT UPDATE ON cadas_video.videos TO cadas_video_worker_fn;
 
 CREATE OR REPLACE FUNCTION cadas_video.current_worker_id()
 RETURNS text
@@ -231,6 +244,13 @@ AS $
       AND job.lease_expires_at>now()
   )
 $;
+
+ALTER FUNCTION cadas_video.current_worker_id() OWNER TO cadas_video_worker_fn;
+ALTER FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) OWNER TO cadas_video_worker_fn;
+ALTER FUNCTION cadas_video.claim_render_job(text, integer) OWNER TO cadas_video_worker_fn;
+ALTER FUNCTION cadas_video.heartbeat_render_job(uuid, text, integer) OWNER TO cadas_video_worker_fn;
+ALTER FUNCTION cadas_video.finish_render_job(uuid, text, boolean, jsonb, integer) OWNER TO cadas_video_worker_fn;
+REVOKE CREATE ON SCHEMA cadas_video FROM cadas_video_worker_fn;
 
 REVOKE ALL ON FUNCTION cadas_video.current_worker_id() FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) FROM PUBLIC;
