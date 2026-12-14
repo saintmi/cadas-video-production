@@ -59,7 +59,7 @@ for (const code of chapterCodes) {
   const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
   const teacherOnlyStart = learningSection.indexOf(teacherOnlyMarker);
   if (code === "G04-M01" && teacherOnlyStart < 0) {
-    throw new Error(`${code}: teacher-only boundary marker missing; refusing to build HTML to prevent answer-key leakage`);
+    throw new Error(`${code}: protected assessment-section boundary missing; refusing to build HTML`);
   }
   const learningText = code === "G04-M01"
     ? learningSection.slice(0, teacherOnlyStart).trim()
@@ -182,7 +182,7 @@ ${animatedExperience}
 <section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
 <section class="panel"><h2>Materi inti — preview</h2><pre class="material">${escapeHtml(learningText || "Bagian materi inti belum ditemukan.")}</pre></section>
 <section class="panel"><h2>Rencana alur video → latihan langsung</h2>
-<p class="muted">Player HTML terpadu: video sesi, latihan terbimbing, latihan mandiri, transfer, hint bertahap, feedback, dan penyimpanan progres lokal berada dalam satu pengalaman belajar. Slot video mengikuti Video ID kanonis. File MP4 final masih harus diproduksi dan ditempatkan pada folder media. Kunci jawaban guru tidak dibaca atau dipublikasikan.</p>
+<p class="muted">Player HTML terpadu: video sesi, latihan terbimbing, latihan mandiri, transfer, hint bertahap, feedback, dan penyimpanan progres lokal berada dalam satu pengalaman belajar. Slot video mengikuti Video ID kanonis. File MP4 final masih harus diproduksi dan ditempatkan pada folder media. .</p>
 <p class="meta">${onlineRows.length} sesi online · ${manualRows.length} sesi manual</p>
 <section class="panel"><h2>Identitas siswa</h2><div class="identity-grid"><label>Nama<input id="student-name" maxlength="100" autocomplete="name" required></label><label>Kelas<input id="student-class" maxlength="60" required></label></div><p class="hint">Progres tersimpan di perangkat ini berdasarkan nama, kelas, bab, dan sesi. Gunakan nama dan kelas yang sama untuk melanjutkan.</p><button id="start-learning" type="button">Mulai / lanjutkan belajar</button><p id="learner-status" class="meta" role="status"></p></section>
 <section id="lesson-content" class="panel" hidden><h2>Sesi pembelajaran online</h2><p class="meta">Setiap video langsung diikuti latihan terbimbing, latihan mandiri, dan tantangan transfer. Sesi manual dilakukan bersama guru dan tidak ditampilkan sebagai video siswa.</p>
