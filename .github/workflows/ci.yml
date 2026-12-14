@@ -145,10 +145,23 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      minio:
+        image: minio/minio:RELEASE.2025-02-07T23-21-09Z
+        env:
+          MINIO_ROOT_USER: minioadmin
+          MINIO_ROOT_PASSWORD: minioadmin-ci-password
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -f http://localhost:9000/minio/health/live || exit 1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        command: server /data
     steps:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
-        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client ffmpeg
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -157,6 +170,7 @@ jobs:
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
           npm run server:build
+          npm run worker:build
       - name: Apply migrations to disposable PostgreSQL
         env:
           PGPASSWORD: postgres
@@ -190,6 +204,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0006_signed_rls_context.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0007_membership_management.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0008_signed_worker_context.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0009_worker_manifest_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT DELETE ON cadas_video.project_members TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret,worker_context_secret) VALUES(true,decode(repeat('ab',32),'hex'),decode(repeat('cd',32),'hex'));"
@@ -256,6 +271,17 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SELECT set_config('app.worker_context_payload',json_build_object('audience','cadas-video-worker','workerId','worker-ci-2','expiresAt',extract(epoch FROM clock_timestamp())::bigint+60)::text,false); SELECT set_config('app.worker_context_signature',encode(public.hmac(convert_to(current_setting('app.worker_context_payload',false),'UTF8'),decode(repeat('cd',32),'hex'),'sha256'),'hex'),false); SET ROLE cadas_video_worker; INSERT INTO cadas_video.artifacts(video_id,manifest_version_id,render_job_id,kind,object_uri,sha256,mime_type,byte_size) SELECT video_id,manifest_version_id,id,'mp4','private://ci/worker.mp4',repeat('c',64),'video/mp4',1 FROM cadas_video.render_jobs WHERE idempotency_key='ci-queue-job'; RESET ROLE;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SELECT set_config('app.worker_context_payload',json_build_object('audience','cadas-video-worker','workerId','worker-ci-2','expiresAt',extract(epoch FROM clock_timestamp())::bigint+60)::text,false); SELECT set_config('app.worker_context_signature',encode(public.hmac(convert_to(current_setting('app.worker_context_payload',false),'UTF8'),decode(repeat('cd',32),'hex'),'sha256'),'hex'),false); SELECT cadas_video.finish_render_job(id,'worker-ci-2',true,NULL,0) FROM cadas_video.render_jobs WHERE idempotency_key='ci-queue-job';"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$do\$ BEGIN IF (SELECT count(*) FROM cadas_video.artifacts WHERE object_uri='private://ci/worker.mp4') <> 1 THEN RAISE EXCEPTION 'Signed worker artifact insert failed'; END IF; IF (SELECT count(*) FROM cadas_video.render_job_attempts WHERE status='succeeded' AND worker_id='worker-ci-2') <> 1 THEN RAISE EXCEPTION 'Worker success attempt history missing'; END IF; END \$do\$;"
+      - name: End-to-end durable worker, private S3 storage and expired-lease recovery
+        env:
+          DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/cadas_video_test
+          WORKER_DATABASE_URL: postgres://cadas_video_worker_login:ci-worker-password@localhost:5432/cadas_video_test
+          OBJECT_STORAGE_ENDPOINT: http://localhost:9000
+          OBJECT_STORAGE_BUCKET: cadas-worker-ci
+          OBJECT_STORAGE_REGION: us-east-1
+          OBJECT_STORAGE_ACCESS_KEY: minioadmin
+          OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
+        run: |
+          node dist-worker/worker/queue-e2e-smoke.js
       - name: Exercise API with PostgreSQL RLS and transactional outbox
         env:
           PGPASSWORD: postgres

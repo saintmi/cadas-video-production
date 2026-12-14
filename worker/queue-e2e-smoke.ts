@@ -9,7 +9,7 @@ import { S3ObjectStorage } from "./object-storage.js";
 import { runOneJob } from "./queue-consumer.js";
 
 const execFileAsync = promisify(execFile);
-const ensure = (condition: unknown, message: string): asserts condition => { if (!condition) throw new Error(message); };
+function ensure(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
 const secretHex = "ab".repeat(32);
 const workerId = "ci-durable-render-worker";
 async function main(): Promise<void> {
