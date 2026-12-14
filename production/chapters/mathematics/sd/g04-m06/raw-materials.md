@@ -113,7 +113,7 @@ Urutan setiap adegan: soal → prompt pikir singkat → demonstrasi alat/model �
 | M06-C1-O3 | Online O3 — Apply & Reason | Membedakan panjang, luas dan volume dengan satuan konkret yang tepat. | V-G04-M06-C1-O3: luas 18 ubin satuan; volume 3 lapisan × 4 kubus =12 kubus satuan. | H-G04-M06-C1-O3: HTML-M06-AREA-01 (15 ubin) dan HTML-M06-VOL-01 (2 lapisan × 6 kubus=12) dengan penjelasan lapisan. | Hint: bidang ditutupi ubin; ruang diisi kubus. Feedback: luas dihitung dalam satuan persegi, volume dalam kubus satuan. | Pembedaan besaran, satuan dan model. |
 | M06-C1-MANUAL | Manual — Teacher Clinic | Memeriksa prosedur pengukuran nyata, pemilihan alat, satuan dan estimasi. | Tidak ada video wajib. | Siswa mengukur objek baru dan menjelaskan rentang hasil yang masuk akal. | Nilai ukur harus dicatat aktual; jangan mengunci angka sebelum mengukur. | Catatan pengukuran dan alasan. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 ## Cara Cepat CADAS — decision gate
@@ -127,4 +127,4 @@ Urutan setiap adegan: soal → prompt pikir singkat → demonstrasi alat/model �
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
