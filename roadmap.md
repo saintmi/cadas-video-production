@@ -6,7 +6,7 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current repository baseline:** `5a15899461c43de5ac41d0ee4139c413191e8405` (main HEAD after API authorization fix, regression test, canonical-map/CI-reference correction, and QA command map; implementation and documentation commits are listed in Section 0.0.3).  
+**Current repository baseline:** `11827e8ec427bb9dde79666f9a72f894d26e08b0` (main HEAD after API authorization correction, documentation reconciliation, complete package-lock regeneration and CI changed to use committed-lockfile `npm ci`; see Sections 0.0.3–0.0.4).  
 **Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
@@ -124,7 +124,7 @@ Still requiring document reconciliation:
 ### Still open — do not mark resolved
 
 - **B-04 (P0):** Migration 0006 removes `artifacts_worker_insert`. A safe replacement must use a non-forgeable worker identity bound to the signed database context and a least-privilege worker role. Do not restore the old `app.worker_identity='true'` policy and do not edit an already-applied migration. No forward migration is committed yet.
-- **B-06 (P1):** The committed `package-lock.json` remains inconsistent with `package.json`. CI currently regenerates the lockfile before `npm ci`, masking clean-checkout reproducibility. A correct full lockfile must be generated and committed; this environment did not generate or verify it. Do not mark dependency reproducibility PASS.
+- **B-06 (P1):** Corrective lockfile generation and CI enforcement are recorded in Section 0.0.4. It remains pending current-HEAD CI verification; do not close until the workflow using only committed-lockfile `npm ci` passes.
 - **B-19 (P2):** No durable queue consumer is implemented/verified. Keep queue enqueue disabled until a consumer claims jobs safely and advances lifecycle state.
 - **B-01/B-03/B-08:** M01 remains academically HOLD pending revised-hash source traceability, qualified independent academic review, measured workload evidence or explicit owner-approved disposition, and fresh owner approval. These cannot be self-approved by code changes or this assistant.
 - **Current CI:** Run #1175 must complete 5/5 before the current corrective batch is considered CI-verified.
@@ -136,6 +136,17 @@ Still requiring document reconciliation:
 3. Generate a complete package lockfile using the project's declared Node/npm toolchain, commit it, then change CI to validate rather than silently regenerate it before `npm ci`.
 4. Implement B-19 only after B-04's identity and lifecycle contract is testable.
 5. Continue M01 source/academic closure in parallel with code work; obtain qualified external reviewer and owner decisions rather than fabricating approvals.
+
+---
+
+## 0.0.4 — Lockfile reproducibility repair, 2026-12-14
+
+- CI #1179 / 49339884386 passed 5/5 at `ab9600a6bc50996b0a58fb9c4b6366011cd0ea8e`, verifying the API release-read authorization correction and regression test plus documentation fixes.
+- CI #1180 / 49340015920 passed 5/5 at `1ea410a25a27926a14d3b286fe4cbde08bff55e4`. During that run, npm generated a complete 150,236-character package lockfile from the current `package.json`; the lockfile was retained as a short-lived Actions artifact for inspection.
+- CI #1181 / 49340217596 ran the generated-lockfile workflow and committed the resulting lockfile to main as `4bdcea943a867df7fe79923d7b21b4a9ee1b0b7d` (`chore(deps): synchronize package lockfile`). The committed lockfile root dependency declarations now match `package.json`.
+- The temporary lockfile-artifact and auto-commit workflow logic was removed. CI now runs only `npm ci --no-audit --no-fund` against the committed lockfile; no dependency regeneration occurs inside the validation step.
+- Workflow cleanup commit: `11827e8ec427bb9dde79666f9a72f894d26e08b0`. CI #1182 / 49340407852 was in progress when this roadmap update was prepared. **B-06 remains open pending CI #1182 PASS.**
+- The #1179/#1180 passes do not close B-04, B-19, M01 academic approval, learner workload, or real-media production.
 
 ---
 
@@ -2850,9 +2861,9 @@ This board is reconciled against the independent full audit at implementation co
 | OPS-003 Privacy and access policy | IMPLEMENTED — policy/code partial | Owner-accepted public-repository exposure is documented; student HTML separation is tested; release-route IDOR finding B-12 remains open. | Fix B-12 and retain output privacy gates. |
 | OPS-004 Backup/recovery | NOT STARTED | No durable production storage or restore drill verified. | Implement after runtime/storage authorization. |
 | B-04 Control-plane lifecycle | BLOCKED — P0 | Audit found migration 0006 drops artifacts worker INSERT RLS policy; no active worker consumer/lifecycle transition path. | Add forward-only migration, NOBYPASSRLS regression, queue consumer and lifecycle E2E. |
-| B-06 Lockfile reproducibility | FAILED — P1 | Audit reproduced fresh `npm ci` failure; CI currently regenerates lockfile, masking committed drift. | Regenerate lockfile, add sync check, verify clean-clone `npm ci`. |
-| B-12 Release read authorization | IMPLEMENTED — awaiting CI | `GET /api/releases/:id` now resolves project and checks membership/role; regression test added in commits `b70427a` and `cac7e15`. | Verify CI #1175; retain negative cross-project test. |
-| B-16 Video QA command map | IMPLEMENTED — awaiting CI | `production/standards/VIDEO-FACTORY-QA.md` now maps gates to existing scripts and CI jobs (commit `5a15899`). | Verify commands remain accurate after CI #1175; update only when scripts change. |
+| B-06 Lockfile reproducibility | IMPLEMENTED — awaiting current-HEAD CI | Complete 150,236-character lockfile regenerated from package.json and committed as `4bdcea943a867df7fe79923d7b21b4a9ee1b0b7d`; CI changed to run `npm ci` against committed lockfile only in `11827e8`. | Verify CI #1182 on current main; only then close. |
+| B-12 Release read authorization | VERIFIED — CI #1179 PASS | `GET /api/releases/:id` resolves project and checks membership/role; cross-project negative regression test; CI #1179 passed 5/5 at `ab9600a`. | Retain negative cross-project test in future changes. |
+| B-16 Video QA command map | VERIFIED — CI #1179 PASS | `production/standards/VIDEO-FACTORY-QA.md` maps gates to existing scripts and CI jobs (commit `5a15899`); CI #1179 passed 5/5. | Keep mapping synchronized when scripts change. |
 | B-20 YouTube backtest isolation | NOT STARTED — P2 | Backtest mutates repository fixtures then restores them. | Move fixture writes to temporary working copy. |
 | B-21 Shared session parser | NOT STARTED — P2 | Parser duplicated across four scripts; historical drift caused CI failures. | Extract shared parser with regression fixtures in a scoped maintenance change. |
 | B-22 Student HTML emphasis rendering | NOT STARTED — P3 | Literal Markdown asterisks visible around “Codebreaker” in M01 draft HTML. | Normalize emphasis and add browser/content regression. |
