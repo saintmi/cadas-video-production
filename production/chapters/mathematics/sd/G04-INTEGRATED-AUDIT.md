@@ -18,7 +18,7 @@ A rubric defect in M05-Q06 was found and corrected: its 0–2 descriptors previo
 - Teacher and student-safe delivery maps are checked for 36 online and 12 manual rows, unique IDs, independent vs transfer tasks, three-stage hints, feedback, and teacher instruction capped at 15 minutes within 60-minute clinics.
 - Video session IDs, segment counts, and planned durations are checked against the delivery map.
 - M09's eight integrated questions are checked for links to at least two previously taught domains and required mutually exclusive survey choices.
-- Arithmetic regression suite contains 64 deterministic fixtures across the relevant chapters, including regrouping, compensation, multiplication/division/remainders, factors/patterns, fractions/decimal/percent, measurement, data, and integrated transfer.
+- Arithmetic regression suite contains 81 deterministic fixtures across 8 chapters, including regrouping, compensation, multiplication/division/remainders, factors/patterns, fractions/decimal/percent, measurement, data, integrated transfer, and the G04-M01 zero/shared-prefix/multi-number edge cases (count reconciled 2026-12-14; the earlier "64 fixtures" figure was stale).
 - HTML preview synchronization, release-hold banner, student-safe content boundary, Chromium player smoke, renderer/API container smoke, and disposable PostgreSQL migration/RLS checks are included in CI.
 
 ## Controlled exclusions and pending academic decisions
