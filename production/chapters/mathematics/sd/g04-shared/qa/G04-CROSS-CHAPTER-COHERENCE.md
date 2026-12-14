@@ -353,3 +353,31 @@ Do not regenerate final M09 student HTML/video until every O1/O2/O3 row has four
 - M01–M08 thematic source-level audit is now recorded in sections 13–15. This does not mean all M01–M08 are media-ready: M01–M08 retain their chapter-specific blockers from sections 13–15.
 - M09 remains governed by section 12; all owner decisions remain pending. Do not regenerate M09.
 - No final video/HTML generation, publication, live database/storage change or deployment is authorized by this audit.
+
+
+## 16. Consolidated G04 owner decision register — M01–M09 (2026-12-14)
+
+**Purpose:** provide one approval surface for decisions that cannot be made by an audit agent. This register summarizes the detailed evidence in sections 9–15; it does not select a source variant. Every decision remains **PENDING OWNER/ACADEMIC APPROVAL** until the owner records the chosen option and approver/date.
+
+| Chapter | Evidence-backed conflict / unresolved point | Decision required | Safe state until decision |
+|---|---|---|---|
+| M01 | H02 optional clip/H03 no-new-video wording conflicts with later per-session O1/O2/O3 video-segment contract; O3 T01/T02 exact prompts and rounding/tie convention not pinned. | Confirm three session-specific video segments and approve exact O3 prompt wording plus rounding convention. | No final storyboard/media sign-off; retain exact prompt source pending approval. |
+| M02 | Raw/theme six-session examples conflict with canonical delivery-map values/roles across all six sessions. | Confirm canonical map as authority or approve a documented revision; identify the exact video/guided/independent/transfer prompt for each of six sessions. | Freeze final HTML/video regeneration. |
+| M03 | C2 guided evidence tests partitive sharing but not independently quotitive grouping; T01/T02 overlap on 45 items/capacity 6 and map roles reuse related structures. | Approve distinct evidence for both division meanings and assign non-duplicative item IDs/roles across video, guided, independent and transfer. | Freeze final HTML/video regeneration. |
+| M04 | Raw/theme and canonical map differ on factor, multiple and pattern examples in O1/O2/O3. | Select source-authoritative values and approve synchronized role assignment for all three objectives. | Freeze final HTML/video regeneration. |
+| M05 | Raw/theme and canonical map differ across six sessions; C2-O3 repeats 75/100–0.75–75% across video/guided; concrete-example scope must be preserved. | Select canonical sequence; approve distinct C2-O3 guided evidence and retain the rule against generalizing arbitrary fractions to terminating decimals. | Freeze final HTML/video regeneration. |
+| M06 | Raw/theme and canonical map differ on length, mass and area/volume examples; canonical O2 comparison evidence is absent from raw/theme guided task. | Select canonical values/roles and confirm required mass-comparison evidence plus separate area/volume demonstrations within scope. | Freeze final HTML/video regeneration. |
+| M07 | O1 four-sided raw/theme task does not match canonical five-sided independent prompt; O2 house-composition video differs from canonical rectangle-diagonal demonstration; Q07 six-square-face item lacks approved source evidence. | Approve O1 item role/value; choose O2 demonstration and independent/transfer crosswalk; keep Q07 excluded unless direct source evidence and reviewer approval are supplied. | HOLD; Q07 excluded from all student-facing outputs. |
+| M08 | O1 guided/independent/transfer reuse the club dataset; O2 guided task overlaps independent dataset; O3 8/5 vs 9/6 and 23 vs 25 respondents; Q01–Q08 not fully mapped. | Approve unique dataset and item role for each guided/independent/transfer task; settle O3 values/respondent count; map each retained Q item to a session/role or exclude it. | HOLD; no Q01–Q08 bulk import or final generation. |
+| M09 | O1/O2/O3 numeric prompt conflicts; Q05/Q06/Q08 lack session mapping; Q07 diagram/dimension is not verifiable; rubric policy pending. | Resolve each row in section 12: numeric authority and role assignment, Q05/Q06/Q08 disposition, Q07 diagram or formal exclusion, and rubric policy. | HOLD; do not regenerate final M09 HTML/video. |
+
+### Approval record — intentionally blank
+- Owner decision / chosen source variant:
+- Exact affected chapter/session/item IDs:
+- Approved raw-materials, thematic-concept and canonical-map changes:
+- Academic reviewer and approval date:
+- Owner approval and date:
+- Required regression/backtest evidence:
+- Revalidation status of dependent HTML/video/audio/package outputs:
+
+**Execution rule:** after a decision is recorded, change the canonical delivery map first (if its approved contract changes), then synchronize raw materials, thematic concept, item bank/answer keys and dependent output manifests. Run the relevant chapter backtests and cross-chapter overlap checks before proceeding to the next chapter. Never edit competing sources in parallel.
