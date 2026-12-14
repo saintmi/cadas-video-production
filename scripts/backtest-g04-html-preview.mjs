@@ -26,34 +26,57 @@ for (let index = 1; index <= 9; index += 1) {
         failures.push("G04-M01: teacher/example answer leaked into student HTML: " + secret);
       }
     }
-    // Derive answer-key leak checks from the complete teacher-only source block,
-    // rather than relying only on a hand-maintained list of sample answers.
+    // Inspect the entire QA-only source block. M01 teacher examples are prose/bullets,
+    // not a fixed "label: answer" format, so use both known teacher answer literals
+    // and the private-section boundary as regression evidence.
     const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
     const teacherOnlyStart = raw.indexOf(teacherOnlyMarker);
-    const sectionThreeStart = raw.indexOf("\n## 3.", teacherOnlyStart);
+    const sectionThreeStart = raw.indexOf("\\n## 3.", teacherOnlyStart);
     if (teacherOnlyStart < 0 || sectionThreeStart < 0) {
       failures.push("G04-M01: teacher-only boundary marker/section end missing; student HTML build must fail closed");
     } else {
       const teacherOnlyBlock = raw.slice(teacherOnlyStart, sectionThreeStart);
-      const answerLines = [...teacherOnlyBlock.matchAll(/^\s*-\s*\*\*(.+?)\*\*:\s*(.+)$/gm)];
-      if (!answerLines.length) failures.push("G04-M01: no teacher-only answer examples found for privacy regression");
-      for (const [, label, answerAndExplanation] of answerLines) {
-        const answer = answerAndExplanation.split(/\.\s+/)[0].trim();
-        if (answer.length >= 6 && html.toLocaleLowerCase("id").includes(answer.toLocaleLowerCase("id"))) {
-          failures.push("G04-M01: teacher-only answer from source block leaked into student HTML (" + label + "): " + answer);
-        }
-      }
-      for (const privatePhrase of [
+      const forbiddenPrivatePhrases = [
         "Item terbuka untuk Teacher Test",
         "Contoh kerja tambahan untuk latihan dan regresi aritmetika",
-        "Keamanan materi guru"
-      ]) {
-        if (html.toLocaleLowerCase("id").includes(privatePhrase.toLocaleLowerCase("id"))) {
-          failures.push("G04-M01: teacher-only source section leaked into student HTML: " + privatePhrase);
+        "Keamanan materi guru",
+        "Tidak ada satu angka kunci universal"
+      ];
+      for (const phrase of forbiddenPrivatePhrases) {
+        if (html.toLocaleLowerCase("id").includes(phrase.toLocaleLowerCase("id"))) {
+          failures.push("G04-M01: teacher-only source text leaked into student HTML: " + phrase);
+        }
+      }
+      // All teacher example lines are bullets; compare each entire bullet and its
+      // answer-bearing lead clause, not a fragile Markdown label convention.
+      const teacherBullets = teacherOnlyBlock.split("\\n")
+        .filter((line) => /^- /.test(line))
+        .map((line) => line.replace(/^- /, "").trim());
+      if (teacherBullets.length < 8) {
+        failures.push("G04-M01: expected eight QA teacher regression bullets, found " + teacherBullets.length);
+      }
+      for (const bullet of teacherBullets) {
+        if (html.toLocaleLowerCase("id").includes(bullet.toLocaleLowerCase("id"))) {
+          failures.push("G04-M01: complete teacher-only regression bullet leaked into student HTML: " + bullet);
+        }
+      }
+      const knownTeacherAnswers = [
+        "delapan ribu tujuh puluh",
+        "60",
+        "5.308 < 5.380",
+        "sembilan ribu lima",
+        "7.000 + 300 + 4",
+        "7.900, karena digit puluhan 4 kurang dari 5",
+        "tujuh ribu empat puluh",
+        "6.307 < 6.370"
+      ];
+      for (const answer of knownTeacherAnswers) {
+        if (html.toLocaleLowerCase("id").includes(answer.toLocaleLowerCase("id"))) {
+          failures.push("G04-M01: QA teacher answer leaked into student HTML: " + answer);
         }
       }
     }
-    const requiredFreshPrompts = [
+        const requiredFreshPrompts = [
       "Tuliskan cara membaca 6.080.",
       "Arsip kota mencatat 8.006 dokumen.",
       "Tentukan nilai digit 8 pada 2.083.",
@@ -94,6 +117,19 @@ for (let index = 1; index <= 9; index += 1) {
   if (!html.includes("Aset video final belum tersedia") || !html.includes("Siswa dapat mempelajari materi interaktif sebagai fallback") || !html.includes("Video belum tersedia — lanjutkan dengan materi interaktif")) failures.push(code + ": missing honest video-asset fallback and student continuation path");
   if (!html.includes("Kunci jawaban guru tidak dibaca atau dipublikasikan")) failures.push(code + ": missing teacher-key separation notice");
   if (code === "G04-M01") {
+    const teacherMapPath = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md");
+    const teacherMap = fs.readFileSync(teacherMapPath, "utf8");
+    const teacherRows = teacherMap.split("\\n").filter((line) => /^\\| M01-C1-O[123] \\|/.test(line));
+    if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-only answer-key rows, found " + teacherRows.length);
+    for (const line of teacherRows) {
+      const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+      // Canonical delivery-map columns: teacher key is column 6; transfer teacher key is column 9.
+      for (const key of [cells[5], cells[8]]) {
+        if (key && html.toLocaleLowerCase("id").includes(key.toLocaleLowerCase("id"))) {
+          failures.push("G04-M01: teacher delivery-map answer leaked into student HTML: " + key);
+        }
+      }
+    }
     for (const feature of ['data-numeria-scene="G04-M01"', "Aktifkan Scanner Nilai Tempat!", "RIBUAN", "RATUSAN", "PULUHAN", "SATUAN", "7.003", "Tepat! 5.380 lebih besar", "prefers-reduced-motion"]) {
       if (!html.includes(feature)) failures.push(code + ": animated learning scene missing " + feature);
     }
