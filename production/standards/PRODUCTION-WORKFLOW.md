@@ -60,3 +60,19 @@ Simpan output berdasarkan bab dan jenis artefak, misalnya `outputs/video-01/`, `
 - Jangan pindahkan file yang dibaca script/test sebelum path, fixture, dan semua referensi diperbarui.
 - Jangan menghapus dokumen lama sebelum pengganti, referensi, generator, validator, dan CI terverifikasi.
 - Setiap perubahan lintas path dilakukan atomik dan dibuktikan dengan backtest yang relevan.
+
+## Durable render execution and safety gate
+
+The API may record render requests only when an authenticated durable worker and its storage adapter are deployed and verified. Until then, `RENDER_QUEUE_ENABLED` must remain unset/false; the API returns `503 RENDER_QUEUE_DISABLED` for render enqueue requests. Do not treat the SQL queue primitives or FFmpeg CLI smoke as an operational consumer.
+
+Migration 0008 provides the database security boundary: short-lived HMAC-signed worker identity, a non-login `NOBYPASSRLS` worker role, a separate non-login function-owner role, active-lease-scoped artifact insertion, authenticated claim/heartbeat/finish functions, and database lifecycle transitions. CI validates these contracts against disposable PostgreSQL only.
+
+Before enabling queue intake, the production workflow must include:
+1. A long-running worker service with a separate worker DB login that is a member only of `cadas_video_worker`; it must not use the API runtime role or a BYPASSRLS login.
+2. A verified object-storage adapter for reading immutable source assets and persisting rendered artifacts, with checksum and byte-size verification.
+3. Worker heartbeat, lease-loss cancellation, retry/backoff, dead-letter handling, idempotency, and restart recovery.
+4. A real end-to-end test proving one approved test job can be claimed, rendered, audited, stored, and reflected in the correct lifecycle state.
+5. Explicit operator approval before setting `RENDER_QUEUE_ENABLED=true` in the persistent API environment.
+
+CI PASS for migrations and synthetic render is not production worker readiness. No persistent database migration or runtime enablement is authorized by this document.
+
