@@ -51,7 +51,7 @@ Validasi istilah dan daftar bangun ruang terhadap sumber kelas 4; uji bahwa vari
 
 **Video 2 — Arsitek Potongan dan Galeri 3D:** demonstrasikan dua susunan valid dari komponen yang sama, lalu gunakan benda nyata untuk retrieval bentuk ruang Fase A. Tunjukkan kemiripan kotak sepatu dengan balok tanpa mengajarkan sifat formal baru. HTML meminta dua susunan lain dan klasifikasi kotak sepatu.
 
-Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah demonstrasi; HTML meminta transfer baru, hint bertahap, serta penjelasan. Jangan buka kunci guru pada tampilan siswa.
+Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah demonstrasi; HTML meminta transfer baru, hint bertahap, serta penjelasan. Tampilkan feedback setelah siswa mengirim respons.
 
 
 ## Canonical session map — authoritative 48-session allocation
@@ -65,12 +65,12 @@ Tidak ada jeda diam panjang. Setiap video memberi jawaban dan alasan setelah dem
 | M07-C1-O3 | Online O3 — Apply & Reason | Melakukan retrieval visual bentuk ruang yang telah dikenal dari Fase A; mencocokkan benda dengan model tanpa mengajarkan sifat formal baru. | V-G04-M07-C1-O3: retrieval visual; cocokkan kaleng, kotak sepatu, dadu dan bola dengan model tabung, balok/kubus dan bola tanpa memperkenalkan sifat formal baru. | H-G04-M07-C1-O3: HTML-M07-3D-01, cocokkan kotak sepatu dengan model balok yang telah dikenal dan jelaskan kemiripan visualnya; bukan asesmen sifat formal 3D. | Hint: cocokkan bentuk keseluruhan benda dengan model yang sudah dikenal. Feedback: kotak sepatu menyerupai balok; ini retrieval bentuk, bukan definisi formal baru. | Retrieval visual bentuk ruang yang telah dikenal. |
 | M07-C1-MANUAL | Manual — Teacher Clinic | Menguji klasifikasi pada orientasi/bentuk baru, dua cara komposisi, dan retrieval model ruang yang sudah dikenal. | Tidak ada video wajib. | Guru memberi bentuk asing dan meminta siswa mengurai atau mengelompokkan. | Guru menerima alternatif yang memenuhi sifat, bukan hanya posisi gambar. | Catatan klasifikasi, representasi dan tindak lanjut. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
 
 
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
