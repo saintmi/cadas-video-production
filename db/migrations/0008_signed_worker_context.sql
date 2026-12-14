@@ -186,11 +186,33 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION cadas_video.worker_owns_live_job(
+  p_job_id uuid, p_video_id uuid, p_manifest_version_id uuid
+)
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, cadas_video
+SET row_security = off
+AS $
+  SELECT EXISTS (
+    SELECT 1 FROM cadas_video.render_jobs job
+    WHERE job.id=p_job_id
+      AND job.video_id=p_video_id
+      AND job.manifest_version_id=p_manifest_version_id
+      AND job.worker_id=cadas_video.current_worker_id()
+      AND job.status IN ('leased','running')
+      AND job.lease_expires_at>now()
+  )
+$;
+
 REVOKE ALL ON FUNCTION cadas_video.current_worker_id() FROM PUBLIC;
+REVOKE ALL ON FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.claim_render_job(text, integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.heartbeat_render_job(uuid, text, integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.finish_render_job(uuid, text, boolean, jsonb, integer) FROM PUBLIC;
 GRANT USAGE ON SCHEMA cadas_video TO cadas_video_worker;
+GRANT EXECUTE ON FUNCTION cadas_video.current_worker_id() TO cadas_video_worker;
+GRANT EXECUTE ON FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) TO cadas_video_worker;
 GRANT EXECUTE ON FUNCTION cadas_video.claim_render_job(text, integer) TO cadas_video_worker;
 GRANT EXECUTE ON FUNCTION cadas_video.heartbeat_render_job(uuid, text, integer) TO cadas_video_worker;
 GRANT EXECUTE ON FUNCTION cadas_video.finish_render_job(uuid, text, boolean, jsonb, integer) TO cadas_video_worker;
@@ -201,15 +223,7 @@ CREATE POLICY artifacts_worker_insert ON cadas_video.artifacts FOR INSERT
 WITH CHECK (
   cadas_video.current_worker_id() IS NOT NULL
   AND render_job_id IS NOT NULL
-  AND EXISTS (
-    SELECT 1 FROM cadas_video.render_jobs job
-    WHERE job.id = render_job_id
-      AND job.video_id = artifacts.video_id
-      AND job.manifest_version_id = artifacts.manifest_version_id
-      AND job.worker_id = cadas_video.current_worker_id()
-      AND job.status IN ('leased','running')
-      AND job.lease_expires_at > now()
-  )
+  AND cadas_video.worker_owns_live_job(render_job_id, video_id, manifest_version_id)
 );
 
 COMMENT ON COLUMN cadas_video.security_config.worker_context_secret IS
