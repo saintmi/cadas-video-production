@@ -57,7 +57,7 @@ Tema PROPOSED. Validasi batas desimal/persen, contoh penyebut sama, pecahan seni
 - **Adegan 3 — Nilai sama:** lipat strip 1/2 menjadi 2/4 lalu 4/8. Jelaskan bahwa panjang arsiran tidak berubah. Tunjukkan kesalahan menambah angka yang sama. HTML memberi 1/3=__/6.
 - **Adegan 4 — Seratus kotak:** arsir 25 dari 100; langsung tunjukkan 25/100=0,25=25%. HTML memberi 50 dari 100.
 
-Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong panjang. Checkpoint HTML harus meminta siswa memilih representasi, memberi alasan singkat, dan menerima hint bertahap. Jawaban/kunci guru tetap privat.
+Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong panjang. Checkpoint HTML harus meminta siswa memilih representasi, memberi alasan singkat, dan menerima hint bertahap. Feedback diberikan setelah siswa mengirim respons.
 
 
 ## Canonical session map — authoritative 48-session allocation
@@ -75,12 +75,12 @@ Setiap segmen menampilkan jawaban dan cek setelah demonstrasi, tanpa jeda kosong
 | M05-C2-O3 | Online O3 — Apply & Reason | Menerapkan representasi pecahan-desimal-persen pada contoh yang didukung model; tidak menggeneralisasi algoritma. | V-G04-M05-C2-O3: modelkan 3/4 sebagai 75/100, 0,75 dan 75% pada kisi. | H-G04-M05-C2-O3: HTML-M05-REP-02, kisi 100 dengan 75 kotak diarsir; tulis 75/100, 0,75 dan 75%. | Hint: hitung kotak yang diarsir dari 100. Feedback: 75 dari 100 =75/100=0,75=75%. | Transfer representasi tanpa prosedur formal. |
 | M05-C2-MANUAL | Manual — Teacher Clinic | Menilai transfer representasi dan memastikan siswa tidak memakai aturan yang tidak diajarkan. | Tidak ada video wajib. | Guru meminta siswa menjelaskan satu model baru dan mengoreksi satu representasi yang keliru. | Jangan menerima konversi hafalan tanpa bukti model. | Keputusan mastery/bridge dan catatan batas materi. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
 
 
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
