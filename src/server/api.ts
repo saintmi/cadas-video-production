@@ -294,9 +294,20 @@ export function createApiServer(deps: ApiDependencies): Server {
 
         const getRelease = routeMatch(url.pathname, /^\/api\/releases\/([0-9a-f-]{36})$/i);
         if (getRelease && method === "GET") {
-          const rows = await client.query("SELECT r.id,r.video_id,r.manifest_version_id,r.artifact_id,r.manifest_sha256,r.artifact_sha256,r.package_manifest,r.status,r.released_at FROM cadas_video.releases r WHERE r.id=$1", [getRelease[1]]);
+          const rows = await client.query<{ id: string; project_id: string }>(
+            "SELECT r.id,v.project_id FROM cadas_video.releases r JOIN cadas_video.videos v ON v.id=r.video_id WHERE r.id=$1",
+            [getRelease[1]]
+          );
           if (!rows.rows[0]) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Release not found." } } };
-          return { status: 200, body: { release: rows.rows[0] } };
+          if (!await requireRole(client, rows.rows[0].project_id, actor.id, ["producer","administrator","academic_reviewer","production_reviewer","consumer"])) {
+            return { status: 404, body: { error: { code: "NOT_FOUND", message: "Release not found." } } };
+          }
+          const release = await client.query(
+            "SELECT id,video_id,manifest_version_id,artifact_id,manifest_sha256,artifact_sha256,package_manifest,status,released_at FROM cadas_video.releases WHERE id=$1",
+            [getRelease[1]]
+          );
+          if (!release.rows[0]) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Release not found." } } };
+          return { status: 200, body: { release: release.rows[0] } };
         }
 
         const manifestRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/manifest$/i);
