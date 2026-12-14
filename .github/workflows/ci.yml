@@ -157,7 +157,6 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-        command: server /data
     steps:
       - uses: actions/checkout@v4
       - name: Install PostgreSQL client
