@@ -15,6 +15,9 @@
   "include": [
     "worker/render.ts",
     "worker/audit.ts",
-    "worker/audit-cli.ts"
+    "worker/audit-cli.ts",
+    "worker/object-storage.ts",
+    "worker/queue-consumer.ts",
+    "src/domain/manifest.ts"
   ]
 }

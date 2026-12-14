@@ -96,15 +96,15 @@ export function buildSceneArgs(input: RenderJobInput, scene: RenderJobInput["sce
   return args;
 }
 
-async function run(binary: string, args: string[]): Promise<void> {
+async function run(binary: string, args: string[], signal?: AbortSignal): Promise<void> {
   await new Promise<void>((resolve, reject) => {
-    const child = spawn(binary, args, { stdio: "inherit", shell: false });
+    const child = spawn(binary, args, { stdio: "inherit", shell: false, signal });
     child.once("error", reject);
     child.once("exit", (code) => code === 0 ? resolve() : reject(new Error(binary + " exited with code " + code)));
   });
 }
 
-export async function renderVideo(jobInput: unknown): Promise<{ outputPath: string; sceneCount: number }> {
+export async function renderVideo(jobInput: unknown, signal?: AbortSignal): Promise<{ outputPath: string; sceneCount: number }> {
   const job = validateRenderJob(jobInput);
   const workRoot = await realpath(path.resolve(process.env.CADAS_VIDEO_WORK_ROOT ?? "/work"));
   const scenes = await Promise.all(job.scenes.map(async (scene) => ({
@@ -121,15 +121,16 @@ export async function renderVideo(jobInput: unknown): Promise<{ outputPath: stri
   try {
     const segments: string[] = [];
     for (let index = 0; index < safeJob.scenes.length; index += 1) {
+      if (signal?.aborted) throw signal.reason ?? new Error("Render cancelled.");
       const scene = safeJob.scenes[index];
       const segmentPath = path.join(workDir, `scene-${String(index + 1).padStart(4, "0")}.mp4`);
-      await run("ffmpeg", buildSceneArgs(safeJob, scene, segmentPath));
+      await run("ffmpeg", buildSceneArgs(safeJob, scene, segmentPath), signal);
       segments.push(segmentPath);
     }
     const concatPath = path.join(workDir, "concat.txt");
     const concatText = ["ffconcat version 1.0", ...segments.map((file) => "file '" + file.replace(/\\/g, "/").replace(/'/g, "'\\''") + "'")].join("\n");
     await writeFile(concatPath, concatText, "utf8");
-    await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", concatPath, "-c", "copy", "-movflags", "+faststart", safeJob.outputPath]);
+    await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", concatPath, "-c", "copy", "-movflags", "+faststart", safeJob.outputPath], signal);
     return { outputPath: path.resolve(job.outputPath), sceneCount: safeJob.scenes.length };
   } finally {
     await rm(workDir, { recursive: true, force: true });
