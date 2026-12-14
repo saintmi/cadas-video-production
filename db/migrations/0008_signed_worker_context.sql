@@ -1,3 +1,12 @@
+-- Expose an explicit terminal render failure rather than leaving a video stuck in rendering.
+ALTER TABLE cadas_video.videos DROP CONSTRAINT IF EXISTS videos_lifecycle_status_check;
+ALTER TABLE cadas_video.videos ADD CONSTRAINT videos_lifecycle_status_check CHECK (lifecycle_status IN (
+  'draft','prepared','validating','validation_failed','preview_queued','preview_rendering',
+  'preview_ready','preview_rejected','ready_for_full_render','render_queued','rendering',
+  'render_failed','rendered','post_auditing','post_audit_failed','awaiting_approval',
+  'approved','released','cancelled'
+));
+
 -- Secure worker identity and least-privilege execution for render queue operations.
 -- Forward-only: do not edit migrations 0001-0007.
 
@@ -102,6 +111,14 @@ BEGIN
   FROM candidate WHERE job.id=candidate.id
   RETURNING job.* INTO v_job;
   IF NOT FOUND THEN RETURN; END IF;
+  UPDATE cadas_video.videos
+  SET lifecycle_status = CASE
+    WHEN v_job.job_type IN ('scene_preview','sequence_preview') THEN 'preview_rendering'
+    WHEN v_job.job_type = 'full_render' THEN 'rendering'
+    WHEN v_job.job_type = 'post_render_audit' THEN 'post_auditing'
+    ELSE lifecycle_status END,
+    updated_at = now()
+  WHERE id = v_job.video_id;
   UPDATE cadas_video.render_job_attempts
   SET status='lease_expired', finished_at=now()
   WHERE render_job_id=v_job.id AND status IN ('claimed','running')
@@ -176,6 +193,16 @@ BEGIN
       worker_id=NULL, lease_expires_at=NULL, heartbeat_at=now(),
       finished_at=CASE WHEN v_status IN ('succeeded','dead_letter') THEN now() ELSE NULL END
   WHERE id=p_job_id;
+  UPDATE cadas_video.videos
+  SET lifecycle_status = CASE
+    WHEN p_succeeded AND v_job.job_type IN ('scene_preview','sequence_preview') THEN 'preview_ready'
+    WHEN p_succeeded AND v_job.job_type = 'full_render' THEN 'rendered'
+    WHEN NOT p_succeeded AND v_status = 'failed' AND v_job.job_type IN ('scene_preview','sequence_preview') THEN 'preview_queued'
+    WHEN NOT p_succeeded AND v_status = 'failed' AND v_job.job_type = 'full_render' THEN 'render_queued'
+    WHEN NOT p_succeeded AND v_status = 'dead_letter' THEN 'render_failed'
+    ELSE lifecycle_status END,
+    updated_at = now()
+  WHERE id = v_job.video_id;
   UPDATE cadas_video.render_job_attempts
   SET status=CASE WHEN p_succeeded THEN 'succeeded' ELSE 'failed' END,
       finished_at=now(),
