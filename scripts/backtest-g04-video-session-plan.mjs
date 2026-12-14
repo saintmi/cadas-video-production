@@ -11,7 +11,7 @@ for (const line of online) {
   const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
   const sessionId = cells[0];
   const videoId = cells[2];
-  const workload = cells[11] ?? "";
+  const workload = cells[9] ?? "";
   const match = workload.match(/video\s+(\d+)/i);
   if (!sessionId || !videoId || !match) {
     failures.push("Malformed video delivery row: " + (sessionId || line.slice(0, 80)));
