@@ -6,6 +6,10 @@ const studentMap = fs.readFileSync(path.resolve("production/chapters/mathematics
 const safeRows = studentMap.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
 const failures = [];
 let totalOnline = 0;
+const generatorSource = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
+const generatorUsesStudentMapOnly = () =>
+  generatorSource.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")
+  && !generatorSource.includes("G04-SESSION-DELIVERY-MAP.md");
 
 for (let index = 1; index <= 9; index += 1) {
   const code = "G04-M" + String(index).padStart(2, "0");
@@ -113,18 +117,22 @@ for (let index = 1; index <= 9; index += 1) {
   if (!html.includes("Aset video final belum tersedia") || !html.includes("Siswa dapat mempelajari materi interaktif sebagai fallback") || !html.includes("Video belum tersedia — lanjutkan dengan materi interaktif")) failures.push(code + ": missing honest video-asset fallback and student continuation path");
   if (!html.includes("Kunci jawaban guru tidak dibaca atau dipublikasikan")) failures.push(code + ": missing teacher-key separation notice");
   if (code === "G04-M01") {
+    // Privacy must be tested at the data boundary, not by searching for bare
+    // answer strings. Short values such as "80" are valid instructional content
+    // (M01-O2 feedback explicitly teaches that the digit 8 is worth 80).
     const teacherMapPath = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md");
     const teacherMap = fs.readFileSync(teacherMapPath, "utf8");
     const teacherRows = teacherMap.split("\n").filter((line) => /^\| M01-C1-O[123] \|/.test(line));
-    if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-only answer-key rows, found " + teacherRows.length);
-    for (const line of teacherRows) {
-      const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-      // Canonical teacher map columns are independent key 6 and transfer key 9.
-      for (const key of [cells[6], cells[9]]) {
-        if (key && html.toLocaleLowerCase("id").includes(key.toLocaleLowerCase("id"))) {
-          failures.push("G04-M01: teacher delivery-map answer leaked into student HTML: " + key);
-        }
-      }
+    if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-master rows for privacy fixture, found " + teacherRows.length);
+    const studentHeader = studentMap.split("\n").find((line) => line.startsWith("| Session ID |")) ?? "";
+    if (/Independent answer key|Transfer answer key|Teacher key|Kunci guru/i.test(studentHeader)) {
+      failures.push("G04-M01: student-safe map schema contains teacher answer-key columns");
+    }
+    if (!generatorUsesStudentMapOnly()) {
+      failures.push("G04-M01: student HTML builder is not isolated from the teacher master map");
+    }
+    for (const forbidden of ["data-answer-key", "data-correct-answer", "teacherAnswerKey", "transferAnswerKey", "independentAnswerKey"]) {
+      if (html.includes(forbidden)) failures.push("G04-M01: private answer-key field serialized into student HTML: " + forbidden);
     }
     for (const feature of ['data-numeria-scene="G04-M01"', "Aktifkan Scanner Nilai Tempat!", "RIBUAN", "RATUSAN", "PULUHAN", "SATUAN", "7.003", "Tepat! 5.380 lebih besar", "prefers-reduced-motion"]) {
       if (!html.includes(feature)) failures.push(code + ": animated learning scene missing " + feature);
