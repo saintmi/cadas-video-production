@@ -47,8 +47,10 @@ jobs:
             echo "::error::Add one owner-authorized GEMINI_API_KEY repository secret before running the G04 AI audit."
             exit 1
           fi
-      - name: Install dependencies
-        run: npm ci
+      - name: Regenerate lockfile and install dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
       - name: Run G04 source audit
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
       - name: Resolve report path
