@@ -88,6 +88,27 @@ for (let index = 1; index <= 9; index += 1) {
       if (!html.includes(prompt)) failures.push("G04-M01: fresh student prompt missing: " + prompt);
     }
   }
+  // Verify the protected boundary for every chapter, not only M01.
+  const learningStart = raw.search(/^## 2\\./m);
+  const nextSectionRelative = learningStart >= 0 ? raw.slice(learningStart + 1).search(/^## 3\\./m) : -1;
+  const learningSection = learningStart >= 0
+    ? raw.slice(learningStart, nextSectionRelative >= 0 ? learningStart + 1 + nextSectionRelative : raw.length)
+    : "";
+  const protectedMarker = "**Keamanan materi guru:**";
+  const protectedIndex = learningSection.indexOf(protectedMarker);
+  if (protectedIndex < 0 || learningSection.indexOf(protectedMarker, protectedIndex + protectedMarker.length) >= 0) {
+    failures.push(code + ": teacher-only boundary missing or ambiguous in source");
+  }
+  for (const forbidden of [
+    "Keamanan materi guru",
+    "kunci dan rubrik hanya untuk area privat guru",
+    "Item terbuka untuk Teacher Test",
+    "Contoh kerja tambahan untuk latihan dan regresi aritmetika"
+  ]) {
+    if (html.toLocaleLowerCase("id").includes(forbidden.toLocaleLowerCase("id"))) {
+      failures.push(code + ": teacher-only content leaked into student HTML: " + forbidden);
+    }
+  }
   const marker = "## Canonical session map — authoritative 48-session allocation";
   const start = raw.indexOf(marker);
   if (start < 0) { failures.push(code + ": missing canonical raw session map"); continue; }
