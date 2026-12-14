@@ -18,7 +18,7 @@ type QueueJob = {
 type ManifestAsset = { id: string; kind: string; uri: string; sha256?: string };
 type ManifestScene = { id: string; startMs: number; endMs: number; canvaAssetId?: string; audioAssetId?: string };
 type ProductionManifest = {
-  width: number; height: number; scenes: ManifestScene[]; assets: ManifestAsset[];
+  width: number; height: number; scenes: ManifestScene[]; assets: ManifestAsset[]; targetDurationMs?: number;
 };
 type Artifact = { kind: "mp4" | "scene_preview" | "sequence_preview" | "audit_report"; uri: string; sha256: string; mimeType: string; byteSize: number; durationMs?: number; metadata: Record<string, unknown> };
 
