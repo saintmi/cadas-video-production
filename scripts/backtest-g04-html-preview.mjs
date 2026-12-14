@@ -123,8 +123,8 @@ for (let index = 1; index <= 9; index += 1) {
     if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-only answer-key rows, found " + teacherRows.length);
     for (const line of teacherRows) {
       const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-      // Canonical delivery-map columns: teacher key is column 6; transfer teacher key is column 9.
-      for (const key of [cells[5], cells[8]]) {
+      // Canonical teacher map columns: independent key 6; transfer key 9 (zero-based after split).
+      for (const key of [cells[6], cells[9]]) {
         if (key && html.toLocaleLowerCase("id").includes(key.toLocaleLowerCase("id"))) {
           failures.push("G04-M01: teacher delivery-map answer leaked into student HTML: " + key);
         }
