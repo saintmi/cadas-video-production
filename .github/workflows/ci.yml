@@ -12,6 +12,8 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,13 +45,16 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
-      - name: Retain generated lockfile for reproducibility repair
-        uses: actions/upload-artifact@v4
-        with:
-          name: cadas-generated-package-lock-${{ github.sha }}
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 3
+      - name: Commit synchronized lockfile to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add package-lock.json
+            git commit -m 'chore(deps): synchronize package lockfile'
+            git push origin HEAD:main
+          fi
       - name: Dependency security audit (block high and critical)
         run: npm audit --audit-level=high
       - name: TypeScript typecheck
