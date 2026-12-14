@@ -128,3 +128,12 @@ Still open:
 - M01 academic approval, revised-hash source verification and workload evidence remain HOLD.
 - CI #1175 (run 49339622551) was queued for the corrective code/docs batch; verify its final result before marking the batch CI-verified.
 
+
+### Verified corrective results — 2026-12-14
+
+- **B-12 release-read authorization:** implemented with a cross-project negative regression test; CI #1179 passed 5/5 at `ab9600a`.
+- **B-11 canonical map reference / B-15 stale CI note / B-16 QA command map:** corrected; CI #1179 passed 5/5.
+- **B-06 lockfile:** regenerated from `package.json` and committed as `4bdcea943a867df7fe79923d7b21b4a9ee1b0b7d` (150,236 characters). The temporary CI regeneration/auto-commit step was removed; CI now tests the committed lockfile with `npm ci` only. B-06 remains pending current-HEAD CI #1182/#1183 verification.
+- **Current unresolved P0:** B-04 remains open. Do not restore the old forgeable worker identity policy. A secure signed worker claim, least-privilege NOBYPASSRLS role, forward-only migration, integration test and lifecycle/queue consumer are still required.
+- **M01:** academic approval, revised-hash item-level source traceability and measured learner workload remain HOLD. No production media or YouTube publication is claimed.
+
