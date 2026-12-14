@@ -19,6 +19,7 @@
     "worker/object-storage.ts",
     "worker/queue-consumer.ts",
     "src/domain/manifest.ts",
-    "worker/queue-e2e-smoke.ts"
+    "worker/queue-e2e-smoke.ts",
+    "src/domain/post-render-audit.ts"
   ]
 }

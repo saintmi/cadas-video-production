@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import { Pool, type PoolClient } from "pg";
 import { auditMediaFile } from "./audit.js";
+import { auditRenderedMedia } from "../src/domain/post-render-audit.js";
 import { renderVideo } from "./render.js";
 import { S3ObjectStorage } from "./object-storage.js";
 
@@ -134,23 +135,33 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
     await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes }, controller.signal);
     if (leaseLost || controller.signal.aborted) throw new Error("Render lease lost before artifact audit.");
     const evidence = await auditMediaFile(outputPath);
-    const videoStream = evidence.probe.streams?.find((stream) => stream.codec_type === "video");
-    const audioStream = evidence.probe.streams?.find((stream) => stream.codec_type === "audio");
     const durationMs = Math.round(Number(evidence.probe.format?.duration) * 1000);
-    if (!evidence.fullDecodeSucceeded || !evidence.sha256 || !videoStream || !audioStream || durationMs <= 0) {
-      throw new Error("Rendered MP4 failed mandatory media audit.");
+    const expectedDurationMs = Math.max(...manifest.scenes.map((scene) => scene.endMs));
+    const report = auditRenderedMedia({
+      expectedWidth: manifest.width,
+      expectedHeight: manifest.height,
+      expectedDurationMs: manifest.targetDurationMs ?? expectedDurationMs,
+      probe: evidence.probe,
+      fullDecodeSucceeded: evidence.fullDecodeSucceeded,
+      blackFrameCount: evidence.blackFrameCount,
+      frozenFrameCount: evidence.frozenFrameCount,
+      audioPeakDbfs: evidence.audioPeakDbfs,
+      audioSilenceRatio: evidence.audioSilenceRatio
+    });
+    if (!evidence.sha256 || durationMs <= 0 || report.status !== "PASS") {
+      throw new Error("Rendered MP4 failed post-render acceptance: " + JSON.stringify(report.findings));
     }
     const outputKind = job.job_type === "full_render" ? "mp4" : job.job_type === "sequence_preview" ? "sequence_preview" : "scene_preview";
     const output = await storage.uploadFile(outputPath, artifactKey(job, "render.mp4"), "video/mp4");
     const auditPath = path.join(jobDir, "audit.json");
     const auditEvidence = { ...evidence, filePath: "object-storage-artifact", sha256: output.sha256 };
     const { writeFile } = await import("node:fs/promises");
-    await writeFile(auditPath, JSON.stringify({ status: "PASS", jobId: job.id, evidence: auditEvidence }, null, 2));
+    await writeFile(auditPath, JSON.stringify({ status: report.status, jobId: job.id, evidence: auditEvidence, report }, null, 2));
     const audit = await storage.uploadFile(auditPath, artifactKey(job, "audit.json"), "application/json");
     if (leaseLost) throw new Error("Render lease lost before artifact registration.");
     const artifacts: Artifact[] = [
       { kind: outputKind, uri: output.uri, sha256: output.sha256, mimeType: "video/mp4", byteSize: output.byteSize, durationMs, metadata: { sceneCount: scenes.length, width: manifest.width, height: manifest.height, fps: 30, auditStatus: "PASS" } },
-      { kind: "audit_report", uri: audit.uri, sha256: audit.sha256, mimeType: "application/json", byteSize: audit.byteSize, metadata: { fullDecodeSucceeded: true, blackFrameCount: evidence.blackFrameCount, frozenFrameCount: evidence.frozenFrameCount } }
+      { kind: "audit_report", uri: audit.uri, sha256: audit.sha256, mimeType: "application/json", byteSize: audit.byteSize, metadata: { auditStatus: report.status, fullDecodeSucceeded: true, blackFrameCount: evidence.blackFrameCount, frozenFrameCount: evidence.frozenFrameCount, findings: report.findings.length } }
     ];
     const status = await finish(pool, workerId, secret, job, true, null, artifacts);
     if (status !== "succeeded") throw new Error("Worker could not finalize the active lease: " + status);

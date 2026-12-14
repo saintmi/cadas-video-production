@@ -15,6 +15,7 @@ const workerId = "ci-durable-render-worker";
 async function main(): Promise<void> {
   const admin = new Pool({ connectionString: process.env.DATABASE_ADMIN_URL });
   const workRoot = await mkdtemp(path.join(os.tmpdir(), "cadas-worker-e2e-"));
+  process.env.CADAS_VIDEO_WORK_ROOT = workRoot;
   const storage = new S3ObjectStorage({
     endpoint: process.env.OBJECT_STORAGE_ENDPOINT!,
     bucket: process.env.OBJECT_STORAGE_BUCKET!,
@@ -25,7 +26,7 @@ async function main(): Promise<void> {
   try {
     await storage.createBucket();
     await execFileAsync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0x26384F:s=1920x1080:d=2", "-frames:v", "1", path.join(workRoot, "slide.png")]);
-    await execFileAsync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1.5", "-c:a", "pcm_s16le", path.join(workRoot, "narration.wav")]);
+    await execFileAsync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-c:a", "pcm_s16le", path.join(workRoot, "narration.wav")]);
     const slide = await storage.uploadFile(path.join(workRoot, "slide.png"), "ci-fixtures/slide.png", "image/png");
     const audio = await storage.uploadFile(path.join(workRoot, "narration.wav"), "ci-fixtures/narration.wav", "audio/wav");
     await admin.query("UPDATE cadas_video.security_config SET worker_context_secret=decode($1,'hex') WHERE singleton=true", [secretHex]);
