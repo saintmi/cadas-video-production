@@ -233,7 +233,7 @@ RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog, cadas_video
 SET row_security = off
-AS $
+AS $worker_fn$
   SELECT EXISTS (
     SELECT 1 FROM cadas_video.render_jobs job
     WHERE job.id=p_job_id
@@ -243,7 +243,7 @@ AS $
       AND job.status IN ('leased','running')
       AND job.lease_expires_at>now()
   )
-$;
+$worker_fn$;
 
 ALTER FUNCTION cadas_video.current_worker_id() OWNER TO cadas_video_worker_fn;
 ALTER FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) OWNER TO cadas_video_worker_fn;
