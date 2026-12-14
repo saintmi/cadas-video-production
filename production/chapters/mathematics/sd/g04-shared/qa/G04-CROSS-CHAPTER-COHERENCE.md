@@ -171,3 +171,25 @@ This matrix is a proposed control artifact. It does not prove that all nine chap
 - No prompts were rewritten. Do not generate final video/HTML from conflicting versions. Reconcile using explicit owner/source-of-truth decisions, then update the raw-materials, thematic concept, delivery map and derived assets together.
 - M09 remains governed by its item integration map in section 5 above; the eight integrated item mappings still require answer-key and prerequisite verification. The M09 rubric remains `PENDING_ASSESSMENT_POLICY_REVIEW`.
 - G04 full content-level acceptance remains REVIEW REQUIRED / HOLD. The source-sync ledger now covers M01–M08 with varying depth, but does not replace external academic review, answer-key verification, media QA, owner approval or learner pilot evidence.
+
+## 10. M09 source-sync and video/session contract audit (2026-12-14)
+
+**Compared:** `g04-m09/raw-materials.md`, `g04-m09/thematic-concept.md`, and the canonical `g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` M09-C1 rows.
+
+| Contract point | Canonical delivery map / raw-materials addendum | Thematic concept | Finding |
+|---|---|---|---|
+| O1 video | V-G04-M09-C1-O1: stock-change worked example | Section 3 says three video segments O1/O2/O3; section 4 says one multi-step demonstration | Broadly consistent; script/scene details still need line-by-line review. |
+| O2 video | V-G04-M09-C1-O2: 2 m → 200 cm, then 25 cm cuts | Section 3 says O2 segment exists; section 5 says H02 has an optional micro-demo | **CONFLICT:** canonical contract requires the O2 video ID embedded in the integrated HTML; “optional micro-demo” does not guarantee the required segment/worked example. |
+| O3 video | V-G04-M09-C1-O3: fraction/data and area-unit examples | Section 3 says O3 segment exists; section 5 says H03 has no new video | **CONFLICT:** H03's “no video baru” contradicts the required O3 video ID and O3 worked-example handoff. |
+| Session naming | Canonical O1/O2/O3 + manual clinic; H01–H03 are older cluster labels | Section 3 describes 3 online segments; section 5 maps H01/H02/H03 | **LABEL/CONTRACT DRIFT:** thematic concept retains H01–H03 as if they were session labels. Canonical addendum says these are topic clusters, not the final session allocation. |
+| Integrated items | Raw material lists Q01–Q08 and transfer contracts; canonical delivery map provides distinct O1/O2/O3 HTML tasks | Thematic concept describes Mission Brief, Strategy Board, Check Station, Solution Studio and What-if Switch | **INCOMPLETE TRACEABILITY:** no explicit mapping from Q01–Q08, each canonical O1/O2/O3 task, the video worked examples, and each mechanic/evidence field. |
+| Rubric | Raw material marks 0–3 per dimension as `PENDING_ASSESSMENT_POLICY_REVIEW` | Thematic concept describes process-based assessment without a final rubric contract | Do not treat the proposed 0–3 rubric or mastery threshold as final. Owner/assessment policy review remains required. |
+
+### M09 disposition and required reconciliation
+- The raw-materials canonical addendum correctly identifies O1/O2/O3 plus manual clinic as the authoritative allocation; earlier H01–H03 descriptions are superseded.
+- Before video/HTML generation, update the thematic concept so O1, O2 and O3 each have their required session video ID, worked-example purpose, embedded HTML task, and distinct guided/independent/transfer evidence. Remove the claim that H03 has no new video and make the H02 segment requirement explicit.
+- Add an explicit traceability matrix connecting Q01–Q08 to prior chapters/domains, canonical delivery-map task IDs, video examples, hint/feedback, answer-key/rubric references, and teacher-only evidence. Verify all eight answer keys and prerequisite links; the current cross-chapter source does not establish those checks as complete.
+- Keep answer keys/rubrics outside student-facing HTML and public media.
+- No source prompt, answer, rubric, video, or HTML was changed in this audit. No academic policy decision was inferred.
+
+**Status:** M09 source-sync audit found actionable thematic-concept contract conflicts. G04 remains HOLD; M09 is not ready for final media generation or academic lock.
