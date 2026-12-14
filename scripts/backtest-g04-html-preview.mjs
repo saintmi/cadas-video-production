@@ -26,9 +26,8 @@ for (let index = 1; index <= 9; index += 1) {
         failures.push("G04-M01: teacher/example answer leaked into student HTML: " + secret);
       }
     }
-    // Inspect the entire QA-only source block. M01 teacher examples are prose/bullets,
-    // not a fixed "label: answer" format, so use both known teacher answer literals
-    // and the private-section boundary as regression evidence.
+    // Inspect the complete QA-only material block; the marker and exact section boundary
+    // are part of the student-export contract.
     const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
     const teacherOnlyStart = raw.indexOf(teacherOnlyMarker);
     const sectionThreeStart = raw.indexOf("\\n## 3.", teacherOnlyStart);
@@ -36,23 +35,20 @@ for (let index = 1; index <= 9; index += 1) {
       failures.push("G04-M01: teacher-only boundary marker/section end missing; student HTML build must fail closed");
     } else {
       const teacherOnlyBlock = raw.slice(teacherOnlyStart, sectionThreeStart);
-      const forbiddenPrivatePhrases = [
+      for (const phrase of [
         "Item terbuka untuk Teacher Test",
         "Contoh kerja tambahan untuk latihan dan regresi aritmetika",
         "Keamanan materi guru",
         "Tidak ada satu angka kunci universal"
-      ];
-      for (const phrase of forbiddenPrivatePhrases) {
+      ]) {
         if (html.toLocaleLowerCase("id").includes(phrase.toLocaleLowerCase("id"))) {
           failures.push("G04-M01: teacher-only source text leaked into student HTML: " + phrase);
         }
       }
-      // All teacher example lines are bullets; compare each entire bullet and its
-      // answer-bearing lead clause, not a fragile Markdown label convention.
       const teacherBullets = teacherOnlyBlock.split("\\n")
         .filter((line) => /^- /.test(line))
         .map((line) => line.replace(/^- /, "").trim());
-      if (teacherBullets.length < 8) {
+      if (teacherBullets.length !== 8) {
         failures.push("G04-M01: expected eight QA teacher regression bullets, found " + teacherBullets.length);
       }
       for (const bullet of teacherBullets) {
@@ -60,17 +56,12 @@ for (let index = 1; index <= 9; index += 1) {
           failures.push("G04-M01: complete teacher-only regression bullet leaked into student HTML: " + bullet);
         }
       }
-      const knownTeacherAnswers = [
-        "delapan ribu tujuh puluh",
-        "60",
-        "5.308 < 5.380",
-        "sembilan ribu lima",
-        "7.000 + 300 + 4",
+      for (const answer of [
+        "delapan ribu tujuh puluh", "60", "5.308 < 5.380",
+        "sembilan ribu lima", "7.000 + 300 + 4",
         "7.900, karena digit puluhan 4 kurang dari 5",
-        "tujuh ribu empat puluh",
-        "6.307 < 6.370"
-      ];
-      for (const answer of knownTeacherAnswers) {
+        "tujuh ribu empat puluh", "6.307 < 6.370"
+      ]) {
         if (html.toLocaleLowerCase("id").includes(answer.toLocaleLowerCase("id"))) {
           failures.push("G04-M01: QA teacher answer leaked into student HTML: " + answer);
         }
@@ -119,11 +110,11 @@ for (let index = 1; index <= 9; index += 1) {
   if (code === "G04-M01") {
     const teacherMapPath = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md");
     const teacherMap = fs.readFileSync(teacherMapPath, "utf8");
-    const teacherRows = teacherMap.split("\\n").filter((line) => /^\\| M01-C1-O[123] \\|/.test(line));
+    const teacherRows = teacherMap.split("\n").filter((line) => /^\| M01-C1-O[123] \|/.test(line));
     if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-only answer-key rows, found " + teacherRows.length);
     for (const line of teacherRows) {
       const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
-      // Canonical teacher map columns: independent key 6; transfer key 9 (zero-based after split).
+      // Canonical teacher map columns are independent key 6 and transfer key 9.
       for (const key of [cells[6], cells[9]]) {
         if (key && html.toLocaleLowerCase("id").includes(key.toLocaleLowerCase("id"))) {
           failures.push("G04-M01: teacher delivery-map answer leaked into student HTML: " + key);
