@@ -193,3 +193,34 @@ This matrix is a proposed control artifact. It does not prove that all nine chap
 - No source prompt, answer, rubric, video, or HTML was changed in this audit. No academic policy decision was inferred.
 
 **Status:** M09 source-sync audit found actionable thematic-concept contract conflicts. G04 remains HOLD; M09 is not ready for final media generation or academic lock.
+
+## 11. M09 canonical delivery-map reconciliation — exact prompt conflicts (2026-12-14)
+
+**Authority used:** the canonical session delivery map is the session-level handoff contract. This pass compared its M09-C1-O1/O2/O3 rows against both the raw-materials video→HTML handoff table and the thematic-concept transfer examples. These are not harmless formatting differences: several prompts and values differ.
+
+| Session | Canonical delivery map | Raw-materials / thematic concept | Finding |
+|---|---|---|---|
+| O1 | Guided: library 315 books +180 received −96 sent; target 400. Transfer: shop 420 +150 −210; target 375. | Raw video: 248+175−96=327, target 350. Raw/theme guided: 315−128+47=234, target 250. | **Three distinct task sequences** with no explicit decision about which is video, guided, independent or transfer. Raw Q01 matches the raw video example, not the canonical session task. |
+| O2 | Guided: 150 cm cut into 20 cm pieces. Transfer: 4 m cut into 60 cm pieces. | Raw video: 2 m cut into 25 cm pieces. Raw/theme guided: 3 m cut into 40 cm pieces. Q02: 2 m ÷25 cm. | **Three conflicting measurement sequences.** Q02 duplicates the raw video example rather than the canonical delivery-map example. |
+| O3 fraction/data | Guided: 30 visitors, exactly one stall each; 1/2 choose A and 1/3 choose B. | Raw video: 20 students, exactly one sport each; 1/2 choose football and 1/4 badminton. Raw/theme guided: 24 visitors; 3/4 choose A and 1/4 choose B. Q04 uses 20 and 1/2 +1/4. | **Three different fraction/data tasks.** Q04 duplicates the raw video example, not the canonical session map. |
+| O3 geometry | Transfer: A=14 and B=11 equal square tiles. | Raw video: A=18 and B=12; raw/theme guided: A=12 and B=9; Q03: A=18 and B=12. | **Three different area comparisons.** Q03 matches the raw video example, not the canonical transfer prompt. |
+
+### Arithmetic/logic spot-check (not academic approval)
+- Raw Q01: 248+175−96=327; target shortfall 350−327=23. Arithmetic correct.
+- Raw Q02: 2 m=200 cm; 200÷25=8 full pieces. Arithmetic correct.
+- Raw Q03: 18−12=6 square units, provided the tiles are equal and fully cover both plots without gaps/overlap.
+- Raw Q04: 1/2 of 20=10 and 1/4 of 20=5; difference 5. The statement that each student chooses exactly one sport makes the categories disjoint; remaining 5 students can choose another sport.
+- Raw Q05: 15−9=6 kg. Correct.
+- Raw Q06: 29=4×6+5; five full packs need 30, so one pencil short. Correct.
+- Raw Q07: cannot be fully validated from its answer sketch alone; the prompt needs an unambiguous diagram/measurement direction and a defined relationship between the triangle/rectangle and the 30 cm outer width. **HOLD** for geometry/measurement review.
+- Raw Q08: 210=8×25+10 and 10<25. Correct.
+- These calculations verify only arithmetic under the stated conditions. They do not verify prerequisite coverage, grade-level suitability, item uniqueness, diagrams, feedback, or scoring.
+
+### Required action
+1. Freeze the current M09 item set; do not generate final video/HTML from any of these competing sequences.
+2. Reconcile each O1/O2/O3 session into one explicit sequence: video worked example → different guided task → unique independent item → structurally meaningful transfer. The canonical delivery map controls session IDs and task handoff; if its values are intentionally changed, update that canonical map and all dependent artifacts together with a recorded decision.
+3. Add a crosswalk for Q01–Q08 stating whether each is retained as a separate bank item, video example, guided item, independent item, transfer item, or excluded. Do not allow Q01/Q02/Q03/Q04 to silently duplicate raw video examples while being represented as a separate student task.
+4. Resolve Q07 with a diagram and an explicit measurable width direction. Confirm M09 rubric status remains pending policy review.
+5. Run the M09 arithmetic/geometry/answer-key/feedback/prerequisite backtests after the source-of-truth decision; retain teacher-only answer keys outside student HTML.
+
+**Status:** M09 prompt-to-session synchronization is **FAIL / HOLD** due to multiple exact prompt/value conflicts. Eight arithmetic spot-checks: Q01–Q06 and Q08 PASS arithmetically; Q07 NOT VERIFIED. No prompt or media was changed in this audit.
