@@ -111,3 +111,20 @@ New governing standards and expanded chapter templates have been committed:
 **Status: framework committed; comprehensive chapter-content revision remains OPEN.** No old chapter dossier is promoted to approved by this update. Existing video/Canva/HTML/metadata derived from previous source versions must be marked NEEDS_REVALIDATION after chapter revisions. RESOLVED 2026-12-14: the earlier "78 registry codes vs 79 chapter directories" discrepancy was a counting-rule issue — the tree contains 79 `chapter.json` files of which one is `production/chapters/_template/chapter.json`; the authoritative count is 78 registered dossiers and `validate-chapter-dossiers.mjs` passes on that basis.
 
 The CADAS application guide establishes human-led learning, a single integrated HTML learning experience, embedded YouTube video, AI as assessment/analysis support rather than student teacher, distinct mastery dimensions, and package/teacher-configured timers. These are authoring constraints, not an excuse to invent missing academic source content.
+
+
+## Corrective implementation update — 2026-12-14
+
+Main contains a corrective batch after the independent audit:
+- B-12: `GET /api/releases/:id` now checks project membership/role before returning release details; cross-project negative regression test added. Commits: `b70427a`, `cac7e15`. Status: implemented, awaiting CI verification.
+- B-11: G04 integrated audit's stale delivery-map reference corrected to the canonical student-safe map (`10c9d5c`).
+- B-15: EDU3D plan's obsolete in-flight CI reference replaced with the audited #1166 baseline (`5553303`).
+- B-16: VIDEO-FACTORY-QA now maps required gates to existing executable scripts and CI jobs (`5a15899`).
+
+Still open:
+- B-04 remains P0. Migration 0006 drops `artifacts_worker_insert`; no secure forward-only replacement, NOBYPASSRLS worker regression or durable lifecycle path has been implemented. Do not restore the old forgeable `app.worker_identity='true'` policy.
+- B-06 remains P1. The committed lockfile is still out of sync. CI currently regenerates it before `npm ci`, so green CI does not prove clean-checkout reproducibility.
+- B-19 remains open: no durable queue consumer verified.
+- M01 academic approval, revised-hash source verification and workload evidence remain HOLD.
+- CI #1175 (run 49339622551) was queued for the corrective code/docs batch; verify its final result before marking the batch CI-verified.
+
