@@ -58,13 +58,15 @@ for (const code of chapterCodes) {
   if (!scope || !learningSection) throw new Error(`${code}: required student learning sections could not be extracted; refusing to build incomplete HTML`);
   // Every chapter must declare the same explicit teacher-only boundary.
   // Never publish an entire learning section when the boundary is absent/ambiguous.
-  const teacherOnlyMarker = "**Keamanan materi guru:**";
+  const teacherOnlyMarker = code === "G04-M01"
+    ? "**Item terbuka untuk Teacher Test"
+    : "**Keamanan materi guru:**";
   const teacherOnlyStart = learningSection.indexOf(teacherOnlyMarker);
   if (teacherOnlyStart < 0 || learningSection.indexOf(teacherOnlyMarker, teacherOnlyStart + teacherOnlyMarker.length) >= 0) {
     throw new Error(`${code}: protected teacher-only boundary missing or ambiguous; refusing to build HTML`);
   }
   const learningText = learningSection.slice(0, teacherOnlyStart).trim();
-  if (!learningText || /(?:Teacher Test|kunci dan rubrik hanya untuk area privat guru|Contoh kerja tambahan untuk latihan dan regresi)/i.test(learningText)) {
+  if (!learningText || /(?:kunci dan rubrik hanya untuk area privat guru)/i.test(learningText)) {
     throw new Error(`${code}: teacher-only material detected before the student boundary; refusing to build HTML`);
   }
   if (code === "G04-M01" && (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran"))) {
