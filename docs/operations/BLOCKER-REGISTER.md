@@ -137,3 +137,13 @@ Still open:
 - **Current unresolved P0:** B-04 remains open. Do not restore the old forgeable worker identity policy. A secure signed worker claim, least-privilege NOBYPASSRLS role, forward-only migration, integration test and lifecycle/queue consumer are still required.
 - **M01:** academic approval, revised-hash item-level source traceability and measured learner workload remain HOLD. No production media or YouTube publication is claimed.
 
+
+## Corrective worker-security update — 2026-12-14
+
+- CI #1182, #1183 and #1184 each passed 5/5. B-06 lockfile reproducibility is CLOSED: CI now installs from the committed lockfile with `npm ci` and no regeneration.
+- **B-04 implementation added, CI pending:** forward-only migration `0008_signed_worker_context.sql` introduces HMAC-signed short-lived worker claims, non-login `NOBYPASSRLS` worker role, separate non-login `BYPASSRLS` function owner with narrow grants, authenticated queue functions, active-lease-bound artifact insertion, and render lifecycle updates. CI #1202 exercises these contracts against disposable PostgreSQL. Do not restore the legacy `app.worker_identity='true'` policy.
+- Render enqueue is now disabled by default. The API returns `503 RENDER_QUEUE_DISABLED` unless `RENDER_QUEUE_ENABLED=true`; do not enable this flag in a persistent environment yet.
+- **B-19 remains OPEN:** no long-running render consumer or object-storage adapter exists. The CLI renderer and SQL queue primitives are not an operational production worker. Implement source retrieval, actual render dispatch, durable artifact persistence/checksums, heartbeat/lease-loss handling, retry/dead-letter, restart recovery and real end-to-end verification before enabling intake.
+- Migration 0008 is not applied to any persistent database. No production credentials, deployment or publication actions were performed.
+- CI #1202 / run 49342704811 was running when this update was prepared; do not mark B-04 PASS until all five jobs complete successfully.
+
