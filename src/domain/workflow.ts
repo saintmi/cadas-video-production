@@ -1,7 +1,7 @@
 export type VideoLifecycle =
   | "draft" | "prepared" | "validating" | "validation_failed"
   | "preview_queued" | "preview_rendering" | "preview_ready" | "preview_rejected"
-  | "ready_for_full_render" | "render_queued" | "rendering" | "rendered"
+  | "ready_for_full_render" | "render_queued" | "rendering" | "render_failed" | "rendered"
   | "post_auditing" | "post_audit_failed" | "awaiting_approval" | "approved" | "released" | "cancelled";
 
 export type GateReport = { status: "PASS" | "FAIL" | "REVIEW"; manifestHash: string; artifactHash?: string };
