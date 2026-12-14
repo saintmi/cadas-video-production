@@ -119,10 +119,8 @@ for (let index = 1; index <= 9; index += 1) {
     // Privacy must be tested at the data boundary, not by searching for bare
     // answer strings. Short values such as "80" are valid instructional content
     // (M01-O2 feedback explicitly teaches that the digit 8 is worth 80).
-    const teacherMapPath = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md");
-    const teacherMap = fs.readFileSync(teacherMapPath, "utf8");
-    const teacherRows = teacherMap.split("\n").filter((line) => /^\| M01-C1-O[123] \|/.test(line));
-    if (teacherRows.length !== 3) failures.push("G04-M01: expected three teacher-master rows for privacy fixture, found " + teacherRows.length);
+    const studentRows = studentMap.split("\n").filter((line) => /^\| M01-C1-O[123] \|/.test(line));
+    if (studentRows.length !== 3) failures.push("G04-M01: expected three student-safe delivery rows for privacy fixture, found " + studentRows.length);
     const studentHeader = studentMap.split("\n").find((line) => line.startsWith("| Session ID |")) ?? "";
     if (/Independent answer key|Transfer answer key|Teacher key|Kunci guru/i.test(studentHeader)) {
       failures.push("G04-M01: student-safe map schema contains teacher answer-key columns");
