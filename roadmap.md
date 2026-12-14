@@ -5,9 +5,11 @@
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
-**Audit snapshot:** 2026-12-14  
-**Audited implementation baseline:** faf5090ce67eb98541dd51a151692fde32b22c3b (privacy validator correction and roadmap audit record)  
-**Historical baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. **Latest full CI after privacy validator correction:** Run 1113 / 49235070162 — SUCCESS, 5/5 jobs PASS at commit faf5090ce67eb98541dd51a151692fde32b22c3b. Run 1111 / 49227360288 is the prior failed run and its false-positive root cause is recorded below.  
+**Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
+**Current repository baseline:** `107e1295223167595439209934a605e763256d32` (main HEAD; three documentation-only commits after audited implementation commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`).  
+**Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
+**Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
+**Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
@@ -23,6 +25,85 @@
 - **Disposition:** G04-M01 remains `HOLD` for academic and production evidence only: source traceability/review, measured learner workload, fresh owner approval for current hashes, qualified academic review, and verified final media/release evidence. Public-repository visibility is not a blocker under the owner's accepted-risk decision. M02 remains blocked by the user's sequencing rule until M01's required academic and production gates are closed. The student HTML answer-key boundary remains a technical acceptance criterion.
 
 **Required evidence for M01 closure:** (1) latest CI run and logs; (2) independent inspection of generated M01 HTML and student/teacher source boundary; (3) measured student pilot report or owner-approved disposition of pilot requirement; (4) fresh owner and qualified academic approvals bound to exact source hashes; (5) final media verification and release manifest. Repository privacy remediation is not required under the accepted-risk decision.
+
+## 0.0.2 — Independent full audit and roadmap reconciliation, 2026-12-14
+
+**Audit source:** `CADAS-Independent-Audit-Report` (33-page PDF and DOCX), read-only audit of `main` at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. The auditor inspected the full 2,828-line roadmap, maintained documentation (excluding content review of the 56-file legacy-source archive), 509 files under `production/`, 17 Vitest files (89 cases), 9 executable validators/backtests, 2 Playwright browser smokes, both CI workflows and migrations 0001–0007. It ran the local test battery in an isolated scratch copy and independently recomputed 85 arithmetic claims. Three subsequent main commits (`c3ad5c2`, `8199815`, `107e129`) updated the blocker register, operations handoff and arithmetic fixture count; those commits are documentation changes and do not constitute fixes for the code/runtime findings below.
+
+**Evidence boundary:** audit findings are verified against the audited implementation commit unless explicitly marked otherwise. The latest verified full CI remains #1166 at parent commit `c6b527b0`; it is not evidence that the three later documentation commits passed CI. External YouTube, Vercel, Voice Studio and Neon service state was not inspected. The auditor did not read the 56 archived legacy-source documents in full and did not inspect the external legacy MP4. Thematic-concept files were checked mainly by inventory and synchronization tests, not all read in full. Treat those limitations as open verification boundaries, not negative findings.
+
+### 0.0.2.1 — Audit verdict
+
+- **Architecture:** RETAIN AND CORRECT. Do not rewrite the architecture. Existing dossier corpus, deterministic validators, fail-closed HTML builder, player, API, database migrations and FFmpeg renderer are valuable foundations; the audit found specific wiring, lifecycle, reproducibility and authorization defects.
+- **G04 structure:** VERIFIED — 9 chapters, 48 sessions, 36 online + 12 manual.
+- **Academic arithmetic:** VERIFIED within the audit scope — 85 independently recomputed arithmetic claims passed; repository arithmetic backtest contains 81 labeled fixtures across 8 arithmetic-relevant chapters. M07 is geometry-focused and is not included in arithmetic fixture coverage.
+- **Student HTML:** Draft HTML for all nine chapters was generated and Chromium-tested in the audit; mobile and desktop viewport checks found no horizontal overflow. The literal Markdown emphasis asterisks in “*Codebreaker*” remain a cosmetic rendering defect (B-22). Draft HTML is not a release.
+- **Production media:** NOT READY. The audit found no audio or video media files in the repository and no accepted final student package. A legacy MP4 is documented outside the repository but was not inspected. No real G04 Charon WAV, final MP4, verified YouTube publication record or real-video HTML binding was evidenced.
+- **Academic approval:** NOT APPROVED. All nine chapter metadata records remain pending/invalidated for formal approval; M01 Gemini disposition is HOLD. Internal arithmetic/content checks do not replace qualified independent academic review, owner approval or workload evidence.
+- **Control plane:** NOT PRODUCTION-READY. The audit identified an artifacts INSERT RLS-policy regression in migration 0006, missing lifecycle transitions and no durable queue consumer. These claims require corrective regression tests before the control plane can be treated as production-capable.
+- **Fresh install:** FAIL at audited commit. A fresh `npm ci` failed because the committed lockfile was out of sync; CI regenerated the lockfile and therefore masked this reproducibility defect.
+
+### 0.0.2.2 — Consolidated findings and required dispositions
+
+The external report's B-IDs are retained as audit traceability identifiers. They are not a second task registry; implementation work must be assigned to existing roadmap task IDs where possible.
+
+| Audit ID | Priority | Finding at audited commit | Roadmap disposition / required action |
+|---|---|---|---|
+| B-01 | P0 | No valid qualified independent academic approval for any G04 chapter; prior owner record invalidated by source/session revisions. | Keep G04-001/G04-003 and all chapter release gates HOLD until hash-bound independent academic review and fresh owner approval. |
+| B-02 | P0 | No accepted final learning media; no real G04 WAV/MP4/publication/HTML package evidenced. | Keep PROV-002, MEDIA-001–006 and REL-003 open until one real M01 session is produced and verified end-to-end. |
+| B-03 | P0 | Claim-level source verification incomplete, especially M02–M09; M01 source excerpts improved but revised-hash re-audit remains. | Continue G04-002 chapter-by-chapter; do not treat source references alone as claim-level verification. |
+| B-04 | P0 | Migration 0006 drops the worker artifacts INSERT RLS policy without recreating it; lifecycle states are not advanced by an active API/worker path; CI smoke uses privileged insertion and does not catch the missing worker policy. | Add a forward-only migration and regression test for a NOBYPASSRLS worker role; verify artifact insertion and valid lifecycle transitions in disposable PostgreSQL. Do not rewrite an already-applied migration. |
+| B-05 | P0 | Roadmap/board inconsistencies and stale evidence at audited commit. | Reconciled in this update: baseline/CI evidence, fixture count, duplicate G04-000 row and aggregate task statuses are corrected. |
+| B-06 | P1 | Fresh `npm ci` fails at audited commit; CI workflow regenerates the lockfile, masking committed drift. | Regenerate and commit a lockfile consistent with package.json; add a CI check that fails on drift and verify `npm ci` from a clean checkout. Not fixed by this roadmap edit. |
+| B-07 | P1 | Duplicate/dead YouTube integration implementations across `src/youtube/` and scripts. | Consolidate only after call-graph verification; keep one tested implementation per concern. Defer until it is needed for the real publication path; no blind deletion. |
+| B-08 | P1 | No measured Grade-4 learner workload evidence. | Keep M01 workload gate open; run the approved timed pilot or obtain explicit owner-approved disposition, without inventing timings. |
+| B-09 | P1 | Persistent runtime/storage not provisioned or verified. | Keep RUN-001–005 gated by explicit owner authorization and the minimum pilot requirement; do not provision services as part of documentation reconciliation. |
+| B-10 | P1 | Public repository exposure was still listed as a release blocker in the old register. | Corrected in blocker register commit `c3ad5c2`: accepted operational risk; student-facing answer-key separation remains mandatory. |
+| B-11 | P1 | Three maintained documents referenced the deleted teacher-master delivery map. | Verify and correct the three canonical references; point student delivery to `G04-SESSION-STUDENT-DELIVERY-MAP.md` and teacher keys to chapter teacher-only source sections. |
+| B-12 | P2 | `GET /api/releases/:id` lacked project-membership/role scoping in the audited code. | Add an IDOR negative test and scope the route consistently with neighboring project-scoped endpoints before release. |
+| B-13 | P2 | Some scripts/creative assets are G04-specific. | Do not generalize prematurely; parameterize only when the second subject/program is actually onboarded. |
+| B-14 | P2 | Preflight approval gaps warn rather than fail. | Preserve developer preflight behavior; add a distinct release-time approval-enforcement gate before MEDIA-001/REL-003. |
+| B-15 | P2 | Stale CI claims in several operations documents. | Blocker register and handoff have been refreshed by commits `c3ad5c2` and `8199815`; update the EDU3D plan's stale in-flight run note. |
+| B-16 | P2 | VIDEO-FACTORY-QA lists gates without executable command mapping. | Add a concise gate-to-command mapping to the existing standard; do not duplicate the policy. |
+| B-17 | P2 | Archived legacy preview HTML contains teacher answers and a third-party video, but is stamped do-not-publish and is not used by the active generator. | Keep archived and excluded; add/verify a release-time rule that archive paths cannot enter student packages. |
+| B-18 | P2 | Several tests are mock-heavy or inspect SQL text rather than runtime behavior. | Prioritize real regression coverage for RLS, lockfile integrity and release-route authorization; retain useful mocks as unit tests. |
+| B-19 | P2 | No durable queue consumer claims render jobs; worker is currently a CLI/renderer component. | Implement RUN-004 consumer or keep enqueue path disabled until a real consumer exists. |
+| B-20 | P2 | YouTube HTML backtest writes fixtures into the repository tree during execution, then restores them. | Move fixtures to a temporary copy to make tests side-effect-free. |
+| B-21 | P2 | Session-row parser duplicated across four scripts; prior parser drift caused CI failures. | Extract one shared parser with positive/negative fixtures when correcting the parser/test path; avoid unrelated refactor. |
+| B-22 | P3 | Markdown emphasis markers appear literally in rendered M01 text. | Correct builder text normalization and add a regression assertion. |
+| B-23 | P3 | M06 Q08 table row has an extra cell. | Correct the table structure and validate column counts. |
+| B-24 | P3 | M03 shortcut-status labels are inconsistent. | Harmonize labels without changing the academic scope decision. |
+| B-25 | P3 | Fixture count was recorded as 64 rather than 81. | Corrected in this update and companion integrated-audit document commit `107e129`. |
+| B-26 | P3 | Several modules appear unused/dead in the audited call graph. | Verify references/build outputs before removal; do not delete based only on search count. |
+| B-27 | P3 | GitHub Actions use mutable major tags and workflow Node versions differ. | Pin action SHAs and align Node versions through a separately tested maintenance task. |
+| B-28 | P3 | Duplicate sentence in M05 domain note. | Remove during the next scoped M05 content correction. |
+| B-29 | P3 | HTML player contract describes generated output paths that are not committed source artifacts. | Clarify that these paths are generated/CI artifacts until an approved release package is stored. |
+
+### 0.0.2.3 — Findings not to misinterpret
+
+1. **No redesign:** the audit explicitly recommends retaining the architecture and correcting specific defects.
+2. **No public-repository remediation:** owner-accepted repository visibility risk is settled. Keep the separate student-output privacy gate.
+3. **No blanket deletion:** B-07 and B-26 require call-graph/build verification before any module removal.
+4. **No premature generalization:** G04-specific constants are acceptable for the first pilot unless they block a second subject/program; the product architecture and roadmap remain CADAS-wide.
+5. **No external service claim:** YouTube, Voice Studio, Vercel and Neon were not live-tested by the auditor.
+6. **No production approval:** a generated HTML page, screenshot, synthetic render, successful CI or arithmetic recomputation does not constitute academic approval or production release.
+
+### 0.0.2.4 — Batch 0 reconciliation state
+
+The following documentation corrections are already present in main after the audited implementation commit:
+- `docs/operations/BLOCKER-REGISTER.md` refreshed to CI #1166 and owner-accepted public-repository risk (commit `c3ad5c2`).
+- `docs/operations/OPERATIONS-HANDOFF.md` refreshed to CI #1166 and clarified YouTube upload/processing implementation versus unverified real-channel E2E; Canva optional and OCR non-prerequisite (commit `8199815`).
+- G04 integrated audit arithmetic fixture count corrected to 81 across 8 arithmetic-relevant chapters (commit `107e129`).
+
+Still requiring document reconciliation:
+- Update the three broken canonical references identified in B-11.
+- Refresh the EDU3D plan's stale CI/in-flight status (B-15).
+- Add gate-to-command mapping to VIDEO-FACTORY-QA (B-16).
+- Reconcile this roadmap's execution board and current baseline (this change).
+
+**Current main HEAD before this roadmap update:** `107e1295223167595439209934a605e763256d32`. CI #1166 verifies its parent implementation baseline `c6b527b0`; a CI result for the documentation-only commits through `107e129` was not found during this audit. The updated roadmap commit must receive its own CI run before GOV-002 can claim current-HEAD CI verification.
+
+---
 
 ---
 
@@ -227,11 +308,11 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, sub
 |---|---|
 | Repository | saintmi/cadas-video-production |
 | Default branch | main |
-| Audited commit | 8ad334c225d83f4901a491fcd5ab90832aeeb397 |
-| Roadmap before refinement | 530 lines; blob b0b37c7f801f2331dac9f3f4caf62ddf9555f71f |
-| Pre-refinement CI baseline | Run 1033, ID 49129267208 |
-| Pre-refinement CI result | 5/5 jobs PASS |
-| Pre-refinement CI commit | 6309d64b89dbd28ba008765a98d817da7f8bec72 |
+| Audited implementation commit | c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3 (independent full audit) |
+| Current roadmap baseline before this reconciliation | main HEAD `107e1295223167595439209934a605e763256d32`; blob `298650954998ad99e661d60d497fd6687bbe1941` |
+| Latest verified implementation CI | Run #1166, ID 49306736592 at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3` — 5/5 PASS |
+| Current main HEAD CI | Not verified for `107e129`; #1166 applies to its implementation parent `c6b527b0` only |
+| Historical CI commit | `6309d64b89dbd28ba008765a98d817da7f8bec72` (Run #1033) |
 | Workflow | .github/workflows/ci.yml |
 | Branch policy recorded in roadmap | main only |
 
@@ -291,9 +372,9 @@ Verified G04 facts:
 - Internal content audit: PASS on 2026-12-12.
 - Session allocation: 48 total = 36 online (O1/O2/O3) + 12 manual clinics.
 - Teacher clinic standard: 60 minutes; teacher technique/explanation maximum 15 minutes.
-- Arithmetic regression suite: 64 deterministic fixtures across relevant G04 domains.
+- Arithmetic regression suite: 81 labeled fixtures across 8 arithmetic-relevant chapters (M01–M06, M08–M09); M07 is geometry-focused and is not counted as arithmetic coverage.
 - G04 M09 integration: eight integrated questions have domain-link and choice-structure checks.
-- Pre-refinement CI #1033 passed all five repository jobs.
+- Latest verified full CI for the audited implementation baseline: #1166 / 49306736592, 5/5 jobs PASS at `c6b527b0`; subsequent documentation commits through `107e129` require their own CI verification.
 - G04 owner record dated 2026-12-12 authorizes draft production, not public release or YouTube publication.
 - G04 integrated audit explicitly says external academic review is required and final production is on hold.
 - Source owner verification for official source pages/claims remains outstanding as documented in operations handoff.
@@ -2684,87 +2765,105 @@ Until then, use DRAFT, CONTROLLED_TEST, PILOT_PENDING_GATES, BLOCKED or APPROVED
 
 ## 18. Current execution board
 
-This board is the immediate operational summary. The detailed task contracts above control acceptance.
+This board is reconciled against the independent full audit at implementation commit `c6b527b0` and documentation commits through `107e129`. Detailed task contracts and Section 0.0.2 findings control acceptance. The latest verified full CI is #1166 at `c6b527b0`; current HEAD CI remains unverified until a new run completes.
 
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
-| GOV-001 Master execution contract | IN PROGRESS | Refinement baseline drafted; owner freeze pending | Owner review and freeze checklist |
-| GOV-002 Repository baseline | PASS | Audited code baseline 8ad334c; roadmap is maintained at main HEAD; pre-refinement CI #1033 5/5 PASS; final refinement CI tracked by commit | Refresh on each progress update |
-| GOV-003 Progress discipline | NOT STARTED | Rules defined here | Enforce on first task after freeze |
-| GOV-004 Current dossier inventory | IMPLEMENTED | 78 current registered dossiers; template excluded; registry is not the product-scope ceiling | Reconcile current registry and support future subject/curriculum additions |
-| GOV-005 Canonical workflow/QA alignment | NOT STARTED | VIDEO-FACTORY-QA still requires Canva-specific inputs and does not yet define mandatory YouTube-to-HTML E2E | Align README, PRODUCTION-WORKFLOW and VIDEO-FACTORY-QA with provider-neutral AI selection and mandatory YouTube binding |
-
-| GOV-006 Gemini model policy | NOT STARTED | Research record recommends `gemini-3.8-flash` for general AI and separate `gemini-3.8-flash-lite-tts` for Voice Studio; owner approval and evaluator endpoint test pending | Approve model matrix, effort levels and evaluator direction |
-| GOV-007 Vercel credential bridge | NOT STARTED | Voice Studio has 35 numbered key variables; Video Production has no project-scoped envs; 32 keys have readable-secret warnings; no values were decrypted | Select one authorized key, remediate storage and configure sensitive Video secret |
-| GOV-008 AI gateway/prompt architecture | IN PROGRESS | Secure Gemini REST client and manual GitHub Actions runner; live M01 request succeeded on run 49221141766 using `gemini-3.8-flash`; no central durable worker gateway or runtime smoke test | Retain report/usage evidence; keep runtime key server-side; expand only after M01 audit cycle is validated |
-| GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified | Approve source policy and build subject adapters |
-| GOV-010 Renderer decision rubric | NOT STARTED | 2D-default weighted proposal documented; owner approval and benchmark pending | Approve rubric and implement LD-012 |
-| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | Live M01 Gemini source audit completed; academic disposition HOLD; source refinement and repeat audit pending; no central task gateway or lesson-design agent E2E | Close M01 findings and validate report/refinement/re-audit loop before building next minimum G04 capability |
-| G04-000 Pilot preflight | PASS — CI #1087 baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; human/media/security release gates remain open. Latest CI #1104 also passes verify + renderer/API/database/player smoke jobs | Rerun after every source change |
-| G04-001 Session plan approval | BLOCKED | Canonical plan is working baseline; owner/academic approval still absent | Owner/academic approval |
-| G04-002 Source verification | IN PROGRESS — M01 source anchors + excerpt evidence | Official Grade 4 textbook section excerpts and 2025 Fase B guide evidence are in M01 references.md (commit 267be9c); item-level claim traceability and qualified academic review remain open. M02–M09 still require claim-level disposition | Re-audit M01 against the updated dossier, then complete claim-level evidence/reviewer disposition chapter by chapter |
-| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 re-audit required | First M01 Gemini audit 49221141766/artifact 16721441310 returned academic HOLD (AUD-001–006). AUD-002/AUD-004 remediated; five deterministic edge-case fixtures added; official source excerpts added to references.md. CI #1104 / run 49222787450 is SUCCESS with all 5 jobs PASS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2e2. No second Gemini report exists yet. M02–M09 unaudited; human review and learner workload evidence remain open; repository exposure is owner-accepted risk, while student-HTML separation remains a CI criterion | Owner manually dispatches G04 AI Source Audit for G04-M01 on main; inspect new artifact and disposition every finding before proceeding to M02 |
-| G04-004 Production blueprint rebuild | BLOCKED | Existing nine packages carry HOLD/superseded warnings | Rebuild after source approval |
-| G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004 | Freeze exact source hashes |
-| RUN-001 Persistent DB | BLOCKED | No dedicated persistent DB verified; authorization required | Confirm target and authorize provisioning |
-| RUN-002 OIDC | BLOCKED | JWT/JWKS and role routes exist; real provider not configured | Configure after DB authorization |
-| RUN-003 Object storage | NOT STARTED | No production immutable storage verified | Implement adapter/provision after approval |
-| RUN-004 Worker/outbox | IMPLEMENTED | SQL outbox/lease functions exist; no live consumer verified | Implement publisher/consumer |
-| RUN-005 Production deployment | BLOCKED | CI container builds only | Provision after runtime dependencies |
-| PROV-001 Visual provider ingestion | IMPLEMENTED | Canva metadata/thumbnails only; provider-neutral source/render ingestion not verified | Build AI-selected provider adapters; do not mandate Canva |
-| PROV-002 Charon audio | IMPLEMENTED | WAV/checksum/FFprobe script exists | Durable storage/retrieval and real E2E |
-| PROV-003 Subtitle/timing | NOT STARTED | No full real audio timeline proof | Implement after asset ingestion |
-| PROV-004 Asset provenance | NOT STARTED | Contract requirements exist | Add registry/schema validation |
-| LD-001 Content compiler | IMPLEMENTED | G04-specific builder exists | Generalize to subject-agnostic source/session contracts while preserving subject-specific adapters |
-| LD-002 Scene schema/capability registry | NOT STARTED | No complete schema verified | Define and validate |
-| LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified | Build reusable engine; G04 is first pilot |
-| LD-004 AI-selected media/HTML toolchain | IMPLEMENTED | FFmpeg and G04-M01 animation exist | Extend AI-selected toolchain against scene contract |
-| LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence | Establish G04 baseline, then add subject-adapter benchmarks |
-| LD-006 AI academic source audit/refinement | NOT STARTED | G04 internal audit exists; reusable cross-subject engine not verified | Build evidence-backed raw-materials/thematic-concept audit and refinement loop |
-| MEDIA-001–006 G04 pilot media/HTML | IMPLEMENTED | Draft HTML and synthetic render only | Execute with AI-selected visual toolchain, REL-003 YouTube publication and verified HTML binding |
-| REL-001 Reviewer workflow | IMPLEMENTED | Approval routes exist | Build evidence/reviewer UI |
-| REL-002 CADAS app import | NOT STARTED | Contract documented; no E2E | Contract implementation |
-| G04-000 Pilot preflight | IMPLEMENTED — CI pending | Added consolidated 9-chapter/48-session/source-hash preflight and retained CI evidence | Confirm latest CI PASS and keep report current after every source change |
-| REL-003 Mandatory YouTube video publication | IN PROGRESS | Publisher now polls processing and verifies channel, duration and source hash; HTML rejects incomplete publication records | Complete real upload, processing verification, automatic HTML binding and representative student-context playback E2E |
-| REL-004 Teacher/student pilot | NOT STARTED | No verified G04 release pilot | Run after app import |
-| REL-005 Release/rollback | NOT STARTED | API foundation only | Implement and drill |
-| EXP-001–004 Cross-subject rollout | NOT STARTED | G04 pilot gate not passed; architecture scope remains CADAS-wide | Audit dossiers in controlled priority order; do not bulk-release unapproved materials |
-| OPS-001–004 Operations | IMPLEMENTED | Dependency, cost, privacy and recovery contracts need implementation | Prioritize with runtime build |
+| GOV-001 Master execution contract | IN PROGRESS | Refinement baseline is detailed; owner freeze remains pending. | Owner review and freeze checklist only after current baseline/board reconciliation and CI. |
+| GOV-002 Repository baseline | IMPLEMENTED | Current main before this edit: `107e129`; implementation audit at `c6b527b0`; CI #1166 5/5 PASS at that implementation commit, not current docs HEAD. | Verify CI for the roadmap reconciliation commit and refresh on later progress updates. |
+| GOV-003 Progress discipline | NOT STARTED | Governance rules are defined; enforcement on subsequent implementation tasks not yet evidenced. | Apply task/report contract to the next authorized code task. |
+| GOV-004 Current dossier inventory | PASS | 78 registered dossiers; template excluded; repository-wide scope remains CADAS-wide. | Refresh only when registry changes. |
+| GOV-005 Canonical workflow/QA alignment | NOT STARTED | VIDEO-FACTORY-QA gate-to-command mapping remains missing (B-16); existing production flow requires exact YouTube-to-HTML verification. | Add concise command mapping and reconcile standard with existing scripts without duplicating policy. |
+| GOV-006 Gemini model policy | NOT STARTED | Model matrix/recommendations exist; owner approval and evaluator endpoint decision remain pending. | Obtain explicit owner decision before pinning production model policy. |
+| GOV-007 Vercel credential bridge | NOT STARTED | No authorized Video Production runtime key configuration verified; external credential state was not tested by the independent audit. | Obtain explicit authorization and configure secrets only through approved secret handling. |
+| GOV-008 AI gateway/prompt architecture | IN PROGRESS | Manual M01 Gemini audit tooling and live run exist; no central durable task gateway/worker E2E verified. | Close M01 audit cycle; do not build broader platform beyond approved G04 need. |
+| GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified. | Defer universal registry; use current chapter references for G04. |
+| GOV-010 Renderer decision rubric | NOT STARTED | 2D-default proposal exists; owner approval/benchmark pending. | Use current safe deterministic pilot policy; do not mandate Canva or unnecessary 3D. |
+| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | M01 Gemini disposition HOLD; source refinement/re-audit and reusable runtime orchestration remain incomplete. | Close M01 evidence/refinement/re-audit before expanding the AI platform. |
+| G04-000 Pilot preflight | PASS — CI #1166 at implementation baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; CI #1166 passed 5/5 at `c6b527b0`. This does not prove academic or release gates. | Rerun after source changes; current roadmap commit requires CI verification. |
+| G04-001 Session plan approval | BLOCKED | Canonical plan remains a working baseline; qualified independent academic and owner approval are absent. | Obtain authorized reviewer and hash-bound approval. |
+| G04-002 Source verification | IN PROGRESS | M01 official excerpts exist; claim-level traceability/review still needs revised-hash re-audit; M02–M09 claim-level dispositions incomplete (B-03). | Complete M01 first, then proceed chapter by chapter in owner-approved order. |
+| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | First M01 Gemini audit returned HOLD (AUD-001–006); some findings were remediated; independent audit still requires a fresh review on current hashes and qualified human approval (B-01). | Re-run M01 audit against current dossier hashes; disposition every finding and obtain independent reviewer decision. |
+| G04-004 Production blueprint rebuild | BLOCKED | Existing packages carry HOLD/superseded warnings; approval/source gates not closed. | Rebuild only after M01 source and academic gates pass. |
+| G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
+| RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
+| RUN-002 OIDC | BLOCKED | Code exists; live identity-provider configuration/E2E not verified. | Configure only after runtime target authorization. |
+| RUN-003 Object storage | NOT STARTED | No production immutable storage adapter/service verified (B-09). | Implement minimum adapter and provision only after authorization. |
+| RUN-004 Worker/outbox | IMPLEMENTED — incomplete runtime | SQL queue/outbox functions and renderer CLI exist; no durable queue consumer verified (B-19); lifecycle path has additional gaps (B-04). | Add consumer and lifecycle transitions; keep enqueue path disabled until consumer is operational. |
+| RUN-005 Production deployment | BLOCKED | No authorized production runtime deployment verified. | Wait for DB, storage, worker, security and explicit deployment authorization. |
+| PROV-001 Visual provider ingestion | IMPLEMENTED — metadata stage only | Canva adapter normalizes metadata/thumbnails; it is optional and does not prove provider-neutral source/asset ingestion. | Implement only the selected provider/asset ingestion needed by the approved M01 scene plan. |
+| PROV-002 Charon audio | IMPLEMENTED — no accepted real asset | TTS client and WAV/checksum/FFprobe validation exist; no real G04 Charon WAV or durable retrieval verified (B-02). | Generate and inspect real audio after M01 academic approval and credential authorization. |
+| PROV-003 Subtitle/timing | NOT STARTED | No real approved audio timeline/caption synchronization evidence. | Implement after real narration exists. |
+| PROV-004 Asset provenance | NOT STARTED | Provenance contract exists; no complete real-asset evidence chain. | Add provenance for actual pilot assets. |
+| LD-001 Content compiler | IMPLEMENTED — G04-specific | Student HTML builder works for G04 draft packages; reusable subject-neutral compiler not verified. | Generalize only when second subject/program is onboarded. |
+| LD-002 Scene schema/capability registry | NOT STARTED | No complete reusable scene contract verified. | Define only the minimum contract required by the pilot. |
+| LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified. | Defer broad implementation until pilot workflow proves the required contract. |
+| LD-004 AI-selected media/HTML toolchain | IMPLEMENTED — pilot pieces only | FFmpeg renderer and G04-M01 animated HTML exist; no full AI-selected scene toolchain E2E. | Integrate per-scene tool choice only as required by approved M01 design. |
+| LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence. | Defer until another subject adapter is actually onboarded. |
+| LD-006 AI academic source audit/refinement | IN PROGRESS — manual pilot only | G04 internal audit and manual Gemini audit exist; reusable controlled refinement loop not verified. | Validate bounded M01 audit → proposed diff → human review → re-audit. |
+| MEDIA-001 Pre-render readiness | NOT STARTED | No approved scene assets, narration or real render manifest; B-02. | Begin after M01 academic/source approval and asset prerequisites. |
+| MEDIA-002 Preview render and review | NOT STARTED | No G04 preview render evidenced. | Render from approved manifest and inspect actual scenes/audio. |
+| MEDIA-003 Final video render | IMPLEMENTED — synthetic smoke only | FFmpeg worker and synthetic container smoke pass; no real G04 MP4 or accepted final media. | Run real render after scene manifest/audio/assets and RLS/worker lifecycle gates pass. |
+| MEDIA-004 Integrated student HTML | IMPLEMENTED — draft only | Nine draft HTML packages generated and Chromium-tested; literal Markdown emphasis rendering issue B-22; real video binding/playback not verified. | Fix B-22; bind exact verified YouTube video record and test actual integrated lesson. |
+| MEDIA-005 Teacher companion | NOT STARTED | Teacher/student source separation exists, but final teacher package not generated/approved. | Produce only with approved student session package; keep keys out of student assets. |
+| MEDIA-006 Full G04 batch QA | NOT STARTED | No final media batch; draft HTML checks do not meet release gate. | Run after all required chapter/session assets exist. |
+| REL-001 Reviewer workflow | IMPLEMENTED — API foundation only | Approval routes exist; complete reviewer UI and valid independent approvals are absent. | Complete role-scoped review workflow after exact evidence manifests are available. |
+| REL-002 CADAS app import | NOT STARTED | Package contract documented; no import/assignment/progress E2E verified. | Implement after approved package contract and runtime are ready. |
+| REL-003 Mandatory YouTube publication | IN PROGRESS — code, no live proof | OAuth/resumable upload and processing-verification code exists; real authorized-channel upload, durable publication record and automatic HTML binding remain unverified. | Perform one authorized unlisted M01 upload and exact HTML binding only after owner authorization. |
+| REL-004 Teacher/student pilot | NOT STARTED | No approved release package or real pilot evidence. | Run after REL-002 and owner pilot authorization. |
+| REL-005 Release/rollback | NOT STARTED | API foundations exist; immutable release/rollback/revocation E2E not verified. | Implement and drill after approval/runtime prerequisites. |
+| EXP-001–004 Cross-subject rollout | NOT STARTED | G04 pilot not passed; broader dossiers are source-mapped skeletons or require audit. | Keep CADAS-wide architecture; defer bulk rollout until G04 pilot gate passes. |
+| OPS-001 Operations monitoring | NOT STARTED | No production runtime/monitoring E2E verified. | Implement only with authorized runtime. |
+| OPS-002 Cost governance | NOT STARTED | Cost policy exists; measured runtime usage/cost evidence absent. | Measure after real pilot execution. |
+| OPS-003 Privacy and access policy | IMPLEMENTED — policy/code partial | Owner-accepted public-repository exposure is documented; student HTML separation is tested; release-route IDOR finding B-12 remains open. | Fix B-12 and retain output privacy gates. |
+| OPS-004 Backup/recovery | NOT STARTED | No durable production storage or restore drill verified. | Implement after runtime/storage authorization. |
+| B-04 Control-plane lifecycle | BLOCKED — P0 | Audit found migration 0006 drops artifacts worker INSERT RLS policy; no active worker consumer/lifecycle transition path. | Add forward-only migration, NOBYPASSRLS regression, queue consumer and lifecycle E2E. |
+| B-06 Lockfile reproducibility | FAILED — P1 | Audit reproduced fresh `npm ci` failure; CI currently regenerates lockfile, masking committed drift. | Regenerate lockfile, add sync check, verify clean-clone `npm ci`. |
+| B-12 Release read authorization | BLOCKED — P2 | Audit found `GET /api/releases/:id` not scoped by project membership/role. | Add IDOR negative test and authorization scope. |
+| B-16 Video QA command map | NOT STARTED — P2 | QA standard has 13 gates but no direct executable command mapping. | Map existing gates to package scripts/backtests without duplicating standard text. |
+| B-20 YouTube backtest isolation | NOT STARTED — P2 | Backtest mutates repository fixtures then restores them. | Move fixture writes to temporary working copy. |
+| B-21 Shared session parser | NOT STARTED — P2 | Parser duplicated across four scripts; historical drift caused CI failures. | Extract shared parser with regression fixtures in a scoped maintenance change. |
+| B-22 Student HTML emphasis rendering | NOT STARTED — P3 | Literal Markdown asterisks visible around “Codebreaker” in M01 draft HTML. | Normalize emphasis and add browser/content regression. |
+| B-23 M06 table structure | NOT STARTED — P3 | M06 Q08 table row has an extra cell. | Correct row and validate table column counts. |
+| B-24 M03 label consistency | NOT STARTED — P3 | Two shortcut-status labels appear in one file. | Harmonize without changing academic scope. |
+| B-27 CI action/version maintenance | NOT STARTED — P3 | Mutable action tags and Node-version mismatch identified. | Pin SHAs/align Node in a separately tested change. |
+| B-28 M05 duplicate sentence | NOT STARTED — P3 | Duplicate sentence in M05 domain note. | Correct during scoped M05 review. |
+| B-29 Generated HTML path contract | NOT STARTED — P3 | Contract paths describe generated outputs not committed source artifacts. | Clarify generation/CI/release artifact lifecycle. |
 
 ---
 
-## 19. Immediate next execution order — G04 first
+---
 
-The execution priority is the G04 PILOT FAST TRACK in Section 4.0. Do not execute the former broad governance-first sequence. The following is the only immediate queue:
+## 19. Immediate next execution order — audit-informed G04 fast track
 
-| Order | Task | Required result | What is deliberately deferred |
+The independent audit confirms that the shortest safe path is **documentation/reproducibility/control-plane correction in parallel with M01 academic closure, followed by one real M01 production session**. Do not start M02 before M01 is approved. The order below preserves the existing G04-first product priority and avoids building broad infrastructure before it is needed.
+
+| Order | Task/batch | Required result | Dependencies / what remains deferred |
 |---|---|---|---|
-| 1 | G04-000 | Run the consolidated G04 preflight; retain the source-hash manifest and confirm structural invariants before editing any chapter. | Cross-subject validation. |
-| 2 | G04-001 | Obtain owner/academic approval for the reconciled curriculum and 48-session allocation (36 online + 12 manual). | Other subjects' curriculum mapping. |
-| 3 | G04-002 | Verify official references and source evidence for G04-M01–M09. | CADAS-wide source-registry implementation; use existing chapter references for this pilot. |
-| 4 | GOV-006 and GOV-007 | Pin the Gemini model/API and securely authorize one server-side key for Video Production. | Model catalogue expansion, model migration framework and key-pool consolidation. |
-| 5 | GOV-008 + LD-007–LD-009 | Implement the smallest secure Gemini gateway, versioned prompts, task schemas and run manifest needed for G04. | Full AI platform feature set and advanced evaluator routing. |
-| 6 | G04-003 | Close M01 AUD-001–006 with source evidence, regression, workload observation and renewed review; re-run M01 audit; then audit M02–M09 and resolve all chapter holds. | Full cross-subject AI benchmark suite and optional second-model evaluator, unless a concrete G04 risk requires it. |
-| 7 | G04-004 and G04-005 | Rebuild the nine G04 blueprints from approved source revisions and freeze source/session hashes. | Generalized blueprint compiler beyond what G04 needs. |
-| 7 | Minimum RUN/PROV tasks | Enable the existing API/worker, durable asset storage, retries/idempotency, real Charon audio retrieval and selected visual/video provider for the pilot. | Full observability platform, broad infrastructure scaling and unrelated deployment modernization. |
-| 8 | LD-001–LD-004 + MEDIA-001–006 | Generate G04 lesson/scene plans, visuals, narration, videos and HTML by reusing existing builders and renderers. | Cross-subject generalization and renderer marketplace. |
-| 9 | REL-003 | Upload every required instructional video to YouTube, verify processing/playability and automatically bind the exact video ID to its matching HTML session. | CADAS LMS integration and broad student distribution. |
-| 10 | G04 E2E QA + academic/production/owner gates | Prove one real session end-to-end, then process the remaining approved G04 online sessions; retain hashes, reports and approvals. | Other-grade/subject production and scale operations. |
+| 1 | Batch 0 — roadmap/documentation reconciliation | Correct current baseline, one G04-000 row, accurate per-task statuses, 81-fixture count, current CI evidence, and audit findings recorded. Refresh remaining stale references (B-11, B-15, B-16). | Blocker register, operations handoff and arithmetic-count document have already been partly reconciled in commits `c3ad5c2`, `8199815`, `107e129`. No parallel roadmap. |
+| 2 | B-06 lockfile + B-04 RLS/lifecycle regression | Make clean-clone `npm ci` reproducible; add forward-only RLS correction and NOBYPASSRLS worker insertion/lifecycle regression; add CI gates. | In-repo work; do not edit historical migration 0006 in place if it may already be applied. Do not perform production migration. |
+| 3 | G04-001 / G04-002 / G04-003 — M01 academic closure | Verify M01 claim/source traceability on current hashes, disposition AUD-001–006, decide rounding convention with reviewer, measure workload or record an explicit owner-approved disposition, obtain qualified independent academic review and fresh owner approval bound to hashes. | Requires owner appointment/authorization of qualified reviewer. M02 remains blocked. M03/M04/M06/M07/M09 concerns remain scoped to their chapters and must not be silently waived. |
+| 4 | G04-004 / G04-005 — M01 blueprint and source freeze | Rebuild the M01 production blueprint from approved sources; freeze exact source/session hashes and manifest. | Only after M01 academic/source gates pass. Do not rebuild all nine packages prematurely. |
+| 5 | Minimum runtime readiness — RUN-001–004, B-12, B-19 | After explicit authorization, verify runtime DB/identity, durable object storage, project-scoped release reads, worker queue consumer, artifact INSERT policy and lifecycle transitions. | Do not provision Neon/Vercel or deploy production without explicit target and authorization. Keep queue enqueue disabled until a consumer is live. |
+| 6 | One real M01 session — PROV-001/002/003/004 + MEDIA-001–003 | Generate approved narration and real Charon WAV; select appropriate visual toolchain per scene; render real preview/final MP4; inspect full audio/video; record hashes and provenance. | Requires approved source, authorized provider credentials and durable storage. Canva remains optional. |
+| 7 | One real M01 video→YouTube→HTML E2E — REL-003 + MEDIA-004 | Upload the exact approved MP4 to the authorized channel (unlisted by default unless owner decides otherwise), verify processing/playability, store publication record, automatically bind exact video ID to HTML, and test timestamped student flow in Chromium. | Requires explicit channel/publication authorization. No manual URL insertion or synthetic publication fixtures as production evidence. |
+| 8 | Repeat M01 package and then M02–M09 sequentially | Complete required M01 online sessions and QA; after M01 approval and owner sequencing gate, process each later chapter with source audit, academic approval, production and QA. | Do not bulk-generate or release unapproved chapters. |
+| 9 | Full G04 validation and controlled release | Verify all required online sessions, teacher companion separation, independent academic/production approvals, CADAS handoff, pilot, immutable release manifest, rollback and revocation. | RELEASED only after all mandatory gates and explicit owner release approval. |
 
-### Deferred until the G04 automation-ready gate passes
+### Parallel work permitted
 
-These tasks remain in the master roadmap; they are **not cancelled**, but they must not block the first G04 production run unless an actual dependency is discovered and recorded:
-- GOV-009 universal official-source registry and adapters for all subjects. For G04, verify and use the existing official references in each chapter dossier.
-- GOV-010 full weighted renderer rubric and cross-device modality benchmark. For G04, use a small deterministic policy: 2D/static by default; 3D only where a documented learning objective cannot be served adequately by simpler approved options; enforce capability/accessibility/performance checks.
-- LD-005 cross-subject benchmark suite; LD-010 generalized source registry; broad LD-011/LD-012/LD-013 capabilities beyond the minimum G04 tasks.
-- EXP-001–004 cross-subject rollout, all-78-chapter audits and bulk production.
-- REL-002 full CADAS app import and REL-004 broad teacher/student pilot, except the minimum package handoff needed to validate the G04 output.
-- Advanced dashboards, generalized cost optimization, multi-provider failover and scale/operations work not required for safe G04 generation.
+- Batch 0 documentation corrections and B-06/B-04 code/test corrections may proceed in parallel with M01 academic source review because they do not change M01 academic meaning.
+- Read-only source inventory for other chapters may proceed, but no M02 production or media generation may begin before M01 is approved.
+- B-07/B-13/B-26 general refactors and cross-subject generalization are deferred unless a verified dependency blocks the M01 pilot.
 
-### Priority change rule
+### Mandatory stop conditions
 
-A deferred item may be pulled forward only when a G04 task demonstrates that it is a hard dependency for correctness, security, reproducibility or the mandatory YouTube-to-HTML flow. Record the exact evidence, affected G04 task, smallest required scope and owner decision in this roadmap. Do not promote an item merely because it is architecturally interesting.
+- If a fix requires production DB migration, persistent service provisioning, deployment, credential changes or public publication, stop until explicit authorization is recorded.
+- If academic evidence is ambiguous, retain HOLD and request qualified review; do not infer approval from internal tests.
+- If a task's acceptance criteria fail, record the failure and fix it before dependent work proceeds.
+- Do not weaken tests, remove safeguards or change acceptance criteria to obtain PASS.
 
+---
 ---
 
 ## 20. Roadmap freeze checklist
@@ -2825,4 +2924,5 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 official source evidence and CI repair | 2026-12-14 | Added short inspected excerpts from the official 2022 Grade 4 textbook and 2025 Fase B mathematics guide to the M01 source dossier so the next Gemini audit can evaluate source content rather than page pointers only. Fixed a CI regression fixture evidence-string mismatch after run 49222541576 failed. | Source evidence commit 267be9c; latest roadmap/source commit eeafe1e; CI #1104 / run 49222787450 SUCCESS (5/5 jobs); M01 Gemini re-audit pending |
 
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
+| 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
