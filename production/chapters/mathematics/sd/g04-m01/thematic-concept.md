@@ -69,7 +69,9 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 - Bahasa: instruksi pendek, aktif, tidak kekanak-kanakan berlebihan.
 - Audio: efek scanner singkat opsional; semua instruksi penting tetap tampil sebagai teks.
 
-## 8. Peta sesi
+## 8. Peta sesi historis (DEPRECATED — bukan alokasi kanonik)
+
+> **DEPRECATED:** H01–H03 dan Teacher Clinic pada tabel historis berikut hanya cluster topik, bukan ID/jumlah sesi produksi. Gunakan canonical session map dan G04 Session Architecture/Delivery Map sebagai satu-satunya sumber alokasi.
 | Sesi | Hook/tujuan | Video | Aktivitas | Evidence |
 |---|---|---|---|---|
 | H01 — Scanner Arsip | “Baca kode sebelum paket hilang.” Membaca/menulis bilangan dan nol | Video 1 | Scanner digit + empat kolom | Baca/tulis kode 4 digit termasuk nol |
