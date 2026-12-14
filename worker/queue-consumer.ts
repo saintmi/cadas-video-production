@@ -152,7 +152,7 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
       throw new Error("Rendered MP4 failed post-render acceptance: " + JSON.stringify(report.findings));
     }
     const outputKind = job.job_type === "full_render" ? "mp4" : job.job_type === "sequence_preview" ? "sequence_preview" : "scene_preview";
-    const output = await storage.uploadFile(outputPath, artifactKey(job, "render.mp4"), "video/mp4");
+    const output = await storage.uploadFile(outputPath, ["cadas-video", job.video_id, job.manifest_version_id, "sha256", evidence.sha256 + ".mp4"].join("/"), "video/mp4");
     const auditPath = path.join(jobDir, "audit.json");
     const auditEvidence = { ...evidence, filePath: "object-storage-artifact", sha256: output.sha256 };
     const { writeFile } = await import("node:fs/promises");
@@ -209,11 +209,10 @@ async function main(): Promise<void> {
   process.stdout.write(JSON.stringify({ event: "worker.started", workerId, version: "1.0.0" }) + "\n");
   try {
     while (!stopping) {
-      let job: QueueJob | null = null;
-      try { job = await claim(pool, workerId, secret); }
+      let claimed = false;
+      try { claimed = await runOneJob(pool, storage, workerId, secret, workRoot); }
       catch (error) { process.stderr.write("Queue claim failed: " + (error instanceof Error ? error.message : String(error)) + "\n"); }
-      if (job) await processJob(pool, storage, workerId, secret, job, workRoot);
-      else await new Promise((resolve) => setTimeout(resolve, Number(process.env.WORKER_POLL_INTERVAL_MS || 3000)));
+      if (!claimed) await new Promise((resolve) => setTimeout(resolve, Number(process.env.WORKER_POLL_INTERVAL_MS || 3000)));
     }
   } finally {
     await pool.end();
