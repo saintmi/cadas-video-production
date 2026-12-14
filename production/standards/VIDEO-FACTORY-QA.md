@@ -156,7 +156,32 @@ Failures must be explicit: `rejected`, `failed`, `needs_revision`, or `withdrawn
 
 Store published assets immutably with checksums and rollback/unpublish capability. HTML may reference only approved/published video versions. Student HTML must never expose draft, rejected, or unapproved assets.
 
-## 12. Required backtest fixtures
+## 12. Executable gate-to-command map
+
+The commands below are the maintained repository entry points at the time of this review. Run from the repository root after installing the exact committed dependencies. A command proves only its named automated checks; it does not replace human review or external-service verification.
+
+| QA gate / evidence | Command or workflow step | Boundary |
+|---|---|---|
+| Chapter dossier schema and required-file validation | `npm run chapters:validate` | Structural validation; not academic approval. |
+| G04 inventory, session counts, source hashes and readiness preflight | `npm run g04:preflight -- --output <report.json>` | Reports gates; does not grant approval. |
+| Session architecture and raw-materials/thematic-concept synchronization | `node scripts/backtest-g04-session-map.mjs` | Deterministic structural consistency. |
+| Arithmetic/worked-example regression | `node scripts/backtest-g04-arithmetic.mjs` | Deterministic fixtures only; not full pedagogical review. |
+| M09 cross-domain integration | `node scripts/backtest-g04-m09-domain-integration.mjs` | Checks defined integration constraints. |
+| Student-safe delivery map | `node scripts/backtest-g04-session-delivery-map.mjs` | Checks IDs, session rows, hints, feedback and student/teacher boundary. |
+| Video/session timing and mapping | `node scripts/backtest-g04-video-session-plan.mjs` | Checks plan alignment; not rendered-media inspection. |
+| Student HTML generation | `npm run html:g04:build` | Generates draft packages unless all release inputs are independently approved. |
+| HTML preview/release hold | `node scripts/backtest-g04-html-preview.mjs` | Verifies preview state and release hold. |
+| YouTube publication-record to HTML mapping | `npm run youtube:html-backtest` | Uses deterministic fixtures; not a real channel upload or playback test. |
+| Browser/player smoke | `npm run player:browser-smoke` and `node scripts/g04-html-browser-smoke.mjs` | Chromium interaction/rendering checks in CI. |
+| Typecheck, lint, unit tests and app build | `npm run typecheck && npm run lint && npm test && npm run build && npm run worker:build && npm run server:build && npm run player:build` | Local code checks; not database/live-service proof. |
+| Disposable database migration/RLS smoke | GitHub Actions workflow `.github/workflows/ci.yml`, job `database-migration-smoke` | CI disposable PostgreSQL only; does not authorize or execute production migrations. |
+| Renderer container smoke | GitHub Actions workflow `.github/workflows/ci.yml`, job `renderer-container-smoke` | Synthetic render only; not a real lesson media acceptance. |
+| API container smoke | GitHub Actions workflow `.github/workflows/ci.yml`, job `api-container-smoke` | Container build only; API authorization tests remain separately required. |
+| Real narration/video/YouTube acceptance | Operator-run, credential-authorized production evidence | Must include actual WAV/MP4 hashes, human media inspection, upload record and playback test. No CI fixture can substitute. |
+
+**CI dependency caveat:** until the committed lockfile is repaired, the current workflow's `npm install --package-lock-only` step can regenerate the lockfile before `npm ci`. Therefore a green CI run does not currently prove that a clean checkout can run `npm ci` against the committed lockfile. See roadmap finding B-06.
+
+## 13. Required backtest fixtures
 
 At minimum, include:
 - mathematically incorrect slide;
