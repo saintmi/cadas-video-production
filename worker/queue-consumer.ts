@@ -11,6 +11,7 @@ type QueueJob = {
   id: string;
   video_id: string;
   manifest_version_id: string;
+  validation_run_id: string;
   job_type: "scene_preview" | "sequence_preview" | "full_render" | "post_render_audit";
   attempt: number;
   max_attempts: number;
@@ -67,11 +68,15 @@ async function heartbeat(pool: Pool, workerId: string, secret: Buffer, jobId: st
 }
 async function loadManifest(pool: Pool, workerId: string, secret: Buffer, job: QueueJob): Promise<ProductionManifest> {
   return asWorker(pool, workerId, secret, async (client) => {
-    const result = await client.query<{ manifest: ProductionManifest; manifest_sha256: string }>(
-      "SELECT manifest,manifest_sha256 FROM cadas_video.manifest_versions WHERE id=$1 AND video_id=$2",
-      [job.manifest_version_id, job.video_id]
+    const result = await client.query<{ manifest: ProductionManifest; manifest_sha256: string; validation_status: string; validation_phase: string; validation_input_sha256: string }>(
+      "SELECT mv.manifest,mv.manifest_sha256,vr.status AS validation_status,vr.phase AS validation_phase,vr.input_sha256 AS validation_input_sha256 FROM cadas_video.manifest_versions mv JOIN cadas_video.validation_runs vr ON vr.id=$3 AND vr.video_id=mv.video_id AND vr.manifest_version_id=mv.id WHERE mv.id=$1 AND mv.video_id=$2",
+      [job.manifest_version_id, job.video_id, job.validation_run_id]
     );
-    if (!result.rows[0]) throw new Error("Claimed job manifest is not visible or does not match its video.");
+    if (!result.rows[0]) throw new Error("Claimed job manifest or pre-render validation is not visible or does not match its video.");
+    if (result.rows[0].validation_status !== "pass" || result.rows[0].validation_phase !== "pre_render" || result.rows[0].validation_input_sha256 !== result.rows[0].manifest_sha256) {
+      throw new Error("Worker refuses to render without a PASS pre-render validation bound to the exact manifest hash.");
+    }
+    if (!["full_render", "sequence_preview", "scene_preview"].includes(job.job_type)) throw new Error("Unsupported render job type: " + job.job_type);
     const manifest = result.rows[0].manifest;
     if (!Array.isArray(manifest.scenes) || !Array.isArray(manifest.assets) || !manifest.scenes.length) throw new Error("Manifest does not contain renderable scenes and assets.");
     return manifest;
