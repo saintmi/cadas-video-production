@@ -6,7 +6,7 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current repository baseline:** `107e1295223167595439209934a605e763256d32` (main HEAD; three documentation-only commits after audited implementation commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`).  
+**Current repository baseline:** `5a15899461c43de5ac41d0ee4139c413191e8405` (main HEAD after API authorization fix, regression test, canonical-map/CI-reference correction, and QA command map; implementation and documentation commits are listed in Section 0.0.3).  
 **Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
@@ -59,7 +59,7 @@ The external report's B-IDs are retained as audit traceability identifiers. They
 | B-08 | P1 | No measured Grade-4 learner workload evidence. | Keep M01 workload gate open; run the approved timed pilot or obtain explicit owner-approved disposition, without inventing timings. |
 | B-09 | P1 | Persistent runtime/storage not provisioned or verified. | Keep RUN-001–005 gated by explicit owner authorization and the minimum pilot requirement; do not provision services as part of documentation reconciliation. |
 | B-10 | P1 | Public repository exposure was still listed as a release blocker in the old register. | Corrected in blocker register commit `c3ad5c2`: accepted operational risk; student-facing answer-key separation remains mandatory. |
-| B-11 | P1 | Three maintained documents referenced the deleted teacher-master delivery map. | Verify and correct the three canonical references; point student delivery to `G04-SESSION-STUDENT-DELIVERY-MAP.md` and teacher keys to chapter teacher-only source sections. |
+| B-11 | P1 | Three maintained documents referenced the deleted teacher-master delivery map. | Integrated audit reference corrected in commit `10c9d5c`; verify any remaining references by repository-wide search before closing. |
 | B-12 | P2 | `GET /api/releases/:id` lacked project-membership/role scoping in the audited code. | Add an IDOR negative test and scope the route consistently with neighboring project-scoped endpoints before release. |
 | B-13 | P2 | Some scripts/creative assets are G04-specific. | Do not generalize prematurely; parameterize only when the second subject/program is actually onboarded. |
 | B-14 | P2 | Preflight approval gaps warn rather than fail. | Preserve developer preflight behavior; add a distinct release-time approval-enforcement gate before MEDIA-001/REL-003. |
@@ -104,6 +104,38 @@ Still requiring document reconciliation:
 **Current main HEAD before this roadmap update:** `107e1295223167595439209934a605e763256d32`. CI #1166 verifies its parent implementation baseline `c6b527b0`; a CI result for the documentation-only commits through `107e129` was not found during this audit. The updated roadmap commit must receive its own CI run before GOV-002 can claim current-HEAD CI verification.
 
 ---
+
+---
+
+## 0.0.3 — Corrective implementation progress after independent audit
+
+**Main HEAD:** `5a15899461c43de5ac41d0ee4139c413191e8405`.  
+**CI:** Run #1175 / 49339622551 was queued when this note was written; no PASS claim is made. Latest fully verified CI remains #1166 at the audited implementation baseline `c6b527b0`.
+
+### Completed changes in this corrective cycle
+
+| Finding | Change | Commit | Verification boundary |
+|---|---|---|---|
+| B-12 release read IDOR | `GET /api/releases/:id` now resolves the release's project and checks the caller's project membership/role before returning release details; unauthorized and missing releases both return 404. | `b70427a2160571cbdb5d0a047a88b7136d378da4` | Regression test added in `cac7e1515d34ebcf1154fe565e5e91829a948ca8`; awaiting CI #1175. |
+| B-11 stale session-map reference | G04 integrated audit now points to the canonical `G04-SESSION-STUDENT-DELIVERY-MAP.md`. | `10c9d5cddaa278c46cf81d3aa588182d2cf116e0` | Link/path reconciled against current main tree. |
+| B-15 stale EDU3D CI note | Replaced obsolete run #49061435544 in-flight note with the audited CI #1166 baseline and explicit requirement to verify later commits separately. | `55533031042404e633ee6114f7e9419bd2cc9819` | Documentation correction; not a new CI result. |
+| B-16 QA command map | Added executable gate-to-command mapping to canonical `production/standards/VIDEO-FACTORY-QA.md`. | `5a15899461c43de5ac41d0ee4139c413191e8405` | Commands mapped to existing package scripts/CI jobs; CI pending. |
+
+### Still open — do not mark resolved
+
+- **B-04 (P0):** Migration 0006 removes `artifacts_worker_insert`. A safe replacement must use a non-forgeable worker identity bound to the signed database context and a least-privilege worker role. Do not restore the old `app.worker_identity='true'` policy and do not edit an already-applied migration. No forward migration is committed yet.
+- **B-06 (P1):** The committed `package-lock.json` remains inconsistent with `package.json`. CI currently regenerates the lockfile before `npm ci`, masking clean-checkout reproducibility. A correct full lockfile must be generated and committed; this environment did not generate or verify it. Do not mark dependency reproducibility PASS.
+- **B-19 (P2):** No durable queue consumer is implemented/verified. Keep queue enqueue disabled until a consumer claims jobs safely and advances lifecycle state.
+- **B-01/B-03/B-08:** M01 remains academically HOLD pending revised-hash source traceability, qualified independent academic review, measured workload evidence or explicit owner-approved disposition, and fresh owner approval. These cannot be self-approved by code changes or this assistant.
+- **Current CI:** Run #1175 must complete 5/5 before the current corrective batch is considered CI-verified.
+
+### Immediate next engineering order
+
+1. Inspect CI #1175 and fix any regression before adding more changes.
+2. Complete B-04 with a signed worker-context contract, forward-only migration, NOBYPASSRLS integration test, and lifecycle/queue behavior test; if the secure identity contract cannot be demonstrated, keep worker artifact insertion blocked.
+3. Generate a complete package lockfile using the project's declared Node/npm toolchain, commit it, then change CI to validate rather than silently regenerate it before `npm ci`.
+4. Implement B-19 only after B-04's identity and lifecycle contract is testable.
+5. Continue M01 source/academic closure in parallel with code work; obtain qualified external reviewer and owner decisions rather than fabricating approvals.
 
 ---
 
@@ -2819,8 +2851,8 @@ This board is reconciled against the independent full audit at implementation co
 | OPS-004 Backup/recovery | NOT STARTED | No durable production storage or restore drill verified. | Implement after runtime/storage authorization. |
 | B-04 Control-plane lifecycle | BLOCKED — P0 | Audit found migration 0006 drops artifacts worker INSERT RLS policy; no active worker consumer/lifecycle transition path. | Add forward-only migration, NOBYPASSRLS regression, queue consumer and lifecycle E2E. |
 | B-06 Lockfile reproducibility | FAILED — P1 | Audit reproduced fresh `npm ci` failure; CI currently regenerates lockfile, masking committed drift. | Regenerate lockfile, add sync check, verify clean-clone `npm ci`. |
-| B-12 Release read authorization | BLOCKED — P2 | Audit found `GET /api/releases/:id` not scoped by project membership/role. | Add IDOR negative test and authorization scope. |
-| B-16 Video QA command map | NOT STARTED — P2 | QA standard has 13 gates but no direct executable command mapping. | Map existing gates to package scripts/backtests without duplicating standard text. |
+| B-12 Release read authorization | IMPLEMENTED — awaiting CI | `GET /api/releases/:id` now resolves project and checks membership/role; regression test added in commits `b70427a` and `cac7e15`. | Verify CI #1175; retain negative cross-project test. |
+| B-16 Video QA command map | IMPLEMENTED — awaiting CI | `production/standards/VIDEO-FACTORY-QA.md` now maps gates to existing scripts and CI jobs (commit `5a15899`). | Verify commands remain accurate after CI #1175; update only when scripts change. |
 | B-20 YouTube backtest isolation | NOT STARTED — P2 | Backtest mutates repository fixtures then restores them. | Move fixture writes to temporary working copy. |
 | B-21 Shared session parser | NOT STARTED — P2 | Parser duplicated across four scripts; historical drift caused CI failures. | Extract shared parser with regression fixtures in a scoped maintenance change. |
 | B-22 Student HTML emphasis rendering | NOT STARTED — P3 | Literal Markdown asterisks visible around “Codebreaker” in M01 draft HTML. | Normalize emphasis and add browser/content regression. |
