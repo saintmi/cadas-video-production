@@ -3,7 +3,7 @@
 **Audit target repository:** `saintmi/cadas-video-production` only.  
 **Audit scope:** Mathematics Regular, Grade 4, Fase B, chapters G04-M01 through G04-M09.  
 **Execution mode:** three sequential batches; each chapter receives an independent verdict before any cross-chapter synthesis.  
-**Known technical baseline:** production main commit `ea9bfb43ddf7b543456e26c281c1b2bce209dc36`, CI run #1145 SUCCESS. This is technical evidence only, not academic approval. The auditor MUST verify the current main SHA and must not rely on this prompt's status claims.
+**Known technical baseline:** production main commit `9c6875cbb9f29afee4a4c6944ad86fc631c02667`, CI run #1152 (`49278019963`) SUCCESS across all five jobs. This is technical evidence only, not academic approval. The auditor MUST verify the current main SHA and must not rely on this prompt's status claims.
 
 ## Role
 
