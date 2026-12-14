@@ -80,18 +80,20 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 - **Efisiensi:** mengurangi pemeriksaan digit setelah posisi pertama yang berbeda; manfaat waktu perlu diuji pada item setara.
 - **Status:** STANDARD_ROUTINE — prosedur perbandingan nilai tempat yang sah secara matematis, bukan shortcut terpisah. Tidak ada Cara Cepat CADAS khusus yang disetujui untuk kompetensi ini.
 
-### Matriks validasi
-| Uji | Bukti/variasi | Status |
-|---|---|---|
-| Bukti matematis | Argumen nilai tempat di atas | VALID_DESIGN |
-| Nol internal/akhir | 7.003 vs 7.030; 5.600 vs 5.060 | NEEDS_TEST |
-| Digit awal sama | 4.582 vs 4.528; 6.849 vs 6.894 | NEEDS_TEST |
-| Panjang digit berbeda | 987 < 1.003; bandingkan banyak digit sebelum posisi | NEEDS_TEST |
-| Titik tengah pembulatan | 4.850 ke ratusan terdekat menjadi 4.900; 3.855 ke puluhan terdekat menjadi 3.860; aturan half-up positif | NEEDS_TEST |
-| Banyak bilangan | Urutkan 4–6 bilangan dengan awalan sama | NEEDS_TEST |
-| Akurasi batas | Nol internal/akhir, awalan sama, dan digit pertama berbeda | NEEDS_TEST |
-| Miskonsepsi | Membandingkan digit kanan lebih dahulu | NEEDS_TEST |
-| Persetujuan | Reviewer/owner dan tanggal | PENDING |
+### Matriks validasi — deterministic arithmetic regression
+
+| Uji | Fixture | Expected result | Automated evidence |
+|---|---|---|---|
+| Bukti matematis | Representasi desimal posisional | Argumen nilai tempat; bukan shortcut khusus | VALID_DESIGN |
+| Nol internal/akhir | 7.003 vs 7.030; 5.600 vs 5.060 | 7.003 < 7.030; 5.600 > 5.060 | ADDED_TO_BACKTEST |
+| Digit awal sama | 4.582 vs 4.528; 6.849 vs 6.894 | 4.582 > 4.528; 6.849 < 6.894 | ADDED_TO_BACKTEST |
+| Panjang digit berbeda | 987 vs 1.003 | 987 < 1.003 | EXISTING_BACKTEST |
+| Titik tengah pembulatan | 4.850 ke ratusan; 3.855 ke puluhan | 4.900; 3.860 (half-up untuk bilangan positif) | EXISTING_BACKTEST |
+| Banyak bilangan | 4.905, 3.590, 4.509, 3.950 | 3.590 < 3.950 < 4.509 < 4.905 | ADDED_TO_BACKTEST |
+| Miskonsepsi | Bandingkan 5.308 dan 5.380 dari kiri ke kanan | 5.308 < 5.380; satuan tidak diperiksa setelah puluhan berbeda | EXISTING_BACKTEST |
+| Persetujuan akademik | Reviewer/owner dan tanggal | Belum ada; tetap PENDING | HUMAN_REVIEW_REQUIRED |
+
+**Batas bukti:** automated arithmetic regression membuktikan hasil fixture dan representasi yang diuji, bukan efektivitas pedagogis, validitas seluruh item, atau persetujuan reviewer. Kasus lain, item bank, dan alasan siswa tetap memerlukan audit akademik.
 
 ## 4. Contoh latihan draft (bukan bank soal final)
 
@@ -125,7 +127,9 @@ Satu kesalahan belum cukup untuk menetapkan diagnosis. Cari pola pada beberapa i
 - Reinforcement/Bridge: mulai dari bundel satuan/puluhan/ratusan dan tabel nilai tempat.
 - Kunci/rubrik privat tidak disimpan pada HTML publik.
 
-## 7. Peta sesi (usulan beban, belum dikunci)
+## 7. Peta sesi historis (DEPRECATED — bukan alokasi kanonik)
+
+> **DEPRECATED:** H01–H03 dan Teacher Clinic di bawah ini hanya catatan cluster topik dari rancangan lama. Jangan gunakan sebagai ID/jumlah sesi produksi. Peta yang berwenang adalah `Canonical session map` di bawah dan G04 Session Architecture/Delivery Map.
 | Sesi | Tujuan | Aktivitas inti | Bukti |
 |---|---|---|---|
 | H01 — Scanner Arsip | Membaca/menulis dan nol sebagai penjaga posisi | Video singkat + tabel empat kolom + scanner digit | Baca/tulis bilangan termasuk nol internal |
