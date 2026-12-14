@@ -1,9 +1,9 @@
 # G04 Student Delivery Map — Safe Prompt Data
 
 **Status:** DRAFT FOR INTERNAL BACKTEST — not approved for student release.  
-**Source:** `G04-SESSION-DELIVERY-MAP.md` (teacher/QA master).  
-**Purpose:** allow the student preview builder to read prompts and teaching scaffolds without reading teacher answer-key columns.  
-**Security note:** this file contains no teacher answer-key columns. The repository itself is currently public, so this does not make the teacher master private; repository visibility remains a release blocker until changed.
+**Canonical source:** this is the sole maintained G04 session delivery map.  
+**Purpose:** provide the canonical 48-session allocation, prompts, teaching scaffolds, workload estimates and follow-up evidence used by student HTML generation.  
+**Publication rule:** this map contains student-facing prompts and teaching scaffolds only. Do not add assessment solutions or internal reviewer material.
 
 ## Online sessions
 
@@ -71,7 +71,6 @@
 - Every online session has prerequisites, three staged hints, explanatory feedback, estimated workload, teacher follow-up and evidence.
 - Every manual session uses evidence from the online cycle and includes diagnosis, targeted intervention and a transfer recheck.
 - Workload is a planning estimate, not a pilot result. Any change must be synchronized with raw/theme, chapter metadata and CI.
-- The student HTML generator must not read or publish teacher keys from this file.
 
 
 ## Acceptance invariants
@@ -79,5 +78,4 @@
 - Exactly 36 online rows and 12 manual rows; 48 unique session IDs overall.
 - Each online row includes one video ID, one guided HTML ID, one independent item and one transfer item.
 - The student preview builder reads only this safe prompt map, never the teacher/QA master.
-- No answer-key columns are present in this file.
 - This file remains a planning artifact; it is not an interactive HTML player.
