@@ -6,7 +6,7 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current repository baseline:** `f09dece2bbd7f085b82eb954cf755b598a91a13c` (main HEAD after signed worker RLS recursion correction; CI #1209 is the current validation run).  
+**Current implementation baseline:** `2a625dbe146f9682301dde33e5530c471650e21b` (signed worker security correction validated by CI #1212; subsequent roadmap/operations updates are documentation-only).  
 **Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
@@ -123,18 +123,17 @@ Still requiring document reconciliation:
 
 ### Still open — do not mark resolved
 
-- **B-04 (P0):** Forward-only migration `0008_signed_worker_context.sql` now implements signed worker identity, isolated function ownership, NOBYPASSRLS worker role, lease-bound artifact insertion and queue-driven lifecycle transitions. CI #1202 is running the real PostgreSQL regression. Do not restore `app.worker_identity='true'`; do not apply migration to persistent production DB without approval.
+- **B-04 (P0):** CLOSED at source/CI level after migration `0008_signed_worker_context.sql` passed CI #1212 5/5, including real disposable-PostgreSQL signed worker, NOBYPASSRLS, lease-bound artifact and lifecycle regression. Do not restore `app.worker_identity='true'`; do not apply migration to persistent production DB without approval.
 - **B-06 (P1):** CLOSED after CI #1182 passed 5/5 with committed-lockfile `npm ci`; #1183 and #1184 also passed 5/5.
 - **B-19 (P2):** No long-running render consumer or object-storage adapter exists. API enqueue is now disabled by default (`503 RENDER_QUEUE_DISABLED`); keep `RENDER_QUEUE_ENABLED` false until full worker/storage E2E acceptance.
 - **B-01/B-03/B-08:** M01 remains academically HOLD pending revised-hash source traceability, qualified independent academic review, measured workload evidence or explicit owner-approved disposition, and fresh owner approval. These cannot be self-approved by code changes or this assistant.
-- **Current CI:** Run #1175 must complete 5/5 before the current corrective batch is considered CI-verified.
+- **Current CI:** CI #1212 / 49344230477 passed 5/5 on implementation commit `2a625dbe`; the roadmap/operations documentation updates after that are documentation-only and still require their own CI confirmation.
 
 ### Immediate next engineering order
 
-1. Inspect CI #1175 and fix any regression before adding more changes.
-2. Verify B-04 migration 0008 and its signed worker/lease-bound artifact regression in CI #1202; address any failing PostgreSQL test before marking implementation verified.
-3. Generate a complete package lockfile using the project's declared Node/npm toolchain, commit it, then change CI to validate rather than silently regenerate it before `npm ci`.
-4. B-19 remains gated on a real object-storage adapter and long-running consumer; queue intake remains disabled by default.
+1. Verify the documentation-only CI run after this roadmap/blocker-register update.
+2. Keep B-19 OPEN: implement a real object-storage adapter and long-running consumer, then prove rendering, artifact persistence, retry and restart recovery before enabling queue intake.
+3. Keep persistent DB migration, runtime credentials and deployment behind explicit owner authorization.
 5. Continue M01 source/academic closure in parallel with code work; obtain qualified external reviewer and owner decisions rather than fabricating approvals.
 
 ---
@@ -156,9 +155,19 @@ Still requiring document reconciliation:
 - **B-04 implementation:** migration `0008_signed_worker_context.sql` adds a separate worker HMAC secret, short-lived signed worker claims (`audience`, `workerId`, `expiresAt`), a non-login `NOBYPASSRLS` worker role, and a separate non-login `BYPASSRLS` function-owner role with narrow table grants. Queue claim/heartbeat/finish functions now require the authenticated worker ID. Artifact insertion is permitted only for the worker's active lease and matching job/video/manifest. Worker claim/finish updates video lifecycle states, including explicit terminal `render_failed`.
 - **Regression coverage:** CI migration smoke now applies migration 0008, signs worker claims, rejects a forged worker ID, exercises claim/heartbeat/retry/reclaim, inserts an artifact as the worker role under its active lease, and finishes the job. Unit contract tests cover the migration policy and runtime test asserts enqueue is disabled by default.
 - **Queue safety:** the API render enqueue path now returns `503 RENDER_QUEUE_DISABLED` unless explicitly enabled. The default remains disabled because no long-running render consumer or object-storage adapter is implemented/verified. Do not enable `RENDER_QUEUE_ENABLED=true` in a persistent environment.
-- **CI correction history:** #1202 (49342704811) first failed on a SQL function delimiter; #1206 (49343260112) exposed missing function-owner video read privilege; #1208 (49343777727) exposed recursive RLS evaluation between worker video visibility and render-job member visibility. Corrections were committed in `0d82874`, `5a282eb`, `c2d25ec`, and `f09dece`. CI #1209 / 49344001794 is validating the latest correction; no PASS claim yet. B-04 remains IMPLEMENTED — awaiting exact-commit CI verification.
+- **CI correction history:** #1202 (49342704811) exposed a SQL function delimiter defect; #1206 (49343260112) exposed a missing function-owner video read privilege; #1208 (49343777727) exposed recursive RLS evaluation; #1209 (49344001794) exposed a missing safe function EXECUTE grant for API-side policy evaluation. Corrections were committed in `0d82874`, `5a282eb`, `c2d25ec`, `f09dece`, and `2a625db`. CI #1212 / 49344230477 then passed 5/5 on the exact implementation commit.
 - **B-19 remains OPEN:** queue SQL primitives are not a production consumer. The missing worker service must fetch immutable source assets from object storage, invoke the renderer, persist outputs and checksums, heartbeat/cancel on lease loss, retry safely, and prove restart recovery. Do not claim end-to-end queue completion.
 - **Persistent DB boundary:** migration 0008 has only been added to source and disposable CI. No persistent DB has been migrated and no worker/API production credentials have been provisioned.
+
+---
+
+## 0.0.6 — Worker security regression closed; runtime consumer remains gated, 2026-12-14
+
+- **CI #1212 / 49344230477:** PASS 5/5 at implementation commit `2a625dbe146f9682301dde33e5530c471650e21b`. Jobs: verify, database-migration-smoke, api-container-smoke, renderer-container-smoke, player-browser-smoke.
+- **B-04 CLOSED at source/CI level:** migration 0008 is forward-only; it authenticates worker identity using a short-lived HMAC claim, uses a non-login `NOBYPASSRLS` worker role and separate non-login `BYPASSRLS` function owner, restricts worker data visibility to an active lease, binds artifact insertion to the worker/job/video/manifest, and advances lifecycle on claim/completion/failure. PostgreSQL CI proves signed claim, retry/reclaim, artifact insertion under the active lease, and successful lifecycle completion.
+- **Security regression history:** #1202 failed on SQL delimiter; #1206 on missing function-owner privilege; #1208 on recursive RLS; #1209 on missing safe function EXECUTE grant. Each was fixed and the final exact implementation commit passed #1212. Keep this failure history visible.
+- **B-19 remains OPEN:** no long-running render consumer or object-storage adapter exists. API enqueue remains disabled by default and returns `503 RENDER_QUEUE_DISABLED`; do not set `RENDER_QUEUE_ENABLED=true` until real source retrieval, rendering, artifact persistence/checksum, lease-loss handling, retry/dead-letter, restart recovery and E2E tests are implemented and verified.
+- **Persistent runtime remains gated:** migration 0008 is only applied in disposable CI; no persistent database migration, worker credentials, deployment, or publication was performed. CI PASS does not authorize these actions.
 
 ---
 
@@ -2872,7 +2881,7 @@ This board is reconciled against the independent full audit at implementation co
 | OPS-002 Cost governance | NOT STARTED | Cost policy exists; measured runtime usage/cost evidence absent. | Measure after real pilot execution. |
 | OPS-003 Privacy and access policy | IMPLEMENTED — policy/code partial | Owner-accepted public-repository exposure is documented; student HTML separation is tested; release-route IDOR finding B-12 remains open. | Fix B-12 and retain output privacy gates. |
 | OPS-004 Backup/recovery | NOT STARTED | No durable production storage or restore drill verified. | Implement after runtime/storage authorization. |
-| B-04 Control-plane lifecycle | IMPLEMENTED — awaiting CI #1209 | Migration 0008 provides signed worker identity, isolated BYPASSRLS function owner, NOBYPASSRLS worker role, lease-bound artifact INSERT, authenticated queue functions and lifecycle transitions. CI #1208 found recursive RLS; latest fix moves member visibility to a narrowly scoped SECURITY DEFINER boolean helper. | Require CI #1209 5/5; then retain persistent DB migration and live worker as separate gates. |
+| B-04 Control-plane lifecycle | VERIFIED — CI #1212 PASS 5/5 | Migration 0008 provides signed worker identity, isolated BYPASSRLS function owner, NOBYPASSRLS worker role, lease-bound artifact INSERT, authenticated queue functions and lifecycle transitions. Disposable PostgreSQL test proves signed claim, retry/reclaim, artifact insertion under active lease and successful lifecycle completion. | Keep migration 0008 unapplied to persistent DB until explicitly authorized; verify live worker separately. |
 | B-06 Lockfile reproducibility | VERIFIED — CI #1182 PASS | Complete 150,236-character lockfile committed as `4bdcea9`; CI #1182 passed 5/5 using committed-lockfile `npm ci` only. | Retain as required CI gate. |
 | B-12 Release read authorization | VERIFIED — CI #1179 PASS | `GET /api/releases/:id` resolves project and checks membership/role; cross-project negative regression test; CI #1179 passed 5/5 at `ab9600a`. | Retain negative cross-project test in future changes. |
 | B-16 Video QA command map | VERIFIED — CI #1179 PASS | `production/standards/VIDEO-FACTORY-QA.md` maps gates to existing scripts and CI jobs (commit `5a15899`); CI #1179 passed 5/5. | Keep mapping synchronized when scripts change. |
