@@ -316,3 +316,40 @@ Do not regenerate final M09 student HTML/video until every O1/O2/O3 row has four
 - M05: RAW/THEME ALIGNED; DELIVERY-MAP CONFLICT across six sessions; C2-O3 video/guided duplicate and scope boundary require explicit protection.
 - M06: RAW/THEME ALIGNED; DELIVERY-MAP CONFLICT across O1/O2/O3; mass-comparison evidence missing from raw/theme guided task.
 - No storyboard/narration transcript has been verified line-by-line against final media. No measured workload, academic approval, media QA or learner pilot PASS is claimed.
+
+
+## 15. M07–M08 thematic choreography audit — third batch (2026-12-14)
+
+**Scope:** compare current chapter raw materials, thematic concept, production-package status and canonical student delivery-map rows. This is a source/role audit, not an academic approval. No prompt, answer key, diagram, media or student HTML was edited.
+
+### M07 — Geometri datar dan ruang awal
+
+**Source alignment and conflicts**
+- The pinned mapping/reference boundary limits new M07 learning to triangle, quadrilateral and polygon characteristics plus composition/decomposition in more than one way. Solid shapes are Fase A retrieval only; formal 3D properties and Q07 (six equal square faces → cube) remain excluded/HOLD pending direct evidence and reviewer approval.
+- Canonical map M07-C1-O1 independent prompt asks a closed five-straight-sided shape; transfer asks whether a rotated quadrilateral remains a quadrilateral. Current raw/theme video-to-HTML contract instead describes a four-sided non-square classification task. The four-sided task is not the canonical independent prompt, and its role is not reconciled.
+- Canonical map M07-C1-O2 video worked example is dividing a rectangle into two triangles; independent item asks that same decomposition. Transfer asks two different house compositions from two triangles and one rectangle. Current raw/theme contract's video instead demonstrates a house from one rectangle and one triangle, while its HTML task uses two triangles and one rectangle. The video example therefore does not match the canonical O2 video/independent handoff.
+- Canonical map M07-C1-O3 remains within familiar solid-object retrieval: can/cylinder, die and shoebox/cuboid; independent and transfer prompts are distinct. Raw/theme also stays within retrieval scope, but the thematic document has only two numbered video scripts while the session contract requires separately addressable O1/O2/O3 video IDs. The document's later O1/O2/O3 language does not constitute three complete final storyboards/narrations.
+- The historical production package is explicitly HOLD/superseded and must not be used for final production.
+- Activity estimates remain PENDING_WORKLOAD_VALIDATION; no timed evidence exists here.
+
+**Disposition:** M07 source scope is appropriately constrained, but O1 classification task-role mapping and O2 video/decomposition crosswalk require synchronization. O3 concept boundary is aligned at a high level; final session-specific storyboard/script evidence is absent. Q07 remains excluded from every student-facing asset. M07 remains HOLD.
+
+### M08 — Data dan representasi
+
+**Source alignment and conflicts**
+- The pinned mapping/reference boundary covers tables, picture diagrams/pictographs and one-unit bar charts. Simulated datasets must be labeled as practice data; claims must remain bounded by the respondents actually represented.
+- O1 canonical delivery map uses the club dataset (music 6, science 9, art 4, sports 7) for its independent prompt and reuses the same dataset for transfer (difference between science and art). Raw/theme guided HTML also uses that club dataset, but asks learners to sort it. Thus video (book dataset) is distinct, but guided, independent and transfer reuse one dataset across three roles; the chapter's general promise of a “new dataset” is not met for those three tasks. The raw-materials Q01–Q05 instead use a 23-response book dataset; those items are not mapped to the canonical session IDs.
+- O2 canonical map specifies independent prompt 1 icon = 3 books, five icons = 15 books; transfer uses 1 icon = 4 students, three icons = 12 students. Thematic video uses 1 icon = 2 students, while the HTML guided task uses 1 icon = 3 books/four icons = 12 books. The guided task therefore overlaps the canonical independent dataset/value family; video and transfer differ. Raw Q06 (1 symbol = 2 books; four symbols = 8) is another distinct item but has no explicit session assignment.
+- O3 canonical map independent prompt uses bar values 9 and 6; transfer asks whether 12 of 25 respondents proves a claim about all school students. Raw/theme video uses values 8 and 5; raw/theme guided HTML repeats 8 and 5 instead of using a new dataset. Thematic video/claim narrative references 23 responses, while the canonical transfer and HTML claim task use 25 respondents. This creates both a video-to-guided duplication and a 23-versus-25 population conflict.
+- Raw Q07 is only verifiable if the diagram starts at zero and each interval is one unit; retain the stated condition. Q08 combines the 23-response book dataset with a table/bar-chart construction task, but it has no confirmed canonical session/item assignment. Do not promote Q01–Q08 into the canonical bank without an explicit crosswalk.
+- The historical production package is explicitly HOLD/superseded. The current concept specifies three session video segments, but no final scene-by-scene storyboard, narration transcript, captions or measured media durations were verified.
+- Activity estimates remain PENDING_WORKLOAD_VALIDATION.
+
+**Disposition:** M08 O1 guided/independent/transfer data reuse needs role separation; O2 is directionally aligned but the guided task overlaps the independent value family; O3 must resolve 8/5 versus 9/6 and 23 versus 25, and guided must use a genuinely different dataset. Q01–Q08 require explicit session/bank disposition. M08 remains HOLD.
+
+### Batch 3 result and release boundary
+- M07: HOLD — scope boundary mostly aligned; O1 role mismatch, O2 video/independent handoff mismatch, three final session scripts not evidenced; Q07 excluded.
+- M08: HOLD — O1 dataset reused across guided/independent/transfer; O2 guided/independent overlap; O3 numeric and respondent-count conflicts plus duplicate guided/video dataset; Q01–Q08 mapping incomplete.
+- M01–M08 thematic source-level audit is now recorded in sections 13–15. This does not mean all M01–M08 are media-ready: M01–M08 retain their chapter-specific blockers from sections 13–15.
+- M09 remains governed by section 12; all owner decisions remain pending. Do not regenerate M09.
+- No final video/HTML generation, publication, live database/storage change or deployment is authorized by this audit.
