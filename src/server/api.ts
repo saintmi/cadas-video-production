@@ -11,6 +11,7 @@ type ApiDependencies = {
   authenticate: (token: string) => Promise<VerifiedIdentity>;
   bootstrapAdmins?: ReadonlySet<string>;
   contextSecret?: string;
+  queueEnabled?: boolean;
 };
 type Actor = { id: string; identity: VerifiedIdentity };
 const projectInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-Za-z0-9_-]+$/), title: z.string().trim().min(2).max(160), description: z.string().max(2000).optional() });
@@ -220,6 +221,7 @@ export function createApiServer(deps: ApiDependencies): Server {
             const rows = await client.query("SELECT id,manifest_version_id,job_type,status,idempotency_key,attempt,progress_percent,error,created_at,started_at,finished_at FROM cadas_video.render_jobs WHERE video_id=$1 ORDER BY created_at DESC", [videoId]);
             return { status: 200, body: { items: rows.rows } };
           }
+          if (!deps.queueEnabled) return { status: 503, body: { error: { code: "RENDER_QUEUE_DISABLED", message: "Render requests are disabled until an authenticated durable worker and storage adapter are deployed." } } };
           const parsed = renderJobInput.safeParse(await readJson(request));
           if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
           if (!video.rows[0].current_manifest_version_id) return { status: 409, body: { error: { code: "MANIFEST_REQUIRED", message: "Create and validate a manifest before rendering." } } };
