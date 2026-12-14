@@ -30,15 +30,15 @@ for (let index = 1; index <= 9; index += 1) {
     // rather than relying only on a hand-maintained list of sample answers.
     const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
     const teacherOnlyStart = raw.indexOf(teacherOnlyMarker);
-    const sectionThreeStart = raw.indexOf("\\n## 3.", teacherOnlyStart);
+    const sectionThreeStart = raw.indexOf("\n## 3.", teacherOnlyStart);
     if (teacherOnlyStart < 0 || sectionThreeStart < 0) {
       failures.push("G04-M01: teacher-only boundary marker/section end missing; student HTML build must fail closed");
     } else {
       const teacherOnlyBlock = raw.slice(teacherOnlyStart, sectionThreeStart);
-      const answerLines = [...teacherOnlyBlock.matchAll(/^\\s*-\\s*\\*\\*(.+?)\\*\\*:\\s*(.+)$/gm)];
+      const answerLines = [...teacherOnlyBlock.matchAll(/^\s*-\s*\*\*(.+?)\*\*:\s*(.+)$/gm)];
       if (!answerLines.length) failures.push("G04-M01: no teacher-only answer examples found for privacy regression");
       for (const [, label, answerAndExplanation] of answerLines) {
-        const answer = answerAndExplanation.split(/\\.\\s+/)[0].trim();
+        const answer = answerAndExplanation.split(/\.\s+/)[0].trim();
         if (answer.length >= 6 && html.toLocaleLowerCase("id").includes(answer.toLocaleLowerCase("id"))) {
           failures.push("G04-M01: teacher-only answer from source block leaked into student HTML (" + label + "): " + answer);
         }
