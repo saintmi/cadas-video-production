@@ -254,3 +254,35 @@ This matrix is a proposed control artifact. It does not prove that all nine chap
 Do not regenerate final M09 student HTML/video until every O1/O2/O3 row has four distinct, traceable learning roles; Q01–Q08 have explicit retain/reassign/exclude decisions; answer keys, hints and feedback are verified; and Q07 is either fully specified and validated or formally excluded. After any approved source change, rerun M09 arithmetic, unit, fraction, geometry, prerequisite, semantic-overlap, student/teacher boundary and integrated HTML browser tests. Synthetic renderer CI is not evidence of final media QA.
 
 **Status:** decision matrix created; all content decisions remain pending. No raw materials, thematic concept, delivery map, answer key, student HTML, media, DB or deployment changed.
+
+
+## 13. M01–M03 thematic choreography audit — first batch (2026-12-14)
+
+**Scope:** compare the current thematic-concept session choreography and canonical session handoff rows for M01–M03. This is a source-level audit only; no scene, prompt, answer key, or media was rewritten.
+
+### M01 — Scanner/Rak/Gerbang Kode
+- Canonical map/raw addendum: O1 video reads 3.286 and 7.003; guided HTML writes 7.003 and explains the internal zero. O2 video decomposes 2.150; guided HTML identifies the value of digit 5 in 4.052. O3 video compares 4.582/4.528 and estimates 4.860 to the nearest hundred; guided task IDs T01/T02 still need exact prompt transcription.
+- Thematic concept still describes H02 as an optional clip and H03 as having no new video (sections 82–86), while its later canonical packaging addendum correctly requires a separately addressable session video segment for each O1/O2/O3. **Contract contradiction remains inside the same thematic document.**
+- Its section 5 says “Video 1” and includes a multi-segment outline; this does not by itself establish three final session-specific storyboards/narrations/captions. The later packaging addendum states that assets are not produced until final storyboard, narration, captions and media QA are complete.
+- M01-C1-O3 still has unresolved exact T01/T02 prompt wording and rounding convention; do not infer tie handling from “nearest hundred”.
+- Disposition: worked-example values are largely aligned at prompt level, but the old H01–H03 video wording must be reconciled against the later session-level contract. M01 is not media-ready; no claim of scene-by-scene storyboard audit or measured workload PASS.
+
+### M02 — Gudang Hampir Kehabisan Stok
+- Thematic concept explicitly defines two cycles and six online sessions; later canonical addendum also requires six distinct session video segments. Its older H01–H03 narrative is superseded by the cycle/session allocation.
+- Session rows in the thematic concept now align with the raw-materials addendum's current examples: C1 O1 248+135 and guided 326+142; C1 O2 402−178 and guided 704−281; C1 O3 603−247 and guided 900−498; C2 O1 199+36 and guided 298+47; C2 O2 602−298 and guided 701−398; C2 O3 286+147−95 and guided 425+138−267.
+- However, the existing cross-chapter ledger section 9 records a different canonical delivery-map set for all six sessions (e.g. 245+132 vs 248+135; 603−247 vs 402−178; 900−498 moves between video/guided roles; and the C2 examples also differ). Therefore raw/theme agreement does **not** mean canonical delivery-map synchronization.
+- Thematic concept section 7A contains only selected detailed choreography and worked-example instructions, not a complete six-session storyboard/scene/narration transcript. Its own “DRAFT”/review warning remains relevant. Do not mark line-by-line media script QA complete.
+- Disposition: M02 raw/theme internal alignment is improved, but delivery-map source conflict remains across all six online sessions. Freeze final HTML/video generation until the owner-authorized source set is selected and synchronized.
+
+### M03 — Kelompok, Array, Pembagian
+- Canonical map: C1 O1 video 4 groups ×6; guided 3×8. C1 O2 video 5 groups ×4; guided task uses two different arrays for 24. C1 O3 video 7 tables ×6 seats; guided task 6 trays ×7 markers. C2 O1 video contrasts 24 shared among 4 children (partitive) with 24 packed 6 per bag (quotitive); guided task 28 shared among 4. C2 O2 video 26÷6=4 remainder 2; guided transfer 45÷6=7 remainder 3. C2 O3 video 45 participants, 7 tables ×6 seats, 3 without seats; guided task 38 students and buses of capacity 6.
+- Raw materials draft items T01 and T02 both use 45 people with capacity 6 (tables/chairs and buses), so they share the same quotient/remainder structure and numerical values. The canonical map uses T02-style 45÷6 in C2 O2 while C1 O3 video also uses 7×6=42; C2 O3 video uses the 45-person capacity case. This creates an overlap risk across independent/transfer/video roles unless item IDs and roles are deliberately separated.
+- More importantly, raw materials' introductory explanation distinguishes the two division meanings, but the current thematic/session mapping does not provide an explicit side-by-side worked contrast with the same total and different question (number of groups vs number per group) in the guided task. The map's C2 O1 video does provide both meanings; the guided task 28÷4 only repeats partitive sharing. **Guided evidence does not independently test both meanings.**
+- The two raw T01/T02 examples use 45 and groups/capacity 6; they must not both be treated as separate unique transfer items without changing structure/context and confirming their IDs.
+- Disposition: M03 has an item-role overlap and a partitive/quotitive evidence gap. Preserve the concept distinction; owner/reviewer must approve a distinct guided/independent progression before final HTML. No item values changed.
+
+### Batch 1 result
+- M01: PARTIAL ALIGNMENT; session-video contract wording and T01/T02 exact prompts/rounding remain open.
+- M02: RAW/THEME ALIGNMENT, DELIVERY-MAP CONFLICT; six-session source authority remains open.
+- M03: HOLD; transfer-item overlap risk and insufficient guided evidence for both division meanings.
+- This audit does not claim final storyboard/narration scene QA, final media QA, academic approval, or learner pilot PASS.
