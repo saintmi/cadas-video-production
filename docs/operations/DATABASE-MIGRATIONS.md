@@ -9,6 +9,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0005_approval_release_integrity.sql`: database triggers bind approvals to artifacts, require distinct reviewers, and verify release hashes.
 - `0006_signed_rls_context.sql`: HMAC-signed identity context; arbitrary custom PostgreSQL settings cannot impersonate users.
 - `0007_membership_management.sql`: platform-admin user provisioning and project-admin membership read/grant/revoke policies.
+- `0008_signed_worker_context.sql`: separate HMAC-signed worker identity, non-login `NOBYPASSRLS` worker role, lease-scoped artifact insertion, restricted queue-function execution, and database-backed render lifecycle transitions.
 
 ## Required migration procedure
 
@@ -19,7 +20,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-Migrations 0001–0007 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed RLS, cross-project isolation, queue claim/heartbeat/retry/finish, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access.
+Migrations 0001–0008 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound artifact insertion, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access.
 
 ## Runtime identity
 
@@ -29,9 +30,15 @@ The API sets an HMAC-signed transaction-local identity context before querying. 
 
 The runtime role must be a dedicated non-owner, `NOBYPASSRLS` role. Grant only required table/sequence privileges and `DELETE` on `project_members` for membership revocation. Do not grant access to `security_config`.
 
+## Worker database identity
+
+Migration 0008 creates the non-login role `cadas_video_worker` with `NOBYPASSRLS`. A deployment operator must provision a separate login role for the worker service and grant membership in `cadas_video_worker`; do not grant that membership to the API runtime. The worker role has only the queue-function execution rights, scoped live-job reads, and artifact INSERT permission required by the worker path. It cannot read `security_config` or access arbitrary project data.
+
+Provision a separate random 32-byte-or-longer HMAC secret in `cadas_video.security_config.worker_context_secret`. The worker must sign a short-lived JSON claim containing `audience=cadas-video-worker`, its exact `workerId`, and an `expiresAt` no more than 120 seconds ahead; set the signed payload/signature transaction-locally as `app.worker_context_payload` and `app.worker_context_signature`. Never use the legacy `app.worker_identity='true'` setting. Rotate the API and worker context secrets independently. No worker credential or secret is committed to the repository.
+
 ## Queue guarantees
 
-The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The publisher and worker consumer are not yet deployed as long-running services.
+The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The SQL lease/attempt functions are protected by signed worker identity, and CI exercises the NOBYPASSRLS role including artifact insertion. The long-running publisher/consumer and object-storage adapter are not deployed or verified. The API render enqueue endpoint is disabled by default; set `RENDER_QUEUE_ENABLED=true` only after a real worker and storage adapter are deployed and verified.
 
 ## Release guarantees
 
