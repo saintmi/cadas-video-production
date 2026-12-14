@@ -84,7 +84,7 @@ async function finish(pool: Pool, workerId: string, secret: Buffer, job: QueueJo
   return asWorker(pool, workerId, secret, async (client) => {
     for (const artifact of artifacts) {
       await client.query(
-        "INSERT INTO cadas_video.artifacts(video_id,manifest_version_id,render_job_id,kind,object_uri,sha256,mime_type,byte_size,duration_ms,metadata) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb)",
+        "INSERT INTO cadas_video.artifacts(video_id,manifest_version_id,render_job_id,kind,object_uri,sha256,mime_type,byte_size,duration_ms,metadata) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb) ON CONFLICT(video_id,manifest_version_id,kind,sha256) DO NOTHING",
         [job.video_id, job.manifest_version_id, job.id, artifact.kind, artifact.uri, artifact.sha256, artifact.mimeType, artifact.byteSize, artifact.durationMs ?? null, JSON.stringify(artifact.metadata)]
       );
     }
