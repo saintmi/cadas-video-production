@@ -122,11 +122,11 @@ Main contains a corrective batch after the independent audit:
 - B-16: VIDEO-FACTORY-QA now maps required gates to existing executable scripts and CI jobs (`5a15899`).
 
 Still open:
-- B-04 remains P0. Migration 0006 drops `artifacts_worker_insert`; no secure forward-only replacement, NOBYPASSRLS worker regression or durable lifecycle path has been implemented. Do not restore the old forgeable `app.worker_identity='true'` policy.
-- B-06 remains P1. The committed lockfile is still out of sync. CI currently regenerates it before `npm ci`, so green CI does not prove clean-checkout reproducibility.
-- B-19 remains open: no durable queue consumer verified.
+- **B-04 CLOSED — CI #1212 PASS 5/5:** migration 0008 provides signed worker identity, isolated function ownership, NOBYPASSRLS worker role and lease-bound artifact/lifecycle controls. Keep persistent migration behind explicit authorization.
+- **B-06 CLOSED — CI #1182/#1183/#1184 PASS:** committed lockfile is validated with `npm ci`; CI no longer regenerates dependencies.
+- **B-19 CLOSED at source/CI level — CI #1233 PASS 5/5:** long-running PostgreSQL worker, S3-compatible source/output adapter, pre-render validation hash gate, FFmpeg render, post-render audit, artifact checksum read-back and expired-lease recovery pass end-to-end. This does not authorize production provisioning or queue activation.
 - M01 academic approval, revised-hash source verification and workload evidence remain HOLD.
-- CI #1175 (run 49339622551) was queued for the corrective code/docs batch; verify its final result before marking the batch CI-verified.
+- Persistent DB migration, production storage, worker secrets and deployment remain unapproved and unperformed.
 
 
 ### Verified corrective results — 2026-12-14
@@ -143,9 +143,9 @@ Still open:
 - CI #1182, #1183 and #1184 each passed 5/5. B-06 lockfile reproducibility is CLOSED: CI now installs from the committed lockfile with `npm ci` and no regeneration.
 - **B-04 VERIFIED — CI #1212 PASS 5/5** at `2a625dbe146f9682301dde33e5530c471650e21b`: forward-only migration `0008_signed_worker_context.sql` provides HMAC-signed short-lived worker claims, non-login `NOBYPASSRLS` worker role, separate non-login `BYPASSRLS` function owner with narrow grants, authenticated queue functions, active-lease-bound artifact insertion, and render lifecycle updates. CI #1202 exposed a SQL delimiter defect, #1206 a function-owner grant defect, #1208 recursive RLS, and #1209 a missing safe function EXECUTE grant; each was corrected and the final disposable-PostgreSQL regression passed in #1212. Do not restore the legacy `app.worker_identity='true'` policy.
 - Render enqueue is now disabled by default. The API returns `503 RENDER_QUEUE_DISABLED` unless `RENDER_QUEUE_ENABLED=true`; do not enable this flag in a persistent environment yet.
-- **B-19 remains OPEN:** no long-running render consumer or object-storage adapter exists. The CLI renderer and SQL queue primitives are not an operational production worker. Implement source retrieval, actual render dispatch, durable artifact persistence/checksums, heartbeat/lease-loss handling, retry/dead-letter, restart recovery and real end-to-end verification before enabling intake.
+- **B-19 CLOSED at source/CI level — CI #1233 / 49391145968 PASS 5/5.** The consumer polls PostgreSQL render jobs, retrieves checksum-pinned S3 assets, renders/audits MP4, stores MP4 + audit JSON, verifies artifact read-back hashes, and reclaims expired leases. API enqueue remains disabled until persistent DB/storage/worker configuration and operational controls are separately approved.
 
 - **CI #1212 / 49344230477:** PASS 5/5 (verify, database-migration-smoke, API container, renderer container, player-browser smoke). This verifies migration 0008 and worker security/lifecycle tests against disposable PostgreSQL, not a persistent database or live worker service.
-- Migration 0008 is not applied to any persistent database. No production credentials, deployment or publication actions were performed.
+- Migrations 0008–0011 are applied only in disposable CI. No persistent database migration, production bucket, worker credentials, deployment or publication actions were performed.
 - CI #1202 / run 49342704811 was running when this update was prepared; do not mark B-04 PASS until all five jobs complete successfully.
 

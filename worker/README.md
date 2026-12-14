@@ -44,9 +44,9 @@ The worker currently renders still-image scenes with audio into H.264/AAC MP4 an
 
 ## Queue and database boundary
 
-The renderer CLI is not itself the queue service. Run the consumer with `node dist-worker/worker/queue-consumer.js` after `npm run worker:build`. It polls `cadas_video.render_jobs`, signs short-lived worker claims, heartbeats every 30 seconds, cancels FFmpeg when a lease is lost, and relies on SQL retry/dead-letter and expired-lease reclaim. The worker reads only manifests attached to its active lease (migration 0009) and registers artifacts only while that lease is live (migration 0008).
+The renderer CLI is not itself the queue service. Run the consumer with `node dist-worker/worker/queue-consumer.js` after `npm run worker:build`. It polls `cadas_video.render_jobs`, signs short-lived worker claims, heartbeats every 30 seconds, cancels FFmpeg when a lease is lost, and relies on SQL retry/dead-letter and expired-lease reclaim. The worker reads only the manifest and PASS pre-render validation attached to its active lease (migrations 0009 and 0011), and only reads/registers artifacts within that live lease (migrations 0010 and 0008).
 
-The API render enqueue route is disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Do not enable `RENDER_QUEUE_ENABLED=true` until a long-running consumer is connected to a verified object-storage adapter, processes real job inputs, persists artifacts and audit evidence, handles retries/lease loss, and passes end-to-end recovery tests. Do not set the legacy `app.worker_identity='true'` database setting.
+The API render enqueue route remains disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Source/CI now verifies the consumer and S3-compatible adapter end-to-end. Do not enable `RENDER_QUEUE_ENABLED=true` until migrations 0008–0011, a dedicated worker login/secret, a private production bucket, service health/recovery controls and the persistent runtime have been separately authorized and verified. Do not set the legacy `app.worker_identity='true'` database setting.
 
 ## Filesystem isolation
 Render job image, audio, and output paths must be absolute paths contained within `CADAS_VIDEO_WORK_ROOT` (default `/work`). Before FFmpeg runs, the worker resolves real paths, rejects symlink inputs/outputs, and refuses parent-directory escapes. Mount only the per-job working directory into the container.
@@ -62,13 +62,13 @@ Required environment:
 - `CADAS_VIDEO_WORK_ROOT`: writable isolated work volume (default `/work`).
 - `DATABASE_SSL=require` when the database endpoint requires TLS; `WORKER_POLL_INTERVAL_MS` controls idle polling (default 3000).
 
-Manifest source assets must use `s3://<configured-bucket>/<key>` URIs and include immutable SHA-256 values. Slide assets are referenced by `canvaAssetId`; narration assets by `audioAssetId`. The worker verifies each source checksum before rendering. The output MP4 and JSON audit report are uploaded under a job/manifest-scoped key and registered in `cadas_video.artifacts` with URI, SHA-256, MIME type, byte size and media metadata.
+Manifest source assets must use `s3://<configured-bucket>/<key>` URIs and include immutable SHA-256 values. Slide assets are referenced by `canvaAssetId`; narration assets by `audioAssetId`. The worker verifies each source checksum before rendering. The MP4 is uploaded under a content-addressed video/manifest/SHA-256 key; the JSON audit report is job-scoped. Both are registered in `cadas_video.artifacts` with URI, SHA-256, MIME type, byte size and media metadata. CI downloads both output objects again and verifies their hashes.
 
-Provision the login role using a privileged operator account after migration 0008:
+Provision the login role using a privileged operator account after migrations 0008–0011:
 ```sql
 CREATE ROLE cadas_video_worker_login LOGIN NOBYPASSRLS PASSWORD '<secret-from-secret-manager>';
 GRANT cadas_video_worker TO cadas_video_worker_login;
 ```
 Do not grant `cadas_video_worker_fn` to any login or runtime identity. Do not grant the worker role to the API login.
 
-The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDER_QUEUE_ENABLED=true` after the worker, private bucket, DB role/secret, persistent migration 0009, and deployment health/recovery checks have been explicitly approved and verified. CI E2E uses disposable PostgreSQL and a disposable S3-compatible test server; it does not provision production infrastructure.
+The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDER_QUEUE_ENABLED=true` after the worker, private bucket, DB role/secret, persistent migrations 0008–0011, and deployment health/recovery checks have been explicitly approved and verified. CI E2E uses disposable PostgreSQL and a disposable S3-compatible test server; it does not provision production infrastructure.

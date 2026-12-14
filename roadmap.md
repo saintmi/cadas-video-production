@@ -6,8 +6,8 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current implementation baseline:** `2a625dbe146f9682301dde33e5530c471650e21b` (signed worker security correction validated by CI #1212; subsequent roadmap/operations updates are documentation-only).  
-**Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
+**Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
+**Latest verified full CI for implementation baseline:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`. The run includes disposable PostgreSQL + S3-compatible end-to-end worker execution, artifact checksum round-trip and expired-lease recovery.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
@@ -67,7 +67,7 @@ The external report's B-IDs are retained as audit traceability identifiers. They
 | B-16 | P2 | VIDEO-FACTORY-QA lists gates without executable command mapping. | Add a concise gate-to-command mapping to the existing standard; do not duplicate the policy. |
 | B-17 | P2 | Archived legacy preview HTML contains teacher answers and a third-party video, but is stamped do-not-publish and is not used by the active generator. | Keep archived and excluded; add/verify a release-time rule that archive paths cannot enter student packages. |
 | B-18 | P2 | Several tests are mock-heavy or inspect SQL text rather than runtime behavior. | Prioritize real regression coverage for RLS, lockfile integrity and release-route authorization; retain useful mocks as unit tests. |
-| B-19 | P2 | No durable queue consumer claims render jobs; worker is currently a CLI/renderer component. | Implement RUN-004 consumer or keep enqueue path disabled until a real consumer exists. |
+| B-19 | P2 | No durable queue consumer claims render jobs; worker was only a CLI/renderer component at the audit baseline. | CLOSED at source/CI level by the DB-backed worker consumer, private S3-compatible adapter and CI #1233 end-to-end render/recovery proof. Keep persistent deployment gates separate. |
 | B-20 | P2 | YouTube HTML backtest writes fixtures into the repository tree during execution, then restores them. | Move fixtures to a temporary copy to make tests side-effect-free. |
 | B-21 | P2 | Session-row parser duplicated across four scripts; prior parser drift caused CI failures. | Extract one shared parser with positive/negative fixtures when correcting the parser/test path; avoid unrelated refactor. |
 | B-22 | P3 | Markdown emphasis markers appear literally in rendered M01 text. | Correct builder text normalization and add a regression assertion. |
@@ -125,16 +125,15 @@ Still requiring document reconciliation:
 
 - **B-04 (P0):** CLOSED at source/CI level after migration `0008_signed_worker_context.sql` passed CI #1212 5/5, including real disposable-PostgreSQL signed worker, NOBYPASSRLS, lease-bound artifact and lifecycle regression. Do not restore `app.worker_identity='true'`; do not apply migration to persistent production DB without approval.
 - **B-06 (P1):** CLOSED after CI #1182 passed 5/5 with committed-lockfile `npm ci`; #1183 and #1184 also passed 5/5.
-- **B-19 (P2):** No long-running render consumer or object-storage adapter exists. API enqueue is now disabled by default (`503 RENDER_QUEUE_DISABLED`); keep `RENDER_QUEUE_ENABLED` false until full worker/storage E2E acceptance.
+- **B-19 (P2):** CLOSED at source/CI level by CI #1233 / 49391145968 (5/5). The long-running worker now consumes PostgreSQL render jobs, reads checksum-pinned assets from S3-compatible storage, renders/audits MP4, persists MP4 + audit evidence, and recovers expired leases. The API enqueue flag remains disabled until persistent infrastructure is separately provisioned and verified.
 - **B-01/B-03/B-08:** M01 remains academically HOLD pending revised-hash source traceability, qualified independent academic review, measured workload evidence or explicit owner-approved disposition, and fresh owner approval. These cannot be self-approved by code changes or this assistant.
 - **Current CI:** CI #1212 / 49344230477 passed 5/5 on implementation commit `2a625dbe`; the roadmap/operations documentation updates after that are documentation-only and still require their own CI confirmation.
 
 ### Immediate next engineering order
 
-1. Verify the documentation-only CI run after this roadmap/blocker-register update.
-2. Keep B-19 OPEN: implement a real object-storage adapter and long-running consumer, then prove rendering, artifact persistence, retry and restart recovery before enabling queue intake.
-3. Keep persistent DB migration, runtime credentials and deployment behind explicit owner authorization.
-5. Continue M01 source/academic closure in parallel with code work; obtain qualified external reviewer and owner decisions rather than fabricating approvals.
+1. Keep RUN-003 and RUN-004 persistent-runtime gaps separate from B-19 source/CI closure: production bucket controls, outbox downstream publisher and operator controls still need scoped decisions/evidence.
+2. Keep migrations 0008–0011, worker credentials, persistent DB setup and deployment behind explicit owner authorization; do not enable `RENDER_QUEUE_ENABLED` yet.
+3. Continue M01 source/academic closure in parallel; obtain qualified independent review and fresh owner approval rather than fabricating approvals.
 
 ---
 
@@ -168,6 +167,22 @@ Still requiring document reconciliation:
 - **Security regression history:** #1202 failed on SQL delimiter; #1206 on missing function-owner privilege; #1208 on recursive RLS; #1209 on missing safe function EXECUTE grant. Each was fixed and the final exact implementation commit passed #1212. Keep this failure history visible.
 - **B-19 remains OPEN:** no long-running render consumer or object-storage adapter exists. API enqueue remains disabled by default and returns `503 RENDER_QUEUE_DISABLED`; do not set `RENDER_QUEUE_ENABLED=true` until real source retrieval, rendering, artifact persistence/checksum, lease-loss handling, retry/dead-letter, restart recovery and E2E tests are implemented and verified.
 - **Persistent runtime remains gated:** migration 0008 is only applied in disposable CI; no persistent database migration, worker credentials, deployment, or publication was performed. CI PASS does not authorize these actions.
+
+---
+
+## 0.0.7 — Durable worker and object-storage consumer completed at source/CI level, 2026-12-15
+
+- **Implementation commit:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`.
+- **CI #1233 / 49391145968:** SUCCESS, 5/5 jobs PASS: verify, database-migration-smoke, api-container-smoke, renderer-container-smoke and player-browser-smoke.
+- **B-19 CLOSED at source/CI level.** The renderer is no longer only a CLI. `worker/queue-consumer.ts` runs a long-lived PostgreSQL polling loop and can also execute one job for controlled tests.
+- **Object storage:** `worker/object-storage.ts` implements S3-compatible SigV4 bucket/object access. Source assets must use private `s3://<bucket>/<key>` URIs and immutable SHA-256 values. The worker verifies each downloaded source; MP4 is uploaded under a content-addressed key and the per-job JSON audit report is stored separately.
+- **Render and acceptance:** worker requires a PASS `pre_render` validation whose input hash matches the exact manifest hash (migration 0011). It resolves slide/audio asset IDs, downloads assets, renders with FFmpeg, runs `auditRenderedMedia` for resolution/duration/decode/black-frame/frozen-frame/audio checks, then uploads MP4 and audit JSON. Both artifacts are registered with URI, SHA-256, MIME type, byte size and metadata.
+- **Lease and security boundaries:** migration 0009 permits manifest reads only for the worker's active lease; migration 0010 permits narrowly scoped artifact reads for idempotent registration; migration 0011 permits reads only of the active job's validation record. Migration 0008 remains the signed HMAC worker identity/lease/artifact-write foundation. The worker uses a dedicated non-owner login that can assume only `cadas_video_worker`; no worker login receives BYPASSRLS.
+- **E2E proof:** CI creates disposable PostgreSQL and S3-compatible storage, uploads generated slide/audio fixtures, runs the actual worker/FFmpeg path, verifies both output artifacts by downloading them again and checking SHA-256, confirms job/video lifecycle completion, and simulates a crashed worker through an expired lease that is reclaimed and completed on attempt two. Duplicate MP4 artifact registration is idempotent.
+- **Remaining boundaries:** CI fixtures are synthetic integration inputs, not real G04 lesson assets. No persistent database migration, production bucket, worker credentials, service deployment, real G04 MP4, YouTube publication or student playback was performed. API enqueue remains disabled by default; do not set `RENDER_QUEUE_ENABLED=true` until the persistent environment and operational controls are explicitly authorized and verified.
+- **RUN-003 remains PARTIAL:** adapter code and disposable S3 E2E pass; production private-bucket policy, versioning/Object Lock, retention, backup and restore remain unverified.
+- **RUN-004 remains PARTIAL:** the PostgreSQL-backed consumer is verified. A separate outbox publisher for downstream event subscribers, operator pause/resume/cancel controls and persistent-runtime fault drills remain open. The render worker directly polls the transactional `render_jobs` table; no external message broker is introduced.
+- **RUN-005 remains BLOCKED:** no production deployment or live observability setup is authorized or verified.
 
 ---
 
@@ -1691,7 +1706,7 @@ Common acceptance criteria for every chapter task:
 ### RUN-003 — Private immutable object storage
 
 - **Objective:** store original and generated media durably with immutable references.
-- **Current state:** no production storage adapter/service verified.
+- **Current state:** an S3-compatible adapter now supports SigV4 private-bucket GET/PUT, source SHA-256 verification, streamed artifact upload and content-addressed MP4 keys. CI verifies against a disposable S3-compatible service. No production bucket, versioning/Object Lock, retention, backup or restore is configured or verified.
 - **Scope:** provider-neutral storage interface, private bucket/container, immutable keys/versioning, upload/download, checksum, signed retrieval, retention.
 - **Out of scope:** public bucket, ephemeral filesystem as final storage, temporary Canva thumbnail URLs as canonical assets.
 - **Dependencies:** RUN-001.
@@ -1709,19 +1724,19 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Storage adapter contract, private bucket configuration, immutable upload/download checksum report, retention tests and restore retrieval evidence.
 - **Failure behavior:** Do not treat local filesystem, public bucket or temporary provider URL as production storage; dependent asset pipelines remain BLOCKED.
 - **Next task:** RUN-004 durable worker integration and PROV-001/002 provider asset lifecycle.
-- **Status:** NOT STARTED.
+- **Status:** PARTIAL — adapter and disposable E2E verified; production bucket controls and retention/restore remain open.
 
 ### RUN-004 — Transactional outbox publisher and durable worker consumer
 
 - **Objective:** connect API job enqueue to long-running processing workers.
-- **Current state:** transactional outbox enqueue and SQL claim/heartbeat/retry functions exist; live publisher/consumer is not verified.
+- **Current state:** a long-running worker consumer polls the durable PostgreSQL `render_jobs` table directly; migration 0008–0011 scopes worker identity, active-lease manifest/validation/artifact reads, artifact writes and lifecycle. It downloads SHA-pinned assets from private S3-compatible storage, renders with FFmpeg, runs post-render acceptance, uploads MP4/audit JSON, registers checksummed artifacts, heartbeats and recovers expired leases. CI #1233 proves this end-to-end against disposable PostgreSQL and S3-compatible storage. A separate publisher for outbox events to downstream subscribers and production runtime deployment are not verified.
 - **Scope:** publisher loop, queue consumer, leases, heartbeat, bounded retries, dead-letter, cancellation, graceful shutdown, idempotency.
 - **Out of scope:** long-running render inside browser/serverless request.
 - **Dependencies:** RUN-001, RUN-003.
 - **Deliverables:** deployable worker service and operational runbook.
 - **Acceptance criteria:**
   1. API transaction writes job and outbox event atomically.
-  2. Publisher safely delivers pending events after restart.
+  2. Render execution uses the PostgreSQL job row as the durable queue; the worker claims jobs directly, so a separate broker publisher is not required for this path. Delivery of outbox events to other downstream subscribers remains separate and unverified.
   3. Worker claims a lease, renews heartbeat and records attempts.
   4. Worker crash/lease expiry requeues safely.
   5. Duplicate event/job produces one effective artifact/release.
@@ -1729,12 +1744,12 @@ Common acceptance criteria for every chapter task:
   7. Exhausted attempts enter visible dead-letter state.
   8. Pause/resume/cancel and retry failed item are operator controlled.
   9. Correlation ID and input/output hashes exist for every stage.
-- **Verification:** integration/fault-injection tests on persistent test runtime.
+- **Verification:** CI #1233 disposable PostgreSQL + S3-compatible end-to-end test covers source upload/download checksums, actual FFmpeg render, post-render acceptance, MP4/audit upload and read-back checksum verification, artifact registration, successful lifecycle, duplicate artifact idempotency and expired-lease reclaim. Persistent-runtime and full operator-control tests remain open.
 - **Owner role:** Backend worker/platform lead.
 - **Evidence:** Publisher/consumer deployment, job/outbox traces, idempotency/fault-injection report, retry/dead-letter and restart recovery evidence.
 - **Failure behavior:** Failed jobs remain visible and blocked; do not mark artifacts complete or retry non-idempotently.
 - **Next task:** RUN-005 service operations and MEDIA-002/LD-004 long-running production jobs.
-- **Status:** IMPLEMENTED.
+- **Status:** PARTIAL — source/CI consumer path verified; outbox downstream publisher, operator pause/resume/cancel controls, persistent deployment and runtime observability remain open.
 
 ### RUN-005 — Production deployment, health and observability
 
@@ -2852,8 +2867,8 @@ This board is reconciled against the independent full audit at implementation co
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
 | RUN-002 OIDC | BLOCKED | Code exists; live identity-provider configuration/E2E not verified. | Configure only after runtime target authorization. |
-| RUN-003 Object storage | NOT STARTED | No production immutable storage adapter/service verified (B-09). | Implement minimum adapter and provision only after authorization. |
-| RUN-004 Worker/outbox | PARTIAL — secure DB contract implemented | Migration 0008 adds signed worker identity, lease-bound artifact insert and lifecycle updates; CI #1202 pending. No long-running consumer/storage adapter (B-19); API enqueue disabled by default. | Verify #1202; implement actual object-storage-backed consumer before enabling queue intake. |
+| RUN-003 Object storage | PARTIAL — adapter + CI E2E | S3-compatible SigV4 adapter, SHA-pinned source retrieval, streamed artifact upload and output read-back are tested against disposable S3 storage; no production bucket versioning/Object Lock, retention or restore evidence. | Provision and verify production storage only after explicit owner authorization. |
+| RUN-004 Worker/outbox | PARTIAL — worker consumer source/CI verified | CI #1233 proves direct PostgreSQL queue consumption, signed lease, pre-render validation hash gate, S3 source/output, FFmpeg, post-render audit, artifact registration/idempotency and expired-lease recovery. Outbox downstream publisher, operator controls and persistent runtime are not verified. | Keep API enqueue disabled until persistent DB/storage/worker configuration and operational controls are approved. |
 | RUN-005 Production deployment | BLOCKED | No authorized production runtime deployment verified. | Wait for DB, storage, worker, security and explicit deployment authorization. |
 | PROV-001 Visual provider ingestion | IMPLEMENTED — metadata stage only | Canva adapter normalizes metadata/thumbnails; it is optional and does not prove provider-neutral source/asset ingestion. | Implement only the selected provider/asset ingestion needed by the approved M01 scene plan. |
 | PROV-002 Charon audio | IMPLEMENTED — no accepted real asset | TTS client and WAV/checksum/FFprobe validation exist; no real G04 Charon WAV or durable retrieval verified (B-02). | Generate and inspect real audio after M01 academic approval and credential authorization. |

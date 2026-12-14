@@ -11,6 +11,8 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0007_membership_management.sql`: platform-admin user provisioning and project-admin membership read/grant/revoke policies.
 - `0008_signed_worker_context.sql`: separate HMAC-signed worker identity, non-login `NOBYPASSRLS` worker role, lease-scoped artifact insertion, restricted queue-function execution, and database-backed render lifecycle transitions.
 - `0009_worker_manifest_read.sql`: permits the worker to read only the immutable manifest bound to its currently active lease.
+- `0010_worker_artifact_read.sql`: permits narrowly scoped reads of artifacts attached to the worker's active lease, enabling idempotent artifact registration.
+- `0011_worker_validation_read.sql`: permits the worker to read only the pre-render validation record attached to its active lease.
 
 ## Required migration procedure
 
@@ -21,7 +23,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-Migrations 0001–0009 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound artifact insertion, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access.
+Migrations 0001–0011 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound manifest/validation/artifact visibility, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access. The worker E2E additionally renders against disposable S3-compatible storage, audits MP4, registers artifacts, verifies output SHA-256 by read-back and reclaims an expired lease.
 
 ## Runtime identity
 
@@ -33,7 +35,7 @@ The runtime role must be a dedicated non-owner, `NOBYPASSRLS` role. Grant only r
 
 ## Worker database identity
 
-Migration 0008 creates the non-login role `cadas_video_worker` with `NOBYPASSRLS` and the isolated non-login `cadas_video_worker_fn` function owner with `BYPASSRLS`. The latter owns only narrowly scoped `SECURITY DEFINER` functions and has no login or role members; do not grant it to any runtime identity. A deployment operator must provision a separate login role for the worker service and grant membership in `cadas_video_worker`; do not grant that membership to the API runtime. The worker role has only the queue-function execution rights, scoped live-job reads, and artifact INSERT permission required by the worker path. The function-owner role has only the table privileges needed by those fixed functions. It cannot read `security_config` or access arbitrary project data.
+Migration 0008 creates the non-login role `cadas_video_worker` with `NOBYPASSRLS` and the isolated non-login `cadas_video_worker_fn` function owner with `BYPASSRLS`. The latter owns only narrowly scoped `SECURITY DEFINER` functions and has no login or role members; do not grant it to any runtime identity. A deployment operator must provision a separate login role for the worker service and grant membership in `cadas_video_worker`; do not grant that membership to the API runtime. The worker role has only queue-function execution rights, active-lease-scoped reads of render jobs, manifests, validation records and artifacts, plus lease-bound artifact INSERT permission required by the worker path. The function-owner role has only the table privileges needed by those fixed functions. It cannot read `security_config` or access arbitrary project data.
 
 Provision a separate random 32-byte-or-longer HMAC secret in `cadas_video.security_config.worker_context_secret`. The worker must sign a short-lived JSON claim containing `audience=cadas-video-worker`, its exact `workerId`, and an `expiresAt` no more than 120 seconds ahead; set the signed payload/signature transaction-locally as `app.worker_context_payload` and `app.worker_context_signature`. Never use the legacy `app.worker_identity='true'` setting. Rotate the API and worker context secrets independently. No worker credential or secret is committed to the repository.
 
