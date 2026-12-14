@@ -14,7 +14,7 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 - Materi dan metode: DRAFT AKADEMIK; belum academic lock.
 - Tema: PROPOSED; implementasi visual pilot “Operasi Arsip Rahasia: Buka Kode Kota Numeria” tersedia.
 - HTML: draft preview terintegrasi; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01, materi inti, tiga sesi online, latihan, hint, penyimpanan progres lokal, dan fallback aktivitas bila MP4 belum tersedia. Fallback tidak menandai video sebagai selesai.
-- CI terakhir yang terverifikasi: run [#1014](https://github.com/saintmi/cadas-video-production/actions/runs/49102010396) PASS pada commit `7e5c2680d86e6a9cc8b8360b5cc445faa5164157`. Ini bukti teknis pada commit tersebut, bukan bukti academic approval.
+- CI terakhir yang sepenuhnya terverifikasi untuk baseline implementasi audit independen: [#1166](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592) PASS 5/5 pada commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. CI #1175 sedang memverifikasi corrective batch; periksa hasil akhirnya sebelum menyatakan current main terverifikasi. CI PASS bukan bukti academic approval.
 - Video MP4/audio final: NOT AVAILABLE; slot video belum berisi media final yang lolos QA.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
 - Release: HOLD.
