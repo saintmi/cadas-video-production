@@ -30,16 +30,15 @@ Each cycle has one manual session ID: `<chapter>-C<n>-MANUAL`.
 - O3 applies and transfers the taught concept to a new context without introducing an untaught concept.
 - Manual clinic uses learner evidence for diagnosis, intervention, practice, feedback, and transfer recheck. Direct teacher explanation/demo is capped at 15 minutes in a 60-minute clinic.
 - Session count is not a proxy for video count. Workload estimates are not measured learner timing.
-- Every session ID and objective must be synchronized between the chapter raw materials, thematic concept, teacher master delivery map, and student-safe delivery map.
+- Every session ID and objective must be synchronized between chapter raw materials, thematic concept, and the single maintained student-safe delivery map. Teacher-only keys remain in restricted chapter source/QA material; they are not a second maintained session map.
 
 ## 3. Canonical supporting records
 
-- [Teacher/QA delivery master](G04-SESSION-DELIVERY-MAP.md) — detailed session prerequisites, IDs, prompts, hints, feedback, evidence, workload, teacher follow-up, and answer keys. Never expose this file to student HTML.
-- [Student-safe delivery map](G04-SESSION-STUDENT-DELIVERY-MAP.md) — derived prompt/task data without teacher answer keys. The student HTML generator may read only this file.
+- [Canonical student-safe delivery map](G04-SESSION-STUDENT-DELIVERY-MAP.md) — the sole maintained session-level source for IDs, prompts, hints, feedback, workload estimates, teacher follow-up and evidence. It contains no answer keys; student HTML generation reads this file directly. Teacher-only answer keys remain in chapter raw materials/restricted QA sources and must not be exported.
 - [Cross-chapter coherence QA](qa/G04-CROSS-CHAPTER-COHERENCE.md) — prerequisite, scope, thematic continuity, and M09 integration checks.
 - [Integrated G04 audit](../G04-INTEGRATED-AUDIT.md) — internal audit disposition and remaining external/release gates.
 - [Integrated HTML/video player contract](G04-HTML-VIDEO-PLAYER.md) — student delivery and media behavior.
 
 ## 4. Change control
 
-If the allocation, source mapping, or workload assumptions change, update the affected raw/theme dossiers and both delivery maps in the same change. Preserve teacher/student separation. Rerun session-map, video-plan, HTML-preview, and chapter-level backtests. This architecture is a planning baseline, not evidence that final media exists or that workload has passed a learner pilot.
+If the allocation, source mapping, or workload assumptions change, update the affected raw/theme dossiers and the single maintained student-safe delivery map in the same change. Preserve teacher/student separation. Rerun session-map, video-plan, HTML-preview, and chapter-level backtests. This architecture is a planning baseline, not evidence that final media exists or that workload has passed a learner pilot.
