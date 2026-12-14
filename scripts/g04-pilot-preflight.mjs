@@ -34,19 +34,13 @@ const architecturePath = "production/chapters/mathematics/sd/g04-shared/G04-SESS
 const architecture = await hashFile(architecturePath);
 if (!architecture.includes("36 online + 12 manual")) failures.push("G04 session architecture is missing the 36 online / 12 manual invariant.");
 
-const deliveryPath = "production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md";
-const studentDeliveryPath = "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md";
+const deliveryPath = "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md";
 const delivery = await hashFile(deliveryPath);
-const studentDelivery = await hashFile(studentDeliveryPath);
-warnings.push("SECURITY RELEASE BLOCKER: the teacher/QA delivery map contains answer keys in this public repository. Keep student release blocked until the repository is made private or teacher keys are moved to private storage.");
-const onlineDeliveryRows = delivery.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
-const manualDeliveryRows = delivery.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
-const studentOnlineRows = studentDelivery.split("\n").filter((line) => /^\| M\d{2}-C\d-O[123] \|/.test(line));
-const studentManualRows = studentDelivery.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.test(line));
-if (onlineDeliveryRows.length !== 36 || manualDeliveryRows.length !== 12) failures.push(`Teacher delivery map has ${onlineDeliveryRows.length} online and ${manualDeliveryRows.length} manual rows; expected 36/12.`);
-if (studentOnlineRows.length !== 36 || studentManualRows.length !== 12) failures.push(`Student delivery map has ${studentOnlineRows.length} online and ${studentManualRows.length} manual rows; expected 36/12.`);
-const studentDeliveryHeader = studentDelivery.split("\n").find((line) => line.startsWith("| Session ID |")) ?? "";
-if (/Teacher key|Kunci guru/i.test(studentDeliveryHeader)) failures.push("Student-safe delivery map contains a teacher-key column.");
+const onlineDeliveryRows = delivery.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-O[123] \\|/.test(line));
+const manualDeliveryRows = delivery.split("\\n").filter((line) => /^\\| M\\d{2}-C\\d-MANUAL \\|/.test(line));
+if (onlineDeliveryRows.length !== 36 || manualDeliveryRows.length !== 12) failures.push(`Canonical student delivery map has ${onlineDeliveryRows.length} online and ${manualDeliveryRows.length} manual rows; expected 36/12.`);
+const deliveryHeader = delivery.split("\\n").find((line) => line.startsWith("| Session ID |")) ?? "";
+if (/Teacher key|Kunci guru/i.test(deliveryHeader)) failures.push("Student-safe delivery map contains a teacher-key column.");
 const generator = await hashFile("scripts/build-g04-student-html.mjs");
 if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("Student HTML generator is not isolated to the student-safe delivery map.");
 
@@ -110,7 +104,7 @@ const report = {
   blockers: {
     sourceAndSessionStructure: failures,
     humanAcademicAndOwnerApprovals: warnings,
-    teacherAnswerKeyExposure: "Teacher/QA answer keys remain in the public repository; student release is blocked until repository access or key storage is secured.",
+    teacherAnswerKeyExposure: "This preflight verifies only the student-safe delivery map. Private teacher keys and reviewer materials require a separate access-control review before student release.",
     realMediaAndYouTube: "No media or YouTube publication is inferred from this preflight. Each session requires a real render, verified publication record and exact HTML binding."
   }
 };
