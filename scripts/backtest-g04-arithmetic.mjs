@@ -30,7 +30,7 @@ const checks = [
   { chapter: "g04-m01", label: "internal/final zero comparison 5,600 > 5,060", evidence: ["5.600 vs 5.060"], actual: 5600 > 5060, expected: true },
   { chapter: "g04-m01", label: "same-prefix comparison 4,582 > 4,528", evidence: ["4.582 vs 4.528"], actual: 4582 > 4528, expected: true },
   { chapter: "g04-m01", label: "same-prefix comparison 6,849 < 6,894", evidence: ["6.849 vs 6.894"], actual: 6849 < 6894, expected: true },
-  { chapter: "g04-m01", label: "ascending order with shared prefixes", evidence: ["4.905, 3.590, 4.509, 3.950"], actual: [3590,3950,4509,4905], expected: [3590,3950,4509,4905] },
+  { chapter: "g04-m01", label: "ascending order with shared prefixes", evidence: ["4.905, 3.590, 4.509, 3.950"], actual: [4905,3590,4509,3950].sort((a, b) => a - b), expected: [3590,3950,4509,4905] },
   { chapter: "g04-m02", label: "248 + 135", evidence: ["248 + 135 = 383"], actual: 248 + 135, expected: 383 },
   { chapter: "g04-m02", label: "326 + 142", evidence: ["326+142"], actual: 326 + 142, expected: 468 },
   { chapter: "g04-m02", label: "402 - 178", evidence: ["402−178"], actual: 402 - 178, expected: 224 },
