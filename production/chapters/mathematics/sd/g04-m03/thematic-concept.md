@@ -70,7 +70,7 @@ Tema dan alur merupakan DRAFT. Butuh sumber akademik bab rinci, review guru, uji
 | M03-C2-O3 | Online O3 — Apply & Reason | Menafsirkan sisa dan mengambil keputusan sesuai konteks. | V-G04-M03-C2-O3: 45 peserta, 7 meja × 6 kursi = 42; 3 peserta belum mendapat kursi. | H-G04-M03-C2-O3: 38 siswa, bus maksimal 6 siswa; berapa bus yang diperlukan agar semua ikut? | Hint: 6 bus hanya memuat 36 siswa. Feedback: 2 siswa tersisa, sehingga perlu bus ke-7. | Keputusan kontekstual dan alasan. |
 | M03-C2-MANUAL | Manual — Teacher Clinic | Menilai pemilihan model, satuan hasil bagi, operasi balik dan keputusan atas sisa. | Tidak ada video wajib. | Masalah pembagian baru dengan sisa dan konteks yang berbeda. | Guru menilai model, bukan hanya angka hasil. | Keputusan mastery/bridge. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 
@@ -81,7 +81,7 @@ Nara brings the warehouse report from M02 to the Numeria factory. **Dira**, the 
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
 
 
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
