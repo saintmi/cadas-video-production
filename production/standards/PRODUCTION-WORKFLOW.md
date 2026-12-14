@@ -63,16 +63,26 @@ Simpan output berdasarkan bab dan jenis artefak, misalnya `outputs/video-01/`, `
 
 ## Durable render execution and safety gate
 
-The API may record render requests only when an authenticated durable worker and its storage adapter are deployed and verified. Until then, `RENDER_QUEUE_ENABLED` must remain unset/false; the API returns `503 RENDER_QUEUE_DISABLED` for render enqueue requests. Do not treat the SQL queue primitives or FFmpeg CLI smoke as an operational consumer.
+**B-19 is CLOSED at source/CI level.** The long-running worker and S3-compatible adapter are implemented and verified by CI #1233 / 49391145968 (5/5 jobs PASS). This is not a production deployment approval.
 
-Migration 0008 provides the database security boundary: short-lived HMAC-signed worker identity, a non-login `NOBYPASSRLS` worker role, a separate non-login function-owner role, active-lease-scoped artifact insertion, authenticated claim/heartbeat/finish functions, and database lifecycle transitions. CI validates these contracts against disposable PostgreSQL only.
+The worker entry point is `worker/queue-consumer.ts`; the container's default command runs the queue consumer. It polls the PostgreSQL `render_jobs` table directly rather than requiring an external message broker. The worker:
+- authenticates with a short-lived HMAC claim using a dedicated non-owner `NOBYPASSRLS` worker login;
+- reads only the manifest and PASS `pre_render` validation bound to the active lease and exact manifest hash;
+- downloads slide/audio assets from a private S3-compatible bucket and verifies their SHA-256;
+- renders with FFmpeg and applies `auditRenderedMedia` acceptance checks;
+- uploads the MP4 under a content-addressed key and stores the per-job JSON audit report;
+- registers both artifacts with hashes and metadata, heartbeats the lease, and cancels FFmpeg if the lease is lost;
+- relies on bounded SQL retry/dead-letter behavior and expired-lease reclaim after worker failure.
 
-Before enabling queue intake, the production workflow must include:
-1. A long-running worker service with a separate worker DB login that is a member only of `cadas_video_worker`; it must not use the API runtime role or a BYPASSRLS login.
-2. A verified object-storage adapter for reading immutable source assets and persisting rendered artifacts, with checksum and byte-size verification.
-3. Worker heartbeat, lease-loss cancellation, retry/backoff, dead-letter handling, idempotency, and restart recovery.
-4. A real end-to-end test proving one approved test job can be claimed, rendered, audited, stored, and reflected in the correct lifecycle state.
-5. Explicit operator approval before setting `RENDER_QUEUE_ENABLED=true` in the persistent API environment.
+Migrations 0008–0011 provide the worker security boundary: signed identity, lease-scoped artifact writes, active-lease manifest reads, idempotent artifact reads and active-job pre-render validation reads. CI #1233 verifies the actual PostgreSQL + S3-compatible + FFmpeg path, artifact read-back checksums, lifecycle completion and expired-lease recovery. CI uses synthetic fixtures; it does not prove real G04 production media.
 
-CI PASS for migrations and synthetic render is not production worker readiness. No persistent database migration or runtime enablement is authorized by this document.
+The API render enqueue route remains disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Do not set `RENDER_QUEUE_ENABLED=true` in a persistent environment until all of the following are explicitly authorized and verified:
 
+1. Apply migrations 0008–0011 to the authorized persistent database after the required backup and migration review. No persistent database migration has been performed by this work.
+2. Provision a private production bucket with least-privilege worker credentials, versioning/immutability policy, retention and restore procedures. The CI bucket is disposable and is not a production storage configuration.
+3. Provision a dedicated worker login that is a member of `cadas_video_worker` only; do not reuse the API runtime login or grant `BYPASSRLS`. Store the matching `WORKER_CONTEXT_SECRET` outside source control.
+4. Deploy the worker as a separate service with a writable isolated `CADAS_VIDEO_WORK_ROOT`, TLS database connection, health monitoring, logs and restart policy.
+5. Run an approved real-media job using the exact approved source/asset hashes. Verify the MP4 and audit JSON in persistent storage, read-back checksums, post-render acceptance and lifecycle state.
+6. Obtain explicit owner approval before enabling `RENDER_QUEUE_ENABLED=true` for the persistent API.
+
+The separate publisher for outbox events to downstream subscribers, operator pause/resume/cancel controls, persistent-runtime fault drills and production observability remain RUN-004/RUN-005 work. They are not silently treated as complete by the B-19 source/CI closure. No persistent database migration, worker credential provisioning, deployment, YouTube publication or queue activation was performed by this change.
