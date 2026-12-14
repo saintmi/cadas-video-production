@@ -15,6 +15,7 @@ async function main(): Promise<void> {
   const server = createApiServer({
     pool,
     contextSecret,
+    queueEnabled: true,
     bootstrapAdmins: new Set([identity.issuer + "|" + identity.subject]),
     authenticate: async (token) => {
       if (token === "ci-api-smoke-token") return identity;
