@@ -43,6 +43,13 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
+      - name: Retain generated lockfile for reproducibility repair
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-generated-package-lock-${{ github.sha }}
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Dependency security audit (block high and critical)
         run: npm audit --audit-level=high
       - name: TypeScript typecheck
