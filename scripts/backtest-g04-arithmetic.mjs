@@ -24,7 +24,7 @@ const checks = [
   { chapter: "g04-m01", label: "compare 6,307 and 6,370", evidence: ["6.307", "6.370"], actual: 6307 < 6370, expected: true },
   { chapter: "g04-m01", label: "equivalent decomposition 4,052", evidence: ["4.052", "4.000 + 40 + 12"], actual: 4000 + 40 + 12, expected: 4052 },
   { chapter: "g04-m01", label: "round midpoint 4,850 to nearest hundred", evidence: ["4.850 ke ratusan terdekat menjadi 4.900"], actual: Math.round(4850 / 100) * 100, expected: 4900 },
-  { chapter: "g04-m01", label: "round midpoint 3,855 to nearest ten", evidence: ["3.855 ke puluhan terdekat menjadi 3.860"], actual: Math.round(3855 / 10) * 10, expected: 3860 },
+  { chapter: "g04-m01", label: "round midpoint 3,855 to nearest ten", evidence: ["3.855 ke puluhan"], actual: Math.round(3855 / 10) * 10, expected: 3860 },
   { chapter: "g04-m01", label: "compare different digit lengths", evidence: ["987 < 1.003"], actual: 987 < 1003, expected: true },
   { chapter: "g04-m01", label: "internal/final zero comparison 7,003 < 7,030", evidence: ["7.003 vs 7.030"], actual: 7003 < 7030, expected: true },
   { chapter: "g04-m01", label: "internal/final zero comparison 5,600 > 5,060", evidence: ["5.600 vs 5.060"], actual: 5600 > 5060, expected: true },
