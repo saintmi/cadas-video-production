@@ -68,6 +68,14 @@ async function main(): Promise<void> {
       ensure(result.rows[0]?.lifecycle_status === "rendered", "Video lifecycle did not reach rendered.");
       ensure(result.rows[0]?.artifacts === "2", "MP4 and audit report were not both persisted.");
       ensure(result.rows[0]?.attempts === "1", "Expected one durable attempt for first render.");
+      const persisted = await admin.query<{ kind: string; object_uri: string; sha256: string }>(
+        "SELECT kind,object_uri,sha256 FROM cadas_video.artifacts WHERE render_job_id=$1 ORDER BY kind",
+        [firstJob.rows[0].id]
+      );
+      ensure(persisted.rows.length === 2, "Expected both MP4 and audit report records.");
+      for (let index = 0; index < persisted.rows.length; index += 1) {
+        await storage.download(persisted.rows[index].object_uri, path.join(workRoot, "roundtrip-" + index + ".bin"), persisted.rows[index].sha256);
+      }
 
       const recoveredJob = await admin.query<{ id: string }>(
         "INSERT INTO cadas_video.render_jobs(video_id,manifest_version_id,validation_run_id,job_type,idempotency_key,status,worker_id,lease_expires_at,attempt) VALUES($1,$2,$3,'full_render','ci-worker-recovery','running','crashed-worker',now()-interval '1 second',1) RETURNING id",
