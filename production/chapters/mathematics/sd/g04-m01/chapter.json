@@ -34,9 +34,10 @@
     "sessionPlanSource": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
   },
   "mathFastMethod": {
-    "required": true,
-    "status": "CANDIDATE_NEEDS_VALIDATION",
-    "approvalRequired": true
+    "required": false,
+    "status": "NO_VALID_SHORTCUT",
+    "approvalRequired": false,
+    "decisionNote": "Use the standard place-value routine; no separate CADAS shortcut is approved for G04-M01. Any future method proposal requires separate evidence and academic review."
   },
   "ownerReview": {
     "status": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
