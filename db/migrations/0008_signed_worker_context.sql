@@ -265,6 +265,20 @@ GRANT EXECUTE ON FUNCTION cadas_video.heartbeat_render_job(uuid, text, integer) 
 GRANT EXECUTE ON FUNCTION cadas_video.finish_render_job(uuid, text, boolean, jsonb, integer) TO cadas_video_worker;
 GRANT INSERT ON cadas_video.artifacts TO cadas_video_worker;
 GRANT SELECT ON cadas_video.render_jobs TO cadas_video_worker;
+GRANT SELECT ON cadas_video.videos TO cadas_video_worker;
+GRANT SELECT ON cadas_video.manifest_versions TO cadas_video_worker;
+
+DROP POLICY IF EXISTS videos_worker_read ON cadas_video.videos;
+CREATE POLICY videos_worker_read ON cadas_video.videos FOR SELECT
+USING (
+  EXISTS (
+    SELECT 1 FROM cadas_video.render_jobs job
+    WHERE job.video_id = videos.id
+      AND job.worker_id = cadas_video.current_worker_id()
+      AND job.status IN ('leased','running')
+      AND job.lease_expires_at > now()
+  )
+);
 
 DROP POLICY IF EXISTS render_jobs_worker_read ON cadas_video.render_jobs;
 CREATE POLICY render_jobs_worker_read ON cadas_video.render_jobs FOR SELECT
