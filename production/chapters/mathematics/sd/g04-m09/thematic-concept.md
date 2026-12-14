@@ -51,7 +51,7 @@ Audit prasyarat tiap soal, cek semua satuan dan operasi, pastikan tidak ada komp
 
 Video briefing memperkenalkan papan Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan, lalu langsung memperagakan satu kasus lengkap. Untuk setiap domain penting, gunakan micro-demo yang menampilkan soal, prompt berpikir singkat, langkah penyelesaian, alasan, jawaban dan cek, kesalahan umum, serta variasi. Hindari layar soal yang dibiarkan diam.
 
-HTML menjadi pelatih penerapan: stok 315−128+47=234 dibanding target 250 (kurang 16); pita 3 m dipotong 40 cm (7 potong, sisa 20 cm); 3/4 dan 1/4 dari 24 pengunjung (18 dan 6, selisih 12); serta petak 12 vs 9 ubin (selisih 3 satuan persegi). Semua berbeda dari angka/konteks video. Hint diberikan bertahap dan feedback menjelaskan representasi serta alasan, bukan hanya benar/salah. Siswa harus menjelaskan strategi; kunci guru tetap privat.
+HTML menjadi pelatih penerapan: stok 315−128+47=234 dibanding target 250 (kurang 16); pita 3 m dipotong 40 cm (7 potong, sisa 20 cm); 3/4 dan 1/4 dari 24 pengunjung (18 dan 6, selisih 12); serta petak 12 vs 9 ubin (selisih 3 satuan persegi). Semua berbeda dari angka/konteks video. Hint diberikan bertahap dan feedback menjelaskan representasi serta alasan, bukan hanya benar/salah. Siswa harus menjelaskan strategi; feedback ditampilkan setelah siswa mengirim respons.
 
 
 ## Canonical session map — authoritative 48-session allocation
@@ -65,7 +65,7 @@ HTML menjadi pelatih penerapan: stok 315−128+47=234 dibanding target 250 (kura
 | M09-C1-O3 | Online O3 — Apply & Reason | Mentransfer kompetensi pecahan/data/geometri yang sudah dipelajari; tidak memperkenalkan konsep baru. | V-G04-M09-C1-O3: dalam survei 20 siswa yang masing-masing memilih tepat satu olahraga, 1/2 memilih sepak bola (=10) dibanding 1/4 memilih bulu tangkis (=5); petak A 18 ubin dibanding petak B 12 ubin. | H-G04-M09-C1-O3: HTML-M09-FRACDATA-01 (24 pengunjung memilih tepat satu stan; 3/4 dari 24=18; 1/4 dari 24=6; selisih 12 orang) dan HTML-M09-GEOM-01 (petak A 12 ubin vs petak B 9 ubin; selisih 3 satuan persegi). | Hint: identifikasi keseluruhan sebelum mengambil bagian; untuk luas, hitung ubin sama ukuran tanpa celah lalu bandingkan. Feedback: 18 orang vs 6 orang (selisih 12); luas 12 vs 9 satuan persegi (selisih 3). | Transfer lintas domain dan alasan. |
 | M09-C1-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, komunikasi, pemeriksaan dan kebutuhan bridge pada prasyarat yang belum dikuasai. | Tidak ada video wajib. | Guru mengubah satu data/kondisi dari kasus integratif dan meminta siswa menjelaskan dampaknya. | Nilai rencana, prosedur, pemeriksaan dan komunikasi; bukan jawaban akhir saja. | Rubrik proses, keputusan mastery/bridge. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 
@@ -76,7 +76,7 @@ Nara returns as the city coordinator and appoints the student **Mission Planner*
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../../../../../production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
 
 
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
