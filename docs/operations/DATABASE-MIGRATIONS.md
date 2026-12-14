@@ -10,6 +10,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0006_signed_rls_context.sql`: HMAC-signed identity context; arbitrary custom PostgreSQL settings cannot impersonate users.
 - `0007_membership_management.sql`: platform-admin user provisioning and project-admin membership read/grant/revoke policies.
 - `0008_signed_worker_context.sql`: separate HMAC-signed worker identity, non-login `NOBYPASSRLS` worker role, lease-scoped artifact insertion, restricted queue-function execution, and database-backed render lifecycle transitions.
+- `0009_worker_manifest_read.sql`: permits the worker to read only the immutable manifest bound to its currently active lease.
 
 ## Required migration procedure
 
@@ -20,7 +21,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-Migrations 0001–0008 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound artifact insertion, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access.
+Migrations 0001–0009 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound artifact insertion, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access.
 
 ## Runtime identity
 
@@ -38,7 +39,7 @@ Provision a separate random 32-byte-or-longer HMAC secret in `cadas_video.securi
 
 ## Queue guarantees
 
-The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The SQL lease/attempt functions are protected by signed worker identity, and CI exercises the NOBYPASSRLS role including artifact insertion. The long-running publisher/consumer and object-storage adapter are not deployed or verified. The API render enqueue endpoint is disabled by default; set `RENDER_QUEUE_ENABLED=true` only after a real worker and storage adapter are deployed and verified.
+The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The SQL lease/attempt functions are protected by signed worker identity, and CI exercises the NOBYPASSRLS role including artifact insertion. The long-running queue consumer and S3-compatible adapter are implemented in source and exercised by a disposable end-to-end CI job. They are not deployed to a persistent environment. The API render enqueue endpoint is disabled by default; set `RENDER_QUEUE_ENABLED=true` only after a real worker and storage adapter are deployed and verified.
 
 ## Release guarantees
 

@@ -40,13 +40,35 @@ docker build -f worker/Dockerfile -t cadas-video-renderer .
 docker run --rm -v "$PWD/work:/work" cadas-video-renderer
 ```
 
-The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. The worker now includes an artifact-level audit command that probes the actual MP4, performs a full decode, detects black frames and audio silence/peak metrics, and computes a streaming SHA-256 checksum. Frozen-frame detection is intentionally not enabled for static-slide lessons because static slides are expected; motion-specific freeze checks require an explicit scene expectation. The worker is still not connected to the durable job queue, object storage, subtitle compositor, or release approval workflow.
+The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. The worker now includes an artifact-level audit command that probes the actual MP4, performs a full decode, detects black frames and audio silence/peak metrics, and computes a streaming SHA-256 checksum. Frozen-frame detection is intentionally not enabled for static-slide lessons because static slides are expected; motion-specific freeze checks require an explicit scene expectation. The long-running queue consumer is implemented in `worker/queue-consumer.ts`. It claims signed PostgreSQL leases, resolves immutable manifest assets from a private S3-compatible bucket, renders and audits MP4, uploads the MP4 and audit report, registers both artifacts, and finishes the job. The renderer CLI remains independently usable for local/synthetic jobs.
 
 ## Queue and database boundary
 
-The renderer CLI is not itself a deployed queue consumer. Migration 0008 adds signed worker-context validation, a non-login `NOBYPASSRLS` worker role, a separate non-login `BYPASSRLS` function-owner role with narrowly scoped grants, lease-bound artifact insertion, authenticated claim/heartbeat/finish functions, and DB lifecycle transitions. CI exercises those database contracts with disposable PostgreSQL.
+The renderer CLI is not itself the queue service. Run the consumer with `node dist-worker/worker/queue-consumer.js` after `npm run worker:build`. It polls `cadas_video.render_jobs`, signs short-lived worker claims, heartbeats every 30 seconds, cancels FFmpeg when a lease is lost, and relies on SQL retry/dead-letter and expired-lease reclaim. The worker reads only manifests attached to its active lease (migration 0009) and registers artifacts only while that lease is live (migration 0008).
 
 The API render enqueue route is disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Do not enable `RENDER_QUEUE_ENABLED=true` until a long-running consumer is connected to a verified object-storage adapter, processes real job inputs, persists artifacts and audit evidence, handles retries/lease loss, and passes end-to-end recovery tests. Do not set the legacy `app.worker_identity='true'` database setting.
 
 ## Filesystem isolation
 Render job image, audio, and output paths must be absolute paths contained within `CADAS_VIDEO_WORK_ROOT` (default `/work`). Before FFmpeg runs, the worker resolves real paths, rejects symlink inputs/outputs, and refuses parent-directory escapes. Mount only the per-job working directory into the container.
+
+
+## Queue worker runtime configuration
+
+Required environment:
+- `DATABASE_URL`: dedicated worker login connection string. The login must be a non-owner, `NOBYPASSRLS` role and a member of `cadas_video_worker`; do not reuse the API runtime login.
+- `WORKER_CONTEXT_SECRET`: hex-encoded 32-byte-or-longer secret. It must match `cadas_video.security_config.worker_context_secret`; provision/rotate it out of band.
+- `WORKER_ID`: stable unique identifier per worker instance (optional; generated if omitted).
+- `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`: private S3-compatible storage credentials and bucket.
+- `CADAS_VIDEO_WORK_ROOT`: writable isolated work volume (default `/work`).
+- `DATABASE_SSL=require` when the database endpoint requires TLS; `WORKER_POLL_INTERVAL_MS` controls idle polling (default 3000).
+
+Manifest source assets must use `s3://<configured-bucket>/<key>` URIs and include immutable SHA-256 values. Slide assets are referenced by `canvaAssetId`; narration assets by `audioAssetId`. The worker verifies each source checksum before rendering. The output MP4 and JSON audit report are uploaded under a job/manifest-scoped key and registered in `cadas_video.artifacts` with URI, SHA-256, MIME type, byte size and media metadata.
+
+Provision the login role using a privileged operator account after migration 0008:
+```sql
+CREATE ROLE cadas_video_worker_login LOGIN NOBYPASSRLS PASSWORD '<secret-from-secret-manager>';
+GRANT cadas_video_worker TO cadas_video_worker_login;
+```
+Do not grant `cadas_video_worker_fn` to any login or runtime identity. Do not grant the worker role to the API login.
+
+The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDER_QUEUE_ENABLED=true` after the worker, private bucket, DB role/secret, persistent migration 0009, and deployment health/recovery checks have been explicitly approved and verified. CI E2E uses disposable PostgreSQL and a disposable S3-compatible test server; it does not provision production infrastructure.
