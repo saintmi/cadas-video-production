@@ -286,3 +286,33 @@ Do not regenerate final M09 student HTML/video until every O1/O2/O3 row has four
 - M02: RAW/THEME ALIGNMENT, DELIVERY-MAP CONFLICT; six-session source authority remains open.
 - M03: HOLD; transfer-item overlap risk and insufficient guided evidence for both division meanings.
 - This audit does not claim final storyboard/narration scene QA, final media QA, academic approval, or learner pilot PASS.
+
+
+## 14. M04–M06 thematic choreography audit — second batch (2026-12-14)
+
+**Scope:** current raw-materials and thematic-concept session addenda compared with the canonical delivery map and the previously recorded crosswalk. No source prompt or answer key was edited.
+
+### M04 — Faktor, Kelipatan, Pola
+- Raw materials and thematic concept agree on the current session-level examples: factor video 6 of 30 and guided 4 of 28; multiples video every 4 steps and guided first five multiples of 6; pattern video 4,9,14 and 38+□=60, guided 7,11,15 and □−9=17.
+- The canonical delivery-map row recorded in section 9 uses different examples: video list factors of 24 / guided test 5 as a factor of 35; video five multiples of 8 / guided five multiples of 5; pattern 12,16,20 / missing-value equation □−9=17. This is a three-objective source conflict, not merely theme wording.
+- The thematic concept now describes three video segments, but older sections still refer to H01–H03 topic clusters. The document's later packaging addendum clarifies one session-specific video per O1/O2/O3; production must follow the later contract and keep old labels from being treated as final session IDs.
+- Disposition: raw/theme mutually consistent; canonical map conflict remains. No final generation until owner/source authority is recorded.
+
+### M05 — Pecahan, Pecahan Senilai, Desimal/Persen Konkret
+- Raw materials and thematic concept session addenda agree on six online sessions: C1 examples 3/4→5/6, 5/8 vs 3/8→4/7 vs 2/7, 1/2=2/4=4/8→1/3=2/6; C2 examples 1/2→0.5 / 1/4→0.25, 25/100→25%, 3/4→75/100=0.75=75%.
+- The cross-chapter audit section 9 records canonical delivery-map conflicts in all six sessions. A specific high-risk overlap remains in C2-O3: raw/theme video and guided HTML both use the 75/100–0.75–75% representation, while the delivery map assigns a different video/guided/transfer sequence (video 60/100 and transfer 50/100 in the prior crosswalk). This is a video→guided repeat, not distinct evidence.
+- Raw materials explicitly restrict the fraction/decimal/percent connection to concrete supported examples and prohibit generalizing all fractions to terminating decimals. Thematic concept's scene design must preserve that boundary; no algorithmic conversion of arbitrary fractions may be introduced.
+- A duplicate explanatory warning about “pecahan-desimal-persen hanya pada contoh konkret” appears twice in the raw-materials note; this is editorial duplication, not a mathematical error. Clean only as part of approved source synchronization.
+- Disposition: raw/theme align with each other but conflict with canonical map; C2-O3 duplicate role needs resolution. No academic scope expansion inferred.
+
+### M06 — Panjang, Massa, Luas/Volume Konkret
+- Raw materials and thematic concept current addenda align: O1 video 3 m=300 cm / guided 5 m=500 cm; O2 video 2 kg 300 g=2,300 g / guided 1 kg 450 g=1,450 g; O3 video 18 square tiles and 3×4 cubes / guided 15 square tiles and 2×6 cubes.
+- The canonical delivery-map crosswalk in section 9 uses different values and task roles: O1 video 4 m→cm and guided 250 cm→m+cm; O2 video 3 kg 250 g→g and guided comparison 1,250 g vs 1 kg 200 g; O3 video 12 square tiles and 3×5 vs 2×8 cubes. The map also requires a mass comparison that is not represented in the raw/theme guided prompt.
+- Raw materials section 8 splits area and volume into separate demonstrations, which is pedagogically clearer, but the canonical O3 row packages both under one session video/HTML handoff. Ensure both 2D coverage and 3D filling are taught without adding formula-based content; HTML tasks must remain different from the video examples.
+- Disposition: raw/theme mutually aligned, canonical map conflicts on all three objectives. O2 comparison evidence must be explicitly retained if the canonical objective remains.
+
+### Batch 2 result
+- M04: RAW/THEME ALIGNED; DELIVERY-MAP CONFLICT across O1/O2/O3.
+- M05: RAW/THEME ALIGNED; DELIVERY-MAP CONFLICT across six sessions; C2-O3 video/guided duplicate and scope boundary require explicit protection.
+- M06: RAW/THEME ALIGNED; DELIVERY-MAP CONFLICT across O1/O2/O3; mass-comparison evidence missing from raw/theme guided task.
+- No storyboard/narration transcript has been verified line-by-line against final media. No measured workload, academic approval, media QA or learner pilot PASS is claimed.
