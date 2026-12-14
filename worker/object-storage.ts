@@ -13,12 +13,12 @@ export type S3Config = {
 };
 
 export function parseObjectUri(uri: string, expectedBucket: string): string {
-  const parsed = new URL(uri);
-  if (parsed.protocol !== "s3:" || parsed.hostname !== expectedBucket) {
-    throw new Error("Asset URI must use the configured private s3:// bucket.");
-  }
-  const key = decodeURIComponent(parsed.pathname.replace(/^\/+/, ""));
-  if (!key || key.split("/").some((part) => part === "." || part === "..") || key.includes("\0")) {
+  const match = uri.match(/^s3:\/\/([^/]+)\/(.+)$/);
+  if (!match || match[1] !== expectedBucket) throw new Error("Asset URI must use the configured private s3:// bucket.");
+  let key: string;
+  try { key = decodeURIComponent(match[2]); }
+  catch { throw new Error("Object key encoding is invalid."); }
+  if (!key || key.split("/").some((part) => !part || part === "." || part === "..") || key.includes("\0")) {
     throw new Error("Object key is invalid.");
   }
   return key;
@@ -80,8 +80,8 @@ export class S3ObjectStorage {
     const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, sha256(canonicalRequest)].join("\n");
     const signature = createHmac("sha256", signingKey(this.config.secretKey, date, this.config.region)).update(stringToSign).digest("hex");
     const authorization = "AWS4-HMAC-SHA256 Credential=" + this.config.accessKey + "/" + scope + ", SignedHeaders=" + signedHeaders + ", Signature=" + signature;
-    const requestHeaders = { ...headers, authorization };
-    delete requestHeaders.host;
+    const requestHeaders: Record<string, string> = { ...headers, authorization };
+    delete requestHeaders["host"];
     return { url, headers: requestHeaders };
   }
 
