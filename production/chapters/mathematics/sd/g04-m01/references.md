@@ -81,3 +81,32 @@ The official Grade 4 student book was checked directly against the cited section
 - The official PDF's table of contents and the relevant section text were inspected directly on 2026-12-14. Official source: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf . Official 2025 guide: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf .
 
 **Disposition:** source-anchor verification PARTIAL PASS for G04-M01. Remaining: trace each student-facing claim, worked example, independent/transfer item, key, hint and feedback to a source anchor or explicitly mark it CADAS-authored; then qualified academic review and owner approval. Do not change academicReview, externalAudit, ownerReview or productionStatus from their current HOLD/PENDING values.
+
+## Inspected official source excerpts — claim-level evidence (2026-12-14)
+
+The official PDFs below were opened and the cited printed pages inspected directly. These short excerpts anchor the relevant concepts; they do not imply that CADAS-authored exercises or answer keys are copied from the books.
+
+### Hobri dkk. (2022), *Matematika untuk SD/MI Kelas IV*
+
+Official PDF: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf
+
+| M01 claim | Printed page | Short source excerpt / inspected evidence | Disposition |
+|---|---:|---|---|
+| Read/write numbers; zeros preserve place | 6 | “Jika menemukan angka nol, maka tidak perlu dibaca.” The section demonstrates 3.286, 7.003 and 6.570. | VERIFIED source concept |
+| Compare numbers from highest place | 18 | The worked example compares 8.750 and 7.500 by checking thousands first. | VERIFIED source concept |
+| Decompose by place value | 26 | “6.849 = 6.000 + 800 + 40 + 9.” | VERIFIED source example |
+
+The book's printed contents place sections A–D on pp. 4–27. Sections E–I begin at pp. 28, 34, 39, 44 and 48 respectively; they are outside M01 and remain mapped to later CADAS chapters. These page boundaries were checked against the PDF contents and section headings.
+
+### Pusat Kurikulum dan Pembelajaran (2025), *Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut*, Revisi 3
+
+Official PDF: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+
+| M01 claim | Printed page | Inspected evidence | Disposition |
+|---|---:|---|---|
+| Fase B number sense through 10,000, reading/writing/comparing/ordering, place value, composition/decomposition | 58 | The Fase B section explicitly names these concepts and the decimal place-value structure. | VERIFIED curriculum scope anchor |
+| Estimation and reasonableness | 58 | The guide explicitly describes estimating results by rounding to the nearest thousand and using number sense. | VERIFIED curriculum/pedagogical anchor; CADAS rounding examples remain CADAS-authored |
+| Binding Fase B Capaian Pembelajaran | 13 | Use the CP statement as the binding phase boundary; page 58 is elaboration, not a replacement for CP. | CURRICULUM AUTHORITY |
+
+**Verification boundary:** this evidence closes the missing-source-content input gap for the concepts above. It does not close item-level traceability for every draft task, independent qualified review, owner approval, or the M01 workload pilot. Those remain separate gates.
+
