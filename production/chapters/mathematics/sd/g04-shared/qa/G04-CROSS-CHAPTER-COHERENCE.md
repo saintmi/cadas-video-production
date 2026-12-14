@@ -83,3 +83,32 @@ CI now enforces eight unique M09 items and at least two prior chapter codes for 
 ## 6. Status and next backtest
 
 This matrix is a proposed control artifact. It does not prove that all nine chapter contents already satisfy these relationships. The next internal pass must compare every raw-material example, thematic mechanic, planned video example and HTML task against this matrix, then record exact item/session IDs and any exception. External LLM audit must inspect this matrix together with the nine raw/theme pairs.
+
+
+## 7. Item/session overlap ledger — internal pass 1 (M03 only, 2026-12-14)
+
+**Scope and rule:** this is a source-grounded first-pass ledger, not a G04-wide PASS. The comparison uses the canonical student delivery map and the M03 raw-materials/thematic-concept session addenda. A repeated number alone is not a duplicate. Classifications:
+- **EXACT / NEAR-EXACT REPEAT:** same mathematical task and same or equivalent context/reasoning, with no meaningful new evidence.
+- **SAME-CONTEXT / RETRIEVAL:** context or structure recurs, but the learner is required to produce a distinct representation, decision or explanation; retain only if the increased reasoning demand is explicit.
+- **DISTINCT TRANSFER:** changes the mathematical structure or context and requires new evidence.
+- **OPEN:** source does not provide enough detail to decide.
+
+| Session / handoff | Video demonstration | Guided / independent / transfer prompt | Finding | Required action |
+|---|---|---|---|---|
+| M03-C1-O1 | 4 groups × 6 = 24 | Guided task G04-M03-D01: 3 groups × 8 | DISTINCT TRANSFER: same group model, different factors; learner must model and write a new multiplication sentence. | Retain; ensure student draws/groups rather than only entering 24. |
+| M03-C1-O2 | 5 groups × 4 = 20 and repeated addition | Guided task G04-M03-M01: two arrays for 24 | DISTINCT REPRESENTATION: new target and explicit comparison of two arrays; reasoning moves from repeated addition to equivalent arrays. | Retain; require both arrays and an explanation of what stays equal. |
+| M03-C1-O3 | 7 tables × 6 chairs = 42 | Canonical student map transfer: 9 tables × 4 chairs = 36 | SAME-CONTEXT / RETRIEVAL: both are equal-group seat-capacity contexts and use direct multiplication. No new decision is required by the transfer prompt as written. | Revise transfer to require a genuinely new decision (e.g. compare capacity with attendance and interpret who is unseated), or label as deliberate fluency retrieval and do not count it as novel transfer. |
+| M03-C2-O1 | 24 objects shared among 4 children, contrasted with 24 objects packed 6 per bag | Guided G04-M03-D02: 28 objects shared equally among 4 children | SAME-STRUCTURE RETRIEVAL: partitive division repeats with a changed dividend; the video also introduces quotitive contrast, which the guided task does not evidence. | Guided task should ask the learner to distinguish partitive vs quotitive and label the unit of the answer, not only calculate 28 ÷ 4. |
+| M03-C2-O2 | 26 ÷ 6 = 4 remainder 2; verify 4×6+2=26 | Transfer G04-M03-T02: 45 students, bus capacity 6; 7 full buses and 3 waiting | DISTINCT CONTEXT but SAME REMAINDER ROUTINE. The transfer adds interpretation of waiting students; it is valid only if the response explicitly states the meaning of remainder and verifies capacity. | Retain conditionally; require sentence-level interpretation and check 7×6+3=45. |
+| M03-C2-O3 | 45 participants; 7 tables × 6 seats = 42; 3 unseated | Canonical student map transfer: 38 students, bus capacity 6; number of buses required | SAME-CONTEXT / RETRIEVAL: both are capacity-and-remainder decisions; O3 changes the decision from unseated people to number of buses, which is a meaningful ceiling/extra-group decision. | Retain only if students explain why 6 buses are insufficient and why a 7th is required. |
+| Cross-session C2-O2 → C2-O3 | C2-O3 video repeats the 45 participants / capacity 42 / 3 unseated scenario already used as C2-O2 transfer (G04-M03-T01 in raw materials) | C2-O2 transfer uses 45 students / capacity 6 / 7 full buses + 3 waiting | **EXACT CONTEXT REUSE across adjacent sessions:** both use 45 people and capacity 6 with quotient 7 remainder 3; one asks seating shortfall and the other buses/waiting. The mathematical operation and remainder are identical, with only the operational framing changed. | Do not keep both as separate novel transfer evidence. Replace one scenario with a genuinely different context/quantity within the approved range, or explicitly mark the second as deliberate retrieval and assess a new reasoning objective. |
+
+### M03 pass-1 disposition
+
+1. Confirmed high-priority overlap: the 45-person / capacity-6 / quotient-7 remainder-3 scenario is reused across C2-O2 transfer and C2-O3 video, and the raw-materials T01/T02 examples also repeat that core context. This is more than coincidental number reuse.
+2. The C1-O3 transfer is another direct equal-group chair/table task after a video demonstration of the same model; it currently adds no explicit decision or explanation.
+3. C2-O1 guided practice repeats partitive sharing and does not directly test the video’s partitive/quotitive distinction.
+4. No owner decision is inferred about the chapter’s 100-number boundary or shortcut status. The source keeps those decisions pending/controlled.
+5. The canonical student map, raw-materials and thematic concept are not yet synchronized to a resolved M03 overlap disposition. Do not generate final media from these affected rows until the owner/reviewer decides whether the repeats are retrieval or must be replaced.
+
+**Coverage remaining:** M01, M02, M04, M05, M06, M07, M08 and M09 have not yet received the same item-by-item comparison in this ledger. The cross-chapter matrix remains REVIEW REQUIRED.
