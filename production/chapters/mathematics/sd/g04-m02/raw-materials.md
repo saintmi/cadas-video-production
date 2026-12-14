@@ -152,7 +152,7 @@ Setiap cluster harus dipecah menjadi sesi aktual hanya jika kalender dan estimas
 | M02-C2-O3 | Online O3 — Apply & Reason | Memodelkan soal cerita satu/dua langkah berdasarkan urutan perubahan, bukan kata kunci. | V-G04-M02-C2-O3: 286+147−95 = 338. | H-G04-M02-C2-O3: H03B/HTML stok 425+138−267 = 296. | Hint: urutkan stok awal, masuk, keluar. Feedback: tambah untuk masuk, kurangi untuk keluar. | Urutan model, satuan, jawaban dan kewajaran. |
 | M02-C2-MANUAL | Manual — Teacher Clinic | Menilai strategi independen, transfer konteks baru dan alasan pemilihan operasi. | Tidak ada video wajib. | Kasus gudang baru dengan satu informasi tidak relevan. | Guru menilai model, prosedur, satuan dan pemeriksaan; tetapkan penguatan bila perlu. | Keputusan mastery/bridge dan catatan tindak lanjut. |
 
-**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention. Teacher keys/rubrics remain private.
+**Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
 
 
 ## Cara Cepat CADAS — decision gate
@@ -167,4 +167,4 @@ Setiap cluster harus dipecah menjadi sesi aktual hanya jika kalender dan estimas
 
 ## Session delivery reference
 
-The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by [G04-SESSION-DELIVERY-MAP.md](../g04-shared/G04-SESSION-DELIVERY-MAP.md). This is a teacher/QA reference containing answer keys; never publish its keys to student HTML. Keep every video and guided HTML ID synchronized with that delivery map.
+The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
