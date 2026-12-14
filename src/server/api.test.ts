@@ -20,8 +20,8 @@ describe("control-plane HTTP boundary", () => {
     server = undefined;
   });
 
-  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string) {
-    server = createApiServer({ pool, authenticate, contextSecret });
+  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false) {
+    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled });
     await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
@@ -48,6 +48,27 @@ describe("control-plane HTTP boundary", () => {
     expect(response.status).toBe(401);
     expect(await response.json()).toMatchObject({ error: { code: "INVALID_TOKEN" } });
     expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("keeps render enqueue disabled unless a verified worker is explicitly enabled", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.startsWith("SELECT project_id,current_manifest_version_id FROM cadas_video.videos")) return { rows: [{ project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", current_manifest_version_id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" }], rowCount: 1 };
+      if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "producer" }), "ab".repeat(32));
+    const response = await fetch(base + "/api/videos/dddddddd-dddd-4ddd-8ddd-dddddddddddd/render-jobs", {
+      method: "POST",
+      headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ jobType: "full_render", validationRunId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee", idempotencyKey: "disabled-queue-test" })
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({ error: { code: "RENDER_QUEUE_DISABLED" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("INSERT INTO cadas_video.render_jobs"))).toBe(false);
+    expect(client.release).toHaveBeenCalledTimes(1);
   });
 
   it("does not disclose a release to an authenticated user outside its project", async () => {
