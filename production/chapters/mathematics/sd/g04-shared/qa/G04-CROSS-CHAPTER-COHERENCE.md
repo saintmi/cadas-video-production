@@ -224,3 +224,33 @@ This matrix is a proposed control artifact. It does not prove that all nine chap
 5. Run the M09 arithmetic/geometry/answer-key/feedback/prerequisite backtests after the source-of-truth decision; retain teacher-only answer keys outside student HTML.
 
 **Status:** M09 prompt-to-session synchronization is **FAIL / HOLD** due to multiple exact prompt/value conflicts. Eight arithmetic spot-checks: Q01–Q06 and Q08 PASS arithmetically; Q07 NOT VERIFIED. No prompt or media was changed in this audit.
+
+
+## 12. M09 execution decision matrix — item disposition before regeneration (2026-12-14)
+
+**Purpose:** convert section 11 findings into an actionable freeze/reconciliation register. This is a QA control, not an academic decision. The canonical delivery map controls session IDs and handoff; no competing numeric prompt is selected by this matrix.
+
+| Unit | Canonical session contract | Conflicting raw/theme evidence | Existing item overlap | Decision needed before content edit | Safe action now |
+|---|---|---|---|---|---|
+| O1 stock | Video→guided→independent→transfer must be four traceable roles under M09-C1-O1. Delivery-map guided: 315+180−96, target 400; transfer: 420+150−210, target 375. | Raw video: 248+175−96=327, target 350. Raw/theme guided: 315−128+47=234, target 250. | Q01 duplicates raw video arithmetic, not delivery-map guided/transfer. | Owner/source authority for the video and guided numeric cases; assign independent and transfer prompts without reusing the same worked structure. | Freeze O1 item generation; retain all variants as disputed source evidence only. |
+| O2 measurement | Video→guided→independent→transfer under M09-C1-O2. Delivery-map guided: 150 cm ÷20 cm; transfer: 4 m ÷60 cm. | Raw video: 2 m ÷25 cm; raw/theme guided: 3 m ÷40 cm. | Q02 duplicates raw video (2 m ÷25 cm). | Decide whether canonical map remains unchanged; if not, record owner-approved revision and synchronize raw/theme/map/answer key. | Freeze O2 item generation; do not promote Q02 as a distinct practice item. |
+| O3 fraction/data | Video example and guided/independent/transfer must be distinct; delivery-map task: 30 visitors, exactly one stall each, 1/2 choose A, 1/3 choose B. | Raw video: 20 students, exactly one sport each, 1/2 and 1/4. Raw/theme guided: 24 visitors, 3/4 and 1/4. | Q04 duplicates raw video, not canonical delivery-map task. | Select one source-approved data set and define remaining independent/transfer progression without duplicate worked examples. | Freeze O3 fraction item generation; preserve all three alternatives in this register. |
+| O3 geometry | Delivery-map transfer: equal square tiles A=14, B=11. | Raw video A=18/B=12; raw/theme guided A=12/B=9. | Q03 duplicates raw video A=18/B=12. | Confirm which comparison belongs to video, guided, independent and transfer; verify equal tile size and complete coverage. | Freeze O3 geometry item generation; no numeric substitution. |
+| Q05 | No confirmed one-to-one session assignment in this audit. | Raw Q05: 15 kg initial, 9 kg used, remainder asked. | No specific canonical M09 task mapping established. | Confirm prerequisite and whether retained as independent/bank item or assigned to a session. | Keep teacher/QA-only until mapped. |
+| Q06 | No confirmed one-to-one session assignment in this audit. | Raw Q06: 29 pencils, packs of 6; 4 full packs, remainder 5, one short of 5 packs. | No specific canonical M09 task mapping established. | Confirm prerequisite and whether retained as independent/bank item or assigned to a session. | Keep teacher/QA-only until mapped. |
+| Q07 | No canonical session mapping established. | Raw prompt asks a triangle+rectangle composition and a 30 cm outer width; available text does not define a unique measurable direction/diagram. | Cannot verify geometry or answer from prompt text alone. | Supply unambiguous diagram, dimension direction and marking of outer endpoints; reviewer validates geometry. | Exclude from student HTML and scored bank; status NOT VERIFIED. |
+| Q08 | No confirmed one-to-one session assignment in this audit. | Raw Q08: 2 m 10 cm divided into 25 cm pieces; 8 full pieces, remainder 10 cm. | Different from canonical O2 guided (150/20) and transfer (4 m/60). | Confirm prerequisite and whether retained as independent/bank item or assigned to a session; prevent O2 sequence duplication. | Keep teacher/QA-only until mapped. |
+
+### Required owner decision record (blank until explicitly decided)
+- O1 numeric authority and role assignment: **PENDING**.
+- O2 numeric authority and role assignment: **PENDING**.
+- O3 fraction/data authority and role assignment: **PENDING**.
+- O3 geometry authority and role assignment: **PENDING**.
+- Q05/Q06/Q08 item-bank disposition and session IDs: **PENDING**.
+- Q07 replacement diagram/measurement definition or exclusion: **PENDING**.
+- Rubric/assessment policy: **PENDING_ASSESSMENT_POLICY_REVIEW**.
+
+### Regeneration gate
+Do not regenerate final M09 student HTML/video until every O1/O2/O3 row has four distinct, traceable learning roles; Q01–Q08 have explicit retain/reassign/exclude decisions; answer keys, hints and feedback are verified; and Q07 is either fully specified and validated or formally excluded. After any approved source change, rerun M09 arithmetic, unit, fraction, geometry, prerequisite, semantic-overlap, student/teacher boundary and integrated HTML browser tests. Synthetic renderer CI is not evidence of final media QA.
+
+**Status:** decision matrix created; all content decisions remain pending. No raw materials, thematic concept, delivery map, answer key, student HTML, media, DB or deployment changed.
