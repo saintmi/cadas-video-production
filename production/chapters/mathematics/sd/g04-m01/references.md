@@ -110,3 +110,28 @@ Official PDF: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Pandu
 
 **Verification boundary:** this evidence closes the missing-source-content input gap for the concepts above. It does not close item-level traceability for every draft task, independent qualified review, owner approval, or the M01 workload pilot. Those remain separate gates.
 
+
+
+## Direct verbatim excerpts for the two previously pointer-only claims — 2026-12-14
+
+The following short quotations were checked against the official PDFs. Printed page numbering is the page number shown in each publication, not the zero-based PDF viewer index.
+
+### Fase B Capaian Pembelajaran — 2025 guide, printed page 13
+
+Official source: [Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, Revisi 3](https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf).
+
+> “Memiliki pemahaman dan intuisi bilangan (number sense) pada bilangan cacah sampai 10.000”
+
+The same CP paragraph explicitly includes reading, writing, comparing and ordering numbers; determining and using place value; and composing/decomposing whole numbers through 10,000. This CP statement is the binding Fase B boundary. The wording above is a short excerpt, not a substitute for the complete CP.
+
+### Place-value example — Hobri dkk. (2022), printed page 14
+
+Official source: [Matematika untuk SD/MI Kelas IV](https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf).
+
+> “2.150 dibaca: dua ribu seratus lima puluh”
+
+> “Angka 5 menempati nilai tempat ‘puluhan’”
+
+> “Angka 0 menempati nilai tempat ‘satuan’”
+
+This directly supports the M01 example that digit 5 in 2.150 has place value tens and the zero occupies the ones place. The page was visually inspected in the official PDF on 2026-12-14. These excerpts close the prior pointer-only evidence gap for this specific claim; they do not replace item-level review of all CADAS-authored questions, keys, hints or feedback.

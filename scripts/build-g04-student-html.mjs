@@ -54,10 +54,15 @@ for (const code of chapterCodes) {
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
   const learningSection = extractSection(raw, /^## 2\./, /^## 3\./);
   // Teacher Test prompts, worked answer examples and regression keys are QA-only.
-  // Keep the student-facing conceptual material, but stop before the teacher-only block.
+  // Fail closed: if the boundary marker is absent or renamed, do not emit student HTML.
   if (!scope || !learningSection) throw new Error(`${code}: required student learning sections could not be extracted; refusing to build incomplete HTML`);
+  const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
+  const teacherOnlyStart = learningSection.indexOf(teacherOnlyMarker);
+  if (code === "G04-M01" && teacherOnlyStart < 0) {
+    throw new Error(`${code}: teacher-only boundary marker missing; refusing to build HTML to prevent answer-key leakage`);
+  }
   const learningText = code === "G04-M01"
-    ? learningSection.split("**Item terbuka untuk Teacher Test")[0].trim()
+    ? learningSection.slice(0, teacherOnlyStart).trim()
     : learningSection;
   if (code === "G04-M01" && (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran"))) {
     throw new Error(`${code}: student material extraction is incomplete; refusing to build HTML`);

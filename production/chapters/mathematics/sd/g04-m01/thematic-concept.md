@@ -61,6 +61,13 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 
 Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stabil. Hint bertahap, bukan langsung menampilkan jawaban.
 
+## 6A. Guardrail akademik untuk estimasi CADAS-authored
+
+- Estimasi/kewajaran bilangan selaras dengan pengembangan number sense Fase B. Namun, pembulatan ke puluhan/ratusan pada contoh Numeria merupakan aplikasi kontekstual CADAS, bukan klaim bahwa Buku Siswa Bab 1 A–D memiliki subbab pembulatan formal atau CP menetapkan prosedur pembulatan ratusan sebagai kompetensi tersendiri.
+- Guru meminta alasan dan patokan estimasi, bukan hafalan aturan.
+- Soal titik tengah seperti 4.850 ke ratusan tidak boleh menjadi butir mastery berskor sebelum konvensi pembulatan sekolah dan rubriknya disetujui reviewer akademik.
+- Label ini harus ikut tampil pada catatan guru/QA dan dipertahankan ketika materi diubah menjadi video/HTML; jangan menyajikan aplikasi CADAS sebagai kutipan atau keharusan dari buku resmi.
+
 ## 7. Art direction
 - Gaya: ruang kendali arsip futuristik yang hangat, ramah anak kelas 4, bukan UI gelap/teknis.
 - Palet: warna CADAS sebagai aksen; latar terang, kontras teks tinggi, satu fokus visual per layar.
