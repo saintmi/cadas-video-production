@@ -245,13 +245,29 @@ AS $worker_fn$
   )
 $worker_fn$;
 
+CREATE OR REPLACE FUNCTION cadas_video.can_read_render_job(p_video_id uuid)
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, cadas_video
+SET row_security = off
+AS $job_read$
+  SELECT EXISTS (
+    SELECT 1 FROM cadas_video.videos v
+    WHERE v.id = p_video_id
+      AND cadas_video.has_project_role(v.project_id, ARRAY['producer','administrator','academic_reviewer','production_reviewer'])
+  )
+$job_read$;
+
 ALTER FUNCTION cadas_video.current_worker_id() OWNER TO cadas_video_worker_fn;
+ALTER FUNCTION cadas_video.can_read_render_job(uuid) OWNER TO cadas_video_worker_fn;
 ALTER FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) OWNER TO cadas_video_worker_fn;
 ALTER FUNCTION cadas_video.claim_render_job(text, integer) OWNER TO cadas_video_worker_fn;
 ALTER FUNCTION cadas_video.heartbeat_render_job(uuid, text, integer) OWNER TO cadas_video_worker_fn;
 ALTER FUNCTION cadas_video.finish_render_job(uuid, text, boolean, jsonb, integer) OWNER TO cadas_video_worker_fn;
 REVOKE CREATE ON SCHEMA cadas_video FROM cadas_video_worker_fn;
 
+REVOKE ALL ON FUNCTION cadas_video.can_read_render_job(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION cadas_video.can_read_render_job(uuid) TO PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.current_worker_id() FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.worker_owns_live_job(uuid, uuid, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.claim_render_job(text, integer) FROM PUBLIC;
@@ -279,6 +295,10 @@ USING (
       AND job.lease_expires_at > now()
   )
 );
+
+DROP POLICY IF EXISTS render_jobs_member_read ON cadas_video.render_jobs;
+CREATE POLICY render_jobs_member_read ON cadas_video.render_jobs FOR SELECT
+USING (cadas_video.can_read_render_job(video_id));
 
 DROP POLICY IF EXISTS render_jobs_worker_read ON cadas_video.render_jobs;
 CREATE POLICY render_jobs_worker_read ON cadas_video.render_jobs FOR SELECT
