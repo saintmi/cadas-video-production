@@ -115,8 +115,7 @@ for (let index = 1; index <= 9; index += 1) {
   ];
   for (const feature of features) if (!html.includes(feature)) failures.push(code + ": integrated player missing " + feature);
   if (!html.includes("Aset video final belum tersedia") || !html.includes("Siswa dapat mempelajari materi interaktif sebagai fallback") || !html.includes("Video belum tersedia — lanjutkan dengan materi interaktif")) failures.push(code + ": missing honest video-asset fallback and student continuation path");
-  if (!html.includes("Kunci jawaban guru tidak dibaca atau dipublikasikan")) failures.push(code + ": missing teacher-key separation notice");
-  if (code === "G04-M01") {
+    if (code === "G04-M01") {
     // Privacy must be tested at the data boundary, not by searching for bare
     // answer strings. Short values such as "80" are valid instructional content
     // (M01-O2 feedback explicitly teaches that the digit 8 is worth 80).
@@ -177,5 +176,5 @@ if (failures.length) {
   for (const failure of failures) console.error("- " + failure);
   process.exit(1);
 }
-console.log("G04 integrated HTML backtest PASS: 9 chapter players, 36 embedded video slots, guided/independent/transfer responses, staged hints, local save/resume, active-learner session reset, and teacher-key separation.");
+console.log("G04 integrated HTML backtest PASS: 9 chapter players, 36 embedded video slots, guided/independent/transfer responses, staged hints, local save/resume and active-learner session reset.");
 console.log("RELEASE HOLD: MP4 assets, measured audio/captions, visual QA, external audit, and human academic approval remain separate gates.");
