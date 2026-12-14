@@ -42,5 +42,11 @@ docker run --rm -v "$PWD/work:/work" cadas-video-renderer
 
 The worker currently renders still-image scenes with audio into H.264/AAC MP4 and concatenates the scene segments. The worker now includes an artifact-level audit command that probes the actual MP4, performs a full decode, detects black frames and audio silence/peak metrics, and computes a streaming SHA-256 checksum. Frozen-frame detection is intentionally not enabled for static-slide lessons because static slides are expected; motion-specific freeze checks require an explicit scene expectation. The worker is still not connected to the durable job queue, object storage, subtitle compositor, or release approval workflow.
 
+## Queue and database boundary
+
+The renderer CLI is not itself a deployed queue consumer. Migration 0008 adds signed worker-context validation, a non-login `NOBYPASSRLS` database role, lease-bound artifact insertion, and authenticated claim/heartbeat/finish functions. CI exercises those database contracts with disposable PostgreSQL.
+
+The API render enqueue route is disabled by default and returns `503 RENDER_QUEUE_DISABLED`. Do not enable `RENDER_QUEUE_ENABLED=true` until a long-running consumer is connected to a verified object-storage adapter, processes real job inputs, persists artifacts and audit evidence, handles retries/lease loss, and passes end-to-end recovery tests. Do not set the legacy `app.worker_identity='true'` database setting.
+
 ## Filesystem isolation
 Render job image, audio, and output paths must be absolute paths contained within `CADAS_VIDEO_WORK_ROOT` (default `/work`). Before FFmpeg runs, the worker resolves real paths, rejects symlink inputs/outputs, and refuses parent-directory escapes. Mount only the per-job working directory into the container.
