@@ -1,6 +1,6 @@
 # CADAS Production Links & Owner Handoff
 
-**Reviewed:** 2026-12-12  
+**Reviewed:** 2026-12-14 (Batch 0 reconciliation: synchronized with roadmap and blocker register)  
 **Purpose:** canonical operator entry points and explicit readiness boundary for the CADAS lesson-production chain.  
 **Release rule:** G04 materials remain drafts until the owner completes source verification and records written academic approval. This document does not grant approval or publish content.
 
@@ -51,9 +51,9 @@ For each source, record: `source_id`, version/date, pages/sections checked, exac
 - Owner review of all nine G04 raw-materials and thematic-concept dossiers was recorded in [G04 owner approval](../../production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md). This is approval to produce drafts, not a public release or YouTube publication authorization.
 - Nine chapter-specific production packages (video narration/storyboard outline, student HTML learning path, three checkpoint prompts and asset gates) are stored in each chapter's `outputs/production/PRODUCTION-PACKAGE.md`.
 - The CI build now generates nine student HTML draft modules with reviewed lesson material, three open-response checkpoints each, per-student/per-class localStorage, and active-student-only reset. These are not auto-graded, and answer keys/rubrics are not embedded.
-- **HTML build:** [CI #462 — all five jobs PASS](https://github.com/saintmi/cadas-video-production/actions/runs/48933408484). The artifact `cadas-g04-student-html-cac0f4d4a5b8d239c825e2d55a151cec93a60a6d` contains the nine HTML files (retained for 30 days). A copy was downloaded and statically checked: 9/9 files, 3 checkpoints each, lesson content present, local progress save and active-student reset present.
-- Canva slide-generation jobs were started for all nine chapters. G04-M01 deck is ready as an editable draft: [Operasi Arsip Rahasia](https://www.canva.com/d/W4AfyexFIF9noOV). Its decomposition slide needs visual/text cleanup before export approval; do not treat the deck as final visual assets yet. Other chapter designs are still generating/reviewing.
-- Final MP4 rendering remains blocked on actual Canva page export/immutable asset ingestion, Charon WAV generation and durable asset registration, subtitle timing, and production worker/storage connection. The current HTML draft therefore has a video placeholder; it is not yet a complete video-embedded lesson.
+- **HTML build:** the current verify job builds all nine G04 student HTML draft modules on every CI run; latest full CI [#1166 — 5/5 jobs PASS](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592) at commit `c6b527b0…`. A historical artifact copy from CI #462 (`cadas-g04-student-html-cac0f4d…`) was downloaded and statically checked at the time: 9/9 files, 3 checkpoints each, lesson content present, local progress save and active-student reset present; regenerate a fresh artifact from the current commit for release-bound evidence.
+- Canva slide-generation jobs were started for all nine chapters (2026-12-12). G04-M01 deck is an editable draft: [Operasi Arsip Rahasia](https://www.canva.com/d/W4AfyexFIF9noOV). Canva is now an OPTIONAL authoring provider, not a required production dependency; decks must not be treated as final visual assets, and production may use any AI-selected toolchain that passes QA.
+- Final MP4 rendering remains blocked on immutable asset ingestion, Charon WAV generation and durable asset registration, subtitle timing, and production worker/storage connection. The current HTML draft therefore has a video placeholder; it is not yet a complete video-embedded lesson.
 
 ## Production chain and readiness
 
@@ -66,18 +66,18 @@ Target sequence after the owner gate:
 5. **Preview and QA:** render preview; validate mathematics, script, visuals, audio, subtitles, accessibility, scene timing and player checkpoints; human review records decisions bound to exact hashes.
 6. **Final render:** only after all mandatory pre-render gates pass; run actual MP4 decode/probe and post-render audit.
 7. **Release:** require separate academic and production approvals bound to the same manifest and final MP4 checksum. Publish approved HTML/video package to CADAS Learning Platform.
-8. **YouTube:** generate the upload pack; after explicit per-video editorial approval, upload/schedule to the connected channel, verify returned YouTube video ID/URL, then write it back to the chapter record. This last authenticated upload/schedule integration is not yet implemented in CADAS Video.
+8. **YouTube:** generate the upload pack; after explicit per-video editorial approval, upload/schedule to the connected channel, verify returned YouTube video ID/URL, then write it back to the chapter record. Update 2026-12-14: `scripts/youtube-publish.mjs` already implements OAuth refresh, channel identity check, resumable upload, processing-status polling (processingStatus=succeeded / uploadStatus=processed), duration and source-hash verification and immutable publication records, and the HTML builder rejects incomplete publication records; what remains unverified is a real-channel upload E2E with student-context playback and exact session binding, which requires owner-authorized credentials.
 
 ## Known integration blockers (do not hide these)
 
 The current blocker register remains authoritative. Material gaps include:
 - persistent CADAS Video database/OIDC provisioning and production storage/worker runtime;
-- Canva page export, ingestion and OCR;
 - durable CADAS Audio asset storage/retrieval and verified end-to-end handoff;
-- visual/math OCR and scene-by-scene comparison;
 - reviewer approval UI and live authenticated workflow;
 - HTML Player release API/storage and LMS integration;
-- YouTube OAuth upload/scheduling/playlist creation from CADAS Video.
+- verified real-channel YouTube upload/processing/binding E2E.
+
+Removed from the blocker list per owner decisions recorded in the roadmap (2026-12-14): OCR (QA instrument only, not a G04 prerequisite) and Canva page export (Canva is an optional provider, not a mandated dependency).
 
 A Vercel READY deployment means the web application is deployed; it does not prove these service-to-service production workflows are operational. No production database migration, external service provisioning, public student release, or YouTube publication is authorized by this document.
 
