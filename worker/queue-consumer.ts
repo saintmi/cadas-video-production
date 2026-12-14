@@ -1,6 +1,5 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
 import { Pool, type PoolClient } from "pg";
 import { auditMediaFile } from "./audit.js";
