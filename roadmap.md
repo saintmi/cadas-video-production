@@ -4,12 +4,25 @@
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — owner review required before freeze  
+**Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14  
-**Audited implementation baseline:** 8ad334c225d83f4901a491fcd5ab90832aeeb397  
-**Pre-refinement CI baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. **Latest roadmap refinement CI:** Run 1056 / 49135032224 — completed SUCCESS for commit 0bc5628188f660e256877018ce12bf9b77224589.  
+**Audited implementation baseline:** e9a7bcd2b1ab0b4ef10527e38f2e05adc69c6eb5 (pre-fix; latest inspected main before this revision)  
+**Historical baseline:** Run 1033 / 49129267208 — 5/5 jobs PASS at commit 6309d64b89dbd28ba008765a98d817da7f8bec72. **Latest inspected CI before this revision:** Run 1111 / 49227360288 — FAILED at commit e9a7bcd2b1ab0b4ef10527e38f2e05adc69c6eb5; 4/5 jobs PASS, `verify` failed in G04 HTML privacy backtest.  
 **Branch policy:** main only, as currently declared by repository governance  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
+
+## 0.0.1 — Audit and corrective action, 2026-12-14
+
+**Scope:** G04-M01 privacy regression, current public-repository exposure, and roadmap evidence freshness.
+
+- **Root cause confirmed for CI #1111:** `scripts/backtest-g04-html-preview.mjs` compared every teacher-master answer-key cell as a literal substring against the complete student HTML. The short key `80` is also valid student-facing feedback ("8 pada puluhan bernilai 80"), so the test produced a false positive. This is a validator defect; it is not evidence that the builder imported the teacher master.
+- **Corrective change:** replace bare-answer substring matching with structural checks: builder source must read only `G04-SESSION-STUDENT-DELIVERY-MAP.md`, student map header must not declare answer-key columns, and student HTML must not serialize private answer-key field names. Retain the three teacher-master rows as a fixture, but do not reject common numerical values solely because they occur in student learning content.
+- **Security boundary remains OPEN:** repository visibility was confirmed PUBLIC (`private:false`). The teacher/QA master map contains answer keys. A passing HTML test cannot make source files or Git history private. Do not publish student materials until the repository is made private or teacher keys are moved to an access-controlled private store and historical exposure is addressed.
+- **Release/academic gates remain OPEN:** M01 has no measured Grade-4 pilot evidence, no renewed owner approval for the current dossier hashes, no independent academic approval, and no verified final MP4/YouTube publication records. The previous owner approval was invalidated by later source/session revisions.
+- **Backtest interpretation:** CI #1111 failed only in `verify` for the identified privacy assertion; four other jobs passed. Re-run the full CI after this change. A green CI is technical evidence only and must not change academic or release status.
+- **Disposition:** G04-M01 remains `HOLD`. M02 remains blocked by the user's current sequencing rule until M01's academic, privacy, and approval gates are closed. No academic content, answer key, or release approval is changed by this corrective action.
+
+**Required evidence for closure:** (1) latest CI run and logs; (2) independent inspection of generated M01 HTML and source boundaries; (3) repository/private-store remediation evidence; (4) measured student pilot report; (5) fresh owner and academic approvals bound to the exact source hashes; (6) final media and release manifest.
 
 ---
 
