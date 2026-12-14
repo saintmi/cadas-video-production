@@ -89,8 +89,8 @@ for (let index = 1; index <= 9; index += 1) {
     }
   }
   // Verify the protected boundary for every chapter, not only M01.
-  const learningStart = raw.search(/^## 2\\./m);
-  const nextSectionRelative = learningStart >= 0 ? raw.slice(learningStart + 1).search(/^## 3\\./m) : -1;
+  const learningStart = raw.search(/^## 2\./m);
+  const nextSectionRelative = learningStart >= 0 ? raw.slice(learningStart + 1).search(/^## 3\./m) : -1;
   const learningSection = learningStart >= 0
     ? raw.slice(learningStart, nextSectionRelative >= 0 ? learningStart + 1 + nextSectionRelative : raw.length)
     : "";
