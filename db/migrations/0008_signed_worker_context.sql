@@ -34,7 +34,7 @@ GRANT USAGE, CREATE ON SCHEMA cadas_video TO cadas_video_worker_fn;
 GRANT SELECT ON cadas_video.security_config TO cadas_video_worker_fn;
 GRANT SELECT, UPDATE ON cadas_video.render_jobs TO cadas_video_worker_fn;
 GRANT SELECT, INSERT, UPDATE ON cadas_video.render_job_attempts TO cadas_video_worker_fn;
-GRANT UPDATE ON cadas_video.videos TO cadas_video_worker_fn;
+GRANT SELECT, UPDATE ON cadas_video.videos TO cadas_video_worker_fn;
 
 CREATE OR REPLACE FUNCTION cadas_video.current_worker_id()
 RETURNS text
