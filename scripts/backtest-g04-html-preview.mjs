@@ -26,11 +26,11 @@ for (let index = 1; index <= 9; index += 1) {
         failures.push("G04-M01: teacher/example answer leaked into student HTML: " + secret);
       }
     }
-    // Inspect the complete QA-only material block; the marker and exact section boundary
-    // are part of the student-export contract.
+    // Verify the QA-only source boundary and compare only specific teacher-answer phrases.
     const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
     const teacherOnlyStart = raw.indexOf(teacherOnlyMarker);
-    const sectionThreeStart = raw.indexOf("\\n## 3.", teacherOnlyStart);
+    const sectionThreeMatch = raw.slice(teacherOnlyStart).match(/\n## 3\./);
+    const sectionThreeStart = sectionThreeMatch ? teacherOnlyStart + sectionThreeMatch.index : -1;
     if (teacherOnlyStart < 0 || sectionThreeStart < 0) {
       failures.push("G04-M01: teacher-only boundary marker/section end missing; student HTML build must fail closed");
     } else {
@@ -45,7 +45,7 @@ for (let index = 1; index <= 9; index += 1) {
           failures.push("G04-M01: teacher-only source text leaked into student HTML: " + phrase);
         }
       }
-      const teacherBullets = teacherOnlyBlock.split("\\n")
+      const teacherBullets = teacherOnlyBlock.split("\n")
         .filter((line) => /^- /.test(line))
         .map((line) => line.replace(/^- /, "").trim());
       if (teacherBullets.length !== 8) {
@@ -56,14 +56,19 @@ for (let index = 1; index <= 9; index += 1) {
           failures.push("G04-M01: complete teacher-only regression bullet leaked into student HTML: " + bullet);
         }
       }
-      for (const answer of [
-        "delapan ribu tujuh puluh", "60", "5.308 < 5.380",
-        "sembilan ribu lima", "7.000 + 300 + 4",
-        "7.900, karena digit puluhan 4 kurang dari 5",
-        "tujuh ribu empat puluh", "6.307 < 6.370"
-      ]) {
+      const answerPhrases = [
+        "delapan ribu tujuh puluh",
+        "digit 6 berada pada puluhan, sehingga nilainya 60",
+        "5.308 < 5.380",
+        "sembilan ribu lima",
+        "7.000 + 300 + 4",
+        "7.940 ke ratusan terdekat: 7.900",
+        "tujuh ribu empat puluh",
+        "6.307 < 6.370"
+      ];
+      for (const answer of answerPhrases) {
         if (html.toLocaleLowerCase("id").includes(answer.toLocaleLowerCase("id"))) {
-          failures.push("G04-M01: QA teacher answer leaked into student HTML: " + answer);
+          failures.push("G04-M01: QA teacher answer phrase leaked into student HTML: " + answer);
         }
       }
     }
