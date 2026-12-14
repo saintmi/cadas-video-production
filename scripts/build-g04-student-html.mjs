@@ -56,14 +56,17 @@ for (const code of chapterCodes) {
   // Teacher Test prompts, worked answer examples and regression keys are QA-only.
   // Fail closed: if the boundary marker is absent or renamed, do not emit student HTML.
   if (!scope || !learningSection) throw new Error(`${code}: required student learning sections could not be extracted; refusing to build incomplete HTML`);
-  const teacherOnlyMarker = "**Item terbuka untuk Teacher Test";
+  // Every chapter must declare the same explicit teacher-only boundary.
+  // Never publish an entire learning section when the boundary is absent/ambiguous.
+  const teacherOnlyMarker = "**Keamanan materi guru:**";
   const teacherOnlyStart = learningSection.indexOf(teacherOnlyMarker);
-  if (code === "G04-M01" && teacherOnlyStart < 0) {
-    throw new Error(`${code}: protected assessment-section boundary missing; refusing to build HTML`);
+  if (teacherOnlyStart < 0 || learningSection.indexOf(teacherOnlyMarker, teacherOnlyStart + teacherOnlyMarker.length) >= 0) {
+    throw new Error(`${code}: protected teacher-only boundary missing or ambiguous; refusing to build HTML`);
   }
-  const learningText = code === "G04-M01"
-    ? learningSection.slice(0, teacherOnlyStart).trim()
-    : learningSection;
+  const learningText = learningSection.slice(0, teacherOnlyStart).trim();
+  if (!learningText || /(?:Teacher Test|kunci dan rubrik hanya untuk area privat guru|Contoh kerja tambahan untuk latihan dan regresi)/i.test(learningText)) {
+    throw new Error(`${code}: teacher-only material detected before the student boundary; refusing to build HTML`);
+  }
   if (code === "G04-M01" && (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran"))) {
     throw new Error(`${code}: student material extraction is incomplete; refusing to build HTML`);
   }
