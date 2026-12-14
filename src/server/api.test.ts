@@ -20,8 +20,8 @@ describe("control-plane HTTP boundary", () => {
     server = undefined;
   });
 
-  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>) {
-    server = createApiServer({ pool, authenticate });
+  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string) {
+    server = createApiServer({ pool, authenticate, contextSecret });
     await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
@@ -48,5 +48,27 @@ describe("control-plane HTTP boundary", () => {
     expect(response.status).toBe(401);
     expect(await response.json()).toMatchObject({ error: { code: "INVALID_TOKEN" } });
     expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("does not disclose a release to an authenticated user outside its project", async () => {
+    const query = vi.fn(async (sql: string) => ({ rows: [], rowCount: 0 }));
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.startsWith("SELECT r.id,v.project_id FROM cadas_video.releases")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }], rowCount: 1 };
+      if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [], rowCount: 0 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query, connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "outsider" }), "ab".repeat(32));
+    const response = await fetch(base + "/api/releases/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", { headers: { authorization: "Bearer valid" } });
+    expect(response.status).toBe(404);
+    expect(await response.json()).toMatchObject({ error: { code: "NOT_FOUND" } });
+    expect(clientQuery).toHaveBeenCalledWith(
+      expect.stringContaining("SELECT 1 FROM cadas_video.project_members"),
+      ["cccccccc-cccc-4ccc-8ccc-cccccccccccc", "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", ["producer","administrator","academic_reviewer","production_reviewer","consumer"]]
+    );
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("SELECT id,video_id,manifest_version_id"))).toBe(false);
+    expect(client.release).toHaveBeenCalledTimes(1);
   });
 });
