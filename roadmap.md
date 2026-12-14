@@ -6,7 +6,7 @@
 **Execution owner:** CADAS production lead  
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current repository baseline:** `11827e8ec427bb9dde79666f9a72f894d26e08b0` (main HEAD after API authorization correction, documentation reconciliation, complete package-lock regeneration and CI changed to use committed-lockfile `npm ci`; see Sections 0.0.3–0.0.4).  
+**Current repository baseline:** `0c1c4561c54aa59ef09ddc8720d14aa8089b8692` (main HEAD at the start of signed-worker corrective CI #1202; subsequent workflow/documentation commits are recorded in Section 0.0.5).  
 **Latest verified full CI for implementation baseline:** Run #1166 / 49306736592 — SUCCESS, 5/5 jobs PASS at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. This CI does not cover the later documentation commits at `107e129`; no CI result for current HEAD was verified during this reconciliation.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
@@ -52,9 +52,9 @@ The external report's B-IDs are retained as audit traceability identifiers. They
 | B-01 | P0 | No valid qualified independent academic approval for any G04 chapter; prior owner record invalidated by source/session revisions. | Keep G04-001/G04-003 and all chapter release gates HOLD until hash-bound independent academic review and fresh owner approval. |
 | B-02 | P0 | No accepted final learning media; no real G04 WAV/MP4/publication/HTML package evidenced. | Keep PROV-002, MEDIA-001–006 and REL-003 open until one real M01 session is produced and verified end-to-end. |
 | B-03 | P0 | Claim-level source verification incomplete, especially M02–M09; M01 source excerpts improved but revised-hash re-audit remains. | Continue G04-002 chapter-by-chapter; do not treat source references alone as claim-level verification. |
-| B-04 | P0 | Migration 0006 drops the worker artifacts INSERT RLS policy without recreating it; lifecycle states are not advanced by an active API/worker path; CI smoke uses privileged insertion and does not catch the missing worker policy. | Add a forward-only migration and regression test for a NOBYPASSRLS worker role; verify artifact insertion and valid lifecycle transitions in disposable PostgreSQL. Do not rewrite an already-applied migration. |
+| B-04 | P0 | Audit finding: migration 0006 removed the worker artifact INSERT policy. Forward-only migration 0008 now introduces signed worker identity, non-login NOBYPASSRLS worker role, isolated function owner, lease-bound artifact policy, and queue-driven lifecycle transitions; CI #1202 is the first runtime verification. | Require CI #1202 5/5 and retain real persistent-environment security review before production migration. Do not rewrite migrations 0001–0007 or migrate production without approval. |
 | B-05 | P0 | Roadmap/board inconsistencies and stale evidence at audited commit. | Reconciled in this update: baseline/CI evidence, fixture count, duplicate G04-000 row and aggregate task statuses are corrected. |
-| B-06 | P1 | Fresh `npm ci` fails at audited commit; CI workflow regenerates the lockfile, masking committed drift. | Regenerate and commit a lockfile consistent with package.json; add a CI check that fails on drift and verify `npm ci` from a clean checkout. Not fixed by this roadmap edit. |
+| B-06 | P1 | Lockfile drift was corrected and CI now uses committed-lockfile `npm ci`. CI #1182 passed 5/5 on the workflow with no regeneration step. | CLOSED — retain committed-lockfile `npm ci` as a required CI gate. |
 | B-07 | P1 | Duplicate/dead YouTube integration implementations across `src/youtube/` and scripts. | Consolidate only after call-graph verification; keep one tested implementation per concern. Defer until it is needed for the real publication path; no blind deletion. |
 | B-08 | P1 | No measured Grade-4 learner workload evidence. | Keep M01 workload gate open; run the approved timed pilot or obtain explicit owner-approved disposition, without inventing timings. |
 | B-09 | P1 | Persistent runtime/storage not provisioned or verified. | Keep RUN-001–005 gated by explicit owner authorization and the minimum pilot requirement; do not provision services as part of documentation reconciliation. |
@@ -123,18 +123,18 @@ Still requiring document reconciliation:
 
 ### Still open — do not mark resolved
 
-- **B-04 (P0):** Migration 0006 removes `artifacts_worker_insert`. A safe replacement must use a non-forgeable worker identity bound to the signed database context and a least-privilege worker role. Do not restore the old `app.worker_identity='true'` policy and do not edit an already-applied migration. No forward migration is committed yet.
-- **B-06 (P1):** Corrective lockfile generation and CI enforcement are recorded in Section 0.0.4. It remains pending current-HEAD CI verification; do not close until the workflow using only committed-lockfile `npm ci` passes.
-- **B-19 (P2):** No durable queue consumer is implemented/verified. Keep queue enqueue disabled until a consumer claims jobs safely and advances lifecycle state.
+- **B-04 (P0):** Forward-only migration `0008_signed_worker_context.sql` now implements signed worker identity, isolated function ownership, NOBYPASSRLS worker role, lease-bound artifact insertion and queue-driven lifecycle transitions. CI #1202 is running the real PostgreSQL regression. Do not restore `app.worker_identity='true'`; do not apply migration to persistent production DB without approval.
+- **B-06 (P1):** CLOSED after CI #1182 passed 5/5 with committed-lockfile `npm ci`; #1183 and #1184 also passed 5/5.
+- **B-19 (P2):** No long-running render consumer or object-storage adapter exists. API enqueue is now disabled by default (`503 RENDER_QUEUE_DISABLED`); keep `RENDER_QUEUE_ENABLED` false until full worker/storage E2E acceptance.
 - **B-01/B-03/B-08:** M01 remains academically HOLD pending revised-hash source traceability, qualified independent academic review, measured workload evidence or explicit owner-approved disposition, and fresh owner approval. These cannot be self-approved by code changes or this assistant.
 - **Current CI:** Run #1175 must complete 5/5 before the current corrective batch is considered CI-verified.
 
 ### Immediate next engineering order
 
 1. Inspect CI #1175 and fix any regression before adding more changes.
-2. Complete B-04 with a signed worker-context contract, forward-only migration, NOBYPASSRLS integration test, and lifecycle/queue behavior test; if the secure identity contract cannot be demonstrated, keep worker artifact insertion blocked.
+2. Verify B-04 migration 0008 and its signed worker/lease-bound artifact regression in CI #1202; address any failing PostgreSQL test before marking implementation verified.
 3. Generate a complete package lockfile using the project's declared Node/npm toolchain, commit it, then change CI to validate rather than silently regenerate it before `npm ci`.
-4. Implement B-19 only after B-04's identity and lifecycle contract is testable.
+4. B-19 remains gated on a real object-storage adapter and long-running consumer; queue intake remains disabled by default.
 5. Continue M01 source/academic closure in parallel with code work; obtain qualified external reviewer and owner decisions rather than fabricating approvals.
 
 ---
@@ -145,8 +145,20 @@ Still requiring document reconciliation:
 - CI #1180 / 49340015920 passed 5/5 at `1ea410a25a27926a14d3b286fe4cbde08bff55e4`. During that run, npm generated a complete 150,236-character package lockfile from the current `package.json`; the lockfile was retained as a short-lived Actions artifact for inspection.
 - CI #1181 / 49340217596 ran the generated-lockfile workflow and committed the resulting lockfile to main as `4bdcea943a867df7fe79923d7b21b4a9ee1b0b7d` (`chore(deps): synchronize package lockfile`). The committed lockfile root dependency declarations now match `package.json`.
 - The temporary lockfile-artifact and auto-commit workflow logic was removed. CI now runs only `npm ci --no-audit --no-fund` against the committed lockfile; no dependency regeneration occurs inside the validation step.
-- Workflow cleanup commit: `11827e8ec427bb9dde79666f9a72f894d26e08b0`. CI #1182 / 49340407852 was in progress when this roadmap update was prepared. **B-06 remains open pending CI #1182 PASS.**
+- Workflow cleanup commit: `11827e8ec427bb9dde79666f9a72f894d26e08b0`. CI #1182 / 49340407852 passed 5/5, proving committed-lockfile `npm ci` without regeneration. CI #1183 and #1184 also passed 5/5.
 - The #1179/#1180 passes do not close B-04, B-19, M01 academic approval, learner workload, or real-media production.
+
+---
+
+## 0.0.5 — Signed worker security correction and queue intake hold, 2026-12-14
+
+- **CI baseline:** #1182 (49340407852), #1183 (49340542850), and #1184 (49340566830) each completed 5/5 PASS. This confirms the prior lockfile/API/documentation batch.
+- **B-04 implementation:** migration `0008_signed_worker_context.sql` adds a separate worker HMAC secret, short-lived signed worker claims (`audience`, `workerId`, `expiresAt`), a non-login `NOBYPASSRLS` worker role, and a separate non-login `BYPASSRLS` function-owner role with narrow table grants. Queue claim/heartbeat/finish functions now require the authenticated worker ID. Artifact insertion is permitted only for the worker's active lease and matching job/video/manifest. Worker claim/finish updates video lifecycle states, including explicit terminal `render_failed`.
+- **Regression coverage:** CI migration smoke now applies migration 0008, signs worker claims, rejects a forged worker ID, exercises claim/heartbeat/retry/reclaim, inserts an artifact as the worker role under its active lease, and finishes the job. Unit contract tests cover the migration policy and runtime test asserts enqueue is disabled by default.
+- **Queue safety:** the API render enqueue path now returns `503 RENDER_QUEUE_DISABLED` unless explicitly enabled. The default remains disabled because no long-running render consumer or object-storage adapter is implemented/verified. Do not enable `RENDER_QUEUE_ENABLED=true` in a persistent environment.
+- **CI #1202 / 49342704811:** running when this note was written; no PASS claim. B-04 is IMPLEMENTED — awaiting exact-commit CI verification.
+- **B-19 remains OPEN:** queue SQL primitives are not a production consumer. The missing worker service must fetch immutable source assets from object storage, invoke the renderer, persist outputs and checksums, heartbeat/cancel on lease loss, retry safely, and prove restart recovery. Do not claim end-to-end queue completion.
+- **Persistent DB boundary:** migration 0008 has only been added to source and disposable CI. No persistent DB has been migrated and no worker/API production credentials have been provisioned.
 
 ---
 
@@ -2832,7 +2844,7 @@ This board is reconciled against the independent full audit at implementation co
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
 | RUN-002 OIDC | BLOCKED | Code exists; live identity-provider configuration/E2E not verified. | Configure only after runtime target authorization. |
 | RUN-003 Object storage | NOT STARTED | No production immutable storage adapter/service verified (B-09). | Implement minimum adapter and provision only after authorization. |
-| RUN-004 Worker/outbox | IMPLEMENTED — incomplete runtime | SQL queue/outbox functions and renderer CLI exist; no durable queue consumer verified (B-19); lifecycle path has additional gaps (B-04). | Add consumer and lifecycle transitions; keep enqueue path disabled until consumer is operational. |
+| RUN-004 Worker/outbox | PARTIAL — secure DB contract implemented | Migration 0008 adds signed worker identity, lease-bound artifact insert and lifecycle updates; CI #1202 pending. No long-running consumer/storage adapter (B-19); API enqueue disabled by default. | Verify #1202; implement actual object-storage-backed consumer before enabling queue intake. |
 | RUN-005 Production deployment | BLOCKED | No authorized production runtime deployment verified. | Wait for DB, storage, worker, security and explicit deployment authorization. |
 | PROV-001 Visual provider ingestion | IMPLEMENTED — metadata stage only | Canva adapter normalizes metadata/thumbnails; it is optional and does not prove provider-neutral source/asset ingestion. | Implement only the selected provider/asset ingestion needed by the approved M01 scene plan. |
 | PROV-002 Charon audio | IMPLEMENTED — no accepted real asset | TTS client and WAV/checksum/FFprobe validation exist; no real G04 Charon WAV or durable retrieval verified (B-02). | Generate and inspect real audio after M01 academic approval and credential authorization. |
@@ -2860,8 +2872,8 @@ This board is reconciled against the independent full audit at implementation co
 | OPS-002 Cost governance | NOT STARTED | Cost policy exists; measured runtime usage/cost evidence absent. | Measure after real pilot execution. |
 | OPS-003 Privacy and access policy | IMPLEMENTED — policy/code partial | Owner-accepted public-repository exposure is documented; student HTML separation is tested; release-route IDOR finding B-12 remains open. | Fix B-12 and retain output privacy gates. |
 | OPS-004 Backup/recovery | NOT STARTED | No durable production storage or restore drill verified. | Implement after runtime/storage authorization. |
-| B-04 Control-plane lifecycle | BLOCKED — P0 | Audit found migration 0006 drops artifacts worker INSERT RLS policy; no active worker consumer/lifecycle transition path. | Add forward-only migration, NOBYPASSRLS regression, queue consumer and lifecycle E2E. |
-| B-06 Lockfile reproducibility | IMPLEMENTED — awaiting current-HEAD CI | Complete 150,236-character lockfile regenerated from package.json and committed as `4bdcea943a867df7fe79923d7b21b4a9ee1b0b7d`; CI changed to run `npm ci` against committed lockfile only in `11827e8`. | Verify CI #1182 on current main; only then close. |
+| B-04 Control-plane lifecycle | IMPLEMENTED — awaiting CI #1202 | Migration 0008 provides signed worker identity, isolated BYPASSRLS function owner, NOBYPASSRLS worker role, lease-bound artifact INSERT, authenticated queue functions and lifecycle transitions. | Require CI #1202 5/5; then retain persistent DB migration and live worker as separate gates. |
+| B-06 Lockfile reproducibility | VERIFIED — CI #1182 PASS | Complete 150,236-character lockfile committed as `4bdcea9`; CI #1182 passed 5/5 using committed-lockfile `npm ci` only. | Retain as required CI gate. |
 | B-12 Release read authorization | VERIFIED — CI #1179 PASS | `GET /api/releases/:id` resolves project and checks membership/role; cross-project negative regression test; CI #1179 passed 5/5 at `ab9600a`. | Retain negative cross-project test in future changes. |
 | B-16 Video QA command map | VERIFIED — CI #1179 PASS | `production/standards/VIDEO-FACTORY-QA.md` maps gates to existing scripts and CI jobs (commit `5a15899`); CI #1179 passed 5/5. | Keep mapping synchronized when scripts change. |
 | B-20 YouTube backtest isolation | NOT STARTED — P2 | Backtest mutates repository fixtures then restores them. | Move fixture writes to temporary working copy. |
