@@ -1,3 +1,15 @@
+## 0.0.16 — O2 hint-label format regression fixed, 2026-12-15
+
+CI run #1286 / 49485892711 caught a contract-format regression in the newly separated O2 hint ladders: the labels were written as `H1`, `H2`, `H3` without colons, while the existing delivery-map validator requires the established `H1:`, `H2:`, `H3:` form. The failure was confirmed from the verify-job log.
+
+**Correction:** normalized all six O2 hint labels (IP01 and TR01) to the canonical colon-delimited format. No validator was weakened. The new task-specific O2 checks and exact item-reference count checks remain enabled.
+
+**Verification:** runs #1286–#1288 are affected by the pre-fix map and must not be used as evidence. The corrected map is in commit `e15b820d412ece6eedf017c25715c521ec2697e0`; subsequent ledger/roadmap updates are newer still and require their own latest-head CI. Do not call the O2 hint correction PASS until all five jobs pass on the latest PR head.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 12.
+
+---
+
 ## 0.0.15 — O2 transfer scaffolding correction and Gemini execution access result, 2026-12-15
 
 ### O2 instructional defect found and corrected
