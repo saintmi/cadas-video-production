@@ -1,3 +1,29 @@
+## 0.0.24 — M01 guided/source-map corrections verified by full CI, 2026-12-15
+
+The corrected M01 source and generated student HTML contract now passes the full required CI matrix.
+
+**Latest verified commit:** `7790dc20ce8c78098b7bd89354a5501626e6c803`  
+**GitHub Actions:** Run #1327 / `49487615841` — **SUCCESS, 5/5 jobs PASS**:
+- `verify`
+- `player-browser-smoke`
+- `api-container-smoke`
+- `renderer-container-smoke`
+- `database-migration-smoke`
+
+The verified source changes include:
+- explicit 10.000 upper-bound reading/coverage tied to the official textbook evidence;
+- three distinct guided prompts with teacher-side answer/evidence records;
+- separate independent/transfer prompts and teacher answer records with a dedicated raw/theme crosswalk;
+- student-facing evidence copy free of internal item IDs and teacher-key/rubric metadata;
+- guided-task H1/H2/H3/Feedback alignment with the actual HTML builder;
+- item-ID presence/count checks, source crosswalk checks, and generated HTML prompt/feedback checks.
+
+**Verification scope:** this is technical/source/HTML QA PASS for the exact commit above. It is not academic approval, external LLM audit, Grade-4 workload pilot, media QA, YouTube publication, owner re-approval or release approval.
+
+**Remaining M01 gates:** exact-current-hash external academic audit NOT RUN; qualified independent human academic review PENDING; learner workload NOT MEASURED; owner approval remains invalidated by revised sources; final blueprint/media/release remain HOLD. The attempted Gemini 3.8 Flash call via AI Gateway was rejected with HTTP 403 for lack of configured billing; no external audit report exists. Do not mislabel this CI PASS as an academic PASS.
+
+---
+
 ## 0.0.23 — Integrated HTML QA corrections for boundary example and O3 feedback, 2026-12-15
 
 CI #1320 / 49487313882 exposed two concrete integrated HTML issues:
