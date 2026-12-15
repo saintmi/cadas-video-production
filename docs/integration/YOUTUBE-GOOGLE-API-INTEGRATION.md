@@ -39,10 +39,13 @@ src/youtube/google-api.ts menyediakan signed OAuth state, authorization URL deng
 - [x] Menambahkan skema tabel OAuth state/connection dengan RLS owner-scoped pada migration `0012_youtube_oauth_storage.sql` (belum diterapkan ke database).
 - [x] Menambahkan signed OAuth state yang terikat ke ID dan identitas operator pemulai; verifikasi state mengembalikan payload terverifikasi.
 - [ ] Mengonsumsi nonce secara atomik di callback dan menyimpan refresh token terenkripsi melalui API/control-plane.
-- [ ] Menambahkan OAuth start/callback, status koneksi, disconnect/revoke, dan validasi channel ID.
+- [x] Menambahkan endpoint `POST /api/youtube/oauth/start`, callback Google, `GET /api/youtube/connection`, dan `DELETE /api/youtube/connection`.
+- [x] Callback memverifikasi signed state, actor CADAS, nonce database sekali pakai, masa berlaku, dan channel ID sebelum menyimpan token AES-256-GCM.
+- [ ] Menambahkan pemanggilan revoke token Google saat disconnect (saat ini disconnect hanya menghapus token lokal).
+- [ ] Menambahkan contract tests khusus untuk seluruh route OAuth dan skenario replay.
 - [ ] Menghubungkan publisher ke token store terenkripsi dan melakukan private upload fixture.
 
-Primitive vault dan signed-state helper belum digunakan oleh API atau publisher. Migration 0012 belum dijalankan. Checklist di atas tidak boleh ditafsirkan sebagai OAuth/token store yang sudah operasional.
+Vault dan signed-state helper kini digunakan oleh API OAuth. Migration 0012 belum diterapkan ke database mana pun. OAuth belum dapat digunakan sampai environment Vercel disetel dan migration diterapkan melalui proses yang disetujui. Publisher masih belum membaca token store; private upload belum diuji.
 
 ## Acceptance sebelum operasional
 
