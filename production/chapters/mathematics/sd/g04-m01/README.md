@@ -15,6 +15,8 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 - Tema: PROPOSED; implementasi visual pilot “Operasi Arsip Rahasia: Buka Kode Kota Numeria” tersedia.
 - HTML: draft preview terintegrasi; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01, materi inti, tiga sesi online, latihan, hint, penyimpanan progres lokal, dan fallback aktivitas bila MP4 belum tersedia. Fallback tidak menandai video sebagai selesai.
 - CI terakhir yang sepenuhnya terverifikasi untuk baseline implementasi audit independen: [#1166](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592) PASS 5/5 pada commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. CI #1175 sedang memverifikasi corrective batch; periksa hasil akhirnya sebelum menyatakan current main terverifikasi. CI PASS bukan bukti academic approval.
+- Batch 1 produksi sesi (naskah narasi O1/O2/O3, teks TTS Charon, storyboard, slide plan Canva-ready, metadata editorial + thumbnail resmi, manifest per sesi): PREPARED — lihat [QA report batch](qa/BATCH1-PRODUCTION-QA-REPORT.md) dan `outputs/sessions/`. QA deterministik batch: `node scripts/backtest-g04-m01-narration.mjs` (PASS 3/3).
+- Audio Charon nyata: PENDING kredensial (`CADAS_AUDIO_BASE_URL`, `CADAS_AUDIO_TOKEN`); naskah TTS (`outputs/sessions/*/narration-tts.txt`) siap dikirim ke Voice Studio begitu kredensial tersedia.
 - Video MP4/audio final: NOT AVAILABLE; slot video belum berisi media final yang lolos QA.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
 - Release: HOLD.
