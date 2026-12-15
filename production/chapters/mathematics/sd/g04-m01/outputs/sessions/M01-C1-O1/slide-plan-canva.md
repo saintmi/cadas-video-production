@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | Judul misi | Ilustrasi menara arsip terang; paket kode melayang | "Kode yang Salah Rak" · "Matematika · Kelas 4" | Judul 2–5 kata; subjudul konsep terbaca di ponsel |
 | 2 | Briefing | Karakter Nara; tiga kartu misi | "1) Baca kode · 2) Posisi digit · 3) Jaga nol" | Satu ide per kartu; label kata, bukan ikon saja |
-| 3 | Empat rak | Rak 4 tingkat dengan label kata + simbol (R-A-P-S kecil) | Ribuan · Ratusan · Puluhan · Satuan | Label wajib kata; warna bukan satu-satunya pembeda |
+| 3 | Rak nilai tempat | Empat rak untuk 0–9.999; posisi kelima Puluh Ribuan ditambahkan untuk 10.000 | Ribuan · Ratusan · Puluhan · Satuan · Puluh Ribuan | Tampilkan 10.000 = 1 puluh ribuan + 4 nol; label kata, bukan warna saja |
 | 4 | Kode masuk | Digit 3-2-8-6 berpindah ke rak; sorot bergantian | 3.286 | Animasi ≤1,5s; versi statis tersedia |
 | 5 | Baca kode | Kartu nilai: 3.000 / 200 / 80 / 6 menyatu | "tiga ribu dua ratus delapan puluh enam" | Kalimat baca tampil utuh |
 | 6 | Nol penjaga | Kode 7.003; rak ratusan & puluhan menyala dengan nol | 7.003 = "tujuh ribu tiga" | Nol diberi sorot outline, bukan hanya warna |
@@ -17,4 +17,4 @@
 | 9 | Tiga posisi nol | Ringkasan 1.025 / 8.070 / 6.570; posisi nol ditandai kotak | "enam ribu lima ratus tujuh puluh" → 6.570 | Kotak penanda + kata "kosong" |
 | 10 | Scanner jeda & penutup | Layar jeda prediksi 9.005; setelah jeda jawaban; lencana; pintu latihan | "Jeda: tulis cara membaca 9.005" → "sembilan ribu lima" · "Lencana Pembaca Kode" | Jeda ≥45s; jawaban hanya tampil setelah jeda |
 
-**Checkpoint visual:** slide 10 = jeda prediksi (jawaban 9.005 dibaca Nara setelah jeda, sesuai naskah Segmen 5). Slide tanpa angka tugas mandiri/transfer.
+**Checkpoint visual:** slide 10 = jeda prediksi (jawaban 9.005 dibaca Nara setelah jeda, sesuai naskah Segmen 5). Slide tanpa angka tugas mandiri/transfer. Slide 3 wajib memperlihatkan bahwa 10.000 memakai posisi puluh ribuan, sedangkan 3.286 memakai empat posisi di bawahnya.
