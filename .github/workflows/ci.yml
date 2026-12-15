@@ -208,6 +208,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0009_worker_manifest_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_youtube_oauth_storage.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -218,6 +219,15 @@ jobs:
             END IF;
             IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
               RAISE EXCEPTION 'Render job heartbeat column is missing';
+            END IF;
+            IF to_regclass('cadas_video.youtube_oauth_states') IS NULL OR to_regclass('cadas_video.youtube_connections') IS NULL THEN
+              RAISE EXCEPTION 'YouTube OAuth persistence tables are missing';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_connections'::regclass) THEN
+              RAISE EXCEPTION 'YouTube connection table must enforce owner-scoped RLS';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_oauth_states'::regclass) THEN
+              RAISE EXCEPTION 'YouTube OAuth state table must enforce owner-scoped RLS';
             END IF;
           END \$do\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
