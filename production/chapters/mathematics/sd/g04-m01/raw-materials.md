@@ -203,3 +203,16 @@ The full per-session prerequisites, video-to-guided-HTML handoff, independent pr
 **Feedback/hint traceability:** the three-stage hints and explanatory feedback for each of these IDs are maintained in the canonical student-safe delivery map. The teacher-side scoring notes above are the matching expected-evidence contract. If a prompt, hint, feedback or answer changes, update this table and the delivery map together and rerun item-reference and student-key-boundary tests.
 
 **Acceptance check:** all six IDs must resolve exactly once in the student delivery map and exactly once in this teacher evidence table; no teacher answer/rubric field may appear in the student-safe map or generated student output.
+
+
+## 4B. Guided HTML task — teacher answer and evidence
+
+These are the three distinct guided tasks rendered under the matching guided HTML IDs. They are separate from the independent and transfer prompts in the canonical student delivery map.
+
+| Guided HTML ID | Student-facing guided task | Expected answer / reasoning | Teacher scoring note |
+|---|---|---|---|
+| `H-G04-M01-C1-O1` | Baca 5.070 dan jelaskan nol pada ratusan dan satuan. | **Lima ribu tujuh puluh.** 5.070 = 5 ribuan + 0 ratusan + 7 puluhan + 0 satuan. | Full credit: reads correctly and explains both zero positions. |
+| `H-G04-M01-C1-O2` | Uraikan 4.206 dalam bentuk nilai tempat. | **4.000 + 200 + 6.** The tens place is zero. | Full credit: correct decomposition and explains the zero tens placeholder. Accept equivalent sums with the same total. |
+| `H-G04-M01-C1-O3` | Bandingkan 6.407 dan 6.470; jelaskan posisi pertama yang berbeda. | **6.407 < 6.470.** Thousands and hundreds match; tens are 0 and 7, so the first differing place determines the order. | Full credit: correct comparison and identifies tens as the first differing place. |
+
+The student-safe delivery map's H1/H2/H3 and Feedback sequence applies to these guided tasks. Independent and transfer tasks remain separate stages with their own prompts and teacher evidence in Section 4A. Never merge these answer records into the student-safe map.
