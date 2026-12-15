@@ -197,3 +197,19 @@ The raw-materials canonical O1/O2/O3 rows have now been synchronized to the exac
 - current thematic blob: `56573344022c2a3b7ae387e4ce7f3110be6662db`
 
 This direct comparison is a targeted local model-side content comparison, not a substitute for CI. The latest commit containing the synchronized raw rows must complete all five required CI jobs before the correction is marked CI PASS. The six teacher-side answer records remain in raw-materials Section 4A; the student map remains free of teacher keys.
+
+
+## 10. Clean CI-checkout source digests for M01 audit input — 2026-12-15
+
+The preflight ran in GitHub Actions from a clean checkout of commit `0eb67066623bafd44676ae700b80dcd209280258` (Run #1277 / 49485257568). It emitted these SHA-256 digests. The dossier and canonical map files below have not changed in later audit-branch commits; later commits changed audit scripts, prompts, ledger and roadmap only.
+
+| Audit input | SHA-256 from clean CI checkout |
+|---|---|
+| `chapter.json` | `f22ac7e7e870419dbc9be05556baf5c5d50408f6a866e9e4e6beced2ce4dda24` |
+| `raw-materials.md` | `f4029e8d5bb4c7792b4ced9fc5f99aee4f0ca502b51e5f8f6d3cf7d5a3bc8181` |
+| `thematic-concept.md` | `df2c69cb7a72a4755e4aa9363bc8fa9f86912b9b97a145cc5a8ad7d1eb0bdaa1` |
+| `references.md` | `7fed9c781140ed10125c7adae578b34ffcddc70e3486518bcc43c7f169696997` |
+| `G04-SESSION-STUDENT-DELIVERY-MAP.md` | `056772fb1dec09832d8cfda99a9009b9749e4decfc776861e9c24fd74e1ec838` |
+| `G04-SESSION-ARCHITECTURE.md` | `7ad5406eb752206e98f3425c06a7f46288c8531852740ddf34c62481ee7bc5aa` |
+
+**Important limitation:** the clean-checkout preflight did not hash chapter README or the audit system prompt; the expanded Gemini runner now hashes those inputs in its own output manifest. No SHA-256 for those two files is asserted here. The live Gemini audit itself remains NOT RUN. The source bundle digests above are reproducible evidence for the six listed files only, not an external audit verdict.
