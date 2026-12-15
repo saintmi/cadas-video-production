@@ -58,6 +58,8 @@ jobs:
       - name: Generate and validate synthetic YouTube MP4 upload fixture
         run: |
           npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture
+          npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture-repeat
+          cmp /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 /tmp/cadas-youtube-test-fixture-repeat/cadas-youtube-private-test.mp4
           test -s /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4
           test -s /tmp/cadas-youtube-test-fixture/youtube-thumbnail.png
           test -s /tmp/cadas-youtube-test-fixture/youtube-metadata.json
