@@ -103,6 +103,7 @@ try {
   assert.equal(await page.locator("body").innerText().then((text) => text.includes("Studio Rasa Numeria")), true, "thematic title must appear in the student HTML");
   const publicationDir = path.join(root, "g04-m01", "outputs", "youtube-publications");
   if (fs.existsSync(publicationDir)) throw new Error("Refusing to overwrite existing YouTube publication records during browser smoke.");
+  let restoreError = null;
   try {
     fs.mkdirSync(publicationDir, { recursive: true });
     const testVideoId = "aaaaaaaaaaa";
@@ -137,8 +138,9 @@ try {
   } finally {
     fs.rmSync(publicationDir, { recursive: true, force: true });
     const restoreHtml = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: process.cwd(), encoding: "utf8" });
-    if (restoreHtml.status !== 0) throw new Error("Could not restore non-published G04 HTML after YouTube browser fixture: " + (restoreHtml.stderr || restoreHtml.stdout));
+    if (restoreHtml.status !== 0) restoreError = new Error("Could not restore non-published G04 HTML after YouTube browser fixture: " + (restoreHtml.stderr || restoreHtml.stdout));
   }
+  if (restoreError) throw restoreError;
   assert.deepEqual(pageErrors, [], "G04 integrated HTML must not raise browser runtime errors");
   process.stdout.write("G04 integrated HTML browser smoke PASS: video slots, preview QA handoff, staged hints, response save/resume, learner/session-scoped reset, and M01/M05 session counts.\n");
 } finally {
