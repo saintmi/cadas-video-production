@@ -36,11 +36,13 @@ src/youtube/google-api.ts menyediakan signed OAuth state, authorization URL deng
 
 - [x] Menambahkan primitive AES-256-GCM untuk mengenkripsi/dekripsi refresh token dengan kunci 32-byte hex dari konfigurasi server; envelope menyimpan versi, nonce, authentication tag, dan ciphertext saja.
 - [x] Menambahkan unit test untuk round-trip, nonce unik, kunci salah, ciphertext tamper, envelope tidak valid, dan token kosong.
-- [ ] Menyimpan OAuth state nonce sekali pakai dan refresh token terenkripsi melalui API/control-plane serta migrasi database.
+- [x] Menambahkan skema tabel OAuth state/connection dengan RLS owner-scoped pada migration `0012_youtube_oauth_storage.sql` (belum diterapkan ke database).
+- [x] Menambahkan signed OAuth state yang terikat ke ID dan identitas operator pemulai; verifikasi state mengembalikan payload terverifikasi.
+- [ ] Mengonsumsi nonce secara atomik di callback dan menyimpan refresh token terenkripsi melalui API/control-plane.
 - [ ] Menambahkan OAuth start/callback, status koneksi, disconnect/revoke, dan validasi channel ID.
 - [ ] Menghubungkan publisher ke token store terenkripsi dan melakukan private upload fixture.
 
-Primitive vault belum digunakan oleh API atau publisher; checklist di atas tidak boleh ditafsirkan sebagai OAuth/token store yang sudah operasional.
+Primitive vault dan signed-state helper belum digunakan oleh API atau publisher. Migration 0012 belum dijalankan. Checklist di atas tidak boleh ditafsirkan sebagai OAuth/token store yang sudah operasional.
 
 ## Acceptance sebelum operasional
 
