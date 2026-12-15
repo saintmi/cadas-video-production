@@ -128,3 +128,14 @@ DROP TRIGGER IF EXISTS youtube_upload_jobs_identity_guard ON cadas_video.youtube
 CREATE TRIGGER youtube_upload_jobs_identity_guard
   BEFORE UPDATE ON cadas_video.youtube_upload_jobs
   FOR EACH ROW EXECUTE FUNCTION cadas_video.guard_youtube_upload_job_identity();
+
+
+-- Runtime access is still constrained by FORCE RLS and owner policies.
+DO $grant$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='cadas_video_runtime') THEN
+    EXECUTE 'GRANT SELECT, INSERT, UPDATE ON cadas_video.youtube_upload_jobs TO cadas_video_runtime';
+    EXECUTE 'GRANT SELECT, INSERT ON cadas_video.youtube_publications TO cadas_video_runtime';
+  END IF;
+END
+$grant$;
