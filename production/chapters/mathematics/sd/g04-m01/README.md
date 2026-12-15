@@ -29,7 +29,7 @@ Dossier ini dibuat dari mapping sumber yang dipin. Keputusan owner 2026-12-15: p
 - [Production Package](outputs/production/PRODUCTION-PACKAGE.md) — status dan daftar deliverable terkini; menggantikan paket historis yang superseded.
 - [Video Script & Storyboard](outputs/production/M01-VIDEO-SCRIPT-STORYBOARD.md) — skrip O1/O2/O3 mengikuti ID dan prompt kanonis.
 - [Teacher Clinic Resource](outputs/production/M01-TEACHER-CLINIC-RESOURCE.md) — panduan klinik manual 60 menit untuk handoff setelah produksi selesai.
-- Canva deck G04-M01 telah diminta melalui Canva AI design job `b9947e39-df52-45b8-ad2e-91f048057a90`; completion, page inspection, dan export hash belum diverifikasi.
+- Canva deck awal ditemukan: [Operasi Arsip Rahasia](https://www.canva.com/d/GCyOcj-h9x-uRGe) (design `DAHdfNU7f6M`, 8 halaman). Teks slide telah diperiksa; masih kurang scene batas 10.000 dan estimasi 4.860. Deck belum layak dianggap final untuk render; thumbnail visual QA dan export hash belum terverifikasi.
 
 ## Standar QA jangka panjang
 Target CADAS adalah satu pipeline QA reusable untuk setiap bab: schema/source validation → item-level independent answer verification → cross-artifact referential checks → student/teacher leakage tests → generated HTML/browser/accessibility tests → real media QA → release manifest. Setiap validator harus memiliki positive dan negative fixtures serta mutation tests untuk membuktikan bahwa kegagalan nyata terdeteksi. Gate harus fail-closed: status akademik, external audit, media QA, dan publication tidak boleh naik hanya karena metadata atau CI umum berwarna hijau. Hasil tiap bab harus menyimpan commit SHA, versi tool, perintah, log, artefak, coverage, temuan, dan bukti penerimaan.
