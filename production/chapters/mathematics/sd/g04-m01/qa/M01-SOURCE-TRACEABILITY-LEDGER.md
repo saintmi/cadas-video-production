@@ -234,3 +234,10 @@ A further instructional audit of the canonical delivery map found that O2's sing
 CI run #1286 / 49485892711 failed the existing delivery-map backtest because the new task-specific O2 ladder used labels `H1`, `H2`, `H3` without the colon delimiter required by the shared validator's established format (`H1:`, `H2:`, `H3:`). The defect was formatting/contract mismatch, not an academic-content error.
 
 **Correction:** normalized the O2 IP01 and TR01 hint labels to the same colon-delimited format used by all other canonical delivery-map rows. The exact-count and O2 task-specific assertions remain enabled. Re-run the newest full CI; no PASS is claimed until it completes.
+
+
+## 13. O2 feedback-label case mismatch corrected — 2026-12-15
+
+After adding the required colon delimiters, CI run #1290 / 49486034612 still failed the generic hint/feedback validator because the new labels were lowercase `IP01 feedback:` / `TR01 feedback:`, while the shared validator requires the exact case-sensitive label `Feedback:`. The O2-specific assertion also used the lowercase form.
+
+**Correction:** normalized both map labels to `IP01 Feedback:` and `TR01 Feedback:`; updated the O2-specific assertion to require those exact labels. The mathematical wording and hint sequence are unchanged. This is a formatting-contract correction discovered by CI, not a content PASS. Await latest full CI.
