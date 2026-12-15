@@ -186,6 +186,27 @@ Still requiring document reconciliation:
 
 ---
 
+## 0.0.8 — Vercel runtime compute deployed and independently re-verified, 2026-12-15
+
+**RUN-005 status: BLOCKED → PARTIAL (compute deployment verified; persistent infrastructure and observability remain open).**
+
+- **Verified main/deployment alignment:** `main` is `34942dd06499e4afd7ff35ebba978a4591212234`; production deployment `dpl_DLYaZ9Ee4bKT7u8PfjpbWZqg7U7q` is READY on that exact commit. GitHub Actions run #1238 / `49433435852` completed SUCCESS; all five jobs passed.
+- **Vercel compute:** `vercel.json` declares frontend and API Services, `/api/(.*)` routing to API, and a render-worker Daemon using `Dockerfile.worker`. Production checks: `GET /` = 200; `GET /api/health/live` = 200 with `mode: degraded`; `GET /api/health/ready` = 503 with missing configuration names; `GET /api/projects` = 503 fail-closed.
+- **Worker remains intentionally inactive:** daemon `instances: {"iad1": 0}`. No worker instance has been started and no production jobs/data were processed.
+- **Production configuration remains absent:** Vercel environment variable inventory returned zero variables. Readiness reports `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`, and `API_CONTEXT_SECRET` as missing. No credentials, production DB migration, private bucket, or queue enablement were performed.
+- **CI limitation found in independent review:** CI #1238 `api-container-smoke` only built the API image; it did not execute the prepared degraded/configured HTTP smoke commands. The current workflow also did not invoke `scripts/validate-vercel-config.mjs`. These are follow-up CI hardening items, not evidence that #1238 tested those behaviors.
+- **Documentation gap found:** `docs/operations/VERCEL-RUNTIME-CONFIGURATION.md` was not present on `main` during this review.
+- **Governance:** `main` branch protection is disabled; no required status checks are configured.
+- **Status boundaries:** RUN-001 and RUN-002 remain BLOCKED; RUN-003 remains PARTIAL (disposable S3 adapter/E2E only); RUN-004 remains PARTIAL (consumer source/CI verified, daemon idle; production runtime and operator controls not verified); RUN-005 is PARTIAL for Vercel compute deployment only. Academic and release gates for G04 are unchanged.
+
+### Section 18 board correction
+
+| Task/area | Current status | Evidence or blocker | Next action |
+|---|---|---|---|
+| RUN-005 Production deployment | PARTIAL — Vercel compute DEPLOYMENT_VERIFIED | Commit `34942dd`; deployment `dpl_DLYaZ9Ee4bKT7u8PfjpbWZqg7U7q` READY; live frontend/API endpoints re-verified; worker daemon remains at 0; production env inventory empty; CI #1238 PASS but API smoke job only built the image | Add executable API container health/auth smoke plus Vercel config guard; owner must separately authorize/provision persistent DB, OIDC, private storage and worker activation; add durable observability |
+
+---
+
 ## 0. How this roadmap governs work
 
 ### 0.1 Authority and boundaries
@@ -2869,7 +2890,7 @@ This board is reconciled against the independent full audit at implementation co
 | RUN-002 OIDC | BLOCKED | Code exists; live identity-provider configuration/E2E not verified. | Configure only after runtime target authorization. |
 | RUN-003 Object storage | PARTIAL — adapter + CI E2E | S3-compatible SigV4 adapter, SHA-pinned source retrieval, streamed artifact upload and output read-back are tested against disposable S3 storage; no production bucket versioning/Object Lock, retention or restore evidence. | Provision and verify production storage only after explicit owner authorization. |
 | RUN-004 Worker/outbox | PARTIAL — worker consumer source/CI verified | CI #1233 proves direct PostgreSQL queue consumption, signed lease, pre-render validation hash gate, S3 source/output, FFmpeg, post-render audit, artifact registration/idempotency and expired-lease recovery. Outbox downstream publisher, operator controls and persistent runtime are not verified. | Keep API enqueue disabled until persistent DB/storage/worker configuration and operational controls are approved. |
-| RUN-005 Production deployment | BLOCKED | No authorized production runtime deployment verified. | Wait for DB, storage, worker, security and explicit deployment authorization. |
+| RUN-005 Production deployment | PARTIAL — Vercel compute DEPLOYMENT_VERIFIED | Commit `34942dd`; production deployment READY; live frontend/API endpoints verified; worker daemon remains at 0; production env inventory empty; CI #1238 PASS (API smoke job only built image). | Add executable API health/auth smoke and Vercel config guard; owner-gated persistent DB/OIDC/storage/worker and observability remain open. |
 | PROV-001 Visual provider ingestion | IMPLEMENTED — metadata stage only | Canva adapter normalizes metadata/thumbnails; it is optional and does not prove provider-neutral source/asset ingestion. | Implement only the selected provider/asset ingestion needed by the approved M01 scene plan. |
 | PROV-002 Charon audio | IMPLEMENTED — no accepted real asset | TTS client and WAV/checksum/FFprobe validation exist; no real G04 Charon WAV or durable retrieval verified (B-02). | Generate and inspect real audio after M01 academic approval and credential authorization. |
 | PROV-003 Subtitle/timing | NOT STARTED | No real approved audio timeline/caption synchronization evidence. | Implement after real narration exists. |
