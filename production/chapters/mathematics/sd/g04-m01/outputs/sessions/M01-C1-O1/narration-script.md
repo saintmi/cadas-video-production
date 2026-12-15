@@ -23,7 +23,7 @@
 **Teks layar:** 3.286 = "tiga ribu dua ratus delapan puluh enam".
 
 > Inilah gudang arsip Numeria. Setiap rak punya empat tingkat, dan setiap tingkat punya nama. Tingkat pertama dari kiri adalah ribuan. Tingkat kedua ratusan. Tingkat ketiga puluhan. Tingkat keempat satuan.
-> Satu paket kode muncul: tiga, dua, delapan, enam. Susun kode itu menjadi tiga titik dua delapan enam. Sekarang baca dari tingkat terbesar. Digit tiga berdiri di rak ribuan, jadi dia bernilai tiga ribu. Digit dua di rak ratusan, nilainya dua ratus. Digit delapan di rak puluhan, delapan puluh. Digit enam di rak satuan, enam.
+> Satu paket kode muncul: tiga, dua, delapan, enam. Susun digit itu menjadi bilangan tiga ribu dua ratus delapan puluh enam. Sekarang baca dari tingkat terbesar. Digit tiga berdiri di rak ribuan, jadi dia bernilai tiga ribu. Digit dua di rak ratusan, nilainya dua ratus. Digit delapan di rak puluhan, delapan puluh. Digit enam di rak satuan, enam.
 > Gabungkan dari kiri ke kanan: tiga ribu dua ratus delapan puluh enam. Perhatikan, kita membaca sesuai nilai tempat, bukan menyebut digit satu per satu. Dengan cara ini, satu kode empat digit langsung memberi tahu kita banyaknya ribuan, ratusan, puluhan, dan satuan.
 > Kode tiga ribu dua ratus delapan puluh enam sudah masuk ke rak yang benar. Lencana pertama menunggu: lencana Pembaca Kode. Sebelum kamu mendapatkannya, ada kode yang lebih licik menunggu di rak berikutnya.
 
@@ -40,9 +40,9 @@
 **Visual:** mesin penulis; rak empat tingkat diisi digit saat nama bilangan disebut; nol penjaga dipasang otomatis dengan efek sorot.
 **Teks layar:** "seribu dua puluh lima" → 1.025 · "delapan ribu tujuh puluh" → 8.070 · "enam ribu lima ratus tujuh puluh" → 6.570.
 
-> Sekarang misi kebalikan: menulis kode dari namanya. Nara menyebut: seribu dua puluh lima. Cara menulisnya, mulai dari rak terbesar. Seribu berarti rak ribuan berisi satu. Dua puluh lima berarti dua di rak puluhan dan lima di rak satuan. Rak ratusan tidak disebut, jadi rak itu kosong. Pasang nol penjaga di ratusan. Hasilnya: satu titik nol dua puluh lima.
-> Contoh berikutnya: delapan ribu tujuh puluh. Delapan di rak ribuan. Tujuh puluh berarti tujuh di rak puluhan. Rak ratusan kosong dan rak satuan kosong. Pasang dua nol penjaga. Hasilnya: delapan titik nol tujuh puluh.
-> Satu contoh lagi, kali ini nol ada di satuan. Nara menyebut: enam ribu lima ratus tujuh puluh. Enam di rak ribuan. Lima di rak ratusan. Tujuh puluh berarti tujuh di rak puluhan. Rak satuan kosong, jadi pasang nol penjaga di satuan. Hasilnya: enam titik lima tujuh nol.
+> Sekarang misi kebalikan: menulis kode dari namanya. Nara menyebut: seribu dua puluh lima. Cara menulisnya, mulai dari rak terbesar. Seribu berarti rak ribuan berisi satu. Dua puluh lima berarti dua di rak puluhan dan lima di rak satuan. Rak ratusan tidak disebut, jadi rak itu kosong. Pasang nol penjaga di ratusan. Hasilnya: seribu dua puluh lima.
+> Contoh berikutnya: delapan ribu tujuh puluh. Delapan di rak ribuan. Tujuh puluh berarti tujuh di rak puluhan. Rak ratusan kosong dan rak satuan kosong. Pasang dua nol penjaga. Hasilnya: delapan ribu tujuh puluh.
+> Satu contoh lagi, kali ini nol ada di satuan. Nara menyebut: enam ribu lima ratus tujuh puluh. Enam di rak ribuan. Lima di rak ratusan. Tujuh puluh berarti tujuh di rak puluhan. Rak satuan kosong, jadi pasang nol penjaga di satuan. Hasilnya: enam ribu lima ratus tujuh puluh.
 > Sekarang kamu sudah melihat tiga posisi nol yang berbeda: nol di ratusan, dua nol di ratusan dan satuan, dan nol di satuan. Semuanya bekerja dengan aturan yang sama: menjaga posisi digit lain tetap benar.
 > Kalau nol ratusan hilang, kodenya berubah menjadi delapan ribu tujuh ratus. Kalau nol satuan hilang, nilainya berubah lagi. Karena itu, saat menulis dari nama bilangan, selalu susun empat rak dahulu, isi digit yang disebut, lalu kunci posisi kosong dengan nol.
 
