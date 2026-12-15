@@ -40,13 +40,13 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "d3b519239b2e36c151223a66a380a00e0f6ca3a8f391d2d0d9043c1c80a85184",
-      "bytes": 8046
+      "sha256": "bfa1c198b477b0332862be5ee74c578ccf70bc6839db432bdb18aeecb553bc1c",
+      "bytes": 8075
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "5558c39d2e1b4c2e0209a1628eeeadaa7e04b3f70f5d6a644bfa937cad7b1636",
-      "bytes": 4430
+      "sha256": "c0ae1effd56c96c3bb428a2b7a4fa618b398fc34051cea763328efa91bc6aac2",
+      "bytes": 4459
     },
     "storyboard": {
       "path": "storyboard.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PASS"
+      "result": "PENDING_CI_REVALIDATION_AFTER_PRONUNCIATION_FIX"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -115,7 +115,8 @@
     "Final MP4 render + post-render media QA (MEDIA-002/003)",
     "Video factory QA + full batch QA (MEDIA-006)",
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
-    "Workload validation (delivery map minutes are planning estimates)"
+    "Workload validation (delivery map minutes are planning estimates)",
+    "Re-run narration backtest and full CI after Indonesian whole-number pronunciation correction"
   ],
   "generatedAt": "2026-12-15T13:18:09.637Z"
 }
