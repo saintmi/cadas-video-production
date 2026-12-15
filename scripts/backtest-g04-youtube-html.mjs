@@ -35,6 +35,17 @@ try {
     assert.ok(card.includes("lesson-youtube"), "iframe is rendered: " + sessionId);
     assert.ok(!card.includes("lesson-video"), "published card must not retain local video slot: " + sessionId);
   }
+  const exactRecordPath = path.join(publicationDir, "M01-C1-O1.json");
+  const exactRecord = readFileSync(exactRecordPath, "utf8");
+  const mismatchedRecord = JSON.parse(exactRecord);
+  mismatchedRecord.sessionId = "M01-C1-O2";
+  writeFileSync(exactRecordPath, JSON.stringify(mismatchedRecord, null, 2) + "\n");
+  const mismatchBuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  assert.notEqual(mismatchBuild.status, 0, "HTML build must reject a publication record assigned to another session");
+  assert.match(mismatchBuild.stderr + mismatchBuild.stdout, /invalid or unverified YouTube publication record/);
+  writeFileSync(exactRecordPath, exactRecord);
+  const restoredBuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  assert.equal(restoredBuild.status, 0, restoredBuild.stderr || restoredBuild.stdout);
   process.stdout.write("G04 YouTube HTML integration fixture self-test PASS (3 synthetic records with completed-processing contract; no real publication records verified)\n");
 } finally {
   rmSync(publicationDir, { recursive: true, force: true });
