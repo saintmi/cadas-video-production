@@ -87,3 +87,51 @@ A programmatic text scan found 3 M01 online rows and 1 manual row in the student
 **FINAL PRODUCTION / RELEASE: HOLD**
 
 No status in this document authorizes final video, YouTube upload, production deployment, student release or promotion of a draft chapter to academic-approved status.
+
+## 6. Reconciliation of the two retained Gemini audit artifacts
+
+Both actual JSON reports were downloaded from GitHub Actions artifact storage and inspected, rather than relying only on their summary in the roadmap.
+
+| Audit | Run / artifact | Audited commit | Model | Disposition |
+|---|---|---|---|---|
+| First | Run `49221141766`; artifact `16721441310` | `3eeba18c29e185bd5a5f431e9bb783c607a38832` | `gemini-3.8-flash` | HOLD; AUD-001–006 |
+| Follow-up | Run `49224406963`; artifact `16722571459` | `9fc43481ac1c007a3c2ac2e6dba8ecaf62854119` | `gemini-3.8-flash` | HOLD; AUD-001–004 |
+
+### Exact-revision check
+
+GitHub file snapshots were fetched from each audited commit and compared byte-for-byte as returned text with `main` at this audit snapshot. None of the four M01 dossier files from the first audit matches current `main`. In the follow-up audit, `chapter.json` matches current `main`, but `raw-materials.md`, `thematic-concept.md`, and `references.md` do not. Thus neither report is an audit of the complete current source bundle.
+
+| File | First-audit commit blob | Follow-up commit blob | Current `main` blob |
+|---|---|---|---|
+| `chapter.json` | `6d4485883d2ca46835c51f86ea3ae70d4a46ab76` | `c69946b77ecd7179d6fb227e3f3d9c15b08662d6` | `c69946b77ecd7179d6fb227e3f3d9c15b08662d6` |
+| `raw-materials.md` | `6aa631a26f40c0283b4c14ff930709898af6b0d5` | `5a4cdf98753510920d9ff83e680709898af6b0d5` | `83c5efef99e0a0e4015aef8da775b253b741778a` |
+| `thematic-concept.md` | `29d7173f8a99b569efe1301b63d2181657c608a0` | `0fe631b6870e74a936a8e4eb023455f199be9ae9` | `62888e352448131ce1b9ebc26f7047e36643baf1` |
+| `references.md` | `6c01c88333c78939961446baa0f127c52fa37969` | `c63a45823ecf55d2fdd9cadf51ba01d65599d5ca` | `083b9c2ce96e35495716e5b63d7d0131dfd76644` |
+
+Git blob identifiers above are SHA-1 object IDs; the JSON artifacts also store SHA-256 input digests. Do not compare those two identifier types as if they were the same digest. A clean local checkout and SHA-256 recomputation is still required for a new exact-input audit manifest.
+
+### Finding-by-finding disposition
+
+| Original finding | What current `main` now shows | Reconciliation |
+|---|---|---|
+| First AUD-001 / second AUD-001 — source text was pointer-only | Current `references.md` contains short direct quotations for the 2025 Fase B CP (printed p.13) and textbook place-value example (printed p.14), and records textbook concept evidence at pp.6, 18 and 26 plus section boundaries. | **PARTIALLY RESOLVED.** The specific missing short-excerpt gap is addressed. This does not verify all CADAS-authored content, every crosswalk row, or replace qualified independent review. The current inspection did not re-open the official PDFs page-by-page. |
+| First AUD-002 — `mathFastMethod` metadata disagreed with raw/theme | Current `chapter.json` sets `required:false`, `status:NO_VALID_SHORTCUT`; raw materials and thematic concept describe the place-value method as a standard routine, not a separate shortcut. | **CLOSED at consistency level.** No shortcut is approved and no speed-effectiveness claim is made. |
+| First AUD-003 — edge-case matrix still NEEDS_TEST | Current matrix marks zero/internal-zero, shared-prefix, unequal-length, and multi-number fixtures as added or existing backtests. CI Run #1261 `49481651983` passed the `verify` job, including the G04 arithmetic fixture step. | **CLOSED for deterministic regression implementation.** Does not prove pedagogical effectiveness, completeness of every student item, or academic approval. |
+| First AUD-004 — H01–H03 vs canonical session IDs | Current raw materials and thematic concept explicitly mark H01–H03 as DEPRECATED; canonical map uses M01-C1-O1/O2/O3 plus M01-C1-MANUAL. | **CLOSED at documentation/ID authority level.** |
+| First AUD-005 / second AUD-003 — workload not tested | Current session times are estimates only; no timed Grade-4 pilot evidence is attached. | **OPEN / HOLD.** |
+| First AUD-006 / second AUD-004 — teacher-key exposure | Owner decision dated 2026-12-14 accepts public-repository teacher-key exposure as an operational risk. Structural separation from generated student HTML remains mandatory; current CI includes the student-safe boundary/privacy backtest and Chromium integrated HTML smoke. | **POLICY RESOLVED; technical output gate remains CI-enforced.** Do not relocate keys or change repository visibility under this accepted-risk decision. This is not permission to include keys in student output. |
+| Second AUD-002 — nearest-hundreds rounding is CADAS-authored | Current raw materials and thematic concept explicitly call nearest-tens/hundreds rounding a CADAS-authored contextual application, not a separate formal CP or textbook chapter competency. | **BOUNDARY DOCUMENTED; academic disposition remains required.** Midpoint 4.850 remains unscored until the school convention/rubric is approved. |
+
+### First audit input SHA-256 values
+
+The first report recorded these source input digests: metadata `4d569485a7eb4b9386c49962a2facdd339500ed69bd1a8c12875baa0d78985e3`; raw materials `6dd28ff90dcd0eebc54da32dd01d0d557a426a5daeede5fc59e76428e393b251`; thematic concept `7e5151be47bead83c9939d797ba75bd5f36676e42d6f1f73b3ac43996a305b39`; references `dc4af2e5923031f9dd74671ff96f3a20de4ea4be31c81f312c57b18ba82ab341`.
+
+### Follow-up audit input SHA-256 values
+
+The follow-up report recorded: metadata `f22ac7e7e870419dbc9be05556baf5c5d50408f6a866e9e4e6beced2ce4dda24`; raw materials `c2961efa853d8d4e385f0ba075c560af19c75da37b72541104515876604d28d7`; thematic concept `ee457bf9472343fec213c584eb403302666e6957b489f1d609435a70394ea4f1`; references `4d7538bdfa8ec663fe041ac83e79c6e91fc7e20eed5ebb0c827bfdf7944844f0`.
+
+These SHA-256 values are retained as evidence of exactly what those old audits consumed. They are not represented as current-source hashes.
+
+### Required next audit
+
+Dispatch a third live source audit only after computing SHA-256 for the exact current `chapter.json`, `raw-materials.md`, `thematic-concept.md`, and `references.md` inputs and including the canonical session map/source excerpts in the audit evidence. Require the report to include current hashes, all old findings with explicit dispositions, item-by-item coverage, and fail-closed HOLD for any missing official-source content. Keep qualified human academic approval and workload pilot separate from the AI report.
