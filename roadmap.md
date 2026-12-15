@@ -3087,7 +3087,9 @@ Until the owner completes the final row, this document is a refinement candidate
 - [ ] YT-06 — persist verified immutable publication record and automatically bind exact video ID to matching HTML manifest; Chromium student-context playback and negative mapping tests PASS.
 - [ ] YT-07 — latest full CI PASS, focused security review, update roadmap evidence, then mark PR ready for review. Merge only after all gates and owner approval. Keep public/scheduled publishing disabled absent separate explicit approval.
 
-**Immediate next work:** YT-01A route-level OAuth lifecycle tests, then YT-02 token provider and YT-03 publisher integration. Google Analytics scope removed because this publishing workflow does not use it. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
+**Completed in this continuation:** Google token revocation helper and disconnect handling; revocation success/failure unit tests; removed unused YouTube Analytics scope; added a deterministic synthetic MP4 + audio + thumbnail + metadata fixture generator and CI validation step. Latest commits: `174d972e`, `5f28a7a2`, `62604541`, `b0977a4f`, `ec6c903e`, `abef1542`, `76eda482`, `d6f16d9f`, `6b048285`.
+
+**Immediate next work:** YT-01A route-level OAuth lifecycle tests, YT-02 token provider, YT-03 publisher integration, then resumable upload/recovery. The synthetic MP4 generator is committed but its new CI run has not yet been confirmed. The legacy CLI still consumes raw `YOUTUBE_REFRESH_TOKEN`; do not use it for production or the real channel test. Live private upload is blocked until the secure publisher path is wired to the encrypted store and owner OAuth configuration is available. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
 
 ### YouTube integration implementation update — 2026-12-15
 
