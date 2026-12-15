@@ -3460,3 +3460,25 @@ The M01 HTML file is 38,669 bytes, SHA-256 `5b35fb542f1e31181ed0b3b46a0c61a720b5
 **Evidence report:** [M01-CI-ARTIFACT-INSPECTION-2026-12-15.md](production/chapters/mathematics/sd/g04-m01/outputs/production/M01-CI-ARTIFACT-INSPECTION-2026-12-15.md).
 
 **Remaining developer work, M01 only:** finish the deck with 10.000 and 4.860 scenes; generate real Charon WAVs; measure and derive captions; render/QA three MP4s; bind media to HTML and rerun browser/media/CI checks; package exact hashes. Hand off for teacher academic review only after all developer work is complete.
+
+
+## 0.0.28 — New 12-page M01 deck content audit and CI #1339 PASS, 2026-12-15
+
+### Canva deck created and inspected
+- New editable production deck: [Operasi Arsip Rahasia — 12 pages](https://www.canva.com/d/u-cgntpJk5DNCsR), design ID `DAHdyjj_Kcs`, 1920×1080. Previous 8-page design `DAHdfNU7f6M` is now reference-only; do not mistake it for the production master.
+- Extracted full design text and verified 12 page records. Required scenes are present: four place-value shelves; 3.286 decomposition; 7.003 zero placeholders; 10.000 as a five-digit upper boundary (not a four-digit chart); digit 5 value changing by place; 2.150; 4.052; 4.582 > 4.528 by tens; left-to-right ordering; contextual 4.860 estimate toward 4.900 (40 away versus 60 from 4.800); learner handoff.
+- Content/text coverage: PASS. No guided task answers (5.070, 4.206, 6.407 vs 6.470) appear in the extracted deck text.
+- Not yet proven: visual QA for each page, export, export hash, narration-to-slide timing/page mapping, or final render. Presenter notes are empty; approved separate script remains the narration authority. Deck creation is not equivalent to final MP4.
+
+### CI #1339
+- Commit `f065775b7e6b2a7de316c548696ca903a0de8d7f`, run #1339 / `49518524029`: **SUCCESS, 5/5 jobs** (verify, API, database, renderer, player/browser). All job conclusions are success.
+- CI confirms repository checks, student HTML build, browser tests and synthetic renderer smoke only. It does not validate new Canva visual layout, Charon WAV, subtitles, real O1/O2/O3 MP4s, or media-integrated HTML.
+
+### Updated next actions — M01 only
+1. Obtain/perform page-level visual QA and export the new Canva deck; record export hash and exact page-to-video segment map.
+2. Generate actual Charon WAVs via the authenticated CADAS Voice Studio route; record measured durations and hashes. Do not use Canva-generated speech as a substitute for Charon.
+3. Derive SRT/VTT from actual audio timing; render three real MP4s and perform decode/sync/frame/caption QA.
+4. Bind real media into the generated M01 HTML; run media/browser regression and retain final package checksums.
+5. Only after all developer deliverables are complete, hand off to Les CADAS teachers for academic review. This deferral is fixed and is not an active blocker.
+
+**Evidence distinction:** deck text audit PASS; CI #1339 PASS; M01 production remains IN PROGRESS; media/release remains HOLD.
