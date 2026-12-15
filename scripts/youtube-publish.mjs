@@ -85,7 +85,7 @@ async function withYouTubeOwnerContext(run) {
       encryptionKey,
       expectedChannelId
     });
-    return await run({ client, ownerUserId: actor.rows[0].id, accessToken: authorizedSession.accessToken, channel: authorizedSession.channel });
+    return await run({ client, ownerUserId: actor.rows[0].id, authorizedSession, channel: authorizedSession.channel });
   } finally {
     client.release();
     await pool.end();
@@ -117,7 +117,7 @@ function publicationRecord(row) {
   };
 }
 
-await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel: authorizedChannel }) => {
+await withYouTubeOwnerContext(async ({ client, ownerUserId, authorizedSession, channel: authorizedChannel }) => {
   let accessToken = authorizedSession.accessToken;
   const authorizedFetch = async (url, init = {}) => {
     const buildInit = (token) => ({ ...init, headers: { ...(init.headers ?? {}), authorization: "Bearer " + token } });
