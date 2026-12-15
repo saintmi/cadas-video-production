@@ -1,3 +1,19 @@
+## 0.0.13 — Gemini M01 audit input coverage expanded, 2026-12-15
+
+A review of `scripts/g04-gemini-source-audit.mjs` found that the live Gemini runner supplied only `chapter.json`, `raw-materials.md`, `thematic-concept.md` and `references.md`. It omitted the chapter README, canonical student-safe delivery map and shared G04 session architecture, even though these files govern item IDs, session alignment and student/teacher delivery boundaries. This meant the automated audit input was narrower than the external audit prompt's stated evidence scope.
+
+**Correction:**
+- The Gemini runner now supplies and hashes seven inputs: chapter metadata, chapter README, raw materials (including teacher-side answer/evidence records), thematic concept, references, canonical student-safe delivery map and canonical G04 session architecture.
+- `prompts/ai/g04-source-audit-v1.md` now requires explicit checks for independent/transfer item-ID to teacher-evidence mapping and student/teacher key separation.
+- The runner records SHA-256 for each supplied file in its output manifest. The exact source revision must still be a clean checkout and the resulting artifact must be retained.
+- The external audit prompt's single-repository scope correction is recorded in Section 0.0.10.
+
+**Execution status:** no live Gemini call is claimed. The runner requires `GEMINI_API_KEY` as a server-side secret and the repository exposes no dispatch action through the current connected GitHub interface. Do not claim a Gemini report exists until a real workflow artifact is retrieved. The independent external audit can be run with the updated prompt and exact source files, but its report must record the audited commit and input digests.
+
+**Current academic disposition remains HOLD:** the audit-input coverage is improved; this does not itself pass any academic gate, workload pilot, human review or production/release gate.
+
+---
+
 ## 0.0.12 — CI-discovered raw/theme session mismatch fixed, 2026-12-15
 
 The first item-traceability patch updated the thematic concept's canonical M01 O1/O2/O3 rows but left the equivalent raw-materials rows on their historical D01/D02/T01/T02 references. CI preflight runs #1273 and #1274 failed the existing strict invariant with `G04-M01: raw/theme session maps differ.` This was investigated from the actual job log, not dismissed.
