@@ -1,3 +1,18 @@
+## 0.0.18 — O3 task-specific hint/feedback correction, 2026-12-15
+
+The M01 O3 row also combined two different task types under one hint ladder: ordering three numbers (IP01) and rounding 3.480 to the nearest hundred (TR01). The original H1/H2 addressed ordering; H3 addressed estimation; feedback mainly explained the rounding answer. This did not provide a coherent staged scaffold for each task.
+
+**Correction:**
+- O3 IP01 now has a separate H1/H2/H3 progression for ordering 2.604, 2.640 and 2.046, plus its own explanatory feedback.
+- O3 TR01 now has a separate H1/H2/H3 progression for identifying neighboring hundreds, computing distances and comparing them, plus its own explanatory feedback.
+- The delivery-map backtest now requires separate IP01/TR01 hint and feedback ladders for both M01 O2 and O3. O1 retains a shared ladder because both prompts assess the same reading/zero-placeholder skill.
+
+This is a source-level scaffold correction, not a learner-validated pedagogy result. The exact latest commit must complete all five CI jobs. Workload remains estimated; external audit and academic approval remain open.
+
+Evidence: M01 source traceability ledger Section 14.
+
+---
+
 ## 0.0.17 — O2 feedback-label case mismatch fixed, 2026-12-15
 
 The corrected colon-delimited O2 hint labels exposed a second case-sensitive validator contract: generic delivery-map validation requires the literal `Feedback:` label. CI run #1290 / 49486034612 reported `M01-C1-O2: hint ladder incomplete`; direct parsing showed H1/H2/H3 passed but the feedback label did not.
