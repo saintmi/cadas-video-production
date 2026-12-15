@@ -3051,3 +3051,13 @@ Until the owner completes the final row, this document is a refinement candidate
 ### 0.0.3.1 — Additional P1 academic scope finding
 
 The direct source comparison found a boundary inconsistency that blocks academic closure: raw-materials.md says “bilangan cacah sampai 10.000”, while the current O1 narration and thematic model teach four place-value positions (ribuan, ratusan, puluhan, satuan) and describe the range as “kode empat digit sampai sepuluh ribu”. The value 10.000 requires a fifth position (puluh ribuan). Do not silently fix this in production output. The academic owner/reviewer must decide whether M01 includes 10.000 (then add the fifth place value consistently to raw materials, thematic concept, narration, slides, HTML, and validators) or the intended upper bound is 9.999 (then revise the canonical scope and all dependent sources). Until that decision is recorded, M01 remains academically HOLD and M02–M09 remain sequenced behind M01 closure. The QA report records this as P1.
+
+
+### 0.0.3.2 — Narration validator integrated into CI; missing O1 slide plan recovered
+
+- Added `node scripts/backtest-g04-m01-narration.mjs` as a required step in `.github/workflows/ci.yml`, before the broader G04 backtests.
+- CI #1466 (run `49597964915`) proved the value of the new gate: it failed closed because the O1 `slide-plan-canva.md` referenced by the validator was absent from the branch. This is a real repository omission, not an academic failure.
+- Restored the O1 Canva-ready slide plan from the supplied Batch 1 production package to `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/slide-plan-canva.md`.
+- Recorded the CI finding and recovery in the G04-M01 Batch 1 QA report. A new CI run for the post-recovery head is still required; do not reuse the earlier #1464 PASS as evidence for the corrected workflow.
+- The current academic blocker remains: canonical title/scope says “sampai 10.000”, while the instructional model only defines four place-value positions. Resolve explicitly in source materials, thematic concept, O1 narration/slides/HTML, and validators before academic approval. Do not quietly narrow to 9.999 or claim 10.000 is taught.
+- Production blockers remain: actual Charon audio, measured audio and subtitle timing, final MP4/post-render QA, verified Canva deck or approved deterministic slide render, workload validation, independent academic review, external audit, and renewed owner approval tied to current hashes.
