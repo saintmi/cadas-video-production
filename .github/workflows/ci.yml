@@ -114,8 +114,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Vercel runtime configuration
+        run: node scripts/validate-vercel-config.mjs
       - name: Build standalone control-plane API image
         run: docker build -f Dockerfile.api -t cadas-video-api .
+      - name: Exercise API health boundary in degraded mode
+        run: |
+          docker run -d --name cadas-api-degraded -p 18787:8787 -e API_PORT=8787 cadas-video-api
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:18787/api/health/live >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          curl -fsS http://localhost:18787/api/health/live | grep -o '"status":"live"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18787/api/health/ready)" = "503"
+          curl -fsS http://localhost:18787/api/health/ready | grep -o '"missing_configuration"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18787/api/projects)" = "503"
+          docker rm -f cadas-api-degraded
+      - name: Exercise configured API authentication boundary with unreachable database
+        env:
+          API_CONTEXT_SECRET: abababababababababababababababababababababababababababababababab
+        run: |
+          docker run -d --name cadas-api-configured -p 18788:8787 -e API_PORT=8787 -e DATABASE_URL=postgres://invalid:invalid@localhost:9/none -e OIDC_ISSUER=https://issuer.example -e OIDC_AUDIENCE=cadas-test -e OIDC_JWKS_URL=https://issuer.example/.well-known/jwks.json -e API_CONTEXT_SECRET="$API_CONTEXT_SECRET" cadas-video-api
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:18788/api/health/live >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          curl -fsS http://localhost:18788/api/health/live | grep -o '"status":"live"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18788/api/health/ready)" = "503"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18788/api/projects)" = "401"
+          docker rm -f cadas-api-configured
 
   renderer-container-smoke:
     runs-on: ubuntu-latest
