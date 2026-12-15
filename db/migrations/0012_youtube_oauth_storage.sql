@@ -21,13 +21,14 @@ CREATE TABLE IF NOT EXISTS cadas_video.youtube_connections (
   owner_user_id uuid NOT NULL REFERENCES cadas_video.users(id) ON DELETE CASCADE,
   channel_id text NOT NULL,
   channel_title text,
-  refresh_token_envelope text NOT NULL,
+  refresh_token_envelope text,
   token_key_version smallint NOT NULL DEFAULT 1 CHECK (token_key_version > 0),
   connected_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
   disconnected_at timestamptz,
   UNIQUE(owner_user_id),
-  CHECK (length(channel_id) BETWEEN 10 AND 64)
+  CHECK (length(channel_id) BETWEEN 10 AND 64),
+  CHECK ((disconnected_at IS NULL AND refresh_token_envelope IS NOT NULL) OR disconnected_at IS NOT NULL)
 );
 
 ALTER TABLE cadas_video.youtube_oauth_states ENABLE ROW LEVEL SECURITY;
