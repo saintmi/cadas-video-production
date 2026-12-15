@@ -135,3 +135,11 @@ Official source: [Matematika untuk SD/MI Kelas IV](https://repositori.kemendikda
 > “Angka 0 menempati nilai tempat ‘satuan’”
 
 This directly supports the M01 example that digit 5 in 2.150 has place value tens and the zero occupies the ones place. The page was visually inspected in the official PDF on 2026-12-14. These excerpts close the prior pointer-only evidence gap for this specific claim; they do not replace item-level review of all CADAS-authored questions, keys, hints or feedback.
+
+
+### Upper-bound evidence — 10.000 (checked 2026-12-15)
+
+The official student book's final exercise in Chapter 1 section D (printed p. 28) asks learners to decompose Rp7.300 and Rp10.000 using available currency denominations. This is direct evidence that 10.000 is included as a number in the chapter's decomposition context. It does **not** by itself establish a formal fifth place-value column in the book's four-column place-value table. CADAS should explicitly teach and assess the boundary value as **sepuluh ribu** and may express it as **10 ribuan**, without inventing a separate ten-thousands-column requirement unless the curriculum reviewer confirms that scope.
+
+Official PDF: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf (printed p. 28; exercise asks to decompose Rp10.000).
+
