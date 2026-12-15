@@ -62,7 +62,6 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 - **Dekomposisi 7.304:** 7.000 + 300 + 4; nol puluhan tetap menjaga posisi.
 - **Pembulatan 7.940 ke ratusan terdekat:** 7.900, karena digit puluhan 4 kurang dari 5.
 - **Membaca 7.040:** tujuh ribu empat puluh; nol ratusan dan satuan tetap dipertahankan.
-- **Batas atas 10.000:** dibaca *sepuluh ribu* dan dapat diuraikan sebagai 10 ribuan; jangan menyebutnya bilangan empat angka.
 - **Membandingkan 6.307 dan 6.370:** ribuan dan ratusan sama; puluhan 0 < 7, jadi 6.307 < 6.370.
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
