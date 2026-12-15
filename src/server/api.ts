@@ -449,7 +449,7 @@ export function createApiServer(deps: ApiDependencies): Server {
         return { status: 404, body: { error: { code: "NOT_FOUND", message: "Route not found." } } };
       });
       if (result === null) { send(response, 403, { error: { code: "USER_NOT_PROVISIONED", message: "Authenticated identity is not provisioned for this application." } }); return; }
-      let responseBody = result.body;
+      let responseBody: Record<string, unknown> = result.body;
       if ("revokeToken" in result && typeof result.revokeToken === "string") {
         let googleRevocation: "revoked" | "failed" = "failed";
         try {
