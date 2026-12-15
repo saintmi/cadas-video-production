@@ -15,16 +15,16 @@
 **Teks layar:** "Kode yang Salah Rak" · "Misi Codebreaker: baca kode, jaga nol".
 
 > Perhatikan menara arsip di Kota Numeria. Ribuan paket kode menunggu untuk masuk ke rak yang benar. Hari ini, satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?
-> Selamat datang, Codebreaker junior. Aku Nara, penjaga arsip kota Numeria. Misi kita hari ini ada tiga. Pertama, membaca dan menulis kode empat digit sampai sepuluh ribu. Kedua, menemukan posisi setiap digit pada rak nilai tempat. Ketiga, menjaga nol tetap berada di posisinya.
+> Selamat datang, Codebreaker junior. Aku Nara, penjaga arsip kota Numeria. Misi kita hari ini ada tiga. Pertama, membaca dan menulis bilangan cacah sampai sepuluh ribu. Kedua, menemukan posisi setiap digit pada rak nilai tempat. Ketiga, menjaga nol tetap berada di posisinya. Bilangan sampai sembilan ribu sembilan ratus sembilan puluh sembilan memakai empat posisi. Tepat sepuluh ribu memakai satu posisi tambahan, yaitu puluh ribuan.
 > Nol bukan hiasan; dia penjaga posisi. Sebelum mulai, pastikan kamu sudah lancar membaca bilangan sampai seribu. Kalau sudah siap, tekan jeda dan tarik napas. Kita mulai misi pertama: Kode yang Salah Rak.
 
-## Segmen 2 — Empat rak posisi dan membaca 3.286 (Slide 3–5 · target 0:50–2:00)
-**Visual:** gudang arsip; rak empat tingkat berlabel kata Ribuan, Ratusan, Puluhan, Satuan; kode 3.286 berpindah ke rak; digit disorot satu per satu.
+## Segmen 2 — Rak nilai tempat dan membaca 3.286 (Slide 3–5 · target 0:50–2:00)
+**Visual:** gudang arsip; empat rak berlabel Ribuan, Ratusan, Puluhan, Satuan untuk kode sampai 9.999; satu rak tambahan Puluh Ribuan muncul saat contoh batas 10.000; kode 3.286 berpindah ke empat rak; digit disorot satu per satu.
 **Teks layar:** 3.286 = "tiga ribu dua ratus delapan puluh enam".
 
-> Inilah gudang arsip Numeria. Setiap rak punya empat tingkat, dan setiap tingkat punya nama. Tingkat pertama dari kiri adalah ribuan. Tingkat kedua ratusan. Tingkat ketiga puluhan. Tingkat keempat satuan.
+> Inilah gudang arsip Numeria. Untuk kode sampai sembilan ribu sembilan ratus sembilan puluh sembilan, kita memakai empat posisi. Dari kiri: ribuan, ratusan, puluhan, lalu satuan. Tetapi ada satu kode batas yang perlu rak tambahan. Sepuluh ribu memiliki satu posisi puluh ribuan, diikuti empat nol. Jadi, sepuluh ribu dibaca sepuluh ribu, bukan dipaksakan menjadi kode empat digit. Sekarang kita kembali ke empat posisi untuk membaca tiga ribu dua ratus delapan puluh enam.
 > Satu paket kode muncul: tiga, dua, delapan, enam. Susun digit itu menjadi bilangan tiga ribu dua ratus delapan puluh enam. Sekarang baca dari tingkat terbesar. Digit tiga berdiri di rak ribuan, jadi dia bernilai tiga ribu. Digit dua di rak ratusan, nilainya dua ratus. Digit delapan di rak puluhan, delapan puluh. Digit enam di rak satuan, enam.
-> Gabungkan dari kiri ke kanan: tiga ribu dua ratus delapan puluh enam. Perhatikan, kita membaca sesuai nilai tempat, bukan menyebut digit satu per satu. Dengan cara ini, satu kode empat digit langsung memberi tahu kita banyaknya ribuan, ratusan, puluhan, dan satuan.
+> Gabungkan dari kiri ke kanan: tiga ribu dua ratus delapan puluh enam. Perhatikan, kita membaca sesuai nilai tempat, bukan menyebut digit satu per satu. Dengan cara ini, kode sampai 9.999 menunjukkan banyaknya ribuan, ratusan, puluhan, dan satuan. Untuk 10.000, posisi puluh ribuan menunjukkan satu kelompok sepuluh ribu.
 > Kode tiga ribu dua ratus delapan puluh enam sudah masuk ke rak yang benar. Lencana pertama menunggu: lencana Pembaca Kode. Sebelum kamu mendapatkannya, ada kode yang lebih licik menunggu di rak berikutnya.
 
 ## Segmen 3 — Membaca 7.003 dan nol penjaga posisi (Slide 6–7 · target 2:00–3:20)
@@ -62,6 +62,7 @@
 > Sekarang buka sesi latihan di halaman belajar CADAS. Di sana kamu akan menulis cara membaca kode baru yang menyimpan nol, menjelaskan posisi nolnya, lalu menerima petunjuk bertahap kalau tersesat. Ketemu lagi di misi kedua: nilai di balik digit.
 
 ## Catatan QA naskah
+- Batas 10.000 diajarkan eksplisit sebagai satu puluh ribuan dan empat nol; istilah “kode empat digit sampai sepuluh ribu” dilarang karena tidak akurat.
 - Angka kanonis yang dipakai: 3.286, 7.003, 703, 7.300, 1.025, 8.070, 6.570, 9.005 (semua dari raw materials Bagian 2A dan contoh kerja tambahan).
 - Angka tugas siswa yang dilarang muncul: 6.080 (latihan mandiri), 8.006 (transfer), beserta cara baca kuncinya.
 - Jeda prediksi memakai 9.005 — berbeda dari contoh kerja dan tugas HTML sesuai kontrak delivery map.
