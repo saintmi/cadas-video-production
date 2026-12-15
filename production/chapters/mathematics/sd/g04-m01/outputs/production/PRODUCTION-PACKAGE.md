@@ -28,7 +28,7 @@ The historical package draft dated 2026-12-12 has been superseded. Do not reuse 
 | Student-safe delivery map | `../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` | Present; exact prompt/ID checks in CI |
 | Video scripts/storyboards | [M01-VIDEO-SCRIPT-STORYBOARD.md](M01-VIDEO-SCRIPT-STORYBOARD.md) | Created; narration WAV not yet generated |
 | Teacher clinic resource | [M01-TEACHER-CLINIC-RESOURCE.md](M01-TEACHER-CLINIC-RESOURCE.md) | Created; reserved for post-production teacher handoff |
-| Canva visual deck | [Operasi Arsip Rahasia — Canva](https://www.canva.com/d/GCyOcj-h9x-uRGe) (design ID `DAHdfNU7f6M`) | 8-slide initial deck exists and its extracted text has been inspected. Covers four place values, 3.286/7.003, 2.150, 4.582 vs 4.528, and 4.052 decomposition. Missing dedicated 10.000 boundary and estimation (4.860) scenes; visual thumbnail inspection/export hash not verified. Not final-approved for render. |
+| Canva visual deck | [Operasi Arsip Rahasia — 12 pages](https://www.canva.com/d/u-cgntpJk5DNCsR) (design ID `DAHdyjj_Kcs`) | New 12-page 1920×1080 deck; extracted text coverage PASS for required M01 examples and handoffs. Page-by-page visual QA, export, checksum and O1/O2/O3 timecode map remain NOT VERIFIED. Old 8-page deck `DAHdfNU7f6M` is reference only. |
 | Narration audio | 3 WAV assets, one per video ID | Not yet available |
 | Captions/transcript | SRT/VTT per video | Not yet available; must be timed against actual WAV |
 | Rendered video | `V-G04-M01-C1-O1.mp4`, `V-G04-M01-C1-O2.mp4`, `V-G04-M01-C1-O3.mp4` | Not yet available |
@@ -89,7 +89,7 @@ The owner has explicitly directed that Les CADAS teachers review the **finished 
 ## 8. Current known limitations
 
 - No final WAV, SRT/VTT or MP4 assets have been verified in the repository at the time this package was updated.
-- Canva deck `Operasi Arsip Rahasia` has been found and text-inspected (8 pages). It is a partial visual base, not the complete video storyboard: explicit 10.000 boundary and 4.860 estimation scenes are missing. The temporary edit draft to add a boundary slide was discarded because the visual before/after could not be validated; the saved deck was not changed. No final export hash is recorded.
+- The old 8-page Canva deck `DAHdfNU7f6M` is reference only. The new 12-page deck `DAHdyjj_Kcs` includes the required 10.000 boundary and 4.860 estimation scenes; extracted text coverage passed. Per-page visual inspection, export hash and timing map are still open.
 - The integrated HTML builder and CI tests are available, but a final generated HTML package embedding the three real MP4 assets has not yet been verified.
 - Historical external Gemini audit artifacts do not audit the exact current source bundle. The attempted new AI Gateway request was rejected with HTTP 403 because billing was not configured; no new external audit report exists.
 - Teacher review is intentionally deferred until after the complete developer package exists.
@@ -113,3 +113,13 @@ Full evidence, artifact IDs, checksums, and remaining actions: [M01-CI-ARTIFACT-
 - Text/content coverage: PASS at extraction level. Visual QA per page, slide export, file hash, narration timing, and mapping from page IDs to O1/O2/O3 timecodes: NOT YET VERIFIED. Speaker notes are empty; narration remains governed by the separate approved storyboard.
 - CI #1339 / run `49518524029` completed SUCCESS 5/5 on commit `f065775b7e6b2a7de316c548696ca903a0de8d7f`. This confirms source/build/test pipeline only; it does not validate the Canva deck, real audio, MP4s, or final media-integrated HTML.
 - Voice Studio authenticated POST limitation remains open. Do not substitute Canva-generated narration for the selected Charon voice.
+
+
+## Responsive HTML visual QA — CI #1341 (2026-12-15)
+
+- CI #1341 / run `49533023069` completed SUCCESS 5/5 on commit `9153874ae532acea019e4f28ac7197aad339cd5d`.
+- Downloaded and inspected the retained Chromium visual QA artifact `16875726708`: desktop screenshot 1280×5013 and mobile screenshot 390×7537. Responsive layout and vertical mobile stacking PASS for this draft preview.
+- The Numeria interactive scene's 5.308 vs 5.380 comparison matches `raw-materials.md` (5.308 < 5.380). The preview also correctly explains the placeholder zeros in 7.003.
+- O1/O2/O3 cards honestly show that MP4 files are unavailable and provide the interactive fallback. The draft banner remains visible; media completion is not falsely claimed.
+- Detailed screenshots, SHA-256 values, findings and limitations: [M01-HTML-VISUAL-QA-2026-12-15.md](M01-HTML-VISUAL-QA-2026-12-15.md).
+- This is **responsive HTML preview QA only**. It does not close Canva visual QA/export, accessibility/persistence checks, Charon WAV, captions, real MP4 render, final media integration or student release gates.
