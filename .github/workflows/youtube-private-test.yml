@@ -1,0 +1,81 @@
+name: YouTube Private MP4 Integration Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve_private_test:
+        description: "Approve one synthetic MP4 upload to the configured YouTube channel as PRIVATE."
+        required: true
+        type: boolean
+        default: false
+      made_for_kids:
+        description: "YouTube audience declaration for this test upload; choose deliberately."
+        required: true
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+concurrency:
+  group: youtube-private-test-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  private-upload:
+    if: ${{ inputs.approve_private_test == true }}
+    runs-on: ubuntu-latest
+    environment: youtube-private-test
+    timeout-minutes: 45
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_SSL: require
+      API_CONTEXT_SECRET: ${{ secrets.API_CONTEXT_SECRET }}
+      OIDC_ISSUER: ${{ vars.OIDC_ISSUER }}
+      GOOGLE_YOUTUBE_OPERATOR_SUBJECT: ${{ vars.GOOGLE_YOUTUBE_OPERATOR_SUBJECT }}
+      GOOGLE_YOUTUBE_CLIENT_ID: ${{ vars.GOOGLE_YOUTUBE_CLIENT_ID }}
+      GOOGLE_YOUTUBE_CLIENT_SECRET: ${{ secrets.GOOGLE_YOUTUBE_CLIENT_SECRET }}
+      GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY: ${{ secrets.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY }}
+      GOOGLE_YOUTUBE_CHANNEL_ID: ${{ vars.GOOGLE_YOUTUBE_CHANNEL_ID }}
+      YOUTUBE_PRIVACY_STATUS: private
+      YOUTUBE_MADE_FOR_KIDS: ${{ inputs.made_for_kids }}
+      YOUTUBE_PROCESSING_TIMEOUT_SECONDS: "900"
+      YOUTUBE_PROCESSING_POLL_SECONDS: "15"
+      CADAS_CHAPTER_CODE: G04-M01
+      CADAS_SESSION_ID: M01-C1-O1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Generate deterministic synthetic MP4, thumbnail and metadata
+        run: npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture
+      - name: Upload one private test MP4 and persist verified publication
+        run: |
+          mkdir -p production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications
+          npm run youtube:publish --             /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4             /tmp/cadas-youtube-test-fixture/youtube-metadata.json             production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json
+      - name: Build G04 HTML with the persisted YouTube publication
+        run: npm run html:g04:build
+      - name: Verify exact session iframe binding in Chromium
+        run: |
+          node scripts/youtube-html-binding-browser-smoke.mjs             production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json             production/chapters/mathematics/sd/g04-m01/outputs/student-html/index.html
+      - name: Retain private test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-youtube-private-mp4-test
+          path: |
+            /tmp/cadas-youtube-test-fixture/*
+            production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json
+            production/chapters/mathematics/sd/g04-m01/outputs/student-html/index.html
+          if-no-files-found: warn
+          retention-days: 7
