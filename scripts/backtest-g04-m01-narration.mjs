@@ -37,7 +37,7 @@ const invalidWholeNumberReadings = [
   "empat titik lima delapan dua", "empat titik lima dua delapan",
   "tujuh titik empat nol enam", "tujuh titik empat nol sembilan",
   "empat titik sembilan nol lima", "tiga titik lima sembilan nol",
-  "empat titik lima nol sembilan", "empat titik sembilan ratus",
+  "empat titik lima nol sembilan", "tiga titik sembilan lima nol", "empat titik sembilan ratus",
   "empat titik delapan enam nol", "lima titik tiga nol delapan",
   "lima titik tiga delapan nol", "lima titik delapan enam nol"
 ];
