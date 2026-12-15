@@ -17,7 +17,7 @@ try {
   mkdirSync(publicationDir, { recursive: true });
   for (const [sessionId, videoId] of fixtures) {
     writeFileSync(path.join(publicationDir, sessionId + ".json"), JSON.stringify({
-      status: "published_verified", sessionId, videoId, title: "CADAS synthetic YouTube test", channelId: "UC2og7gtOGHFXm7rpSGpljLQ", privacyStatus: "private", thumbnailStatus: "uploaded", verifiedAt: "2026-12-15T00:00:00.000Z", processingStatus: "succeeded", uploadStatus: "processed", durationSeconds: 330, sourceVideoSha256: "a".repeat(64),
+      status: "published_verified", sessionId, videoId, title: "CADAS synthetic YouTube test", channelId: "UC2og7gtOGHFXm7rpSGpljLQ", privacyStatus: "private", thumbnailStatus: "uploaded", thumbnailUrls: ["https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg"], verifiedAt: "2026-12-15T00:00:00.000Z", processingStatus: "succeeded", uploadStatus: "processed", durationSeconds: 330, sourceVideoSha256: "a".repeat(64),
       watchUrl: "https://www.youtube.com/watch?v=" + videoId,
       embedUrl: "https://www.youtube-nocookie.com/embed/" + videoId
     }, null, 2) + "\n");
