@@ -2,8 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const YOUTUBE_SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload",
-  "https://www.googleapis.com/auth/youtube.readonly",
-  "https://www.googleapis.com/auth/yt-analytics.readonly"
+  "https://www.googleapis.com/auth/youtube.readonly"
 ] as const;
 
 export type GoogleOAuthConfig = { clientId: string; clientSecret: string; redirectUri: string };
@@ -43,6 +42,17 @@ async function readGoogleJson<T>(response: Response): Promise<T> {
 export async function exchangeGoogleAuthorizationCode(config: GoogleOAuthConfig, code: string, fetcher: typeof fetch = fetch): Promise<GoogleTokenResponse> {
   const response = await fetcher("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ code, client_id: config.clientId, client_secret: config.clientSecret, redirect_uri: config.redirectUri, grant_type: "authorization_code" }) });
   return readGoogleJson<GoogleTokenResponse>(response);
+}
+
+/** Revokes a Google OAuth token. The caller must still erase local credentials if revocation fails. */
+export async function revokeGoogleToken(token: string, fetcher: typeof fetch = fetch): Promise<void> {
+  if (!token) throw new Error("A Google OAuth token is required for revocation.");
+  const response = await fetcher("https://oauth2.googleapis.com/revoke", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ token })
+  });
+  if (!response.ok) throw new Error("Google token revocation failed (" + response.status + ").");
 }
 
 export async function refreshGoogleAccessToken(config: Pick<GoogleOAuthConfig, "clientId" | "clientSecret">, refreshToken: string, fetcher: typeof fetch = fetch): Promise<GoogleTokenResponse> {
