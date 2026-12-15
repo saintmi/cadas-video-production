@@ -49,3 +49,47 @@ src/youtube/google-api.ts menyediakan signed OAuth state, authorization URL deng
 
 - YouTube publishing package: YOUTUBE-PUBLISHING.md
 - Control-plane contract: CONTROL-PLANE-CONTRACT.md
+
+## Verified repository and channel audit — 2026-12-15
+
+The connected publishing identity was inspected independently from the repository:
+- Channel title: MathMastery RPG
+- Current handle: @cadascaracerdas
+- Channel ID: UC2og7gtOGHFXm7rpSGpljLQ
+- Public channel URL: https://www.youtube.com/@cadascaracerdas
+- vidIQ reports an active owner-authorized connection with publishing permission.
+
+**Important:** this proves the vidIQ connection only. It does not prove that CADAS's Google OAuth client, API callback, encrypted token store, or publisher is connected.
+
+The current repository implementation boundary is:
+- `src/youtube/google-api.ts`: signed/expiring OAuth state, authorization URL, code exchange, refresh, channel lookup, resumable-session initiation.
+- `scripts/youtube-publish.mjs`: CLI refresh-token flow, channel check, MP4 upload, processing verification, thumbnail and optional playlist handling, publication record.
+- `src/server/api.ts`: no YouTube OAuth start/callback or token-management routes yet.
+- No persistent encrypted refresh-token store is wired into the API.
+- The OAuth state helper is signed and time-limited but has no persisted one-time nonce/replay prevention.
+- Configuration is inconsistent: `.env.example` documents `GOOGLE_YOUTUBE_*`; the CLI still consumes legacy `YOUTUBE_*` variables, including a raw refresh-token environment variable. Do not configure a permanent raw refresh token in Vercel to work around this mismatch.
+- The Vercel project audit did not find project-scoped YouTube OAuth variables. Do not assume the Google API integration is configured.
+
+## Mandatory implementation sequence
+
+1. Add an operator-authenticated OAuth-start route and a public callback whose state is cryptographically bound to the initiating operator and consumed exactly once.
+2. Persist OAuth state/nonce with expiry and atomic single-use semantics; reject replay, expired state, mismatched actor and unexpected channel ID.
+3. Add an encrypted credential store using AES-256-GCM, with encryption key supplied only by server-side secret configuration and separated from database storage. Use the existing runtime DB role/RLS model; never use a privileged pool bypass.
+4. Add safe connection status and disconnect/revocation routes. Status may return channel identity and connection state only, never tokens.
+5. Reconcile publisher configuration around the canonical `GOOGLE_YOUTUBE_*` contract and load refresh tokens from the encrypted store; preserve CLI support only if it cannot bypass the secure control plane in production.
+6. Harden resumable upload/retry/recovery and duplicate prevention; verify processing, channel ownership, metadata, thumbnail and publication record.
+7. Bind only a verified publication record to the matching HTML lesson; test the actual student browser playback path.
+8. Run the full CI suite and deployment checks. A passing repository CI does not by itself prove a real upload.
+
+## Owner setup required before live OAuth
+
+The owner must configure Google Cloud project `cadas-matematika`:
+- Enable YouTube Data API v3 and YouTube Analytics API.
+- Configure the OAuth consent screen for the internal operator application.
+- Create an OAuth 2.0 Client ID of type Web application.
+- Register the exact callback URI supplied after the API host is confirmed: `https://<api-host>/api/youtube/oauth/callback`.
+- Add server-side Vercel environment variables: `GOOGLE_YOUTUBE_CLIENT_ID`, `GOOGLE_YOUTUBE_CLIENT_SECRET`, `GOOGLE_YOUTUBE_REDIRECT_URI`, `GOOGLE_YOUTUBE_OAUTH_STATE_SECRET`, `GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY`, and `GOOGLE_YOUTUBE_CHANNEL_ID=UC2og7gtOGHFXm7rpSGpljLQ`.
+- Never send client secret, state secret, encryption key, or refresh token in chat or commit them to Git. Use Vercel's environment-variable interface.
+- Authorize the Google account that owns the channel during the operator OAuth flow. The refresh token must be obtained and stored by the callback, not manually pasted into configuration.
+
+Do not upload or publish publicly during setup. The first live verification is a private test upload, with an owner-approved non-student fixture. Public/scheduled release remains a separate explicit approval.
