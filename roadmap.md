@@ -204,6 +204,7 @@ Still requiring document reconciliation:
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
 | RUN-005 Production deployment | PARTIAL — Vercel compute DEPLOYMENT_VERIFIED | Commit `34942dd`; deployment `dpl_DLYaZ9Ee4bKT7u8PfjpbWZqg7U7q` READY; live frontend/API endpoints re-verified; worker daemon remains at 0; production env inventory empty; CI #1238 PASS but API smoke job only built the image | Add executable API container health/auth smoke plus Vercel config guard; owner must separately authorize/provision persistent DB, OIDC, private storage and worker activation; add durable observability |
+| GH-01 GitHub main protection | BLOCKED — integration lacks Administration permission | Repository metadata shows owner admin; connected GitHub API returns 403 for branch-protection endpoint; rulesets currently empty. | Grant GitHub App/connection Administration read/write or configure ruleset manually; require PR, five CI checks, up-to-date branch, no force-push/delete. |
 
 ---
 
