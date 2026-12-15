@@ -289,3 +289,17 @@ Inspection of the actual student HTML builder and integrated HTML backtest expos
 **Privacy boundary:** the raw/theme guided task cell contains only student-facing prompt text; it no longer contains teacher-key references or rubric notes. Teacher answers remain in raw-materials Section 4B and are not injected into the generated student HTML.
 
 **Verification:** the new source/backtest changes require latest-head CI. The prior failures #1300 and #1305 are retained: #1300 found that HTML backtest still expected a single generic Feedback parser; #1305 exposed an assertion-order ReferenceError. Both are being corrected in source/test code, not waived. No PASS until the latest five-job CI completes.
+
+
+## 17. Canonical independent/transfer IDs retained after guided-task separation — 2026-12-15
+
+CI #1311–#1313 caught that the guided-task correction had removed the independent/transfer IDs from the raw/theme canonical rows, even though their teacher-side records remained in raw Section 4A and their prompts remained in the student delivery map. The validator correctly rejected this broken cross-document traceability.
+
+**Correction:** raw/theme canonical-row evidence cells now explicitly reference each session's independent and transfer IDs while the guided-task column remains reserved for the distinct guided prompt. A direct content comparison using the same canonical-row parser confirms:
+- raw canonical rows: 4 (O1/O2/O3/MANUAL);
+- thematic canonical rows: 4;
+- exact raw/theme row equality: PASS;
+- each of six student-map independent/transfer IDs: 1 occurrence in student map, 2 in raw materials (canonical row + teacher answer table), 1 in thematic concept;
+- each guided HTML ID: 2 occurrences in raw materials (canonical row + Section 4B teacher evidence), 1 in thematic concept.
+
+This is a direct model-side content comparison, not a substitute for CI. The newest commit must pass the delivery-map and integrated HTML backtests plus all remaining required jobs. No PASS is claimed yet.
