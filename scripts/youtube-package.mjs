@@ -19,7 +19,7 @@ const input = JSON.parse(await readFile(inputPath, "utf8"));
 if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("YouTube input must be a JSON object.");
 const requireText = (value, label, min, max) => {
   if (typeof value !== "string" || value.trim().length < min || value.trim().length > max) {
-    throw new Error(label + " must be " + min + "–" + max + " characters.");
+    throw new Error(label + " must be " + min + "\u2013" + max + " characters.");
   }
 };
 requireText(input.title, "title", 2, 120);
@@ -37,10 +37,10 @@ if (input.sourceVideo !== undefined) {
   if (!["http:", "https:"].includes(source.protocol)) throw new Error("sourceVideo must use HTTP(S).");
 }
 if (input.learningObjectives !== undefined && (!Array.isArray(input.learningObjectives) || input.learningObjectives.length > 8 || input.learningObjectives.some((item) => typeof item !== "string" || item.trim().length < 3 || item.trim().length > 200))) {
-  throw new Error("learningObjectives must contain at most 8 strings of 3–200 characters.");
+  throw new Error("learningObjectives must contain at most 8 strings of 3\u2013200 characters.");
 }
 if (input.keywords !== undefined && (!Array.isArray(input.keywords) || input.keywords.length > 20 || input.keywords.some((item) => typeof item !== "string" || item.trim().length < 2 || item.trim().length > 40))) {
-  throw new Error("keywords must contain at most 20 strings of 2–40 characters.");
+  throw new Error("keywords must contain at most 20 strings of 2\u201340 characters.");
 }
 if (input.chapters !== undefined && !Array.isArray(input.chapters)) throw new Error("chapters must be an array.");
 const presets = {
@@ -66,8 +66,8 @@ const clean = (value) => String(value ?? "").normalize("NFKC").split("").map((ch
   return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
 }).join("").replace(/\s+/g, " ").trim();
 const cleanDescription = (value) => String(value ?? "").normalize("NFKC").split("").map((character) => {
-  const code = character.codePointAt(0) ?? 0;
   if (character === "\n" || character === "\r" || character === "\t") return character;
+  const code = character.codePointAt(0) ?? 0;
   return code <= 0x1f || code === 0x7f || character === "<" || character === ">" ? " " : character;
 }).join("").replaceAll("\r\n", "\n").replaceAll("\r", "\n");
 function wrapTitle(value) {
@@ -82,7 +82,7 @@ function wrapTitle(value) {
   if (line) lines.push(line);
   if (lines.length > 3) {
     lines.length = 3;
-    lines[2] = lines[2].slice(0, 19).trimEnd() + "…";
+    lines[2] = lines[2].slice(0, 19).trimEnd() + "\u2026";
   }
   return lines;
 }
@@ -97,7 +97,7 @@ const titleFontSize = 58;
 const titleLines = wrapTitle(title);
 const rawChapters = input.chapters ?? [];
 if (rawChapters.some((chapter) => !chapter || !Number.isSafeInteger(chapter.seconds) || chapter.seconds < 0 || typeof chapter.title !== "string" || chapter.title.trim().length < 1 || chapter.title.trim().length > 120)) {
-  throw new Error("Each chapter needs a non-negative integer seconds value and a 1–120 character title.");
+  throw new Error("Each chapter needs a non-negative integer seconds value and a 1\u2013120 character title.");
 }
 const chapterData = [...rawChapters].sort((a,b)=>a.seconds-b.seconds);
 if (chapterData.length > 0) {
@@ -108,6 +108,18 @@ if (chapterData.length > 0) {
   }
   if (input.durationSeconds && chapterData.some((chapter) => chapter.seconds >= input.durationSeconds)) throw new Error("Chapter timestamps must be inside the video duration.");
 }
+// Optional chapter-appropriate illustration: the decorative math object must match
+// the chapter's actual mathematics (fail-closed validation; defaults keep the
+// historical algebra board for backward compatibility with registered chapters).
+const boardLines = input.illustrationBoardLines === undefined ? ["3x + 2x", "= 5x"] : input.illustrationBoardLines;
+const tileTexts = input.illustrationTiles === undefined ? [{ text: "x" }, { text: "2x" }] : input.illustrationTiles;
+if (!Array.isArray(boardLines) || boardLines.length !== 2 || boardLines.some((line) => typeof line !== "string" || clean(line).length < 1 || clean(line).length > 16)) {
+  throw new Error("illustrationBoardLines must be an array of exactly two strings of 1\u201316 characters.");
+}
+if (!Array.isArray(tileTexts) || tileTexts.length !== 2 || tileTexts.some((tile) => !tile || typeof tile.text !== "string" || clean(tile.text).length < 1 || clean(tile.text).length > 4)) {
+  throw new Error("illustrationTiles must be an array of exactly two objects with 1\u20134 character text values.");
+}
+const boardFontSize = (value) => (value.length > 12 ? 20 : value.length > 9 ? 26 : 34);
 const svg = `<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${theme.bg}"/><stop offset="1" stop-color="#07111f"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern></defs>
 <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
@@ -115,23 +127,23 @@ const svg = `<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http:/
 <rect x="72" y="64" width="1136" height="592" rx="34" fill="${theme.panel}" opacity=".34" stroke="#ffffff" stroke-opacity=".2"/>
 <rect x="106" y="102" width="310" height="50" rx="25" fill="${theme.accent}"/>
 <text x="261" y="135" font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#101827">${escapeXml(theme.label)}</text>
-<text x="106" y="230" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="${theme.text}" opacity=".85">${escapeXml(subject)} · ${escapeXml(grade)}</text>
+<text x="106" y="230" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="${theme.text}" opacity=".85">${escapeXml(subject)} \u00b7 ${escapeXml(grade)}</text>
 <text x="106" y="320" font-family="Arial,sans-serif" font-weight="800" font-size="${titleFontSize}" fill="${theme.text}">${titleLines.map((line,index)=>`<tspan x="106" dy="${index===0?0:64}">${escapeXml(line)}</tspan>`).join("")}</text>
 <text x="106" y="500" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="${theme.accent}">${escapeXml(academicSubtitle)}</text>
 <rect x="106" y="568" width="500" height="5" rx="2" fill="${theme.accent}"/>
-<text x="106" y="620" font-family="Arial,sans-serif" font-size="23" letter-spacing="4" fill="${theme.text}" opacity=".86">BELAJAR CERDAS · BERSAMA CADAS</text>
+<text x="106" y="620" font-family="Arial,sans-serif" font-size="23" letter-spacing="4" fill="${theme.text}" opacity=".86">BELAJAR CERDAS \u00b7 BERSAMA CADAS</text>
 <g transform="translate(820 290)">
  <circle cx="170" cy="150" r="145" fill="${theme.accent}" opacity=".13"/>
  <rect x="62" y="42" width="235" height="190" rx="26" fill="#09213e" stroke="${theme.accent}" stroke-width="8"/>
  <rect x="84" y="65" width="190" height="142" rx="16" fill="#0e3d70"/>
- <text x="179" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">3x + 2x</text>
- <text x="179" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="800" fill="${theme.accent}">= 5x</text>
+ <text x="179" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="${boardFontSize(clean(boardLines[0]))}" font-weight="800" fill="#ffffff">${escapeXml(boardLines[0])}</text>
+ <text x="179" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="${Math.min(31, boardFontSize(clean(boardLines[1])))}" font-weight="800" fill="${theme.accent}">${escapeXml(boardLines[1])}</text>
  <circle cx="179" cy="18" r="22" fill="${theme.accent}"/>
  <path d="M179 0V-28 M150 244h58" stroke="${theme.accent}" stroke-width="12" stroke-linecap="round"/>
  <rect x="0" y="270" width="112" height="70" rx="18" fill="#ef476f" stroke="#ffffff" stroke-width="5"/>
- <text x="56" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">x</text>
+ <text x="56" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">${escapeXml(tileTexts[0].text)}</text>
  <rect x="220" y="270" width="112" height="70" rx="18" fill="#12b8d5" stroke="#ffffff" stroke-width="5"/>
- <text x="276" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">2x</text>
+ <text x="276" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">${escapeXml(tileTexts[1].text)}</text>
  <path d="M112 305h108" stroke="#ffffff" stroke-width="8" stroke-dasharray="12 10"/>
 </g></svg>`;
 const logoPath = path.join(root,"assets/branding/cadas-logo.png");
@@ -156,14 +168,14 @@ for(const tag of tagCandidates){
  if(tags.length===30) break;
 }
 const hashtags=[...new Set(["#CADAS","#Pendidikan","#"+tagSlug(input.subject),...(input.keywords ?? []).slice(0,5).map(item=>"#"+tagSlug(item))])].filter(item=>item!=="#").slice(0,10);
-const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembelajaran:\n"+input.learningObjectives.map(item=>"• "+clean(item)).join("\n") : "";
+const objectiveText=(input.learningObjectives ?? []).length ? "\n\nTujuan pembelajaran:\n"+input.learningObjectives.map(item=>"\u2022 "+clean(item)).join("\n") : "";
 const chapterText=chapterData.length ? "\n\n"+chapterData.map(item=>timecode(item.seconds)+" "+clean(item.title)).join("\n") : "";
 const source=input.sourceVideo ? "\n\nVideo pembelajaran: "+clean(input.sourceVideo) : "";
 const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
 const storyText=experience ? "\n\nMisi cerita: "+experience.premise+"\nPeranmu: "+experience.studentRole+". Dunia misi: "+experience.world+".\nPertanyaan pembuka: "+experience.hookQuestion+"\n\nMateri matematika: "+experience.academicSubtitle : "";
 const description=[cleanTitle,experience ? experience.academicSubtitle : "",cleanDescription(input.videoDescription).trim(),storyText,objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
 const metadata={
-  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" · " : "")+cleanTitle+(experience?.academicSubtitle ? " — "+clean(experience.academicSubtitle) : "")+" | CADAS").slice(0,100),
+  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" \u00b7 " : "")+cleanTitle+((experience?.academicSubtitle ?? input.academicSubtitle) ? " \u2014 "+clean(experience?.academicSubtitle ?? input.academicSubtitle) : "")+" | CADAS").slice(0,100),
   description,tags,hashtags,categoryId:"27",language:"id",
   playlistTitle:clean(input.series ?? "CADAS Belajar"),
   chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
