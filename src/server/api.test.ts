@@ -97,6 +97,7 @@ describe("control-plane HTTP boundary", () => {
 
 
 describe("YouTube OAuth HTTP callback", () => {
+  const realFetch = globalThis.fetch;
   let server: ReturnType<typeof createApiServer> | undefined;
   afterEach(async () => {
     vi.unstubAllGlobals();
@@ -149,7 +150,7 @@ describe("YouTube OAuth HTTP callback", () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "access-secret", refresh_token: "refresh-secret", expires_in: 3600, token_type: "Bearer" }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ items: [{ id: oauth.expectedChannelId, snippet: { title: "MathMastery RPG" } }] }), { status: 200 }));
     vi.stubGlobal("fetch", fetcher);
-    const response = await fetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body).toMatchObject({ status: "connected", channel: { id: oauth.expectedChannelId, title: "MathMastery RPG" } });
