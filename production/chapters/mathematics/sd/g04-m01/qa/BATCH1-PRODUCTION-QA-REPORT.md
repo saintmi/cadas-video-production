@@ -80,3 +80,8 @@ Raw materials menetapkan cakupan “bilangan cacah sampai 10.000”, tetapi cont
 - CI #1466 / run `49597964915` menjalankan langkah tersebut dan menemukan kegagalan nyata: file `slide-plan-canva.md` untuk O1 tidak ada pada branch, meskipun storyboard dan spesifikasi pada paket eksternal menyediakannya.
 - File slide plan O1 telah dipulihkan ke path sesi kanonis dari paket Batch 1. Perubahan ini belum dinyatakan PASS; CI harus dijalankan ulang pada head sesudah pemulihan.
 - Karena validator berhenti pada pemeriksaan file yang hilang, belum ada klaim bahwa seluruh pemeriksaan lanjutan validator lulus pada run #1466.
+
+
+## 10. Keputusan batas 10.000 — owner confirmed, implementation underway
+
+Owner mengonfirmasi bahwa batas sumber “sampai 10.000” harus dipertahankan dan 10.000 termasuk materi. Implementasi akademik: bilangan 0–9.999 menggunakan paling banyak empat posisi; bilangan tepat 10.000 memakai posisi kelima puluh ribuan dengan empat nol pada posisi ribuan/ratusan/puluhan/satuan. O1 naskah, slide plan, storyboard, raw materials, dan thematic concept telah diselaraskan pada perubahan ini. TTS, manifest hash, HTML, serta validator masih harus diregenerasi/divalidasi sebelum status PASS. Keputusan ini tidak mengubah status academic review, external audit, workload pilot, atau owner production approval.
