@@ -1,10 +1,12 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { z } from "zod";
 import { bearerToken, type VerifiedIdentity } from "./auth.js";
 import { productionManifestSchema } from "../domain/manifest.js";
 import { validateManifest } from "../domain/validator.js";
+import { buildGoogleAuthorizationUrl, createBoundOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, verifyBoundOAuthState, type GoogleOAuthConfig } from "../youtube/google-api.js";
+import { encryptYouTubeRefreshToken } from "../youtube/credential-vault.js";
 
 type ApiDependencies = {
   pool: Pool;
@@ -12,6 +14,7 @@ type ApiDependencies = {
   bootstrapAdmins?: ReadonlySet<string>;
   contextSecret?: string;
   queueEnabled?: boolean;
+  youtubeOAuth?: { config: GoogleOAuthConfig; stateSecret: string; encryptionKey: string; expectedChannelId: string };
 };
 type Actor = { id: string; identity: VerifiedIdentity };
 const projectInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-Za-z0-9_-]+$/), title: z.string().trim().min(2).max(160), description: z.string().max(2000).optional() });
@@ -109,6 +112,66 @@ export function createApiServer(deps: ApiDependencies): Server {
       catch { send(response, 503, { status: "not_ready" }); }
       return;
     }
+    // Google redirects here without the CADAS bearer token. The signed state
+    // binds the callback to the initiating operator; the nonce is consumed once
+    // under a row lock before exchanging the one-time Google authorization code.
+    if (method === "GET" && url.pathname === "/api/youtube/oauth/callback") {
+      const oauth = deps.youtubeOAuth;
+      if (!oauth) { send(response, 503, { error: { code: "YOUTUBE_OAUTH_NOT_CONFIGURED", message: "YouTube OAuth is not configured on this API." } }); return; }
+      const googleError = url.searchParams.get("error");
+      if (googleError) { send(response, 400, { error: { code: "GOOGLE_OAUTH_DENIED", message: "Google authorization was not completed." } }); return; }
+      const code = url.searchParams.get("code");
+      const state = url.searchParams.get("state");
+      if (!code || !state || code.length > 4096 || state.length > 4096) { send(response, 400, { error: { code: "INVALID_OAUTH_CALLBACK", message: "Authorization code and state are required." } }); return; }
+      const bound = verifyBoundOAuthState(state, oauth.stateSecret);
+      if (!bound) { send(response, 400, { error: { code: "INVALID_OAUTH_STATE", message: "OAuth state is invalid or expired." } }); return; }
+      const identity: VerifiedIdentity = { issuer: bound.identityIssuer, subject: bound.identitySubject };
+      const client = await deps.pool.connect();
+      try {
+        await client.query("BEGIN");
+        await setSignedContext(client, identity, null, false, deps.contextSecret ?? "");
+        const actor = await actorFor(client, identity);
+        if (!actor || actor.id !== bound.actorUserId) {
+          await client.query("ROLLBACK");
+          send(response, 403, { error: { code: "OAUTH_ACTOR_MISMATCH", message: "The initiating CADAS operator is no longer authorized." } });
+          return;
+        }
+        await setSignedContext(client, identity, actor.id, false, deps.contextSecret ?? "");
+        const nonceHash = createHash("sha256").update(bound.nonce).digest("hex");
+        const pending = await client.query<{ actor_user_id: string; identity_issuer: string; identity_subject: string; consumed_at: Date | null; expires_at: Date }>(
+          "SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at FROM cadas_video.youtube_oauth_states WHERE nonce_hash=$1 FOR UPDATE",
+          [nonceHash]
+        );
+        const row = pending.rows[0];
+        if (!row || row.consumed_at || new Date(row.expires_at).getTime() <= Date.now() || row.actor_user_id !== actor.id || row.identity_issuer !== identity.issuer || row.identity_subject !== identity.subject) {
+          await client.query("ROLLBACK");
+          send(response, 400, { error: { code: "OAUTH_STATE_REPLAY_OR_EXPIRED", message: "OAuth state has expired, was already used, or does not match the initiating operator." } });
+          return;
+        }
+        await client.query("UPDATE cadas_video.youtube_oauth_states SET consumed_at=now() WHERE nonce_hash=$1 AND consumed_at IS NULL", [nonceHash]);
+        const tokens = await exchangeGoogleAuthorizationCode(oauth.config, code);
+        if (!tokens.refresh_token) throw new Error("Google did not return a refresh token; reconnect with consent to issue a refresh token.");
+        const channel = await getAuthorizedYouTubeChannel(tokens.access_token);
+        if (channel.id !== oauth.expectedChannelId) {
+          await client.query("ROLLBACK");
+          send(response, 403, { error: { code: "YOUTUBE_CHANNEL_MISMATCH", message: "The authorized Google account does not own the configured CADAS YouTube channel." } });
+          return;
+        }
+        const envelope = encryptYouTubeRefreshToken(tokens.refresh_token, oauth.encryptionKey);
+        await client.query(
+          "INSERT INTO cadas_video.youtube_connections(owner_user_id,channel_id,channel_title,refresh_token_envelope,token_key_version,connected_at,updated_at,disconnected_at) VALUES($1,$2,$3,$4,1,now(),now(),NULL) ON CONFLICT(owner_user_id) DO UPDATE SET channel_id=EXCLUDED.channel_id,channel_title=EXCLUDED.channel_title,refresh_token_envelope=EXCLUDED.refresh_token_envelope,token_key_version=1,connected_at=now(),updated_at=now(),disconnected_at=NULL",
+          [actor.id, channel.id, channel.snippet?.title ?? null, envelope]
+        );
+        await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.connected','youtube_channel',$2,$3::jsonb)", [actor.id, channel.id, JSON.stringify({ channelId: channel.id, channelTitle: channel.snippet?.title ?? null })]);
+        await client.query("DELETE FROM cadas_video.youtube_oauth_states WHERE expires_at < now()");
+        await client.query("COMMIT");
+        send(response, 200, { status: "connected", channel: { id: channel.id, title: channel.snippet?.title ?? null } });
+      } catch {
+        await client.query("ROLLBACK");
+        send(response, 500, { error: { code: "YOUTUBE_OAUTH_CALLBACK_FAILED", message: "YouTube authorization could not be completed. Start a new connection and try again." } });
+      } finally { client.release(); }
+      return;
+    }
     const token = bearerToken(request.headers.authorization);
     if (!token) { send(response, 401, { error: { code: "UNAUTHENTICATED", message: "Bearer token required." } }); return; }
     let identity: VerifiedIdentity;
@@ -118,6 +181,31 @@ export function createApiServer(deps: ApiDependencies): Server {
     try {
       const identityKey = identity.issuer + "|" + identity.subject;
       const result = await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, deps.contextSecret, async (client, actor) => {
+        if (method === "POST" && url.pathname === "/api/youtube/oauth/start") {
+          if (!deps.youtubeOAuth) return { status: 503, body: { error: { code: "YOUTUBE_OAUTH_NOT_CONFIGURED", message: "YouTube OAuth is not configured on this API." } } };
+          const oauth = deps.youtubeOAuth;
+          const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.identity.issuer, subject: actor.identity.subject });
+          const nonce = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")).nonce as string;
+          const nonceHash = createHash("sha256").update(nonce).digest("hex");
+          await client.query("INSERT INTO cadas_video.youtube_oauth_states(nonce_hash,actor_user_id,identity_issuer,identity_subject,expires_at) VALUES($1,$2,$3,$4,now()+interval '10 minutes')", [nonceHash, actor.id, actor.identity.issuer, actor.identity.subject]);
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.oauth_started','youtube_channel',$2,$3::jsonb)", [actor.id, oauth.expectedChannelId, JSON.stringify({ channelId: oauth.expectedChannelId })]);
+          return { status: 200, body: { authorizationUrl: buildGoogleAuthorizationUrl(oauth.config, state), expiresInSeconds: 600 } };
+        }
+        if (method === "GET" && url.pathname === "/api/youtube/connection") {
+          const connection = await client.query<{ channel_id: string; channel_title: string | null; connected_at: Date; updated_at: Date }>(
+            "SELECT channel_id,channel_title,connected_at,updated_at FROM cadas_video.youtube_connections WHERE owner_user_id=$1 AND disconnected_at IS NULL",
+            [actor.id]
+          );
+          return { status: 200, body: { connected: Boolean(connection.rows[0]), channel: connection.rows[0] ? { id: connection.rows[0].channel_id, title: connection.rows[0].channel_title, connectedAt: connection.rows[0].connected_at, updatedAt: connection.rows[0].updated_at } : null } };
+        }
+        if (method === "DELETE" && url.pathname === "/api/youtube/connection") {
+          const removed = await client.query<{ channel_id: string }>(
+            "UPDATE cadas_video.youtube_connections SET disconnected_at=now(),updated_at=now(),refresh_token_envelope='revoked' WHERE owner_user_id=$1 AND disconnected_at IS NULL RETURNING channel_id",
+            [actor.id]
+          );
+          if (removed.rows[0]) await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,'{}'::jsonb)", [actor.id, removed.rows[0].channel_id]);
+          return { status: 200, body: { disconnected: Boolean(removed.rows[0]) } };
+        }
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
           return { status: 200, body: { items: rows.rows } };
