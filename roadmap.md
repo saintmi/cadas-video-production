@@ -3188,7 +3188,8 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ### Latest full CI gate — 2026-12-15 (reconciled after run #1448)
 
-- Latest PR head: `1528039e804b4cc3a9f77c7345f595e30b1cd686` on `integration/youtube-end-to-end`.
+- Latest implementation head covered by full CI: `1528039e804b4cc3a9f77c7345f595e30b1cd686` on `integration/youtube-end-to-end`.
+- Follow-up roadmap-only commit: `7483e0cfbd5494e8a8b4c274fb97303b6108eb05`; no application code changed after the CI-tested implementation head.
 - CI run #1448 / 49562495372 completed SUCCESS, all 5/5 jobs:
   - verify (typecheck, lint, unit/contract tests, build, reproducible synthetic MP4 fixture, metadata/thumbnail package and G04 HTML backtests);
   - API container smoke;
