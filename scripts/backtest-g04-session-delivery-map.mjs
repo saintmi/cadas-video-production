@@ -32,6 +32,11 @@ for (const line of online) {
   const theme = fs.readFileSync(path.join(root, chapter, "thematic-concept.md"), "utf8");
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
+  if (sessionId.startsWith("M01-")) {
+    if (!raw.includes(independentId) || !theme.includes(independentId)) failures.push(`${sessionId}: independent item ID missing from M01 teacher source/theme`);
+    if (!raw.includes(transferId) || !theme.includes(transferId)) failures.push(`${sessionId}: transfer item ID missing from M01 teacher source/theme`);
+    if (!raw.includes("Canonical student-delivery items — teacher evidence and answer key")) failures.push("M01 raw materials must contain the teacher-side item evidence table");
+  }
   if (!raw.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || !theme.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push(`${sessionId}: raw/theme must link to canonical delivery map`);
 }
 for (const line of manual) {
