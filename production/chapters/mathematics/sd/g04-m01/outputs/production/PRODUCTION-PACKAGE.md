@@ -104,3 +104,12 @@ CI #1338 / run `49494236176` completed SUCCESS 5/5 on commit `ef36e1c6f08a553498
 The same run retained M01 animated-scene desktop/mobile visual QA and a YouTube sample metadata/thumbnail package; no live YouTube publication record exists. Machine preflight remains `PASS_WITH_RELEASE_GATES_OPEN`; M01 production is still in progress, teacher academic review is deferred post-completion, external audit not run, and publication count is zero.
 
 Full evidence, artifact IDs, checksums, and remaining actions: [M01-CI-ARTIFACT-INSPECTION-2026-12-15.md](M01-CI-ARTIFACT-INSPECTION-2026-12-15.md).
+
+
+## Production update — Canva 12-page deck and CI #1339 (2026-12-15)
+
+- New production deck created: [Operasi Arsip Rahasia — 12 pages](https://www.canva.com/d/u-cgntpJk5DNCsR), design ID `DAHdyjj_Kcs`, 1920×1080. The prior 8-page design `DAHdfNU7f6M` remains a reference only.
+- Full extracted text from all 12 pages was inspected. Required core scenes are present, including 10.000 as the five-digit chapter boundary and 4.860 estimated toward 4.900 with 4.800/4.900 comparison. Exact place-value examples and the 3 guided-task handoffs are not answered in the deck.
+- Text/content coverage: PASS at extraction level. Visual QA per page, slide export, file hash, narration timing, and mapping from page IDs to O1/O2/O3 timecodes: NOT YET VERIFIED. Speaker notes are empty; narration remains governed by the separate approved storyboard.
+- CI #1339 / run `49518524029` completed SUCCESS 5/5 on commit `f065775b7e6b2a7de316c548696ca903a0de8d7f`. This confirms source/build/test pipeline only; it does not validate the Canva deck, real audio, MP4s, or final media-integrated HTML.
+- Voice Studio authenticated POST limitation remains open. Do not substitute Canva-generated narration for the selected Charon voice.
