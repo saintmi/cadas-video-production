@@ -37,10 +37,10 @@
 **Visual:** empat kode mengambang; dikelompokkan menurut rak ribuan (kelompok 3-ribuan dan 4-ribuan); diurutkan bertahap dengan sorot ratusan.
 **Teks layar:** 3.590 < 3.950 < 4.509 < 4.905 · "kelompokkan menurut ribuan".
 
-> Gerbang berikutnya mengurutkan empat kode sekaligus: empat ribu sembilan ratus lima, tiga ribu lima ratus sembilan puluh, empat ribu lima ratus sembilan, dan tiga titik sembilan lima nol.
+> Gerbang berikutnya mengurutkan empat kode sekaligus: empat ribu sembilan ratus lima, tiga ribu lima ratus sembilan puluh, empat ribu lima ratus sembilan, dan tiga ribu sembilan ratus lima puluh.
 > Trik yang rapi dan tetap mengikuti prosedur: kelompokkan dulu menurut rak ribuan. Dua kode berawalan tiga, dua kode berawalan empat. Semua kode kelompok tiga ribuan pasti lebih kecil daripada semua kode kelompok empat ribuan.
-> Di dalam kelompok tiga: bandingkan rak ratusan. Lima melawan sembilan. Lima lebih kecil, jadi tiga ribu lima ratus sembilan puluh lebih kecil daripada tiga titik sembilan lima nol. Di dalam kelompok empat: bandingkan rak ratusan lagi. Lima melawan sembilan. Jadi empat ribu lima ratus sembilan lebih kecil daripada empat ribu sembilan ratus lima.
-> Urutan lengkapnya: tiga ribu lima ratus sembilan puluh, tiga titik sembilan lima nol, empat ribu lima ratus sembilan, empat ribu sembilan ratus lima. Tulis urutan itu dengan tanda lebih kecil, lalu bacakan alasanmu posisi demi posisi.
+> Di dalam kelompok tiga: bandingkan rak ratusan. Lima melawan sembilan. Lima lebih kecil, jadi tiga ribu lima ratus sembilan puluh lebih kecil daripada tiga ribu sembilan ratus lima puluh. Di dalam kelompok empat: bandingkan rak ratusan lagi. Lima melawan sembilan. Jadi empat ribu lima ratus sembilan lebih kecil daripada empat ribu sembilan ratus lima.
+> Urutan lengkapnya: tiga ribu lima ratus sembilan puluh, tiga ribu sembilan ratus lima puluh, empat ribu lima ratus sembilan, empat ribu sembilan ratus lima. Tulis urutan itu dengan tanda lebih kecil, lalu bacakan alasanmu posisi demi posisi.
 > Terakhir, periksa hasil urutanmu dengan membaca ulang dari yang terkecil. Kalau ada dua kode yang kamu bandingkan dari satuan, ada kemungkinan urutan mereka tertukar. Perbaiki dengan membandingkan ulang dari rak ribuan. Mengurutkan hanyalah membandingkan yang diulang dengan rapi.
 
 ## Segmen 5 — Estimasi 4.860 ke ratusan terdekat (Slide 7–8 · target 3:55–4:55)
