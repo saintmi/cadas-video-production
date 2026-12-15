@@ -1,3 +1,23 @@
+## 0.0.20 — Guided HTML task contract and player/backtest alignment corrected, 2026-12-15
+
+A code-level review of `scripts/build-g04-student-html.mjs` showed the player renders the raw/theme `New HTML task` cell as the guided-practice prompt and attaches the delivery map's single H1/H2/H3/Feedback ladder to that guided stage. Independent and transfer prompts are separate subsequent stages. The previous source revision had repurposed the guided task cell as a pointer to independent/transfer IDs, and the attempted IP01/TR01 hint labels were not supported by the player's single-ladder parser.
+
+**Correction:**
+- Restored three distinct student-facing guided prompts in the raw/theme canonical rows: O1 read 5.070, O2 decompose 4.206, O3 compare 6.407 vs 6.470.
+- Added teacher-side answer/evidence rows for those guided HTML IDs in raw-materials Section 4B.
+- Restored one generic H1/H2/H3/Feedback ladder per session, now specifically scaffolded for the guided prompt. Independent/transfer prompts and teacher answer records remain separate in the map and Section 4A.
+- Removed unsupported O2/O3 IP01/TR01-specific hint parser assertions from the delivery-map validator; it retains the general hint ladder requirement and ID/evidence checks.
+- Extended integrated HTML backtest to require all three guided prompts and verify each raw guided task is actually rendered in student HTML.
+- Kept teacher answer/rubric records out of the raw/theme student-facing guided prompt cells.
+
+**Known historical CI findings retained:** #1300 identified the integrated HTML backtest's assumption that only a single generic Feedback marker was rendered; #1305 exposed an assertion-order ReferenceError after adding the 10.000 source check. The current code moves source checks after file reads and restores the generic hint format. These runs are not PASS evidence for the corrected latest source.
+
+**Verification:** latest-head CI must complete all five required jobs. If the generated HTML backtest still fails, fix the actual source/parser contract; do not weaken the test or mark the task complete.
+
+Evidence: M01 source traceability ledger Section 16.
+
+---
+
 ## 0.0.19 — M01 upper-bound 10.000 explicitly taught and assessed, 2026-12-15
 
 A scope-coverage audit found that the current M01 student map covered 4-digit numbers (including internal zeros) but did not explicitly assess the chapter's stated upper bound, 10.000. The official Grade IV textbook learning objectives include reading and writing whole numbers up to 10.000 (printed p. 2), and its final section-D exercise asks learners to decompose Rp10.000 (printed p. 28). This confirms that 10.000 belongs in the chapter's boundary coverage. The official book's place-value table is still a four-column table; this evidence does not independently require a new ten-thousands column.
