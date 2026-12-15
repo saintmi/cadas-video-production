@@ -22,7 +22,7 @@
 **Teks layar:** 2.150 = 2.000 + 100 + 50 + 0 · "digit 5 di puluhan = 50".
 
 > Paket misteri muncul: dua, satu, lima, nol. Susun ke empat rak. Dua di rak ribuan. Satu di rak ratusan. Lima di rak puluhan. Nol di rak satuan. Sekarang tanyakan pada setiap digit: berapa nilaimu?
-> Digit dua berdiri di rak ribuan, nilainya dua ribu. Digit satu di rak ratusan, seratus. Digit lima di rak puluhan, lima puluh. Digit nol di satuan, nilainya nol. Jadi kode dua titik satu lima nol sama dengan dua ribu ditambah seratus ditambah lima puluh ditambah nol.
+> Digit dua berdiri di rak ribuan, nilainya dua ribu. Digit satu di rak ratusan, seratus. Digit lima di rak puluhan, lima puluh. Digit nol di satuan, nilainya nol. Jadi bilangan dua ribu seratus lima puluh sama dengan dua ribu ditambah seratus ditambah lima puluh ditambah nol.
 > Perhatikan digit lima tadi. Angkanya lima, tetapi nilainya lima puluh. Nilai digit ditentukan oleh rak tempat dia berdiri, bukan oleh angkanya saja. Kalau digit lima pindah ke rak ratusan, nilainya menjadi lima ratus. Kalau pindah ke rak satuan, nilainya hanya lima. Satu digit, tiga kemungkinan nilai. Itulah kekuatan nilai tempat.
 > Sekarang kita latih bersama dengan cepat. Sebutkan nilai digit satu pada kode tadi. Betul, seratus, karena dia berdiri di rak ratusan. Sebutkan nilai digit dua. Dua ribu, karena dia di rak ribuan. Kalau kamu bisa menjawab tanpa melihat rak, bayangkan rak itu di kepalamu; itulah tanda kamu mulai menguasai nilai tempat.
 
@@ -30,7 +30,7 @@
 **Visual:** mesin bongkar-pasang; kode 6.849 masuk, keluar empat kartu nilai; kartu diberi label nilai tempat, bukan angka digit.
 **Teks layar:** 6.849 = 6.000 + 800 + 40 + 9.
 
-> Sekarang kita pakai mesin bongkar-pasang milik gudang. Masukkan kode enam titik delapan empat sembilan. Mesin menguraikannya menjadi empat kartu: enam ribu, delapan ratus, empat puluh, dan sembilan.
+> Sekarang kita pakai mesin bongkar-pasang milik gudang. Masukkan bilangan enam ribu delapan ratus empat puluh sembilan. Mesin menguraikannya menjadi empat kartu: enam ribu, delapan ratus, empat puluh, dan sembilan.
 > Itulah bentuk uraian kode tersebut: enam ribu ditambah delapan ratus ditambah empat puluh ditambah sembilan. Coba periksa dengan cara menulis: enam di rak ribuan, delapan di rak ratusan, empat di rak puluhan, sembilan di rak satuan. Hasilnya sama persis dengan kode awal.
 > Kalau mesin disalahgunakan dan kartunya ditulis memakai angka digit saja, enam, delapan, empat, sembilan, nilai totalnya hanya dua puluh tujuh. Tidak mungkin sama dengan enam ribu delapan ratus empat puluh sembilan. Di sinilah kita melihat bedanya: kartu nilai menyimpan nilai tempat, bukan angka digit.
 > Uraian ini membantu kita melihat bobot setiap posisi. Posisi ribuan menyumbang nilai paling besar, satuan paling kecil. Saat kamu menguraikan bilangan, tulis nilai setiap posisi, bukan angka digitnya. Empat di rak puluhan ditulis empat puluh, bukan empat.
@@ -40,14 +40,14 @@
 **Teks layar:** 7.000 + 300 + 4 → 7.304 · "nol puluhan menjaga posisi".
 
 > Mesin juga bisa merakit. Nara menyodorkan tiga kartu nilai: tujuh ribu, tiga ratus, dan empat. Gabungkan dari rak terbesar. Tujuh ribu masuk ke rak ribuan. Tiga ratus ke rak ratusan. Empat ke rak satuan.
-> Rak puluhan kosong, jadi pasang nol penjaga. Kode yang terbentuk: tujuh titik tiga nol empat. Perhatikan, nol puluhan wajib muncul supaya kartu empat tetap berdiri di rak satuan. Tanpa nol itu, kode berubah menjadi tujuh ribu tiga ratus empat puluh, dan nilainya melenceng jauh.
+> Rak puluhan kosong, jadi pasang nol penjaga. Kode yang terbentuk: tujuh ribu tiga ratus empat. Perhatikan, nol puluhan wajib muncul supaya kartu empat tetap berdiri di rak satuan. Tanpa nol itu, kode berubah menjadi tujuh ribu tiga ratus empat puluh, dan nilainya melenceng jauh.
 > Ini kebalikan dari menguraikan: dari kartu nilai kembali menjadi satu kode. Menguraikan dan merakit selalu menjaga nilai total sama, karena kita hanya memindahkan nilai antar rak, bukan mengubahnya. Kalau nilai total berubah, ada kartu yang salah rak.
 
 ## Segmen 5 — Jeda prediksi: nilai digit 6 pada 4.062 (Slide 9 · target 3:50–4:35)
 **Visual:** scanner menampilkan 4.062; layar jeda prediksi; setelah jeda, digit 6 disorot di rak puluhan dengan kartu nilai 60.
 **Teks layar:** "Jeda: berapa nilai digit 6 pada 4.062?" → "di puluhan = 60".
 
-> Saatnya tantangan scanner nilai. Mesin menampilkan kode empat titik nol enam dua. Pertanyaannya: berapa nilai digit enam pada kode itu? Jeda video ini. Susun empat rak, tunjuk posisi digit enam, lalu tulis nilainya.
+> Saatnya tantangan scanner nilai. Mesin menampilkan bilangan empat ribu enam puluh dua. Pertanyaannya: berapa nilai digit enam pada kode itu? Jeda video ini. Susun empat rak, tunjuk posisi digit enam, lalu tulis nilainya.
 > Sudah yakin? Mari periksa bersama. Digit enam berdiri di rak puluhan. Angkanya enam, tetapi nilainya enam puluh. Kalau jawabanmu enam, kamu membaca angka digitnya saja; naikkan nilainya sesuai raknya. Kalau jawabanmu enam ratus, kamu salah memasang ke rak ratusan; periksa lagi posisi nol di depannya. Kalau jawabanmu enam puluh, tepat; sebutkan alasannya: enam di rak puluhan bernilai enam puluh.
 
 ## Segmen 6 — Penutup dan arahan latihan HTML (Slide 9 · target 4:35–5:00)
