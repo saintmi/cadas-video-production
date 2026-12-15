@@ -1,46 +1,97 @@
-# G04-M01 Production Script & Student HTML Blueprint
+# G04-M01 Production Package — Current Source of Truth
 
-Status: HOLD — superseded by raw-materials/thematic-concept/session-map revision; not authorized for final production
-Source of truth: pinned CADAS mapping commit cfd5aedd94476c491748a7e391342fe54757540e
-Academic scope: bilangan cacah sampai 10.000; membaca/menulis, nilai tempat, perbandingan/urutan, komposisi/dekomposisi, estimasi.
+**Chapter:** G04-M01 — Bilangan cacah sampai 10.000  
+**Program:** Matematika Reguler, Kelas 4 SD  
+**Source pin:** `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`  
+**Canonical session plan:** `production/curriculum/mathematics/regular/grade-4-9-session-planning.md`  
+**Canonical session allocation:** 1 cycle = 3 online sessions + 1 manual clinic  
+**Developer status:** IN PROGRESS — script/storyboard and teacher clinic resource created; final Canva/audio/video/HTML assets and QA still to complete.  
+**Teacher review:** DEFERRED — POST-COMPLETION, per owner decision dated 2026-12-15. It is not a blocker for developer work.
 
-## Video master
-Target: 4–6 menit, 16:9. Canva deck is the visual source; Charon narration and exact timings are pending asset ingestion.
+## 1. Current authoritative inputs
 
-1. Hook — Nara shows misfiled delivery codes. Voice: “Satu digit yang berpindah tempat bisa mengirim ribuan paket ke rak yang salah. Bisakah kamu membuka kode Numeria?”
-2. Four place-value shelves — Label ribuan, ratusan, puluhan, satuan. Explain that position determines value.
-3. Read the codes — Read 3.286 and 7.003. Explicitly show that the two zeros in 7.003 preserve the hundreds and tens positions.
-4. Digit value — Decompose 2.150 into 2.000 + 100 + 50 + 0; make the tens digit's value visible.
-5. Compare — 4.582 vs 4.528: thousands and hundreds tie; tens 8 > 2, so stop there.
-6. Compose/decompose — 4.052 = 4.000 + 50 + 2 and also = 4.000 + 40 + 12. Explain equivalent value, not a single mandatory form.
-7. Estimate — 4.860 rounds to 4.900 to the nearest hundred. End by directing learners to the HTML mission; no answer to its checkpoint is spoken.
+- `references.md` — source provenance, scope, prerequisites and boundaries.
+- `raw-materials.md` — mathematics, worked examples, teacher-only evidence, answer/rubric data.
+- `thematic-concept.md` — Numeria story world, learner experience and visual direction.
+- `../g04-shared/G04-SESSION-ARCHITECTURE.md` — canonical allocation and instructional contract.
+- `../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` — canonical student-safe prompts, hints, feedback and workload estimates.
+- `chapter.json` — machine metadata; not an alternate content source.
 
-## Student HTML learning path
-- H01 Scanner Arsip: read a four-digit code with internal/final zero; choose the spoken form.
-- H02 Rak Nilai: select the value of a highlighted digit and build a place-value decomposition.
-- H03 Gerbang Kode: compare and order four codes; require a short reason identifying the first differing place.
-- Transfer: choose a reasonable estimate and state the rounding unit.
-- Accessibility: keyboard/tap alternatives, visible focus, no color-only cues, captions/transcript, reduced-motion.
-- Progress: save per student name + class on this device; reset only the active learner's progress.
+The historical package draft dated 2026-12-12 has been superseded. Do not reuse its former H01–H03 task mapping or treat it as an approved production specification.
 
-## Checkpoint prompts (student-facing; no answer key)
-1. “Bagaimana kamu membaca 6.008? Jelaskan fungsi dua angka nol.”
-2. “Pada 5.407, berapa nilai digit 4? Tunjukkan posisi yang menentukan.”
-3. “Urutkan 3.509, 3.590, 3.905, 3.950. Jelaskan langkah pertama yang kamu bandingkan.”
+## 2. Deliverable inventory
 
-## Teacher-only evidence
-Keep answer key, scoring rubric and transfer notes in the private teacher package. Do not place keys in public HTML or video.
+| Deliverable | Location / ID | Current state |
+|---|---|---|
+| Source dossier | `references.md`, `raw-materials.md`, `thematic-concept.md` | Present; internal source and consistency checks recorded; teacher review deferred |
+| Session allocation | `../g04-shared/G04-SESSION-ARCHITECTURE.md` | 3 online + 1 manual |
+| Student-safe delivery map | `../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` | Present; exact prompt/ID checks in CI |
+| Video scripts/storyboards | [M01-VIDEO-SCRIPT-STORYBOARD.md](M01-VIDEO-SCRIPT-STORYBOARD.md) | Created; narration WAV not yet generated |
+| Teacher clinic resource | [M01-TEACHER-CLINIC-RESOURCE.md](M01-TEACHER-CLINIC-RESOURCE.md) | Created; reserved for post-production teacher handoff |
+| Canva visual deck | Canva design job initiated from current M01 outline and CADAS brand kit | Completion/page QA not yet verified; no final export hash recorded |
+| Narration audio | 3 WAV assets, one per video ID | Not yet available |
+| Captions/transcript | SRT/VTT per video | Not yet available; must be timed against actual WAV |
+| Rendered video | `V-G04-M01-C1-O1.mp4`, `V-G04-M01-C1-O2.mp4`, `V-G04-M01-C1-O3.mp4` | Not yet available |
+| Student HTML | `outputs/student-html/index.html` | Generator and CI preview checks exist; final generated package with actual MP4s not yet verified |
+| Teacher/clinic handoff | M01 teacher resource + private teacher evidence in raw materials | Draft resource created; answer keys must remain out of student delivery |
+| YouTube metadata | Per-video title/description/thumbnail package | Not yet generated/verified |
+| Final QA manifest | Exact source/asset hashes + render/browser/media evidence | Not yet available |
 
-## Asset and render checklist
-[ ] Canva slide export ingested with immutable page IDs and SHA-256
-[ ] Charon WAV + voice/model metadata + SHA-256
-[ ] Captions/transcript synchronized to actual WAV
-[ ] Scene timing based on measured WAV duration
-[ ] Preview reviewed against raw-materials.md
-[ ] MP4 decode/probe + audio/visual audit
-[ ] Student HTML built with actual MP4, checkpoints and per-learner progress
+## 3. Canonical video-to-HTML mapping
 
+| Video ID | Objective | Video teaching example | Immediate guided HTML task |
+|---|---|---|---|
+| V-G04-M01-C1-O1 | Read/write numbers through 10.000; zero placeholders | 3.286, 7.003, 10.000 boundary, 2.150 | H-G04-M01-C1-O1: read 5.070 and explain zeros |
+| V-G04-M01-C1-O2 | Digit value and decomposition | 2.150 and 4.052 | H-G04-M01-C1-O2: decompose 4.206 |
+| V-G04-M01-C1-O3 | Compare/order and contextual estimation | 4.582 vs 4.528; 4.860 estimate | H-G04-M01-C1-O3: compare 6.407 and 6.470 |
 
-## Revalidation hold — 2026-12-12
+The video must not give the answer to its guided HTML task, independent item or transfer item. The HTML then continues with independent practice and transfer, as specified in the student-safe delivery map. Manual clinic is not a fourth online video.
 
-This package is a historical production draft. The latest raw-materials and thematic-concept dossiers now contain the canonical G04 session architecture and revised video-to-HTML task mappings. The previous owner approval does not authorize final production. Do not use this package to generate or publish final video, Canva, narration or student HTML until the chapter passes source, academic, instructional, arithmetic, session, video-to-HTML, cross-chapter, external LLM and renewed human approval gates. Rebuild this package from the latest approved dossiers after those gates pass.
+## 4. Required production sequence
+
+1. Complete and inspect the editable Canva deck. Verify every mathematical example and every slide against the script, mobile legibility, contrast, typography, and the CADAS brand kit. Record page IDs and export hash.
+2. Generate three separate narration WAV files using the CADAS Voice workflow and requested Charon voice. Record provider/model/voice metadata and exact source script hash.
+3. Measure each WAV duration and inspect pronunciation, pacing, clipping, silence and completeness. Revise the script/audio if required.
+4. Produce SRT/VTT from the measured WAV; verify every cue against spoken narration and mathematical notation.
+5. Render one MP4 per canonical video ID. Record codec, dimensions, frame rate, duration, audio stream details and SHA-256.
+6. Run full decode and post-render QA: black/frozen frames, audio/video alignment, scene timing, captions, sampled frames/OCR, math text and human playback inspection.
+7. Generate the student HTML with the exact three video assets in the matching sessions. Keep teacher answer/rubric data out of all student-facing files and payloads.
+8. Run all M01 validators, HTML preview, browser/mobile/accessibility checks, player save/resume checks, and repository CI. Fix failures and rerun; never weaken validators.
+9. Generate YouTube metadata and thumbnail assets for each video. Do not publish until all developer media/HTML QA is complete and the post-completion teacher review/release process is ready.
+10. Assemble the teacher handoff package with source versions, student HTML, video/audio assets, teacher clinic guide, assessment keys/rubrics and known limitations. Teacher review occurs at this point, after developer completion.
+
+## 5. Media QA acceptance
+
+A generated MP4 is not usable merely because a file exists. Each final media asset must have:
+- exact canonical video ID and source/script hash;
+- complete narration and matching slide/scene sequence;
+- verified mathematical notation and no answer leakage;
+- measured duration and synchronized subtitles;
+- full media decode without corruption;
+- no unintended black/frozen frames, clipping, missing audio or abrupt cuts;
+- readable mobile-safe visuals and accessible captions/transcript;
+- immutable checksum and reproducible manifest.
+
+## 6. Student HTML acceptance
+
+- One integrated player for the three online sessions; each video is embedded in its matching O1/O2/O3 lesson.
+- Video completion does not substitute for the learner task.
+- Guided prompt, staged hints, explanatory feedback, independent practice and transfer remain in canonical order.
+- Student identity and progress behavior follow the player contract; reset is scoped to the active learner/session.
+- No teacher key, rubric, teacher clinic notes or private metadata appears in the student package.
+- Missing media must be clearly reported; do not mark a video as completed when it is absent.
+- Run the actual generated HTML in browser tests; a source-level validator alone is insufficient.
+
+## 7. Teacher review policy
+
+The owner has explicitly directed that Les CADAS teachers review the **finished material package only after developer work is complete**. This is a post-completion handoff, not a prerequisite for implementing the engine, generating materials, running internal QA or fixing technical defects. Do not ask the owner again whether teacher review should happen now. Do not repeatedly raise teacher approval or learner workload pilot as a developer blocker. At handoff, provide the teacher with the completed package and request their professional academic/teaching review. Until then, label it accurately as developer/technical work in progress or technical PASS where supported; never claim teacher approval prematurely.
+
+## 8. Current known limitations
+
+- No final WAV, SRT/VTT or MP4 assets have been verified in the repository at the time this package was updated.
+- Canva generation has been initiated, but no completed deck/page inspection or export hash is yet recorded here.
+- The integrated HTML builder and CI tests are available, but a final generated HTML package embedding the three real MP4 assets has not yet been verified.
+- Historical external Gemini audit artifacts do not audit the exact current source bundle. The attempted new AI Gateway request was rejected with HTTP 403 because billing was not configured; no new external audit report exists.
+- Teacher review is intentionally deferred until after the complete developer package exists.
+
+This package is the live production checklist, not evidence that missing assets have been created. Update each row only when its actual output and QA evidence are available.
