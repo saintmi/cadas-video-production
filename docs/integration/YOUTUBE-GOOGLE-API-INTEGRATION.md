@@ -32,6 +32,16 @@ Menghubungkan CADAS Video Production langsung ke kanal resmi CADAS (kanal lama M
 
 src/youtube/google-api.ts menyediakan signed OAuth state, authorization URL dengan offline access dan scope minimum, authorization-code exchange, refresh access token, identifikasi kanal melalui channels.list(mine=true), dan pembukaan resumable upload session. Upload session helper tidak mengirim byte video; upload bytes, callback HTTP, token storage, playlist, thumbnail, dan analytics belum disebut selesai.
 
+## Implementasi bertahap — 2026-12-15
+
+- [x] Menambahkan primitive AES-256-GCM untuk mengenkripsi/dekripsi refresh token dengan kunci 32-byte hex dari konfigurasi server; envelope menyimpan versi, nonce, authentication tag, dan ciphertext saja.
+- [x] Menambahkan unit test untuk round-trip, nonce unik, kunci salah, ciphertext tamper, envelope tidak valid, dan token kosong.
+- [ ] Menyimpan OAuth state nonce sekali pakai dan refresh token terenkripsi melalui API/control-plane serta migrasi database.
+- [ ] Menambahkan OAuth start/callback, status koneksi, disconnect/revoke, dan validasi channel ID.
+- [ ] Menghubungkan publisher ke token store terenkripsi dan melakukan private upload fixture.
+
+Primitive vault belum digunakan oleh API atau publisher; checklist di atas tidak boleh ditafsirkan sebagai OAuth/token store yang sudah operasional.
+
 ## Acceptance sebelum operasional
 
 - [ ] OAuth consent menyebut CADAS Video Production dan tujuan akses YouTube.
