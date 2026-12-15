@@ -213,3 +213,17 @@ The preflight ran in GitHub Actions from a clean checkout of commit `0eb67066623
 | `G04-SESSION-ARCHITECTURE.md` | `7ad5406eb752206e98f3425c06a7f46288c8531852740ddf34c62481ee7bc5aa` |
 
 **Important limitation:** the clean-checkout preflight did not hash chapter README or the audit system prompt; the expanded Gemini runner now hashes those inputs in its own output manifest. No SHA-256 for those two files is asserted here. The live Gemini audit itself remains NOT RUN. The source bundle digests above are reproducible evidence for the six listed files only, not an external audit verdict.
+
+
+## 11. O2 transfer-task hint/feedback defect corrected — 2026-12-15
+
+A further instructional audit of the canonical delivery map found that O2's single hint/feedback sequence was specific to the independent prompt (value of digit 8 in 2.083) but did not scaffold the different transfer prompt (decomposition of 5.040). The transfer prompt therefore had no task-specific hint progression or explanatory feedback, despite the row-level invariant requiring both independent and transfer tasks to be supported.
+
+**Correction in the student-safe delivery map:**
+- IP01 now has its own H1/H2/H3 sequence and feedback for locating the 8 in the tens place and determining its value.
+- TR01 now has a separate H1/H2/H3 sequence: place 5.040 into four place-value columns; identify each place; mark zero-value columns and combine the nonzero values. Feedback states `5.040 = 5.000 + 40` and explains the zero hundreds/ones.
+- Teacher follow-up now distinguishes the two likely error patterns.
+
+**Validator extension:** `scripts/backtest-g04-session-delivery-map.mjs` now requires separate IP01 and TR01 hint/feedback labels and H1/H2/H3 for each M01 O2 task.
+
+**Status:** source correction and regression assertion committed on the audit branch. The new assertion has not yet completed CI at the time of this entry. This closes the specific missing-scaffold defect at source level only; it does not establish observed child usability, pedagogical effectiveness or workload. Re-run the exact current commit's full CI before calling it verified.
