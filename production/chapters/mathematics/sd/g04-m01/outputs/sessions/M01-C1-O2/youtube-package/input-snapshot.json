@@ -1,0 +1,64 @@
+{
+  "title": "Nilai di Balik Digit",
+  "academicSubtitle": "Nilai Tempat, Komposisi dan Dekomposisi",
+  "subject": "Matematika",
+  "grade": "Kelas 4 SD",
+  "series": "CADAS Kelas 4 — Operasi Arsip Rahasia (G04-M01)",
+  "lessonNumber": "G04-M01 · Sesi 2 dari 3",
+  "theme": "adventure-quest",
+  "durationSeconds": 300,
+  "learningObjectives": [
+    "Menentukan nilai digit berdasarkan posisi ribuan, ratusan, puluhan, dan satuan",
+    "Menguraikan bilangan menjadi bentuk nilai tempat (dekomposisi)",
+    "Merakit bilangan dari kartu nilai tempat (komposisi)",
+    "Menjaga nilai total tetap sama saat menguraikan dan merakit"
+  ],
+  "keywords": [
+    "nilai tempat",
+    "nilai digit",
+    "dekomposisi",
+    "komposisi",
+    "bilangan cacah",
+    "kelas 4 matematika",
+    "matematika SD"
+  ],
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Pembuka dan retrieval 7.003"
+    },
+    {
+      "seconds": 40,
+      "title": "Nilai digit pada 2.150"
+    },
+    {
+      "seconds": 130,
+      "title": "Dekomposisi 6.849 dengan mesin bongkar-pasang"
+    },
+    {
+      "seconds": 175,
+      "title": "Merakit 7.304 dari kartu nilai"
+    },
+    {
+      "seconds": 230,
+      "title": "Jeda prediksi: nilai digit 6 pada 4.062"
+    },
+    {
+      "seconds": 275,
+      "title": "Penutup dan arahan latihan"
+    }
+  ],
+  "videoDescription": "Video pembelajaran Matematika Kelas 4 SD — Bab Bilangan cacah sampai 10.000 (G04-M01), sesi 2 dari 3: Nilai di Balik Digit.\n\nDigit yang sama bisa punya nilai berbeda, tergantung rak tempat dia berdiri! Bersama Nara di mesin bongkar-pasang gudang arsip Numeria, kamu akan belajar menentukan nilai setiap digit, menguraikan bilangan menjadi kartu-kartu nilai tempat, lalu merakitnya kembali tanpa mengubah nilai total.\n\nDalam video ini kamu akan: mengurai kode 2.150 menjadi 2.000 + 100 + 50 + 0 dan menemukan kenapa digit 5 bernilai 50; membongkar 6.849 menjadi empat kartu nilai; merakit kode 7.304 dari kartu 7.000, 300, dan 4 — sambil menjaga nol penjaga posisi; lalu menguji dirimu pada jeda prediksi: berapa nilai digit 6 pada 4.062?\n\nCara pakai: tonton sampai layar jeda prediksi, kerjakan dulu di buku latihanmu, lalu lanjutkan untuk memeriksa beserta umpan baliknya. Setelah video, buka sesi latihan di halaman belajar CADAS untuk tugas terbimbing, latihan mandiri, dan tantangan transfer dengan petunjuk bertahap.\n\nCatatan: pembagian waktu pada daftar bab di bawah adalah rencana produksi; versi final mengikuti audio terukur sebelum unggah. Materi ini mengikuti kurikulum CADAS (Fase B, Bilangan cacah sampai 10.000) dengan pendekatan contoh bertahap dan umpan balik yang menjelaskan alasan.",
+  "illustrationBoardLines": [
+    "2.150",
+    "= 2.000+100+50+0"
+  ],
+  "illustrationTiles": [
+    {
+      "text": "5"
+    },
+    {
+      "text": "50"
+    }
+  ]
+}
