@@ -1,3 +1,17 @@
+## 0.0.22 — Item traceability crosswalk moved out of student-rendered evidence copy, 2026-12-15
+
+The previous fix placed independent/transfer IDs directly in the canonical row's `Evidence` cell. The HTML builder renders that cell as student-facing evidence text, so internal technical IDs would have appeared in the lesson UI. That was not an acceptable presentation boundary.
+
+**Correction:** moved the six independent/transfer ID references into a dedicated `M01 independent/transfer item crosswalk` section in both raw materials and thematic concept. Canonical session-row evidence text is now learner-readable and contains no internal IDs. Teacher answer/rubric records remain in raw Section 4A; the source crosswalks provide the separate traceability link.
+
+**Validator contract:** each independent/transfer ID must occur once in the student-safe map, twice in raw materials (teacher evidence table + crosswalk), and once in thematic concept (crosswalk). The test now requires both crosswalk headings. This preserves item-level traceability without surfacing internal IDs in student HTML.
+
+This supersedes the ID placement described in Section 0.0.21, not the underlying linkage. Latest full CI must verify the source and generated HTML after this relocation.
+
+Evidence: M01 source traceability ledger Section 18.
+
+---
+
 ## 0.0.21 — Independent/transfer ID references restored alongside guided-task prompts, 2026-12-15
 
 The guided-task separation initially left independent/transfer IDs only in the delivery map and teacher evidence table, not in the raw/theme canonical session rows. CI #1311–#1313 correctly failed the delivery-map referential-integrity test for all six item IDs.
