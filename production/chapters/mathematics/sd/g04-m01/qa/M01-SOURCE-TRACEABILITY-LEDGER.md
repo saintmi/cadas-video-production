@@ -227,3 +227,10 @@ A further instructional audit of the canonical delivery map found that O2's sing
 **Validator extension:** `scripts/backtest-g04-session-delivery-map.mjs` now requires separate IP01 and TR01 hint/feedback labels and H1/H2/H3 for each M01 O2 task.
 
 **Status:** source correction and regression assertion committed on the audit branch. The new assertion has not yet completed CI at the time of this entry. This closes the specific missing-scaffold defect at source level only; it does not establish observed child usability, pedagogical effectiveness or workload. Re-run the exact current commit's full CI before calling it verified.
+
+
+## 12. O2 hint-label CI regression corrected — 2026-12-15
+
+CI run #1286 / 49485892711 failed the existing delivery-map backtest because the new task-specific O2 ladder used labels `H1`, `H2`, `H3` without the colon delimiter required by the shared validator's established format (`H1:`, `H2:`, `H3:`). The defect was formatting/contract mismatch, not an academic-content error.
+
+**Correction:** normalized the O2 IP01 and TR01 hint labels to the same colon-delimited format used by all other canonical delivery-map rows. The exact-count and O2 task-specific assertions remain enabled. Re-run the newest full CI; no PASS is claimed until it completes.
