@@ -104,7 +104,7 @@ GitHub file snapshots were fetched from each audited commit and compared byte-fo
 | File | First-audit commit blob | Follow-up commit blob | Current `main` blob |
 |---|---|---|---|
 | `chapter.json` | `6d4485883d2ca46835c51f86ea3ae70d4a46ab76` | `c69946b77ecd7179d6fb227e3f3d9c15b08662d6` | `c69946b77ecd7179d6fb227e3f3d9c15b08662d6` |
-| `raw-materials.md` | `6aa631a26f40c0283b4c14ff930709898af6b0d5` | `5a4cdf98753510920d9ff83e680709898af6b0d5` | `83c5efef99e0a0e4015aef8da775b253b741778a` |
+| `raw-materials.md` | `6aa631a26f40c0283b4c14ff9308114d261a836b` | `5a4cdf98753510920d9ff83e680709898af6b0d5` | `83c5efef99e0a0e4015aef8da775b253b741778a` |
 | `thematic-concept.md` | `29d7173f8a99b569efe1301b63d2181657c608a0` | `0fe631b6870e74a936a8e4eb023455f199be9ae9` | `62888e352448131ce1b9ebc26f7047e36643baf1` |
 | `references.md` | `6c01c88333c78939961446baa0f127c52fa37969` | `c63a45823ecf55d2fdd9cadf51ba01d65599d5ca` | `083b9c2ce96e35495716e5b63d7d0131dfd76644` |
 
