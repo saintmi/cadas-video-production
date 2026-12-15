@@ -101,3 +101,13 @@ CI #1475 / run `49653629480` ran against commit `c407a5aea24cace97e95e04d25199da
 3. HTML preview backtest's expected decomposition string was corrected to match the generated JavaScript text (`92a3494`).
 
 The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix code. The latest branch head contains the corrective commits; a new CI run on that exact head is required. Do not reuse CI #1469 or #1475 as a PASS for the current head.
+
+
+## 14. YouTube provenance and CI #1483 correction record
+
+- Added G04-M01 to `src/creative/thematic-chapters.mjs` with canonical title, proposed thematic title, reusable theme `mission-lab-investigation`, source mapping/spec paths, and O1/O2/O3/Manual1 session arc. Added an automated YouTube-package test for G04-M01 provenance and session-specific title retention.
+- Bound O1/O2/O3 `input-snapshot.json` files to `chapterCode: G04-M01`; enabled session-specific titles so the chapter-level theme does not overwrite each video's distinct title. O1 metadata/description now explains four positions through 9.999 and the fifth puluh-ribuan position for 10.000.
+- Filled previously null chapter provenance fields in all three YouTube package reports; added matching `chapter-provenance.json` and `theme-reference.json` files. All three report/provenance/theme references were checked for consistency. Packages remain `prepared_not_published` and upload checklists still require operator review.
+- CI #1483 / run `49654612678` ran on the pre-fix commit and failed: `verify` due a missing comma after the G07 catalog entry; player browser smoke due an expected four-place decomposition while the new scanner correctly includes a leading zero in the fifth position. Fixed the catalog separator (`c07b24a`) and changed the expected 7.003 decomposition to `0 + 7.000 + 0 + 0 + 3` (`9c97f23`).
+- The current branch head includes subsequent YouTube provenance/title and workflow updates. No CI run has yet been returned for the exact latest head. Do not mark PASS based on #1483.
+- `G04 AI Source Audit` workflow was adjusted to allow dispatch on `g04-m01-batch1-production-prep` and check out the selected branch, rather than hard-coding `main`. It still requires the owner-configured `GEMINI_API_KEY` repository secret.
