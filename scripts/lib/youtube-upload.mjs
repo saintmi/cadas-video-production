@@ -24,6 +24,8 @@ export async function uploadResumableYouTubeVideo({
   fetcher = fetch,
   chunkSize = 8 * 1024 * 1024,
   maxRecoveryAttempts = 4,
+  initialOffset = 0,
+  reconcileBeforeUpload = false,
   onAcknowledged = async () => {}
 }) {
   const url = new URL(uploadUrl);
@@ -35,7 +37,8 @@ export async function uploadResumableYouTubeVideo({
     throw new Error("Invalid resumable upload chunk or recovery configuration.");
   }
   const total = video.length;
-  let offset = 0;
+  if (!Number.isSafeInteger(initialOffset) || initialOffset < 0 || initialOffset > total) throw new Error("Invalid initial resumable upload offset.");
+  let offset = initialOffset;
   let recoveryAttempts = 0;
 
   const reconcile = async () => {
@@ -47,6 +50,13 @@ export async function uploadResumableYouTubeVideo({
     if (status.status === 200 || status.status === 201) return { offset: total, completed: await readCompletion(status) };
     throw new Error("YouTube upload session could not be reconciled (HTTP " + status.status + ").");
   };
+
+  if (reconcileBeforeUpload) {
+    const recovered = await reconcile();
+    if (recovered.completed) return recovered.completed;
+    offset = recovered.offset;
+    await onAcknowledged(offset);
+  }
 
   while (offset < total) {
     const endExclusive = Math.min(offset + chunkSize, total);
