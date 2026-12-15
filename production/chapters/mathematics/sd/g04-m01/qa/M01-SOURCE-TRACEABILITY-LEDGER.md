@@ -135,3 +135,37 @@ These SHA-256 values are retained as evidence of exactly what those old audits c
 ### Required next audit
 
 Dispatch a third live source audit only after computing SHA-256 for the exact current `chapter.json`, `raw-materials.md`, `thematic-concept.md`, and `references.md` inputs and including the canonical session map/source excerpts in the audit evidence. Require the report to include current hashes, all old findings with explicit dispositions, item-by-item coverage, and fail-closed HOLD for any missing official-source content. Keep qualified human academic approval and workload pilot separate from the AI report.
+
+
+## 7. Current student-safe delivery-map item spot-check — 2026-12-15
+
+**Inspected exact source revision:** `main` at the currently fetched content; Git blob IDs:
+- `raw-materials.md`: `83c5efef99e0a0e4015aef8da775b253b741778a`
+- `thematic-concept.md`: `62888e352448131ce1b9ebc26f7047e36643baf1`
+- `G04-SESSION-STUDENT-DELIVERY-MAP.md`: `dc7bfd652bed50b2bc827674bb40582b10189104`
+- `G04-SESSION-ARCHITECTURE.md`: `ba1ff14ded80cadc3616715330051a3fbf8301aa`
+- `chapter.json`: `c69946b77ecd7179d6fb227e3f3d9c15b08662d6`
+
+This is a manual recomputation of the three current M01 online rows in the canonical student-safe delivery map. It is not an exhaustive generated-HTML or teacher-key audit.
+
+| Delivery-map ID | Independent prompt / transfer prompt | Independent recomputation | Result / scope |
+|---|---|---|---|
+| `M01-C1-O1` | Read 6.080; transfer: read 8.006 and explain the two zero positions. | 6.080 = enam ribu delapan puluh. 8.006 = delapan ribu enam; zeros occupy hundreds and tens. | Arithmetic/notation spot-check PASS. Pedagogical adequacy and full hint/feedback behavior not tested. |
+| `M01-C1-O2` | Value of digit 8 in 2.083; transfer: decompose 5.040 and explain absent hundreds/ones. | 8 is in tens, value 80. 5.040 = 5.000 + 40; no hundreds or ones contribution. | Arithmetic/notation spot-check PASS. |
+| `M01-C1-O3` | Order 2.604, 2.640, 2.046; transfer: round 3.480 to nearest hundred and explain distance. | 2.046 < 2.604 < 2.640. 3.480 is 20 from 3.500 and 80 from 3.400, so nearest hundred is 3.500. | Arithmetic spot-check PASS. Rounding remains a CADAS-authored contextual application; confirm school convention and reviewer disposition before scored mastery. |
+
+### Newly detected cross-document traceability gap
+
+The canonical student-safe delivery map uses item identifiers `G04-M01-C1-O1-IP01`, `...-TR01`, `O2-IP01`, `O2-TR01`, `O3-IP01`, and `O3-TR01`. These six identifiers/prompts are not represented as matching item records in the inspected M01 `raw-materials.md` item table, which instead lists `G04-M01-D01`, `D02`, `M01`, `M02`, `T01`, and `T02`. The thematic concept's older canonical-session addendum also references D01/D02/T01/T02 rather than the delivery-map IP01/TR01 IDs.
+
+This is not evidence that the current delivery-map answers are mathematically wrong. It is a traceability/versioning defect: the current student-facing independent/transfer prompts cannot yet be followed by stable item ID to a matching teacher-side expected answer, rubric, misconception mapping and approved source/CADAS-authored classification. Resolve by either (a) adding the exact six delivery-map items and teacher-only answer/rubric records to the authoritative raw-materials/QA source with stable IDs, or (b) explicitly declaring the map prompts as self-contained student prompts and defining a separate, versioned teacher-evidence record keyed to those exact IDs. Do not copy teacher keys into the student-safe map.
+
+### Workload arithmetic
+
+The three current map rows reconcile exactly:
+- O1: 6 + 4 + 4 + 5 + 1 = 20 minutes.
+- O2: 5 + 6 + 4 + 4 + 1 = 20 minutes.
+- O3: 6 + 5 + 6 + 6 + 2 = 25 minutes.
+- Manual clinic: 5 + 10 + 30 + 10 + 5 = 60 minutes; teacher instruction/demo = 10 minutes.
+
+**Result:** PASS for arithmetic recomputation of these six independent/transfer prompts and planned duration arithmetic only. Workload remains NOT MEASURED; item-to-teacher-key traceability remains OPEN; academic approval remains OPEN.
