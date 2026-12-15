@@ -3053,6 +3053,31 @@ Until the owner completes the final row, this document is a refinement candidate
 
 **Next permitted M01 work:** expand the ledger to every student/teacher item and feedback path in the current dossier/build; compare exact generated student HTML against the safe delivery map and teacher-key sources; inspect prior Gemini audit artifacts and reconcile each AUD finding to current hashes; then request qualified independent academic review and renewed owner approval. Continue to keep G04-004/005 and media/release blocked until source/academic gates pass. No M02–M09 production, external publication, or production runtime action is authorized by this update.
 
+
+## 0.0.6 — Gemini audit artifact reconciliation, 2026-12-15
+
+Two previously retained live Gemini audit artifacts were downloaded and their JSON reports inspected:
+- Run `49221141766`, artifact `16721441310`, audited commit `3eeba18c29e185bd5a5f431e9bb783c607a38832`; disposition HOLD with AUD-001–006.
+- Run `49224406963`, artifact `16722571459`, audited commit `9fc43481ac1c007a3c2ac2e6dba8ecaf62854119`; disposition HOLD with AUD-001–004.
+- Both reports used `gemini-3.8-flash` and the same recorded prompt hash `fcc7648e1c5996ab11362358f0c0aafdea27e4bc36fe28bff242624ef54e0035`.
+
+**Exact revision comparison:** current `main` file contents were fetched and compared with the four dossier files at both audit commits. The first audit's four files all differ from current `main`; the follow-up audit's `raw-materials.md`, `thematic-concept.md`, and `references.md` differ, while `chapter.json` is identical to current `main`. Therefore neither historical audit qualifies as a report on the current complete source bundle. Full old input digests and Git blob identifiers are retained in `qa/M01-SOURCE-TRACEABILITY-LEDGER.md`. Git blob SHA-1 IDs are not the artifact's SHA-256 content digests; exact current SHA-256 inputs must be recomputed in a clean checkout before a third live audit.
+
+**Finding disposition:**
+- First AUD-001 / follow-up AUD-001: current `references.md` now contains short direct excerpts from the Fase B CP (printed p.13) and textbook place-value example (printed p.14), with recorded concept evidence for textbook pp.6, 18 and 26. The narrow excerpt gap is partially resolved; complete item-level traceability and qualified source review remain open.
+- First AUD-002: closed at consistency level. Current metadata now says `mathFastMethod.required=false` and `NO_VALID_SHORTCUT`, matching the standard routine in raw/theme.
+- First AUD-003: closed for deterministic regression implementation. Boundary fixtures are in the backtest matrix and the `verify` gate passes; this is not learner/pedagogical evidence or academic approval.
+- First AUD-004: closed at documentation/ID authority level. Historical H01–H03 clusters are explicitly deprecated; canonical M01 IDs are O1/O2/O3 + manual.
+- First AUD-005 / follow-up AUD-003: still HOLD. No timed Grade-4 workload pilot evidence exists.
+- First AUD-006 / follow-up AUD-004: repository-level public teacher-key exposure is an owner-accepted operational risk (2026-12-14). The student-safe output boundary remains mandatory and CI-enforced; do not relocate keys or alter repository visibility under that accepted decision.
+- Follow-up AUD-002: rounding to tens/hundreds is explicitly labeled CADAS-authored contextual application, not a separate formal CP or textbook chapter competency. Academic review of scope remains required; midpoint 4.850 remains unscored until school convention/rubric is approved.
+
+**Current M01 disposition remains:** source traceability PARTIAL/HOLD; six named draft item answers were recomputed in the ledger, but the full item set / generated HTML has not been exhaustively audited; structural session consistency PASS only; workload NOT RUN; external audit on exact current hashes NOT RUN; qualified academic/owner approval NOT PRESENT; final production and release HOLD.
+
+**Current CI evidence for PR #2 before this update:** Run #1259 / `49481304107`, Run #1260 / `49481601303`, and Run #1261 / `49481651983` each completed SUCCESS 5/5 on their respective intermediate PR heads. Run #1261 on commit `d22fbd022a30ca936c6c3107de2c6b8be10ee4e7` confirms `verify`, `player-browser-smoke`, `api-container-smoke`, `renderer-container-smoke`, and `database-migration-smoke` all passed. Any later ledger/roadmap commit must receive its own CI before its changes can be called PASS.
+
+**Next execution:** compute exact current source SHA-256 values in a clean checkout, dispatch a third M01-only Gemini audit using the latest raw/theme/references/metadata plus canonical session sources, reconcile all prior finding IDs, and retain the new JSON artifact. Obtain a qualified independent human academic disposition and timed Grade-4 workload evidence separately. Do not begin M01 final blueprint/media or M02–M09 production while those gates remain open.
+
 ## 21. Change log
 
 | Version | Date | Change | Approval |
