@@ -1,0 +1,24 @@
+{
+  "status": "prepared_not_published",
+  "chapterCode": null,
+  "canonicalTitle": null,
+  "thematicTitleStatus": null,
+  "reusableThemeId": null,
+  "sourceOfTruth": null,
+  "theme": "adventure-quest",
+  "thumbnail": {
+    "file": "youtube-thumbnail.png",
+    "width": 1280,
+    "height": 720,
+    "mimeType": "image/png",
+    "sha256": "bb994d4c071b850a625273aa09d1d3e570308c509b35c5ddde0cad782d96085f"
+  },
+  "metadataFiles": [
+    "youtube-metadata.json",
+    "youtube-title.txt",
+    "youtube-description.txt",
+    "youtube-tags.csv",
+    "youtube-upload-checklist.json",
+    "input-snapshot.json"
+  ]
+}
