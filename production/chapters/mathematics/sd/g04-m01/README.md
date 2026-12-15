@@ -15,7 +15,7 @@ Dossier ini dibuat dari mapping sumber yang dipin. Keputusan owner 2026-12-15: p
 - Tema: PROPOSED; implementasi visual pilot “Operasi Arsip Rahasia: Buka Kode Kota Numeria” tersedia.
 - HTML: draft preview terintegrasi; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01, materi inti, tiga sesi online, latihan, hint, penyimpanan progres lokal, dan fallback aktivitas bila MP4 belum tersedia. Fallback tidak menandai video sebagai selesai.
 - Implementasi source/delivery-map/HTML saat ini: [CI #1327](https://github.com/saintmi/cadas-video-production/actions/runs/49487615841) PASS 5/5 pada commit `7790dc20ce8c78098b7bd89354a5501626e6c803`. Roadmap-head verification: [CI #1328](https://github.com/saintmi/cadas-video-production/actions/runs/49487868452) SUCCESS pada commit `35171bb67e7c8f742d837507852fe3aa0401b748`. CI PASS membuktikan pemeriksaan teknis yang dijalankan saja; bukan review guru atau bukti hasil belajar.
-- Video MP4/audio final: NOT AVAILABLE pada bukti repository yang diperiksa; produksi media final dan post-render QA masih harus diselesaikan.
+- Video MP4/audio final: NOT AVAILABLE pada bukti repository yang diperiksa; skrip/storyboard O1–O3 telah dibuat, tetapi WAV, SRT/VTT, MP4, dan post-render QA masih harus diselesaikan.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
 - Release: HOLD.
 
@@ -24,6 +24,12 @@ Dossier ini dibuat dari mapping sumber yang dipin. Keputusan owner 2026-12-15: p
 - Auditor harus mengaudit commit terbaru, menjalankan perintah repo sendiri, dan menulis hasil ke [qa/EXTERNAL-AUDIT-REPORT.md](qa/EXTERNAL-AUDIT-REPORT.md).
 - Prompt meminta auditor tidak meminta owner melakukan audit manual dan tidak mengklaim PASS untuk pengujian yang tidak dijalankan.
 - Status “instruksi tersedia” berarti ruang lingkup dan instruksi audit sudah disiapkan; bukan bukti audit telah berjalan atau materi sudah lulus. Review guru Les CADAS dijadwalkan setelah seluruh paket developer selesai.
+
+## Paket produksi aktual
+- [Production Package](outputs/production/PRODUCTION-PACKAGE.md) — status dan daftar deliverable terkini; menggantikan paket historis yang superseded.
+- [Video Script & Storyboard](outputs/production/M01-VIDEO-SCRIPT-STORYBOARD.md) — skrip O1/O2/O3 mengikuti ID dan prompt kanonis.
+- [Teacher Clinic Resource](outputs/production/M01-TEACHER-CLINIC-RESOURCE.md) — panduan klinik manual 60 menit untuk handoff setelah produksi selesai.
+- Canva deck G04-M01 telah diminta melalui Canva AI design job `b9947e39-df52-45b8-ad2e-91f048057a90`; completion, page inspection, dan export hash belum diverifikasi.
 
 ## Standar QA jangka panjang
 Target CADAS adalah satu pipeline QA reusable untuk setiap bab: schema/source validation → item-level independent answer verification → cross-artifact referential checks → student/teacher leakage tests → generated HTML/browser/accessibility tests → real media QA → release manifest. Setiap validator harus memiliki positive dan negative fixtures serta mutation tests untuk membuktikan bahwa kegagalan nyata terdeteksi. Gate harus fail-closed: status akademik, external audit, media QA, dan publication tidak boleh naik hanya karena metadata atau CI umum berwarna hijau. Hasil tiap bab harus menyimpan commit SHA, versi tool, perintah, log, artefak, coverage, temuan, dan bukti penerimaan.
