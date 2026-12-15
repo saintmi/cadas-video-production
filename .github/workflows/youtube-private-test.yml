@@ -68,13 +68,18 @@ jobs:
       - name: Verify exact session iframe binding in Chromium
         run: |
           node scripts/youtube-html-binding-browser-smoke.mjs             production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json             production/chapters/mathematics/sd/g04-m01/outputs/student-html/index.html
+      - name: Stage private test evidence
+        if: always()
+        run: |
+          mkdir -p artifacts/youtube-private-test
+          cp -a /tmp/cadas-youtube-test-fixture/. artifacts/youtube-private-test/ 2>/dev/null || true
       - name: Retain private test evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cadas-youtube-private-mp4-test
           path: |
-            /tmp/cadas-youtube-test-fixture/*
+            artifacts/youtube-private-test/*
             production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json
             production/chapters/mathematics/sd/g04-m01/outputs/student-html/index.html
           if-no-files-found: warn
