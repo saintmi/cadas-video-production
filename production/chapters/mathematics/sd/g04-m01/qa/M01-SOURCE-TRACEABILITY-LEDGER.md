@@ -270,3 +270,22 @@ An item-coverage audit found that the M01 canonical student map tested 4-digit e
 **Mathematical note:** 10.000 = 10 × 1.000. Do not label 10.000 as a four-digit number. Do not require a formal ten-thousands column unless the reviewer confirms that as a separate instructional expectation.
 
 **Status:** source and validator changes committed; newest full CI is required. This closes the explicit upper-bound coverage omission at source level only; no learner performance or academic approval is implied.
+
+
+## 16. Guided-task contract restored; hints now target the activity the player actually renders — 2026-12-15
+
+Inspection of the actual student HTML builder and integrated HTML backtest exposed a deeper contract mismatch. The builder renders the raw/theme `New HTML task` cell as the **guided practice prompt** and attaches the delivery-map's single H1/H2/H3/Feedback ladder to that guided stage. Independent and transfer prompts are rendered as separate later stages. Therefore, the earlier attempt to put separate IP01/TR01 hint ladders into the same cell was not compatible with the current player: the builder parsed only the first generic `Feedback:` and placed the hint controls under guided practice.
+
+**Corrected instructional/data contract:**
+- Raw/theme O1/O2/O3 rows now define distinct guided prompts under H-G04-M01-C1-O1/O2/O3:
+  - O1: read 5.070 and explain the zero placeholders.
+  - O2: decompose 4.206 by place value.
+  - O3: compare 6.407 and 6.470 and identify the first differing place.
+- Raw materials Section 4B contains teacher-side expected answers and scoring evidence for all three guided HTML IDs.
+- Student delivery-map H1/H2/H3/Feedback cells now scaffold these guided prompts. Independent and transfer tasks retain their own separate prompts and teacher evidence in Section 4A; they are not mislabeled as guided tasks.
+- `scripts/backtest-g04-session-delivery-map.mjs` now verifies guided IDs link to one canonical row plus one teacher-evidence row and that the M01 guided evidence table exists.
+- `scripts/backtest-g04-html-preview.mjs` now checks that all three guided prompts are present in generated student HTML, in addition to independent/transfer prompts.
+
+**Privacy boundary:** the raw/theme guided task cell contains only student-facing prompt text; it no longer contains teacher-key references or rubric notes. Teacher answers remain in raw-materials Section 4B and are not injected into the generated student HTML.
+
+**Verification:** the new source/backtest changes require latest-head CI. The prior failures #1300 and #1305 are retained: #1300 found that HTML backtest still expected a single generic Feedback parser; #1305 exposed an assertion-order ReferenceError. Both are being corrected in source/test code, not waived. No PASS until the latest five-job CI completes.
