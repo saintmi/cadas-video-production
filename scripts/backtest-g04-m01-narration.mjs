@@ -9,6 +9,7 @@ import path from "node:path";
 const sessionDir = path.resolve("production/chapters/mathematics/sd/g04-m01/outputs/sessions");
 const deliveryMap = fs.readFileSync(path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"), "utf8");
 const failures = [];
+const normalize = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 const sessions = [
   { id: "M01-C1-O1", targetMinutes: 6, videoId: "V-G04-M01-C1-O1", htmlId: "H-G04-M01-C1-O1",
     requiredNumerals: ["3.286", "7.003", "703", "7.300", "1.025", "8.070", "6.570", "9.005"],
@@ -63,7 +64,6 @@ for (const phrase of validNumberReadings) {
   if (findInvalidWholeNumberReading(phrase)) failures.push(`internal: pronunciation positive test falsely rejected "${phrase}"`);
 }
 
-const normalize = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 const ttsOf = (md) => md.split("\n").filter((line) => line.startsWith("> ")).map((line) => line.slice(2).trim()).join("\n");
 const toSeconds = (m, s) => Number(m) * 60 + Number(s);
 const parseRanges = (md) => {
