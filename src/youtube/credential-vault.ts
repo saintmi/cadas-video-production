@@ -12,17 +12,17 @@ export function parseYouTubeEncryptionKey(encoded: string): Buffer {
   return Buffer.from(encoded, "hex");
 }
 
-export function encryptYouTubeRefreshToken(refreshToken: string, encodedKey: string): string {
-  if (!refreshToken || refreshToken.trim() !== refreshToken) throw new Error("A non-empty refresh token is required.");
+export function encryptYouTubeSecret(secret: string, encodedKey: string): string {
+  if (!secret || secret.trim() !== secret) throw new Error("A non-empty YouTube secret is required.");
   const key = parseYouTubeEncryptionKey(encodedKey);
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
-  const ciphertext = Buffer.concat([cipher.update(refreshToken, "utf8"), cipher.final()]);
+  const ciphertext = Buffer.concat([cipher.update(secret, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
   return ["v1", iv.toString("base64url"), tag.toString("base64url"), ciphertext.toString("base64url")].join(".");
 }
 
-export function decryptYouTubeRefreshToken(envelope: string, encodedKey: string): string {
+export function decryptYouTubeSecret(envelope: string, encodedKey: string): string {
   const key = parseYouTubeEncryptionKey(encodedKey);
   const parts = envelope.split(".");
   if (parts.length !== 4 || parts[0] !== "v1") throw new Error("Unsupported YouTube credential envelope.");
@@ -38,4 +38,13 @@ export function decryptYouTubeRefreshToken(envelope: string, encodedKey: string)
   } catch {
     throw new Error("YouTube credential authentication failed.");
   }
+}
+
+/** Backward-compatible, purpose-specific wrappers for stored OAuth refresh tokens. */
+export function encryptYouTubeRefreshToken(refreshToken: string, encodedKey: string): string {
+  return encryptYouTubeSecret(refreshToken, encodedKey);
+}
+
+export function decryptYouTubeRefreshToken(envelope: string, encodedKey: string): string {
+  return decryptYouTubeSecret(envelope, encodedKey);
 }
