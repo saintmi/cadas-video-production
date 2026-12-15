@@ -254,3 +254,19 @@ A follow-on review found the same structural weakness in O3: the original shared
 **Validator extension:** the delivery-map backtest now requires independent and transfer-specific hint/feedback ladders for both M01 O2 and O3. O1 retains one shared ladder because both prompts are the same reading/zero-placeholder skill.
 
 This is a source-level pedagogical consistency correction. It does not prove actual Grade-4 comprehension or workload; latest full CI is still required.
+
+
+## 15. Explicit 10.000 upper-bound coverage added — 2026-12-15
+
+An item-coverage audit found that the M01 canonical student map tested 4-digit examples with internal zeros but did not explicitly assess the chapter's stated upper boundary, 10.000. The official Grade IV textbook learning objectives say “membaca bilangan cacah sampai 10.000” and “menuliskan bilangan cacah sampai 10.000” (printed p. 2; PDF page index 13); the book's final section-D exercise asks learners to decompose Rp10.000 (printed p. 28). This establishes the boundary value as part of the chapter's content, while the book's worked place-value table itself uses four columns. The evidence does not require CADAS to invent a fifth column; it supports teaching 10.000 as **sepuluh ribu / 10 ribuan**.
+
+**Correction:**
+- M01 O1 transfer prompt now includes reading 10.000 as the chapter upper boundary, alongside 8.006 and its two zero positions.
+- O1 hints/feedback and teacher evidence now state that 10.000 is read as sepuluh ribu and can be expressed as 10 ribuan.
+- Raw materials and thematic concept identify the boundary explicitly and distinguish it from four-digit examples.
+- `references.md` records the official textbook p. 28 decomposition exercise as the source anchor.
+- The delivery-map backtest now fails if O1 omits 10.000 in the transfer prompt, sepuluh ribu in hints, the raw/theme boundary explanation, or the official p. 28 reference anchor.
+
+**Mathematical note:** 10.000 = 10 × 1.000. Do not label 10.000 as a four-digit number. Do not require a formal ten-thousands column unless the reviewer confirms that as a separate instructional expectation.
+
+**Status:** source and validator changes committed; newest full CI is required. This closes the explicit upper-bound coverage omission at source level only; no learner performance or academic approval is implied.
