@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Pool } from "pg";
 import { bearerToken } from "./auth.js";
 import { createApiServer } from "./api.js";
+import { createBoundOAuthState } from "../youtube/google-api.js";
 
 describe("OIDC bearer parsing", () => {
   it("accepts a single bearer token and rejects malformed authorization", () => {
@@ -20,8 +21,8 @@ describe("control-plane HTTP boundary", () => {
     server = undefined;
   });
 
-  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false) {
-    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled });
+  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false, youtubeOAuth?: { config: { clientId: string; clientSecret: string; redirectUri: string }; stateSecret: string; encryptionKey: string; expectedChannelId: string }) {
+    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled, youtubeOAuth });
     await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
@@ -91,5 +92,86 @@ describe("control-plane HTTP boundary", () => {
     );
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("SELECT id,video_id,manifest_version_id"))).toBe(false);
     expect(client.release).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+describe("YouTube OAuth HTTP callback", () => {
+  let server: ReturnType<typeof createApiServer> | undefined;
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    if (server?.listening) await new Promise<void>((resolve, reject) => server?.close((error) => error ? reject(error) : resolve()));
+    server = undefined;
+  });
+
+  const actor = { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", issuer: "https://issuer.example", subject: "youtube-owner" };
+  const oauth = {
+    config: { clientId: "client-id", clientSecret: "client-secret", redirectUri: "https://cadas.example/api/youtube/oauth/callback" },
+    stateSecret: "a".repeat(32),
+    encryptionKey: Buffer.alloc(32, 7).toString("base64"),
+    expectedChannelId: "UC2og7gtOGHFXm7rpSGpljLQ"
+  };
+
+  async function listenCallback(clientQuery: ReturnType<typeof vi.fn>) {
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    server = createApiServer({ pool, authenticate: vi.fn(), contextSecret: "ab".repeat(32), youtubeOAuth: oauth });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    return { base: "http://127.0.0.1:" + address.port, client };
+  }
+
+  it("rejects malformed and expired callback state before opening a database connection", async () => {
+    const connect = vi.fn();
+    const pool = { query: vi.fn(), connect } as unknown as Pool;
+    server = createApiServer({ pool, authenticate: vi.fn(), contextSecret: "ab".repeat(32), youtubeOAuth: oauth });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    const base = "http://127.0.0.1:" + address.port;
+    const response = await fetch(base + "/api/youtube/oauth/callback?code=code&state=invalid");
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: { code: "INVALID_OAUTH_STATE" } });
+    expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("completes callback only for the expected channel and stores an encrypted refresh token", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const nonce = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")).nonce;
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "access-secret", refresh_token: "refresh-secret", expires_in: 3600, token_type: "Bearer" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [{ id: oauth.expectedChannelId, snippet: { title: "MathMastery RPG" } }] }), { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await fetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({ status: "connected", channel: { id: oauth.expectedChannelId, title: "MathMastery RPG" } });
+    expect(JSON.stringify(body)).not.toContain("refresh-secret");
+    const insert = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"));
+    expect(insert).toBeDefined();
+    expect(String(insert?.[1]?.[3])).not.toContain("refresh-secret");
+    expect(String(insert?.[1]?.[3])).toContain(":");
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_oauth_states SET consumed_at"))).toBe(true);
+    expect(nonce).toBeTruthy();
+  });
+
+  it("rejects a callback initiated by a different or deactivated CADAS operator", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const response = await fetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: "OAUTH_ACTOR_MISMATCH" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("youtube_connections"))).toBe(false);
   });
 });
