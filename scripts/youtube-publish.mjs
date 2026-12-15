@@ -91,7 +91,7 @@ async function withYouTubeOwnerContext(run) {
   }
 }
 
-function publicationRecord(row, title) {
+function publicationRecord(row) {
   return {
     schemaVersion: "1.0.0",
     status: "published_verified",
@@ -99,7 +99,7 @@ function publicationRecord(row, title) {
     sessionId: row.session_id,
     videoId: row.video_id,
     channelId: row.channel_id,
-    title,
+    title: row.title,
     privacyStatus: row.privacy_status,
     watchUrl: row.watch_url,
     embedUrl: row.embed_url,
@@ -149,11 +149,11 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
 
   if (job.status === "verified") {
     const existingPublication = await client.query(
-      "SELECT chapter_code,session_id,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
+      "SELECT chapter_code,session_id,title,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
       [job.id]
     );
     if (!existingPublication.rows[0]) throw new Error("Verified upload job has no immutable publication record; refusing to upload again.");
-    const record = publicationRecord(existingPublication.rows[0], safeMetadata.title);
+    const record = publicationRecord(existingPublication.rows[0]);
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, JSON.stringify(record, null, 2) + "\n");
     process.stdout.write(JSON.stringify({ status: record.status, videoId: record.videoId, watchUrl: record.watchUrl, privacyStatus: record.privacyStatus, sourceVideoSha256: sourceHash, outputPath, idempotentReplay: true }, null, 2) + "\n");
@@ -279,8 +279,8 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
       [job.id, videoId]
     );
     await client.query(
-      "INSERT INTO cadas_video.youtube_publications(upload_job_id,owner_user_id,channel_id,chapter_code,session_id,source_video_sha256,video_id,watch_url,embed_url,privacy_status,processing_status,duration_seconds,thumbnail_status,verification_evidence,verified_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'succeeded',$11,'uploaded',$12::jsonb,now()) ON CONFLICT(upload_job_id) DO NOTHING",
-      [job.id, ownerUserId, expectedChannelId, chapterCode, sessionId, sourceHash, videoId, "https://www.youtube.com/watch?v=" + videoId, "https://www.youtube-nocookie.com/embed/" + videoId, actualPrivacy, processing.durationSeconds, JSON.stringify(recordEvidence)]
+      "INSERT INTO cadas_video.youtube_publications(upload_job_id,owner_user_id,channel_id,chapter_code,session_id,title,source_video_sha256,video_id,watch_url,embed_url,privacy_status,processing_status,duration_seconds,thumbnail_status,verification_evidence,verified_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'succeeded',$12,'uploaded',$13::jsonb,now()) ON CONFLICT(upload_job_id) DO NOTHING",
+      [job.id, ownerUserId, expectedChannelId, chapterCode, sessionId, publishedVideo.snippet?.title ?? safeMetadata.title, sourceHash, videoId, "https://www.youtube.com/watch?v=" + videoId, "https://www.youtube-nocookie.com/embed/" + videoId, actualPrivacy, processing.durationSeconds, JSON.stringify(recordEvidence)]
     );
     await client.query("COMMIT");
   } catch (error) {
@@ -289,11 +289,11 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
   }
 
   const saved = await client.query(
-    "SELECT chapter_code,session_id,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
+    "SELECT chapter_code,session_id,title,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
     [job.id]
   );
   if (!saved.rows[0]) throw new Error("YouTube publication record was not persisted.");
-  const record = publicationRecord(saved.rows[0], publishedVideo.snippet?.title ?? safeMetadata.title);
+  const record = publicationRecord(saved.rows[0]);
   record.playlistId = playlistId;
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(record, null, 2) + "\n");
