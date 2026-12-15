@@ -3003,6 +3003,45 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ---
 
+
+
+## 0.0.4 — Audit and execution update, 2026-12-15
+
+**Audit scope:** current main roadmap, production authority/entry-point, canonical Mathematics session planning, G04-M01 chapter metadata/README/references/raw materials/thematic concept, shared G04 session architecture and student-safe delivery map, integrated G04 audit, blocker register, PR #1 diff and GitHub Actions evidence.
+
+### Repository governance and PR #1
+
+- PR #1 (`docs/verify-branch-protection-20261215` → `main`) remains **OPEN / NOT MERGED**. Head: `5bbbc693fee2e5ed85f2c85c9a576508acd67c5a`.
+- CI run #1258 / `49464102078` on that exact PR head completed **SUCCESS, 5/5**: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`. Vercel Preview separately reports Ready. CI and Preview do not constitute PR approval or merge.
+- GitHub review API currently reports zero review submissions. The branch-protection ruleset requires one approval. Do not self-approve, bypass the ruleset, or merge before required approval is recorded.
+- PR changes only `docs/operations/BLOCKER-REGISTER.md` and `roadmap.md`; it reconciles a stale GH-01 OPEN statement against the verified active `protect-main` ruleset (ID `29549780`). Keep that change pending merge; do not create a duplicate direct-to-main edit.
+
+### G04-M01 source/session audit
+
+- The production entry-point confirms the hierarchy: session planning is the mandatory cross-grade mapping authority; each chapter's `references.md`, `raw-materials.md`, and `thematic-concept.md` are the maintained chapter sources; README and `chapter.json` are index/metadata only.
+- Canonical Mathematics session planning and shared G04 session architecture agree: G04 has 9 chapters, 12 cycles and 48 sessions (36 online + 12 manual); M01 is one cycle / 4 sessions (O1, O2, O3, manual) and therefore 3 online session units. Do not count historical H01–H03 clusters as final session IDs.
+- The M01 student-safe delivery map contains O1/O2/O3 and a manual clinic row. Planned online workloads are 20, 20 and 25 minutes; the manual clinic allocates 10 minutes teacher instruction/demo and 50 minutes student evidence/practice/feedback/transfer within 60 minutes. These remain estimates, not measured Grade-4 performance.
+- M01 pins CADAS mapping/specification commit `cfd5aedd94476c491748a7e391342fe54757540e`. Official Fase B CP / textbook excerpts are recorded, and references distinguish source-backed concepts from CADAS-authored transfer/rounding applications. The crosswalk does not establish item-by-item support for every prompt, key, hint and feedback path. Revised-hash claim-level audit remains open.
+- Raw materials explicitly classify nearest-tens/hundreds rounding and midpoint cases as CADAS-authored estimation applications, not quoted textbook competencies. Exact midpoint scoring remains unresolved until the school convention/rubric is approved. Do not treat the historical `4.850` half-up fixture as an approved student mastery rule.
+- Chapter README, metadata and QA README retain academic/release HOLD; metadata records owner review invalidated by raw/theme/session revisions; academic review is pending; external audit is not run. The expected `qa/EXTERNAL-AUDIT-REPORT.md` is absent. The 2026-12-12 owner approval record predates the revisions and cannot close current-hash approval.
+- Integrated G04 audit is an internal content PASS only. It explicitly states external academic audit has not run, workload is not measured, and final production remains HOLD. No inspected evidence establishes a real Charon WAV, final MP4, YouTube publication or exact real-video HTML binding.
+
+### Status disposition and next work
+
+| Gate | Disposition after this audit | Evidence / next action |
+|---|---|---|
+| PR #1 / GH-01 | CI PASS; merge pending | Obtain required approval; merge PR; verify resulting main head. |
+| G04-001 session plan | HOLD | Structure reconciled; qualified academic review and current-hash owner approval remain required. |
+| G04-002 M01 source claims | IN PROGRESS / HOLD | Build claim-to-source ledger for every taught claim, example, item, answer, hint and feedback on current hashes; label CADAS-authored claims; flag missing evidence. |
+| G04-003 academic/AI audit | HOLD | Re-run current prompt against exact dossier/source/session-map hashes after assembling complete source inputs; reconcile prior AUD-001–006 and AUD-001–004 findings; attach complete report. Qualified human academic review remains separate. |
+| G04-003 workload | HOLD | Run a representative Grade-4 timed pilot or obtain an explicit owner-approved alternative; do not substitute estimated minutes or inference. Preserve the 15-minute teacher cap for manual clinic. |
+| G04-004/005 blueprint/freeze | BLOCKED | No rebuild/freeze until M01 source and academic gate closure. Historical production package remains superseded/HOLD. |
+| Real production/media/YouTube | BLOCKED | No real Charon generation, final MP4, upload, public release or student release without current approved source hashes and separate credentials/runtime/publication authorizations. |
+
+**Immediate permitted execution:** finish a source-claim evidence ledger and a machine-checkable cross-artifact consistency check for M01; prepare, but do not self-certify, the external audit evidence bundle. Keep M02–M09 production and media generation blocked under the G04-first sequencing rule. No OCR, Canva mandate, new database/project, production migration, credential rotation, or broad architecture expansion is introduced.
+
+**Verification boundary:** this entry records read-only repository/CI inspection and PR CI already completed. It does not claim a local clean checkout, new live Gemini audit, Grade-4 learner pilot, real media generation or external academic review.
+
 ## 21. Change log
 
 | Version | Date | Change | Approval |
