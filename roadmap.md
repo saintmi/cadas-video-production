@@ -3061,3 +3061,12 @@ The direct source comparison found a boundary inconsistency that blocks academic
 - Recorded the CI finding and recovery in the G04-M01 Batch 1 QA report. A new CI run for the post-recovery head is still required; do not reuse the earlier #1464 PASS as evidence for the corrected workflow.
 - The current academic blocker remains: canonical title/scope says “sampai 10.000”, while the instructional model only defines four place-value positions. Resolve explicitly in source materials, thematic concept, O1 narration/slides/HTML, and validators before academic approval. Do not quietly narrow to 9.999 or claim 10.000 is taught.
 - Production blockers remain: actual Charon audio, measured audio and subtitle timing, final MP4/post-render QA, verified Canva deck or approved deterministic slide render, workload validation, independent academic review, external audit, and renewed owner approval tied to current hashes.
+
+
+### 0.0.3.4 — CI evidence boundary and manifest refresh, 2026-12-16
+
+- Confirmed CI #1469 / run `49598325848` SUCCESS with 5/5 jobs on commit `2ed2ef6de6c377af51d71337a2577b06f7614284`; this is post-slide-plan recovery but pre-inclusive-10.000 alignment.
+- Updated all three session manifests with the current raw-materials and thematic-concept SHA-256 values. O1 narration, TTS, storyboard and slide-plan hashes/byte counts were refreshed. O1 TTS was regenerated from narration blockquotes and exact synchronization was checked.
+- Validator now requires `10.000`, “sepuluh ribu”, and “puluh ribuan” in O1 and rejects the obsolete phrase “kode empat digit sampai sepuluh ribu”.
+- Current PR head is newer than CI #1469; no fresh run is returned yet. Do not mark the new changes PASS until CI runs on the exact current head.
+- Still required: rebuild generated student HTML from current sources, run HTML/player/browser and full backtests, create/verify Canva slide deck or deterministic render, generate real Charon WAV in the secure Voice Studio environment, measure duration and caption timing, render MP4, perform post-render media QA, obtain independent academic/external audit and workload evidence, then bind approval to final hashes. No public YouTube upload or release authorization is implied.
