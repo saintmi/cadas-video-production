@@ -4,6 +4,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
+process.env.CADAS_ALLOW_PRIVATE_YOUTUBE_PUBLICATION = "true";
 const chapterDir = path.join(root, "production/chapters/mathematics/sd/g04-m01");
 const publicationDir = path.join(chapterDir, "outputs/youtube-publications");
 const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
