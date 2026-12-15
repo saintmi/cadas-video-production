@@ -149,3 +149,21 @@ Still open:
 - Migrations 0008–0011 are applied only in disposable CI. No persistent database migration, production bucket, worker credentials, deployment or publication actions were performed.
 - CI #1202 / run 49342704811 was running when this update was prepared; do not mark B-04 PASS until all five jobs complete successfully.
 
+
+
+## Vercel runtime register — 2026-12-15 (independent re-verification)
+
+**Verified main:** `34942dd06499e4afd7ff35ebba978a4591212234`. **Production deployment:** `dpl_DLYaZ9Ee4bKT7u8PfjpbWZqg7U7q` READY on the same commit. **CI:** run #1238 / `49433435852`, SUCCESS, five jobs PASS.
+
+| ID | Priority | Area | Status and remaining work |
+|---|---|---|---|
+| VR-01 | P0 | Vercel runtime compute | **CLOSED at deployment-verification level.** Frontend/API Services are live; /api routing and live health endpoint verified. Readiness remains 503 because production configuration is absent. |
+| VR-02 | P0 | Render worker Daemon | **DECLARED, IDLE BY DESIGN.** `instances: {"iad1": 0}`; no worker process or production job execution. Do not scale without owner authorization and prerequisites. |
+| VR-03 | P0 | Runtime credentials | **OPEN — owner action.** Vercel environment inventory is empty. API readiness names DATABASE_URL, OIDC_ISSUER, OIDC_AUDIENCE, OIDC_JWKS_URL and API_CONTEXT_SECRET as missing. |
+| VR-04 | P1 | Persistent database | **BLOCKED.** Migrations 0001–0011 remain disposable-CI-only; no production target or authorized migration verified. |
+| VR-05 | P1 | Private object storage and worker credentials | **BLOCKED.** No production bucket/credentials verified; worker remains at zero instances and render enqueue remains disabled. |
+| VR-06 | P2 | Observability | **OPEN.** Current plan runtime log retention is reported as one hour; durable metrics/alerts remain unverified. |
+| VR-07 | P1 | CI runtime/config guard | **OPEN.** CI #1238 API job only builds the image; it does not run the prepared HTTP health/auth smoke. Config validation script exists but is not invoked by the workflow. Add both checks and require them to pass. |
+| VR-08 | P2 | Repository documentation | **OPEN until the runtime configuration document is committed and verified on main.** A local prepared file is not repository evidence. |
+
+**Important evidence correction:** CI #1238 PASS does not prove API container HTTP smoke or `validate-vercel-config` execution. Its `api-container-smoke` job completed only the Docker image build step. The deployed Vercel endpoints were independently checked separately. No production DB migration, bucket provisioning, credential creation, worker activation, queue enablement, SSO/protection change, academic approval or publication was performed.
