@@ -325,8 +325,9 @@ describe("YouTube connection HTTP lifecycle", () => {
     vi.stubGlobal("fetch", fetcher);
     const response = await realFetch(base + "/api/youtube/connection", { method: "DELETE", headers: { authorization: "Bearer valid" } });
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ disconnected: true, googleRevocation: "failed" });
+    const body = await response.json();
+    expect(body).toMatchObject({ disconnected: true, googleRevocation: "failed" });
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_connections SET disconnected_at=now()") )).toBe(true);
-    expect(JSON.stringify(await response.clone().json())).not.toContain("refresh-secret");
+    expect(JSON.stringify(body)).not.toContain("refresh-secret");
   });
 });
