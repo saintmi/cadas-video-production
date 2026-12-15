@@ -131,7 +131,7 @@ describe("YouTube OAuth HTTP callback", () => {
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
     const base = "http://127.0.0.1:" + address.port;
-    const response = await fetch(base + "/api/youtube/oauth/callback?code=code&state=invalid");
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=code&state=invalid");
     expect(response.status).toBe(400);
     expect(await response.json()).toMatchObject({ error: { code: "INVALID_OAUTH_STATE" } });
     expect(connect).not.toHaveBeenCalled();
@@ -170,7 +170,7 @@ describe("YouTube OAuth HTTP callback", () => {
       return { rows: [], rowCount: 0 };
     });
     const { base } = await listenCallback(clientQuery);
-    const response = await fetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=one-time-code&state=" + encodeURIComponent(state));
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: { code: "OAUTH_ACTOR_MISMATCH" } });
     expect(clientQuery.mock.calls.some(([sql]) => sql.includes("youtube_connections"))).toBe(false);
