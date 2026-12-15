@@ -314,3 +314,13 @@ A further student-output review found that putting internal independent/transfer
 **Validator:** still requires exactly one ID in the student-safe map, two in raw materials (teacher answer table + crosswalk), and one in thematic concept (crosswalk); it now also requires the crosswalk heading in both source documents. This keeps traceability without exposing internal IDs in generated lesson evidence copy.
 
 This supersedes the placement described in Section 17; the item links remain intact but now live in dedicated crosswalk sections, not the rendered evidence cell. The newest full CI must verify both the map validator and integrated HTML backtest.
+
+
+## 19. Latest integrated HTML backtest findings corrected — 2026-12-15
+
+CI #1320 / 49487313882 identified two issues after the guided-task and 10.000 changes:
+
+1. The added 10.000 boundary example had also been placed in the teacher-only “Contoh kerja tambahan” bullet list, raising its expected QA fixture count from 8 to 9. The example already exists in the student-facing reading section and in the O1 teacher evidence; the duplicate teacher-only bullet was unnecessary and has been removed. The student/teacher boundary remains intact.
+2. O3 guided feedback used the literal less-than symbol `<`. The builder correctly HTML-escapes it to `&lt;`, while the backtest compared the unescaped source string against generated HTML. The feedback wording is now “6.407 lebih kecil daripada 6.470 …”, preserving the explanation without a raw HTML metacharacter.
+
+These are source/test contract corrections, not reasons to weaken the backtest. Re-run latest full CI and verify both the 8-bullet teacher-only fixture and O3 feedback in generated HTML.
