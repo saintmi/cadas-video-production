@@ -108,7 +108,7 @@ describe("YouTube OAuth HTTP callback", () => {
   const oauth = {
     config: { clientId: "client-id", clientSecret: "client-secret", redirectUri: "https://cadas.example/api/youtube/oauth/callback" },
     stateSecret: "a".repeat(32),
-    encryptionKey: Buffer.alloc(32, 7).toString("base64"),
+    encryptionKey: "07".repeat(32),
     expectedChannelId: "UC2og7gtOGHFXm7rpSGpljLQ"
   };
 
@@ -157,7 +157,7 @@ describe("YouTube OAuth HTTP callback", () => {
     const insert = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"));
     expect(insert).toBeDefined();
     expect(String(insert?.[1]?.[3])).not.toContain("refresh-secret");
-    expect(String(insert?.[1]?.[3])).toContain(":");
+    expect(String(insert?.[1]?.[3])).toMatch(/^v1\\./);
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_oauth_states SET consumed_at"))).toBe(true);
     expect(nonce).toBeTruthy();
   });
