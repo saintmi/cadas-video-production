@@ -11,7 +11,7 @@ function run(command, args) {
 const mp4 = path.join(output, "cadas-youtube-private-test.mp4");
 const thumbnail = path.join(output, "youtube-thumbnail.png");
 const metadata = path.join(output, "youtube-metadata.json");
-run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0x17324d:s=1280x720:r=25:d=8", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=8", "-vf", "drawtext=text='CADAS YOUTUBE PRIVATE TEST':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=(h-text_h)/2", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", mp4]);
+run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0x17324d:s=1280x720:r=25:d=8", "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=8", "-vf", "drawtext=text='CADAS YOUTUBE PRIVATE TEST':fontcolor=white:fontsize=48:x=(w-text_w)/2:y=(h-text_h)/2", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-fflags", "+bitexact", "-map_metadata", "-1", "-metadata", "creation_time=2020-01-01T00:00:00Z", "-threads", "1", "-movflags", "+faststart", mp4]);
 run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-frames:v", "1", "-vf", "scale=1280:720", thumbnail]);
 const probe = spawnSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", mp4], { encoding: "utf8" });
 if (probe.status !== 0) throw new Error("ffprobe failed to inspect generated MP4.");
