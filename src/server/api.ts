@@ -200,7 +200,7 @@ export function createApiServer(deps: ApiDependencies): Server {
         }
         if (method === "DELETE" && url.pathname === "/api/youtube/connection") {
           const removed = await client.query<{ channel_id: string }>(
-            "UPDATE cadas_video.youtube_connections SET disconnected_at=now(),updated_at=now(),refresh_token_envelope='revoked' WHERE owner_user_id=$1 AND disconnected_at IS NULL RETURNING channel_id",
+            "UPDATE cadas_video.youtube_connections SET disconnected_at=now(),updated_at=now(),refresh_token_envelope=NULL WHERE owner_user_id=$1 AND disconnected_at IS NULL RETURNING channel_id",
             [actor.id]
           );
           if (removed.rows[0]) await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,'{}'::jsonb)", [actor.id, removed.rows[0].channel_id]);
