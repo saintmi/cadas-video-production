@@ -35,6 +35,15 @@ for (const line of online) {
       if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O2: ${kind} hint ladder must include H1/H2/H3`);
     }
   }
+  if (sessionId === "M01-C1-O3") {
+    const transferStart = (hints ?? "").indexOf("TR01 hints:");
+    const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
+    const transferHints = transferStart >= 0 ? hints.slice(transferStart) : "";
+    for (const [kind, value] of [["IP01", independentHints], ["TR01", transferHints]]) {
+      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} Feedback:`)) failures.push("M01 O3: independent and transfer tasks must each have their own hint/feedback ladder");
+      if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O3: ${kind} hint ladder must include H1/H2/H3`);
+    }
+  }
   if (!/(20|25) min/.test(workload ?? "")) failures.push(`${sessionId}: online workload estimate must be 20 or 25 min`);
   for (const id of [videoId, guidedId, independentId, transferId]) { if (taskIds.has(id)) failures.push(`${sessionId}: duplicate delivery ID ${id}`); taskIds.add(id); }
   const chapter = `g04-${sessionId.slice(0, 3).toLowerCase()}`;
