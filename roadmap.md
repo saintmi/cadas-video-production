@@ -3522,3 +3522,41 @@ The M01 HTML file is 38,669 bytes, SHA-256 `5b35fb542f1e31181ed0b3b46a0c61a720b5
 5. Only after all developer deliverables are complete, hand off to Les CADAS teachers for academic review. This deferral is fixed and is not an active blocker.
 
 **Evidence distinction:** deck text audit PASS; CI #1339 PASS; M01 production remains IN PROGRESS; media/release remains HOLD.
+
+
+## 0.0.30 — CI #1341 and retained M01 responsive HTML visual QA, 2026-12-15
+
+### Roadmap-head CI result
+- Run #1341 / 49533023069, on commit 9153874ae532acea019e4f28ac7197aad339cd5d: **SUCCESS, 5/5 jobs PASS**.
+- Jobs: verify, api-container-smoke, player-browser-smoke, renderer-container-smoke, database-migration-smoke.
+- Verify includes G04 source/preflight and session-map backtests, arithmetic fixtures, M09 integration check, video segment-map check, dependency/security checks, typecheck, unit/contract tests, lint, production build, HTML package build and preview/release-hold checks.
+- Renderer smoke is synthetic slide+narration; it is not proof of final M01 MP4 production.
+
+### M01 responsive HTML preview — evidence inspected
+- Downloaded and visually inspected CI artifact 16875726708 (cadas-g04-m01-animated-visual-qa; artifact SHA-256 421823f1bf10dd34ac440a6b932578c6d22367ad774ece745db1c706b89b804c).
+- Desktop screenshot: 1280×5013; SHA-256 9ccebeb52e65dbbc0ad7b82ec34ebdb14784f01a68d34840a43ea4ec462b8fad.
+- Mobile screenshot: 390×7537; SHA-256 8d6bdadc8bb5c1fe67ac3767f7a28c603bddb88f6c111802cbe6ce673cc8857a.
+- Responsive layout and mobile vertical stacking: **PASS for draft preview**. The draft-only banner remains visible.
+- Interactive Numeria example comparing 5.308 and 5.380 is supported by raw-materials.md (5.308 < 5.380). The 3.286 decomposition and 7.003 zero-placeholder explanation are visually present.
+- All three O1/O2/O3 cards explicitly report missing MP4 and provide the interactive fallback; they do not falsely mark a video complete.
+- Evidence report: production/chapters/mathematics/sd/g04-m01/outputs/production/M01-HTML-VISUAL-QA-2026-12-15.md.
+
+### What this PASS does not close
+- This is generated student HTML preview screenshot review, not final HTML release.
+- Accessibility/keyboard/screen-reader audit, full persistence/resume evidence, real media playback, actual MP4/WAV/SRT/VTT and final package manifest remain open.
+- Canva 12-page deck DAHdyjj_Kcs has text-coverage PASS only. Its individual page visual QA, export, exported checksum and O1/O2/O3 timecode map remain unverified.
+- Charon voice generation remains blocked until a supported authenticated POST/operator automation path is available. Do not bypass auth, expose secrets, or substitute voice providers.
+
+### Updated production package
+- PRODUCTION-PACKAGE.md now correctly identifies the 12-page deck as the active design and the prior 8-page design as reference only.
+- It records CI #1341 responsive HTML preview evidence and maintains the media/release HOLD.
+- CI #1341 validates commit 9153874; the documentation commits that follow require their own workflow result before their head is called CI-green.
+
+### Next execution order
+1. Continue resolving the secure Charon synthesis route without weakening authentication. Check supported Voice Studio/operator automation paths; if unavailable, document the exact missing integration contract and finish all independent work.
+2. Obtain a supported way to inspect/export the Canva 12-page deck. Do not label page-level visual QA or export complete based on extracted text or HTML screenshots.
+3. Complete actual WAV, measured duration, captions, MP4 rendering and media decode/sync QA; regenerate M01 HTML with real media.
+4. Run accessibility, persistence/resume and final browser QA; create exact-hash final manifest.
+5. Only then hand off to Les CADAS teachers and run independent external LLM audit against the exact completed package.
+
+**Scope remains G04-M01 only.** Shared CI may exercise M02–M09 but no other chapter is being produced. Teacher academic review remains deferred until the complete developer package exists.
