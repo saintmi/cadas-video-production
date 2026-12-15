@@ -100,6 +100,10 @@ export function createApiServer(deps: ApiDependencies): Server {
   return createServer(async (request, response) => {
     const method = request.method ?? "GET";
     const url = new URL(request.url ?? "/", "http://localhost");
+    if (method === "GET" && url.pathname === "/api/health/live") {
+      send(response, 200, { status: "live" });
+      return;
+    }
     if (method === "GET" && url.pathname === "/api/health/ready") {
       try { await deps.pool.query("SELECT 1"); send(response, 200, { status: "ready" }); }
       catch { send(response, 503, { status: "not_ready" }); }
@@ -165,7 +169,7 @@ export function createApiServer(deps: ApiDependencies): Server {
           if (!await requireRole(client, projectId, actor.id, ["administrator"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Project not found." } } };
           const deleted = await client.query("DELETE FROM cadas_video.project_members WHERE project_id=$1 AND user_id=$2 AND role=$3", [projectId, userId, role]);
           if (!deleted.rowCount) return { status: 404, body: { error: { code: "MEMBERSHIP_NOT_FOUND", message: "Project membership not found." } } };
-          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_removed','project_member',$2,$3::jsonb)", [actor.id, userId + ":" + role, JSON.stringify({ projectId, userId, role })]);
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_removed','project_member',$2,$3::jsonb)", [actor.id, userId + ":" + role, JSON.stringify({ projectId, userId: parsed.data.userId, role: parsed.data.role })]);
           return { status: 200, body: { userId, role, removed: true } };
         }
 
