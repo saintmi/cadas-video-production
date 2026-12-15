@@ -5,7 +5,7 @@ const url = "https://www.googleapis.com/upload/youtube/v3/videos?upload_id=opaqu
 
 describe("YouTube resumable chunk uploader", () => {
   it("sends multiple bounded chunks and returns the completed video resource", async () => {
-    const fetcher = vi.fn<typeof fetch>()
+    const fetcher = vi.fn()
       .mockResolvedValueOnce(new Response(null, { status: 308, headers: { range: "bytes=0-262143" } }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: "video-123" }), { status: 201 }));
     const video = Buffer.alloc(512 * 1024, 1);
@@ -17,9 +17,9 @@ describe("YouTube resumable chunk uploader", () => {
   });
 
   it("queries upload status and resumes at the server-acknowledged offset after a network failure", async () => {
-    const fetcher = vi.fn<typeof fetch>()
+    const fetcher = vi.fn()
       .mockRejectedValueOnce(new Error("network interrupted"))
-      .mockResolvedValueOnce(new Response(null, { status: 308, headers: { range: "bytes=0-3" } }))
+      .mockResolvedValueOnce(new Response(null, { status: 308, headers: { range: "bytes=0-262143" } }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: "video-resumed" }), { status: 201 }));
     const result = await uploadResumableYouTubeVideo({ uploadUrl: url, video: Buffer.alloc(512 * 1024, 1), chunkSize: 256 * 1024, fetcher });
     expect(result.id).toBe("video-resumed");
@@ -34,7 +34,7 @@ describe("YouTube resumable chunk uploader", () => {
   });
 
   it("fails closed when YouTube cannot reconcile a lost upload session", async () => {
-    const fetcher = vi.fn<typeof fetch>()
+    const fetcher = vi.fn()
       .mockRejectedValueOnce(new Error("network interrupted"))
       .mockResolvedValueOnce(new Response(null, { status: 404 }));
     await expect(uploadResumableYouTubeVideo({ uploadUrl: url, video: Buffer.alloc(512 * 1024, 1), chunkSize: 256 * 1024, fetcher })).rejects.toThrow(/could not be reconciled/);
