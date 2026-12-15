@@ -19,7 +19,6 @@ for (const key of required) if (!process.env[key]) throw new Error("Missing requ
 const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS;
 if (!["private", "unlisted", "public"].includes(privacyStatus)) throw new Error("YOUTUBE_PRIVACY_STATUS must be private, unlisted, or public.");
 if (privacyStatus !== "private" && process.env.YOUTUBE_NONPRIVATE_RELEASE_APPROVED !== "true") throw new Error("Non-private YouTube release requires explicit human approval.");
-if (privacyStatus !== "private" && process.env.YOUTUBE_NONPRIVATE_RELEASE_APPROVED !== "true") throw new Error("The first end-to-end test must remain private.");
 if (!["true", "false"].includes(process.env.YOUTUBE_MADE_FOR_KIDS)) throw new Error("YOUTUBE_MADE_FOR_KIDS must be explicitly true or false after audience review.");
 if (!/^(?:[a-f0-9]{2}){32,}$/i.test(process.env.API_CONTEXT_SECRET)) throw new Error("API_CONTEXT_SECRET must be at least 32 bytes encoded as hex.");
 if (!/^[a-f0-9]{64}$/i.test(process.env.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY)) throw new Error("GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY must be 32 bytes encoded as hex.");
@@ -43,13 +42,13 @@ if (!(expectedDurationSeconds > 0)) throw new Error("Final MP4 duration could no
 const sourceHash = createHash("sha256").update(video).digest("hex");
 const expectedChannelId = process.env.GOOGLE_YOUTUBE_CHANNEL_ID;
 const encryptionKey = process.env.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY;
+const selfDeclaredMadeForKids = process.env.YOUTUBE_MADE_FOR_KIDS === "true";
 const safeMetadata = {
   title: metadata.title.slice(0, 100),
   description: metadata.description.slice(0, 5000),
   tags: metadata.tags.slice(0, 30),
   categoryId: metadata.categoryId ?? "27",
-  defaultLanguage: metadata.language ?? "id",
-  selfDeclaredMadeForKids: process.env.YOUTUBE_MADE_FOR_KIDS === "true"
+  defaultLanguage: metadata.language ?? "id"
 };
 const idempotencyKey = createHash("sha256")
   .update([expectedChannelId, sourceHash, chapterCode, sessionId].join("|"))
@@ -178,7 +177,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
         },
         body: JSON.stringify({
           snippet: safeMetadata,
-          status: { privacyStatus, selfDeclaredMadeForKids: safeMetadata.selfDeclaredMadeForKids }
+          status: { privacyStatus, selfDeclaredMadeForKids }
         })
       });
       if (!sessionResponse.ok) throw new Error("Could not initialize YouTube resumable upload: HTTP " + sessionResponse.status);
