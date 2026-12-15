@@ -34,13 +34,13 @@ CI #1238 passed all five jobs. Independent inspection of its workflow and job st
 
 ## Owner-gated configuration
 
-Configure only after confirming the dedicated target and obtaining authorization:
+Configure only after confirming the dedicated target and obtaining authorization. Use `.env.example` for the API and `.env.worker.example` for the worker; do not combine the two templates into one process environment:
 
 - `DATABASE_URL`: dedicated CADAS Video PostgreSQL runtime login, non-owner and NOBYPASSRLS; never the migration/admin login.
 - `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`: approved identity provider values.
 - `API_CONTEXT_SECRET`: secure random 32-byte secret; its bytes must match `cadas_video.security_config.api_context_secret`. Store as Sensitive; never commit or log it.
 - Optional API settings: `DATABASE_SSL`, `DATABASE_POOL_MAX`, `PLATFORM_ADMIN_IDENTITIES`.
-- Worker settings: `WORKER_CONTEXT_SECRET`, `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`, `WORKER_DATABASE_URL`, `CADAS_VIDEO_WORK_ROOT=/work`.
+- Worker Daemon settings: its own `DATABASE_URL` (a separate dedicated worker login; Vercel Service/Daemon environment scopes are configured independently), `WORKER_CONTEXT_SECRET`, `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`, and `CADAS_VIDEO_WORK_ROOT=/work`. Optional: `WORKER_ID`, `WORKER_POLL_INTERVAL_MS`, `DATABASE_SSL`.
 
 Keep `RENDER_QUEUE_ENABLED=false`. Do not scale the daemon from zero to one until persistent DB migration, private bucket policy, worker credentials, operational controls and explicit owner authorization are complete.
 
