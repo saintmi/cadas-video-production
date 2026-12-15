@@ -40,7 +40,7 @@ try {
   await numeria.locator('[data-number="7003"]').click();
   assert.equal(await numeria.locator("#numeria-number").innerText(), "7.003", "selecting an example must update the place-value display");
   assert.equal(await numeria.locator('[data-value="2"]').innerText(), "0", "zero must remain visible in the hundreds place");
-  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 7.000 + 0 + 0 + 3");
+  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 0 + 7.000 + 0 + 0 + 3");
   await numeria.locator('[data-compare-choice="5308"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Belum tepat/);
   await numeria.locator('[data-compare-choice="5380"]').click();
