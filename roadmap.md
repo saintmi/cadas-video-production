@@ -3042,6 +3042,17 @@ Until the owner completes the final row, this document is a refinement candidate
 
 **Verification boundary:** this entry records read-only repository/CI inspection and PR CI already completed. It does not claim a local clean checkout, new live Gemini audit, Grade-4 learner pilot, real media generation or external academic review.
 
+
+## 0.0.5 — M01 source-claim ledger and structural consistency check, 2026-12-15
+
+**Evidence ledger:** [qa/M01-SOURCE-TRACEABILITY-LEDGER.md](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), created on the audit branch. It records source-vs-CADAS-authored classification, six explicitly listed draft-item recomputations, exact inspected Git blob identifiers, open source/academic/rubric decisions, and verification limits. It is a working paper, not an external academic report or approval.
+
+**Programmatic cross-artifact check (read-only):** inspected `raw-materials.md` blob `83c5efef99e0a0e4015aef8da775b253b741778a`, `thematic-concept.md` blob `62888e352448131ce1b9ebc26f7047e36643baf1`, and `G04-SESSION-STUDENT-DELIVERY-MAP.md` blob `dc7bfd652bed50b2bc827674bb40582b10189104`. The M01 map contains exactly 3 O1/O2/O3 rows and 1 manual row. The four IDs (`M01-C1-O1`, `M01-C1-O2`, `M01-C1-O3`, `M01-C1-MANUAL`) are present in each of the three documents. Planned online subtotals reconcile to 20, 20, and 25 minutes; the manual clinic is 60 minutes with 10 minutes teacher explanation/demo and 50 minutes learner evidence/practice/feedback/transfer. **Result: PASS for literal ID/row-count and planned-duration consistency only.** No learner-workload or semantic-quality PASS is implied.
+
+**Claim-level outcome:** source traceability remains PARTIAL/HOLD. References records excerpts from official sources, but the full set of CADAS-authored examples, items, keys, hints and feedback has not undergone a complete independent item-by-item academic disposition. Rounding to nearest tens/hundreds remains CADAS-authored contextual application; midpoint convention/rubric remains unresolved. The six draft item recomputations in the ledger are limited to those six named IDs and do not cover all generated HTML or unseen variants.
+
+**Next permitted M01 work:** expand the ledger to every student/teacher item and feedback path in the current dossier/build; compare exact generated student HTML against the safe delivery map and teacher-key sources; inspect prior Gemini audit artifacts and reconcile each AUD finding to current hashes; then request qualified independent academic review and renewed owner approval. Continue to keep G04-004/005 and media/release blocked until source/academic gates pass. No M02–M09 production, external publication, or production runtime action is authorized by this update.
+
 ## 21. Change log
 
 | Version | Date | Change | Approval |
