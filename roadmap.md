@@ -1,3 +1,15 @@
+## 0.0.10 — External audit prompt scope contradiction corrected, 2026-12-15
+
+Review of `qa/EXTERNAL-AUDIT-PROMPT.md` found a direct contradiction: its scope section restricted the audit to `saintmi/cadas-video-production` and prohibited dependency-repository inspection, while the mandatory evidence protocol separately instructed the auditor to inspect dependency repositories. This could cause scope drift and invalidate the intended single-repository verdict.
+
+**Correction:** the contradictory dependency-repository bullet now directs the auditor to inspect only pinned interfaces/contracts and in-repository integration code; anything not verifiable inside this repository must be marked NOT RUN / UNVERIFIED. The audit remains G04-M01-only and single-repository. No external audit has been executed by this correction.
+
+**Current CI:** latest completed CI before these two latest changes was Run #1267 / 49484439553 SUCCESS at commit `5621ac1022193a4a3ddb4256301ef984c84977dc`. The new item-ledger, roadmap, and prompt commits require their own PR CI; do not reuse #1267 as evidence for later commits.
+
+**Next exact work:** finish M01 item-to-teacher-evidence reconciliation for the six canonical delivery-map IDs; verify the final student HTML build and adversarial teacher-key sentinel boundary; assemble exact current-hash input bundle for independent Gemini audit; record any unavailable runtime/media/empirical tests as NOT RUN. Do not claim the live Gemini audit or clean-checkout SHA-256 computation has run until an actual execution artifact exists.
+
+---
+
 ## 0.0.9 — M01 delivery-map item audit and newly identified traceability gap, 2026-12-15
 
 **Scope:** current M01 student-safe delivery-map prompts, raw-materials item inventory, thematic-concept session addendum, session architecture and planned duration arithmetic. Read-only source inspection plus independent recomputation; no production build or learner pilot claimed.
