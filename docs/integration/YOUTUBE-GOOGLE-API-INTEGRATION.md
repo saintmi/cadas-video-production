@@ -10,7 +10,7 @@ Menghubungkan CADAS Video Production langsung ke kanal resmi CADAS (kanal lama M
 
 - Semua kredensial Google bersifat server-side; jangan pernah memakai prefiks VITE_.
 - OAuth memakai authorization-code flow, offline access, dan signed state dengan masa berlaku 10 menit.
-- Scope awal dibatasi untuk upload, baca kanal, dan baca YouTube Analytics.
+- Scope awal dibatasi untuk upload dan baca kanal.
 - Upload awal harus private; publikasi/penjadwalan publik memerlukan persetujuan operator yang eksplisit.
 - Jangan mengirim refresh token melalui chat, issue, commit, log, atau browser storage.
 - Simpan refresh token hanya dalam penyimpanan server terenkripsi (AES-256-GCM), dengan kunci enkripsi terpisah dari database.
@@ -41,7 +41,7 @@ src/youtube/google-api.ts menyediakan signed OAuth state, authorization URL deng
 - [ ] Mengonsumsi nonce secara atomik di callback dan menyimpan refresh token terenkripsi melalui API/control-plane.
 - [x] Menambahkan endpoint `POST /api/youtube/oauth/start`, callback Google, `GET /api/youtube/connection`, dan `DELETE /api/youtube/connection`.
 - [x] Callback memverifikasi signed state, actor CADAS, nonce database sekali pakai, masa berlaku, dan channel ID sebelum menyimpan token AES-256-GCM.
-- [ ] Menambahkan pemanggilan revoke token Google saat disconnect (saat ini disconnect hanya menghapus token lokal).
+- [x] Menambahkan pemanggilan revoke token Google saat disconnect; token lokal tetap dihapus walaupun endpoint revoke Google gagal, dan hasil revocation dicatat tanpa kredensial.
 - [ ] Menambahkan contract tests khusus untuk seluruh route OAuth dan skenario replay.
 - [ ] Menghubungkan publisher ke token store terenkripsi dan melakukan private upload fixture.
 
@@ -99,7 +99,7 @@ The current repository implementation boundary is:
 ## Owner setup required before live OAuth
 
 The owner must configure Google Cloud project `cadas-matematika`:
-- Enable YouTube Data API v3 and YouTube Analytics API.
+- Enable YouTube Data API v3.
 - Configure the OAuth consent screen for the internal operator application.
 - Create an OAuth 2.0 Client ID of type Web application.
 - Register the exact callback URI supplied after the API host is confirmed: `https://<api-host>/api/youtube/oauth/callback`.
@@ -108,3 +108,11 @@ The owner must configure Google Cloud project `cadas-matematika`:
 - Authorize the Google account that owns the channel during the operator OAuth flow. The refresh token must be obtained and stored by the callback, not manually pasted into configuration.
 
 Do not upload or publish publicly during setup. The first live verification is a private test upload, with an owner-approved non-student fixture. Public/scheduled release remains a separate explicit approval.
+
+
+## Revocation hardening — 2026-12-15
+
+- [x] Added Google OAuth token revocation helper and success/failure unit tests.
+- [x] Disconnect now attempts remote Google revocation before local cleanup. Local encrypted token material is always cleared even if Google revocation is unavailable; the response and audit event distinguish revoked, failed, and not-attempted states.
+- [x] Removed the unused YouTube Analytics read scope. Current OAuth scope set is upload + read-only channel access; no Analytics API activation is required for this publishing workflow.
+- [ ] Add route-level HTTP tests for OAuth lifecycle and disconnect behavior; helper tests alone do not satisfy this gate.
