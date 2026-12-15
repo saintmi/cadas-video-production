@@ -3114,3 +3114,12 @@ Until the owner completes the final row, this document is a refinement candidate
 - OAuth route-level integration tests and a full security review remain mandatory.
 
 **Safety boundary:** no secrets are stored in Git or chat; no production DB, Vercel environment, deployment, or public/scheduled YouTube release was changed. Keep PR #3 draft until latest-head CI, route tests, publisher integration, and private-upload verification pass.
+
+
+### YouTube integration CI failure analysis and repair — 2026-12-15
+
+- Latest PR-head CI run 49552832055 (#1369) was inspected by job logs. Three jobs failed because `revokeGoogleToken` was declared twice in `src/youtube/google-api.ts` (TypeScript TS2323/TS2393). The renderer-container and player-browser jobs passed; the verify job stopped at typecheck, so its later tests/build/fixture steps were skipped. API container build and database migration smoke failed for the same TypeScript compilation error, not for independent runtime defects.
+- Removed the duplicate function in commit `26cd412e952c3b089229a152fcdd302af3cb7ad6`. Updated the OAuth scope test description to match the actual two scopes (upload + readonly); the Analytics scope is not requested.
+- Important workflow gap found during inspection: the disposable PostgreSQL CI migration list currently stops at migration 0011 and does not apply migration 0012. The migration smoke must be extended to apply and assert the YouTube OAuth state/connection schema and owner-scoped RLS before YT-01A can be called tested.
+- `src/server/api.test.ts` has no HTTP tests for YouTube OAuth routes. The OAuth callback and DB-backed connection paths remain unverified at route level. The existing CLI publisher still reads raw `YOUTUBE_REFRESH_TOKEN` and uploads the MP4 in one PUT; it is not a safe resumable-recovery implementation and must not be used for live test.
+- Latest correction commit: `2701ff6195a3b71e1bb433f86f0a1fabd4de4192`. CI for the corrected head is pending; no PASS claim. No live OAuth, DB migration, Vercel configuration or YouTube upload has been performed.
