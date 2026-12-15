@@ -40,13 +40,13 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "01702f7b3f2ba9f31e3bcadd327e4f964bec5609ff101dde8bcca9306d15ac6a",
-      "bytes": 9646
+      "sha256": "ded2993d81aec5ff4ddf783607c966ac9948b8206b0630420264f188ee2ece1a",
+      "bytes": 9667
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "ba7934b9e9488f57f463c64939199e137866c7628b87e67d546327e4a60d2ff1",
-      "bytes": 5579
+      "sha256": "5cb71e92b2c01ec53947fa3f3dc95534216ca9b682f6f7bda1fa5767989c157f",
+      "bytes": 5600
     },
     "storyboard": {
       "path": "storyboard.md",
