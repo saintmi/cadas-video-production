@@ -1,7 +1,7 @@
 function acknowledgedOffset(response, totalBytes) {
   const range = response.headers.get("range");
   if (!range) return 0;
-  const match = /^bytes=0-(\\d+)$/i.exec(range.trim());
+  const match = /^bytes=0-(\d+)$/i.exec(range.trim());
   if (!match) throw new Error("YouTube returned an invalid resumable upload range.");
   const offset = Number(match[1]) + 1;
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > totalBytes) throw new Error("YouTube acknowledged an invalid upload offset.");
@@ -29,7 +29,7 @@ export async function uploadResumableYouTubeVideo({
   onAcknowledged = async () => {}
 }) {
   const url = new URL(uploadUrl);
-  if (url.protocol !== "https:" || !/(^|\\.)googleapis\\.com$/i.test(url.hostname)) {
+  if (url.protocol !== "https:" || !/(^|\.)googleapis\.com$/i.test(url.hostname)) {
     throw new Error("YouTube resumable upload URL must be HTTPS on a Google API host.");
   }
   if (!Buffer.isBuffer(video) || video.length === 0) throw new Error("A non-empty MP4 buffer is required.");
