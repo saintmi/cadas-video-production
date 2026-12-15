@@ -89,6 +89,9 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(provenance.canonicalTitle).toBe("Bentuk Aljabar dan Persamaan Linear");
     expect(provenance.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
+    const generatedMetadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as { title: string };
+    expect(generatedMetadata.title).toContain("Kode yang Salah Rak");
+    expect(generatedMetadata.title).not.toContain("Operasi Arsip Rahasia: Buka Kode Kota Numeria");
     const report = JSON.parse(await readFile(path.join(autoOutput, "youtube-package-report.json"), "utf8")) as {
       chapterCode: string; sourceOfTruth: { repository: string; ref: string };
     };
