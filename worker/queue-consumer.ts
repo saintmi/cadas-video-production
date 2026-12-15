@@ -198,7 +198,7 @@ export async function runOneJob(pool: Pool, storage: S3ObjectStorage, workerId: 
 async function main(): Promise<void> {
   const workerId = process.env.WORKER_ID?.trim() || "cadas-video-worker-" + randomUUID();
   const secret = workerSecret();
-  const pool = new Pool({ connectionString: required("DATABASE_URL"), max: 4, ssl: process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: true } : undefined });
+  const pool = new Pool({ connectionString: required("WORKER_DATABASE_URL"), max: 4, ssl: process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: true } : undefined });
   const storage = new S3ObjectStorage({
     endpoint: required("OBJECT_STORAGE_ENDPOINT"),
     bucket: required("OBJECT_STORAGE_BUCKET"),
