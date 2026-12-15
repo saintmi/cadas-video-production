@@ -74,7 +74,7 @@ describe("control-plane HTTP boundary", () => {
 
   it("does not disclose a release to an authenticated user outside its project", async () => {
     const query = vi.fn(async () => ({ rows: [], rowCount: 0 }));
-    const clientQuery = vi.fn(async (sql: string) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
       if (sql.startsWith("SELECT r.id,v.project_id FROM cadas_video.releases")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }], rowCount: 1 };
       if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [], rowCount: 0 };
@@ -113,7 +113,7 @@ describe("YouTube OAuth HTTP callback", () => {
     expectedChannelId: "UC2og7gtOGHFXm7rpSGpljLQ"
   };
 
-  async function listenCallback(clientQuery: ReturnType<typeof vi.fn>) {
+  async function listenCallback(clientQuery: (sql: string, params?: unknown[]) => Promise<{ rows: unknown[]; rowCount: number }>) {
     const client = { query: clientQuery, release: vi.fn() };
     const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
     server = createApiServer({ pool, authenticate: vi.fn(), contextSecret: "ab".repeat(32), youtubeOAuth: oauth });
@@ -140,7 +140,7 @@ describe("YouTube OAuth HTTP callback", () => {
   it("completes callback only for the expected channel and stores an encrypted refresh token", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
     const nonce = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")).nonce;
-    const clientQuery = vi.fn(async (sql: string) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
@@ -158,14 +158,14 @@ describe("YouTube OAuth HTTP callback", () => {
     const insert = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"));
     expect(insert).toBeDefined();
     expect(String(insert?.[1]?.[3])).not.toContain("refresh-secret");
-    expect(String(insert?.[1]?.[3])).toMatch(/^v1\\./);
+    expect(String(insert?.[1]?.[3]).startsWith("v1.")).toBe(true);
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_oauth_states SET consumed_at"))).toBe(true);
     expect(nonce).toBeTruthy();
   });
 
   it("rejects a callback initiated by a different or deactivated CADAS operator", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
-    const clientQuery = vi.fn(async (sql: string) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }], rowCount: 1 };
       return { rows: [], rowCount: 0 };
     });
