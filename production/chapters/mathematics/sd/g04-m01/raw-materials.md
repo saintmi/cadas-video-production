@@ -11,7 +11,7 @@ Mapping CADAS menempatkan materi ini pada G04-M01. Sumber buku *Matematika untuk
 
 **Kompetensi**
 1. Membaca dan menulis bilangan cacah sampai 10.000, termasuk nol pada posisi tengah/akhir.
-2. Menentukan nilai digit berdasarkan posisi satuan, puluhan, ratusan, dan ribuan.
+2. Menentukan nilai digit berdasarkan posisi satuan, puluhan, ratusan, ribuan, serta puluh ribuan pada bilangan batas 10.000.
 3. Membandingkan dan mengurutkan bilangan dengan alasan nilai tempat.
 4. Menyusun dan mengurai bilangan dalam bentuk nilai tempat; menerima bentuk ekuivalen yang benar.
 5. Mengestimasi besaran dan menilai kewajaran bilangan/hasil sesuai konteks.
@@ -21,23 +21,26 @@ Mapping CADAS menempatkan materi ini pada G04-M01. Sumber buku *Matematika untuk
 ## 2. Materi inti untuk siswa
 
 ### A. Membaca dan menulis bilangan
-Bilangan empat angka dibaca menurut nilai tempatnya. Contoh:
+Bilangan dari 0 sampai 9.999 menggunakan paling banyak empat posisi: ribuan, ratusan, puluhan, dan satuan. Batas atas cakupan, 10.000, adalah pengecualian yang wajib diajarkan secara eksplisit: dibaca *sepuluh ribu* dan ditulis dengan lima posisi, yaitu 1 pada puluh ribuan serta 0 pada ribuan, ratusan, puluhan, dan satuan. Jadi, 10.000 tidak boleh disebut bilangan empat angka atau dipaksakan ke tabel empat posisi.
+
+Contoh bilangan empat angka:
 - 3.286 dibaca *tiga ribu dua ratus delapan puluh enam*.
 - 7.003 dibaca *tujuh ribu tiga*; dua posisi kosong tidak dibaca sebagai angka yang diucapkan, tetapi nol tetap menjaga posisi.
 - 6.570 dibaca *enam ribu lima ratus tujuh puluh*.
 - 1.025 dibaca *seribu dua puluh lima*.
 
-Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan, satuan. Jangan menghilangkan nol pada posisi yang tidak memiliki nilai.
+Saat menulis dari nama bilangan sampai 9.999, tentukan posisi ribuan, ratusan, puluhan, dan satuan. Untuk 10.000, tambahkan posisi puluh ribuan: satu puluh ribuan dan empat nol penjaga posisi.
 
 ### B. Nilai tempat
 | Posisi | Nilai satu digit 2 pada posisi itu |
 |---|---:|
+| Puluh ribuan | 20.000 |
 | Ribuan | 2.000 |
 | Ratusan | 200 |
 | Puluhan | 20 |
 | Satuan | 2 |
 
-Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya.
+Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya. Untuk batas atas: 10.000 = 10.000 + 0 + 0 + 0 + 0, yaitu satu puluh ribuan, nol ribuan, nol ratusan, nol puluhan, dan nol satuan.
 
 ### C. Membandingkan dan mengurutkan
 Bandingkan dari posisi terbesar (ribuan), lalu bergerak ke kanan hanya jika digit sebelumnya sama. Materi inti bab ini berfokus pada dua bilangan empat angka. Sebagai pengingat batas prasyarat, jika jumlah digit berbeda, bilangan dengan lebih banyak digit lebih besar untuk bilangan cacah positif: 987 = 0987 < 1.003. Jangan menerapkan aturan digit pertama berbeda tanpa terlebih dahulu menyamakan panjang representasi. Contoh 4.582 dan 4.528: ribuan sama (4), ratusan sama (5), puluhan berbeda (8 > 2), maka 4.582 > 4.528. Untuk mengurutkan beberapa bilangan, gunakan aturan perbandingan yang sama secara berulang.
