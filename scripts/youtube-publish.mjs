@@ -34,6 +34,7 @@ const video = await readFile(videoPath);
 if (!video.length) throw new Error("Video file is empty.");
 const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
 if (typeof metadata.title !== "string" || !metadata.title.trim() || typeof metadata.description !== "string" || !Array.isArray(metadata.tags)) throw new Error("Invalid YouTube metadata package.");
+if (metadata.playlistTitle) throw new Error("Playlist writes are intentionally excluded from the least-privilege YouTube upload scope.");
 const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", videoPath], { encoding: "utf8" }));
 if (!probe.streams?.some((stream) => stream.codec_type === "video")) throw new Error("Final MP4 has no video stream.");
 if (!probe.streams?.some((stream) => stream.codec_type === "audio")) throw new Error("Final MP4 has no audio stream; refusing to upload a silent lesson.");
@@ -250,26 +251,6 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
   const thumbnailUrls = Object.values(thumbnailResource).filter((item) => item && typeof item.url === "string").map((item) => item.url);
   if (!thumbResponse.ok || thumbnailUrls.length === 0) throw new Error("Video uploaded but YouTube did not confirm a usable thumbnail resource (HTTP " + thumbResponse.status + "); rerun to reconcile without duplicate upload.");
 
-  let playlistId = null;
-  if (metadata.playlistTitle) {
-    const playlists = await api("https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50");
-    const existing = (playlists.items ?? []).find((item) => item.snippet?.title === metadata.playlistTitle);
-    if (existing) playlistId = existing.id;
-    else {
-      const created = await api("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ snippet: { title: metadata.playlistTitle, description: "Seri video pembelajaran CADAS." }, status: { privacyStatus } })
-      });
-      playlistId = created.id;
-    }
-    if (playlistId) await api("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ snippet: { playlistId, resourceId: { kind: "youtube#video", videoId } } })
-    });
-  }
-
   const recordEvidence = {
     sourceVideoSha256: sourceHash,
     sourceVideoBytes: video.length,
@@ -305,8 +286,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
   );
   if (!saved.rows[0]) throw new Error("YouTube publication record was not persisted.");
   const record = publicationRecord(saved.rows[0]);
-  record.playlistId = playlistId;
-  await mkdir(path.dirname(outputPath), { recursive: true });
+    await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(record, null, 2) + "\n");
-  process.stdout.write(JSON.stringify({ status: record.status, videoId, watchUrl: record.watchUrl, privacyStatus: record.privacyStatus, playlistId, sourceVideoSha256: sourceHash, outputPath, idempotencyKey }, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({ status: record.status, videoId, watchUrl: record.watchUrl, privacyStatus: record.privacyStatus, sourceVideoSha256: sourceHash, outputPath, idempotencyKey }, null, 2) + "\n");
 });
