@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { beginResumableYouTubeUpload, buildGoogleAuthorizationUrl, createOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, refreshGoogleAccessToken, verifyOAuthState, YOUTUBE_SCOPES } from "./google-api.js";
+import { beginResumableYouTubeUpload, buildGoogleAuthorizationUrl, createBoundOAuthState, createOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, refreshGoogleAccessToken, verifyBoundOAuthState, verifyOAuthState, YOUTUBE_SCOPES } from "./google-api.js";
 
 const config = { clientId: "client-id", clientSecret: "client-secret", redirectUri: "https://cadas.example/api/youtube/oauth/callback" };
 
@@ -49,5 +49,33 @@ describe("Google YouTube OAuth adapter", () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 200, headers: { location: "http://bad.test/upload" } }));
     await expect(beginResumableYouTubeUpload("access", { snippet: { title: "Draft", description: "", categoryId: "27" }, status: { privacyStatus: "private" } }, 0, fetcher)).rejects.toThrow(/positive safe integer/);
     await expect(beginResumableYouTubeUpload("access", { snippet: { title: "Draft", description: "", categoryId: "27" }, status: { privacyStatus: "private" } }, 10, fetcher)).rejects.toThrow(/valid resumable upload URL/);
+  });
+});
+
+describe("operator-bound OAuth state", () => {
+  const actor = {
+    userId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    issuer: "https://identity.example/",
+    subject: "operator-subject"
+  };
+
+  it("returns signed state bound to the initiating operator", () => {
+    const now = 1_800_000_000_000;
+    const state = createBoundOAuthState("a".repeat(32), actor, now);
+    expect(verifyBoundOAuthState(state, "a".repeat(32), now + 1000)).toMatchObject({
+      actorUserId: actor.userId,
+      identityIssuer: actor.issuer,
+      identitySubject: actor.subject,
+      issuedAt: now
+    });
+  });
+
+  it("rejects tampering, wrong secret, expiry and malformed actor binding", () => {
+    const now = 1_800_000_000_000;
+    const state = createBoundOAuthState("a".repeat(32), actor, now);
+    expect(verifyBoundOAuthState(state + "x", "a".repeat(32), now)).toBeNull();
+    expect(verifyBoundOAuthState(state, "b".repeat(32), now)).toBeNull();
+    expect(verifyBoundOAuthState(state, "a".repeat(32), now + 700_000)).toBeNull();
+    expect(() => createBoundOAuthState("a".repeat(32), { ...actor, userId: "not-a-uuid" }, now)).toThrow(/valid initiating operator/);
   });
 });
