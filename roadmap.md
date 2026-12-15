@@ -1,3 +1,15 @@
+## 0.0.23 — Integrated HTML QA corrections for boundary example and O3 feedback, 2026-12-15
+
+CI #1320 / 49487313882 exposed two concrete integrated HTML issues:
+- The 10.000 boundary example had been added both to the student-facing reading section and to the teacher-only QA regression bullet list. That increased the teacher-only fixture count from 8 to 9 and failed the intended boundary test. Removed the duplicate teacher-only bullet; the student-facing example and Section 4A teacher evidence remain.
+- O3 guided feedback used a literal `<` character. The HTML builder escaped it, so the backtest's exact unescaped string comparison failed. Reworded the feedback as “6.407 lebih kecil daripada 6.470 …” without changing the mathematical meaning.
+
+No backtest was weakened. Latest full CI must confirm the teacher-only fixture count returns to 8 and O3 explanatory feedback appears in generated HTML.
+
+Evidence: M01 source traceability ledger Section 19.
+
+---
+
 ## 0.0.22 — Item traceability crosswalk moved out of student-rendered evidence copy, 2026-12-15
 
 The previous fix placed independent/transfer IDs directly in the canonical row's `Evidence` cell. The HTML builder renders that cell as student-facing evidence text, so internal technical IDs would have appeared in the lesson UI. That was not an acceptable presentation boundary.
