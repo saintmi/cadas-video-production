@@ -66,3 +66,8 @@ Hash SHA-256 dan ukuran byte untuk naskah serta TTS diperbarui pada ketiga `sess
 Batch 1 **belum final dan belum release-ready**. Revisi pelafalan serta regenerasi teks TTS telah dilakukan, dan sinkronisasi teks terverifikasi. Batch hanya dapat dinaikkan ke status technical PASS setelah backtest dan full CI pada commit terbaru lulus. Status akademik dan produksi final tetap HOLD sampai gate pada Bagian 6 ditutup.
 
 M02–M09 tetap menunggu penyelesaian gate M01 sesuai urutan roadmap.
+
+
+## 8. Temuan akademik tambahan — batas 10.000 belum terwakili (P1 / HOLD)
+
+Raw materials menetapkan cakupan “bilangan cacah sampai 10.000”, tetapi contoh dan model visual/narasi saat ini menggunakan empat posisi (ribuan, ratusan, puluhan, satuan). Bilangan 10.000 sendiri memerlukan posisi puluh ribuan. Naskah O1 juga menyebut “kode empat digit sampai sepuluh ribu”, yang secara representasi tidak konsisten jika 10.000 termasuk nilai yang diajarkan. Ini belum diperbaiki karena keputusan akademiknya harus eksplisit: (a) cakupan benar-benar sampai 10.000 dan model/penjelasan menambah posisi puluh ribuan; atau (b) batas materi adalah sampai 9.999 dan seluruh sumber kanonis diselaraskan. Sampai keputusan ini disahkan reviewer akademik/owner, M01 tetap HOLD dan tidak boleh dinyatakan tuntas secara akademik.
