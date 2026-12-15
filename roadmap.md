@@ -1,3 +1,47 @@
+## 0.0.30 — Generator source QA, Canva page evidence, and automation-readiness contract (2026-12-15)
+
+### Verified continuation from the current branch
+- Working branch: `docs/audit-roadmap-20261215`. The canonical M01 HTML generator is `scripts/build-g04-student-html.mjs`.
+- Static source inspection found a real copy defect in the generated HTML introduction: `folder media. .`. Corrected the canonical generator template to `folder media.`; generated output must be rebuilt and the normal G04 HTML/CI checks rerun before this correction is called PASS.
+- The student identity inputs are intentionally blank, required fields; no demo learner name/class is hard-coded in the generator. Progress keys remain scoped by chapter, session, learner name and class.
+- The generator uses localStorage for answer/hint/completion/video-time state and exposes status text through `role="status"`. The source statically confirms these behaviors exist; full browser persistence/resume, keyboard, screen-reader and contrast testing are still NOT VERIFIED.
+- Canva page inventory has now been retrieved for all 12 pages of design `DAHdyjj_Kcs`; every page is 1920×1080 and has a page ID. This confirms page identity/dimensions only. Thumbnail URLs are available through Canva, but the current connected tool response exposes them as URLs rather than inspectable image payloads; therefore page-by-page visual QA and export remain NOT VERIFIED. Do not infer visual quality from metadata.
+
+### Automation architecture requirement after M01 completion
+The owner’s target is to turn the proven M01 workflow into an automatic material generator after one complete G04 material is finished. M01 must therefore leave behind reusable, machine-readable production contracts—not a one-off manually assembled folder.
+
+The automation design must preserve these stage boundaries and artifacts:
+1. **Curriculum/source intake:** pin canonical curriculum/session-plan revision; validate raw materials, thematic concept, references, chapter metadata and session allocation. Produce immutable source hashes and a source-traceability ledger.
+2. **Material normalization:** transform approved source material into a canonical chapter/session schema. Validate objective coverage, mathematical correctness fixtures, item IDs, student/teacher separation, guided/independent/transfer prompts and teacher evidence.
+3. **Storyboard generation:** generate O1/O2/O3 scripts and page/scene plan from the canonical session schema; assert no guided/independent/transfer answer leakage. Keep narration script and visual scene map versioned.
+4. **Visual production:** create or populate Canva deck from a reusable template; retain design/page IDs, exported source file, per-page QA evidence, dimensions and page-to-scene mapping. Export failure or missing page evidence blocks rendering.
+5. **Voice production:** call CADAS Voice Studio through a supported authenticated server-to-server integration using Charon; never expose credentials to the browser or logs. Store WAVs as durable artifacts, with voice/model metadata, source-script hash, measured duration and SHA-256.
+6. **Captioning and rendering:** derive SRT/VTT from measured narration; render canonical MP4s; validate decode, stream metadata, scene timing, subtitle alignment, black/frozen frames, audio clipping/sync and checksums.
+7. **Student package generation:** inject only the three approved media assets into the student HTML; validate playback, checkpoint progression, identity/progress resume and no teacher-only leakage. Missing media must fail closed and retain release hold.
+8. **Independent QA and release gates:** run chapter-specific backtests, browser/mobile/accessibility checks, full CI, external LLM audit against exact artifact hashes, then prepare teacher handoff. Teacher academic review remains post-completion, never a routine engineering blocker.
+9. **Reproducibility:** every run emits a manifest containing input revisions/hashes, generator version, tool/provider/model versions, artifact IDs/paths/hashes, validation results, logs and explicit HOLD/PASS states.
+
+### Reusable engine acceptance criteria (derive from M01, do not prematurely generalize)
+- A single chapter config selects grade, subject, chapter, session allocation and canonical source files; no hard-coded G04-M01 IDs in shared generator logic.
+- All transformations are deterministic where possible and preserve provenance back to source rows/items.
+- Every production stage is idempotent or safely resumable; failed stages do not overwrite previously accepted artifacts.
+- Validators are strict contracts and cannot be bypassed by marking missing assets as successful.
+- Student and teacher outputs are separate build targets with explicit allowlists; teacher keys/rubrics never enter student HTML, metadata or public API payloads.
+- Provider-specific adapters (Canva, CADAS Voice Studio, renderer/storage) are replaceable behind stable interfaces; do not substitute a provider silently.
+- M01 remains the reference implementation. Do not begin M02–M09 generation or broad multi-subject engine rollout until M01 developer package, evidence manifest and acceptance tests are complete.
+
+### Current execution ledger
+- Generator punctuation correction: IMPLEMENTED in source; rebuild/backtest pending.
+- Canva page IDs/dimensions: VERIFIED for 12/12; visual inspection/export/hash: NOT VERIFIED.
+- Charon WAV, captions and real MP4: NOT CREATED.
+- HTML visual responsive preview: PASS (draft only, CI #1341); static generator audit: completed, full interaction/accessibility audit pending.
+- CI #1341: SUCCESS 5/5 on commit `9153874ae532acea019e4f28ac7197aad339cd5d`; this does not certify later documentation/source commits.
+- Teacher academic review: DEFERRED — POST-COMPLETION.
+- External LLM audit: schedule only after the complete M01 artifact package and immutable hashes exist.
+
+**Next action order:** run generator-specific tests and full CI on the corrected source; obtain an inspectable Canva visual/export route; complete the secure Charon integration path; then produce and QA actual audio/video before declaring M01 complete.
+---
+
 ## 0.0.29 — Roadmap-first continuation; CI #1340 verified, 2026-12-15
 
 ### Latest repository/CI verification
