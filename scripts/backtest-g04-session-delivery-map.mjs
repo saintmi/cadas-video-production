@@ -36,8 +36,9 @@ for (const line of online) {
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
   if (sessionId.startsWith("M01-") && (countOccurrences(raw, guidedId) !== 2 || countOccurrences(theme, guidedId) !== 1)) failures.push(`${sessionId}: guided HTML ID must occur once in canonical row and once in teacher evidence`);
   if (sessionId === "M01-C1-O1") {
-    if (!transferPrompt.includes("10.000") || !hints.includes("sepuluh ribu")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
-    if (!raw.includes("10.000 dibaca") || !theme.includes("10.000 upper boundary")) failures.push("M01 O1: raw/theme must explicitly teach and classify the 10.000 boundary");
+    if (!transferPrompt.includes("10.000")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
+    if (!raw.includes("10.000 dibaca") || !raw.includes("sepuluh ribu")) failures.push("M01 O1: raw materials must teach 10.000 as sepuluh ribu");
+    if (!theme.includes("batas 10.000")) failures.push("M01 O1: thematic concept must classify 10.000 as the chapter boundary");
     if (!references.includes("printed p. 28")) failures.push("M01 O1: references must record the official textbook 10.000 decomposition anchor on printed p. 28");
   }
   if (sessionId.startsWith("M01-") && !raw.includes("Guided HTML task — teacher answer and evidence")) failures.push("M01 raw materials must contain teacher-side evidence for guided HTML tasks");
