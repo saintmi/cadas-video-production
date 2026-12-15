@@ -3186,16 +3186,17 @@ Until the owner completes the final row, this document is a refinement candidate
 - The manual workflow is not yet available from the GitHub Actions UI until its file is on the default branch. PR #3 remains draft. Do not merge, deploy, migrate production or trigger the private upload without owner approval.
 
 
-### Latest full CI gate — 2026-12-15
+### Latest full CI gate — 2026-12-15 (reconciled after run #1448)
 
-- Latest branch head: `7b4bdb88440ae7942f9a5742520189180108a5fb`.
-- CI run #1443 / 49562088617 completed SUCCESS, all 5/5 jobs:
-  - verify (typecheck, lint, unit tests including token refresh and persisted resumable-session recovery);
-  - API container smoke (OAuth lifecycle, safe disconnect and post-commit Google revocation tests);
+- Latest PR head: `1528039e804b4cc3a9f77c7345f595e30b1cd686` on `integration/youtube-end-to-end`.
+- CI run #1448 / 49562495372 completed SUCCESS, all 5/5 jobs:
+  - verify (typecheck, lint, unit/contract tests, build, reproducible synthetic MP4 fixture, metadata/thumbnail package and G04 HTML backtests);
+  - API container smoke;
   - database migration smoke (migrations 0012/0013, owner RLS/FORCE RLS, runtime least-privilege grants and immutable publication schema);
   - renderer container smoke;
   - player browser smoke (G04 HTML plus private YouTube iframe binding and private-video build guard).
+- Earlier run #1443 / 49562088617 passed on prior head `7b4bdb88440ae7942f9a5742520189180108a5fb`; run #1448 supersedes it as latest-head evidence.
 - Synthetic MP4 fixture generation is byte-for-byte reproducible within CI. Private-video records are rejected by normal student HTML builds; the private test workflow enables the override only for its non-deployed artifact.
-- PR #3 remains OPEN and DRAFT on `integration/youtube-end-to-end`. Do not merge or deploy automatically. The manual private test workflow is ready in the branch but will only appear in GitHub Actions after it is merged to the repository default branch.
-- Code/CI gates are now green. The only remaining blockers to a real end-to-end test are owner-controlled setup and authorization: Google OAuth app/API callback configuration, approved target DB migrations 0012/0013 after backup, active owner OAuth connection, GitHub environment secrets/variables, and explicit manual approval of one private synthetic MP4 upload.
-- No production DB migration, Vercel environment change/deployment, PR merge, live OAuth authorization or YouTube upload has been performed by this work.
+- PR #3 remains OPEN and DRAFT. Its description has been reconciled to distinguish completed code/CI gates from the still-unperformed live test.
+- Code/CI gates are green. Remaining blockers to a real end-to-end test are owner-controlled setup and authorization: Google OAuth app/API callback configuration, backup and owner-approved application of migrations 0012/0013 to the intended database, active owner OAuth connection, GitHub environment `youtube-private-test` secrets/variables, PR merge so GitHub exposes the manual workflow on the default branch, and explicit approval of one private synthetic MP4 upload.
+- No production DB migration, Vercel environment change/deployment, PR merge, live OAuth authorization or YouTube upload has been performed by this work. The PR remains draft; do not merge or deploy without owner authorization.
