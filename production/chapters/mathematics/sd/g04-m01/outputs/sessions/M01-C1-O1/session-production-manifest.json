@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_CI_REVALIDATION_AFTER_PRONUNCIATION_FIX"
+      "result": "PENDING_CI_WITH_PRONUNCIATION_BACKTEST_STEP"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -115,8 +115,7 @@
     "Final MP4 render + post-render media QA (MEDIA-002/003)",
     "Video factory QA + full batch QA (MEDIA-006)",
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
-    "Workload validation (delivery map minutes are planning estimates)",
-    "Re-run narration backtest and full CI after Indonesian whole-number pronunciation correction"
+    "Workload validation (delivery map minutes are planning estimates)"
   ],
   "generatedAt": "2026-12-15T13:18:09.633Z"
 }
