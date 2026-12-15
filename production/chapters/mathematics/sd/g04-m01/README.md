@@ -51,3 +51,7 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 - Publisher checks authorized channel ID, uploaded resource, thumbnail, playlist, and source MP4 hash. Public release additionally requires `YOUTUBE_PUBLIC_RELEASE_APPROVED=true`.
 - Required secure environment values: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_EXPECTED_CHANNEL_ID`, `YOUTUBE_PRIVACY_STATUS`, `YOUTUBE_MADE_FOR_KIDS`. Never commit these values.
 - No final MP4/audio or verified YouTube upload currently exists. Academic and human release approvals remain pending; status is HOLD.
+
+
+## Bukti QA visual terbaru
+- [M01 HTML Visual QA — 2026-12-15](outputs/production/M01-HTML-VISUAL-QA-2026-12-15.md): screenshot Chromium desktop dan mobile dari CI #1341 telah diperiksa; layout responsif PASS untuk draft preview saja. MP4 masih belum tersedia dan status release tetap HOLD.
