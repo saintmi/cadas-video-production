@@ -5,8 +5,8 @@ import { z } from "zod";
 import { bearerToken, type VerifiedIdentity } from "./auth.js";
 import { productionManifestSchema } from "../domain/manifest.js";
 import { validateManifest } from "../domain/validator.js";
-import { buildGoogleAuthorizationUrl, createBoundOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, verifyBoundOAuthState, type GoogleOAuthConfig } from "../youtube/google-api.js";
-import { encryptYouTubeRefreshToken } from "../youtube/credential-vault.js";
+import { buildGoogleAuthorizationUrl, createBoundOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, revokeGoogleToken, verifyBoundOAuthState, type GoogleOAuthConfig } from "../youtube/google-api.js";
+import { decryptYouTubeRefreshToken, encryptYouTubeRefreshToken } from "../youtube/credential-vault.js";
 
 type ApiDependencies = {
   pool: Pool;
@@ -199,12 +199,29 @@ export function createApiServer(deps: ApiDependencies): Server {
           return { status: 200, body: { connected: Boolean(connection.rows[0]), channel: connection.rows[0] ? { id: connection.rows[0].channel_id, title: connection.rows[0].channel_title, connectedAt: connection.rows[0].connected_at, updatedAt: connection.rows[0].updated_at } : null } };
         }
         if (method === "DELETE" && url.pathname === "/api/youtube/connection") {
-          const removed = await client.query<{ channel_id: string }>(
-            "UPDATE cadas_video.youtube_connections SET disconnected_at=now(),updated_at=now(),refresh_token_envelope=NULL WHERE owner_user_id=$1 AND disconnected_at IS NULL RETURNING channel_id",
+          const existing = await client.query<{ channel_id: string; refresh_token_envelope: string | null }>(
+            "SELECT channel_id,refresh_token_envelope FROM cadas_video.youtube_connections WHERE owner_user_id=$1 AND disconnected_at IS NULL FOR UPDATE",
             [actor.id]
           );
-          if (removed.rows[0]) await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,'{}'::jsonb)", [actor.id, removed.rows[0].channel_id]);
-          return { status: 200, body: { disconnected: Boolean(removed.rows[0]) } };
+          const row = existing.rows[0];
+          if (!row) return { status: 200, body: { disconnected: false, googleRevocation: "not_required" } };
+          let googleRevocation: "revoked" | "failed" | "not_attempted" = "not_attempted";
+          if (deps.youtubeOAuth && row.refresh_token_envelope) {
+            try {
+              const refreshToken = decryptYouTubeRefreshToken(row.refresh_token_envelope, deps.youtubeOAuth.encryptionKey);
+              await revokeGoogleToken(refreshToken);
+              googleRevocation = "revoked";
+            } catch {
+              // Always erase the local credential even when Google's revocation endpoint is unavailable.
+              googleRevocation = "failed";
+            }
+          }
+          await client.query(
+            "UPDATE cadas_video.youtube_connections SET disconnected_at=now(),updated_at=now(),refresh_token_envelope=NULL WHERE owner_user_id=$1 AND disconnected_at IS NULL",
+            [actor.id]
+          );
+          await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,$3::jsonb)", [actor.id, row.channel_id, JSON.stringify({ googleRevocation })]);
+          return { status: 200, body: { disconnected: true, googleRevocation } };
         }
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
