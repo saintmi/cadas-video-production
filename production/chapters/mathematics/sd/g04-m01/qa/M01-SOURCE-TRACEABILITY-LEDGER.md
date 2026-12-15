@@ -303,3 +303,14 @@ CI #1311–#1313 caught that the guided-task correction had removed the independ
 - each guided HTML ID: 2 occurrences in raw materials (canonical row + Section 4B teacher evidence), 1 in thematic concept.
 
 This is a direct model-side content comparison, not a substitute for CI. The newest commit must pass the delivery-map and integrated HTML backtests plus all remaining required jobs. No PASS is claimed yet.
+
+
+## 18. Technical item crosswalk separated from student-visible evidence copy — 2026-12-15
+
+A further student-output review found that putting internal independent/transfer item IDs directly into the raw/theme canonical row's `Evidence` cell would cause the HTML builder to display those technical IDs as student-facing evidence text. The IDs are needed for traceability, but they do not belong in lesson copy.
+
+**Correction:** removed the internal IDs from the student-rendered evidence cell and created a separate `M01 independent/transfer item crosswalk` section in both raw materials and thematic concept. The six IDs remain in the teacher-side answer table (raw Section 4A) and in the crosswalk; thematic concept contains each ID once in its crosswalk. The raw/theme canonical rows remain identical and student-readable.
+
+**Validator:** still requires exactly one ID in the student-safe map, two in raw materials (teacher answer table + crosswalk), and one in thematic concept (crosswalk); it now also requires the crosswalk heading in both source documents. This keeps traceability without exposing internal IDs in generated lesson evidence copy.
+
+This supersedes the placement described in Section 17; the item links remain intact but now live in dedicated crosswalk sections, not the rendered evidence cell. The newest full CI must verify both the map validator and integrated HTML backtest.
