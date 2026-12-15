@@ -1,3 +1,19 @@
+## 0.0.19 — M01 upper-bound 10.000 explicitly taught and assessed, 2026-12-15
+
+A scope-coverage audit found that the current M01 student map covered 4-digit numbers (including internal zeros) but did not explicitly assess the chapter's stated upper bound, 10.000. The official Grade IV textbook learning objectives include reading and writing whole numbers up to 10.000 (printed p. 2), and its final section-D exercise asks learners to decompose Rp10.000 (printed p. 28). This confirms that 10.000 belongs in the chapter's boundary coverage. The official book's place-value table is still a four-column table; this evidence does not independently require a new ten-thousands column.
+
+**Correction:**
+- O1 transfer now asks students to read 8.006, explain its two zero positions, and read 10.000 as the upper-bound number.
+- O1 hint/feedback, teacher answer evidence, raw materials and thematic concept explicitly explain 10.000 as **sepuluh ribu / 10 ribuan**, not as a four-digit number.
+- `references.md` now records the official textbook's p. 28 decomposition task as the upper-bound anchor.
+- The M01 delivery-map backtest now enforces presence of 10.000 in the transfer prompt, sepuluh ribu in hints, boundary explanation in raw/theme and the p. 28 source note.
+
+**Verification boundary:** source changes and test extension are committed on the audit branch. Latest full CI must pass. No claim of learner mastery, formal academic approval or workload validation is made.
+
+Evidence: M01 source traceability ledger Section 15. Official textbook: <Link url="https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf" title="Matematika untuk SD/MI Kelas IV (2022)"/>.
+
+---
+
 ## 0.0.18 — O3 task-specific hint/feedback correction, 2026-12-15
 
 The M01 O3 row also combined two different task types under one hint ladder: ordering three numbers (IP01) and rounding 3.480 to the nearest hundred (TR01). The original H1/H2 addressed ordering; H3 addressed estimation; feedback mainly explained the rounding answer. This did not provide a coherent staged scaffold for each task.
