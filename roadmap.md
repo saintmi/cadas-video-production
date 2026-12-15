@@ -3441,3 +3441,22 @@ Two previously retained live Gemini audit artifacts were downloaded and their JS
 3. Generate, measure and QA three WAV files, then derive SRT/VTT from measured audio.
 4. Render and post-render QA three MP4s; only then generate the final integrated student HTML and run browser/media/CI regression.
 5. Package all source, assets, checksums, student HTML, teacher resource and private answer/rubric evidence. Hand off to Les CADAS teachers only after this package is complete.
+
+
+## 0.0.27 — CI #1338 artifact inspection and real-media gap confirmed, 2026-12-15
+
+**Exact CI:** commit `ef36e1c6f08a553498067c5d08d64b76dbc8e7e1`, run #1338 / `49494236176` — **SUCCESS, 5/5 jobs**. The verify job passed source/preflight, G04 session-map and arithmetic checks, video segment mapping, YouTube metadata/thumbnail packaging, HTML compilation/build and preview-release-hold checks. Chromium player tests and M01 animated-scene visual QA also passed.
+
+**Artifact inspection:** downloaded and inspected the retained GitHub Actions artifacts. The student HTML ZIP (artifact `16856951812`, SHA-256 `a1c1984a9d857deaa8d6fd61183a84f5cdb32c344e6c7327e58000cd2464e58b`) contains nine chapter HTML files because the shared CI build produces M01–M09. This does not change the active production scope: finish M01 only.
+
+The M01 HTML file is 38,669 bytes, SHA-256 `5b35fb542f1e31181ed0b3b46a0c61a720b5ab90bf17ccbd475fd555e5c2073c`. It contains the three canonical video tags and guided HTML task IDs, but the artifact archive contains no `media/` directory and no MP4/WAV/SRT/VTT. The HTML explicitly reports that final MP4 and verified YouTube assets are unavailable and uses an interactive fallback. The retained desktop/mobile screenshot labels the package as a draft preview, not for student release. Therefore **HTML build and Chromium preview QA PASS; final video-integrated student HTML remains NOT COMPLETE**.
+
+**Visual QA evidence:** animated scene desktop/mobile screenshots were retained (artifact `16855724295`, SHA-256 `dbcd493441ee7edbac8a96c3ae1b70ac65c9ec63b36fb712e13af3870efa3550`). The preview demonstrates the interactive scene and three online-session cards at desktop and mobile widths; it does not prove real narration, MP4 decode or publication.
+
+**Preflight:** artifact `16856891808` reports `PASS_WITH_RELEASE_GATES_OPEN`. M01 is still `DEVELOPER_PRODUCTION_IN_PROGRESS`, academic review `DEFERRED_POST_COMPLETION`, external audit `NOT_RUN`, and publication records 0. Do not convert the preflight's aggregate PASS_WITH_RELEASE_GATES_OPEN into a release PASS. The teacher-review deferral remains binding and is not reopened as a developer blocker. The previously accepted teacher-answer-key repository risk remains an accepted risk; student HTML separation remains mandatory.
+
+**Voice Studio security check:** current `POST /api/voiceover` requires either the configured server-side CADAS automation bearer token or operator password. The deployment is READY and code supports Charon, but this connected action surface has no supported authenticated HTTP POST operation. No secret was decrypted or exposed, no auth bypass was attempted, and no mock audio/provider substitution is allowed. This remains a concrete integration blocker until a supported secure call path exists.
+
+**Evidence report:** [M01-CI-ARTIFACT-INSPECTION-2026-12-15.md](production/chapters/mathematics/sd/g04-m01/outputs/production/M01-CI-ARTIFACT-INSPECTION-2026-12-15.md).
+
+**Remaining developer work, M01 only:** finish the deck with 10.000 and 4.860 scenes; generate real Charon WAVs; measure and derive captions; render/QA three MP4s; bind media to HTML and rerun browser/media/CI checks; package exact hashes. Hand off for teacher academic review only after all developer work is complete.
