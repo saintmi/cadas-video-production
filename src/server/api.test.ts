@@ -175,4 +175,54 @@ describe("YouTube OAuth HTTP callback", () => {
     expect(await response.json()).toMatchObject({ error: { code: "OAUTH_ACTOR_MISMATCH" } });
     expect(clientQuery.mock.calls.some(([sql]) => sql.includes("youtube_connections"))).toBe(false);
   });
+
+  it("starts OAuth only for an active authenticated CADAS operator and persists a hashed nonce", async () => {
+    const clientQuery = vi.fn(async (sql: string, params?: unknown[]) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    server = createApiServer({
+      pool,
+      authenticate: vi.fn().mockResolvedValue({ issuer: actor.issuer, subject: actor.subject }),
+      contextSecret: "ab".repeat(32),
+      youtubeOAuth: oauth
+    });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    const response = await realFetch("http://127.0.0.1:" + address.port + "/api/youtube/oauth/start", {
+      method: "POST",
+      headers: { authorization: "Bearer operator-token" }
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    const authorizationUrl = new URL(body.authorizationUrl);
+    expect(authorizationUrl.origin).toBe("https://accounts.google.com");
+    expect(authorizationUrl.searchParams.get("client_id")).toBe(oauth.config.clientId);
+    expect(authorizationUrl.searchParams.get("scope")).toContain("youtube.upload");
+    expect(authorizationUrl.searchParams.get("state")).toBeTruthy();
+    const persisted = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_oauth_states"));
+    expect(persisted).toBeDefined();
+    expect(String(persisted?.[1]?.[0])).toMatch(/^[a-f0-9]{64}$/);
+    expect(JSON.stringify(body)).not.toContain(oauth.config.clientSecret);
+  });
+
+  it("rejects replayed OAuth nonce before exchanging the Google code", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: new Date(), expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const fetcher = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=replayed-code&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: { code: "OAUTH_STATE_REPLAY_OR_EXPIRED" } });
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
 });
