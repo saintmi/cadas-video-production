@@ -46,3 +46,21 @@ Downloaded and opened both retained Chromium screenshots from the artifact:
 **Student HTML responsive visual preview: PASS (draft only).**  
 **Media integration / student release: HOLD.**  
 Continue with Canva deck page-level QA/export and the authenticated Charon WAV production path. Preserve the current fallback and release hold; do not weaken validators or hide missing-media notices.
+
+
+## Additional source-level HTML audit — 2026-12-15
+
+### PASS — generator source observations
+- Student name and class inputs are rendered blank, marked `required`, and bounded by maxlength; no seeded test learner identity is embedded in the generator template.
+- Local progress keys include chapter, session, learner name and class. Stored state includes learner answers, hint progression, video-completion state and last video time; video resume is deferred until metadata loads.
+- Learner status is announced through an element with `role="status"`. Video elements carry controls and accessible labels (confirmed in the generated HTML static inspection).
+- The generated student HTML static inspection found no teacher answer key/rubric/teacher guide markers. This does not replace a full payload/API security audit.
+
+### Corrected generator copy defect
+The generator template contained the accidental phrase `folder media. .`. The canonical source has been corrected to `folder media.`; the generated HTML must be rebuilt and tested on the corrected revision. Until then this correction is IMPLEMENTED, not yet test-PASS.
+
+### NOT VERIFIED
+- Keyboard-only operation, focus order/visibility, screen-reader behavior, contrast ratios and reduced-motion behavior.
+- End-to-end localStorage save/restore across reloads and same/different learner identities.
+- Actual MP4 playback/resume and checkpoint unlock using real media; all media assets remain absent.
+- Full security review of browser messages, server payloads and all generated student artifacts.
