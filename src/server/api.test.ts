@@ -227,4 +227,23 @@ describe("YouTube OAuth HTTP callback", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
+
+  it("refuses to store a refresh token when Google authorizes a different YouTube channel", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const fetcher = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "access-secret", refresh_token: "refresh-secret", expires_in: 3600, token_type: "Bearer" }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [{ id: "UC0000000000000000000000", snippet: { title: "Wrong channel" } }] }), { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=wrong-channel-code&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: { code: "YOUTUBE_CHANNEL_MISMATCH" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"))).toBe(false);
+  });
+
 });
