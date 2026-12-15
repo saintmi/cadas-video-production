@@ -11,6 +11,7 @@ export type YouTubeTokenProviderConfig = {
 export type YouTubeAuthorizedSession = {
   accessToken: string;
   channel: { id: string; title: string | null };
+  refreshAccessToken: () => Promise<string>;
 };
 
 /**
@@ -40,5 +41,10 @@ export async function getYouTubeAuthorizedSession(
   if (channel.id !== config.expectedChannelId || channel.id !== connection.channel_id) {
     throw new Error("The refreshed Google authorization resolved to an unexpected YouTube channel.");
   }
-  return { accessToken: tokens.access_token, channel: { id: channel.id, title: channel.snippet?.title ?? null } };
+  const refreshAccessToken = async () => {
+    const refreshed = await refreshGoogleAccessToken(config.oauth, refreshToken, fetcher);
+    if (!refreshed.access_token) throw new Error("Google did not return a refreshed YouTube access token.");
+    return refreshed.access_token;
+  };
+  return { accessToken: tokens.access_token, channel: { id: channel.id, title: channel.snippet?.title ?? null }, refreshAccessToken };
 }
