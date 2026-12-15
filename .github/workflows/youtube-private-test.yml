@@ -64,6 +64,8 @@ jobs:
           mkdir -p production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications
           npm run youtube:publish --             /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4             /tmp/cadas-youtube-test-fixture/youtube-metadata.json             production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/M01-C1-O1.json
       - name: Build G04 HTML with the persisted YouTube publication
+        env:
+          CADAS_ALLOW_PRIVATE_YOUTUBE_PUBLICATION: "true"
         run: npm run html:g04:build
       - name: Verify exact session iframe binding in Chromium
         run: |
