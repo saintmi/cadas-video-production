@@ -18,14 +18,50 @@ const sessions = [
   { id: "M01-C1-O2", targetMinutes: 5, videoId: "V-G04-M01-C1-O2", htmlId: "H-G04-M01-C1-O2",
     requiredNumerals: ["2.150", "6.849", "7.304", "4.062", "7.003"],
     forbiddenNumerals: ["4.052", "2.083", "5.040", "8.206", "6.080", "8.006"],
-    requiredPhrases: ["dua ribu ditambah seratus ditambah lima puluh", "enam ribu ditambah delapan ratus ditambah empat puluh ditambah sembilan", "tujuh titik tiga nol empat", "lima puluh"],
+    requiredPhrases: ["dua ribu ditambah seratus ditambah lima puluh", "enam ribu ditambah delapan ratus ditambah empat puluh ditambah sembilan", "tujuh ribu tiga ratus empat", "lima puluh"],
     requiredStoryboardSlides: 9 },
   { id: "M01-C1-O3", targetMinutes: 6, videoId: "V-G04-M01-C1-O3", htmlId: "H-G04-M01-C1-O3",
     requiredNumerals: ["4.582", "4.528", "7.406", "7.409", "4.905", "3.590", "4.509", "3.950", "4.860", "4.900", "5.308", "5.380"],
     forbiddenNumerals: ["3.905", "3.509", "2.604", "2.640", "2.046", "3.480", "4.052", "2.083", "5.040", "8.206", "6.080", "8.006"],
-    requiredPhrases: ["empat titik lima delapan dua lebih besar", "tujuh titik empat nol enam", "empat titik sembilan ratus", "lima titik tiga nol delapan lebih kecil", "jarak terdekat"],
+    requiredPhrases: ["empat ribu lima ratus delapan puluh dua lebih besar", "tujuh ribu empat ratus enam", "empat ribu sembilan ratus", "lima ribu tiga ratus delapan lebih kecil", "jarak terdekat"],
     requiredStoryboardSlides: 10 }
 ];
+
+
+const invalidWholeNumberReadings = [
+  "tiga titik dua delapan enam", "satu titik nol dua puluh lima",
+  "delapan titik nol tujuh puluh", "enam titik lima tujuh nol",
+  "dua titik satu lima nol", "enam titik delapan empat sembilan",
+  "tujuh titik tiga nol empat", "empat titik nol enam dua",
+  "empat titik lima delapan dua", "empat titik lima dua delapan",
+  "tujuh titik empat nol enam", "tujuh titik empat nol sembilan",
+  "empat titik sembilan nol lima", "tiga titik lima sembilan nol",
+  "empat titik lima nol sembilan", "empat titik sembilan ratus",
+  "empat titik delapan enam nol", "lima titik tiga nol delapan",
+  "lima titik tiga delapan nol", "lima titik delapan enam nol"
+];
+const validNumberReadings = [
+  "tiga ribu dua ratus delapan puluh enam", "tujuh ribu tiga",
+  "seribu dua puluh lima", "delapan ribu tujuh puluh",
+  "enam ribu lima ratus tujuh puluh", "sembilan ribu lima",
+  "dua ribu seratus lima puluh", "enam ribu delapan ratus empat puluh sembilan",
+  "tujuh ribu tiga ratus empat", "empat ribu enam puluh dua",
+  "empat ribu lima ratus delapan puluh dua", "empat ribu lima ratus dua puluh delapan",
+  "tujuh ribu empat ratus enam", "tujuh ribu empat ratus sembilan",
+  "empat ribu sembilan ratus lima", "tiga ribu lima ratus sembilan puluh",
+  "empat ribu lima ratus sembilan", "empat ribu delapan ratus enam puluh",
+  "lima ribu tiga ratus delapan", "lima ribu tiga ratus delapan puluh",
+  "tiga, dua, delapan, enam", "tujuh, nol, nol, tiga",
+  "sembilan, nol, nol, lima", "dua, satu, lima, nol"
+];
+const findInvalidWholeNumberReading = (value) =>
+  invalidWholeNumberReadings.find((phrase) => normalize(value).includes(normalize(phrase))) ?? null;
+for (const phrase of invalidWholeNumberReadings) {
+  if (!findInvalidWholeNumberReading(phrase)) failures.push(`internal: pronunciation negative test did not reject "${phrase}"`);
+}
+for (const phrase of validNumberReadings) {
+  if (findInvalidWholeNumberReading(phrase)) failures.push(`internal: pronunciation positive test falsely rejected "${phrase}"`);
+}
 
 const normalize = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 const ttsOf = (md) => md.split("\n").filter((line) => line.startsWith("> ")).map((line) => line.slice(2).trim()).join("\n");
@@ -127,6 +163,9 @@ for (const session of sessions) {
 
   // 5. Narration claim phrases present (phrase content itself is checked against computed truth above).
   const normalizedTts = normalize(tts);
+  const invalidReading = findInvalidWholeNumberReading(normalizedTts);
+  if (invalidReading) failures.push(`${session.id}: invalid whole-number pronunciation "${invalidReading}" appears in narration/TTS`);
+  if (normalizedTts.includes(" titik ")) failures.push(`${session.id}: spoken narration uses decimal separator wording "titik" for whole numbers`);
   for (const phrase of session.requiredPhrases) {
     if (!normalizedTts.includes(normalize(phrase))) failures.push(`${session.id}: expected narration claim phrase missing: "${phrase}"`);
   }
