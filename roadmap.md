@@ -1,3 +1,43 @@
+## 0.0.29 — Roadmap-first continuation; CI #1340 verified, 2026-12-15
+
+### Latest repository/CI verification
+- Roadmap baseline before this entry: commit `d2e502d3f9ec6ceecae3d04a85fa1ad8bbc4feae`.
+- GitHub Actions run #1340 / `49524745009` on that exact commit: **SUCCESS, 5/5 jobs PASS**:
+  - `verify`
+  - `database-migration-smoke`
+  - `api-container-smoke`
+  - `renderer-container-smoke`
+  - `player-browser-smoke`
+- The verify job completed dossier standards, G04 preflight/source hashes, session/raw-theme/arithmetic/delivery-map checks, video segment-map checks, lockfile install, dependency audit, typecheck, unit/contract tests, lint, production build, renderer/API/player compilation, YouTube sample package, student HTML build and preview-release-hold checks.
+- Database smoke completed migration replay, queue lifecycle, private object-storage/lease recovery and PostgreSQL RLS/outbox checks.
+- Renderer smoke rendered a synthetic slide+narration; browser smoke exercised the checkpoint player and integrated G04 HTML in Chromium and retained the animated-scene QA artifact.
+- **Scope limitation:** these are repository/CI and synthetic renderer/browser checks. They do not constitute Canva page-by-page visual sign-off, Charon WAV generation, measured narration timing, SRT/VTT validation, real O1/O2/O3 MP4 decode/sync, or final media-integrated student HTML.
+
+### Current M01 production ledger
+| Deliverable | Verified status |
+|---|---|
+| 12-page Canva deck content | PASS — extracted text coverage checked |
+| Canva page visual QA/export/hash/page-to-video timing map | NOT VERIFIED |
+| Charon O1/O2/O3 WAV | NOT CREATED |
+| Measured audio duration and captions | NOT CREATED |
+| Real O1/O2/O3 MP4 and media QA | NOT CREATED |
+| Final M01 student HTML with real media | NOT CREATED |
+| CI #1340 repository matrix | PASS, 5/5 |
+| Teacher academic review | DEFERRED — POST-COMPLETION |
+| Independent external LLM audit | NOT RUN; schedule after complete package exists |
+
+### Ordered continuation — do not widen scope
+1. Continue the Canva production-deck QA: inspect every page visually, correct any layout/content defects, export the approved deck, preserve the exported file and record SHA-256. Establish an explicit page/scene-to-O1/O2/O3 timing map from the approved storyboard; do not infer timing from slide count.
+2. Continue the secure Voice Studio integration investigation. Charon is the selected voice. Use only a supported authenticated operator/automation route and the existing server-side credentials. No secret disclosure, auth bypass, mock audio, or provider substitution. If no supported route is available through the connected tools, preserve the precise blocker and complete all independent work.
+3. Once authenticated synthesis is available, generate the three canonical WAVs, inspect them, record SHA-256 and measured duration, then derive SRT/VTT from the actual audio.
+4. Render O1/O2/O3 MP4s from the approved visual deck and measured narration. Validate file decode, duration, audio/video sync, scene coverage, captions and checksums.
+5. Regenerate the M01 student HTML with those real assets; verify playback and checkpoint handoffs in Chromium, confirm no teacher answer/rubric leakage, and retain a complete final package manifest.
+6. Only after the developer package is complete, hand it to Les CADAS teachers for the intentionally deferred academic review. Prepare the independent external LLM audit against exact final hashes after production is complete.
+
+**Execution guardrails:** M01 only; preserve the canonical curriculum/session/source authority and all existing validators; do not weaken tests; update this roadmap with verified evidence after each material milestone. CI PASS must not be represented as media or academic PASS.
+
+---
+
 ## 0.0.25 — Owner decision: developer completion first; teacher review only after complete, 2026-12-15
 
 **Binding project decision from the owner (recorded 2026-12-15):**
