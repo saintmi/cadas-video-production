@@ -3027,3 +3027,213 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+## 0.0.32 — YouTube integration operationalization (2026-12-15)
+
+**Scope owner decision:** delegate all lesson-content, Canva, narration, and video production work to the external LLM. This workstream is limited to YouTube integration through verified student HTML playback.
+
+**Verified channel identity:** MathMastery RPG, current handle `@cadascaracerdas`, channel ID `UC2og7gtOGHFXm7rpSGpljLQ`, URL https://www.youtube.com/@cadascaracerdas. vidIQ owner-authorized publishing connection is active. This is not evidence of CADAS Google API OAuth readiness.
+
+**Repository audit:** OAuth adapter and CLI publisher exist, but API OAuth start/callback, persistent encrypted refresh-token storage, one-time state replay protection, and canonical environment contract are not yet integrated. CLI currently expects legacy `YOUTUBE_*` variables while `.env.example` documents `GOOGLE_YOUTUBE_*`. Do not treat synthetic HTML publication fixtures as evidence of real upload.
+
+**Execution gates (strict order):**
+- [ ] YT-01: operator-authenticated OAuth start; signed state bound to actor; persistent nonce with expiry and atomic one-time consumption.
+- [ ] YT-02: callback code exchange; verify authorized channel ID exactly; reject replay, expiry, actor mismatch and wrong channel.
+- [ ] YT-03: AES-256-GCM encrypted refresh-token storage under existing runtime DB/RLS security model; safe status/disconnect; no token exposure in logs/API.
+- [ ] YT-04: reconcile publisher to secure token store and canonical `GOOGLE_YOUTUBE_*` config; resumable upload retry/recovery and source-hash duplicate prevention.
+- [ ] YT-05: private upload test, processing verification, metadata/thumbnail/caption/audience checks, immutable publication record.
+- [ ] YT-06: bind exact verified YouTube video ID to corresponding student HTML and prove playback in Chromium.
+- [ ] YT-07: full CI and deployment verification; merge PR only when required checks pass; delete temporary branch after merge.
+
+**Owner actions required before live OAuth:** configure Google Cloud project `cadas-matematika`, enable YouTube Data API v3 and YouTube Analytics API, configure operator OAuth consent, create Web OAuth client, and register the exact callback URI once API host is confirmed. Then add server-side Vercel secrets (client ID/secret, redirect URI, OAuth state secret, AES encryption key, expected channel ID). Never send secrets through chat. Owner must authorize the actual channel account in the new OAuth flow. First test upload is private and uses a non-student fixture; public/scheduled publishing requires separate explicit approval.
+
+**Current stop condition:** implementation and tests must be completed before requesting credentials or performing production deployment. The existing vidIQ connection is not a substitute for Google API OAuth.
+
+
+
+
+
+### YouTube integration audit and execution plan — 2026-12-15
+
+**Audit basis:** PR #3 head `2d9ca1741b0b2f917b99988df05b46a203ddf5ea`, full PR diff, `src/server/api.ts`, `src/server/main.ts`, `src/youtube/google-api.ts`, `src/youtube/credential-vault.ts`, migration `0012_youtube_oauth_storage.sql`, API tests, integration guide, and CI run #1358 / 49551389519. This is a source/CI audit, not a live Google/YouTube test.
+
+**Verified technical state:**
+- CI #1358 is SUCCESS, 5/5 jobs (verify, API container smoke, player browser smoke, renderer container smoke, database migration smoke) for the exact PR head above.
+- Implemented: AES-256-GCM refresh-token envelope; signed operator-bound OAuth state; persisted one-time nonce with expiry and row lock; OAuth start/callback; callback actor and expected channel ID checks; owner-scoped RLS migration; safe connection status; local token-envelope deletion on disconnect.
+- Migration 0012 was exercised only against disposable PostgreSQL in CI. It has NOT been applied to production or any persistent environment.
+- Existing channel identity recorded by the owner: MathMastery RPG / @cadascaracerdas / `UC2og7gtOGHFXm7rpSGpljLQ`. The prior vidIQ authorization is not CADAS Google OAuth proof.
+- Vercel deployment comments: one deploy attempt hit the Free plan daily API deployment limit; a subsequent Preview deployment was reported Ready. Neither proves OAuth is configured or functional.
+- PR #3 remains OPEN and DRAFT. No OAuth secrets, migration, production environment, or actual YouTube upload have been performed.
+
+**Audit gaps / security requirements:**
+1. `DELETE /api/youtube/connection` currently clears the local encrypted token only. It must attempt Google OAuth token revocation and define safe local cleanup/audit behavior if Google's revocation endpoint is unavailable. Never retain usable credentials after a confirmed disconnect.
+2. `src/server/api.test.ts` contains no route-level OAuth lifecycle tests. Add HTTP + mocked DB/Google tests for OAuth start, callback success, state tampering/expiry, nonce replay, actor mismatch/inactive actor, unexpected channel, missing refresh token, Google denial/exchange failure, connection status scoping, disconnect and revocation failure. Verify no token appears in response, logs or audit details.
+3. Existing `scripts/youtube-publish.mjs` is a legacy CLI path. Do not duplicate or blindly delete it. Inspect its complete call graph and reuse its validated MP4/metadata/thumbnail/processing logic, but make production publisher obtain credentials only through a server-side token-provider backed by the encrypted connection store. Remove raw refresh-token environment usage from the production path; any local CLI support must be explicitly development-only and must not bypass production approval gates.
+4. The current OAuth scopes include upload, readonly and analytics. Confirm the minimum required scopes for the actual required workflow; remove analytics scope unless a concrete feature uses it. Ensure consent screen and verification constraints are documented, not assumed.
+5. Resumable upload must persist session URI/state safely, use chunked transfer, query server upload status after interruption, resume from acknowledged byte offset, refresh access token safely, and avoid duplicate uncontrolled uploads. Session URLs are sensitive credentials: do not log or expose them.
+6. Add durable idempotency keyed to approved MP4 SHA-256 plus exact chapter/session and target channel. Handle crash after YouTube accepted upload but before CADAS DB commit by reconciliation before retry. Enforce approved source hash, channel ID and privacy status (private for first test) server-side, not from caller-supplied arbitrary metadata.
+7. Verify processing to completed state, returned duration against source within configured tolerance, channel identity, privacy/access, metadata, thumbnail, caption/audience fields as required, and actual playback from a representative student context. A successful upload response alone is NOT PASS.
+8. Persist an immutable publication record with video ID, watch/embed URL, channel ID, privacy state, upload/processing state, source MP4 SHA-256, chapter/session binding, timestamps, verification evidence and idempotency key. Never store OAuth secrets in that record.
+9. Bind only that verified publication record to the exact corresponding student HTML manifest. Test missing, wrong, wrong-channel, unprocessed, private/inaccessible, wrong-session and timestamp mismatch failures. Chromium must verify actual embed/playback behavior; manually pasting a video URL does not satisfy this gate.
+
+**Ordered execution gates (YouTube-only workstream):**
+- [ ] YT-01A — add HTTP route-level OAuth contract/security tests, including state replay and actor mismatch; CI PASS.
+- [x] YT-01B implementation — Google revocation helper added; disconnect attempts remote revocation and always clears local token material, recording success/failure. Helper tests added; route-level disconnect tests remain required.
+- [ ] YT-02 — create one canonical server-side YouTube token provider that decrypts stored credentials, refreshes access tokens and never returns secrets; role/RLS tests PASS.
+- [ ] YT-03 — integrate the existing publisher into that token provider; remove production raw-token bypass and verify call graph/no duplicate implementation.
+- [ ] YT-04 — implement durable upload job/attempt state, chunked resumable transfer, status reconciliation, retry/recovery, and SHA-256/channel/session idempotency.
+- [ ] YT-05 — run a controlled private upload using an owner-approved non-student dummy MP4 after live OAuth and migration are explicitly authorized; verify processing, metadata, thumbnail, visibility and playback.
+- [ ] YT-06 — persist verified immutable publication record and automatically bind exact video ID to matching HTML manifest; Chromium student-context playback and negative mapping tests PASS.
+- [ ] YT-07 — latest full CI PASS, focused security review, update roadmap evidence, then mark PR ready for review. Merge only after all gates and owner approval. Keep public/scheduled publishing disabled absent separate explicit approval.
+
+**Completed in this continuation:** Google token revocation helper and disconnect handling; revocation success/failure unit tests; removed unused YouTube Analytics scope; added a deterministic synthetic MP4 + audio + thumbnail + metadata fixture generator and CI validation step. Latest commits: `174d972e`, `5f28a7a2`, `62604541`, `b0977a4f`, `ec6c903e`, `abef1542`, `76eda482`, `d6f16d9f`, `6b048285`.
+
+**Immediate next work:** YT-01A route-level OAuth lifecycle tests, YT-02 token provider, YT-03 publisher integration, then resumable upload/recovery. The synthetic MP4 generator is committed but its new CI run has not yet been confirmed. The legacy CLI still consumes raw `YOUTUBE_REFRESH_TOKEN`; do not use it for production or the real channel test. Live private upload is blocked until the secure publisher path is wired to the encrypted store and owner OAuth configuration is available. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
+
+### YouTube integration implementation update — 2026-12-15
+
+**Branch/PR:** `integration/youtube-end-to-end` / PR #3 (draft).
+
+**Implemented in branch (not yet deployed):**
+- AES-256-GCM refresh-token envelope with external 32-byte key.
+- Migration `0012_youtube_oauth_storage.sql` for nonce and connection persistence with owner-scoped RLS.
+- Signed OAuth state bound to the initiating CADAS user and identity issuer/subject.
+- API endpoints for OAuth start, Google callback, connection status, and local disconnect.
+- Callback validates the signed state, actor identity, persisted nonce/expiry and expected YouTube channel ID before storing the encrypted refresh token.
+- Server startup reads optional `GOOGLE_YOUTUBE_*` configuration and leaves YouTube routes disabled if configuration is absent.
+- PR description and integration guide updated to distinguish implemented code from remaining gates.
+
+**Not yet complete / operational:**
+- Latest-head CI for commits after the API implementation is still running; do not mark the feature PASS.
+- No OAuth environment variables have been configured in Vercel.
+- Migration 0012 has not been applied to any production database.
+- Disconnect currently erases the local encrypted token; Google remote token revocation is still pending.
+- Publisher does not yet read encrypted tokens from the connection table; no real private upload has been performed.
+- No chunked resumable recovery or duplicate-upload guard is in place.
+- OAuth route-level integration tests and a full security review remain mandatory.
+
+**Safety boundary:** no secrets are stored in Git or chat; no production DB, Vercel environment, deployment, or public/scheduled YouTube release was changed. Keep PR #3 draft until latest-head CI, route tests, publisher integration, and private-upload verification pass.
+
+
+### YouTube integration CI failure analysis and repair — 2026-12-15
+
+- Latest PR-head CI run 49552832055 (#1369) was inspected by job logs. Three jobs failed because `revokeGoogleToken` was declared twice in `src/youtube/google-api.ts` (TypeScript TS2323/TS2393). The renderer-container and player-browser jobs passed; the verify job stopped at typecheck, so its later tests/build/fixture steps were skipped. API container build and database migration smoke failed for the same TypeScript compilation error, not for independent runtime defects.
+- Removed the duplicate function in commit `26cd412e952c3b089229a152fcdd302af3cb7ad6`. Updated the OAuth scope test description to match the actual two scopes (upload + readonly); the Analytics scope is not requested.
+- Important workflow gap found during inspection: the disposable PostgreSQL CI migration list currently stops at migration 0011 and does not apply migration 0012. The migration smoke must be extended to apply and assert the YouTube OAuth state/connection schema and owner-scoped RLS before YT-01A can be called tested.
+- `src/server/api.test.ts` has no HTTP tests for YouTube OAuth routes. The OAuth callback and DB-backed connection paths remain unverified at route level. The existing CLI publisher still reads raw `YOUTUBE_REFRESH_TOKEN` and uploads the MP4 in one PUT; it is not a safe resumable-recovery implementation and must not be used for live test.
+- Latest correction commit: `2701ff6195a3b71e1bb433f86f0a1fabd4de4192`. CI for the corrected head is pending; no PASS claim. No live OAuth, DB migration, Vercel configuration or YouTube upload has been performed.
+
+
+### YouTube OAuth route-test and CI migration follow-up — 2026-12-15
+
+- Added HTTP-level tests in `src/server/api.test.ts` for OAuth start (authenticated operator + persisted SHA-256 nonce hash), callback success (operator-bound state + Google code exchange + expected channel + encrypted refresh-token envelope), malformed state rejection before DB access, replay rejection before Google exchange, operator mismatch, and unexpected-channel rejection. These are actual HTTP requests against the API server with mocked PostgreSQL and Google endpoints; they do not constitute a live Google OAuth test.
+- Updated `.github/workflows/ci.yml` to apply migration 0012 in disposable PostgreSQL and assert both YouTube OAuth tables exist with RLS and FORCE RLS enabled. This closes the earlier migration-smoke omission; the result remains pending latest-head CI.
+- CI debugging record: run #1378 / 49554438721 exposed truncated helper exports after an overly broad duplicate-removal edit; restored the complete adapter from the pre-edit commit and removed only the second duplicate function in commit `b0e67e7`. Run #1380 / 49554821942 then exposed unused mock parameters; the mocks were corrected and a follow-up CI run started. Do not count those earlier failures as successful verification.
+- Latest code additions: `a6af6de` (callback tests), `e526475` (start/replay tests), `b0e67e7` (adapter recovery), `443f69e` (lint cleanup), `df8c336` (encrypted envelope assertion), `6ca3ed2` (nonce parameter capture), `f4e538b` (wrong-channel rejection). Full commit evidence and test outcomes must be reconciled against the latest CI run before marking YT-01A PASS.
+- Remaining YT-01A coverage: Google denial/exchange failure, missing refresh token, GET connection owner scoping, and DELETE/revocation success/failure route tests. The callback currently catches exchange/refresh-token failures and returns a generic 500; this must be explicitly tested.
+- YT-02 through YT-06 remain blocked: no canonical encrypted-store token provider is wired to the publishing worker; legacy CLI still consumes raw refresh-token environment; no durable YouTube upload job/session/idempotency persistence or resumable recovery; no real private upload; no immutable YouTube publication record or verified student HTML playback. No owner secrets requested and no external environment/database changes performed.
+
+
+### Secure token-provider and resumable uploader implementation — 2026-12-15
+
+- Added `src/server/youtube-token-provider.ts`: reads only the active owner's YouTube connection row through a caller-supplied `PoolClient` (caller must already have established signed actor/RLS context), decrypts the AES-256-GCM envelope server-side, refreshes the short-lived access token and re-verifies the configured channel. The helper never returns the refresh token and does not open a privileged connection.
+- Added provider unit tests for success, missing connection, stored-channel mismatch and refreshed-channel mismatch.
+- Rewired `scripts/youtube-publish.mjs` to obtain access tokens from the encrypted owner connection using the signed CADAS DB context. The legacy `YOUTUBE_REFRESH_TOKEN` / `YOUTUBE_CLIENT_SECRET` path was removed. `youtube:publish` now builds the server-side TypeScript provider before invoking the publisher.
+- Added `scripts/lib/youtube-upload.mjs` with chunked resumable PUTs, 256 KiB-multiple chunk validation, server Range acknowledgement handling and status-query reconciliation after network/5xx interruption; added tests for chunk progression, interrupted upload recovery, invalid hosts and failed reconciliation. Publisher now uses this helper.
+- CI run #1385 / 49555443238 passed 5/5 jobs for commit `3545c75`, including the synthetic MP4 fixture (FFmpeg installed on verify runner), API container smoke, database migration smoke with YouTube migration 0012, renderer container smoke and browser smoke. This PASS predates the token-provider/publisher/uploader changes and must not be used as evidence for those changes.
+- Current branch contains later commits for token provider, publisher rewiring and chunked uploader. Their latest-head CI is running; no PASS claim for this new layer yet.
+- Still not complete: upload session URI and acknowledged byte offset are not yet persisted in a durable DB job; crash/restart recovery and hash/channel/chapter/session idempotency are not yet enforced; verified publication record persistence and exact HTML binding remain open. The uploader can reconcile transient failures within one running process, but does not yet guarantee recovery after process termination.
+- Live private upload remains blocked pending durable job/publication persistence, complete latest-head CI/security review, owner Google OAuth configuration, reviewed migration application and explicit one-time approval for the dummy MP4 upload. Do not configure secrets or deploy until those code gates are ready.
+
+
+### Durable YouTube upload and publication persistence — 2026-12-15
+
+- Added migration `0013_youtube_upload_jobs.sql`:
+  - owner/RLS-scoped upload job rows keyed by channel + source MP4 SHA-256 + exact chapter/session;
+  - unique idempotency key and immutable identity fields;
+  - encrypted resumable session URI envelope, acknowledged byte offset, status, video ID and timestamps;
+  - owner-scoped verified publication table with immutable trigger and evidence fields.
+- Extended CI migration smoke to apply and replay migrations 0012 and 0013, assert RLS/FORCE RLS, both durable tables and publication immutability trigger. Migration 0013 passed disposable PostgreSQL smoke in CI run #1407.
+- Reworked `scripts/youtube-publish.mjs` to use the RLS-scoped token provider and owner-bound DB context; create/reuse an idempotent upload job; encrypt/persist the Google resumable session URL; persist acknowledged bytes; reconcile session state on rerun; retain video ID before processing; wait for completed processing; verify channel/duration/privacy; upload thumbnail; atomically mark the job verified and insert immutable publication evidence. The publisher writes a JSON publication record only after the DB record is persisted.
+- The publisher no longer uses raw `YOUTUBE_REFRESH_TOKEN`. The legacy credential bypass is removed from its required environment contract. First live test must use `YOUTUBE_PRIVACY_STATUS=private`, a non-student MP4 and a dedicated test chapter/session binding.
+- CI run #1407 / 49557049948 completed SUCCESS, 5/5 jobs for commit `2799af3`, covering TypeScript, lint, unit tests (including secure token-provider and chunk-uploader tests), API container, database migrations 0012/0013, renderer container and player browser. This does not yet include the later publication-title persistence adjustment (commit `68bb75c`) or a live YouTube upload.
+- Follow-up: publication records now persist the exact returned YouTube title as an immutable field; latest-head CI for that adjustment is pending.
+- Remaining gates before owner setup/live test: latest-head CI for title adjustment; review publication DB privileges and RLS behavior with the actual runtime role; verify publisher idempotency/recovery on a disposable DB with injected failures; add exact HTML manifest binding and Chromium playback test against the persisted publication record. No owner secrets, production DB migration, Vercel env update, deployment or YouTube upload has been performed.
+
+
+### HTML binding, OAuth disconnect lifecycle and runtime grants — 2026-12-15
+
+- Publisher default output now writes the verified JSON record to the exact HTML builder path: `outputs/youtube-publications/<sessionId>.json`, rather than leaving a generic record beside the metadata package.
+- The HTML builder now rejects incomplete publication records unless the record has the exact session ID, valid video/watch/embed URLs, a valid YouTube channel ID, an allowed privacy status, succeeded processing, processed upload, positive duration, MP4 SHA-256, title, verification timestamp and uploaded-thumbnail URL evidence.
+- Added HTML backtests for mismatched session ID, invalid channel ID and unknown privacy status. Added a Chromium browser fixture that builds a private synthetic YouTube record and verifies the exact session iframe URL, direct watch link and replacement of the local MP4 slot; fixture files are removed and non-published HTML rebuilt after the test.
+- YouTube publication JSON now includes immutable publication ID, upload-job ID, idempotency key, exact YouTube title and thumbnail URLs from stored verification evidence.
+- Added HTTP tests for GET connection metadata (no credential exposure), DELETE disconnect with Google revocation success, and Google revocation failure while local credentials are still erased. Disconnect now commits local token erasure before making the external Google revocation request, then records a separate revocation-result audit event.
+- Migration 0012 and 0013 now conditionally grant only the needed OAuth/upload/publication table privileges to `cadas_video_runtime`; CI creates that role before applying migrations and asserts the resulting privileges. RLS/FORCE RLS remain enabled and publication rows are immutable.
+- CI run #1421 / 49559024002 passed verify (including typecheck, lint, unit tests), database migration smoke, API container smoke and renderer smoke. Its Chromium YouTube fixture failed only because the test expected different status text; corrected in commit `c56ef6e`. The latest commits adding exact thumbnail evidence and publication provenance are still awaiting their own full CI result.
+- Remaining before live test: latest-head CI must pass; the browser fixture must pass on latest head; inspect the full actual-runtime role behavior and verify that a publication record is read by the G04 HTML builder from the persisted job; then request the operator to configure Google OAuth and approve one private dummy-MP4 upload. No production DB migration, Vercel env change, deployment, or YouTube upload has occurred.
+
+
+### Owner-triggered private MP4 test workflow — 2026-12-15
+
+- Added `.github/workflows/youtube-private-test.yml`, manual `workflow_dispatch` only, with an explicit approval checkbox defaulting to false and a deliberate `made_for_kids` choice. The workflow hardcodes privacy to `private`; there is no public/unlisted option.
+- The workflow generates the deterministic synthetic MP4, runs the secure publisher against the encrypted operator connection and runtime DB role, writes the publication record for `G04-M01 / M01-C1-O1`, builds the G04 student HTML and runs a dedicated Chromium iframe-binding check. It retains MP4, thumbnail, metadata, publication JSON and HTML as a seven-day artifact. It does not commit or deploy the HTML.
+- The fixture generator now fixes MP4 creation metadata and encoder settings; CI checks byte-for-byte reproducibility across two independent generations. This preserves the same source hash and idempotency key across a workflow rerun.
+- Added `scripts/youtube-html-binding-browser-smoke.mjs` for a real publication-record-to-HTML browser check. Private video playback itself is intentionally not claimed; the test proves exact iframe/watch-link binding.
+- Updated `docs/integration/YOUTUBE-GOOGLE-API-INTEGRATION.md` to replace the stale pre-implementation status with current code gates, CI evidence, required owner configuration and safe private-test steps.
+- The workflow requires GitHub environment `youtube-private-test`: secrets `DATABASE_URL` (runtime role), `API_CONTEXT_SECRET`, `GOOGLE_YOUTUBE_CLIENT_SECRET`, `GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY`; variables `OIDC_ISSUER`, `GOOGLE_YOUTUBE_OPERATOR_SUBJECT`, `GOOGLE_YOUTUBE_CLIENT_ID`, `GOOGLE_YOUTUBE_CHANNEL_ID`. The API itself also needs its OAuth redirect URI and state secret in Vercel to establish the encrypted connection first.
+- Latest-head CI is running. Earlier complete evidence: #1422 / 49559126860 passed 5/5 jobs for `c56ef6e`; #1423/#1424 also passed 5/5 for later publication provenance/thumbnail evidence commits. Do not treat those as proof of the latest deterministic-fixture/workflow/docs commits.
+- The manual workflow is not yet available from the GitHub Actions UI until its file is on the default branch. PR #3 remains draft. Do not merge, deploy, migrate production or trigger the private upload without owner approval.
+
+
+### Latest full CI gate — 2026-12-15 (reconciled after run #1448)
+
+- Latest implementation head covered by full CI: `1528039e804b4cc3a9f77c7345f595e30b1cd686` on `integration/youtube-end-to-end`.
+- Follow-up roadmap-only commit: `7483e0cfbd5494e8a8b4c274fb97303b6108eb05`; no application code changed after the CI-tested implementation head.
+- CI run #1448 / 49562495372 completed SUCCESS, all 5/5 jobs:
+  - verify (typecheck, lint, unit/contract tests, build, reproducible synthetic MP4 fixture, metadata/thumbnail package and G04 HTML backtests);
+  - API container smoke;
+  - database migration smoke (migrations 0012/0013, owner RLS/FORCE RLS, runtime least-privilege grants and immutable publication schema);
+  - renderer container smoke;
+  - player browser smoke (G04 HTML plus private YouTube iframe binding and private-video build guard).
+- Earlier run #1443 / 49562088617 passed on prior head `7b4bdb88440ae7942f9a5742520189180108a5fb`; run #1448 supersedes it as latest-head evidence.
+- Synthetic MP4 fixture generation is byte-for-byte reproducible within CI. Private-video records are rejected by normal student HTML builds; the private test workflow enables the override only for its non-deployed artifact.
+- PR #3 remains OPEN and DRAFT. Its description has been reconciled to distinguish completed code/CI gates from the still-unperformed live test.
+- Code/CI gates are green. Remaining blockers to a real end-to-end test are owner-controlled setup and authorization: Google OAuth app/API callback configuration, backup and owner-approved application of migrations 0012/0013 to the intended database, active owner OAuth connection, GitHub environment `youtube-private-test` secrets/variables, PR merge so GitHub exposes the manual workflow on the default branch, and explicit approval of one private synthetic MP4 upload.
+- No production DB migration, Vercel environment change/deployment, PR merge, live OAuth authorization or YouTube upload has been performed by this work. The PR remains draft; do not merge or deploy without owner authorization.
+
+
+### Owner setup follow-up — database/auth/Vercel readiness audit (2026-12-15)
+
+- Owner confirmed Google Cloud item 1 (YouTube Data API v3/OAuth client setup) is complete.
+- Read-only Neon inventory found five connected projects: `cadas-matematika` (`dark-silence-00178421`), `cadas-p0-p4-nonprod`, `cadas-p0-p4-disposable`, `les-tka-regency`, and `APPMI`. None currently contains schema `cadas_video`, table `cadas_video.users`, or role `cadas_video_runtime`.
+- The known CADAS production Neon project `cadas-matematika`, default branch `main` (`br-misty-snow-bicc290w`), contains schema `cadas` and Better Auth `auth`; its app identity is not the OIDC issuer currently required by this API. The expected YouTube migrations 0012/0013 reference `cadas_video.users`, `cadas_video.current_app_user_id()`, `cadas_video.current_app_identity_issuer()`, `cadas_video.current_app_identity_subject()`, and role `cadas_video_runtime`. They are therefore NOT compatible with any currently inventoried database as-is.
+- Do not run migrations 0012/0013 against `cadas-matematika` or another connected project until the API identity model, user mapping, schema ownership, RLS context functions and least-privilege runtime role are reconciled with the existing CADAS database. No schema/role has been created and no production data has been changed.
+- Vercel project `cadas-video-production` exists, but its environment-variable list is empty. Its configured service routes `/api/*` to the API container. The current project domain is `cadas-video-production.vercel.app`; project SSO protection is enabled for non-custom domains, so OAuth callback reachability must be verified or a suitable custom API domain configured before registering the Google redirect URI.
+- The existing `cadas-cara-cerdas` Vercel project uses Better Auth configuration and the CADAS runtime database; it does not provide the OIDC issuer/audience/JWKS values expected by `src/server/main.ts`. Do not copy its production database URL or Better Auth secrets into the video-production project. An explicit identity integration decision is required.
+- GitHub workflow `.github/workflows/youtube-private-test.yml` is already prepared to use environment `youtube-private-test`, four secrets (`DATABASE_URL`, `API_CONTEXT_SECRET`, `GOOGLE_YOUTUBE_CLIENT_SECRET`, `GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY`) and four variables (`OIDC_ISSUER`, `GOOGLE_YOUTUBE_OPERATOR_SUBJECT`, `GOOGLE_YOUTUBE_CLIENT_ID`, `GOOGLE_YOUTUBE_CHANNEL_ID`). GitHub connector access is read-only for environment secrets/settings; owner must add them in repository Settings → Environments. The workflow is manual and private-only.
+- Next implementation decision: adapt the video API to the existing CADAS authentication/database model and create a reviewed additive schema/migration with explicit mapping to existing CADAS users, OR provide a separate supported OIDC identity provider and dedicated compatible database. Prefer reusing the existing CADAS production identity and database only after the schema/RLS design is verified; never point the video publisher at a privileged owner connection.
+
+
+
+### Better Auth / existing Neon integration — architecture audit and decision (2026-12-15)
+
+**Owner decision:** Reuse the existing CADAS Better Auth identity and the existing Neon project `cadas-matematika`. Do not create another Neon project or a second user-login system.
+
+**Verified production database facts (read-only inspection of project `dark-silence-00178421`, default branch `br-misty-snow-bicc290w`, database `neondb`):**
+- Better Auth lives in schema `auth`. `auth.user.id` is text; the user table includes `role`, `banned`, and identity profile fields. `auth.session` stores a text session token, expiry, and text `userId` FK to `auth.user(id)`.
+- CADAS application identities live in `cadas.app_users`. Its primary key is UUID; it stores `auth_provider`, `auth_subject`, `role`, and `status`. The unique identity key is (`auth_provider`, `auth_subject`). Current production inventory contains one active `better-auth` / `super_admin` mapping.
+- Existing function `cadas.resolve_auth_actor(text)` securely maps a Better Auth subject to the CADAS application UUID and returns display name, role, and status. Existing runtime role `cadas_app_runtime` is non-superuser, login-capable, and NOBYPASSRLS; its current grants do not include the Better Auth session tables.
+- Existing CADAS Better Auth configuration is in `saintmi/cadas-cara-cerdas/src/lib/auth.ts`; it uses `better-auth` with a PostgreSQL/Kysely adapter and `schemaName: "auth"`, and a shared `BETTER_AUTH_SECRET`. The app config currently sets HttpOnly, SameSite=Lax cookies but does not configure cross-subdomain cookie sharing.
+- No `cadas_video` schema or `cadas_video_runtime` role exists in the inspected production database.
+
+**Required integration design (implementation gate):**
+1. Replace the YouTube API's OIDC/JWKS-only login assumption with server-side Better Auth session validation. The API must validate the actual session through Better Auth's supported server API against the existing `auth` schema; it must never trust caller-supplied issuer, subject, role, or user ID headers.
+2. Resolve the verified Better Auth `session.user.id` through the existing CADAS mapping (`auth_provider='better-auth'`) and require an active CADAS account with an authorized owner/admin role before any YouTube OAuth connect, connection-read, or disconnect action. Students, guardians, teachers, suspended users, banned users, and unmapped users must fail closed.
+3. Use the existing CADAS app-user UUID as the YouTube owner key. YouTube OAuth state, encrypted connection, upload-job, and immutable publication records must be owner-scoped to that UUID. Do not create a second independently provisioned user identity for YouTube.
+4. Keep YouTube persistence in an isolated `cadas_video` schema inside this same Neon database. Rewrite migrations 0012/0013 and their dependencies so they reference the verified CADAS identity and existing app-user UUID, not the nonexistent `cadas_video.users` identity table or OIDC issuer/subject model. Define and test narrow RLS context functions and a non-superuser, NOBYPASSRLS runtime role with only required grants. Do not reuse the database owner connection at runtime.
+5. Keep the rest of the video-production control-plane migration/API compatibility as a separate concern. The YouTube integration must not silently apply migrations 0001–0011 or create unrelated project/video tables in production merely to connect YouTube.
+6. Before enabling browser-based session cookies across the API boundary, select and verify the public API origin and request transport. If using a subdomain such as `video-api.lescadas.site`, configure Better Auth cross-subdomain cookies deliberately and add strict credentialed CORS allowlisting for `https://lescadas.site`; otherwise use a same-origin authenticated proxy. Do not assume the current SSO-protected `*.vercel.app` domain is a usable OAuth callback.
+7. Add integration tests for valid/expired/revoked Better Auth sessions, missing or suspended CADAS mappings, role denial, session cookie transport, owner isolation, RLS under the actual runtime role, OAuth state replay, and the existing private-upload workflow.
+
+**Current status:** Architecture choice accepted by owner; database and source-code inspection completed read-only. No production SQL, migration, schema, role, grant, Vercel setting, deployment, GitHub secret, OAuth connection, PR merge, or YouTube upload has been changed. The prior migrations 0012/0013 remain incompatible with production and MUST NOT be applied as-is. Next implementation work is confined to the existing integration branch and must pass disposable-database CI before any production migration is proposed.

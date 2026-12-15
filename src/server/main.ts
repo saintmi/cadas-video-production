@@ -29,7 +29,23 @@ if (missing.length > 0) {
     jwksUrl: process.env.OIDC_JWKS_URL!
   });
   const bootstrapAdmins = new Set((process.env.PLATFORM_ADMIN_IDENTITIES ?? "").split(",").map((value) => value.trim()).filter(Boolean));
-  const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET, queueEnabled: process.env.RENDER_QUEUE_ENABLED === "true" });
+  const youtubeClientId = process.env.GOOGLE_YOUTUBE_CLIENT_ID;
+  const youtubeClientSecret = process.env.GOOGLE_YOUTUBE_CLIENT_SECRET;
+  const youtubeRedirectUri = process.env.GOOGLE_YOUTUBE_REDIRECT_URI;
+  const youtubeStateSecret = process.env.GOOGLE_YOUTUBE_OAUTH_STATE_SECRET;
+  const youtubeEncryptionKey = process.env.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY;
+  const youtubeChannelId = process.env.GOOGLE_YOUTUBE_CHANNEL_ID;
+  const youtubeConfigured = [youtubeClientId, youtubeClientSecret, youtubeRedirectUri, youtubeStateSecret, youtubeEncryptionKey, youtubeChannelId].every((value) => Boolean(value?.trim()));
+  if (youtubeConfigured && (!youtubeRedirectUri!.startsWith("https://") || !/^UC[A-Za-z0-9_-]{22}$/.test(youtubeChannelId!))) {
+    throw new Error("Google YouTube redirect URI must use HTTPS and channel ID must be a valid YouTube channel ID.");
+  }
+  const youtubeOAuth = youtubeConfigured ? {
+    config: { clientId: youtubeClientId!, clientSecret: youtubeClientSecret!, redirectUri: youtubeRedirectUri! },
+    stateSecret: youtubeStateSecret!,
+    encryptionKey: youtubeEncryptionKey!,
+    expectedChannelId: youtubeChannelId!
+  } : undefined;
+  const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET, queueEnabled: process.env.RENDER_QUEUE_ENABLED === "true", youtubeOAuth });
   server.listen(port, "0.0.0.0", () => process.stdout.write("CADAS Video API listening on " + port + "\n"));
   const shutdown = () => { server.close(() => { void pool.end().then(() => process.exit(0)); }); };
   process.on("SIGTERM", shutdown);

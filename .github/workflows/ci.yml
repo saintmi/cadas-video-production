@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Install FFmpeg for synthetic YouTube upload fixture
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
       - name: G04 pilot production preflight and source hash manifest
@@ -53,6 +55,16 @@ jobs:
         run: npm run build
       - name: Renderer worker compilation
         run: npm run worker:build
+      - name: Generate and validate synthetic YouTube MP4 upload fixture
+        run: |
+          npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture
+          npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture-repeat
+          cmp /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 /tmp/cadas-youtube-test-fixture-repeat/cadas-youtube-private-test.mp4
+          test -s /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4
+          test -s /tmp/cadas-youtube-test-fixture/youtube-thumbnail.png
+          test -s /tmp/cadas-youtube-test-fixture/youtube-metadata.json
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 | grep -q video
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 | grep -q audio
       - name: Local YouTube thumbnail and metadata package
         run: |
           npm run youtube:build -- examples/youtube-g07-m04.json
@@ -189,6 +201,7 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: |
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
@@ -200,6 +213,8 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0009_worker_manifest_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_youtube_oauth_storage.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_youtube_upload_jobs.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -211,7 +226,30 @@ jobs:
             IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
               RAISE EXCEPTION 'Render job heartbeat column is missing';
             END IF;
+            IF to_regclass('cadas_video.youtube_oauth_states') IS NULL OR to_regclass('cadas_video.youtube_connections') IS NULL THEN
+              RAISE EXCEPTION 'YouTube OAuth persistence tables are missing';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_connections'::regclass) THEN
+              RAISE EXCEPTION 'YouTube connection table must enforce owner-scoped RLS';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_oauth_states'::regclass) THEN
+              RAISE EXCEPTION 'YouTube OAuth state table must enforce owner-scoped RLS';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='cadas_video' AND tablename='youtube_oauth_states' AND policyname='youtube_oauth_states_owner_delete') THEN
+              RAISE EXCEPTION 'Owner-scoped OAuth state cleanup policy is missing';
+            END IF;
+            IF to_regclass('cadas_video.youtube_upload_jobs') IS NULL OR to_regclass('cadas_video.youtube_publications') IS NULL THEN
+              RAISE EXCEPTION 'Durable YouTube upload/publication tables are missing';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_upload_jobs'::regclass) OR NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_publications'::regclass) THEN
+              RAISE EXCEPTION 'YouTube upload/publication tables must enforce owner-scoped RLS';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='youtube_publications_immutable' AND NOT tgisinternal) THEN
+              RAISE EXCEPTION 'Verified YouTube publication immutability trigger is missing';
+            END IF;
           END \$do\$;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_youtube_oauth_storage.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_youtube_upload_jobs.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0003_durable_queue_functions.sql
@@ -221,7 +259,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0007_membership_management.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0008_signed_worker_context.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0009_worker_manifest_read.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SELECT has_table_privilege('cadas_video_runtime','cadas_video.youtube_oauth_states','DELETE') AND has_table_privilege('cadas_video_runtime','cadas_video.youtube_connections','SELECT') AND has_table_privilege('cadas_video_runtime','cadas_video.youtube_connections','UPDATE') AND has_table_privilege('cadas_video_runtime','cadas_video.youtube_upload_jobs','INSERT') AND has_table_privilege('cadas_video_runtime','cadas_video.youtube_upload_jobs','UPDATE') AND has_table_privilege('cadas_video_runtime','cadas_video.youtube_publications','INSERT') AS youtube_runtime_privileges" | grep -q t
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT DELETE ON cadas_video.project_members TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret,worker_context_secret) VALUES(true,decode(repeat('ab',32),'hex'),decode(repeat('cd',32),'hex'));"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.users(identity_issuer,identity_subject,email) VALUES ('https://issuer.test','user-a','a@example.test'),('https://issuer.test','user-b','b@example.test'); INSERT INTO cadas_video.projects(code,title) VALUES ('RLS-A','Project A'),('RLS-B','Project B');"

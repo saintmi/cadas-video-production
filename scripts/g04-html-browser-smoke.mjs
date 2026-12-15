@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
+import { spawnSync } from "node:child_process";
 
 const root = path.resolve("production/chapters/mathematics/sd");
 const pageErrors = [];
@@ -100,6 +101,47 @@ try {
   await openChapter("g04-m05", "Siswa Uji B", "4B");
   assert.equal(await page.locator(".session[data-session]").count(), 6, "M05 must expose six online sessions across two cycles");
   assert.equal(await page.locator("body").innerText().then((text) => text.includes("Studio Rasa Numeria")), true, "thematic title must appear in the student HTML");
+  const publicationDir = path.join(root, "g04-m01", "outputs", "youtube-publications");
+  if (fs.existsSync(publicationDir)) throw new Error("Refusing to overwrite existing YouTube publication records during browser smoke.");
+  let restoreError = null;
+  try {
+    fs.mkdirSync(publicationDir, { recursive: true });
+    const testVideoId = "aaaaaaaaaaa";
+    fs.writeFileSync(path.join(publicationDir, "M01-C1-O1.json"), JSON.stringify({
+      schemaVersion: "1.0.0",
+      status: "published_verified",
+      chapterCode: "G04-M01",
+      sessionId: "M01-C1-O1",
+      videoId: testVideoId,
+      channelId: "UC2og7gtOGHFXm7rpSGpljLQ",
+      title: "CADAS YouTube browser integration fixture",
+      privacyStatus: "private",
+      thumbnailUrls: ["https://i.ytimg.com/vi/" + testVideoId + "/hqdefault.jpg"],
+      watchUrl: "https://www.youtube.com/watch?v=" + testVideoId,
+      embedUrl: "https://www.youtube-nocookie.com/embed/" + testVideoId,
+      sourceVideoSha256: "a".repeat(64),
+      processingStatus: "succeeded",
+      uploadStatus: "processed",
+      durationSeconds: 330,
+      thumbnailStatus: "uploaded",
+      verifiedAt: "2026-12-15T00:00:00.000Z"
+    }, null, 2) + "\n");
+    const buildYoutubeHtml = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: process.cwd(), encoding: "utf8", env: { ...process.env, CADAS_ALLOW_PRIVATE_YOUTUBE_PUBLICATION: "true" } });
+    assert.equal(buildYoutubeHtml.status, 0, buildYoutubeHtml.stderr || buildYoutubeHtml.stdout);
+    await openChapter("g04-m01", "Siswa YouTube Uji", "4A");
+    const youtubeSession = page.locator('.session[data-session="M01-C1-O1"]');
+    const youtubeFrame = youtubeSession.locator("iframe.lesson-youtube");
+    await youtubeFrame.waitFor({ state: "attached" });
+    assert.equal(await youtubeFrame.getAttribute("src"), "https://www.youtube-nocookie.com/embed/" + testVideoId, "Chromium must load the exact verified video ID for the mapped session");
+    assert.equal(await youtubeSession.locator(".youtube-direct-link a").getAttribute("href"), "https://www.youtube.com/watch?v=" + testVideoId);
+    assert.equal(await youtubeSession.locator(".lesson-video").count(), 0, "verified YouTube session must replace the local MP4 slot");
+    assert.match(await youtubeSession.locator(".video-status").innerText(), /Video diputar melalui YouTube/);
+  } finally {
+    fs.rmSync(publicationDir, { recursive: true, force: true });
+    const restoreHtml = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: process.cwd(), encoding: "utf8" });
+    if (restoreHtml.status !== 0) restoreError = new Error("Could not restore non-published G04 HTML after YouTube browser fixture: " + (restoreHtml.stderr || restoreHtml.stdout));
+  }
+  if (restoreError) throw restoreError;
   assert.deepEqual(pageErrors, [], "G04 integrated HTML must not raise browser runtime errors");
   process.stdout.write("G04 integrated HTML browser smoke PASS: video slots, preview QA handoff, staged hints, response save/resume, learner/session-scoped reset, and M01/M05 session counts.\n");
 } finally {
