@@ -3079,7 +3079,7 @@ Until the owner completes the final row, this document is a refinement candidate
 
 **Ordered execution gates (YouTube-only workstream):**
 - [ ] YT-01A — add HTTP route-level OAuth contract/security tests, including state replay and actor mismatch; CI PASS.
-- [ ] YT-01B — implement Google token revocation in disconnect with deterministic handling of Google failure and idempotent local cleanup; tests PASS.
+- [x] YT-01B implementation — Google revocation helper added; disconnect attempts remote revocation and always clears local token material, recording success/failure. Helper tests added; route-level disconnect tests remain required.
 - [ ] YT-02 — create one canonical server-side YouTube token provider that decrypts stored credentials, refreshes access tokens and never returns secrets; role/RLS tests PASS.
 - [ ] YT-03 — integrate the existing publisher into that token provider; remove production raw-token bypass and verify call graph/no duplicate implementation.
 - [ ] YT-04 — implement durable upload job/attempt state, chunked resumable transfer, status reconciliation, retry/recovery, and SHA-256/channel/session idempotency.
@@ -3087,7 +3087,7 @@ Until the owner completes the final row, this document is a refinement candidate
 - [ ] YT-06 — persist verified immutable publication record and automatically bind exact video ID to matching HTML manifest; Chromium student-context playback and negative mapping tests PASS.
 - [ ] YT-07 — latest full CI PASS, focused security review, update roadmap evidence, then mark PR ready for review. Merge only after all gates and owner approval. Keep public/scheduled publishing disabled absent separate explicit approval.
 
-**Immediate next work:** YT-01A and YT-01B, then token provider. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
+**Immediate next work:** YT-01A route-level OAuth lifecycle tests, then YT-02 token provider and YT-03 publisher integration. Google Analytics scope removed because this publishing workflow does not use it. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
 
 ### YouTube integration implementation update — 2026-12-15
 
