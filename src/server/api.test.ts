@@ -52,7 +52,7 @@ describe("control-plane HTTP boundary", () => {
   });
 
   it("keeps render enqueue disabled unless a verified worker is explicitly enabled", async () => {
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
       if (sql.startsWith("SELECT project_id,current_manifest_version_id FROM cadas_video.videos")) return { rows: [{ project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", current_manifest_version_id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" }], rowCount: 1 };
       if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
@@ -74,7 +74,7 @@ describe("control-plane HTTP boundary", () => {
 
   it("does not disclose a release to an authenticated user outside its project", async () => {
     const query = vi.fn(async () => ({ rows: [], rowCount: 0 }));
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
       if (sql.startsWith("SELECT r.id,v.project_id FROM cadas_video.releases")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }], rowCount: 1 };
       if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [], rowCount: 0 };
@@ -140,7 +140,7 @@ describe("YouTube OAuth HTTP callback", () => {
   it("completes callback only for the expected channel and stores an encrypted refresh token", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
     const nonce = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")).nonce;
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string, params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
@@ -165,7 +165,7 @@ describe("YouTube OAuth HTTP callback", () => {
 
   it("rejects a callback initiated by a different or deactivated CADAS operator", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" }], rowCount: 1 };
       return { rows: [], rowCount: 0 };
     });
@@ -177,7 +177,7 @@ describe("YouTube OAuth HTTP callback", () => {
   });
 
   it("starts OAuth only for an active authenticated CADAS operator and persists a hashed nonce", async () => {
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
     });
@@ -211,7 +211,7 @@ describe("YouTube OAuth HTTP callback", () => {
 
   it("rejects replayed OAuth nonce before exchanging the Google code", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
-    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: new Date(), expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
       return { rows: [], rowCount: 0 };
