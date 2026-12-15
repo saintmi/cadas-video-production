@@ -116,6 +116,7 @@ BEGIN
     OR NEW.source_video_sha256 <> OLD.source_video_sha256
     OR NEW.source_video_bytes <> OLD.source_video_bytes
     OR NEW.idempotency_key <> OLD.idempotency_key
+    OR NEW.metadata IS DISTINCT FROM OLD.metadata
     OR NEW.privacy_status <> OLD.privacy_status THEN
     RAISE EXCEPTION 'YouTube upload job identity fields are immutable';
   END IF;
