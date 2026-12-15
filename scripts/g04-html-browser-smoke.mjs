@@ -131,7 +131,7 @@ try {
     const youtubeFrame = youtubeSession.locator("iframe.lesson-youtube");
     await youtubeFrame.waitFor({ state: "attached" });
     assert.equal(await youtubeFrame.getAttribute("src"), "https://www.youtube-nocookie.com/embed/" + testVideoId, "Chromium must load the exact verified video ID for the mapped session");
-    assert.equal(await youtubeSession.locator("a.youtube-direct-link").getAttribute("href"), "https://www.youtube.com/watch?v=" + testVideoId);
+    assert.equal(await youtubeSession.locator(".youtube-direct-link a").getAttribute("href"), "https://www.youtube.com/watch?v=" + testVideoId);
     assert.equal(await youtubeSession.locator(".lesson-video").count(), 0, "verified YouTube session must replace the local MP4 slot");
     assert.match(await youtubeSession.locator(".video-status").innerText(), /Video YouTube tersedia/);
   } finally {
