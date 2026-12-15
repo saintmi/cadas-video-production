@@ -7,6 +7,7 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const sample = path.join(root, "examples/youtube-g07-m04.json");
+const m01Sample = path.join(root, "production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/youtube-package/input-snapshot.json");
 
 describe("YouTube publishing CLI artifacts", () => {
   let output = "";
@@ -167,4 +168,24 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(run.status).not.toBe(0);
     expect(run.stderr).toContain("Unknown theme preset");
   });
+
+  it("registers G04-M01 chapter provenance and reusable theme", async () => {
+    output = await mkdtemp(path.join(os.tmpdir(), "cadas-youtube-g04-m01-"));
+    const run = spawnSync(process.execPath, ["scripts/youtube-package.mjs", m01Sample, output], { cwd: root, encoding: "utf8" });
+    expect(run.status, run.stderr).toBe(0);
+    const report = JSON.parse(await readFile(path.join(output, "youtube-package-report.json"), "utf8")) as {
+      chapterCode: string; canonicalTitle: string; thematicTitleStatus: string; reusableThemeId: string;
+      sourceOfTruth: { repository: string; ref: string; paths: string[] };
+    };
+    expect(report.chapterCode).toBe("G04-M01");
+    expect(report.canonicalTitle).toBe("Bilangan cacah sampai 10.000");
+    expect(report.thematicTitleStatus).toBe("PROPOSED");
+    expect(report.reusableThemeId).toBe("mission-lab-investigation");
+    expect(report.sourceOfTruth.repository).toBe("saintmi/cadas-cara-cerdas");
+    expect(report.sourceOfTruth.paths.length).toBeGreaterThanOrEqual(2);
+    const provenance = JSON.parse(await readFile(path.join(output, "chapter-provenance.json"), "utf8")) as { chapterCode: string; reusableThemeId: string };
+    expect(provenance.chapterCode).toBe("G04-M01");
+    expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
+  });
+
 });
