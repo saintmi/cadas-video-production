@@ -28,7 +28,7 @@ The historical package draft dated 2026-12-12 has been superseded. Do not reuse 
 | Student-safe delivery map | `../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` | Present; exact prompt/ID checks in CI |
 | Video scripts/storyboards | [M01-VIDEO-SCRIPT-STORYBOARD.md](M01-VIDEO-SCRIPT-STORYBOARD.md) | Created; narration WAV not yet generated |
 | Teacher clinic resource | [M01-TEACHER-CLINIC-RESOURCE.md](M01-TEACHER-CLINIC-RESOURCE.md) | Created; reserved for post-production teacher handoff |
-| Canva visual deck | Canva design job initiated from current M01 outline and CADAS brand kit | Completion/page QA not yet verified; no final export hash recorded |
+| Canva visual deck | [Operasi Arsip Rahasia — Canva](https://www.canva.com/d/GCyOcj-h9x-uRGe) (design ID `DAHdfNU7f6M`) | 8-slide initial deck exists and its extracted text has been inspected. Covers four place values, 3.286/7.003, 2.150, 4.582 vs 4.528, and 4.052 decomposition. Missing dedicated 10.000 boundary and estimation (4.860) scenes; visual thumbnail inspection/export hash not verified. Not final-approved for render. |
 | Narration audio | 3 WAV assets, one per video ID | Not yet available |
 | Captions/transcript | SRT/VTT per video | Not yet available; must be timed against actual WAV |
 | Rendered video | `V-G04-M01-C1-O1.mp4`, `V-G04-M01-C1-O2.mp4`, `V-G04-M01-C1-O3.mp4` | Not yet available |
@@ -89,7 +89,7 @@ The owner has explicitly directed that Les CADAS teachers review the **finished 
 ## 8. Current known limitations
 
 - No final WAV, SRT/VTT or MP4 assets have been verified in the repository at the time this package was updated.
-- Canva generation has been initiated, but no completed deck/page inspection or export hash is yet recorded here.
+- Canva deck `Operasi Arsip Rahasia` has been found and text-inspected (8 pages). It is a partial visual base, not the complete video storyboard: explicit 10.000 boundary and 4.860 estimation scenes are missing. The temporary edit draft to add a boundary slide was discarded because the visual before/after could not be validated; the saved deck was not changed. No final export hash is recorded.
 - The integrated HTML builder and CI tests are available, but a final generated HTML package embedding the three real MP4 assets has not yet been verified.
 - Historical external Gemini audit artifacts do not audit the exact current source bundle. The attempted new AI Gateway request was rejected with HTTP 403 because billing was not configured; no new external audit report exists.
 - Teacher review is intentionally deferred until after the complete developer package exists.
