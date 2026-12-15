@@ -19,7 +19,7 @@
     "mappingStatement": "Membaca/menulis, nilai tempat, membandingkan/mengurutkan, komposisi/dekomposisi; estimasi besaran dan kewajaran hasil.",
     "prerequisites": "Membaca bilangan sampai 1.000; urutan nilai tempat; nol pada posisi tengah/akhir."
   },
-  "productionStatus": "HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT",
+  "productionStatus": "DEVELOPER_PRODUCTION_IN_PROGRESS",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
@@ -40,19 +40,11 @@
     "decisionNote": "Use the standard place-value routine; no separate CADAS shortcut is approved for G04-M01. Any future method proposal requires separate evidence and academic review."
   },
   "ownerReview": {
-    "status": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-    "reviewedDocuments": [
-      "raw-materials.md",
-      "thematic-concept.md"
-    ],
-    "decisionRecord": "production/approval-records/G04-OWNER-APPROVAL-2026-12-12.md",
-    "decisionDate": "2026-12-12",
-    "reviewerRole": "teacher_and_application_owner",
-    "previousStatus": "APPROVED_FOR_PRODUCTION",
-    "invalidatedDate": "2026-12-12",
-    "invalidatedReason": "The raw-materials and thematic-concept dossiers now contain revised session architecture and transfer-task mappings; the prior approval does not cover these revisions."
+    "status": "OWNER_DIRECTED_DEVELOPER_COMPLETION",
+    "decisionDate": "2026-12-15",
+    "decisionNote": "Owner directed autonomous completion of the G04-M01 developer/production package. Routine technical implementation and internal QA do not require repeated owner confirmation. Teacher review is post-completion."
   },
-  "productionStatusReason": "Previous owner production approval is invalidated by the revised raw-materials, thematic-concept and canonical session maps. Source verification, full instructional backtest, integrated video/HTML implementation, external LLM audit and renewed human approval are required before final production.",
+  "productionStatusReason": "Developer-owned source reconciliation, instructional script/storyboard, Canva slide deck, narration/audio, rendered video, integrated student HTML and technical QA are being completed first. Teacher academic review is deliberately deferred until the complete material package is available, per owner decision dated 2026-12-15. Do not treat teacher review as a blocker during developer implementation.",
   "previousProductionStatus": "OWNER_APPROVED_FOR_PRODUCTION_PENDING_ASSET_QA",
   "sessionArchitecture": {
     "cycles": 1,
@@ -63,11 +55,14 @@
     "source": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
   },
   "academicReview": {
-    "status": "PENDING",
-    "required": true
+    "status": "DEFERRED_POST_COMPLETION",
+    "required": true,
+    "phase": "POST_COMPLETION_TEACHER_HANDOFF",
+    "reviewer": "Les CADAS teachers"
   },
   "externalAudit": {
     "status": "NOT_RUN",
-    "required": true
+    "required": true,
+    "phase": "AFTER_DEVELOPER_PACKAGE_READY"
   }
 }
