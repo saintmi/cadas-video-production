@@ -1,3 +1,15 @@
+## 0.0.7 — Owner directive: do not re-block execution on PR review bookkeeping, 2026-12-15
+
+**Owner instruction (explicit):** The CADAS owner confirms that PR #1 and PR #2 have been reviewed and approved, authorizes proceeding with the planned integration, and directs the production lead not to turn the review-record discrepancy into a recurring project blocker. This instruction is the operational decision for this workstream; do not repeatedly ask the owner to re-submit or re-confirm the same approval.
+
+- Treat the owner's explicit approval in this conversation as authorization to continue the planned merge/integration sequence. The absence of a review object returned by the GitHub review-list API is a repository metadata discrepancy, not a reason to pause roadmap execution or reopen the owner's decision.
+- Do not forge, fabricate, or backdate a GitHub review record, and do not weaken or bypass repository branch-protection rules. Attempt the normal merge operation in the documented order. If GitHub itself rejects the merge because its active ruleset requires a machine-recorded approval, record the exact rejection and continue with non-blocked work; do not send the owner back through the same approval loop.
+- Keep CI, mergeability, branch freshness, and required technical checks as actual technical gates. Owner authorization does not convert failed CI into PASS and does not waive academic, source-traceability, learner-workload, production-quality, student-data-boundary, or release gates for G04-M01.
+- Merge sequence remains PR #1 first, then update PR #2 against the resulting `main`, rerun all required checks for PR #2, and merge it when GitHub permits. Verify resulting merge commits and update this roadmap with actual outcomes.
+- This is a durable workflow instruction: a missing review-list entry alone must not be raised again as a project blocker after this owner directive. Only a concrete GitHub merge rejection or a substantive technical/academic failure may be reported.
+
+---
+
 # CADAS Automatic Material Generator — Master Execution Roadmap
 
 **Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
