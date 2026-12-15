@@ -52,7 +52,7 @@ describe("control-plane HTTP boundary", () => {
   });
 
   it("keeps render enqueue disabled unless a verified worker is explicitly enabled", async () => {
-    const clientQuery = vi.fn(async (sql: string) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
       if (sql.startsWith("SELECT project_id,current_manifest_version_id FROM cadas_video.videos")) return { rows: [{ project_id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", current_manifest_version_id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd" }], rowCount: 1 };
       if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
