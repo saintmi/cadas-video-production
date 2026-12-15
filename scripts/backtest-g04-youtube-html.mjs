@@ -44,6 +44,18 @@ try {
   assert.notEqual(mismatchBuild.status, 0, "HTML build must reject a publication record assigned to another session");
   assert.match(mismatchBuild.stderr + mismatchBuild.stdout, /invalid or unverified YouTube publication record/);
   writeFileSync(exactRecordPath, exactRecord);
+  const invalidChannel = JSON.parse(exactRecord);
+  invalidChannel.channelId = "not-a-channel";
+  writeFileSync(exactRecordPath, JSON.stringify(invalidChannel, null, 2) + "\n");
+  const channelBuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  assert.notEqual(channelBuild.status, 0, "HTML build must reject an invalid YouTube channel binding");
+  writeFileSync(exactRecordPath, exactRecord);
+  const invalidPrivacy = JSON.parse(exactRecord);
+  invalidPrivacy.privacyStatus = "unknown";
+  writeFileSync(exactRecordPath, JSON.stringify(invalidPrivacy, null, 2) + "\n");
+  const privacyBuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
+  assert.notEqual(privacyBuild.status, 0, "HTML build must reject an unknown YouTube privacy status");
+  writeFileSync(exactRecordPath, exactRecord);
   const restoredBuild = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8" });
   assert.equal(restoredBuild.status, 0, restoredBuild.stderr || restoredBuild.stdout);
   process.stdout.write("G04 YouTube HTML integration fixture self-test PASS (3 synthetic records with completed-processing contract; no real publication records verified)\n");
