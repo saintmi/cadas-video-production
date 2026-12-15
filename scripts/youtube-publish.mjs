@@ -95,6 +95,9 @@ function publicationRecord(row) {
   return {
     schemaVersion: "1.0.0",
     status: "published_verified",
+    publicationId: row.id,
+    uploadJobId: row.upload_job_id,
+    idempotencyKey: row.idempotency_key,
     chapterCode: row.chapter_code,
     sessionId: row.session_id,
     videoId: row.video_id,
@@ -108,6 +111,7 @@ function publicationRecord(row) {
     uploadStatus: "processed",
     durationSeconds: Number(row.duration_seconds),
     thumbnailStatus: row.thumbnail_status,
+    thumbnailUrls: row.verification_evidence?.thumbnailUrls ?? [],
     verifiedAt: new Date(row.verified_at).toISOString()
   };
 }
@@ -149,7 +153,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
 
   if (job.status === "verified") {
     const existingPublication = await client.query(
-      "SELECT chapter_code,session_id,title,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
+      "SELECT p.id,p.upload_job_id,j.idempotency_key,p.chapter_code,p.session_id,p.title,p.video_id,p.channel_id,p.privacy_status,p.watch_url,p.embed_url,p.source_video_sha256,p.processing_status,p.duration_seconds,p.thumbnail_status,p.verification_evidence,p.verified_at FROM cadas_video.youtube_publications p JOIN cadas_video.youtube_upload_jobs j ON j.id=p.upload_job_id WHERE p.upload_job_id=$1",
       [job.id]
     );
     if (!existingPublication.rows[0]) throw new Error("Verified upload job has no immutable publication record; refusing to upload again.");
@@ -296,7 +300,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
   }
 
   const saved = await client.query(
-    "SELECT chapter_code,session_id,title,video_id,channel_id,privacy_status,watch_url,embed_url,source_video_sha256,processing_status,duration_seconds,thumbnail_status,verified_at FROM cadas_video.youtube_publications WHERE upload_job_id=$1",
+    "SELECT p.id,p.upload_job_id,j.idempotency_key,p.chapter_code,p.session_id,p.title,p.video_id,p.channel_id,p.privacy_status,p.watch_url,p.embed_url,p.source_video_sha256,p.processing_status,p.duration_seconds,p.thumbnail_status,p.verification_evidence,p.verified_at FROM cadas_video.youtube_publications p JOIN cadas_video.youtube_upload_jobs j ON j.id=p.upload_job_id WHERE p.upload_job_id=$1",
     [job.id]
   );
   if (!saved.rows[0]) throw new Error("YouTube publication record was not persisted.");
