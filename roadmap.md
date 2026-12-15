@@ -3184,3 +3184,18 @@ Until the owner completes the final row, this document is a refinement candidate
 - The workflow requires GitHub environment `youtube-private-test`: secrets `DATABASE_URL` (runtime role), `API_CONTEXT_SECRET`, `GOOGLE_YOUTUBE_CLIENT_SECRET`, `GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY`; variables `OIDC_ISSUER`, `GOOGLE_YOUTUBE_OPERATOR_SUBJECT`, `GOOGLE_YOUTUBE_CLIENT_ID`, `GOOGLE_YOUTUBE_CHANNEL_ID`. The API itself also needs its OAuth redirect URI and state secret in Vercel to establish the encrypted connection first.
 - Latest-head CI is running. Earlier complete evidence: #1422 / 49559126860 passed 5/5 jobs for `c56ef6e`; #1423/#1424 also passed 5/5 for later publication provenance/thumbnail evidence commits. Do not treat those as proof of the latest deterministic-fixture/workflow/docs commits.
 - The manual workflow is not yet available from the GitHub Actions UI until its file is on the default branch. PR #3 remains draft. Do not merge, deploy, migrate production or trigger the private upload without owner approval.
+
+
+### Latest full CI gate — 2026-12-15
+
+- Latest branch head: `7b4bdb88440ae7942f9a5742520189180108a5fb`.
+- CI run #1443 / 49562088617 completed SUCCESS, all 5/5 jobs:
+  - verify (typecheck, lint, unit tests including token refresh and persisted resumable-session recovery);
+  - API container smoke (OAuth lifecycle, safe disconnect and post-commit Google revocation tests);
+  - database migration smoke (migrations 0012/0013, owner RLS/FORCE RLS, runtime least-privilege grants and immutable publication schema);
+  - renderer container smoke;
+  - player browser smoke (G04 HTML plus private YouTube iframe binding and private-video build guard).
+- Synthetic MP4 fixture generation is byte-for-byte reproducible within CI. Private-video records are rejected by normal student HTML builds; the private test workflow enables the override only for its non-deployed artifact.
+- PR #3 remains OPEN and DRAFT on `integration/youtube-end-to-end`. Do not merge or deploy automatically. The manual private test workflow is ready in the branch but will only appear in GitHub Actions after it is merged to the repository default branch.
+- Code/CI gates are now green. The only remaining blockers to a real end-to-end test are owner-controlled setup and authorization: Google OAuth app/API callback configuration, approved target DB migrations 0012/0013 after backup, active owner OAuth connection, GitHub environment secrets/variables, and explicit manual approval of one private synthetic MP4 upload.
+- No production DB migration, Vercel environment change/deployment, PR merge, live OAuth authorization or YouTube upload has been performed by this work.
