@@ -3046,3 +3046,8 @@ Until the owner completes the final row, this document is a refinement candidate
 - **Governance:** PR #4 remains open and unmerged. Preserve required approving review and branch protections. The repository roadmap still states the main-branch policy; reconcile this feature-branch workflow with that policy before merge rather than silently changing governance.
 
 **Commit trail for this audit:** narration corrections and regenerated TTS; validator pronunciation tests; three refreshed session manifests; revised QA report. Latest commit before this roadmap update: f1c68cc9f2c01c8bcad6c3c2b632b4469b4c41bc.
+
+
+### 0.0.3.1 — Additional P1 academic scope finding
+
+The direct source comparison found a boundary inconsistency that blocks academic closure: raw-materials.md says “bilangan cacah sampai 10.000”, while the current O1 narration and thematic model teach four place-value positions (ribuan, ratusan, puluhan, satuan) and describe the range as “kode empat digit sampai sepuluh ribu”. The value 10.000 requires a fifth position (puluh ribuan). Do not silently fix this in production output. The academic owner/reviewer must decide whether M01 includes 10.000 (then add the fifth place value consistently to raw materials, thematic concept, narration, slides, HTML, and validators) or the intended upper bound is 9.999 (then revise the canonical scope and all dependent sources). Until that decision is recorded, M01 remains academically HOLD and M02–M09 remain sequenced behind M01 closure. The QA report records this as P1.
