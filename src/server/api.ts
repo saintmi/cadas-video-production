@@ -205,14 +205,13 @@ export function createApiServer(deps: ApiDependencies): Server {
           );
           const row = existing.rows[0];
           if (!row) return { status: 200, body: { disconnected: false, googleRevocation: "not_required" } };
-          let googleRevocation: "revoked" | "failed" | "not_attempted" = "not_attempted";
+          let googleRevocation: "pending" | "failed" | "not_attempted" = "not_attempted";
+          let revokeToken: string | null = null;
           if (deps.youtubeOAuth && row.refresh_token_envelope) {
             try {
-              const refreshToken = decryptYouTubeRefreshToken(row.refresh_token_envelope, deps.youtubeOAuth.encryptionKey);
-              await revokeGoogleToken(refreshToken);
-              googleRevocation = "revoked";
+              revokeToken = decryptYouTubeRefreshToken(row.refresh_token_envelope, deps.youtubeOAuth.encryptionKey);
+              googleRevocation = "pending";
             } catch {
-              // Always erase the local credential even when Google's revocation endpoint is unavailable.
               googleRevocation = "failed";
             }
           }
@@ -221,7 +220,7 @@ export function createApiServer(deps: ApiDependencies): Server {
             [actor.id]
           );
           await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,$3::jsonb)", [actor.id, row.channel_id, JSON.stringify({ googleRevocation })]);
-          return { status: 200, body: { disconnected: true, googleRevocation } };
+          return { status: 200, body: { disconnected: true, googleRevocation }, revokeToken };
         }
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
@@ -450,7 +449,26 @@ export function createApiServer(deps: ApiDependencies): Server {
         return { status: 404, body: { error: { code: "NOT_FOUND", message: "Route not found." } } };
       });
       if (result === null) { send(response, 403, { error: { code: "USER_NOT_PROVISIONED", message: "Authenticated identity is not provisioned for this application." } }); return; }
-      send(response, result.status, result.body);
+      let responseBody = result.body;
+      if ("revokeToken" in result && typeof result.revokeToken === "string") {
+        let googleRevocation: "revoked" | "failed" = "failed";
+        try {
+          await revokeGoogleToken(result.revokeToken);
+          googleRevocation = "revoked";
+        } catch {
+          googleRevocation = "failed";
+        }
+        responseBody = { ...result.body, googleRevocation };
+        try {
+          await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, deps.contextSecret, async (client, actor) => {
+            await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.revocation_result','youtube_channel',$2,$3::jsonb)", [actor.id, (result.body as { channelId?: string }).channelId ?? "connected-channel", JSON.stringify({ googleRevocation })]);
+            return true;
+          });
+        } catch {
+          // Local disconnect is already committed; revocation status remains in the HTTP response.
+        }
+      }
+      send(response, result.status, responseBody);
     } catch (error) {
       const safe = safeError(error);
       send(response, safe.status, { error: { code: safe.code, message: safe.message } });
