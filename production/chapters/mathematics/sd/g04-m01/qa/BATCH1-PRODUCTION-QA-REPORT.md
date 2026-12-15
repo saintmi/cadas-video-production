@@ -90,3 +90,14 @@ Owner mengonfirmasi bahwa batas sumber “sampai 10.000” harus dipertahankan d
 ## 12. CI baseline and current 10.000 change boundary
 
 CI #1469 / run `49598325848` completed SUCCESS, all five jobs PASS (`verify`, `renderer-container-smoke`, `database-migration-smoke`, `api-container-smoke`, `player-browser-smoke`) on commit `2ed2ef6de6c377af51d71337a2577b06f7614284`. This validates the post-O1-slide-plan-recovery head only. The subsequent inclusive-10.000 source/narration/validator/manifest commits are newer and have no returned workflow run yet. Do not call them CI PASS. O1 TTS is synchronized with narration blockquotes; real Charon audio and all downstream media gates remain open.
+
+
+## 13. Fresh CI #1475 findings and corrective commits
+
+CI #1475 / run `49653629480` ran against commit `c407a5aea24cace97e95e04d25199da42a231136` and failed in two places:
+
+1. Narration validator false-positive: it scanned the entire O1 Markdown file and matched the prohibited legacy phrase in the QA note, not in spoken narration. Corrected by restricting the guard to the derived spoken blockquote/TTS text (`7cc8cd0`).
+2. Integrated HTML browser smoke: expanding the place-value scanner from four to five positions shifted the hundreds column from data index 1 to 2; the old browser assertion still expected four racks. Corrected the zero-position assertion, added an explicit 10.000 interaction test, and updated the mobile rack count to five (`afce8d9`).
+3. HTML preview backtest's expected decomposition string was corrected to match the generated JavaScript text (`92a3494`).
+
+The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix code. The latest branch head contains the corrective commits; a new CI run on that exact head is required. Do not reuse CI #1469 or #1475 as a PASS for the current head.
