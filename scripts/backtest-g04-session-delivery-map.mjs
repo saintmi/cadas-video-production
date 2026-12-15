@@ -26,6 +26,15 @@ for (const line of online) {
   if (!transferId?.endsWith("-TR01")) failures.push(`${sessionId}: invalid transfer item ID`);
   if (independentPrompt === transferPrompt) failures.push(`${sessionId}: independent and transfer prompts are identical`);
   if (!/H1:/.test(hints ?? "") || !/H2:/.test(hints ?? "") || !/H3:/.test(hints ?? "") || !/Feedback:/.test(hints ?? "")) failures.push(`${sessionId}: hint ladder incomplete`);
+  if (sessionId === "M01-C1-O2") {
+    const transferStart = (hints ?? "").indexOf("TR01 hints:");
+    const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
+    const transferHints = transferStart >= 0 ? hints.slice(transferStart) : "";
+    for (const [kind, value] of [["IP01", independentHints], ["TR01", transferHints]]) {
+      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} feedback:`)) failures.push("M01 O2: independent and transfer tasks must each have their own hint/feedback ladder");
+      if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O2: ${kind} hint ladder must include H1/H2/H3`);
+    }
+  }
   if (!/(20|25) min/.test(workload ?? "")) failures.push(`${sessionId}: online workload estimate must be 20 or 25 min`);
   for (const id of [videoId, guidedId, independentId, transferId]) { if (taskIds.has(id)) failures.push(`${sessionId}: duplicate delivery ID ${id}`); taskIds.add(id); }
   const chapter = `g04-${sessionId.slice(0, 3).toLowerCase()}`;
