@@ -3027,3 +3027,25 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+## 0.0.32 — YouTube integration operationalization (2026-12-15)
+
+**Scope owner decision:** delegate all lesson-content, Canva, narration, and video production work to the external LLM. This workstream is limited to YouTube integration through verified student HTML playback.
+
+**Verified channel identity:** MathMastery RPG, current handle `@cadascaracerdas`, channel ID `UC2og7gtOGHFXm7rpSGpljLQ`, URL https://www.youtube.com/@cadascaracerdas. vidIQ owner-authorized publishing connection is active. This is not evidence of CADAS Google API OAuth readiness.
+
+**Repository audit:** OAuth adapter and CLI publisher exist, but API OAuth start/callback, persistent encrypted refresh-token storage, one-time state replay protection, and canonical environment contract are not yet integrated. CLI currently expects legacy `YOUTUBE_*` variables while `.env.example` documents `GOOGLE_YOUTUBE_*`. Do not treat synthetic HTML publication fixtures as evidence of real upload.
+
+**Execution gates (strict order):**
+- [ ] YT-01: operator-authenticated OAuth start; signed state bound to actor; persistent nonce with expiry and atomic one-time consumption.
+- [ ] YT-02: callback code exchange; verify authorized channel ID exactly; reject replay, expiry, actor mismatch and wrong channel.
+- [ ] YT-03: AES-256-GCM encrypted refresh-token storage under existing runtime DB/RLS security model; safe status/disconnect; no token exposure in logs/API.
+- [ ] YT-04: reconcile publisher to secure token store and canonical `GOOGLE_YOUTUBE_*` config; resumable upload retry/recovery and source-hash duplicate prevention.
+- [ ] YT-05: private upload test, processing verification, metadata/thumbnail/caption/audience checks, immutable publication record.
+- [ ] YT-06: bind exact verified YouTube video ID to corresponding student HTML and prove playback in Chromium.
+- [ ] YT-07: full CI and deployment verification; merge PR only when required checks pass; delete temporary branch after merge.
+
+**Owner actions required before live OAuth:** configure Google Cloud project `cadas-matematika`, enable YouTube Data API v3 and YouTube Analytics API, configure operator OAuth consent, create Web OAuth client, and register the exact callback URI once API host is confirmed. Then add server-side Vercel secrets (client ID/secret, redirect URI, OAuth state secret, AES encryption key, expected channel ID). Never send secrets through chat. Owner must authorize the actual channel account in the new OAuth flow. First test upload is private and uses a non-student fixture; public/scheduled publishing requires separate explicit approval.
+
+**Current stop condition:** implementation and tests must be completed before requesting credentials or performing production deployment. The existing vidIQ connection is not a substitute for Google API OAuth.
