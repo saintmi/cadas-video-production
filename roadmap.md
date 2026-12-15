@@ -1,3 +1,20 @@
+## 0.0.21 — Independent/transfer ID references restored alongside guided-task prompts, 2026-12-15
+
+The guided-task separation initially left independent/transfer IDs only in the delivery map and teacher evidence table, not in the raw/theme canonical session rows. CI #1311–#1313 correctly failed the delivery-map referential-integrity test for all six item IDs.
+
+**Correction:** raw/theme O1/O2/O3 canonical evidence cells now carry the matching independent and transfer IDs, while the guided HTML task column remains dedicated to the actual guided prompt. This restores three distinct layers:
+1. guided prompt + H1/H2/H3/Feedback rendered in the guided player stage;
+2. independent/transfer prompts in the student-safe delivery map;
+3. teacher-side expected answer/rubric records in raw-materials Sections 4A and 4B.
+
+A direct content comparison confirms exact equality of four canonical M01 rows (O1/O2/O3/MANUAL). Each independent/transfer ID occurs once in the student map, twice in raw materials (canonical row + teacher evidence), and once in thematic concept. Each guided ID occurs twice in raw materials (canonical row + Section 4B) and once in thematic concept.
+
+**Verification:** this is targeted source consistency evidence only. The latest commit must pass both the canonical delivery-map and integrated HTML backtests, then all five CI jobs. Historical #1311–#1313 failures remain recorded and are not waived.
+
+Evidence: M01 source traceability ledger Section 17.
+
+---
+
 ## 0.0.20 — Guided HTML task contract and player/backtest alignment corrected, 2026-12-15
 
 A code-level review of `scripts/build-g04-student-html.mjs` showed the player renders the raw/theme `New HTML task` cell as the guided-practice prompt and attaches the delivery map's single H1/H2/H3/Feedback ladder to that guided stage. Independent and transfer prompts are separate subsequent stages. The previous source revision had repurposed the guided task cell as a pointer to independent/transfer IDs, and the attempted IP01/TR01 hint labels were not supported by the player's single-ladder parser.
