@@ -22,11 +22,11 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "bf7de130c79ec0fc7e4d2fbbe19d282288b731e5eae5914cb4d2481c866f47d8"
+      "sha256": "63d84b464bd2a73d13bd419c7e8cc03856950fcef6e9d9b0b14af9fb13b8d41d"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "be9bbe183a26f1d9bad5701381ab7121f5400ca3f14813adff0946663ad2fd85"
+      "sha256": "76733a9821a4c70e26eea08c6a8f9907633692f85a6e47a2dbd15978081c156c"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -40,23 +40,23 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "7a27af0e354ba5ac669ebc18b1c6d391466bd7922e29507bdfd4ca2fb0b7da68",
-      "bytes": 8815
+      "sha256": "25984f19bc92ad97eba285855b58ae8f312145491db4b06ef14d74838385d1e0",
+      "bytes": 9637
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "a34f59274a23c2cac4acc1ac956f8b4c5aa3de45784fcb65f0c9e4ce5f69754b",
-      "bytes": 5256
+      "sha256": "85047a3c1169502020a7abda31b552785e75facaf0deec0ecf01774e9fa70100",
+      "bytes": 5737
     },
     "storyboard": {
       "path": "storyboard.md",
-      "sha256": "1878f01107a540df6fb46293184a6020fea82997647c4eb9ee880ca126cd2f6c",
-      "bytes": 2700
+      "sha256": "2f2057f34afd56c49d56b71b17bc76496b7e9e5f44413f7c32bde83107487a1a",
+      "bytes": 2942
     },
     "slidePlanCanva": {
       "path": "slide-plan-canva.md",
-      "sha256": "46485eba5f109a928ad8fe47d33d5023839e077e37be40288089393bee2628c2",
-      "bytes": 2902
+      "sha256": "eb21c65a93add2c6d6c3cb45769452959aff93c24d0b3ac3ac2834a241f02a20",
+      "bytes": 3089
     },
     "youtubeThumbnail": {
       "path": "youtube-package/youtube-thumbnail.png",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_CI_WITH_PRONUNCIATION_BACKTEST_STEP"
+      "result": "PENDING_REVALIDATION_AFTER_10K_SCOPE_ALIGNMENT"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
