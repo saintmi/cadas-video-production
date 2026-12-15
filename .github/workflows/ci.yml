@@ -29,6 +29,8 @@ jobs:
           path: production/chapters/mathematics/sd/g04-shared/qa/G04-PILOT-PREFLIGHT.json
           if-no-files-found: error
           retention-days: 30
+      - name: Backtest G04-M01 narration pronunciation and TTS synchronization
+        run: node scripts/backtest-g04-m01-narration.mjs
       - name: Backtest G04 session map and raw/theme synchronization
         run: node scripts/backtest-g04-session-map.mjs
       - name: Backtest G04 arithmetic and worked-example fixtures
