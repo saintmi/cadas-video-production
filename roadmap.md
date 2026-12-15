@@ -1,3 +1,21 @@
+## 0.0.9 — M01 delivery-map item audit and newly identified traceability gap, 2026-12-15
+
+**Scope:** current M01 student-safe delivery-map prompts, raw-materials item inventory, thematic-concept session addendum, session architecture and planned duration arithmetic. Read-only source inspection plus independent recomputation; no production build or learner pilot claimed.
+
+- Current source blob IDs are recorded in `qa/M01-SOURCE-TRACEABILITY-LEDGER.md` Section 7.
+- Independently recomputed the six independent/transfer prompts in canonical student map rows O1/O2/O3:
+  - O1: 6.080 = enam ribu delapan puluh; 8.006 = delapan ribu enam, with zeros in hundreds/tens.
+  - O2: digit 8 in 2.083 has value 80; 5.040 = 5.000 + 40.
+  - O3: 2.046 < 2.604 < 2.640; 3.480 is 20 from 3.500 and 80 from 3.400, so nearest hundred is 3.500.
+  - Result: PASS for these six arithmetic/notation cases only. O3 rounding is still a CADAS-authored contextual application and must not become scored mastery until convention/rubric review.
+- Planned workload arithmetic reconciles: O1 20 min, O2 20 min, O3 25 min; manual clinic 60 min with 10 min teacher explanation/demo. These remain estimates, not measured child workload.
+- **New OPEN traceability finding:** student map uses six stable IDs (`O1-IP01/TR01`, `O2-IP01/TR01`, `O3-IP01/TR01`) whose exact prompt/answer/rubric records are not present under matching IDs in the inspected M01 raw-materials item table. Raw materials instead lists D01/D02/M01/M02/T01/T02; thematic-concept's older canonical-session addendum also points to D01/D02/T01/T02. The student prompts are not shown to be mathematically wrong, but the current source chain cannot trace each delivered item to a corresponding teacher-side expected answer, rubric, misconception/feedback mapping and source/CADAS-authored disposition.
+- **Required correction:** add exact delivery-map item records and private teacher answer/rubric records to the authoritative raw-materials/QA source keyed by the six delivery IDs, or formally define a separate versioned teacher-evidence record keyed to those IDs. Preserve student/teacher separation; do not put keys into the student-safe delivery map. Synchronize raw/theme/map in one change and add an automated referential-integrity check.
+- This finding joins the open item-level source audit; it does not close G04-002/003, academic review, external audit, workload pilot, owner approval or release gates. Do not begin M01 final blueprint/media or M02–M09 production.
+- Audit working paper: [M01-SOURCE-TRACEABILITY-LEDGER.md](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 7.
+
+---
+
 ## 0.0.8 — Owner directive: do not re-block execution on PR review bookkeeping, 2026-12-15
 
 **Owner instruction (explicit):** The CADAS owner confirms that PR #1 and PR #2 have been reviewed and approved, authorizes proceeding with the planned integration, and directs the production lead not to turn the review-record discrepancy into a recurring project blocker. This instruction is the operational decision for this workstream; do not repeatedly ask the owner to re-submit or re-confirm the same approval.
