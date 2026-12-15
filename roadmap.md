@@ -3052,6 +3052,43 @@ Until the owner completes the final row, this document is a refinement candidate
 
 
 
+
+
+### YouTube integration audit and execution plan — 2026-12-15
+
+**Audit basis:** PR #3 head `2d9ca1741b0b2f917b99988df05b46a203ddf5ea`, full PR diff, `src/server/api.ts`, `src/server/main.ts`, `src/youtube/google-api.ts`, `src/youtube/credential-vault.ts`, migration `0012_youtube_oauth_storage.sql`, API tests, integration guide, and CI run #1358 / 49551389519. This is a source/CI audit, not a live Google/YouTube test.
+
+**Verified technical state:**
+- CI #1358 is SUCCESS, 5/5 jobs (verify, API container smoke, player browser smoke, renderer container smoke, database migration smoke) for the exact PR head above.
+- Implemented: AES-256-GCM refresh-token envelope; signed operator-bound OAuth state; persisted one-time nonce with expiry and row lock; OAuth start/callback; callback actor and expected channel ID checks; owner-scoped RLS migration; safe connection status; local token-envelope deletion on disconnect.
+- Migration 0012 was exercised only against disposable PostgreSQL in CI. It has NOT been applied to production or any persistent environment.
+- Existing channel identity recorded by the owner: MathMastery RPG / @cadascaracerdas / `UC2og7gtOGHFXm7rpSGpljLQ`. The prior vidIQ authorization is not CADAS Google OAuth proof.
+- Vercel deployment comments: one deploy attempt hit the Free plan daily API deployment limit; a subsequent Preview deployment was reported Ready. Neither proves OAuth is configured or functional.
+- PR #3 remains OPEN and DRAFT. No OAuth secrets, migration, production environment, or actual YouTube upload have been performed.
+
+**Audit gaps / security requirements:**
+1. `DELETE /api/youtube/connection` currently clears the local encrypted token only. It must attempt Google OAuth token revocation and define safe local cleanup/audit behavior if Google's revocation endpoint is unavailable. Never retain usable credentials after a confirmed disconnect.
+2. `src/server/api.test.ts` contains no route-level OAuth lifecycle tests. Add HTTP + mocked DB/Google tests for OAuth start, callback success, state tampering/expiry, nonce replay, actor mismatch/inactive actor, unexpected channel, missing refresh token, Google denial/exchange failure, connection status scoping, disconnect and revocation failure. Verify no token appears in response, logs or audit details.
+3. Existing `scripts/youtube-publish.mjs` is a legacy CLI path. Do not duplicate or blindly delete it. Inspect its complete call graph and reuse its validated MP4/metadata/thumbnail/processing logic, but make production publisher obtain credentials only through a server-side token-provider backed by the encrypted connection store. Remove raw refresh-token environment usage from the production path; any local CLI support must be explicitly development-only and must not bypass production approval gates.
+4. The current OAuth scopes include upload, readonly and analytics. Confirm the minimum required scopes for the actual required workflow; remove analytics scope unless a concrete feature uses it. Ensure consent screen and verification constraints are documented, not assumed.
+5. Resumable upload must persist session URI/state safely, use chunked transfer, query server upload status after interruption, resume from acknowledged byte offset, refresh access token safely, and avoid duplicate uncontrolled uploads. Session URLs are sensitive credentials: do not log or expose them.
+6. Add durable idempotency keyed to approved MP4 SHA-256 plus exact chapter/session and target channel. Handle crash after YouTube accepted upload but before CADAS DB commit by reconciliation before retry. Enforce approved source hash, channel ID and privacy status (private for first test) server-side, not from caller-supplied arbitrary metadata.
+7. Verify processing to completed state, returned duration against source within configured tolerance, channel identity, privacy/access, metadata, thumbnail, caption/audience fields as required, and actual playback from a representative student context. A successful upload response alone is NOT PASS.
+8. Persist an immutable publication record with video ID, watch/embed URL, channel ID, privacy state, upload/processing state, source MP4 SHA-256, chapter/session binding, timestamps, verification evidence and idempotency key. Never store OAuth secrets in that record.
+9. Bind only that verified publication record to the exact corresponding student HTML manifest. Test missing, wrong, wrong-channel, unprocessed, private/inaccessible, wrong-session and timestamp mismatch failures. Chromium must verify actual embed/playback behavior; manually pasting a video URL does not satisfy this gate.
+
+**Ordered execution gates (YouTube-only workstream):**
+- [ ] YT-01A — add HTTP route-level OAuth contract/security tests, including state replay and actor mismatch; CI PASS.
+- [ ] YT-01B — implement Google token revocation in disconnect with deterministic handling of Google failure and idempotent local cleanup; tests PASS.
+- [ ] YT-02 — create one canonical server-side YouTube token provider that decrypts stored credentials, refreshes access tokens and never returns secrets; role/RLS tests PASS.
+- [ ] YT-03 — integrate the existing publisher into that token provider; remove production raw-token bypass and verify call graph/no duplicate implementation.
+- [ ] YT-04 — implement durable upload job/attempt state, chunked resumable transfer, status reconciliation, retry/recovery, and SHA-256/channel/session idempotency.
+- [ ] YT-05 — run a controlled private upload using an owner-approved non-student dummy MP4 after live OAuth and migration are explicitly authorized; verify processing, metadata, thumbnail, visibility and playback.
+- [ ] YT-06 — persist verified immutable publication record and automatically bind exact video ID to matching HTML manifest; Chromium student-context playback and negative mapping tests PASS.
+- [ ] YT-07 — latest full CI PASS, focused security review, update roadmap evidence, then mark PR ready for review. Merge only after all gates and owner approval. Keep public/scheduled publishing disabled absent separate explicit approval.
+
+**Immediate next work:** YT-01A and YT-01B, then token provider. Do not request owner secrets or apply migration until these code/test gates and publisher integration are ready. No production DB, Vercel environment, deployment, or public/scheduled publishing changes are authorized by this roadmap update.
+
 ### YouTube integration implementation update — 2026-12-15
 
 **Branch/PR:** `integration/youtube-end-to-end` / PR #3 (draft).
