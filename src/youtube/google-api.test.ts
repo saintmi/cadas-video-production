@@ -26,6 +26,15 @@ describe("Google YouTube OAuth adapter", () => {
     expect(result.refresh_token).toBe("refresh");
     expect(new URLSearchParams(String(fetcher.mock.calls[0][1]?.body)).get("redirect_uri")).toBe(config.redirectUri);
   });
+  it("revokes a Google OAuth token", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 200 }));
+    await expect(revokeGoogleToken("refresh-secret", fetcher)).resolves.toBeUndefined();
+    expect(fetcher).toHaveBeenCalledWith("https://oauth2.googleapis.com/revoke", expect.objectContaining({ method: "POST" }));
+  });
+  it("reports Google revocation failures", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503 }));
+    await expect(revokeGoogleToken("refresh-secret", fetcher)).rejects.toThrow(/revocation failed/);
+  });
   it("refreshes an access token through Google OAuth", async () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ access_token: "new-access", expires_in: 3600, token_type: "Bearer" }), { status: 200 }));
     const result = await refreshGoogleAccessToken(config, "refresh-secret", fetcher);
