@@ -2,6 +2,7 @@ import { waitForYouTubeProcessing } from "./lib/youtube-processing.mjs";
 import { createHash, createHmac } from "node:crypto";
 import { Pool } from "pg";
 import { getYouTubeAuthorizedSession } from "../dist-server/src/server/youtube-token-provider.js";
+import { uploadResumableYouTubeVideo } from "./lib/youtube-upload.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -67,7 +68,7 @@ const api = async (url, init = {}) => {
 };
 const channel = await api("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true");
 const channelInfo = channel.items?.[0];
-if (!channelInfo || channelInfo.id !== process.env.YOUTUBE_EXPECTED_CHANNEL_ID) throw new Error("Authorized YouTube channel does not match YOUTUBE_EXPECTED_CHANNEL_ID; refusing upload.");
+if (!channelInfo || channelInfo.id !== process.env.GOOGLE_YOUTUBE_CHANNEL_ID) throw new Error("Authorized YouTube channel does not match GOOGLE_YOUTUBE_CHANNEL_ID; refusing upload.");
 const sessionResponse = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
   method: "POST",
   headers: { authorization: "Bearer " + accessToken, "content-type": "application/json; charset=UTF-8", "x-upload-content-type": "video/mp4", "x-upload-content-length": String(video.length) },
@@ -76,9 +77,7 @@ const sessionResponse = await fetch("https://www.googleapis.com/upload/youtube/v
 if (!sessionResponse.ok) throw new Error("Could not initialize YouTube resumable upload: HTTP " + sessionResponse.status);
 const uploadUrl = sessionResponse.headers.get("location");
 if (!uploadUrl || !uploadUrl.startsWith("https://www.googleapis.com/")) throw new Error("YouTube returned an invalid upload session URL.");
-const uploadResponse = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": "video/mp4", "content-length": String(video.length), "content-range": "bytes 0-" + (video.length - 1) + "/" + video.length }, body: video });
-const uploadBody = await uploadResponse.json().catch(() => ({}));
-if (!uploadResponse.ok || !uploadBody.id) throw new Error("YouTube video upload did not complete: HTTP " + uploadResponse.status);
+const uploadBody = await uploadResumableYouTubeVideo({ uploadUrl, video, fetcher: fetch });
 const videoId = uploadBody.id;
 const processingTimeoutSeconds = Number(process.env.YOUTUBE_PROCESSING_TIMEOUT_SECONDS ?? 900);
 const processingPollSeconds = Number(process.env.YOUTUBE_PROCESSING_POLL_SECONDS ?? 15);
