@@ -220,7 +220,7 @@ export function createApiServer(deps: ApiDependencies): Server {
             [actor.id]
           );
           await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.disconnected','youtube_channel',$2,$3::jsonb)", [actor.id, row.channel_id, JSON.stringify({ googleRevocation })]);
-          return { status: 200, body: { disconnected: true, googleRevocation }, revokeToken };
+          return { status: 200, body: { disconnected: true, googleRevocation }, revokeToken, channelId: row.channel_id };
         }
         if (method === "GET" && url.pathname === "/api/projects") {
           const rows = await client.query("SELECT p.id, p.code, p.title, p.description, p.status, p.created_at FROM cadas_video.projects p JOIN cadas_video.project_members pm ON pm.project_id=p.id WHERE pm.user_id=$1 ORDER BY p.created_at DESC", [actor.id]);
@@ -461,7 +461,8 @@ export function createApiServer(deps: ApiDependencies): Server {
         responseBody = { ...result.body, googleRevocation };
         try {
           await withActor(deps.pool, identity, deps.bootstrapAdmins?.has(identityKey) ?? false, deps.contextSecret, async (client, actor) => {
-            await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.revocation_result','youtube_channel',$2,$3::jsonb)", [actor.id, (result.body as { channelId?: string }).channelId ?? "connected-channel", JSON.stringify({ googleRevocation })]);
+            const channelId = "channelId" in result && typeof result.channelId === "string" ? result.channelId : "connected-channel";
+            await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'youtube.revocation_result','youtube_channel',$2,$3::jsonb)", [actor.id, channelId, JSON.stringify({ googleRevocation })]);
             return true;
           });
         } catch {
