@@ -53,6 +53,14 @@ jobs:
         run: npm run build
       - name: Renderer worker compilation
         run: npm run worker:build
+      - name: Generate and validate synthetic YouTube MP4 upload fixture
+        run: |
+          npm run youtube:test-fixture -- /tmp/cadas-youtube-test-fixture
+          test -s /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4
+          test -s /tmp/cadas-youtube-test-fixture/youtube-thumbnail.png
+          test -s /tmp/cadas-youtube-test-fixture/youtube-metadata.json
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 | grep -q video
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 /tmp/cadas-youtube-test-fixture/cadas-youtube-private-test.mp4 | grep -q audio
       - name: Local YouTube thumbnail and metadata package
         run: |
           npm run youtube:build -- examples/youtube-g07-m04.json
