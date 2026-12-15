@@ -29,7 +29,7 @@ const sessionId = process.env.CADAS_SESSION_ID.trim();
 if (chapterCode.length < 2 || chapterCode.length > 80 || sessionId.length < 2 || sessionId.length > 160) throw new Error("CADAS_CHAPTER_CODE or CADAS_SESSION_ID has an invalid length.");
 const videoPath = path.resolve(videoArgument);
 const metadataPath = path.resolve(metadataArgument);
-const outputPath = path.resolve(outputArgument ?? path.join(path.dirname(metadataPath), "youtube-publication.json"));
+const outputPath = path.resolve(outputArgument ?? path.join(path.dirname(metadataPath), "..", "youtube-publications", sessionId + ".json"));
 const video = await readFile(videoPath);
 if (!video.length) throw new Error("Video file is empty.");
 const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
