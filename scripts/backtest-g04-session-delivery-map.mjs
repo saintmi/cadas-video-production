@@ -43,7 +43,8 @@ for (const line of online) {
   if (sessionId.startsWith("M01-") && !raw.includes("Guided HTML task — teacher answer and evidence")) failures.push("M01 raw materials must contain teacher-side evidence for guided HTML tasks");
   if (sessionId.startsWith("M01-")) {
     for (const [kind, id] of [["independent", independentId], ["transfer", transferId]]) {
-      if (!raw.includes(id) || !theme.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 teacher source/theme`);
+      if (!raw.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 raw materials at ${path.join(root, chapter, "raw-materials.md")}`);
+      if (!theme.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 thematic concept at ${path.join(root, chapter, "thematic-concept.md")}`);
       if (countOccurrences(content, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in the student delivery map`);
       if (countOccurrences(raw, id) !== 2) failures.push(`${sessionId}: ${kind} item ID must occur in exactly two raw-materials locations (canonical session row and teacher evidence row)`);
       if (countOccurrences(theme, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in thematic concept`);
