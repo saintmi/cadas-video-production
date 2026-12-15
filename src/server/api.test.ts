@@ -247,3 +247,86 @@ describe("YouTube OAuth HTTP callback", () => {
   });
 
 });
+
+
+describe("YouTube connection HTTP lifecycle", () => {
+  const realFetch = globalThis.fetch;
+  let server: ReturnType<typeof createApiServer> | undefined;
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    if (server?.listening) await new Promise<void>((resolve, reject) => server?.close((error) => error ? reject(error) : resolve()));
+    server = undefined;
+  });
+  const actor = { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", issuer: "https://issuer.example", subject: "youtube-owner" };
+  const oauth = {
+    config: { clientId: "client-id", clientSecret: "client-secret", redirectUri: "https://cadas.example/api/youtube/oauth/callback" },
+    stateSecret: "a".repeat(32),
+    encryptionKey: "07".repeat(32),
+    expectedChannelId: "UC2og7gtOGHFXm7rpSGpljLQ"
+  };
+  async function listenConnection(clientQuery: (sql: string, params?: unknown[]) => Promise<{ rows: unknown[]; rowCount: number }>) {
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    server = createApiServer({ pool, authenticate: vi.fn().mockResolvedValue({ issuer: actor.issuer, subject: actor.subject }), contextSecret: "ab".repeat(32), youtubeOAuth: oauth });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    return { base: "http://127.0.0.1:" + address.port, client };
+  }
+
+  it("returns owner-scoped connection metadata without exposing encrypted credentials", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT channel_id,channel_title,connected_at,updated_at")) return { rows: [{ channel_id: oauth.expectedChannelId, channel_title: "MathMastery RPG", connected_at: new Date("2026-12-01T00:00:00Z"), updated_at: new Date("2026-12-02T00:00:00Z") }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const { base } = await listenConnection(clientQuery);
+    const response = await realFetch(base + "/api/youtube/connection", { headers: { authorization: "Bearer valid" } });
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({ connected: true, channel: { id: oauth.expectedChannelId, title: "MathMastery RPG" } });
+    expect(JSON.stringify(body)).not.toContain("refresh_token");
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("refresh_token_envelope"))).toBe(false);
+  });
+
+  it("commits local credential removal before calling Google's revocation endpoint", async () => {
+    const envelope = (await import("../youtube/credential-vault.js")).encryptYouTubeRefreshToken("refresh-secret", oauth.encryptionKey);
+    let localCommit = false;
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT channel_id,refresh_token_envelope")) return { rows: [{ channel_id: oauth.expectedChannelId, refresh_token_envelope: envelope }], rowCount: 1 };
+      if (sql === "COMMIT") localCommit = true;
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenConnection(clientQuery);
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      expect(String(input)).toContain("oauth2.googleapis.com/revoke");
+      expect(localCommit).toBe(true);
+      return new Response("", { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/connection", { method: "DELETE", headers: { authorization: "Bearer valid" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ disconnected: true, googleRevocation: "revoked" });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_connections SET disconnected_at=now()") )).toBe(true);
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("INSERT INTO cadas_video.audit_events") && sql.includes("youtube.revocation_result"))).toBe(true);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the local connection disconnected when Google's revocation endpoint fails", async () => {
+    const envelope = (await import("../youtube/credential-vault.js")).encryptYouTubeRefreshToken("refresh-secret", oauth.encryptionKey);
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT channel_id,refresh_token_envelope")) return { rows: [{ channel_id: oauth.expectedChannelId, refresh_token_envelope: envelope }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenConnection(clientQuery);
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response("revocation unavailable", { status: 503 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/connection", { method: "DELETE", headers: { authorization: "Bearer valid" } });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ disconnected: true, googleRevocation: "failed" });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_connections SET disconnected_at=now()") )).toBe(true);
+    expect(JSON.stringify(await response.clone().json())).not.toContain("refresh-secret");
+  });
+});
