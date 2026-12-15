@@ -177,7 +177,7 @@ describe("YouTube OAuth HTTP callback", () => {
   });
 
   it("starts OAuth only for an active authenticated CADAS operator and persists a hashed nonce", async () => {
-    const clientQuery = vi.fn(async (sql: string, params?: unknown[]) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
     });
