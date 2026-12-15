@@ -71,3 +71,12 @@ M02–M09 tetap menunggu penyelesaian gate M01 sesuai urutan roadmap.
 ## 8. Temuan akademik tambahan — batas 10.000 belum terwakili (P1 / HOLD)
 
 Raw materials menetapkan cakupan “bilangan cacah sampai 10.000”, tetapi contoh dan model visual/narasi saat ini menggunakan empat posisi (ribuan, ratusan, puluhan, satuan). Bilangan 10.000 sendiri memerlukan posisi puluh ribuan. Naskah O1 juga menyebut “kode empat digit sampai sepuluh ribu”, yang secara representasi tidak konsisten jika 10.000 termasuk nilai yang diajarkan. Ini belum diperbaiki karena keputusan akademiknya harus eksplisit: (a) cakupan benar-benar sampai 10.000 dan model/penjelasan menambah posisi puluh ribuan; atau (b) batas materi adalah sampai 9.999 dan seluruh sumber kanonis diselaraskan. Sampai keputusan ini disahkan reviewer akademik/owner, M01 tetap HOLD dan tidak boleh dinyatakan tuntas secara akademik.
+
+
+## 9. Hasil CI setelah validator narasi dimasukkan ke workflow
+
+- CI #1464 / run `49594366099` pada head `f99274ae21582e8c33bdf88c0de57c16df2dee9c`: **PASS 5/5 jobs**. Run ini belum menjalankan validator narasi khusus.
+- Validator `scripts/backtest-g04-m01-narration.mjs` kemudian ditambahkan sebagai langkah wajib pada `.github/workflows/ci.yml`.
+- CI #1466 / run `49597964915` menjalankan langkah tersebut dan menemukan kegagalan nyata: file `slide-plan-canva.md` untuk O1 tidak ada pada branch, meskipun storyboard dan spesifikasi pada paket eksternal menyediakannya.
+- File slide plan O1 telah dipulihkan ke path sesi kanonis dari paket Batch 1. Perubahan ini belum dinyatakan PASS; CI harus dijalankan ulang pada head sesudah pemulihan.
+- Karena validator berhenti pada pemeriksaan file yang hilang, belum ada klaim bahwa seluruh pemeriksaan lanjutan validator lulus pada run #1466.
