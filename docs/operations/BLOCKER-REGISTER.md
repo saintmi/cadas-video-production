@@ -170,8 +170,20 @@ Still open:
 
 ## GitHub main-branch protection — 2026-12-15
 
-| ID | Priority | Area | Status and required action |
+| ID | Priority | Area | Status and evidence |
 |---|---|---|---|
-| GH-01 | P0 | `main` branch protection | **OPEN — GitHub administration permission unavailable to the connected integration.** Repository metadata confirms the owner account has admin permission, but the connected GitHub integration receives HTTP 403 on the branch-protection read endpoint and exposes no write action for branch protection/rulesets. The rulesets endpoint is readable and currently returns `[]`. Do not claim protection is enabled. | Enable GitHub App/connection repository Administration: read/write permission (or configure manually in GitHub Settings → Rules → Rulesets). Require PR before merge, require all five CI checks (`verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`), require branch up-to-date, block force pushes and deletion. Then verify active ruleset against `main`. |
+| GH-01 | P0 | `main` branch protection | **CLOSED — VERIFIED.** Ruleset `protect-main` (ID `29549780`) is Active and targets `main`; GitHub API read-back confirms PR required, one approval, all five required checks, strict up-to-date policy, empty bypass list, deletion and non-fast-forward updates blocked. CI #1256 passed all five required jobs. The owner created the ruleset in GitHub UI; the Codex connector still does not have Administration write permission, which is not needed for routine source work. |
 
-**Policy note:** Once PR-only protection is enabled, routine changes must use a short-lived working branch and PR; keep `main` as the sole long-lived branch. Existing direct-to-main content updates will no longer be an acceptable workflow.
+**Policy note:** `main` is protected. Routine changes must use short-lived working branches and PRs; keep `main` as the sole long-lived branch.
+
+## GitHub main-branch protection — VERIFIED / GH-01 CLOSED (2026-12-15)
+
+- Ruleset `protect-main` (ID `29549780`) is **Active** and targets `main` (GitHub API include refs: `~DEFAULT_BRANCH`, `refs/heads/main`; applies to one target).
+- Bypass list is empty; API reports `current_user_can_bypass=never`.
+- Requires pull requests and one approval.
+- Requires all five checks: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`; strict up-to-date policy enabled.
+- Deletion and non-fast-forward updates are blocked.
+- CI #1256 / run `49438686593`, SHA `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`: SUCCESS, all five required jobs PASS.
+- Ruleset was read back from GitHub REST API, not inferred from screenshots. GH-01 is CLOSED.
+
+**Operating rule:** future changes use short-lived branches and PRs; `main` remains the only long-lived branch. The Codex connector's Administration write permission remains unavailable, but is no longer a blocker because the owner created the ruleset in GitHub UI. This does not imply that the connector can modify repository administration settings.

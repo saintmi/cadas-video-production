@@ -3027,3 +3027,21 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+## GitHub main-branch protection — VERIFIED, 2026-12-15
+
+**Disposition: GH-01 CLOSED.** The repository ruleset is active and independently verified through GitHub's REST API.
+
+- Repository: `saintmi/cadas-video-production`.
+- Ruleset: `protect-main`, ID `29549780`, target `branch`, source `saintmi/cadas-video-production`, enforcement `active`.
+- Target refs include `~DEFAULT_BRANCH` and `refs/heads/main`; GitHub reports the ruleset applies to the single target `main`.
+- Bypass actors: empty; `current_user_can_bypass=never`.
+- Pull requests required; one approving review required.
+- Required checks, with strict up-to-date policy: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`.
+- Deletion and non-fast-forward updates are blocked.
+- Latest pre-roadmap-update CI: run #1256 / `49438686593`, commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`, SUCCESS; all five jobs PASS, matching the five required check contexts.
+
+**Verification sources:** ruleset detail API `/repos/saintmi/cadas-video-production/rulesets/29549780`; run #1256 and its jobs API. This supersedes the earlier GH-01 OPEN entry in the 2026-12-15 Vercel/GitHub register. The connected Codex integration still does not have Administration write access; ruleset creation was completed by the repository owner in GitHub UI.
+
+**Workflow consequence:** `main` is protected. New changes must use short-lived working branches and pull requests; do not attempt routine direct pushes to `main`. Keep `main` as the only long-lived branch.
