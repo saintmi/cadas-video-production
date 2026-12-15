@@ -183,3 +183,17 @@ Updated Git blob IDs on the audit branch:
 **Scope of resolution:** documentation-level item-to-teacher-answer/rubric linkage is now present for all six IDs. The new backtest assertions require every M01 independent/transfer ID to appear in raw materials and thematic concept, and require the teacher evidence table to exist. This extends the prior session-map test, which checked video/guided IDs but not independent/transfer teacher traceability.
 
 **Not yet verified:** the new test has not run on this commit at the time this entry was written; no PASS is claimed until CI completes. This check verifies ID presence, not mathematical correctness, semantic consistency, uniqueness, or answer-key leakage. The six item arithmetic spot-checks above remain a limited manual recomputation only. External academic review, exact current-hash Gemini audit, learner workload pilot and renewed owner approval remain OPEN.
+
+
+## 9. Canonical raw/theme session-map reconciliation — 2026-12-15
+
+The first delivery-item linkage correction updated the thematic concept's canonical O1/O2/O3 rows but initially left the corresponding raw-materials rows on the old D01/D02/T01/T02 references. CI preflight runs #1273 and #1274 exposed this exact mismatch through the existing strict row-equality check (`raw/theme session maps differ`). This was a genuine failed gate, not a flaky test.
+
+The raw-materials canonical O1/O2/O3 rows have now been synchronized to the exact same six student delivery IDs and teacher-evidence reference as the thematic concept. A direct programmatic comparison of the four canonical M01 rows (O1/O2/O3/MANUAL), using the same row parser and JSON equality semantics as `scripts/g04-pilot-preflight.mjs`, now returns:
+- raw rows: 4
+- thematic rows: 4
+- exact row equality: PASS
+- current raw blob: `a0a5f899663636e30dfdf829b4be98670f6ffde9`
+- current thematic blob: `56573344022c2a3b7ae387e4ce7f3110be6662db`
+
+This direct comparison is a targeted local model-side content comparison, not a substitute for CI. The latest commit containing the synchronized raw rows must complete all five required CI jobs before the correction is marked CI PASS. The six teacher-side answer records remain in raw-materials Section 4A; the student map remains free of teacher keys.
