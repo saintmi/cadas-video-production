@@ -246,6 +246,54 @@ describe("YouTube OAuth HTTP callback", () => {
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"))).toBe(false);
   });
 
+
+  it("returns a safe denial response without opening a DB connection", async () => {
+    const connect = vi.fn();
+    const pool = { query: vi.fn(), connect } as unknown as Pool;
+    server = createApiServer({ pool, authenticate: vi.fn(), contextSecret: "ab".repeat(32), youtubeOAuth: oauth });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    const response = await realFetch("http://127.0.0.1:" + address.port + "/api/youtube/oauth/callback?error=access_denied");
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ error: { code: "GOOGLE_OAUTH_DENIED" } });
+    expect(connect).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when Google does not return a refresh token", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ access_token: "access-only", expires_in: 3600, token_type: "Bearer" }), { status: 200 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=no-refresh-token&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(500);
+    expect(await response.json()).toMatchObject({ error: { code: "YOUTUBE_OAUTH_CALLBACK_FAILED" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"))).toBe(false);
+    expect(clientQuery.mock.calls.some(([sql]) => sql === "ROLLBACK")).toBe(true);
+  });
+
+  it("does not persist a connection when Google rejects the authorization-code exchange", async () => {
+    const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
+      if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
+      return { rows: [], rowCount: 1 };
+    });
+    const { base } = await listenCallback(clientQuery);
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ error: "invalid_grant" }), { status: 400 }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await realFetch(base + "/api/youtube/oauth/callback?code=expired-code&state=" + encodeURIComponent(state));
+    expect(response.status).toBe(500);
+    expect(await response.json()).toMatchObject({ error: { code: "YOUTUBE_OAUTH_CALLBACK_FAILED" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"))).toBe(false);
+    expect(clientQuery.mock.calls.some(([sql]) => sql === "ROLLBACK")).toBe(true);
+  });
+
 });
 
 
