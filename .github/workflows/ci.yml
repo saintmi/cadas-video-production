@@ -211,6 +211,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_youtube_oauth_storage.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_youtube_upload_jobs.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -230,6 +231,15 @@ jobs:
             END IF;
             IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_oauth_states'::regclass) THEN
               RAISE EXCEPTION 'YouTube OAuth state table must enforce owner-scoped RLS';
+            END IF;
+            IF to_regclass('cadas_video.youtube_upload_jobs') IS NULL OR to_regclass('cadas_video.youtube_publications') IS NULL THEN
+              RAISE EXCEPTION 'Durable YouTube upload/publication tables are missing';
+            END IF;
+            IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_upload_jobs'::regclass) OR NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_publications'::regclass) THEN
+              RAISE EXCEPTION 'YouTube upload/publication tables must enforce owner-scoped RLS';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname='youtube_publications_immutable' AND NOT tgisinternal) THEN
+              RAISE EXCEPTION 'Verified YouTube publication immutability trigger is missing';
             END IF;
           END \$do\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
