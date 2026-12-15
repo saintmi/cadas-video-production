@@ -1,3 +1,22 @@
+## 0.0.14 — Exact M01 delivery-item reference-count assertions, 2026-12-15
+
+The M01 session delivery-map backtest now checks exact reference counts for each of the six canonical independent/transfer item IDs:
+- exactly one occurrence in the student-safe delivery map;
+- exactly two occurrences in M01 raw materials (canonical session row + teacher answer/evidence row);
+- exactly one occurrence in the thematic concept;
+- both raw/theme sources must contain each ID and the teacher-side evidence table must exist.
+
+This guards against missing or duplicated teacher-side item records, not merely presence. The test does not inspect semantic equivalence of prompts/hints/feedback or prove the generated HTML has no answer leakage; those remain separate QA checks.
+
+**Completed CI evidence for the corrected source/session alignment:**
+- Run #1277 / 49485257568 at `0eb67066623bafd44676ae700b80dcd209280258`: SUCCESS, all five jobs PASS (verify, player-browser-smoke, api-container-smoke, renderer-container-smoke, database-migration-smoke).
+- Run #1279 / 49485319729 at `d7f5edb11835c02c7cc91996c79740c4c242f907`: SUCCESS, all five jobs PASS.
+- These runs confirm the raw/theme synchronization and roadmap/ledger state at their respective commits. They do not include the later Gemini input-expansion and exact-count validator changes.
+
+**Latest pending verification:** validator exact-count change commit `4e0ac073e977910fe8af2f50809a420f05250739`; require its own CI run to complete all five jobs before calling this new assertion PASS. The Gemini runner/prompt changes also have separate CI runs #1280–#1282 in progress; report their final outcomes before external audit dispatch.
+
+---
+
 ## 0.0.13 — Gemini M01 audit input coverage expanded, 2026-12-15
 
 A review of `scripts/g04-gemini-source-audit.mjs` found that the live Gemini runner supplied only `chapter.json`, `raw-materials.md`, `thematic-concept.md` and `references.md`. It omitted the chapter README, canonical student-safe delivery map and shared G04 session architecture, even though these files govern item IDs, session alignment and student/teacher delivery boundaries. This meant the automated audit input was narrower than the external audit prompt's stated evidence scope.
