@@ -55,6 +55,17 @@ export async function revokeGoogleToken(token: string, fetcher: typeof fetch = f
   if (!response.ok) throw new Error("Google token revocation failed (" + response.status + ").");
 }
 
+/** Revokes a Google OAuth token. The caller must erase local credentials even if this fails. */
+export async function revokeGoogleToken(token: string, fetcher: typeof fetch = fetch): Promise<void> {
+  if (!token) throw new Error("A Google OAuth token is required for revocation.");
+  const response = await fetcher("https://oauth2.googleapis.com/revoke", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ token })
+  });
+  if (!response.ok) throw new Error("Google token revocation failed (" + response.status + ").");
+}
+
 export async function refreshGoogleAccessToken(config: Pick<GoogleOAuthConfig, "clientId" | "clientSecret">, refreshToken: string, fetcher: typeof fetch = fetch): Promise<GoogleTokenResponse> {
   const response = await fetcher("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ refresh_token: refreshToken, client_id: config.clientId, client_secret: config.clientSecret, grant_type: "refresh_token" }) });
   return readGoogleJson<GoogleTokenResponse>(response);
