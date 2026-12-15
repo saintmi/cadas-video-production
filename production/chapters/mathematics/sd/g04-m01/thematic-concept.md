@@ -5,7 +5,7 @@
 - **Judul siswa:** **Operasi Arsip Rahasia: Buka Kode Kota Numeria**.
 - **Premis:** Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi *Codebreaker* yang harus membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.
 - **Janji belajar:** “Kamu bisa membaca petunjuk angka, menemukan posisi digit yang menentukan, dan membuktikan urutan kode—bukan sekadar menebak.”
-- **Keterkaitan tema:** setiap mekanik game adalah representasi kompetensi: scanner untuk membaca, rak empat tingkat untuk nilai tempat, gerbang duel untuk perbandingan, mesin bongkar-pasang untuk dekomposisi.
+- **Keterkaitan tema:** setiap mekanik game adalah representasi kompetensi: scanner untuk membaca, rak empat tingkat untuk bilangan sampai 9.999 dengan satu posisi puluh ribuan tambahan khusus untuk 10.000, gerbang duel untuk perbandingan, mesin bongkar-pasang untuk dekomposisi.
 - **Batas:** tema ini hanya meliputi G04-M01 (bilangan cacah); operasi hitung dan faktor/kelipatan menjadi misi bab lain.
 
 ## 2. Tokoh, konflik dan progres
@@ -32,8 +32,8 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 ## 4. Alur pengalaman siswa
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
 2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
-3. Explain: empat posisi angka dan fungsi nol.
-4. Demonstrasi: Nara mengurai satu kode ke tabel ribuan–ratusan–puluhan–satuan.
+3. Explain: empat posisi angka untuk bilangan sampai 9.999; posisi kelima, puluh ribuan, digunakan pada batas 10.000.
+4. Demonstrasi: Nara mengurai kode ke tabel ribuan–ratusan–puluhan–satuan, lalu menunjukkan 10.000 pada tabel lima posisi.
 5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
 6. Guided practice: siswa memindahkan digit ke rak yang tepat.
 7. Independent practice: membandingkan dan mengurutkan kode.
@@ -42,7 +42,7 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 ## 5. Delivery video
 **Video 1 — “Kode yang Salah Rak”**
 - Tujuan: siswa membaca/menulis bilangan sampai 10.000 dan memahami nilai tempat.
-- Segmen 1: masalah kode paket dan empat rak posisi.
+- Segmen 1: masalah kode paket; empat rak untuk bilangan sampai 9.999 dan posisi puluh ribuan khusus untuk 10.000.
 - Segmen 2: membaca 3.286 dan 7.003; nol sebagai penjaga posisi.
 - Segmen 3: nilai digit pada 2.150.
 - Segmen 4: jeda prediksi; soal checkpoint berbeda dari contoh.
@@ -71,7 +71,7 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 ## 7. Art direction
 - Gaya: ruang kendali arsip futuristik yang hangat, ramah anak kelas 4, bukan UI gelap/teknis.
 - Palet: warna CADAS sebagai aksen; latar terang, kontras teks tinggi, satu fokus visual per layar.
-- Visual wajib: empat rak posisi dengan label kata + simbol; jangan mengandalkan warna saja.
+- Visual wajib: empat rak posisi ribuan–ratusan–puluhan–satuan untuk bilangan sampai 9.999, serta satu posisi puluh ribuan yang ditampilkan jelas saat membahas 10.000; label kata + simbol, jangan mengandalkan warna saja.
 - Gerak: kode berpindah ke rak, digit yang menentukan disorot; reduced-motion menyediakan transisi statis.
 - Bahasa: instruksi pendek, aktif, tidak kekanak-kanakan berlebihan.
 - Audio: efek scanner singkat opsional; semua instruksi penting tetap tampil sebagai teks.
