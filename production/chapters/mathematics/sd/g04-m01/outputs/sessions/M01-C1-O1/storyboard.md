@@ -1,13 +1,13 @@
 # STORYBOARD — M01-C1-O1 "Kode yang Salah Rak" (target 6 menit)
 
 **Kontrak:** pemetaan slide ↔ narasi ↔ waktu target untuk render video dan QA sinkronisasi. Angka hanya dari raw materials kanonis. Durasi final mengikuti audio Charon terukur (PENDING); angka di bawah adalah target produksi.
-**Art direction (thematic-concept.md Bagian 7):** ruang kendali arsip futuristik hangat, latar terang, kontras tinggi, satu fokus visual per layar, label kata + simbol (bukan warna saja), reduced-motion = transisi statis.
+**Art direction (thematic-concept.md Bagian 7):** ruang kendali arsip futuristik hangat, latar terang, kontras tinggi, satu fokus visual per layar, label kata + simbol (bukan warna saja), reduced-motion = transisi statis. Batas 10.000 harus terlihat sebagai posisi puluh ribuan tambahan, bukan empat digit.
 
 | Segmen | Slide | Waktu target | Visual inti | Narasi (segmen) | Teks layar / angka kanonik |
 |---|---|---|---|---|---|
 | 1 | 1 | 0:00–0:25 | Establishing menara arsip Numeria; paket kode; judul misi | S1 kalimat 1 | "Kode yang Salah Rak" |
 | 1 | 2 | 0:25–0:50 | Nara menyapa; tiga butir misi sebagai teks | S1 kalimat 2–3 | "1) Baca kode 2) Posisi digit 3) Jaga nol" |
-| 2 | 3 | 0:50–1:10 | Rak empat tingkat berlabel kata + simbol | S2 kalimat 1 | Ribuan · Ratusan · Puluhan · Satuan |
+| 2 | 3 | 0:50–1:10 | Empat posisi untuk 0–9.999; posisi Puluh Ribuan ditunjukkan khusus pada 10.000 | S2 kalimat 1–2 | Ribuan · Ratusan · Puluhan · Satuan · Puluh Ribuan (kasus 10.000) |
 | 2 | 4 | 1:10–1:40 | Kode 3.286 masuk rak; digit disorot berurutan | S2 kalimat 2–3 | 3.286 |
 | 2 | 5 | 1:40–2:00 | Kartu nilai menyatu; lencana Pembaca Kode menyala | S2 kalimat 4–5 | "tiga ribu dua ratus delapan puluh enam" |
 | 3 | 6 | 2:00–2:45 | Kode 7.003; mesin menolak bacaan salah; rak dengan nol menyala | S3 kalimat 1–3 | 7.003 = "tujuh ribu tiga" |
@@ -18,7 +18,7 @@
 | 6 | 10 | 5:25–6:00 | Lencana Pembaca Kode; pintu ke latihan CADAS | S6 semua | "Lencana Pembaca Kode" · "Lanjutkan ke sesi latihan" |
 
 **Invariant sinkronisasi:**
-- 10 slide; setiap segmen narasi terikat ke slide eksplisit; slide 10 dipakai bersama segmen 5–6 (scanner → penutup) dengan transisi visual dalam slide yang sama.
+- 10 slide; slide 3 wajib memvisualisasikan batas 10.000 dengan posisi puluh ribuan tambahan; setiap segmen narasi terikat ke slide eksplisit; slide 10 dipakai bersama segmen 5–6 (scanner → penutup) dengan transisi visual dalam slide yang sama.
 - Rentang waktu kontigu dari 0:00 dan totalnya 6:00 sesuai alokasi kanonis O1.
 - Semua angka layar berasal dari raw materials Bagian 2A + contoh kerja tambahan; tidak ada angka tugas mandiri (6.080) atau transfer (8.006).
 - Aksesibilitas: semua teks penting tampil sebagai teks (bukan audio saja); jeda prediksi memberi waktu tulis; reduced-motion menampilkan transisi statis.
