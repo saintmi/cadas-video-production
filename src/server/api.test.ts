@@ -178,7 +178,9 @@ describe("YouTube OAuth HTTP callback", () => {
   });
 
   it("starts OAuth only for an active authenticated CADAS operator and persists a hashed nonce", async () => {
-    const clientQuery = vi.fn(async (sql: string) => {
+    let persistedNonceHash: unknown;
+    const clientQuery = vi.fn(async (sql: string, params?: unknown[]) => {
+      if (sql.startsWith("INSERT INTO cadas_video.youtube_oauth_states")) persistedNonceHash = params?.[0];
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
     });
@@ -204,9 +206,8 @@ describe("YouTube OAuth HTTP callback", () => {
     expect(authorizationUrl.searchParams.get("client_id")).toBe(oauth.config.clientId);
     expect(authorizationUrl.searchParams.get("scope")).toContain("youtube.upload");
     expect(authorizationUrl.searchParams.get("state")).toBeTruthy();
-    const persisted = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_oauth_states"));
-    expect(persisted).toBeDefined();
-    expect(String(persisted?.[1]?.[0])).toMatch(/^[a-f0-9]{64}$/);
+    expect(persistedNonceHash).toBeDefined();
+    expect(String(persistedNonceHash)).toMatch(/^[a-f0-9]{64}$/);
     expect(JSON.stringify(body)).not.toContain(oauth.config.clientSecret);
   });
 
