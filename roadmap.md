@@ -1,3 +1,15 @@
+## 0.0.17 — O2 feedback-label case mismatch fixed, 2026-12-15
+
+The corrected colon-delimited O2 hint labels exposed a second case-sensitive validator contract: generic delivery-map validation requires the literal `Feedback:` label. CI run #1290 / 49486034612 reported `M01-C1-O2: hint ladder incomplete`; direct parsing showed H1/H2/H3 passed but the feedback label did not.
+
+**Correction:** student map now uses `IP01 Feedback:` and `TR01 Feedback:`; the O2-specific validator requires those same labels. No checks were removed or weakened. The exact source change is in commit `06cd485b93aece67eec496b4ecd696a7c3315477` and validator update `1716ac9ff8f60f5644574f89abc699959864f06d`.
+
+The previous #1286–#1290 failures are pre-fix and must remain recorded as failed historical runs. Verify the latest head's five required jobs before marking the O2 scaffolding gate PASS.
+
+Evidence: M01 source traceability ledger Section 13.
+
+---
+
 ## 0.0.16 — O2 hint-label format regression fixed, 2026-12-15
 
 CI run #1286 / 49485892711 caught a contract-format regression in the newly separated O2 hint ladders: the labels were written as `H1`, `H2`, `H3` without colons, while the existing delivery-map validator requires the established `H1:`, `H2:`, `H3:` form. The failure was confirmed from the verify-job log.
