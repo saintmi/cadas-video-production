@@ -26,6 +26,7 @@ Bilangan empat angka dibaca menurut nilai tempatnya. Contoh:
 - 7.003 dibaca *tujuh ribu tiga*; dua posisi kosong tidak dibaca sebagai angka yang diucapkan, tetapi nol tetap menjaga posisi.
 - 6.570 dibaca *enam ribu lima ratus tujuh puluh*.
 - 1.025 dibaca *seribu dua puluh lima*.
+- 10.000 dibaca *sepuluh ribu*; ini batas atas cakupan M01. Untuk komposisi, 10.000 dapat dinyatakan sebagai 10 ribuan. Jangan memaksakan tabel empat kolom ribuan–ratusan–puluhan–satuan untuk angka batas ini.
 
 Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan, satuan. Jangan menghilangkan nol pada posisi yang tidak memiliki nilai.
 
@@ -61,6 +62,7 @@ Estimasi digunakan untuk memperkirakan besaran, bukan menggantikan nilai tepat s
 - **Dekomposisi 7.304:** 7.000 + 300 + 4; nol puluhan tetap menjaga posisi.
 - **Pembulatan 7.940 ke ratusan terdekat:** 7.900, karena digit puluhan 4 kurang dari 5.
 - **Membaca 7.040:** tujuh ribu empat puluh; nol ratusan dan satuan tetap dipertahankan.
+- **Batas atas 10.000:** dibaca *sepuluh ribu* dan dapat diuraikan sebagai 10 ribuan; jangan menyebutnya bilangan empat angka.
 - **Membandingkan 6.307 dan 6.370:** ribuan dan ratusan sama; puluhan 0 < 7, jadi 6.307 < 6.370.
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
@@ -192,7 +194,7 @@ The full per-session prerequisites, video-to-guided-HTML handoff, independent pr
 | Canonical student item ID | Expected answer / evidence | Teacher scoring and misconception notes | Source classification |
 |---|---|---|---|
 | `G04-M01-C1-O1-IP01` | 6.080 dibaca **enam ribu delapan puluh**. | Full credit: correct spoken/written number name and preserves 0 in hundreds and units. Diagnose if student says “enam ribu delapan” (omits tens value) or treats 0 as removable from numeral. | CADAS-authored assessment prompt; assesses official textbook section A (reading/writing) and B (place-value placeholders), printed pp. 4–15. |
-| `G04-M01-C1-O1-TR01` | 8.006 ditulis **delapan ribu enam**; two zeros occupy hundreds and tens. | Full credit: correct name and identifies both empty positions. Do not require saying “nol nol”; assess place-value explanation. | CADAS-authored transfer; same official section A/B anchors, printed pp. 4–15. |
+| `G04-M01-C1-O1-TR01` | 8.006 ditulis **delapan ribu enam**; two zeros occupy hundreds and tens. Also read the chapter upper bound 10.000 as **sepuluh ribu** (10 ribuan). | Full credit: correct name and identifies both empty positions in 8.006; also reads 10.000 correctly as the chapter boundary. Do not require saying “nol nol”; assess place-value explanation. | CADAS-authored transfer; official section A/B anchors, printed pp. 4–15; upper-bound decomposition context also appears in official section D, printed p. 28. |
 | `G04-M01-C1-O2-IP01` | Digit 8 in 2.083 has value **80** (eight tens). | Full credit: identifies tens position and distinguishes digit face value 8 from place value 80. | CADAS-authored assessment prompt; official section B place value, printed pp. 12–15. |
 | `G04-M01-C1-O2-TR01` | 5.040 = **5.000 + 40**; hundreds and ones contribute zero. | Full credit: correct decomposition and explains 0 in hundreds/ones. Accept equivalent expressions with total value 5.040 and a sound explanation; do not require explicit +0 terms. | CADAS-authored transfer; official section B/D place value and decomposition, printed pp. 12–15 and 24–27. |
 | `G04-M01-C1-O3-IP01` | **2.046 < 2.604 < 2.640**. | Full credit: correct ascending order with place-value reasoning; note that 2.046 is smaller at hundreds after equal thousands, and 2.604 < 2.640 at tens after equal thousands/hundreds. | CADAS-authored assessment prompt; official section C comparison/order, printed pp. 16–23. |
