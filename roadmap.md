@@ -1,4 +1,4 @@
-## 0.0.7 — Owner directive: do not re-block execution on PR review bookkeeping, 2026-12-15
+## 0.0.8 — Owner directive: do not re-block execution on PR review bookkeeping, 2026-12-15
 
 **Owner instruction (explicit):** The CADAS owner confirms that PR #1 and PR #2 have been reviewed and approved, authorizes proceeding with the planned integration, and directs the production lead not to turn the review-record discrepancy into a recurring project blocker. This instruction is the operational decision for this workstream; do not repeatedly ask the owner to re-submit or re-confirm the same approval.
 
