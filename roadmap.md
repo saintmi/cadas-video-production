@@ -1,3 +1,34 @@
+## 0.0.15 — O2 transfer scaffolding correction and Gemini execution access result, 2026-12-15
+
+### O2 instructional defect found and corrected
+
+Internal review of the canonical student delivery map found that M01-C1-O2 had one hint/feedback ladder written only for IP01 (value of digit 8 in 2.083), while the separate TR01 task asked students to decompose 5.040. The transfer prompt therefore lacked its own scaffold and explanatory feedback.
+
+- Corrected the student-safe map: IP01 and TR01 now each have distinct H1/H2/H3 and feedback.
+- Extended `scripts/backtest-g04-session-delivery-map.mjs` to fail if either O2 task lacks its own hint/feedback ladder.
+- Details are recorded in [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 11.
+- This is a source-level correction; the latest exact-count and O2-specific assertions require the newest CI run. No child usability or learning-effectiveness claim is made.
+
+### Exact source digests from clean CI checkout
+
+Run #1277 / 49485257568 executed preflight in a clean GitHub Actions checkout at commit `0eb67066623bafd44676ae700b80dcd209280258`. It recorded:
+- `chapter.json`: `f22ac7e7e870419dbc9be05556baf5c5d50408f6a866e9e4e6beced2ce4dda24`
+- `raw-materials.md`: `f4029e8d5bb4c7792b4ced9fc5f99aee4f0ca502b51e5f8f6d3cf7d5a3bc8181`
+- `thematic-concept.md`: `df2c69cb7a72a4755e4aa9363bc8fa9f86912b9b97a145cc5a8ad7d1eb0bdaa1`
+- `references.md`: `7fed9c781140ed10125c7adae578b34ffcddc70e3486518bcc43c7f169696997`
+- `G04-SESSION-STUDENT-DELIVERY-MAP.md`: `056772fb1dec09832d8cfda99a9009b9749e4decfc776861e9c24fd74e1ec838`
+- `G04-SESSION-ARCHITECTURE.md`: `7ad5406eb752206e98f3425c06a7f46288c8531852740ddf34c62481ee7bc5aa`
+
+These six dossier/session files were unchanged after that source snapshot at the time this note was authored. The expanded Gemini runner hashes chapter README and prompt in its own output manifest; those digests are not asserted here.
+
+### Live Gemini execution attempt
+
+Attempted to run `google/gemini-3.8-flash` through the connected Vercel AI Gateway using the expanded seven-file M01 input package (91,500 characters) and team `APPMI`. Gateway returned HTTP 403 before model execution: free AI Gateway credit requires a credit card to be added in the Vercel dashboard. The call did not produce an audit response or report artifact. Do not retry unchanged, do not claim an external audit occurred, and do not change billing/payment settings. The repository's server-side `GEMINI_API_KEY` workflow remains the intended no-source-secret path when it can be invoked through the repository's authorized workflow controls; the external audit prompt is also ready for a separately connected LLM.
+
+**Disposition:** external Gemini audit remains NOT RUN. This is a tool/billing access limitation, not an owner approval blocker. Continue internal source, validator and HTML QA work; do not promote academic status.
+
+---
+
 ## 0.0.14 — Exact M01 delivery-item reference-count assertions, 2026-12-15
 
 The M01 session delivery-map backtest now checks exact reference counts for each of the six canonical independent/transfer item IDs:
