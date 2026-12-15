@@ -3079,3 +3079,13 @@ The direct source comparison found a boundary inconsistency that blocks academic
 - Browser failure resulted from the intentional five-position scanner: the hundreds index shifted from 1 to 2 and the old smoke still expected four racks. Browser smoke now checks the correct hundreds index, all five racks, and actual selection of 10.000 (`afce8d9`).
 - HTML preview test string was aligned to the generated decomposition representation (`92a3494`).
 - These fixes are on the current PR branch, but no workflow result has yet been returned for the exact latest head. Fresh CI is mandatory before calling technical backtest PASS.
+
+
+### 0.0.3.6 — YouTube provenance repair, AI audit branch access, latest CI blockers
+
+- Added G04-M01 to the reusable thematic chapter registry; fixed null provenance fields for all O1/O2/O3 YouTube package reports and added chapter-provenance/theme-reference files. Added a test that generates a G04-M01 package and asserts chapter source provenance and session-specific title behavior.
+- O1 YouTube metadata now explicitly explains the inclusive endpoint: four lower place positions through 9.999, and a fifth puluh-ribuan position for 10.000. O2/O3 retain their session-specific four-place examples. YouTube packages remain prepared/private-review only; no upload has occurred.
+- CI #1483 / `49654612678` failed on an older head due to (a) a missing comma in the new chapter registry entry and (b) a stale four-place browser expectation for 7.003. Both corrected: `c07b24a` and `9c97f23`.
+- AI source audit workflow now permits dispatch from the M01 review branch and checks out `github.ref`, avoiding the previous main-only gate. Dispatch still requires `GEMINI_API_KEY` in repository secrets.
+- Latest PR head at this update: `bccf7bc7279335ffac7de69ac5a07165d54ca506`. No CI run for this exact head is available. Fresh CI must be manually dispatched if GitHub does not auto-start it; do not merge until all jobs pass.
+- Still blocked from final media: no Charon audio has been generated or duration-measured; no subtitle timing evidence or final MP4/post-render QA exists. Secure Voice Studio connection requires `CADAS_AUDIO_BASE_URL` and `CADAS_AUDIO_TOKEN` in the execution environment (token must match the Voice Studio automation token; never paste it into chat). External Gemini audit requires owner-authorized `GEMINI_API_KEY`; human academic/owner approval remains pending.
