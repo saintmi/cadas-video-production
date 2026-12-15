@@ -55,7 +55,7 @@ Render job image, audio, and output paths must be absolute paths contained withi
 ## Queue worker runtime configuration
 
 Required environment:
-- `DATABASE_URL`: dedicated worker login connection string. The login must be a non-owner, `NOBYPASSRLS` role and a member of `cadas_video_worker`; do not reuse the API runtime login.
+- `WORKER_DATABASE_URL`: dedicated worker login connection string. The login must be a non-owner, `NOBYPASSRLS` role and a member of `cadas_video_worker`; do not reuse the API runtime login.
 - `WORKER_CONTEXT_SECRET`: hex-encoded 32-byte-or-longer secret. It must match `cadas_video.security_config.worker_context_secret`; provision/rotate it out of band.
 - `WORKER_ID`: stable unique identifier per worker instance (optional; generated if omitted).
 - `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, `OBJECT_STORAGE_REGION`, `OBJECT_STORAGE_ACCESS_KEY`, `OBJECT_STORAGE_SECRET_KEY`: private S3-compatible storage credentials and bucket.
