@@ -144,7 +144,7 @@ for (const session of sessions) {
       failures.push(`${session.id}: delivery map video/HTML IDs missing from row`);
     }
   }
-  if (session.id === "M01-C1-O1" && /kode empat digit sampai sepuluh ribu/i.test(script)) failures.push(`${session.id}: inaccurate four-digit upper-bound wording remains`);
+  if (session.id === "M01-C1-O1" && /kode empat digit sampai sepuluh ribu/i.test(derivedTts)) failures.push(`${session.id}: inaccurate four-digit upper-bound wording remains in spoken narration`);
   if (!script.includes(session.videoId) || !script.includes(session.htmlId)) {
     failures.push(`${session.id}: narration script header does not bind ${session.videoId} / ${session.htmlId}`);
   }
