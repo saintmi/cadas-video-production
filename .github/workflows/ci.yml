@@ -235,6 +235,9 @@ jobs:
             IF NOT (SELECT relrowsecurity AND relforcerowsecurity FROM pg_class WHERE oid='cadas_video.youtube_oauth_states'::regclass) THEN
               RAISE EXCEPTION 'YouTube OAuth state table must enforce owner-scoped RLS';
             END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='cadas_video' AND tablename='youtube_oauth_states' AND policyname='youtube_oauth_states_owner_delete') THEN
+              RAISE EXCEPTION 'Owner-scoped OAuth state cleanup policy is missing';
+            END IF;
             IF to_regclass('cadas_video.youtube_upload_jobs') IS NULL OR to_regclass('cadas_video.youtube_publications') IS NULL THEN
               RAISE EXCEPTION 'Durable YouTube upload/publication tables are missing';
             END IF;
