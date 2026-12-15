@@ -31,7 +31,7 @@ for (const line of online) {
     const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
     const transferHints = transferStart >= 0 ? hints.slice(transferStart) : "";
     for (const [kind, value] of [["IP01", independentHints], ["TR01", transferHints]]) {
-      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} feedback:`)) failures.push("M01 O2: independent and transfer tasks must each have their own hint/feedback ladder");
+      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} Feedback:`)) failures.push("M01 O2: independent and transfer tasks must each have their own hint/feedback ladder");
       if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O2: ${kind} hint ladder must include H1/H2/H3`);
     }
   }
