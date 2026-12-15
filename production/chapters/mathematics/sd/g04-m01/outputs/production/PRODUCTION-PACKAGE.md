@@ -95,3 +95,12 @@ The owner has explicitly directed that Les CADAS teachers review the **finished 
 - Teacher review is intentionally deferred until after the complete developer package exists.
 
 This package is the live production checklist, not evidence that missing assets have been created. Update each row only when its actual output and QA evidence are available.
+
+
+## CI artifact evidence update — 2026-12-15
+
+CI #1338 / run `49494236176` completed SUCCESS 5/5 on commit `ef36e1c6f08a553498067c5d08d64b76dbc8e7e1`. The retained HTML artifact contains the M01 HTML (38,669 bytes; SHA-256 `5b35fb542f1e31181ed0b3b46a0c61a720b5ab90bf17ccbd475fd555e5c2073c`) with all three canonical video slots and matching guided tasks. However, the artifact ZIP contains no `media/` folder or real MP4/WAV/SRT/VTT. The HTML explicitly displays a missing-media notice and interactive fallback; the retained visual QA screenshot is marked draft preview / not for student release. This proves HTML build and browser-preview QA, not final video integration.
+
+The same run retained M01 animated-scene desktop/mobile visual QA and a YouTube sample metadata/thumbnail package; no live YouTube publication record exists. Machine preflight remains `PASS_WITH_RELEASE_GATES_OPEN`; M01 production is still in progress, teacher academic review is deferred post-completion, external audit not run, and publication count is zero.
+
+Full evidence, artifact IDs, checksums, and remaining actions: [M01-CI-ARTIFACT-INSPECTION-2026-12-15.md](M01-CI-ARTIFACT-INSPECTION-2026-12-15.md).
