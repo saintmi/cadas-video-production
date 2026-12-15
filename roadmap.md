@@ -3408,3 +3408,36 @@ Two previously retained live Gemini audit artifacts were downloaded and their JS
 
 
 **Live merge attempt:** On 2026-12-15, the normal squash-merge request for PR #1 at head `5bbbc693fee2e5ed85f2c85c9a576508acd67c5a` was rejected by GitHub with HTTP 405: `Repository rule violations found — At least 1 approving review is required by reviewers with write access.` No bypass was attempted. This is recorded as a GitHub-enforced integration constraint, not as a request for the owner to repeat the approval. Continue all work that can proceed on the audit branch; retry merge only after the repository's authorized review metadata/ruleset condition is satisfied or an authorized repository administrator changes the rule.
+
+
+## 0.0.26 — G04-M01 production execution update (2026-12-15)
+
+### Work completed in this pass
+- Replaced the superseded historical production-package draft with a live deliverable inventory and exact O1/O2/O3 video-to-HTML mapping.
+- Added the O1/O2/O3 narration script and storyboard at `production/chapters/mathematics/sd/g04-m01/outputs/production/M01-VIDEO-SCRIPT-STORYBOARD.md`.
+- Added the post-completion manual clinic handoff at `production/chapters/mathematics/sd/g04-m01/outputs/production/M01-TEACHER-CLINIC-RESOURCE.md`.
+- Updated `chapter.json` with the owner-directed production order and explicit `DEFERRED_POST_COMPLETION` teacher-review status.
+- Located the actual Canva design [Operasi Arsip Rahasia](https://www.canva.com/d/GCyOcj-h9x-uRGe), design ID `DAHdfNU7f6M`, 8 pages. Extracted slide content covers four place values, 3.286/7.003, 2.150, 4.582 vs 4.528, and 4.052 decomposition.
+- Canva deck remains a partial visual base: it has no dedicated 10.000 upper-bound scene or 4.860 estimation scene. A temporary edit draft was discarded because visual before/after inspection could not be completed; the saved deck was not modified or represented as approved.
+- Production package and chapter README now link the real Canva deck and list the missing visual scenes.
+
+### Voice Studio discovery and production boundary
+- The current `saintmi/cadas-voice-studio` main branch supports Gemini TTS voice `Charon` and defaults to model `gemini-3.8-flash-lite-tts`, voice `Charon`. Its production endpoint is operator-authenticated, reads Gemini API keys server-side, returns WAV bytes and asset metadata, and does not persist generated audio.
+- Latest production deployment inspected: `cadas-voice-studio-e6wxk0fzg-appmi.vercel.app`, commit `04cfb7ed06ff75ab255bb9af706cb695f90f0603`, state READY.
+- No WAV has been generated in this pass. The connected execution surface does not provide an authenticated POST operation to the protected Voice Studio endpoint; do not bypass its access control, retrieve or expose its password, or substitute a different voice/provider without authorization.
+- After a secure authenticated invocation path is available, generate narration per canonical video ID, record source/script and WAV SHA-256, measure duration, inspect audio, then produce timed captions. The mock provider is never acceptable for production audio.
+
+### Current status — do not overstate
+- Developer source/script and teacher-clinic drafts: CREATED.
+- Canva: PARTIAL; content text inspected, visual QA/export hash incomplete, two required scenes missing.
+- Narration WAV/SRT/VTT/MP4: NOT CREATED / NOT VERIFIED.
+- Final student HTML embedding actual MP4 assets: NOT CREATED / NOT VERIFIED.
+- CI evidence from earlier implementation remains historical evidence for the commits cited in Section 0.0.25; it does not validate the newer documentation commits or missing media.
+- Teacher academic review remains `DEFERRED — POST-COMPLETION`; it is not a blocker and must not be raised as a recurring approval question.
+
+### Next developer actions
+1. Complete the Canva deck with the missing 10.000 boundary and estimation scenes, then perform visual page QA and export.
+2. Establish a secure, supported operator-authenticated invocation path to the existing Voice Studio; use its Charon default and actual configured Gemini credentials. Do not use mock audio.
+3. Generate, measure and QA three WAV files, then derive SRT/VTT from measured audio.
+4. Render and post-render QA three MP4s; only then generate the final integrated student HTML and run browser/media/CI regression.
+5. Package all source, assets, checksums, student HTML, teacher resource and private answer/rubric evidence. Hand off to Les CADAS teachers only after this package is complete.
