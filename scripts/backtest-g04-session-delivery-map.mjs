@@ -26,6 +26,11 @@ for (const line of online) {
   if (!transferId?.endsWith("-TR01")) failures.push(`${sessionId}: invalid transfer item ID`);
   if (independentPrompt === transferPrompt) failures.push(`${sessionId}: independent and transfer prompts are identical`);
   if (!/H1:/.test(hints ?? "") || !/H2:/.test(hints ?? "") || !/H3:/.test(hints ?? "") || !/Feedback:/.test(hints ?? "")) failures.push(`${sessionId}: hint ladder incomplete`);
+  if (sessionId === "M01-C1-O1") {
+    if (!transferPrompt.includes("10.000") || !hints.includes("sepuluh ribu")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
+    if (!raw.includes("10.000 dibaca") || !theme.includes("10.000 upper boundary")) failures.push("M01 O1: raw/theme must explicitly teach and classify the 10.000 boundary");
+    if (!references.includes("printed p. 28")) failures.push("M01 O1: references must record the official textbook 10.000 decomposition anchor on printed p. 28");
+  }
   if (sessionId === "M01-C1-O2") {
     const transferStart = (hints ?? "").indexOf("TR01 hints:");
     const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
@@ -49,6 +54,7 @@ for (const line of online) {
   const chapter = `g04-${sessionId.slice(0, 3).toLowerCase()}`;
   const raw = fs.readFileSync(path.join(root, chapter, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(root, chapter, "thematic-concept.md"), "utf8");
+  const references = fs.readFileSync(path.join(root, chapter, "references.md"), "utf8");
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
   if (sessionId.startsWith("M01-")) {
