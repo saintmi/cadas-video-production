@@ -89,8 +89,7 @@ A third-party vidIQ connection is not evidence that CADAS's Google OAuth connect
 
 ### Current CI evidence
 
-- CI run #1422 / 49559126860 passed 5/5 jobs for commit `c56ef6e`, including the Chromium test that binds a synthetic private YouTube publication to the exact G04 session iframe.
-- Later changes add immutable publication provenance, thumbnail URL evidence, deterministic fixture generation and a manually approved private-upload workflow. Their latest-head CI is pending; do not treat #1422 as verification of commits after `c56ef6e`.
+- Latest branch head `7b4bdb88440ae7942f9a5742520189180108a5fb`: CI run #1443 / 49562088617 passed 5/5 jobs. This includes token refresh and resumable-session recovery tests, OAuth/connection lifecycle tests, migrations 0012/0013 with runtime grants and immutable publication records, deterministic MP4 fixture generation, private-video HTML build guard and Chromium iframe binding.
 - No live Google OAuth, real YouTube upload, production database migration, Vercel environment change or deployment has been performed.
 
 ### Manual private MP4 test workflow
