@@ -116,6 +116,7 @@ try {
       channelId: "UC2og7gtOGHFXm7rpSGpljLQ",
       title: "CADAS YouTube browser integration fixture",
       privacyStatus: "private",
+      thumbnailUrls: ["https://i.ytimg.com/vi/" + testVideoId + "/hqdefault.jpg"],
       watchUrl: "https://www.youtube.com/watch?v=" + testVideoId,
       embedUrl: "https://www.youtube-nocookie.com/embed/" + testVideoId,
       sourceVideoSha256: "a".repeat(64),
