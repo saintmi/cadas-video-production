@@ -3145,3 +3145,18 @@ Until the owner completes the final row, this document is a refinement candidate
 - Current branch contains later commits for token provider, publisher rewiring and chunked uploader. Their latest-head CI is running; no PASS claim for this new layer yet.
 - Still not complete: upload session URI and acknowledged byte offset are not yet persisted in a durable DB job; crash/restart recovery and hash/channel/chapter/session idempotency are not yet enforced; verified publication record persistence and exact HTML binding remain open. The uploader can reconcile transient failures within one running process, but does not yet guarantee recovery after process termination.
 - Live private upload remains blocked pending durable job/publication persistence, complete latest-head CI/security review, owner Google OAuth configuration, reviewed migration application and explicit one-time approval for the dummy MP4 upload. Do not configure secrets or deploy until those code gates are ready.
+
+
+### Durable YouTube upload and publication persistence — 2026-12-15
+
+- Added migration `0013_youtube_upload_jobs.sql`:
+  - owner/RLS-scoped upload job rows keyed by channel + source MP4 SHA-256 + exact chapter/session;
+  - unique idempotency key and immutable identity fields;
+  - encrypted resumable session URI envelope, acknowledged byte offset, status, video ID and timestamps;
+  - owner-scoped verified publication table with immutable trigger and evidence fields.
+- Extended CI migration smoke to apply and replay migrations 0012 and 0013, assert RLS/FORCE RLS, both durable tables and publication immutability trigger. Migration 0013 passed disposable PostgreSQL smoke in CI run #1407.
+- Reworked `scripts/youtube-publish.mjs` to use the RLS-scoped token provider and owner-bound DB context; create/reuse an idempotent upload job; encrypt/persist the Google resumable session URL; persist acknowledged bytes; reconcile session state on rerun; retain video ID before processing; wait for completed processing; verify channel/duration/privacy; upload thumbnail; atomically mark the job verified and insert immutable publication evidence. The publisher writes a JSON publication record only after the DB record is persisted.
+- The publisher no longer uses raw `YOUTUBE_REFRESH_TOKEN`. The legacy credential bypass is removed from its required environment contract. First live test must use `YOUTUBE_PRIVACY_STATUS=private`, a non-student MP4 and a dedicated test chapter/session binding.
+- CI run #1407 / 49557049948 completed SUCCESS, 5/5 jobs for commit `2799af3`, covering TypeScript, lint, unit tests (including secure token-provider and chunk-uploader tests), API container, database migrations 0012/0013, renderer container and player browser. This does not yet include the later publication-title persistence adjustment (commit `68bb75c`) or a live YouTube upload.
+- Follow-up: publication records now persist the exact returned YouTube title as an immutable field; latest-head CI for that adjustment is pending.
+- Remaining gates before owner setup/live test: latest-head CI for title adjustment; review publication DB privileges and RLS behavior with the actual runtime role; verify publisher idempotency/recovery on a disposable DB with injected failures; add exact HTML manifest binding and Chromium playback test against the persisted publication record. No owner secrets, production DB migration, Vercel env update, deployment or YouTube upload has been performed.
