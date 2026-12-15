@@ -3049,3 +3049,29 @@ Until the owner completes the final row, this document is a refinement candidate
 **Owner actions required before live OAuth:** configure Google Cloud project `cadas-matematika`, enable YouTube Data API v3 and YouTube Analytics API, configure operator OAuth consent, create Web OAuth client, and register the exact callback URI once API host is confirmed. Then add server-side Vercel secrets (client ID/secret, redirect URI, OAuth state secret, AES encryption key, expected channel ID). Never send secrets through chat. Owner must authorize the actual channel account in the new OAuth flow. First test upload is private and uses a non-student fixture; public/scheduled publishing requires separate explicit approval.
 
 **Current stop condition:** implementation and tests must be completed before requesting credentials or performing production deployment. The existing vidIQ connection is not a substitute for Google API OAuth.
+
+
+
+### YouTube integration implementation update — 2026-12-15
+
+**Branch/PR:** `integration/youtube-end-to-end` / PR #3 (draft).
+
+**Implemented in branch (not yet deployed):**
+- AES-256-GCM refresh-token envelope with external 32-byte key.
+- Migration `0012_youtube_oauth_storage.sql` for nonce and connection persistence with owner-scoped RLS.
+- Signed OAuth state bound to the initiating CADAS user and identity issuer/subject.
+- API endpoints for OAuth start, Google callback, connection status, and local disconnect.
+- Callback validates the signed state, actor identity, persisted nonce/expiry and expected YouTube channel ID before storing the encrypted refresh token.
+- Server startup reads optional `GOOGLE_YOUTUBE_*` configuration and leaves YouTube routes disabled if configuration is absent.
+- PR description and integration guide updated to distinguish implemented code from remaining gates.
+
+**Not yet complete / operational:**
+- Latest-head CI for commits after the API implementation is still running; do not mark the feature PASS.
+- No OAuth environment variables have been configured in Vercel.
+- Migration 0012 has not been applied to any production database.
+- Disconnect currently erases the local encrypted token; Google remote token revocation is still pending.
+- Publisher does not yet read encrypted tokens from the connection table; no real private upload has been performed.
+- No chunked resumable recovery or duplicate-upload guard is in place.
+- OAuth route-level integration tests and a full security review remain mandatory.
+
+**Safety boundary:** no secrets are stored in Git or chat; no production DB, Vercel environment, deployment, or public/scheduled YouTube release was changed. Keep PR #3 draft until latest-head CI, route tests, publisher integration, and private-upload verification pass.
