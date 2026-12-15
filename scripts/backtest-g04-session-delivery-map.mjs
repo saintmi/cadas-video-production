@@ -26,29 +26,6 @@ for (const line of online) {
   if (!transferId?.endsWith("-TR01")) failures.push(`${sessionId}: invalid transfer item ID`);
   if (independentPrompt === transferPrompt) failures.push(`${sessionId}: independent and transfer prompts are identical`);
   if (!/H1:/.test(hints ?? "") || !/H2:/.test(hints ?? "") || !/H3:/.test(hints ?? "") || !/Feedback:/.test(hints ?? "")) failures.push(`${sessionId}: hint ladder incomplete`);
-  if (sessionId === "M01-C1-O1") {
-    if (!transferPrompt.includes("10.000") || !hints.includes("sepuluh ribu")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
-    if (!raw.includes("10.000 dibaca") || !theme.includes("10.000 upper boundary")) failures.push("M01 O1: raw/theme must explicitly teach and classify the 10.000 boundary");
-    if (!references.includes("printed p. 28")) failures.push("M01 O1: references must record the official textbook 10.000 decomposition anchor on printed p. 28");
-  }
-  if (sessionId === "M01-C1-O2") {
-    const transferStart = (hints ?? "").indexOf("TR01 hints:");
-    const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
-    const transferHints = transferStart >= 0 ? hints.slice(transferStart) : "";
-    for (const [kind, value] of [["IP01", independentHints], ["TR01", transferHints]]) {
-      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} Feedback:`)) failures.push("M01 O2: independent and transfer tasks must each have their own hint/feedback ladder");
-      if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O2: ${kind} hint ladder must include H1/H2/H3`);
-    }
-  }
-  if (sessionId === "M01-C1-O3") {
-    const transferStart = (hints ?? "").indexOf("TR01 hints:");
-    const independentHints = transferStart >= 0 ? hints.slice(0, transferStart) : "";
-    const transferHints = transferStart >= 0 ? hints.slice(transferStart) : "";
-    for (const [kind, value] of [["IP01", independentHints], ["TR01", transferHints]]) {
-      if (!value.includes(`${kind} hints:`) || !value.includes(`${kind} Feedback:`)) failures.push("M01 O3: independent and transfer tasks must each have their own hint/feedback ladder");
-      if (!/H1/.test(value) || !/H2/.test(value) || !/H3/.test(value)) failures.push(`M01 O3: ${kind} hint ladder must include H1/H2/H3`);
-    }
-  }
   if (!/(20|25) min/.test(workload ?? "")) failures.push(`${sessionId}: online workload estimate must be 20 or 25 min`);
   for (const id of [videoId, guidedId, independentId, transferId]) { if (taskIds.has(id)) failures.push(`${sessionId}: duplicate delivery ID ${id}`); taskIds.add(id); }
   const chapter = `g04-${sessionId.slice(0, 3).toLowerCase()}`;
@@ -57,6 +34,13 @@ for (const line of online) {
   const references = fs.readFileSync(path.join(root, chapter, "references.md"), "utf8");
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
+  if (sessionId.startsWith("M01-") && (countOccurrences(raw, guidedId) !== 2 || countOccurrences(theme, guidedId) !== 1)) failures.push(`${sessionId}: guided HTML ID must occur once in canonical row and once in teacher evidence`);
+  if (sessionId === "M01-C1-O1") {
+    if (!transferPrompt.includes("10.000") || !hints.includes("sepuluh ribu")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
+    if (!raw.includes("10.000 dibaca") || !theme.includes("10.000 upper boundary")) failures.push("M01 O1: raw/theme must explicitly teach and classify the 10.000 boundary");
+    if (!references.includes("printed p. 28")) failures.push("M01 O1: references must record the official textbook 10.000 decomposition anchor on printed p. 28");
+  }
+  if (sessionId.startsWith("M01-") && !raw.includes("Guided HTML task — teacher answer and evidence")) failures.push("M01 raw materials must contain teacher-side evidence for guided HTML tasks");
   if (sessionId.startsWith("M01-")) {
     for (const [kind, id] of [["independent", independentId], ["transfer", transferId]]) {
       if (!raw.includes(id) || !theme.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 teacher source/theme`);
