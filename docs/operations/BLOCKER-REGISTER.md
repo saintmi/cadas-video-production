@@ -167,3 +167,11 @@ Still open:
 | VR-08 | P2 | Repository documentation | **CLOSED.** `docs/operations/VERCEL-RUNTIME-CONFIGURATION.md` is committed on main at `a3d4848` and was re-fetched successfully. |
 
 **Important evidence correction:** CI #1238 PASS does not prove API container HTTP smoke or `validate-vercel-config` execution. Its `api-container-smoke` job completed only the Docker image build step. The deployed Vercel endpoints were independently checked separately. No production DB migration, bucket provisioning, credential creation, worker activation, queue enablement, SSO/protection change, academic approval or publication was performed.
+
+## GitHub main-branch protection — 2026-12-15
+
+| ID | Priority | Area | Status and required action |
+|---|---|---|---|
+| GH-01 | P0 | `main` branch protection | **OPEN — GitHub administration permission unavailable to the connected integration.** Repository metadata confirms the owner account has admin permission, but the connected GitHub integration receives HTTP 403 on the branch-protection read endpoint and exposes no write action for branch protection/rulesets. The rulesets endpoint is readable and currently returns `[]`. Do not claim protection is enabled. | Enable GitHub App/connection repository Administration: read/write permission (or configure manually in GitHub Settings → Rules → Rulesets). Require PR before merge, require all five CI checks (`verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`), require branch up-to-date, block force pushes and deletion. Then verify active ruleset against `main`. |
+
+**Policy note:** Once PR-only protection is enabled, routine changes must use a short-lived working branch and PR; keep `main` as the sole long-lived branch. Existing direct-to-main content updates will no longer be an acceptable workflow.
