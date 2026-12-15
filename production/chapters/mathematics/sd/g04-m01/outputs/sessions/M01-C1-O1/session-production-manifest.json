@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_REVALIDATION_AFTER_10K_SCOPE_ALIGNMENT"
+      "result": "PENDING_FRESH_CI_AFTER_10K_ALIGNMENT"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
