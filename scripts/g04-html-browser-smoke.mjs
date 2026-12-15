@@ -126,7 +126,7 @@ try {
       thumbnailStatus: "uploaded",
       verifiedAt: "2026-12-15T00:00:00.000Z"
     }, null, 2) + "\n");
-    const buildYoutubeHtml = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: process.cwd(), encoding: "utf8" });
+    const buildYoutubeHtml = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: process.cwd(), encoding: "utf8", env: { ...process.env, CADAS_ALLOW_PRIVATE_YOUTUBE_PUBLICATION: "true" } });
     assert.equal(buildYoutubeHtml.status, 0, buildYoutubeHtml.stderr || buildYoutubeHtml.stdout);
     await openChapter("g04-m01", "Siswa YouTube Uji", "4A");
     const youtubeSession = page.locator('.session[data-session="M01-C1-O1"]');
