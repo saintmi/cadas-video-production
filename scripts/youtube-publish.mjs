@@ -118,8 +118,18 @@ function publicationRecord(row) {
 }
 
 await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel: authorizedChannel }) => {
+  let accessToken = authorizedSession.accessToken;
+  const authorizedFetch = async (url, init = {}) => {
+    const buildInit = (token) => ({ ...init, headers: { ...(init.headers ?? {}), authorization: "Bearer " + token } });
+    let response = await fetch(url, buildInit(accessToken));
+    if (response.status === 401) {
+      accessToken = await authorizedSession.refreshAccessToken();
+      response = await fetch(url, buildInit(accessToken));
+    }
+    return response;
+  };
   const api = async (url, init = {}) => {
-    const response = await fetch(url, { ...init, headers: { authorization: "Bearer " + accessToken, ...(init.headers ?? {}) } });
+    const response = await authorizedFetch(url, init);
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error("YouTube API failed (" + response.status + "): " + (body.error?.message ?? "unknown error"));
     return body;
@@ -172,7 +182,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
       uploadUrl = decryptYouTubeSecret(job.upload_session_envelope, encryptionKey);
     } else {
       if (Number(job.acknowledged_bytes ?? 0) > 0) throw new Error("Upload progress exists but the encrypted resumable session is missing; manual reconciliation is required.");
-      const sessionResponse = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
+      const sessionResponse = await authorizedFetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
         method: "POST",
         headers: {
           authorization: "Bearer " + accessToken,
@@ -241,7 +251,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
 
   const thumbnailPath = path.join(path.dirname(metadataPath), "youtube-thumbnail.png");
   const thumbnail = await readFile(thumbnailPath);
-  const thumbResponse = await fetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + encodeURIComponent(videoId), {
+  const thumbResponse = await authorizedFetch("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + encodeURIComponent(videoId), {
     method: "POST",
     headers: { authorization: "Bearer " + accessToken, "content-type": "image/png", "content-length": String(thumbnail.length) },
     body: thumbnail
