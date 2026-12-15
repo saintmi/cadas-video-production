@@ -241,3 +241,16 @@ CI run #1286 / 49485892711 failed the existing delivery-map backtest because the
 After adding the required colon delimiters, CI run #1290 / 49486034612 still failed the generic hint/feedback validator because the new labels were lowercase `IP01 feedback:` / `TR01 feedback:`, while the shared validator requires the exact case-sensitive label `Feedback:`. The O2-specific assertion also used the lowercase form.
 
 **Correction:** normalized both map labels to `IP01 Feedback:` and `TR01 Feedback:`; updated the O2-specific assertion to require those exact labels. The mathematical wording and hint sequence are unchanged. This is a formatting-contract correction discovered by CI, not a content PASS. Await latest full CI.
+
+
+## 14. O3 independent/transfer hint separation corrected — 2026-12-15
+
+A follow-on review found the same structural weakness in O3: the original shared hint cell mixed ordering guidance (IP01) with nearest-hundred estimation guidance (TR01), and its final feedback explained only the rounding result. The two tasks test different reasoning processes, so a shared sequence was insufficient.
+
+**Correction:** O3 now has separate IP01 and TR01 H1/H2/H3 sequences and separate feedback:
+- IP01 scaffolds ordering 2.604, 2.640 and 2.046 by comparing thousands, then hundreds/tens, then placing the values.
+- TR01 scaffolds 3.480 rounding by identifying neighboring hundreds, computing both distances, then comparing the distances. Feedback explains 20 vs 80 and the 3.500 result.
+
+**Validator extension:** the delivery-map backtest now requires independent and transfer-specific hint/feedback ladders for both M01 O2 and O3. O1 retains one shared ladder because both prompts are the same reading/zero-placeholder skill.
+
+This is a source-level pedagogical consistency correction. It does not prove actual Grade-4 comprehension or workload; latest full CI is still required.
