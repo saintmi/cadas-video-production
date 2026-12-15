@@ -183,3 +183,21 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
+
+
+## 4A. Canonical student-delivery items — teacher evidence and answer key
+
+**Authority:** this section is the teacher-side answer/rubric companion for the six student item IDs in `production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md`. The delivery map remains student-safe and contains no answer keys. Keep these records synchronized by exact ID; do not export this section into student HTML, video, captions, public lesson assets or student-visible network payloads.
+
+| Canonical student item ID | Expected answer / evidence | Teacher scoring and misconception notes | Source classification |
+|---|---|---|---|
+| `G04-M01-C1-O1-IP01` | 6.080 dibaca **enam ribu delapan puluh**. | Full credit: correct spoken/written number name and preserves 0 in hundreds and units. Diagnose if student says “enam ribu delapan” (omits tens value) or treats 0 as removable from numeral. | CADAS-authored assessment prompt; assesses official textbook section A (reading/writing) and B (place-value placeholders), printed pp. 4–15. |
+| `G04-M01-C1-O1-TR01` | 8.006 ditulis **delapan ribu enam**; two zeros occupy hundreds and tens. | Full credit: correct name and identifies both empty positions. Do not require saying “nol nol”; assess place-value explanation. | CADAS-authored transfer; same official section A/B anchors, printed pp. 4–15. |
+| `G04-M01-C1-O2-IP01` | Digit 8 in 2.083 has value **80** (eight tens). | Full credit: identifies tens position and distinguishes digit face value 8 from place value 80. | CADAS-authored assessment prompt; official section B place value, printed pp. 12–15. |
+| `G04-M01-C1-O2-TR01` | 5.040 = **5.000 + 40**; hundreds and ones contribute zero. | Full credit: correct decomposition and explains 0 in hundreds/ones. Accept equivalent expressions with total value 5.040 and a sound explanation; do not require explicit +0 terms. | CADAS-authored transfer; official section B/D place value and decomposition, printed pp. 12–15 and 24–27. |
+| `G04-M01-C1-O3-IP01` | **2.046 < 2.604 < 2.640**. | Full credit: correct ascending order with place-value reasoning; note that 2.046 is smaller at hundreds after equal thousands, and 2.604 < 2.640 at tens after equal thousands/hundreds. | CADAS-authored assessment prompt; official section C comparison/order, printed pp. 16–23. |
+| `G04-M01-C1-O3-TR01` | 3.480 rounded to nearest hundred is **3.500**: distance 20 to 3.500 and 80 to 3.400. | Full credit: selects 3.500 and justifies using distances or the nearest-hundred interval. This is not an exact midpoint. Still label as CADAS-authored contextual application of estimation/number sense, not a formal textbook rounding rule; reviewer must approve its use in the M01 scope before scored mastery. | CADAS-authored transfer; curriculum/pedagogical anchor is 2025 Fase B guide printed p. 58 (estimation/number sense); not a quoted textbook item. |
+
+**Feedback/hint traceability:** the three-stage hints and explanatory feedback for each of these IDs are maintained in the canonical student-safe delivery map. The teacher-side scoring notes above are the matching expected-evidence contract. If a prompt, hint, feedback or answer changes, update this table and the delivery map together and rerun item-reference and student-key-boundary tests.
+
+**Acceptance check:** all six IDs must resolve exactly once in the student delivery map and exactly once in this teacher evidence table; no teacher answer/rubric field may appear in the student-safe map or generated student output.
