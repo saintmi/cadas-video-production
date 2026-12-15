@@ -62,7 +62,7 @@
 > Sekarang buka sesi latihan di halaman belajar CADAS. Di sana kamu akan menulis cara membaca kode baru yang menyimpan nol, menjelaskan posisi nolnya, lalu menerima petunjuk bertahap kalau tersesat. Ketemu lagi di misi kedua: nilai di balik digit.
 
 ## Catatan QA naskah
-- Batas 10.000 diajarkan eksplisit sebagai satu puluh ribuan dan empat nol; istilah “kode empat digit sampai sepuluh ribu” dilarang karena tidak akurat.
+- Batas 10.000 diajarkan eksplisit sebagai satu puluh ribuan dan empat nol; istilah “kode empat digit sampai sepuluh ribu” dilarang karena tidak akurat. Contoh batas dicatat sebagai 10.000 pada naskah produksi, tetapi TTS melafalkannya “sepuluh ribu”.
 - Angka kanonis yang dipakai: 3.286, 7.003, 703, 7.300, 1.025, 8.070, 6.570, 9.005 (semua dari raw materials Bagian 2A dan contoh kerja tambahan).
 - Angka tugas siswa yang dilarang muncul: 6.080 (latihan mandiri), 8.006 (transfer), beserta cara baca kuncinya.
 - Jeda prediksi memakai 9.005 — berbeda dari contoh kerja dan tugas HTML sesuai kontrak delivery map.
