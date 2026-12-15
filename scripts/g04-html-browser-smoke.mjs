@@ -39,12 +39,16 @@ try {
   assert.equal(await numeria.locator("#numeria-number").innerText(), "3.286");
   await numeria.locator('[data-number="7003"]').click();
   assert.equal(await numeria.locator("#numeria-number").innerText(), "7.003", "selecting an example must update the place-value display");
-  assert.equal(await numeria.locator('[data-value="1"]').innerText(), "0", "zero must remain visible in the hundreds place");
+  assert.equal(await numeria.locator('[data-value="2"]').innerText(), "0", "zero must remain visible in the hundreds place");
   assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 7.000 + 0 + 0 + 3");
   await numeria.locator('[data-compare-choice="5308"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Belum tepat/);
   await numeria.locator('[data-compare-choice="5380"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Tepat!/);
+  await numeria.locator('[data-number="10000"]').click();
+  assert.equal(await numeria.locator("#numeria-number").innerText(), "10.000", "the inclusive upper bound must be selectable");
+  assert.equal(await numeria.locator('[data-value="0"]').innerText(), "10.000", "10.000 must occupy the ten-thousands place");
+  assert.equal(await numeria.locator('[data-digit="4"]').innerText(), "0", "10.000 must retain its ones-place zero");
   await numeria.locator('[data-number="3286"]').click();
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
@@ -60,7 +64,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileMetrics = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
   assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.width + 1, "M01 HTML must not overflow horizontally on a mobile viewport");
-  assert.equal(await numeria.locator(".numeria-rack").count(), 4, "all four place-value racks must remain visible on mobile");
+  assert.equal(await numeria.locator(".numeria-rack").count(), 5, "all five place-value positions must remain visible on mobile");
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene-mobile.png"), fullPage: true });
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
