@@ -1,3 +1,20 @@
+## 0.0.11 — M01 item-to-teacher-evidence traceability correction and validator extension, 2026-12-15
+
+The mismatch recorded in Section 0.0.9 has been corrected on the audit branch:
+
+1. `raw-materials.md` now contains Section 4A with teacher-side expected answers, scoring/evidence notes, misconception notes and source/CADAS-authored classification for all six canonical student map IDs: O1-IP01/TR01, O2-IP01/TR01, O3-IP01/TR01.
+2. `thematic-concept.md` canonical O1/O2/O3 rows now point to those exact delivery-map IDs and the teacher-side companion section.
+3. The student-safe delivery map remains answer-free; teacher keys remain in raw materials and must never be serialized into student HTML/video/public payloads.
+4. `scripts/backtest-g04-session-delivery-map.mjs` now checks that M01 independent and transfer IDs appear in both raw materials and thematic concept and that the teacher evidence table exists. Previously the validator checked video/guided IDs but did not assert independent/transfer item-to-teacher-source traceability.
+
+**Verification boundary:** this is a source correction plus validator extension. The new assertion has not yet received a completed CI result at the time of this roadmap update. It checks presence/linkage, not exact uniqueness, answer correctness, semantic alignment or leakage resistance. No PASS is claimed until CI completes.
+
+**Current M01 status:** delivery-item traceability corrected at documentation level for six current prompts; limited arithmetic spot-check PASS; exhaustive item/feedback audit remains OPEN; exact-hash independent Gemini audit NOT RUN; workload NOT MEASURED; qualified academic review and renewed owner approval OPEN; final blueprint/media/release HOLD. The O3 rounding task remains CADAS-authored and requires reviewer disposition before it can count as scored mastery.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Sections 7–8.
+
+---
+
 ## 0.0.10 — External audit prompt scope contradiction corrected, 2026-12-15
 
 Review of `qa/EXTERNAL-AUDIT-PROMPT.md` found a direct contradiction: its scope section restricted the audit to `saintmi/cadas-video-production` and prohibited dependency-repository inspection, while the mandatory evidence protocol separately instructed the auditor to inspect dependency repositories. This could cause scope drift and invalidate the intended single-repository verdict.
