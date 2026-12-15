@@ -12,9 +12,9 @@ const failures = [];
 const normalize = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 const sessions = [
   { id: "M01-C1-O1", targetMinutes: 6, videoId: "V-G04-M01-C1-O1", htmlId: "H-G04-M01-C1-O1",
-    requiredNumerals: ["3.286", "7.003", "703", "7.300", "1.025", "8.070", "6.570", "9.005"],
+    requiredNumerals: ["10.000", "3.286", "7.003", "703", "7.300", "1.025", "8.070", "6.570", "9.005"],
     forbiddenNumerals: ["6.080", "8.006", "2.083", "5.040", "8.206", "4.052"],
-    requiredPhrases: ["tiga ribu dua ratus delapan puluh enam", "tujuh ribu tiga", "seribu dua puluh lima", "delapan ribu tujuh puluh", "enam ribu lima ratus tujuh puluh", "sembilan ribu lima", "tujuh ratus tiga", "tujuh ribu tiga ratus"],
+    requiredPhrases: ["sepuluh ribu", "puluh ribuan", "tiga ribu dua ratus delapan puluh enam", "tujuh ribu tiga", "seribu dua puluh lima", "delapan ribu tujuh puluh", "enam ribu lima ratus tujuh puluh", "sembilan ribu lima", "tujuh ratus tiga", "tujuh ribu tiga ratus"],
     requiredStoryboardSlides: 10 },
   { id: "M01-C1-O2", targetMinutes: 5, videoId: "V-G04-M01-C1-O2", htmlId: "H-G04-M01-C1-O2",
     requiredNumerals: ["2.150", "6.849", "7.304", "4.062", "7.003"],
@@ -52,7 +52,7 @@ const validNumberReadings = [
   "empat ribu sembilan ratus lima", "tiga ribu lima ratus sembilan puluh",
   "empat ribu lima ratus sembilan", "empat ribu delapan ratus enam puluh",
   "lima ribu tiga ratus delapan", "lima ribu tiga ratus delapan puluh",
-  "tiga, dua, delapan, enam", "tujuh, nol, nol, tiga",
+  "sepuluh ribu", "satu puluh ribuan dan empat nol", "tiga, dua, delapan, enam", "tujuh, nol, nol, tiga",
   "sembilan, nol, nol, lima", "dua, satu, lima, nol"
 ];
 const findInvalidWholeNumberReading = (value) =>
@@ -144,6 +144,7 @@ for (const session of sessions) {
       failures.push(`${session.id}: delivery map video/HTML IDs missing from row`);
     }
   }
+  if (session.id === "M01-C1-O1" && /kode empat digit sampai sepuluh ribu/i.test(script)) failures.push(`${session.id}: inaccurate four-digit upper-bound wording remains`);
   if (!script.includes(session.videoId) || !script.includes(session.htmlId)) {
     failures.push(`${session.id}: narration script header does not bind ${session.videoId} / ${session.htmlId}`);
   }
