@@ -2,7 +2,7 @@
 
 **Matematika · Reguler · Kelas 4 SD**
 
-Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 telah memiliki automated/browser QA; status akademik tetap DRAFT sampai audit independen dan bukti persetujuan yang diwajibkan tersedia.
+Dossier ini dibuat dari mapping sumber yang dipin. Keputusan owner 2026-12-15: pekerjaan developer engine dan produksi G04-M01 diselesaikan terlebih dahulu secara end-to-end. Review akademik oleh guru Les CADAS dilakukan setelah paket materi lengkap tersedia; review guru bukan blocker untuk pekerjaan developer dan tidak boleh diminta berulang kali selama pengembangan. Status teknis dan status review guru harus tetap dibedakan.
 
 ## Tiga dokumen kerja
 - [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
@@ -11,11 +11,11 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 
 ## Status produksi
 - Mapping: SOURCE_PINNED; keterlacakan ke sumber resmi tetap harus diverifikasi auditor.
-- Materi dan metode: DRAFT AKADEMIK; belum academic lock.
+- Materi dan metode: sumber dan struktur materi sedang dalam penyelesaian developer; review akademik guru Les CADAS: DEFERRED — POST-COMPLETION.
 - Tema: PROPOSED; implementasi visual pilot “Operasi Arsip Rahasia: Buka Kode Kota Numeria” tersedia.
 - HTML: draft preview terintegrasi; generator `scripts/build-g04-student-html.mjs` menyuntikkan scene Numeria untuk M01, materi inti, tiga sesi online, latihan, hint, penyimpanan progres lokal, dan fallback aktivitas bila MP4 belum tersedia. Fallback tidak menandai video sebagai selesai.
-- CI terakhir yang sepenuhnya terverifikasi untuk baseline implementasi audit independen: [#1166](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592) PASS 5/5 pada commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. CI #1175 sedang memverifikasi corrective batch; periksa hasil akhirnya sebelum menyatakan current main terverifikasi. CI PASS bukan bukti academic approval.
-- Video MP4/audio final: NOT AVAILABLE; slot video belum berisi media final yang lolos QA.
+- Implementasi source/delivery-map/HTML saat ini: [CI #1327](https://github.com/saintmi/cadas-video-production/actions/runs/49487615841) PASS 5/5 pada commit `7790dc20ce8c78098b7bd89354a5501626e6c803`. Roadmap-head verification: [CI #1328](https://github.com/saintmi/cadas-video-production/actions/runs/49487868452) SUCCESS pada commit `35171bb67e7c8f742d837507852fe3aa0401b748`. CI PASS membuktikan pemeriksaan teknis yang dijalankan saja; bukan review guru atau bukti hasil belajar.
+- Video MP4/audio final: NOT AVAILABLE pada bukti repository yang diperiksa; produksi media final dan post-render QA masih harus diselesaikan.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
 - Release: HOLD.
 
@@ -23,7 +23,7 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 - [External Audit Prompt](qa/EXTERNAL-AUDIT-PROMPT.md) adalah instruksi audit independen, evidence-first, untuk **repository `saintmi/cadas-video-production` saja**. Audit mencakup item matematika, kurikulum, pedagogi, cross-map, keamanan HTML, aksesibilitas, media, YouTube, dan uji mutasi validator.
 - Auditor harus mengaudit commit terbaru, menjalankan perintah repo sendiri, dan menulis hasil ke [qa/EXTERNAL-AUDIT-REPORT.md](qa/EXTERNAL-AUDIT-REPORT.md).
 - Prompt meminta auditor tidak meminta owner melakukan audit manual dan tidak mengklaim PASS untuk pengujian yang tidak dijalankan.
-- Status “siap diaudit” berarti ruang lingkup dan instruksi audit sudah disiapkan; **bukan** berarti materi sudah lulus atau siap rilis.
+- Status “instruksi tersedia” berarti ruang lingkup dan instruksi audit sudah disiapkan; bukan bukti audit telah berjalan atau materi sudah lulus. Review guru Les CADAS dijadwalkan setelah seluruh paket developer selesai.
 
 ## Standar QA jangka panjang
 Target CADAS adalah satu pipeline QA reusable untuk setiap bab: schema/source validation → item-level independent answer verification → cross-artifact referential checks → student/teacher leakage tests → generated HTML/browser/accessibility tests → real media QA → release manifest. Setiap validator harus memiliki positive dan negative fixtures serta mutation tests untuk membuktikan bahwa kegagalan nyata terdeteksi. Gate harus fail-closed: status akademik, external audit, media QA, dan publication tidak boleh naik hanya karena metadata atau CI umum berwarna hijau. Hasil tiap bab harus menyimpan commit SHA, versi tool, perintah, log, artefak, coverage, temuan, dan bukti penerimaan.
