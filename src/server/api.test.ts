@@ -140,7 +140,9 @@ describe("YouTube OAuth HTTP callback", () => {
   it("completes callback only for the expected channel and stores an encrypted refresh token", async () => {
     const state = createBoundOAuthState(oauth.stateSecret, { userId: actor.id, issuer: actor.issuer, subject: actor.subject });
     const nonce = JSON.parse(Buffer.from(state.split(".")[0], "base64url").toString("utf8")).nonce;
+    let insertedEnvelope: unknown;
     const clientQuery = vi.fn(async (sql: string, params?: unknown[]) => {
+      if (sql.startsWith("INSERT INTO cadas_video.youtube_connections")) insertedEnvelope = params?.[3];
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: actor.id }], rowCount: 1 };
       if (sql.startsWith("SELECT actor_user_id,identity_issuer,identity_subject,consumed_at,expires_at")) return { rows: [{ actor_user_id: actor.id, identity_issuer: actor.issuer, identity_subject: actor.subject, consumed_at: null, expires_at: new Date(Date.now() + 60_000) }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
@@ -155,10 +157,9 @@ describe("YouTube OAuth HTTP callback", () => {
     const body = await response.json();
     expect(body).toMatchObject({ status: "connected", channel: { id: oauth.expectedChannelId, title: "MathMastery RPG" } });
     expect(JSON.stringify(body)).not.toContain("refresh-secret");
-    const insert = clientQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT INTO cadas_video.youtube_connections"));
-    expect(insert).toBeDefined();
-    expect(String(insert?.[1]?.[3])).not.toContain("refresh-secret");
-    expect(String(insert?.[1]?.[3]).startsWith("v1.")).toBe(true);
+    expect(insertedEnvelope).toBeDefined();
+    expect(String(insertedEnvelope)).not.toContain("refresh-secret");
+    expect(String(insertedEnvelope).startsWith("v1.")).toBe(true);
     expect(clientQuery.mock.calls.some(([sql]) => sql.startsWith("UPDATE cadas_video.youtube_oauth_states SET consumed_at"))).toBe(true);
     expect(nonce).toBeTruthy();
   });
