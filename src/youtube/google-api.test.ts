@@ -13,7 +13,7 @@ describe("Google YouTube OAuth adapter", () => {
     expect(verifyOAuthState(state, "a".repeat(32), now + 700_000)).toBe(false);
     expect(() => createOAuthState("short", now)).toThrow(/at least 32 bytes/);
   });
-  it("requests offline access with the minimum upload, channel-read and analytics scopes", () => {
+  it("requests offline access with only upload and channel-read scopes", () => {
     const state = createOAuthState("a".repeat(32));
     const url = new URL(buildGoogleAuthorizationUrl(config, state));
     expect(url.searchParams.get("access_type")).toBe("offline");
