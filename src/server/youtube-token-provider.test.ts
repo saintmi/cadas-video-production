@@ -13,11 +13,14 @@ describe("RLS-scoped YouTube token provider", () => {
     const client = { query } as never;
     const fetcher = vi.fn<typeof fetch>()
       .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "access-secret", expires_in: 3600, token_type: "Bearer" }), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [{ id: config.expectedChannelId, snippet: { title: "MathMastery RPG" } }] }), { status: 200 }));
+      .mockResolvedValueOnce(new Response(JSON.stringify({ items: [{ id: config.expectedChannelId, snippet: { title: "MathMastery RPG" } }] }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ access_token: "access-refreshed", expires_in: 3600, token_type: "Bearer" }), { status: 200 }));
     const result = await getYouTubeAuthorizedSession(client, ownerId, config, fetcher);
-    expect(result).toEqual({ accessToken: "access-secret", channel: { id: config.expectedChannelId, title: "MathMastery RPG" } });
+    expect(result).toMatchObject({ accessToken: "access-secret", channel: { id: config.expectedChannelId, title: "MathMastery RPG" } });
+    expect(typeof result.refreshAccessToken).toBe("function");
     expect(query).toHaveBeenCalledWith(expect.stringContaining("owner_user_id=$1"), [ownerId]);
     expect(JSON.stringify(result)).not.toContain("refresh-secret");
+    await expect(result.refreshAccessToken()).resolves.toBe("access-refreshed");
   });
 
   it("fails closed when no active connection exists", async () => {
