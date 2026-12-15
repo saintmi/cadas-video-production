@@ -40,8 +40,7 @@ export const thematicChapterCatalog = {
       Manual2: "Teacher Clinic: bukti penerapan, perbaikan miskonsepsi, dan tindak lanjut."
     },
     scopeExclusions: ["SPLDV", "fungsi dan grafik fungsi", "pertidaksamaan", "ekspansi/faktorisasi tingkat lanjut tanpa dukungan mapping"]
-  }
-
+  },
   "G04-M01": {
     chapterCode: "G04-M01",
     directory: "mathematics/sd/g04-m01",
