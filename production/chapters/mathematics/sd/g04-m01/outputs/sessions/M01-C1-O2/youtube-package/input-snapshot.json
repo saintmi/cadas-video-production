@@ -61,5 +61,6 @@
       "text": "50"
     }
   ],
-  "chapterCode": "G04-M01"
+  "chapterCode": "G04-M01",
+  "useSessionTitle": true
 }
