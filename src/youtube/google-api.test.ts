@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { beginResumableYouTubeUpload, buildGoogleAuthorizationUrl, createBoundOAuthState, createOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, refreshGoogleAccessToken, verifyBoundOAuthState, verifyOAuthState, YOUTUBE_SCOPES } from "./google-api.js";
+import { beginResumableYouTubeUpload, buildGoogleAuthorizationUrl, createBoundOAuthState, createOAuthState, exchangeGoogleAuthorizationCode, getAuthorizedYouTubeChannel, refreshGoogleAccessToken, revokeGoogleToken, verifyBoundOAuthState, verifyOAuthState, YOUTUBE_SCOPES } from "./google-api.js";
 
 const config = { clientId: "client-id", clientSecret: "client-secret", redirectUri: "https://cadas.example/api/youtube/oauth/callback" };
 
