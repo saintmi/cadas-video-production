@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS cadas_video.youtube_publications (
   channel_id text NOT NULL,
   chapter_code text NOT NULL,
   session_id text NOT NULL,
+  title text NOT NULL,
   source_video_sha256 char(64) NOT NULL,
   video_id text NOT NULL UNIQUE,
   watch_url text NOT NULL,
