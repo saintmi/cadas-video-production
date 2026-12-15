@@ -123,3 +123,11 @@ Full evidence, artifact IDs, checksums, and remaining actions: [M01-CI-ARTIFACT-
 - O1/O2/O3 cards honestly show that MP4 files are unavailable and provide the interactive fallback. The draft banner remains visible; media completion is not falsely claimed.
 - Detailed screenshots, SHA-256 values, findings and limitations: [M01-HTML-VISUAL-QA-2026-12-15.md](M01-HTML-VISUAL-QA-2026-12-15.md).
 - This is **responsive HTML preview QA only**. It does not close Canva visual QA/export, accessibility/persistence checks, Charon WAV, captions, real MP4 render, final media integration or student release gates.
+
+
+## Automation-readiness and source QA update — 2026-12-15
+
+- Canonical HTML generator static review confirmed student name/class inputs are blank and required (no seeded demo identity), progress is scoped by chapter/session/name/class, and local progress state includes answers, hints, completion and video time. These are source-level findings only; full persistence/resume and accessibility testing remain open.
+- Corrected a real template punctuation defect in `scripts/build-g04-student-html.mjs` (`folder media. .` → `folder media.`). The corrected generator still requires rebuild, targeted backtest and full CI before technical PASS is assigned.
+- Canva design `DAHdyjj_Kcs` exposes 12 page IDs, each 1920×1080. Page metadata is verified; visual page QA and export are still not verified because the connected Canva interface currently returns thumbnail URLs without inspectable image payloads and no export/download action is exposed.
+- The detailed automation-readiness contract and stage-by-stage acceptance requirements are recorded in the root `roadmap.md` Section 0.0.30. The intended engine must be reusable across chapters, deterministic/resumable, provenance-preserving, strict about student/teacher separation, and fail closed on missing media. M01 remains the reference implementation; no M02–M09 rollout before M01 is complete.
