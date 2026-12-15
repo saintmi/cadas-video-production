@@ -1,15 +1,17 @@
 import { waitForYouTubeProcessing } from "./lib/youtube-processing.mjs";
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
+import { Pool } from "pg";
+import { getYouTubeAuthorizedSession } from "../dist-server/src/server/youtube-token-provider.js";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 const [videoArgument, metadataArgument, outputArgument] = process.argv.slice(2);
-const required = ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_EXPECTED_CHANNEL_ID", "YOUTUBE_PRIVACY_STATUS", "YOUTUBE_MADE_FOR_KIDS"];
+const required = ["DATABASE_URL", "API_CONTEXT_SECRET", "OIDC_ISSUER", "GOOGLE_YOUTUBE_OPERATOR_SUBJECT", "GOOGLE_YOUTUBE_CLIENT_ID", "GOOGLE_YOUTUBE_CLIENT_SECRET", "GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY", "GOOGLE_YOUTUBE_CHANNEL_ID", "YOUTUBE_PRIVACY_STATUS", "YOUTUBE_MADE_FOR_KIDS"];
 for (const key of required) if (!process.env[key]) throw new Error("Missing required environment variable: " + key);
 const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS;
-if (!["private", "unlisted", "public"].includes(privacyStatus)) throw new Error("YOUTUBE_PRIVACY_STATUS must be private, unlisted, or public.");
-if (privacyStatus === "public" && process.env.YOUTUBE_PUBLIC_RELEASE_APPROVED !== "true") throw new Error("Public release requires YOUTUBE_PUBLIC_RELEASE_APPROVED=true after human approval.");
-if (!["true", "false"].includes(process.env.YOUTUBE_MADE_FOR_KIDS)) throw new Error("YOUTUBE_MADE_FOR_KIDS must be explicitly true or false after audience review.");
+if (![ "private", "unlisted", "public" ].includes(privacyStatus)) throw new Error("YOUTUBE_PRIVACY_STATUS must be private, unlisted, or public.");
+if (privacyStatus !== "private" && process.env.YOUTUBE_NONPRIVATE_RELEASE_APPROVED !== "true") throw new Error("Non-private YouTube release requires explicit human approval.");
+if (![ "true", "false" ].includes(process.env.YOUTUBE_MADE_FOR_KIDS)) throw new Error("YOUTUBE_MADE_FOR_KIDS must be explicitly true or false after audience review.");
 if (!videoArgument || !metadataArgument) throw new Error("Usage: node scripts/youtube-publish.mjs <final.mp4> <youtube-metadata.json> [publication-record.json]");
 const videoPath = path.resolve(videoArgument);
 const metadataPath = path.resolve(metadataArgument);
@@ -23,13 +25,40 @@ if (!probe.streams?.some((stream) => stream.codec_type === "video")) throw new E
 if (!probe.streams?.some((stream) => stream.codec_type === "audio")) throw new Error("Final MP4 has no audio stream; refusing to upload a silent lesson.");
 if (!(Number(probe.format?.duration) > 0)) throw new Error("Final MP4 duration could not be verified.");
 const hash = createHash("sha256").update(video).digest("hex");
-const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
-  method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
-  body: new URLSearchParams({ client_id: process.env.YOUTUBE_CLIENT_ID, client_secret: process.env.YOUTUBE_CLIENT_SECRET, refresh_token: process.env.YOUTUBE_REFRESH_TOKEN, grant_type: "refresh_token" })
-});
-const tokenBody = await tokenResponse.json();
-if (!tokenResponse.ok || !tokenBody.access_token) throw new Error("Google OAuth refresh failed: " + (tokenBody.error ?? tokenResponse.status));
-const accessToken = tokenBody.access_token;
+if (!/^(?:[a-f0-9]{2}){32,}$/i.test(process.env.API_CONTEXT_SECRET)) throw new Error("API_CONTEXT_SECRET must be at least 32 bytes encoded as hex.");
+if (!/^[a-f0-9]{64}$/i.test(process.env.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY)) throw new Error("GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY must be 32 bytes encoded as hex.");
+
+async function loadStoredYouTubeSession() {
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 1, ssl: process.env.DATABASE_SSL === "require" ? { rejectUnauthorized: true } : undefined });
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const setContext = async (userId) => {
+      const payload = JSON.stringify({ issuer: process.env.OIDC_ISSUER, subject: process.env.GOOGLE_YOUTUBE_OPERATOR_SUBJECT, userId, platformAdmin: false });
+      const signature = createHmac("sha256", Buffer.from(process.env.API_CONTEXT_SECRET, "hex")).update(payload).digest("hex");
+      await client.query("SELECT set_config('app.context_payload',$1,true),set_config('app.context_signature',$2,true)", [payload, signature]);
+    };
+    await setContext(null);
+    const actor = await client.query("SELECT id FROM cadas_video.users WHERE identity_issuer=$1 AND identity_subject=$2 AND status='active'", [process.env.OIDC_ISSUER, process.env.GOOGLE_YOUTUBE_OPERATOR_SUBJECT]);
+    if (!actor.rows[0]) throw new Error("The configured YouTube operator is not an active CADAS user.");
+    await setContext(actor.rows[0].id);
+    const session = await getYouTubeAuthorizedSession(client, actor.rows[0].id, {
+      oauth: { clientId: process.env.GOOGLE_YOUTUBE_CLIENT_ID, clientSecret: process.env.GOOGLE_YOUTUBE_CLIENT_SECRET },
+      encryptionKey: process.env.GOOGLE_YOUTUBE_TOKEN_ENCRYPTION_KEY,
+      expectedChannelId: process.env.GOOGLE_YOUTUBE_CHANNEL_ID
+    });
+    await client.query("COMMIT");
+    return session;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+    await pool.end();
+  }
+}
+const authorizedSession = await loadStoredYouTubeSession();
+const accessToken = authorizedSession.accessToken;
 const api = async (url, init = {}) => {
   const response = await fetch(url, { ...init, headers: { authorization: "Bearer " + accessToken, ...(init.headers ?? {}) } });
   const body = await response.json().catch(() => ({}));
