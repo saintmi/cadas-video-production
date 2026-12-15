@@ -127,7 +127,7 @@ jobs:
           done
           curl -fsS http://localhost:18787/api/health/live | grep -o '"status":"live"'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18787/api/health/ready)" = "503"
-          curl -fsS http://localhost:18787/api/health/ready | grep -o '"missing_configuration"'
+          curl -sS http://localhost:18787/api/health/ready | grep -o '"missing_configuration"'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:18787/api/projects)" = "503"
           docker rm -f cadas-api-degraded
       - name: Exercise configured API authentication boundary with unreachable database
