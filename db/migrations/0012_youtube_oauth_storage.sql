@@ -63,3 +63,14 @@ CREATE POLICY youtube_connections_owner_update ON cadas_video.youtube_connection
 
 COMMENT ON COLUMN cadas_video.youtube_connections.refresh_token_envelope IS
   'AES-256-GCM envelope only. Encryption key is held in server environment and never stored in this database.';
+
+
+-- Grant only the operations required by the RLS-protected runtime API.
+DO $grant$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='cadas_video_runtime') THEN
+    EXECUTE 'GRANT SELECT, INSERT, UPDATE ON cadas_video.youtube_oauth_states TO cadas_video_runtime';
+    EXECUTE 'GRANT SELECT, INSERT, UPDATE ON cadas_video.youtube_connections TO cadas_video_runtime';
+  END IF;
+END
+$grant$;
