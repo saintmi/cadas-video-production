@@ -1,3 +1,23 @@
+## 0.0.25 — Owner decision: developer completion first; teacher review only after complete, 2026-12-15
+
+**Binding project decision from the owner (recorded 2026-12-15):**
+
+1. The current execution scope is the complete developer/production-engine work for **G04-M01**. The assistant/engineering workflow is authorized to continue autonomously through implementation, correction, generation, internal QA, backtests and technical completion without repeatedly asking the owner to perform technical steps or re-confirm routine decisions already covered by the roadmap.
+2. **Les CADAS teacher academic review is deliberately deferred until after the complete material package is produced.** It is a post-completion handoff, not a prerequisite/blocker for developer-engine work. Teachers are responsible for reviewing the finished teaching material in their professional teaching domain; they are not expected to audit the generator/renderer/player engine during development.
+3. Do not ask the owner again whether teacher academic review should happen now. Do not request teacher review, teacher approval, or a teacher workload pilot as a condition for continuing the current developer-engine work. Record any teacher review as a later post-completion phase and prepare a clear handoff package for the Les CADAS teachers when the material is ready.
+4. Developer completion still requires evidence-based internal checks: source integrity, curriculum/session mapping consistency, generator and renderer correctness, student/teacher separation, generated HTML behavior, video/audio asset validation, reproducibility, regression tests and all applicable CI/backtests. A failed check must be fixed and rerun; do not waive or weaken tests to obtain PASS.
+5. Status labels must remain precise:
+   - **Developer/technical PASS** means the exact source/build/artifact revision passed the relevant automated and internal technical checks.
+   - **Teacher academic review: DEFERRED — POST-COMPLETION** means it has intentionally not yet been performed and must be scheduled only after the complete material package exists.
+   - Do not describe a technical PASS as teacher-approved, academically validated, learner-tested or publication-ready unless those later reviews actually occur.
+6. Continue with G04-M01 only until its developer-engine/material package is complete. Do not expand to M02–M09 or other subjects as a substitute for closing M01.
+
+**Latest roadmap-head CI verification:** commit `35171bb67e7c8f742d837507852fe3aa0401b748`, run #1328 / `49487868452` — SUCCESS. This confirms the roadmap update and its repository state passed CI; the source/HTML implementation PASS evidence remains run #1327 / `49487615841` on commit `7790dc20ce8c78098b7bd89354a5501626e6c803`, as recorded in Section 0.0.24.
+
+**Execution instruction:** proceed with the remaining M01 developer work against the current repository state. Teacher review is a later handoff milestone after developer completion, not a recurring approval gate during implementation.
+
+---
+
 ## 0.0.24 — M01 guided/source-map corrections verified by full CI, 2026-12-15
 
 The corrected M01 source and generated student HTML contract now passes the full required CI matrix.
