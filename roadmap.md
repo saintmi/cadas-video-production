@@ -1,3 +1,17 @@
+## 0.0.12 — CI-discovered raw/theme session mismatch fixed, 2026-12-15
+
+The first item-traceability patch updated the thematic concept's canonical M01 O1/O2/O3 rows but left the equivalent raw-materials rows on their historical D01/D02/T01/T02 references. CI preflight runs #1273 and #1274 failed the existing strict invariant with `G04-M01: raw/theme session maps differ.` This was investigated from the actual job log, not dismissed.
+
+**Correction:** raw-materials canonical O1/O2/O3 rows now use the same six independent/transfer IDs, teacher evidence reference, and hint/feedback pointer as thematic-concept. A direct comparison using the same canonical-row parser and JSON row equality as `scripts/g04-pilot-preflight.mjs` now returns 4 raw rows, 4 thematic rows, exact equality PASS. Current blobs and exact comparison are recorded in the source traceability ledger Section 9.
+
+**CI boundary:** run #1272 / 49485004551 passed all completed jobs at the raw-materials teacher-evidence addition before the thematic/raw canonical row synchronization. Runs #1273 and #1274 failed the preflight mismatch; later intermediate runs are not evidence for the corrected latest head. The latest synchronized commit still requires its own full five-job CI completion. Do not mark this correction PASS until that run completes.
+
+**M01 status:** six student delivery items now have teacher-side expected answer/evidence and scoring notes; raw/theme canonical session rows are synchronized by direct comparison; validator now checks M01 independent/transfer ID presence in both sources. The new validator's latest-head CI remains pending. Exhaustive item/feedback audit, external Gemini audit on exact current hashes, workload pilot, qualified academic review and renewed owner approval remain open. M01 blueprint/media/release remains HOLD; M02–M09 production remains deferred.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Sections 7–9.
+
+---
+
 ## 0.0.11 — M01 item-to-teacher-evidence traceability correction and validator extension, 2026-12-15
 
 The mismatch recorded in Section 0.0.9 has been corrected on the audit branch:
