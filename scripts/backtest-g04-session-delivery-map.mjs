@@ -51,6 +51,7 @@ for (const line of online) {
       if (countOccurrences(theme, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in thematic concept`);
     }
     if (!raw.includes("Canonical student-delivery items — teacher evidence and answer key")) failures.push("M01 raw materials must contain the teacher-side item evidence table");
+    if (!raw.includes("## M01 independent/transfer item crosswalk") || !theme.includes("## M01 independent/transfer item crosswalk")) failures.push("M01 raw/theme must contain the independent/transfer item crosswalk outside student-facing session rows");
   }
   if (!raw.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || !theme.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push(`${sessionId}: raw/theme must link to canonical delivery map`);
 }
