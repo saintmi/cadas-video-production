@@ -9,6 +9,7 @@ const manual = content.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.t
 const failures = [];
 const sessionIds = [];
 const taskIds = new Set();
+const countOccurrences = (source, value) => source.split(value).length - 1;
 
 if (online.length !== 36) failures.push(`expected 36 online delivery rows, found ${online.length}`);
 if (manual.length !== 12) failures.push(`expected 12 manual delivery rows, found ${manual.length}`);
@@ -33,8 +34,12 @@ for (const line of online) {
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
   if (sessionId.startsWith("M01-")) {
-    if (!raw.includes(independentId) || !theme.includes(independentId)) failures.push(`${sessionId}: independent item ID missing from M01 teacher source/theme`);
-    if (!raw.includes(transferId) || !theme.includes(transferId)) failures.push(`${sessionId}: transfer item ID missing from M01 teacher source/theme`);
+    for (const [kind, id] of [["independent", independentId], ["transfer", transferId]]) {
+      if (!raw.includes(id) || !theme.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 teacher source/theme`);
+      if (countOccurrences(content, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in the student delivery map`);
+      if (countOccurrences(raw, id) !== 2) failures.push(`${sessionId}: ${kind} item ID must occur in exactly two raw-materials locations (canonical session row and teacher evidence row)`);
+      if (countOccurrences(theme, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in thematic concept`);
+    }
     if (!raw.includes("Canonical student-delivery items — teacher evidence and answer key")) failures.push("M01 raw materials must contain the teacher-side item evidence table");
   }
   if (!raw.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || !theme.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push(`${sessionId}: raw/theme must link to canonical delivery map`);
