@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Install FFmpeg for synthetic YouTube upload fixture
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
       - name: G04 pilot production preflight and source hash manifest
