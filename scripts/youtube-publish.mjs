@@ -230,6 +230,9 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
   const publishedVideo = processing.video;
   const actualPrivacy = publishedVideo.status?.privacyStatus;
   if (actualPrivacy !== privacyStatus) throw new Error("YouTube privacy status differs from the approved upload request.");
+  if (publishedVideo.snippet?.title !== safeMetadata.title || publishedVideo.snippet?.description !== safeMetadata.description || publishedVideo.snippet?.categoryId !== safeMetadata.categoryId || publishedVideo.status?.selfDeclaredMadeForKids !== selfDeclaredMadeForKids) throw new Error("YouTube processed metadata differs from the approved metadata package.");
+  const actualTags = publishedVideo.snippet?.tags ?? [];
+  if (JSON.stringify(actualTags) !== JSON.stringify(safeMetadata.tags)) throw new Error("YouTube processed tags differ from the approved metadata package.");
 
   const thumbnailPath = path.join(path.dirname(metadataPath), "youtube-thumbnail.png");
   const thumbnail = await readFile(thumbnailPath);
@@ -238,7 +241,10 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
     headers: { authorization: "Bearer " + accessToken, "content-type": "image/png", "content-length": String(thumbnail.length) },
     body: thumbnail
   });
-  if (!thumbResponse.ok) throw new Error("Video uploaded but thumbnail verification failed (HTTP " + thumbResponse.status + "); rerun to reconcile without duplicate upload.");
+  const thumbBody = await thumbResponse.json().catch(() => ({}));
+  const thumbnailResource = thumbBody.items?.[0] ?? thumbBody;
+  const thumbnailUrls = Object.values(thumbnailResource).filter((item) => item && typeof item.url === "string").map((item) => item.url);
+  if (!thumbResponse.ok || thumbnailUrls.length === 0) throw new Error("Video uploaded but YouTube did not confirm a usable thumbnail resource (HTTP " + thumbResponse.status + "); rerun to reconcile without duplicate upload.");
 
   let playlistId = null;
   if (metadata.playlistTitle) {
@@ -270,6 +276,7 @@ await withYouTubeOwnerContext(async ({ client, ownerUserId, accessToken, channel
     uploadStatus: processing.uploadStatus,
     durationSeconds: processing.durationSeconds,
     thumbnailStatus: "uploaded",
+    thumbnailUrls,
     verifiedAt: new Date().toISOString()
   };
   await client.query("BEGIN");
