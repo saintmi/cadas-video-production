@@ -169,3 +169,17 @@ The three current map rows reconcile exactly:
 - Manual clinic: 5 + 10 + 30 + 10 + 5 = 60 minutes; teacher instruction/demo = 10 minutes.
 
 **Result:** PASS for arithmetic recomputation of these six independent/transfer prompts and planned duration arithmetic only. Workload remains NOT MEASURED; item-to-teacher-key traceability remains OPEN; academic approval remains OPEN.
+
+
+## 8. Resolution of delivery-map item traceability finding — 2026-12-15
+
+The six canonical student item IDs are now recorded in a teacher-side answer/evidence table in `raw-materials.md` Section 4A, and the thematic concept's canonical O1/O2/O3 rows now reference those same exact IDs. The student-safe delivery map remains answer-free.
+
+Updated Git blob IDs on the audit branch:
+- `raw-materials.md`: `a85f2f1b3ec152a2dcf3ebef2b4bf2006e1ccb6c`
+- `thematic-concept.md`: `56573344022c2a3b7ae387e4ce7f3110be6662db`
+- `scripts/backtest-g04-session-delivery-map.mjs`: latest source commit `2b0e793629eb804d7c5c4a1add398769b589e6c7` (file blob is recorded in Git history).
+
+**Scope of resolution:** documentation-level item-to-teacher-answer/rubric linkage is now present for all six IDs. The new backtest assertions require every M01 independent/transfer ID to appear in raw materials and thematic concept, and require the teacher evidence table to exist. This extends the prior session-map test, which checked video/guided IDs but not independent/transfer teacher traceability.
+
+**Not yet verified:** the new test has not run on this commit at the time this entry was written; no PASS is claimed until CI completes. This check verifies ID presence, not mathematical correctness, semantic consistency, uniqueness, or answer-key leakage. The six item arithmetic spot-checks above remain a limited manual recomputation only. External academic review, exact current-hash Gemini audit, learner workload pilot and renewed owner approval remain OPEN.
