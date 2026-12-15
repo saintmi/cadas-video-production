@@ -1,3 +1,37 @@
+## 0.0.31 — Corrected generator and full CI #1347 PASS; Canva visual access boundary (2026-12-15)
+
+### Exact revision verification
+- Verified commit: `4d4d48cf438feda62a53c23ef4a8cb41c3cba4af`.
+- GitHub Actions CI #1347 / run `49537224756`: **SUCCESS, all 5/5 jobs PASS**:
+  - `verify`
+  - `api-container-smoke`
+  - `player-browser-smoke`
+  - `renderer-container-smoke`
+  - `database-migration-smoke`
+- The verify job passed chapter dossier standards, G04 preflight/source hashes, session/raw-theme synchronization, arithmetic fixtures, session delivery map, video segment map, dependency audit, typecheck, unit/contract tests, lint, production build, renderer/API/player compilation, G04 student HTML generation, HTML preview/release-hold checks and YouTube publication-link checks.
+- Chromium checkpoint-player and integrated G04 HTML browser checks passed. Database migration/RLS/outbox smoke, API boundary smoke and synthetic renderer smoke passed.
+- **Interpretation:** this verifies the corrected generator source and repository pipeline on the exact commit. It does not prove that real Charon audio, captions, final MP4, Canva export or media-integrated student release exists. Renderer smoke remains synthetic.
+- Vercel check for the same commit also reported success; it is not a substitute for the five CI jobs.
+
+### Canva page-level visual inspection attempt
+- Canva returned all 12 page IDs and 1920×1080 dimensions for design `DAHdyjj_Kcs`.
+- The connected Canva page/design tools returned signed thumbnail URLs as text, not image payloads. Attempting to open the first exact thumbnail URL through the available web viewer returned an inaccessible/internal error. No supported Canva export/download action is exposed in the currently connected Canva tool list.
+- Therefore the 12-page visual inspection, export file, SHA-256 and page-to-video timing map remain **NOT VERIFIED**. This is a tool-surface limitation, not a design-quality finding. Do not mark the deck visually approved or invent an export.
+- Continue other work independently. A supported Canva export/preview route is still required before MP4 rendering can be accepted.
+
+### Updated M01 ledger
+- Generator punctuation correction: **PASS** — exact corrected source was included in commit `4d4d48cf438feda62a53c23ef4a8cb41c3cba4af`, and CI #1347 built the student HTML and passed all required checks.
+- M01 HTML responsive preview: **PASS (draft only)**; static source audit documented; accessibility and persistence end-to-end remain open.
+- CI #1347: **PASS 5/5**.
+- Canva visual QA/export: NOT VERIFIED.
+- Charon WAV, SRT/VTT and real O1/O2/O3 MP4: NOT CREATED.
+- Final media-integrated student HTML: NOT CREATED.
+- Teacher academic review: DEFERRED — POST-COMPLETION.
+- External LLM audit: after complete package and immutable hashes only.
+
+**Next execution:** continue resolving the supported Canva preview/export path and secure Charon synthesis/storage integration; do not pause independent M01 source, test and package work. The reusable generator architecture and its stage contracts are defined in Section 0.0.30.
+---
+
 ## 0.0.30 — Generator source QA, Canva page evidence, and automation-readiness contract (2026-12-15)
 
 ### Verified continuation from the current branch
