@@ -164,6 +164,6 @@ Still open:
 | VR-05 | P1 | Private object storage and worker credentials | **BLOCKED.** No production bucket/credentials verified; worker remains at zero instances and render enqueue remains disabled. |
 | VR-06 | P2 | Observability | **OPEN.** Current plan runtime log retention is reported as one hour; durable metrics/alerts remain unverified. |
 | VR-07 | P1 | CI runtime/config guard | **OPEN.** CI #1238 API job only builds the image; it does not run the prepared HTTP health/auth smoke. Config validation script exists but is not invoked by the workflow. Add both checks and require them to pass. |
-| VR-08 | P2 | Repository documentation | **OPEN until the runtime configuration document is committed and verified on main.** A local prepared file is not repository evidence. |
+| VR-08 | P2 | Repository documentation | **CLOSED.** `docs/operations/VERCEL-RUNTIME-CONFIGURATION.md` is committed on main at `a3d4848` and was re-fetched successfully. |
 
 **Important evidence correction:** CI #1238 PASS does not prove API container HTTP smoke or `validate-vercel-config` execution. Its `api-container-smoke` job completed only the Docker image build step. The deployed Vercel endpoints were independently checked separately. No production DB migration, bucket provisioning, credential creation, worker activation, queue enablement, SSO/protection change, academic approval or publication was performed.
