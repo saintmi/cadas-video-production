@@ -37,6 +37,9 @@ try {
   }
   const exactRecordPath = path.join(publicationDir, "M01-C1-O1.json");
   const exactRecord = readFileSync(exactRecordPath, "utf8");
+  const privateWithoutOverride = spawnSync(process.execPath, ["scripts/build-g04-student-html.mjs"], { cwd: root, encoding: "utf8", env: { ...process.env, CADAS_ALLOW_PRIVATE_YOUTUBE_PUBLICATION: "false" } });
+  assert.notEqual(privateWithoutOverride.status, 0, "normal student HTML builds must reject private YouTube videos");
+  assert.match(privateWithoutOverride.stderr + privateWithoutOverride.stdout, /private YouTube videos cannot be bound/);
   const mismatchedRecord = JSON.parse(exactRecord);
   mismatchedRecord.sessionId = "M01-C1-O2";
   writeFileSync(exactRecordPath, JSON.stringify(mismatchedRecord, null, 2) + "\n");
