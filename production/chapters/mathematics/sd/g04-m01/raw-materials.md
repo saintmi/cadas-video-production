@@ -26,6 +26,7 @@ Bilangan empat angka dibaca menurut nilai tempatnya. Contoh:
 - 7.003 dibaca *tujuh ribu tiga*; dua posisi kosong tidak dibaca sebagai angka yang diucapkan, tetapi nol tetap menjaga posisi.
 - 6.570 dibaca *enam ribu lima ratus tujuh puluh*.
 - 1.025 dibaca *seribu dua puluh lima*.
+- 10.000 dibaca *sepuluh ribu*; ini batas atas cakupan M01. Untuk komposisi, 10.000 dapat dinyatakan sebagai 10 ribuan. Jangan memaksakan tabel empat kolom ribuan–ratusan–puluhan–satuan untuk angka batas ini.
 
 Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan, satuan. Jangan menghilangkan nol pada posisi yang tidak memiliki nilai.
 
@@ -163,9 +164,9 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 
 | Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
 |---|---|---|---|---|---|---|
-| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (7.003); siswa menulis nama bilangan dan menjelaskan nol. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
-| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
-| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
+| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: Baca 5.070 dan jelaskan nol pada ratusan dan satuan. | Hint/feedback lengkap mengikuti student delivery map; nol menjaga posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal dan batas 10.000. |
+| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: Uraikan 4.206 dalam bentuk nilai tempat. | Hint/feedback lengkap mengikuti student delivery map; 8 pada puluhan bernilai 80. | Nilai digit dan dekomposisi ekuivalen. |
+| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: Bandingkan 6.407 dan 6.470; jelaskan posisi pertama yang berbeda. | Hint/feedback lengkap mengikuti student delivery map; bandingkan dari nilai tempat terbesar. | Alasan perbandingan dan kewajaran estimasi. |
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
@@ -183,3 +184,45 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
+
+
+## 4A. Canonical student-delivery items — teacher evidence and answer key
+
+**Authority:** this section is the teacher-side answer/rubric companion for the six student item IDs in `production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md`. The delivery map remains student-safe and contains no answer keys. Keep these records synchronized by exact ID; do not export this section into student HTML, video, captions, public lesson assets or student-visible network payloads.
+
+| Canonical student item ID | Expected answer / evidence | Teacher scoring and misconception notes | Source classification |
+|---|---|---|---|
+| `G04-M01-C1-O1-IP01` | 6.080 dibaca **enam ribu delapan puluh**. | Full credit: correct spoken/written number name and preserves 0 in hundreds and units. Diagnose if student says “enam ribu delapan” (omits tens value) or treats 0 as removable from numeral. | CADAS-authored assessment prompt; assesses official textbook section A (reading/writing) and B (place-value placeholders), printed pp. 4–15. |
+| `G04-M01-C1-O1-TR01` | 8.006 ditulis **delapan ribu enam**; two zeros occupy hundreds and tens. Also read the chapter upper bound 10.000 as **sepuluh ribu** (10 ribuan). | Full credit: correct name and identifies both empty positions in 8.006; also reads 10.000 correctly as the chapter boundary. Do not require saying “nol nol”; assess place-value explanation. | CADAS-authored transfer; official section A/B anchors, printed pp. 4–15; upper-bound decomposition context also appears in official section D, printed p. 28. |
+| `G04-M01-C1-O2-IP01` | Digit 8 in 2.083 has value **80** (eight tens). | Full credit: identifies tens position and distinguishes digit face value 8 from place value 80. | CADAS-authored assessment prompt; official section B place value, printed pp. 12–15. |
+| `G04-M01-C1-O2-TR01` | 5.040 = **5.000 + 40**; hundreds and ones contribute zero. | Full credit: correct decomposition and explains 0 in hundreds/ones. Accept equivalent expressions with total value 5.040 and a sound explanation; do not require explicit +0 terms. | CADAS-authored transfer; official section B/D place value and decomposition, printed pp. 12–15 and 24–27. |
+| `G04-M01-C1-O3-IP01` | **2.046 < 2.604 < 2.640**. | Full credit: correct ascending order with place-value reasoning; note that 2.046 is smaller at hundreds after equal thousands, and 2.604 < 2.640 at tens after equal thousands/hundreds. | CADAS-authored assessment prompt; official section C comparison/order, printed pp. 16–23. |
+| `G04-M01-C1-O3-TR01` | 3.480 rounded to nearest hundred is **3.500**: distance 20 to 3.500 and 80 to 3.400. | Full credit: selects 3.500 and justifies using distances or the nearest-hundred interval. This is not an exact midpoint. Still label as CADAS-authored contextual application of estimation/number sense, not a formal textbook rounding rule; reviewer must approve its use in the M01 scope before scored mastery. | CADAS-authored transfer; curriculum/pedagogical anchor is 2025 Fase B guide printed p. 58 (estimation/number sense); not a quoted textbook item. |
+
+**Feedback/hint traceability:** the three-stage hints and explanatory feedback for each of these IDs are maintained in the canonical student-safe delivery map. The teacher-side scoring notes above are the matching expected-evidence contract. If a prompt, hint, feedback or answer changes, update this table and the delivery map together and rerun item-reference and student-key-boundary tests.
+
+**Acceptance check:** all six IDs must resolve exactly once in the student delivery map and exactly once in this teacher evidence table; no teacher answer/rubric field may appear in the student-safe map or generated student output.
+
+
+## 4B. Guided HTML task — teacher answer and evidence
+
+These are the three distinct guided tasks rendered under the matching guided HTML IDs. They are separate from the independent and transfer prompts in the canonical student delivery map.
+
+| Guided HTML ID | Student-facing guided task | Expected answer / reasoning | Teacher scoring note |
+|---|---|---|---|
+| `H-G04-M01-C1-O1` | Baca 5.070 dan jelaskan nol pada ratusan dan satuan. | **Lima ribu tujuh puluh.** 5.070 = 5 ribuan + 0 ratusan + 7 puluhan + 0 satuan. | Full credit: reads correctly and explains both zero positions. |
+| `H-G04-M01-C1-O2` | Uraikan 4.206 dalam bentuk nilai tempat. | **4.000 + 200 + 6.** The tens place is zero. | Full credit: correct decomposition and explains the zero tens placeholder. Accept equivalent sums with the same total. |
+| `H-G04-M01-C1-O3` | Bandingkan 6.407 dan 6.470; jelaskan posisi pertama yang berbeda. | **6.407 < 6.470.** Thousands and hundreds match; tens are 0 and 7, so the first differing place determines the order. | Full credit: correct comparison and identifies tens as the first differing place. |
+
+The student-safe delivery map's H1/H2/H3 and Feedback sequence applies to these guided tasks. Independent and transfer tasks remain separate stages with their own prompts and teacher evidence in Section 4A. Never merge these answer records into the student-safe map.
+
+
+## M01 independent/transfer item crosswalk
+
+| Session | Independent item ID | Transfer item ID |
+|---|---|---|
+| O1 | `G04-M01-C1-O1-IP01` | `G04-M01-C1-O1-TR01` |
+| O2 | `G04-M01-C1-O2-IP01` | `G04-M01-C1-O2-TR01` |
+| O3 | `G04-M01-C1-O3-IP01` | `G04-M01-C1-O3-TR01` |
+
+This crosswalk links the canonical student-safe prompts to their teacher-side evidence records. It is a source/QA reference, not student-facing lesson copy.

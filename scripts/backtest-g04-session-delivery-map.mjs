@@ -9,6 +9,7 @@ const manual = content.split("\n").filter((line) => /^\| M\d{2}-C\d-MANUAL \|/.t
 const failures = [];
 const sessionIds = [];
 const taskIds = new Set();
+const countOccurrences = (source, value) => source.split(value).length - 1;
 
 if (online.length !== 36) failures.push(`expected 36 online delivery rows, found ${online.length}`);
 if (manual.length !== 12) failures.push(`expected 12 manual delivery rows, found ${manual.length}`);
@@ -30,8 +31,28 @@ for (const line of online) {
   const chapter = `g04-${sessionId.slice(0, 3).toLowerCase()}`;
   const raw = fs.readFileSync(path.join(root, chapter, "raw-materials.md"), "utf8");
   const theme = fs.readFileSync(path.join(root, chapter, "thematic-concept.md"), "utf8");
+  const references = fs.readFileSync(path.join(root, chapter, "references.md"), "utf8");
   if (!raw.includes(videoId) || !theme.includes(videoId)) failures.push(`${sessionId}: video ID not synchronized in raw/theme`);
   if (!raw.includes(guidedId) || !theme.includes(guidedId)) failures.push(`${sessionId}: guided HTML ID not synchronized in raw/theme`);
+  if (sessionId.startsWith("M01-") && (countOccurrences(raw, guidedId) !== 2 || countOccurrences(theme, guidedId) !== 1)) failures.push(`${sessionId}: guided HTML ID must occur once in canonical row and once in teacher evidence`);
+  if (sessionId === "M01-C1-O1") {
+    if (!transferPrompt.includes("10.000")) failures.push("M01 O1: transfer task must explicitly assess reading the 10.000 chapter boundary");
+    if (!raw.includes("10.000 dibaca") || !raw.includes("sepuluh ribu")) failures.push("M01 O1: raw materials must teach 10.000 as sepuluh ribu");
+    if (!theme.includes("batas 10.000")) failures.push("M01 O1: thematic concept must classify 10.000 as the chapter boundary");
+    if (!references.includes("printed p. 28")) failures.push("M01 O1: references must record the official textbook 10.000 decomposition anchor on printed p. 28");
+  }
+  if (sessionId.startsWith("M01-") && !raw.includes("Guided HTML task — teacher answer and evidence")) failures.push("M01 raw materials must contain teacher-side evidence for guided HTML tasks");
+  if (sessionId.startsWith("M01-")) {
+    for (const [kind, id] of [["independent", independentId], ["transfer", transferId]]) {
+      if (!raw.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 raw materials at ${path.join(root, chapter, "raw-materials.md")}`);
+      if (!theme.includes(id)) failures.push(`${sessionId}: ${kind} item ID missing from M01 thematic concept at ${path.join(root, chapter, "thematic-concept.md")}`);
+      if (countOccurrences(content, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in the student delivery map`);
+      if (countOccurrences(raw, id) !== 2) failures.push(`${sessionId}: ${kind} item ID must occur in exactly two raw-materials locations (canonical session row and teacher evidence row)`);
+      if (countOccurrences(theme, id) !== 1) failures.push(`${sessionId}: ${kind} item ID must occur exactly once in thematic concept`);
+    }
+    if (!raw.includes("Canonical student-delivery items — teacher evidence and answer key")) failures.push("M01 raw materials must contain the teacher-side item evidence table");
+    if (!raw.includes("## M01 independent/transfer item crosswalk") || !theme.includes("## M01 independent/transfer item crosswalk")) failures.push("M01 raw/theme must contain the independent/transfer item crosswalk outside student-facing session rows");
+  }
   if (!raw.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md") || !theme.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push(`${sessionId}: raw/theme must link to canonical delivery map`);
 }
 for (const line of manual) {

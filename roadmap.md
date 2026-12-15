@@ -1,3 +1,424 @@
+## 0.0.31 — Corrected generator and full CI #1347 PASS; Canva visual access boundary (2026-12-15)
+
+### Exact revision verification
+- Verified commit: `4d4d48cf438feda62a53c23ef4a8cb41c3cba4af`.
+- GitHub Actions CI #1347 / run `49537224756`: **SUCCESS, all 5/5 jobs PASS**:
+  - `verify`
+  - `api-container-smoke`
+  - `player-browser-smoke`
+  - `renderer-container-smoke`
+  - `database-migration-smoke`
+- The verify job passed chapter dossier standards, G04 preflight/source hashes, session/raw-theme synchronization, arithmetic fixtures, session delivery map, video segment map, dependency audit, typecheck, unit/contract tests, lint, production build, renderer/API/player compilation, G04 student HTML generation, HTML preview/release-hold checks and YouTube publication-link checks.
+- Chromium checkpoint-player and integrated G04 HTML browser checks passed. Database migration/RLS/outbox smoke, API boundary smoke and synthetic renderer smoke passed.
+- **Interpretation:** this verifies the corrected generator source and repository pipeline on the exact commit. It does not prove that real Charon audio, captions, final MP4, Canva export or media-integrated student release exists. Renderer smoke remains synthetic.
+- Vercel check for the same commit also reported success; it is not a substitute for the five CI jobs.
+
+### Canva page-level visual inspection attempt
+- Canva returned all 12 page IDs and 1920×1080 dimensions for design `DAHdyjj_Kcs`.
+- The connected Canva page/design tools returned signed thumbnail URLs as text, not image payloads. Attempting to open the first exact thumbnail URL through the available web viewer returned an inaccessible/internal error. No supported Canva export/download action is exposed in the currently connected Canva tool list.
+- Therefore the 12-page visual inspection, export file, SHA-256 and page-to-video timing map remain **NOT VERIFIED**. This is a tool-surface limitation, not a design-quality finding. Do not mark the deck visually approved or invent an export.
+- Continue other work independently. A supported Canva export/preview route is still required before MP4 rendering can be accepted.
+
+### Updated M01 ledger
+- Generator punctuation correction: **PASS** — exact corrected source was included in commit `4d4d48cf438feda62a53c23ef4a8cb41c3cba4af`, and CI #1347 built the student HTML and passed all required checks.
+- M01 HTML responsive preview: **PASS (draft only)**; static source audit documented; accessibility and persistence end-to-end remain open.
+- CI #1347: **PASS 5/5**.
+- Canva visual QA/export: NOT VERIFIED.
+- Charon WAV, SRT/VTT and real O1/O2/O3 MP4: NOT CREATED.
+- Final media-integrated student HTML: NOT CREATED.
+- Teacher academic review: DEFERRED — POST-COMPLETION.
+- External LLM audit: after complete package and immutable hashes only.
+
+**Next execution:** continue resolving the supported Canva preview/export path and secure Charon synthesis/storage integration; do not pause independent M01 source, test and package work. The reusable generator architecture and its stage contracts are defined in Section 0.0.30.
+---
+
+## 0.0.30 — Generator source QA, Canva page evidence, and automation-readiness contract (2026-12-15)
+
+### Verified continuation from the current branch
+- Working branch: `docs/audit-roadmap-20261215`. The canonical M01 HTML generator is `scripts/build-g04-student-html.mjs`.
+- Static source inspection found a real copy defect in the generated HTML introduction: `folder media. .`. Corrected the canonical generator template to `folder media.`; generated output must be rebuilt and the normal G04 HTML/CI checks rerun before this correction is called PASS.
+- The student identity inputs are intentionally blank, required fields; no demo learner name/class is hard-coded in the generator. Progress keys remain scoped by chapter, session, learner name and class.
+- The generator uses localStorage for answer/hint/completion/video-time state and exposes status text through `role="status"`. The source statically confirms these behaviors exist; full browser persistence/resume, keyboard, screen-reader and contrast testing are still NOT VERIFIED.
+- Canva page inventory has now been retrieved for all 12 pages of design `DAHdyjj_Kcs`; every page is 1920×1080 and has a page ID. This confirms page identity/dimensions only. Thumbnail URLs are available through Canva, but the current connected tool response exposes them as URLs rather than inspectable image payloads; therefore page-by-page visual QA and export remain NOT VERIFIED. Do not infer visual quality from metadata.
+
+### Automation architecture requirement after M01 completion
+The owner’s target is to turn the proven M01 workflow into an automatic material generator after one complete G04 material is finished. M01 must therefore leave behind reusable, machine-readable production contracts—not a one-off manually assembled folder.
+
+The automation design must preserve these stage boundaries and artifacts:
+1. **Curriculum/source intake:** pin canonical curriculum/session-plan revision; validate raw materials, thematic concept, references, chapter metadata and session allocation. Produce immutable source hashes and a source-traceability ledger.
+2. **Material normalization:** transform approved source material into a canonical chapter/session schema. Validate objective coverage, mathematical correctness fixtures, item IDs, student/teacher separation, guided/independent/transfer prompts and teacher evidence.
+3. **Storyboard generation:** generate O1/O2/O3 scripts and page/scene plan from the canonical session schema; assert no guided/independent/transfer answer leakage. Keep narration script and visual scene map versioned.
+4. **Visual production:** create or populate Canva deck from a reusable template; retain design/page IDs, exported source file, per-page QA evidence, dimensions and page-to-scene mapping. Export failure or missing page evidence blocks rendering.
+5. **Voice production:** call CADAS Voice Studio through a supported authenticated server-to-server integration using Charon; never expose credentials to the browser or logs. Store WAVs as durable artifacts, with voice/model metadata, source-script hash, measured duration and SHA-256.
+6. **Captioning and rendering:** derive SRT/VTT from measured narration; render canonical MP4s; validate decode, stream metadata, scene timing, subtitle alignment, black/frozen frames, audio clipping/sync and checksums.
+7. **Student package generation:** inject only the three approved media assets into the student HTML; validate playback, checkpoint progression, identity/progress resume and no teacher-only leakage. Missing media must fail closed and retain release hold.
+8. **Independent QA and release gates:** run chapter-specific backtests, browser/mobile/accessibility checks, full CI, external LLM audit against exact artifact hashes, then prepare teacher handoff. Teacher academic review remains post-completion, never a routine engineering blocker.
+9. **Reproducibility:** every run emits a manifest containing input revisions/hashes, generator version, tool/provider/model versions, artifact IDs/paths/hashes, validation results, logs and explicit HOLD/PASS states.
+
+### Reusable engine acceptance criteria (derive from M01, do not prematurely generalize)
+- A single chapter config selects grade, subject, chapter, session allocation and canonical source files; no hard-coded G04-M01 IDs in shared generator logic.
+- All transformations are deterministic where possible and preserve provenance back to source rows/items.
+- Every production stage is idempotent or safely resumable; failed stages do not overwrite previously accepted artifacts.
+- Validators are strict contracts and cannot be bypassed by marking missing assets as successful.
+- Student and teacher outputs are separate build targets with explicit allowlists; teacher keys/rubrics never enter student HTML, metadata or public API payloads.
+- Provider-specific adapters (Canva, CADAS Voice Studio, renderer/storage) are replaceable behind stable interfaces; do not substitute a provider silently.
+- M01 remains the reference implementation. Do not begin M02–M09 generation or broad multi-subject engine rollout until M01 developer package, evidence manifest and acceptance tests are complete.
+
+### Current execution ledger
+- Generator punctuation correction: IMPLEMENTED in source; rebuild/backtest pending.
+- Canva page IDs/dimensions: VERIFIED for 12/12; visual inspection/export/hash: NOT VERIFIED.
+- Charon WAV, captions and real MP4: NOT CREATED.
+- HTML visual responsive preview: PASS (draft only, CI #1341); static generator audit: completed, full interaction/accessibility audit pending.
+- CI #1341: SUCCESS 5/5 on commit `9153874ae532acea019e4f28ac7197aad339cd5d`; this does not certify later documentation/source commits.
+- Teacher academic review: DEFERRED — POST-COMPLETION.
+- External LLM audit: schedule only after the complete M01 artifact package and immutable hashes exist.
+
+**Next action order:** run generator-specific tests and full CI on the corrected source; obtain an inspectable Canva visual/export route; complete the secure Charon integration path; then produce and QA actual audio/video before declaring M01 complete.
+---
+
+## 0.0.29 — Roadmap-first continuation; CI #1340 verified, 2026-12-15
+
+### Latest repository/CI verification
+- Roadmap baseline before this entry: commit `d2e502d3f9ec6ceecae3d04a85fa1ad8bbc4feae`.
+- GitHub Actions run #1340 / `49524745009` on that exact commit: **SUCCESS, 5/5 jobs PASS**:
+  - `verify`
+  - `database-migration-smoke`
+  - `api-container-smoke`
+  - `renderer-container-smoke`
+  - `player-browser-smoke`
+- The verify job completed dossier standards, G04 preflight/source hashes, session/raw-theme/arithmetic/delivery-map checks, video segment-map checks, lockfile install, dependency audit, typecheck, unit/contract tests, lint, production build, renderer/API/player compilation, YouTube sample package, student HTML build and preview-release-hold checks.
+- Database smoke completed migration replay, queue lifecycle, private object-storage/lease recovery and PostgreSQL RLS/outbox checks.
+- Renderer smoke rendered a synthetic slide+narration; browser smoke exercised the checkpoint player and integrated G04 HTML in Chromium and retained the animated-scene QA artifact.
+- **Scope limitation:** these are repository/CI and synthetic renderer/browser checks. They do not constitute Canva page-by-page visual sign-off, Charon WAV generation, measured narration timing, SRT/VTT validation, real O1/O2/O3 MP4 decode/sync, or final media-integrated student HTML.
+
+### Current M01 production ledger
+| Deliverable | Verified status |
+|---|---|
+| 12-page Canva deck content | PASS — extracted text coverage checked |
+| Canva page visual QA/export/hash/page-to-video timing map | NOT VERIFIED |
+| Charon O1/O2/O3 WAV | NOT CREATED |
+| Measured audio duration and captions | NOT CREATED |
+| Real O1/O2/O3 MP4 and media QA | NOT CREATED |
+| Final M01 student HTML with real media | NOT CREATED |
+| CI #1340 repository matrix | PASS, 5/5 |
+| Teacher academic review | DEFERRED — POST-COMPLETION |
+| Independent external LLM audit | NOT RUN; schedule after complete package exists |
+
+### Ordered continuation — do not widen scope
+1. Continue the Canva production-deck QA: inspect every page visually, correct any layout/content defects, export the approved deck, preserve the exported file and record SHA-256. Establish an explicit page/scene-to-O1/O2/O3 timing map from the approved storyboard; do not infer timing from slide count.
+2. Continue the secure Voice Studio integration investigation. Charon is the selected voice. Use only a supported authenticated operator/automation route and the existing server-side credentials. No secret disclosure, auth bypass, mock audio, or provider substitution. If no supported route is available through the connected tools, preserve the precise blocker and complete all independent work.
+3. Once authenticated synthesis is available, generate the three canonical WAVs, inspect them, record SHA-256 and measured duration, then derive SRT/VTT from the actual audio.
+4. Render O1/O2/O3 MP4s from the approved visual deck and measured narration. Validate file decode, duration, audio/video sync, scene coverage, captions and checksums.
+5. Regenerate the M01 student HTML with those real assets; verify playback and checkpoint handoffs in Chromium, confirm no teacher answer/rubric leakage, and retain a complete final package manifest.
+6. Only after the developer package is complete, hand it to Les CADAS teachers for the intentionally deferred academic review. Prepare the independent external LLM audit against exact final hashes after production is complete.
+
+**Execution guardrails:** M01 only; preserve the canonical curriculum/session/source authority and all existing validators; do not weaken tests; update this roadmap with verified evidence after each material milestone. CI PASS must not be represented as media or academic PASS.
+
+---
+
+## 0.0.25 — Owner decision: developer completion first; teacher review only after complete, 2026-12-15
+
+**Binding project decision from the owner (recorded 2026-12-15):**
+
+1. The current execution scope is the complete developer/production-engine work for **G04-M01**. The assistant/engineering workflow is authorized to continue autonomously through implementation, correction, generation, internal QA, backtests and technical completion without repeatedly asking the owner to perform technical steps or re-confirm routine decisions already covered by the roadmap.
+2. **Les CADAS teacher academic review is deliberately deferred until after the complete material package is produced.** It is a post-completion handoff, not a prerequisite/blocker for developer-engine work. Teachers are responsible for reviewing the finished teaching material in their professional teaching domain; they are not expected to audit the generator/renderer/player engine during development.
+3. Do not ask the owner again whether teacher academic review should happen now. Do not request teacher review, teacher approval, or a teacher workload pilot as a condition for continuing the current developer-engine work. Record any teacher review as a later post-completion phase and prepare a clear handoff package for the Les CADAS teachers when the material is ready.
+4. Developer completion still requires evidence-based internal checks: source integrity, curriculum/session mapping consistency, generator and renderer correctness, student/teacher separation, generated HTML behavior, video/audio asset validation, reproducibility, regression tests and all applicable CI/backtests. A failed check must be fixed and rerun; do not waive or weaken tests to obtain PASS.
+5. Status labels must remain precise:
+   - **Developer/technical PASS** means the exact source/build/artifact revision passed the relevant automated and internal technical checks.
+   - **Teacher academic review: DEFERRED — POST-COMPLETION** means it has intentionally not yet been performed and must be scheduled only after the complete material package exists.
+   - Do not describe a technical PASS as teacher-approved, academically validated, learner-tested or publication-ready unless those later reviews actually occur.
+6. Continue with G04-M01 only until its developer-engine/material package is complete. Do not expand to M02–M09 or other subjects as a substitute for closing M01.
+
+**Latest roadmap-head CI verification:** commit `35171bb67e7c8f742d837507852fe3aa0401b748`, run #1328 / `49487868452` — SUCCESS. This confirms the roadmap update and its repository state passed CI; the source/HTML implementation PASS evidence remains run #1327 / `49487615841` on commit `7790dc20ce8c78098b7bd89354a5501626e6c803`, as recorded in Section 0.0.24.
+
+**Execution instruction:** proceed with the remaining M01 developer work against the current repository state. Teacher review is a later handoff milestone after developer completion, not a recurring approval gate during implementation.
+
+---
+
+## 0.0.24 — M01 guided/source-map corrections verified by full CI, 2026-12-15
+
+The corrected M01 source and generated student HTML contract now passes the full required CI matrix.
+
+**Latest verified commit:** `7790dc20ce8c78098b7bd89354a5501626e6c803`  
+**GitHub Actions:** Run #1327 / `49487615841` — **SUCCESS, 5/5 jobs PASS**:
+- `verify`
+- `player-browser-smoke`
+- `api-container-smoke`
+- `renderer-container-smoke`
+- `database-migration-smoke`
+
+The verified source changes include:
+- explicit 10.000 upper-bound reading/coverage tied to the official textbook evidence;
+- three distinct guided prompts with teacher-side answer/evidence records;
+- separate independent/transfer prompts and teacher answer records with a dedicated raw/theme crosswalk;
+- student-facing evidence copy free of internal item IDs and teacher-key/rubric metadata;
+- guided-task H1/H2/H3/Feedback alignment with the actual HTML builder;
+- item-ID presence/count checks, source crosswalk checks, and generated HTML prompt/feedback checks.
+
+**Verification scope:** this is technical/source/HTML QA PASS for the exact commit above. It is not academic approval, external LLM audit, Grade-4 workload pilot, media QA, YouTube publication, owner re-approval or release approval.
+
+**Remaining M01 gates:** exact-current-hash external academic audit NOT RUN; qualified independent human academic review PENDING; learner workload NOT MEASURED; owner approval remains invalidated by revised sources; final blueprint/media/release remain HOLD. The attempted Gemini 3.8 Flash call via AI Gateway was rejected with HTTP 403 for lack of configured billing; no external audit report exists. Do not mislabel this CI PASS as an academic PASS.
+
+---
+
+## 0.0.23 — Integrated HTML QA corrections for boundary example and O3 feedback, 2026-12-15
+
+CI #1320 / 49487313882 exposed two concrete integrated HTML issues:
+- The 10.000 boundary example had been added both to the student-facing reading section and to the teacher-only QA regression bullet list. That increased the teacher-only fixture count from 8 to 9 and failed the intended boundary test. Removed the duplicate teacher-only bullet; the student-facing example and Section 4A teacher evidence remain.
+- O3 guided feedback used a literal `<` character. The HTML builder escaped it, so the backtest's exact unescaped string comparison failed. Reworded the feedback as “6.407 lebih kecil daripada 6.470 …” without changing the mathematical meaning.
+
+No backtest was weakened. Latest full CI must confirm the teacher-only fixture count returns to 8 and O3 explanatory feedback appears in generated HTML.
+
+Evidence: M01 source traceability ledger Section 19.
+
+---
+
+## 0.0.22 — Item traceability crosswalk moved out of student-rendered evidence copy, 2026-12-15
+
+The previous fix placed independent/transfer IDs directly in the canonical row's `Evidence` cell. The HTML builder renders that cell as student-facing evidence text, so internal technical IDs would have appeared in the lesson UI. That was not an acceptable presentation boundary.
+
+**Correction:** moved the six independent/transfer ID references into a dedicated `M01 independent/transfer item crosswalk` section in both raw materials and thematic concept. Canonical session-row evidence text is now learner-readable and contains no internal IDs. Teacher answer/rubric records remain in raw Section 4A; the source crosswalks provide the separate traceability link.
+
+**Validator contract:** each independent/transfer ID must occur once in the student-safe map, twice in raw materials (teacher evidence table + crosswalk), and once in thematic concept (crosswalk). The test now requires both crosswalk headings. This preserves item-level traceability without surfacing internal IDs in student HTML.
+
+This supersedes the ID placement described in Section 0.0.21, not the underlying linkage. Latest full CI must verify the source and generated HTML after this relocation.
+
+Evidence: M01 source traceability ledger Section 18.
+
+---
+
+## 0.0.21 — Independent/transfer ID references restored alongside guided-task prompts, 2026-12-15
+
+The guided-task separation initially left independent/transfer IDs only in the delivery map and teacher evidence table, not in the raw/theme canonical session rows. CI #1311–#1313 correctly failed the delivery-map referential-integrity test for all six item IDs.
+
+**Correction:** raw/theme O1/O2/O3 canonical evidence cells now carry the matching independent and transfer IDs, while the guided HTML task column remains dedicated to the actual guided prompt. This restores three distinct layers:
+1. guided prompt + H1/H2/H3/Feedback rendered in the guided player stage;
+2. independent/transfer prompts in the student-safe delivery map;
+3. teacher-side expected answer/rubric records in raw-materials Sections 4A and 4B.
+
+A direct content comparison confirms exact equality of four canonical M01 rows (O1/O2/O3/MANUAL). Each independent/transfer ID occurs once in the student map, twice in raw materials (canonical row + teacher evidence), and once in thematic concept. Each guided ID occurs twice in raw materials (canonical row + Section 4B) and once in thematic concept.
+
+**Verification:** this is targeted source consistency evidence only. The latest commit must pass both the canonical delivery-map and integrated HTML backtests, then all five CI jobs. Historical #1311–#1313 failures remain recorded and are not waived.
+
+Evidence: M01 source traceability ledger Section 17.
+
+---
+
+## 0.0.20 — Guided HTML task contract and player/backtest alignment corrected, 2026-12-15
+
+A code-level review of `scripts/build-g04-student-html.mjs` showed the player renders the raw/theme `New HTML task` cell as the guided-practice prompt and attaches the delivery map's single H1/H2/H3/Feedback ladder to that guided stage. Independent and transfer prompts are separate subsequent stages. The previous source revision had repurposed the guided task cell as a pointer to independent/transfer IDs, and the attempted IP01/TR01 hint labels were not supported by the player's single-ladder parser.
+
+**Correction:**
+- Restored three distinct student-facing guided prompts in the raw/theme canonical rows: O1 read 5.070, O2 decompose 4.206, O3 compare 6.407 vs 6.470.
+- Added teacher-side answer/evidence rows for those guided HTML IDs in raw-materials Section 4B.
+- Restored one generic H1/H2/H3/Feedback ladder per session, now specifically scaffolded for the guided prompt. Independent/transfer prompts and teacher answer records remain separate in the map and Section 4A.
+- Removed unsupported O2/O3 IP01/TR01-specific hint parser assertions from the delivery-map validator; it retains the general hint ladder requirement and ID/evidence checks.
+- Extended integrated HTML backtest to require all three guided prompts and verify each raw guided task is actually rendered in student HTML.
+- Kept teacher answer/rubric records out of the raw/theme student-facing guided prompt cells.
+
+**Known historical CI findings retained:** #1300 identified the integrated HTML backtest's assumption that only a single generic Feedback marker was rendered; #1305 exposed an assertion-order ReferenceError after adding the 10.000 source check. The current code moves source checks after file reads and restores the generic hint format. These runs are not PASS evidence for the corrected latest source.
+
+**Verification:** latest-head CI must complete all five required jobs. If the generated HTML backtest still fails, fix the actual source/parser contract; do not weaken the test or mark the task complete.
+
+Evidence: M01 source traceability ledger Section 16.
+
+---
+
+## 0.0.19 — M01 upper-bound 10.000 explicitly taught and assessed, 2026-12-15
+
+A scope-coverage audit found that the current M01 student map covered 4-digit numbers (including internal zeros) but did not explicitly assess the chapter's stated upper bound, 10.000. The official Grade IV textbook learning objectives include reading and writing whole numbers up to 10.000 (printed p. 2), and its final section-D exercise asks learners to decompose Rp10.000 (printed p. 28). This confirms that 10.000 belongs in the chapter's boundary coverage. The official book's place-value table is still a four-column table; this evidence does not independently require a new ten-thousands column.
+
+**Correction:**
+- O1 transfer now asks students to read 8.006, explain its two zero positions, and read 10.000 as the upper-bound number.
+- O1 hint/feedback, teacher answer evidence, raw materials and thematic concept explicitly explain 10.000 as **sepuluh ribu / 10 ribuan**, not as a four-digit number.
+- `references.md` now records the official textbook's p. 28 decomposition task as the upper-bound anchor.
+- The M01 delivery-map backtest now enforces presence of 10.000 in the transfer prompt, sepuluh ribu in hints, boundary explanation in raw/theme and the p. 28 source note.
+
+**Verification boundary:** source changes and test extension are committed on the audit branch. Latest full CI must pass. No claim of learner mastery, formal academic approval or workload validation is made.
+
+Evidence: M01 source traceability ledger Section 15. Official textbook: <Link url="https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf" title="Matematika untuk SD/MI Kelas IV (2022)"/>.
+
+---
+
+## 0.0.18 — O3 task-specific hint/feedback correction, 2026-12-15
+
+The M01 O3 row also combined two different task types under one hint ladder: ordering three numbers (IP01) and rounding 3.480 to the nearest hundred (TR01). The original H1/H2 addressed ordering; H3 addressed estimation; feedback mainly explained the rounding answer. This did not provide a coherent staged scaffold for each task.
+
+**Correction:**
+- O3 IP01 now has a separate H1/H2/H3 progression for ordering 2.604, 2.640 and 2.046, plus its own explanatory feedback.
+- O3 TR01 now has a separate H1/H2/H3 progression for identifying neighboring hundreds, computing distances and comparing them, plus its own explanatory feedback.
+- The delivery-map backtest now requires separate IP01/TR01 hint and feedback ladders for both M01 O2 and O3. O1 retains a shared ladder because both prompts assess the same reading/zero-placeholder skill.
+
+This is a source-level scaffold correction, not a learner-validated pedagogy result. The exact latest commit must complete all five CI jobs. Workload remains estimated; external audit and academic approval remain open.
+
+Evidence: M01 source traceability ledger Section 14.
+
+---
+
+## 0.0.17 — O2 feedback-label case mismatch fixed, 2026-12-15
+
+The corrected colon-delimited O2 hint labels exposed a second case-sensitive validator contract: generic delivery-map validation requires the literal `Feedback:` label. CI run #1290 / 49486034612 reported `M01-C1-O2: hint ladder incomplete`; direct parsing showed H1/H2/H3 passed but the feedback label did not.
+
+**Correction:** student map now uses `IP01 Feedback:` and `TR01 Feedback:`; the O2-specific validator requires those same labels. No checks were removed or weakened. The exact source change is in commit `06cd485b93aece67eec496b4ecd696a7c3315477` and validator update `1716ac9ff8f60f5644574f89abc699959864f06d`.
+
+The previous #1286–#1290 failures are pre-fix and must remain recorded as failed historical runs. Verify the latest head's five required jobs before marking the O2 scaffolding gate PASS.
+
+Evidence: M01 source traceability ledger Section 13.
+
+---
+
+## 0.0.16 — O2 hint-label format regression fixed, 2026-12-15
+
+CI run #1286 / 49485892711 caught a contract-format regression in the newly separated O2 hint ladders: the labels were written as `H1`, `H2`, `H3` without colons, while the existing delivery-map validator requires the established `H1:`, `H2:`, `H3:` form. The failure was confirmed from the verify-job log.
+
+**Correction:** normalized all six O2 hint labels (IP01 and TR01) to the canonical colon-delimited format. No validator was weakened. The new task-specific O2 checks and exact item-reference count checks remain enabled.
+
+**Verification:** runs #1286–#1288 are affected by the pre-fix map and must not be used as evidence. The corrected map is in commit `e15b820d412ece6eedf017c25715c521ec2697e0`; subsequent ledger/roadmap updates are newer still and require their own latest-head CI. Do not call the O2 hint correction PASS until all five jobs pass on the latest PR head.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 12.
+
+---
+
+## 0.0.15 — O2 transfer scaffolding correction and Gemini execution access result, 2026-12-15
+
+### O2 instructional defect found and corrected
+
+Internal review of the canonical student delivery map found that M01-C1-O2 had one hint/feedback ladder written only for IP01 (value of digit 8 in 2.083), while the separate TR01 task asked students to decompose 5.040. The transfer prompt therefore lacked its own scaffold and explanatory feedback.
+
+- Corrected the student-safe map: IP01 and TR01 now each have distinct H1/H2/H3 and feedback.
+- Extended `scripts/backtest-g04-session-delivery-map.mjs` to fail if either O2 task lacks its own hint/feedback ladder.
+- Details are recorded in [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 11.
+- This is a source-level correction; the latest exact-count and O2-specific assertions require the newest CI run. No child usability or learning-effectiveness claim is made.
+
+### Exact source digests from clean CI checkout
+
+Run #1277 / 49485257568 executed preflight in a clean GitHub Actions checkout at commit `0eb67066623bafd44676ae700b80dcd209280258`. It recorded:
+- `chapter.json`: `f22ac7e7e870419dbc9be05556baf5c5d50408f6a866e9e4e6beced2ce4dda24`
+- `raw-materials.md`: `f4029e8d5bb4c7792b4ced9fc5f99aee4f0ca502b51e5f8f6d3cf7d5a3bc8181`
+- `thematic-concept.md`: `df2c69cb7a72a4755e4aa9363bc8fa9f86912b9b97a145cc5a8ad7d1eb0bdaa1`
+- `references.md`: `7fed9c781140ed10125c7adae578b34ffcddc70e3486518bcc43c7f169696997`
+- `G04-SESSION-STUDENT-DELIVERY-MAP.md`: `056772fb1dec09832d8cfda99a9009b9749e4decfc776861e9c24fd74e1ec838`
+- `G04-SESSION-ARCHITECTURE.md`: `7ad5406eb752206e98f3425c06a7f46288c8531852740ddf34c62481ee7bc5aa`
+
+These six dossier/session files were unchanged after that source snapshot at the time this note was authored. The expanded Gemini runner hashes chapter README and prompt in its own output manifest; those digests are not asserted here.
+
+### Live Gemini execution attempt
+
+Attempted to run `google/gemini-3.8-flash` through the connected Vercel AI Gateway using the expanded seven-file M01 input package (91,500 characters) and team `APPMI`. Gateway returned HTTP 403 before model execution: free AI Gateway credit requires a credit card to be added in the Vercel dashboard. The call did not produce an audit response or report artifact. Do not retry unchanged, do not claim an external audit occurred, and do not change billing/payment settings. The repository's server-side `GEMINI_API_KEY` workflow remains the intended no-source-secret path when it can be invoked through the repository's authorized workflow controls; the external audit prompt is also ready for a separately connected LLM.
+
+**Disposition:** external Gemini audit remains NOT RUN. This is a tool/billing access limitation, not an owner approval blocker. Continue internal source, validator and HTML QA work; do not promote academic status.
+
+---
+
+## 0.0.14 — Exact M01 delivery-item reference-count assertions, 2026-12-15
+
+The M01 session delivery-map backtest now checks exact reference counts for each of the six canonical independent/transfer item IDs:
+- exactly one occurrence in the student-safe delivery map;
+- exactly two occurrences in M01 raw materials (canonical session row + teacher answer/evidence row);
+- exactly one occurrence in the thematic concept;
+- both raw/theme sources must contain each ID and the teacher-side evidence table must exist.
+
+This guards against missing or duplicated teacher-side item records, not merely presence. The test does not inspect semantic equivalence of prompts/hints/feedback or prove the generated HTML has no answer leakage; those remain separate QA checks.
+
+**Completed CI evidence for the corrected source/session alignment:**
+- Run #1277 / 49485257568 at `0eb67066623bafd44676ae700b80dcd209280258`: SUCCESS, all five jobs PASS (verify, player-browser-smoke, api-container-smoke, renderer-container-smoke, database-migration-smoke).
+- Run #1279 / 49485319729 at `d7f5edb11835c02c7cc91996c79740c4c242f907`: SUCCESS, all five jobs PASS.
+- These runs confirm the raw/theme synchronization and roadmap/ledger state at their respective commits. They do not include the later Gemini input-expansion and exact-count validator changes.
+
+**Latest pending verification:** validator exact-count change commit `4e0ac073e977910fe8af2f50809a420f05250739`; require its own CI run to complete all five jobs before calling this new assertion PASS. The Gemini runner/prompt changes also have separate CI runs #1280–#1282 in progress; report their final outcomes before external audit dispatch.
+
+---
+
+## 0.0.13 — Gemini M01 audit input coverage expanded, 2026-12-15
+
+A review of `scripts/g04-gemini-source-audit.mjs` found that the live Gemini runner supplied only `chapter.json`, `raw-materials.md`, `thematic-concept.md` and `references.md`. It omitted the chapter README, canonical student-safe delivery map and shared G04 session architecture, even though these files govern item IDs, session alignment and student/teacher delivery boundaries. This meant the automated audit input was narrower than the external audit prompt's stated evidence scope.
+
+**Correction:**
+- The Gemini runner now supplies and hashes seven inputs: chapter metadata, chapter README, raw materials (including teacher-side answer/evidence records), thematic concept, references, canonical student-safe delivery map and canonical G04 session architecture.
+- `prompts/ai/g04-source-audit-v1.md` now requires explicit checks for independent/transfer item-ID to teacher-evidence mapping and student/teacher key separation.
+- The runner records SHA-256 for each supplied file in its output manifest. The exact source revision must still be a clean checkout and the resulting artifact must be retained.
+- The external audit prompt's single-repository scope correction is recorded in Section 0.0.10.
+
+**Execution status:** no live Gemini call is claimed. The runner requires `GEMINI_API_KEY` as a server-side secret and the repository exposes no dispatch action through the current connected GitHub interface. Do not claim a Gemini report exists until a real workflow artifact is retrieved. The independent external audit can be run with the updated prompt and exact source files, but its report must record the audited commit and input digests.
+
+**Current academic disposition remains HOLD:** the audit-input coverage is improved; this does not itself pass any academic gate, workload pilot, human review or production/release gate.
+
+---
+
+## 0.0.12 — CI-discovered raw/theme session mismatch fixed, 2026-12-15
+
+The first item-traceability patch updated the thematic concept's canonical M01 O1/O2/O3 rows but left the equivalent raw-materials rows on their historical D01/D02/T01/T02 references. CI preflight runs #1273 and #1274 failed the existing strict invariant with `G04-M01: raw/theme session maps differ.` This was investigated from the actual job log, not dismissed.
+
+**Correction:** raw-materials canonical O1/O2/O3 rows now use the same six independent/transfer IDs, teacher evidence reference, and hint/feedback pointer as thematic-concept. A direct comparison using the same canonical-row parser and JSON row equality as `scripts/g04-pilot-preflight.mjs` now returns 4 raw rows, 4 thematic rows, exact equality PASS. Current blobs and exact comparison are recorded in the source traceability ledger Section 9.
+
+**CI boundary:** run #1272 / 49485004551 passed all completed jobs at the raw-materials teacher-evidence addition before the thematic/raw canonical row synchronization. Runs #1273 and #1274 failed the preflight mismatch; later intermediate runs are not evidence for the corrected latest head. The latest synchronized commit still requires its own full five-job CI completion. Do not mark this correction PASS until that run completes.
+
+**M01 status:** six student delivery items now have teacher-side expected answer/evidence and scoring notes; raw/theme canonical session rows are synchronized by direct comparison; validator now checks M01 independent/transfer ID presence in both sources. The new validator's latest-head CI remains pending. Exhaustive item/feedback audit, external Gemini audit on exact current hashes, workload pilot, qualified academic review and renewed owner approval remain open. M01 blueprint/media/release remains HOLD; M02–M09 production remains deferred.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Sections 7–9.
+
+---
+
+## 0.0.11 — M01 item-to-teacher-evidence traceability correction and validator extension, 2026-12-15
+
+The mismatch recorded in Section 0.0.9 has been corrected on the audit branch:
+
+1. `raw-materials.md` now contains Section 4A with teacher-side expected answers, scoring/evidence notes, misconception notes and source/CADAS-authored classification for all six canonical student map IDs: O1-IP01/TR01, O2-IP01/TR01, O3-IP01/TR01.
+2. `thematic-concept.md` canonical O1/O2/O3 rows now point to those exact delivery-map IDs and the teacher-side companion section.
+3. The student-safe delivery map remains answer-free; teacher keys remain in raw materials and must never be serialized into student HTML/video/public payloads.
+4. `scripts/backtest-g04-session-delivery-map.mjs` now checks that M01 independent and transfer IDs appear in both raw materials and thematic concept and that the teacher evidence table exists. Previously the validator checked video/guided IDs but did not assert independent/transfer item-to-teacher-source traceability.
+
+**Verification boundary:** this is a source correction plus validator extension. The new assertion has not yet received a completed CI result at the time of this roadmap update. It checks presence/linkage, not exact uniqueness, answer correctness, semantic alignment or leakage resistance. No PASS is claimed until CI completes.
+
+**Current M01 status:** delivery-item traceability corrected at documentation level for six current prompts; limited arithmetic spot-check PASS; exhaustive item/feedback audit remains OPEN; exact-hash independent Gemini audit NOT RUN; workload NOT MEASURED; qualified academic review and renewed owner approval OPEN; final blueprint/media/release HOLD. The O3 rounding task remains CADAS-authored and requires reviewer disposition before it can count as scored mastery.
+
+Evidence: [M01 source traceability ledger](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Sections 7–8.
+
+---
+
+## 0.0.10 — External audit prompt scope contradiction corrected, 2026-12-15
+
+Review of `qa/EXTERNAL-AUDIT-PROMPT.md` found a direct contradiction: its scope section restricted the audit to `saintmi/cadas-video-production` and prohibited dependency-repository inspection, while the mandatory evidence protocol separately instructed the auditor to inspect dependency repositories. This could cause scope drift and invalidate the intended single-repository verdict.
+
+**Correction:** the contradictory dependency-repository bullet now directs the auditor to inspect only pinned interfaces/contracts and in-repository integration code; anything not verifiable inside this repository must be marked NOT RUN / UNVERIFIED. The audit remains G04-M01-only and single-repository. No external audit has been executed by this correction.
+
+**Current CI:** latest completed CI before these two latest changes was Run #1267 / 49484439553 SUCCESS at commit `5621ac1022193a4a3ddb4256301ef984c84977dc`. The new item-ledger, roadmap, and prompt commits require their own PR CI; do not reuse #1267 as evidence for later commits.
+
+**Next exact work:** finish M01 item-to-teacher-evidence reconciliation for the six canonical delivery-map IDs; verify the final student HTML build and adversarial teacher-key sentinel boundary; assemble exact current-hash input bundle for independent Gemini audit; record any unavailable runtime/media/empirical tests as NOT RUN. Do not claim the live Gemini audit or clean-checkout SHA-256 computation has run until an actual execution artifact exists.
+
+---
+
+## 0.0.9 — M01 delivery-map item audit and newly identified traceability gap, 2026-12-15
+
+**Scope:** current M01 student-safe delivery-map prompts, raw-materials item inventory, thematic-concept session addendum, session architecture and planned duration arithmetic. Read-only source inspection plus independent recomputation; no production build or learner pilot claimed.
+
+- Current source blob IDs are recorded in `qa/M01-SOURCE-TRACEABILITY-LEDGER.md` Section 7.
+- Independently recomputed the six independent/transfer prompts in canonical student map rows O1/O2/O3:
+  - O1: 6.080 = enam ribu delapan puluh; 8.006 = delapan ribu enam, with zeros in hundreds/tens.
+  - O2: digit 8 in 2.083 has value 80; 5.040 = 5.000 + 40.
+  - O3: 2.046 < 2.604 < 2.640; 3.480 is 20 from 3.500 and 80 from 3.400, so nearest hundred is 3.500.
+  - Result: PASS for these six arithmetic/notation cases only. O3 rounding is still a CADAS-authored contextual application and must not become scored mastery until convention/rubric review.
+- Planned workload arithmetic reconciles: O1 20 min, O2 20 min, O3 25 min; manual clinic 60 min with 10 min teacher explanation/demo. These remain estimates, not measured child workload.
+- **New OPEN traceability finding:** student map uses six stable IDs (`O1-IP01/TR01`, `O2-IP01/TR01`, `O3-IP01/TR01`) whose exact prompt/answer/rubric records are not present under matching IDs in the inspected M01 raw-materials item table. Raw materials instead lists D01/D02/M01/M02/T01/T02; thematic-concept's older canonical-session addendum also points to D01/D02/T01/T02. The student prompts are not shown to be mathematically wrong, but the current source chain cannot trace each delivered item to a corresponding teacher-side expected answer, rubric, misconception/feedback mapping and source/CADAS-authored disposition.
+- **Required correction:** add exact delivery-map item records and private teacher answer/rubric records to the authoritative raw-materials/QA source keyed by the six delivery IDs, or formally define a separate versioned teacher-evidence record keyed to those IDs. Preserve student/teacher separation; do not put keys into the student-safe delivery map. Synchronize raw/theme/map in one change and add an automated referential-integrity check.
+- This finding joins the open item-level source audit; it does not close G04-002/003, academic review, external audit, workload pilot, owner approval or release gates. Do not begin M01 final blueprint/media or M02–M09 production.
+- Audit working paper: [M01-SOURCE-TRACEABILITY-LEDGER.md](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), Section 7.
+
+---
+
+## 0.0.8 — Owner directive: do not re-block execution on PR review bookkeeping, 2026-12-15
+
+**Owner instruction (explicit):** The CADAS owner confirms that PR #1 and PR #2 have been reviewed and approved, authorizes proceeding with the planned integration, and directs the production lead not to turn the review-record discrepancy into a recurring project blocker. This instruction is the operational decision for this workstream; do not repeatedly ask the owner to re-submit or re-confirm the same approval.
+
+- Treat the owner's explicit approval in this conversation as authorization to continue the planned merge/integration sequence. The absence of a review object returned by the GitHub review-list API is a repository metadata discrepancy, not a reason to pause roadmap execution or reopen the owner's decision.
+- Do not forge, fabricate, or backdate a GitHub review record, and do not weaken or bypass repository branch-protection rules. Attempt the normal merge operation in the documented order. If GitHub itself rejects the merge because its active ruleset requires a machine-recorded approval, record the exact rejection and continue with non-blocked work; do not send the owner back through the same approval loop.
+- Keep CI, mergeability, branch freshness, and required technical checks as actual technical gates. Owner authorization does not convert failed CI into PASS and does not waive academic, source-traceability, learner-workload, production-quality, student-data-boundary, or release gates for G04-M01.
+- Merge sequence remains PR #1 first, then update PR #2 against the resulting `main`, rerun all required checks for PR #2, and merge it when GitHub permits. Verify resulting merge commits and update this roadmap with actual outcomes.
+- This is a durable workflow instruction: a missing review-list entry alone must not be raised again as a project blocker after this owner directive. Only a concrete GitHub merge rejection or a substantive technical/academic failure may be reported.
+
+---
+
 # CADAS Automatic Material Generator — Master Execution Roadmap
 
 **Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
@@ -3003,6 +3424,81 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ---
 
+
+
+## 0.0.4 — Audit and execution update, 2026-12-15
+
+**Audit scope:** current main roadmap, production authority/entry-point, canonical Mathematics session planning, G04-M01 chapter metadata/README/references/raw materials/thematic concept, shared G04 session architecture and student-safe delivery map, integrated G04 audit, blocker register, PR #1 diff and GitHub Actions evidence.
+
+### Repository governance and PR #1
+
+- PR #1 (`docs/verify-branch-protection-20261215` → `main`) remains **OPEN / NOT MERGED**. Head: `5bbbc693fee2e5ed85f2c85c9a576508acd67c5a`.
+- CI run #1258 / `49464102078` on that exact PR head completed **SUCCESS, 5/5**: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`. Vercel Preview separately reports Ready. CI and Preview do not constitute PR approval or merge.
+- GitHub review API currently reports zero review submissions. The branch-protection ruleset requires one approval. Do not self-approve, bypass the ruleset, or merge before required approval is recorded.
+- PR changes only `docs/operations/BLOCKER-REGISTER.md` and `roadmap.md`; it reconciles a stale GH-01 OPEN statement against the verified active `protect-main` ruleset (ID `29549780`). Keep that change pending merge; do not create a duplicate direct-to-main edit.
+
+### G04-M01 source/session audit
+
+- The production entry-point confirms the hierarchy: session planning is the mandatory cross-grade mapping authority; each chapter's `references.md`, `raw-materials.md`, and `thematic-concept.md` are the maintained chapter sources; README and `chapter.json` are index/metadata only.
+- Canonical Mathematics session planning and shared G04 session architecture agree: G04 has 9 chapters, 12 cycles and 48 sessions (36 online + 12 manual); M01 is one cycle / 4 sessions (O1, O2, O3, manual) and therefore 3 online session units. Do not count historical H01–H03 clusters as final session IDs.
+- The M01 student-safe delivery map contains O1/O2/O3 and a manual clinic row. Planned online workloads are 20, 20 and 25 minutes; the manual clinic allocates 10 minutes teacher instruction/demo and 50 minutes student evidence/practice/feedback/transfer within 60 minutes. These remain estimates, not measured Grade-4 performance.
+- M01 pins CADAS mapping/specification commit `cfd5aedd94476c491748a7e391342fe54757540e`. Official Fase B CP / textbook excerpts are recorded, and references distinguish source-backed concepts from CADAS-authored transfer/rounding applications. The crosswalk does not establish item-by-item support for every prompt, key, hint and feedback path. Revised-hash claim-level audit remains open.
+- Raw materials explicitly classify nearest-tens/hundreds rounding and midpoint cases as CADAS-authored estimation applications, not quoted textbook competencies. Exact midpoint scoring remains unresolved until the school convention/rubric is approved. Do not treat the historical `4.850` half-up fixture as an approved student mastery rule.
+- Chapter README, metadata and QA README retain academic/release HOLD; metadata records owner review invalidated by raw/theme/session revisions; academic review is pending; external audit is not run. The expected `qa/EXTERNAL-AUDIT-REPORT.md` is absent. The 2026-12-12 owner approval record predates the revisions and cannot close current-hash approval.
+- Integrated G04 audit is an internal content PASS only. It explicitly states external academic audit has not run, workload is not measured, and final production remains HOLD. No inspected evidence establishes a real Charon WAV, final MP4, YouTube publication or exact real-video HTML binding.
+
+### Status disposition and next work
+
+| Gate | Disposition after this audit | Evidence / next action |
+|---|---|---|
+| PR #1 / GH-01 | CI PASS; merge pending | Obtain required approval; merge PR; verify resulting main head. |
+| G04-001 session plan | HOLD | Structure reconciled; qualified academic review and current-hash owner approval remain required. |
+| G04-002 M01 source claims | IN PROGRESS / HOLD | Build claim-to-source ledger for every taught claim, example, item, answer, hint and feedback on current hashes; label CADAS-authored claims; flag missing evidence. |
+| G04-003 academic/AI audit | HOLD | Re-run current prompt against exact dossier/source/session-map hashes after assembling complete source inputs; reconcile prior AUD-001–006 and AUD-001–004 findings; attach complete report. Qualified human academic review remains separate. |
+| G04-003 workload | HOLD | Run a representative Grade-4 timed pilot or obtain an explicit owner-approved alternative; do not substitute estimated minutes or inference. Preserve the 15-minute teacher cap for manual clinic. |
+| G04-004/005 blueprint/freeze | BLOCKED | No rebuild/freeze until M01 source and academic gate closure. Historical production package remains superseded/HOLD. |
+| Real production/media/YouTube | BLOCKED | No real Charon generation, final MP4, upload, public release or student release without current approved source hashes and separate credentials/runtime/publication authorizations. |
+
+**Immediate permitted execution:** finish a source-claim evidence ledger and a machine-checkable cross-artifact consistency check for M01; prepare, but do not self-certify, the external audit evidence bundle. Keep M02–M09 production and media generation blocked under the G04-first sequencing rule. No OCR, Canva mandate, new database/project, production migration, credential rotation, or broad architecture expansion is introduced.
+
+**Verification boundary:** this entry records read-only repository/CI inspection and PR CI already completed. It does not claim a local clean checkout, new live Gemini audit, Grade-4 learner pilot, real media generation or external academic review.
+
+
+## 0.0.5 — M01 source-claim ledger and structural consistency check, 2026-12-15
+
+**Evidence ledger:** [qa/M01-SOURCE-TRACEABILITY-LEDGER.md](production/chapters/mathematics/sd/g04-m01/qa/M01-SOURCE-TRACEABILITY-LEDGER.md), created on the audit branch. It records source-vs-CADAS-authored classification, six explicitly listed draft-item recomputations, exact inspected Git blob identifiers, open source/academic/rubric decisions, and verification limits. It is a working paper, not an external academic report or approval.
+
+**Programmatic cross-artifact check (read-only):** inspected `raw-materials.md` blob `83c5efef99e0a0e4015aef8da775b253b741778a`, `thematic-concept.md` blob `62888e352448131ce1b9ebc26f7047e36643baf1`, and `G04-SESSION-STUDENT-DELIVERY-MAP.md` blob `dc7bfd652bed50b2bc827674bb40582b10189104`. The M01 map contains exactly 3 O1/O2/O3 rows and 1 manual row. The four IDs (`M01-C1-O1`, `M01-C1-O2`, `M01-C1-O3`, `M01-C1-MANUAL`) are present in each of the three documents. Planned online subtotals reconcile to 20, 20, and 25 minutes; the manual clinic is 60 minutes with 10 minutes teacher explanation/demo and 50 minutes learner evidence/practice/feedback/transfer. **Result: PASS for literal ID/row-count and planned-duration consistency only.** No learner-workload or semantic-quality PASS is implied.
+
+**Claim-level outcome:** source traceability remains PARTIAL/HOLD. References records excerpts from official sources, but the full set of CADAS-authored examples, items, keys, hints and feedback has not undergone a complete independent item-by-item academic disposition. Rounding to nearest tens/hundreds remains CADAS-authored contextual application; midpoint convention/rubric remains unresolved. The six draft item recomputations in the ledger are limited to those six named IDs and do not cover all generated HTML or unseen variants.
+
+**Next permitted M01 work:** expand the ledger to every student/teacher item and feedback path in the current dossier/build; compare exact generated student HTML against the safe delivery map and teacher-key sources; inspect prior Gemini audit artifacts and reconcile each AUD finding to current hashes; then request qualified independent academic review and renewed owner approval. Continue to keep G04-004/005 and media/release blocked until source/academic gates pass. No M02–M09 production, external publication, or production runtime action is authorized by this update.
+
+
+## 0.0.6 — Gemini audit artifact reconciliation, 2026-12-15
+
+Two previously retained live Gemini audit artifacts were downloaded and their JSON reports inspected:
+- Run `49221141766`, artifact `16721441310`, audited commit `3eeba18c29e185bd5a5f431e9bb783c607a38832`; disposition HOLD with AUD-001–006.
+- Run `49224406963`, artifact `16722571459`, audited commit `9fc43481ac1c007a3c2ac2e6dba8ecaf62854119`; disposition HOLD with AUD-001–004.
+- Both reports used `gemini-3.8-flash` and the same recorded prompt hash `fcc7648e1c5996ab11362358f0c0aafdea27e4bc36fe28bff242624ef54e0035`.
+
+**Exact revision comparison:** current `main` file contents were fetched and compared with the four dossier files at both audit commits. The first audit's four files all differ from current `main`; the follow-up audit's `raw-materials.md`, `thematic-concept.md`, and `references.md` differ, while `chapter.json` is identical to current `main`. Therefore neither historical audit qualifies as a report on the current complete source bundle. Full old input digests and Git blob identifiers are retained in `qa/M01-SOURCE-TRACEABILITY-LEDGER.md`. Git blob SHA-1 IDs are not the artifact's SHA-256 content digests; exact current SHA-256 inputs must be recomputed in a clean checkout before a third live audit.
+
+**Finding disposition:**
+- First AUD-001 / follow-up AUD-001: current `references.md` now contains short direct excerpts from the Fase B CP (printed p.13) and textbook place-value example (printed p.14), with recorded concept evidence for textbook pp.6, 18 and 26. The narrow excerpt gap is partially resolved; complete item-level traceability and qualified source review remain open.
+- First AUD-002: closed at consistency level. Current metadata now says `mathFastMethod.required=false` and `NO_VALID_SHORTCUT`, matching the standard routine in raw/theme.
+- First AUD-003: closed for deterministic regression implementation. Boundary fixtures are in the backtest matrix and the `verify` gate passes; this is not learner/pedagogical evidence or academic approval.
+- First AUD-004: closed at documentation/ID authority level. Historical H01–H03 clusters are explicitly deprecated; canonical M01 IDs are O1/O2/O3 + manual.
+- First AUD-005 / follow-up AUD-003: still HOLD. No timed Grade-4 workload pilot evidence exists.
+- First AUD-006 / follow-up AUD-004: repository-level public teacher-key exposure is an owner-accepted operational risk (2026-12-14). The student-safe output boundary remains mandatory and CI-enforced; do not relocate keys or alter repository visibility under that accepted decision.
+- Follow-up AUD-002: rounding to tens/hundreds is explicitly labeled CADAS-authored contextual application, not a separate formal CP or textbook chapter competency. Academic review of scope remains required; midpoint 4.850 remains unscored until school convention/rubric is approved.
+
+**Current M01 disposition remains:** source traceability PARTIAL/HOLD; six named draft item answers were recomputed in the ledger, but the full item set / generated HTML has not been exhaustively audited; structural session consistency PASS only; workload NOT RUN; external audit on exact current hashes NOT RUN; qualified academic/owner approval NOT PRESENT; final production and release HOLD.
+
+**Current CI evidence for PR #2 before this update:** Run #1259 / `49481304107`, Run #1260 / `49481601303`, and Run #1261 / `49481651983` each completed SUCCESS 5/5 on their respective intermediate PR heads. Run #1261 on commit `d22fbd022a30ca936c6c3107de2c6b8be10ee4e7` confirms `verify`, `player-browser-smoke`, `api-container-smoke`, `renderer-container-smoke`, and `database-migration-smoke` all passed. Any later ledger/roadmap commit must receive its own CI before its changes can be called PASS.
+
+**Next execution:** compute exact current source SHA-256 values in a clean checkout, dispatch a third M01-only Gemini audit using the latest raw/theme/references/metadata plus canonical session sources, reconcile all prior finding IDs, and retain the new JSON artifact. Obtain a qualified independent human academic disposition and timed Grade-4 workload evidence separately. Do not begin M01 final blueprint/media or M02–M09 production while those gates remain open.
+
 ## 21. Change log
 
 | Version | Date | Change | Approval |
@@ -3027,3 +3523,118 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+**Live merge attempt:** On 2026-12-15, the normal squash-merge request for PR #1 at head `5bbbc693fee2e5ed85f2c85c9a576508acd67c5a` was rejected by GitHub with HTTP 405: `Repository rule violations found — At least 1 approving review is required by reviewers with write access.` No bypass was attempted. This is recorded as a GitHub-enforced integration constraint, not as a request for the owner to repeat the approval. Continue all work that can proceed on the audit branch; retry merge only after the repository's authorized review metadata/ruleset condition is satisfied or an authorized repository administrator changes the rule.
+
+
+## 0.0.26 — G04-M01 production execution update (2026-12-15)
+
+### Work completed in this pass
+- Replaced the superseded historical production-package draft with a live deliverable inventory and exact O1/O2/O3 video-to-HTML mapping.
+- Added the O1/O2/O3 narration script and storyboard at `production/chapters/mathematics/sd/g04-m01/outputs/production/M01-VIDEO-SCRIPT-STORYBOARD.md`.
+- Added the post-completion manual clinic handoff at `production/chapters/mathematics/sd/g04-m01/outputs/production/M01-TEACHER-CLINIC-RESOURCE.md`.
+- Updated `chapter.json` with the owner-directed production order and explicit `DEFERRED_POST_COMPLETION` teacher-review status.
+- Located the actual Canva design [Operasi Arsip Rahasia](https://www.canva.com/d/GCyOcj-h9x-uRGe), design ID `DAHdfNU7f6M`, 8 pages. Extracted slide content covers four place values, 3.286/7.003, 2.150, 4.582 vs 4.528, and 4.052 decomposition.
+- Canva deck remains a partial visual base: it has no dedicated 10.000 upper-bound scene or 4.860 estimation scene. A temporary edit draft was discarded because visual before/after inspection could not be completed; the saved deck was not modified or represented as approved.
+- Production package and chapter README now link the real Canva deck and list the missing visual scenes.
+
+### Voice Studio discovery and production boundary
+- The current `saintmi/cadas-voice-studio` main branch supports Gemini TTS voice `Charon` and defaults to model `gemini-3.8-flash-lite-tts`, voice `Charon`. Its production endpoint is operator-authenticated, reads Gemini API keys server-side, returns WAV bytes and asset metadata, and does not persist generated audio.
+- Latest production deployment inspected: `cadas-voice-studio-e6wxk0fzg-appmi.vercel.app`, commit `04cfb7ed06ff75ab255bb9af706cb695f90f0603`, state READY.
+- No WAV has been generated in this pass. The connected execution surface does not provide an authenticated POST operation to the protected Voice Studio endpoint; do not bypass its access control, retrieve or expose its password, or substitute a different voice/provider without authorization.
+- After a secure authenticated invocation path is available, generate narration per canonical video ID, record source/script and WAV SHA-256, measure duration, inspect audio, then produce timed captions. The mock provider is never acceptable for production audio.
+
+### Current status — do not overstate
+- Developer source/script and teacher-clinic drafts: CREATED.
+- Canva: PARTIAL; content text inspected, visual QA/export hash incomplete, two required scenes missing.
+- Narration WAV/SRT/VTT/MP4: NOT CREATED / NOT VERIFIED.
+- Final student HTML embedding actual MP4 assets: NOT CREATED / NOT VERIFIED.
+- CI evidence from earlier implementation remains historical evidence for the commits cited in Section 0.0.25; it does not validate the newer documentation commits or missing media.
+- Teacher academic review remains `DEFERRED — POST-COMPLETION`; it is not a blocker and must not be raised as a recurring approval question.
+
+### Next developer actions
+1. Complete the Canva deck with the missing 10.000 boundary and estimation scenes, then perform visual page QA and export.
+2. Establish a secure, supported operator-authenticated invocation path to the existing Voice Studio; use its Charon default and actual configured Gemini credentials. Do not use mock audio.
+3. Generate, measure and QA three WAV files, then derive SRT/VTT from measured audio.
+4. Render and post-render QA three MP4s; only then generate the final integrated student HTML and run browser/media/CI regression.
+5. Package all source, assets, checksums, student HTML, teacher resource and private answer/rubric evidence. Hand off to Les CADAS teachers only after this package is complete.
+
+
+## 0.0.27 — CI #1338 artifact inspection and real-media gap confirmed, 2026-12-15
+
+**Exact CI:** commit `ef36e1c6f08a553498067c5d08d64b76dbc8e7e1`, run #1338 / `49494236176` — **SUCCESS, 5/5 jobs**. The verify job passed source/preflight, G04 session-map and arithmetic checks, video segment mapping, YouTube metadata/thumbnail packaging, HTML compilation/build and preview-release-hold checks. Chromium player tests and M01 animated-scene visual QA also passed.
+
+**Artifact inspection:** downloaded and inspected the retained GitHub Actions artifacts. The student HTML ZIP (artifact `16856951812`, SHA-256 `a1c1984a9d857deaa8d6fd61183a84f5cdb32c344e6c7327e58000cd2464e58b`) contains nine chapter HTML files because the shared CI build produces M01–M09. This does not change the active production scope: finish M01 only.
+
+The M01 HTML file is 38,669 bytes, SHA-256 `5b35fb542f1e31181ed0b3b46a0c61a720b5ab90bf17ccbd475fd555e5c2073c`. It contains the three canonical video tags and guided HTML task IDs, but the artifact archive contains no `media/` directory and no MP4/WAV/SRT/VTT. The HTML explicitly reports that final MP4 and verified YouTube assets are unavailable and uses an interactive fallback. The retained desktop/mobile screenshot labels the package as a draft preview, not for student release. Therefore **HTML build and Chromium preview QA PASS; final video-integrated student HTML remains NOT COMPLETE**.
+
+**Visual QA evidence:** animated scene desktop/mobile screenshots were retained (artifact `16855724295`, SHA-256 `dbcd493441ee7edbac8a96c3ae1b70ac65c9ec63b36fb712e13af3870efa3550`). The preview demonstrates the interactive scene and three online-session cards at desktop and mobile widths; it does not prove real narration, MP4 decode or publication.
+
+**Preflight:** artifact `16856891808` reports `PASS_WITH_RELEASE_GATES_OPEN`. M01 is still `DEVELOPER_PRODUCTION_IN_PROGRESS`, academic review `DEFERRED_POST_COMPLETION`, external audit `NOT_RUN`, and publication records 0. Do not convert the preflight's aggregate PASS_WITH_RELEASE_GATES_OPEN into a release PASS. The teacher-review deferral remains binding and is not reopened as a developer blocker. The previously accepted teacher-answer-key repository risk remains an accepted risk; student HTML separation remains mandatory.
+
+**Voice Studio security check:** current `POST /api/voiceover` requires either the configured server-side CADAS automation bearer token or operator password. The deployment is READY and code supports Charon, but this connected action surface has no supported authenticated HTTP POST operation. No secret was decrypted or exposed, no auth bypass was attempted, and no mock audio/provider substitution is allowed. This remains a concrete integration blocker until a supported secure call path exists.
+
+**Evidence report:** [M01-CI-ARTIFACT-INSPECTION-2026-12-15.md](production/chapters/mathematics/sd/g04-m01/outputs/production/M01-CI-ARTIFACT-INSPECTION-2026-12-15.md).
+
+**Remaining developer work, M01 only:** finish the deck with 10.000 and 4.860 scenes; generate real Charon WAVs; measure and derive captions; render/QA three MP4s; bind media to HTML and rerun browser/media/CI checks; package exact hashes. Hand off for teacher academic review only after all developer work is complete.
+
+
+## 0.0.28 — New 12-page M01 deck content audit and CI #1339 PASS, 2026-12-15
+
+### Canva deck created and inspected
+- New editable production deck: [Operasi Arsip Rahasia — 12 pages](https://www.canva.com/d/u-cgntpJk5DNCsR), design ID `DAHdyjj_Kcs`, 1920×1080. Previous 8-page design `DAHdfNU7f6M` is now reference-only; do not mistake it for the production master.
+- Extracted full design text and verified 12 page records. Required scenes are present: four place-value shelves; 3.286 decomposition; 7.003 zero placeholders; 10.000 as a five-digit upper boundary (not a four-digit chart); digit 5 value changing by place; 2.150; 4.052; 4.582 > 4.528 by tens; left-to-right ordering; contextual 4.860 estimate toward 4.900 (40 away versus 60 from 4.800); learner handoff.
+- Content/text coverage: PASS. No guided task answers (5.070, 4.206, 6.407 vs 6.470) appear in the extracted deck text.
+- Not yet proven: visual QA for each page, export, export hash, narration-to-slide timing/page mapping, or final render. Presenter notes are empty; approved separate script remains the narration authority. Deck creation is not equivalent to final MP4.
+
+### CI #1339
+- Commit `f065775b7e6b2a7de316c548696ca903a0de8d7f`, run #1339 / `49518524029`: **SUCCESS, 5/5 jobs** (verify, API, database, renderer, player/browser). All job conclusions are success.
+- CI confirms repository checks, student HTML build, browser tests and synthetic renderer smoke only. It does not validate new Canva visual layout, Charon WAV, subtitles, real O1/O2/O3 MP4s, or media-integrated HTML.
+
+### Updated next actions — M01 only
+1. Obtain/perform page-level visual QA and export the new Canva deck; record export hash and exact page-to-video segment map.
+2. Generate actual Charon WAVs via the authenticated CADAS Voice Studio route; record measured durations and hashes. Do not use Canva-generated speech as a substitute for Charon.
+3. Derive SRT/VTT from actual audio timing; render three real MP4s and perform decode/sync/frame/caption QA.
+4. Bind real media into the generated M01 HTML; run media/browser regression and retain final package checksums.
+5. Only after all developer deliverables are complete, hand off to Les CADAS teachers for academic review. This deferral is fixed and is not an active blocker.
+
+**Evidence distinction:** deck text audit PASS; CI #1339 PASS; M01 production remains IN PROGRESS; media/release remains HOLD.
+
+
+## 0.0.30 — CI #1341 and retained M01 responsive HTML visual QA, 2026-12-15
+
+### Roadmap-head CI result
+- Run #1341 / 49533023069, on commit 9153874ae532acea019e4f28ac7197aad339cd5d: **SUCCESS, 5/5 jobs PASS**.
+- Jobs: verify, api-container-smoke, player-browser-smoke, renderer-container-smoke, database-migration-smoke.
+- Verify includes G04 source/preflight and session-map backtests, arithmetic fixtures, M09 integration check, video segment-map check, dependency/security checks, typecheck, unit/contract tests, lint, production build, HTML package build and preview/release-hold checks.
+- Renderer smoke is synthetic slide+narration; it is not proof of final M01 MP4 production.
+
+### M01 responsive HTML preview — evidence inspected
+- Downloaded and visually inspected CI artifact 16875726708 (cadas-g04-m01-animated-visual-qa; artifact SHA-256 421823f1bf10dd34ac440a6b932578c6d22367ad774ece745db1c706b89b804c).
+- Desktop screenshot: 1280×5013; SHA-256 9ccebeb52e65dbbc0ad7b82ec34ebdb14784f01a68d34840a43ea4ec462b8fad.
+- Mobile screenshot: 390×7537; SHA-256 8d6bdadc8bb5c1fe67ac3767f7a28c603bddb88f6c111802cbe6ce673cc8857a.
+- Responsive layout and mobile vertical stacking: **PASS for draft preview**. The draft-only banner remains visible.
+- Interactive Numeria example comparing 5.308 and 5.380 is supported by raw-materials.md (5.308 < 5.380). The 3.286 decomposition and 7.003 zero-placeholder explanation are visually present.
+- All three O1/O2/O3 cards explicitly report missing MP4 and provide the interactive fallback; they do not falsely mark a video complete.
+- Evidence report: production/chapters/mathematics/sd/g04-m01/outputs/production/M01-HTML-VISUAL-QA-2026-12-15.md.
+
+### What this PASS does not close
+- This is generated student HTML preview screenshot review, not final HTML release.
+- Accessibility/keyboard/screen-reader audit, full persistence/resume evidence, real media playback, actual MP4/WAV/SRT/VTT and final package manifest remain open.
+- Canva 12-page deck DAHdyjj_Kcs has text-coverage PASS only. Its individual page visual QA, export, exported checksum and O1/O2/O3 timecode map remain unverified.
+- Charon voice generation remains blocked until a supported authenticated POST/operator automation path is available. Do not bypass auth, expose secrets, or substitute voice providers.
+
+### Updated production package
+- PRODUCTION-PACKAGE.md now correctly identifies the 12-page deck as the active design and the prior 8-page design as reference only.
+- It records CI #1341 responsive HTML preview evidence and maintains the media/release HOLD.
+- CI #1341 validates commit 9153874; the documentation commits that follow require their own workflow result before their head is called CI-green.
+
+### Next execution order
+1. Continue resolving the secure Charon synthesis route without weakening authentication. Check supported Voice Studio/operator automation paths; if unavailable, document the exact missing integration contract and finish all independent work.
+2. Obtain a supported way to inspect/export the Canva 12-page deck. Do not label page-level visual QA or export complete based on extracted text or HTML screenshots.
+3. Complete actual WAV, measured duration, captions, MP4 rendering and media decode/sync QA; regenerate M01 HTML with real media.
+4. Run accessibility, persistence/resume and final browser QA; create exact-hash final manifest.
+5. Only then hand off to Les CADAS teachers and run independent external LLM audit against the exact completed package.
+
+**Scope remains G04-M01 only.** Shared CI may exercise M02–M09 but no other chapter is being produced. Teacher academic review remains deferred until the complete developer package exists.

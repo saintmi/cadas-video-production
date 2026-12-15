@@ -10,26 +10,35 @@ const model = process.env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
 const base = path.join("production/chapters/mathematics/sd", chapterCode.toLowerCase());
 const files = {
   metadata: path.join(base, "chapter.json"),
+  chapterReadme: path.join(base, "README.md"),
   rawMaterials: path.join(base, "raw-materials.md"),
   thematicConcept: path.join(base, "thematic-concept.md"),
-  references: path.join(base, "references.md")
+  references: path.join(base, "references.md"),
+  studentDeliveryMap: path.join("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"),
+  sessionArchitecture: path.join("production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md")
 };
 const promptPath = "prompts/ai/g04-source-audit-v1.md";
-const [metadataText, rawMaterials, thematicConcept, references, systemInstruction] = await Promise.all([
+const [metadataText, chapterReadme, rawMaterials, thematicConcept, references, studentDeliveryMap, sessionArchitecture, systemInstruction] = await Promise.all([
   readFile(files.metadata, "utf8"),
+  readFile(files.chapterReadme, "utf8"),
   readFile(files.rawMaterials, "utf8"),
   readFile(files.thematicConcept, "utf8"),
   readFile(files.references, "utf8"),
+  readFile(files.studentDeliveryMap, "utf8"),
+  readFile(files.sessionArchitecture, "utf8"),
   readFile(promptPath, "utf8")
 ]);
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const prompt = [
   "AUDIT TARGET: " + chapterCode,
   "CHAPTER METADATA (JSON):\n" + metadataText,
-  "RAW MATERIALS (Markdown):\n" + rawMaterials,
+  "CHAPTER README (Markdown):\n" + chapterReadme,
+  "RAW MATERIALS AND TEACHER-SIDE ANSWER/RUBRIC EVIDENCE (Markdown):\n" + rawMaterials,
   "THEMATIC CONCEPT (Markdown):\n" + thematicConcept,
   "REFERENCES AND SOURCE POINTERS (Markdown):\n" + references,
-  "Important: official PDF page contents are not attached unless directly quoted in the supplied files. Do not infer that a URL/page range was inspected."
+  "CANONICAL STUDENT-SAFE DELIVERY MAP (Markdown):\n" + studentDeliveryMap,
+  "CANONICAL G04 SESSION ARCHITECTURE (Markdown):\n" + sessionArchitecture,
+  "Important: official PDF page contents are not attached unless directly quoted in the supplied files. Do not infer that a URL/page range was inspected. The student-safe map is not a teacher answer key; use the teacher-side raw-materials evidence table for answer validation and verify the two remain separated."
 ].join("\n\n---\n\n");
 if (prompt.length > 900_000) throw new Error("G04 audit input exceeds the safe prompt limit; split by chapter section before retrying.");
 const result = await generateGeminiJson({
@@ -68,9 +77,12 @@ const manifest = {
   promptSha256: sha256(systemInstruction),
   inputSha256: {
     metadata: sha256(metadataText),
+    chapterReadme: sha256(chapterReadme),
     rawMaterials: sha256(rawMaterials),
     thematicConcept: sha256(thematicConcept),
-    references: sha256(references)
+    references: sha256(references),
+    studentDeliveryMap: sha256(studentDeliveryMap),
+    sessionArchitecture: sha256(sessionArchitecture)
   },
   generatedAt: new Date().toISOString(),
   responseId: result.responseId,

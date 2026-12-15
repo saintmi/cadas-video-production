@@ -77,10 +77,13 @@ for (let index = 1; index <= 9; index += 1) {
       }
     }
         const requiredFreshPrompts = [
+      "Baca 5.070 dan jelaskan nol pada ratusan dan satuan.",
       "Tuliskan cara membaca 6.080.",
       "Arsip kota mencatat 8.006 dokumen.",
+      "Uraikan 4.206 dalam bentuk nilai tempat.",
       "Tentukan nilai digit 8 pada 2.083.",
       "Uraikan 5.040 menurut nilai tempat",
+      "Bandingkan 6.407 dan 6.470; jelaskan posisi pertama yang berbeda.",
       "Urutkan 2.604, 2.640, dan 2.046",
       "Gudang mencatat 3.480 paket."
     ];
@@ -172,6 +175,7 @@ for (let index = 1; index <= 9; index += 1) {
     const videoId = safe[2];
     const guidedId = safe[3];
     if (!videoPlan.includes(videoId) || !htmlTask.includes(guidedId)) failures.push(sessionId + ": raw video/task IDs mismatch student-safe map");
+    if (!html.includes(htmlTask)) failures.push(sessionId + ": guided HTML prompt missing from generated student HTML");
     for (const value of [sessionId, videoId, guidedId, safe[4], safe[5], safe[6], safe[7]]) {
       if (value && !html.includes(value)) failures.push(sessionId + ": HTML missing source-derived field " + value.slice(0, 80));
     }
