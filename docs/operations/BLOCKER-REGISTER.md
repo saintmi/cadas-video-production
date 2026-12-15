@@ -175,3 +175,10 @@ Still open:
 | GH-01 | P0 | `main` branch protection | **OPEN — GitHub administration permission unavailable to the connected integration.** Repository metadata confirms the owner account has admin permission, but the connected GitHub integration receives HTTP 403 on the branch-protection read endpoint and exposes no write action for branch protection/rulesets. The rulesets endpoint is readable and currently returns `[]`. Do not claim protection is enabled. | Enable GitHub App/connection repository Administration: read/write permission (or configure manually in GitHub Settings → Rules → Rulesets). Require PR before merge, require all five CI checks (`verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`), require branch up-to-date, block force pushes and deletion. Then verify active ruleset against `main`. |
 
 **Policy note:** Once PR-only protection is enabled, routine changes must use a short-lived working branch and PR; keep `main` as the sole long-lived branch. Existing direct-to-main content updates will no longer be an acceptable workflow.
+
+## PR #1 CI update — 2026-12-15
+
+- PR #1 head `5bbbc693fee2e5ed85f2c85c9a576508acd67c5a` completed CI run #1258 / `49464102078`: SUCCESS, all five required checks PASS (`verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`).
+- Vercel Preview is Ready. This is a deployment preview status, not approval or merge.
+- PR remains open and unmerged; GitHub review list is empty. The ruleset requires one approving review. Do not bypass approval.
+- The PR contains the GH-01 ruleset verification/status correction in the same branch. After approval and merge, verify main's resulting SHA and CI status before closing this task.
