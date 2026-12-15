@@ -87,8 +87,8 @@ function wrapTitle(value) {
   return lines;
 }
 const escapeXml = (value) => clean(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
-const title = clean(experience?.thematicTitle ?? input.title);
-const academicSubtitle = clean(experience?.academicSubtitle ?? input.academicSubtitle ?? input.title);
+const title = clean(input.useSessionTitle === true ? input.title : (experience?.thematicTitle ?? input.title));
+const academicSubtitle = clean(input.useSessionTitle === true ? (input.academicSubtitle ?? experience?.academicSubtitle ?? input.title) : (experience?.academicSubtitle ?? input.academicSubtitle ?? input.title));
 const subject = clean(input.subject).toUpperCase();
 const grade = clean(input.grade).toUpperCase();
 if (title.length < 2 || title.length > 120 || subject.length < 2 || subject.length > 80 || grade.length > 80) throw new Error("Title, subject or grade is outside its accepted length.");
@@ -151,7 +151,7 @@ const logo = await sharp(logoPath).resize({width:180,height:180,fit:"inside"}).p
 const thumbnailBuffer = await sharp(Buffer.from(svg)).composite([{input:logo,left:1010,top:100}]).png().toBuffer();
 const thumbnailPath = path.join(outputDir,"youtube-thumbnail.png");
 await writeFile(thumbnailPath,thumbnailBuffer);
-const cleanTitle = clean(experience?.thematicTitle ?? input.title);
+const cleanTitle = clean(input.useSessionTitle === true ? input.title : (experience?.thematicTitle ?? input.title));
 const tagSlug = (value) => clean(value).replace(/[^\p{L}\p{N}]+/gu,"");
 const timecode = (seconds) => {
   const value=Math.max(0,Math.floor(seconds)), h=Math.floor(value/3600), m=Math.floor(value%3600/60), s=value%60;
