@@ -18,7 +18,8 @@ const files = {
   rawMaterials: path.join(base, "raw-materials.md"),
   thematicConcept: path.join(base, "thematic-concept.md"),
   references: path.join(base, "references.md"),
-  deliveryMap: "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"
+  deliveryMap: "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
+  studentHtml: path.join(base, "outputs/student-html/index.html")
 };
 if (chapterCode === "G04-M01") {
   files.o3Narration = path.join(base, "outputs/sessions/M01-C1-O3/narration-script.md");
@@ -42,10 +43,8 @@ const backtestCommands = [
   ["arithmetic", "scripts/backtest-g04-arithmetic.mjs"],
   ["session-map", "scripts/backtest-g04-session-map.mjs"],
   ["delivery-map", "scripts/backtest-g04-session-delivery-map.mjs"],
-  ...(chapterCode === "G04-M01" ? [
-    ["narration", "scripts/backtest-g04-m01-narration.mjs"],
-    ["html-preview", "scripts/backtest-g04-html-preview.mjs"]
-  ] : [])
+  ["html-preview", "scripts/backtest-g04-html-preview.mjs"],
+  ...(chapterCode === "G04-M01" ? [["narration", "scripts/backtest-g04-m01-narration.mjs"]] : [])
 ];
 function runBacktests(cycle) {
   const results = [];
