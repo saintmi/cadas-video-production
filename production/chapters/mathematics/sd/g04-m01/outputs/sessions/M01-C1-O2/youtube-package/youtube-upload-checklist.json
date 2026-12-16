@@ -1,0 +1,58 @@
+{
+  "status": "requires_operator_review",
+  "audience": {
+    "selected": null,
+    "allowed": [
+      "made_for_kids",
+      "not_made_for_kids"
+    ],
+    "required": true,
+    "note": "Choose based on the intended audience and applicable policy; do not infer solely from school grade."
+  },
+  "visibility": {
+    "selected": "private",
+    "requiredReviewBeforePublic": true
+  },
+  "alteredOrSyntheticContentDisclosure": {
+    "selected": null,
+    "allowed": [
+      "yes",
+      "no"
+    ],
+    "required": true,
+    "note": "Review whether realistic altered or synthetic content requires disclosure."
+  },
+  "paidPromotionDisclosure": {
+    "selected": null,
+    "allowed": [
+      "yes",
+      "no"
+    ],
+    "required": true
+  },
+  "license": {
+    "selected": null,
+    "allowed": [
+      "standard_youtube_license",
+      "creative_commons"
+    ],
+    "required": true,
+    "note": "Confirm ownership and permission for all visual, audio and third-party assets."
+  },
+  "captions": {
+    "status": "verify_indonesian_captions"
+  },
+  "thumbnail": {
+    "status": "review_readability_and_branding"
+  },
+  "academicAccuracy": {
+    "status": "human_approval_required"
+  },
+  "linksAndDescription": {
+    "status": "review_all_public_links_and_claims"
+  },
+  "playlist": {
+    "suggestion": "CADAS Kelas 4 — Operasi Arsip Rahasia (G04-M01)",
+    "action": "select_existing_or_create_manually"
+  }
+}

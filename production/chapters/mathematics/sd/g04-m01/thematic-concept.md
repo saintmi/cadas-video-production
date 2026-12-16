@@ -5,7 +5,7 @@
 - **Judul siswa:** **Operasi Arsip Rahasia: Buka Kode Kota Numeria**.
 - **Premis:** Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi *Codebreaker* yang harus membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.
 - **Janji belajar:** “Kamu bisa membaca petunjuk angka, menemukan posisi digit yang menentukan, dan membuktikan urutan kode—bukan sekadar menebak.”
-- **Keterkaitan tema:** setiap mekanik game adalah representasi kompetensi: scanner untuk membaca, rak empat tingkat untuk nilai tempat, gerbang duel untuk perbandingan, mesin bongkar-pasang untuk dekomposisi.
+- **Keterkaitan tema:** setiap mekanik game adalah representasi kompetensi: scanner untuk membaca, rak empat tingkat untuk bilangan sampai 9.999 dengan satu posisi puluh ribuan tambahan khusus untuk 10.000, gerbang duel untuk perbandingan, mesin bongkar-pasang untuk dekomposisi.
 - **Batas:** tema ini hanya meliputi G04-M01 (bilangan cacah); operasi hitung dan faktor/kelipatan menjadi misi bab lain.
 
 ## 2. Tokoh, konflik dan progres
@@ -32,8 +32,8 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 ## 4. Alur pengalaman siswa
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
 2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
-3. Explain: empat posisi angka dan fungsi nol.
-4. Demonstrasi: Nara mengurai satu kode ke tabel ribuan–ratusan–puluhan–satuan.
+3. Explain: empat posisi angka untuk bilangan sampai 9.999; posisi kelima, puluh ribuan, digunakan pada batas 10.000.
+4. Demonstrasi: Nara mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. Visual harus menampilkan digit, nama posisi, nilai tempat, dan jumlah kontribusi; jangan hanya menampilkan empat nol setelah angka 10.000.
 5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
 6. Guided practice: siswa memindahkan digit ke rak yang tepat.
 7. Independent practice: membandingkan dan mengurutkan kode.
@@ -42,7 +42,7 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 ## 5. Delivery video
 **Video 1 — “Kode yang Salah Rak”**
 - Tujuan: siswa membaca/menulis bilangan sampai 10.000 dan memahami nilai tempat.
-- Segmen 1: masalah kode paket dan empat rak posisi.
+- Segmen 1: masalah kode paket; empat rak untuk bilangan sampai 9.999 dan posisi puluh ribuan khusus untuk 10.000.
 - Segmen 2: membaca 3.286 dan 7.003; nol sebagai penjaga posisi.
 - Segmen 3: nilai digit pada 2.150.
 - Segmen 4: jeda prediksi; soal checkpoint berbeda dari contoh.
@@ -54,10 +54,10 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 | Kompetensi | Mekanik | Umpan balik yang diberikan |
 |---|---|---|
 | Membaca/menulis | Scanner digit: pilih nama bilangan atau susun digit dari nama | Sorot posisi yang kosong; minta siswa mengisi nol yang menjaga tempat |
-| Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom |
-| Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda |
-| Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar |
-| Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa menyebutkan patokan pembulatan |
+| Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom; saat 10.000 muncul, tampilkan kolom puluh ribuan kelima secara eksplisit. |
+| Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda; untuk pembulatan ratusan 4.860, sorot dua ratusan berurutan 4.800 dan 4.900 dengan jarak 60 dan 40 |
+| Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar; untuk 10.000 tampilkan lima kontribusi digit × nilai tempat secara eksplisit |
+| Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa mengidentifikasi dua kelipatan ratusan berurutan yang mengapit bilangan, lalu membandingkan jaraknya. |
 
 Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stabil. Hint bertahap, bukan langsung menampilkan jawaban.
 
@@ -71,7 +71,7 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 ## 7. Art direction
 - Gaya: ruang kendali arsip futuristik yang hangat, ramah anak kelas 4, bukan UI gelap/teknis.
 - Palet: warna CADAS sebagai aksen; latar terang, kontras teks tinggi, satu fokus visual per layar.
-- Visual wajib: empat rak posisi dengan label kata + simbol; jangan mengandalkan warna saja.
+- Visual wajib: empat rak posisi ribuan–ratusan–puluhan–satuan untuk bilangan sampai 9.999, serta satu posisi puluh ribuan yang ditampilkan jelas saat membahas 10.000. Pada visual 10.000, labeli kontribusi setiap kolom (1×10.000; 0×1.000; 0×100; 0×10; 0×1). Pada garis bilangan 4.860, tampilkan dua ratusan berurutan 4.800 dan 4.900 sebagai pembanding terdekat; 5.000 hanya boleh tampil sebagai tick berikutnya, bukan sebagai kandidat ratusan terdekat. Label kata + simbol, jangan mengandalkan warna saja.
 - Gerak: kode berpindah ke rak, digit yang menentukan disorot; reduced-motion menyediakan transisi statis.
 - Bahasa: instruksi pendek, aktif, tidak kekanak-kanakan berlebihan.
 - Audio: efek scanner singkat opsional; semua instruksi penting tetap tampil sebagai teks.
@@ -101,9 +101,9 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 
 | Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
 |---|---|---|---|---|---|---|
-| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (7.003); siswa menulis nama bilangan dan menjelaskan nol. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
-| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
-| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
+| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 9.999 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: Tuliskan cara membaca 6.004. Jelaskan bagaimana dua angka nol menjaga posisi ratusan dan puluhan. | H1: Susun 6.004 pada tabel empat kolom ribuan, ratusan, puluhan, satuan. H2: Tunjuk kolom ratusan dan puluhan yang berisi 0. H3: Baca digit dari kiri ke kanan; dua nol mempertahankan posisi. Feedback: 6.004 dibaca enam ribu empat; dua nol menjaga posisi ratusan dan puluhan, sehingga bilangan tidak tertukar dengan 64 atau 604. | Baca/tulis bilangan dengan nol internal. |
+| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan, termasuk representasi batas 10.000. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat; tunjukkan 10.000 pada tabel lima posisi. | H-G04-M01-C1-O2: Tentukan nilai tempat dan nilai digit angka 5 pada 4.052. Kemudian uraikan 10.000 menggunakan tabel lima posisi: puluh ribuan, ribuan, ratusan, puluhan, dan satuan. | H1: Temukan angka 5 pada 4.052. H2: Tentukan kolom tempat angka 5 berada. H3: Kalikan digit 5 dengan nilai tempatnya. Feedback: Angka 5 berada pada posisi puluhan, sehingga nilainya 50. Pada 10.000, gunakan lima posisi: digit 1 berada di puluh ribuan; empat digit 0 berada di ribuan, ratusan, puluhan, dan satuan. | Nilai digit, dekomposisi ekuivalen dan batas lima posisi. |
+| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: Sebuah gudang mencatat 3.860 paket. Bulatkan ke ratusan terdekat. Tuliskan dua ratusan berurutan yang mengapit 3.860 dan hitung jaraknya. | H1: Tentukan dua ratusan berurutan yang mengapit 3.860. H2: Bandingkan 3.800 dan 3.900. H3: Hitung jarak 3.860 ke masing-masing patokan. Feedback: Jarak ke 3.800 = 60; ke 3.900 = 40. Jadi, 3.860 dibulatkan menjadi 3.900. | Alasan perbandingan dan kewajaran estimasi. |
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.

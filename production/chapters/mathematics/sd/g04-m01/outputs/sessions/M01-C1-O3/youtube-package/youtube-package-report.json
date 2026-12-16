@@ -1,0 +1,35 @@
+{
+  "status": "prepared_not_published",
+  "chapterCode": "G04-M01",
+  "canonicalTitle": "Bilangan cacah sampai 10.000",
+  "thematicTitleStatus": "PROPOSED",
+  "reusableThemeId": "mission-lab-investigation",
+  "sourceOfTruth": {
+    "repository": "saintmi/cadas-cara-cerdas",
+    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
+    "paths": [
+      "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md",
+      "docs/materi/reguler/matematika/SD/Kelas 4/Semester 1/Bab 1 - Misi Kurir Angka/00-Academic-Spec/"
+    ]
+  },
+  "theme": "adventure-quest",
+  "thumbnail": {
+    "file": "youtube-thumbnail.png",
+    "width": 1280,
+    "height": 720,
+    "mimeType": "image/png",
+    "sha256": "c281d9a91b39863c445d8fbdbf24f3e07e5fa896478fc1de4e8080e5a9314055"
+  },
+  "metadataFiles": [
+    "youtube-metadata.json",
+    "youtube-title.txt",
+    "youtube-description.txt",
+    "youtube-tags.csv",
+    "youtube-upload-checklist.json",
+    "input-snapshot.json",
+    "theme-reference.json",
+    "chapter-provenance.json",
+    "creative-brief.json",
+    "lesson-storyboard.json"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "manifestVersion": 1,
+  "sessionId": "M01-C1-O3",
+  "chapter": "G04-M01",
+  "program": "Matematika Reguler Kelas 4 SD",
+  "canonicalVideoId": "V-G04-M01-C1-O3",
+  "canonicalHtmlId": "H-G04-M01-C1-O3",
+  "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
+  "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
+  "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
+  "generator": {
+    "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
+    "youtubePackage": "scripts/youtube-package.mjs"
+  },
+  "plannedDurationSeconds": 360,
+  "measuredAudioSeconds": null,
+  "measuredAudioSecondsNote": "PENDING — requires real Charon WAV via CADAS Voice Studio (CADAS_AUDIO_BASE_URL + CADAS_AUDIO_TOKEN).",
+  "youtubePublication": {
+    "status": "NOT_PUBLISHED",
+    "note": "YouTube upload is out of scope for this task; handled by the YouTube integration team."
+  },
+  "lockedSources": {
+    "raw-materials": {
+      "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
+      "sha256": "8aa28e1f672eb1edbf96dd08d90dae2f438c9026539a4f2628f639469cc5ca55"
+    },
+    "thematic-concept": {
+      "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
+      "sha256": "550f6e6cd0f637a13a5535d6ba11f604c444a48b02c10df2d7005cdd8f114530"
+    },
+    "session-delivery-map": {
+      "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
+      "sha256": "1d987335214f5a11c291e109e6c1b80b326c9e5975110d605a46681e6f52ca19"
+    },
+    "session-planning": {
+      "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
+      "sha256": "377bbeda1e85c8b82d03a03a12ee38c0854b6f06f3719b6a508827b9a70dad93"
+    }
+  },
+  "artifacts": {
+    "narrationScript": {
+      "path": "narration-script.md",
+      "sha256": "950988e13c46403201de0667b4458c756d302f2b22977aaa7c242492e0f8e58b",
+      "bytes": 9879
+    },
+    "narrationTtsText": {
+      "path": "narration-tts.txt",
+      "sha256": "764d20e21321d4878cbfd9708c815812e54d032840e2d4d9a7c3d2d56b793b38",
+      "bytes": 5731
+    },
+    "storyboard": {
+      "path": "storyboard.md",
+      "sha256": "75fcd89231032f41ba938c0590763617642014ffbb6b70bcdddf19bd8085ff00",
+      "bytes": 2634
+    },
+    "slidePlanCanva": {
+      "path": "slide-plan-canva.md",
+      "sha256": "985069b4a78efe7754be2c03a8a4e39cb2bb7203b6a488eb45f0e623cd527e48",
+      "bytes": 2426
+    },
+    "youtubeThumbnail": {
+      "path": "youtube-package/youtube-thumbnail.png",
+      "sha256": "c281d9a91b39863c445d8fbdbf24f3e07e5fa896478fc1de4e8080e5a9314055",
+      "bytes": 165544
+    },
+    "youtubeMetadata": {
+      "path": "youtube-package/youtube-metadata.json",
+      "sha256": "141f8b8b34c6ba5ddd222cc5b12723b3a47b7803541816e8fcfa3a7d6cd9767c",
+      "bytes": 4162
+    },
+    "youtubeTitle": {
+      "path": "youtube-package/youtube-title.txt",
+      "sha256": "86fee5919812150367d280d599b602d3f989d7e3f7acea3abdcc3659f36eb7fa",
+      "bytes": 102
+    },
+    "youtubeDescription": {
+      "path": "youtube-package/youtube-description.txt",
+      "sha256": "de8d9207551c01c699010be92b66070e56e5dcce4844efa2328f16ba751b679d",
+      "bytes": 2643
+    },
+    "youtubeTags": {
+      "path": "youtube-package/youtube-tags.csv",
+      "sha256": "ac0ba730958bde3284db98f2d677c5a16a010915b6f1a946f13f1356b5116e26",
+      "bytes": 353
+    },
+    "youtubeUploadChecklist": {
+      "path": "youtube-package/youtube-upload-checklist.json",
+      "sha256": "d1b16180e6a94757569f07c7ea46f6d1ced35e4f554f0e0e4ff45285ffb9a256",
+      "bytes": 1409
+    },
+    "youtubeInputSnapshot": {
+      "path": "youtube-package/input-snapshot.json",
+      "sha256": "194067b2ab34b10528c5d1313d0d777ce0b83deb8db695bbd0d9164946fc19c3",
+      "bytes": 3073
+    },
+    "youtubePackageReport": {
+      "path": "youtube-package/youtube-package-report.json",
+      "sha256": "47dafda7d1077091d2767c6ff003958fd8e117be231dcb1e6508036dc135145b",
+      "bytes": 1091
+    }
+  },
+  "qa": {
+    "deterministicBacktest": {
+      "command": "node scripts/backtest-g04-m01-narration.mjs",
+      "result": "PASS — CI #1634 / run 49779216225 passed 5/5, including G04 preflight, arithmetic (83 fixtures), session-map, delivery-map, HTML preview, narration and Chromium player smoke. This is technical verification only; AI two-cycle audit remains HOLD because cycle 2 hit Gemini 429 quota exhaustion, and workload/academic/owner approvals remain pending."
+    },
+    "youtubePackageUnitTests": {
+      "command": "npx vitest run scripts/youtube-package.test.ts",
+      "result": "PASS 10/10"
+    }
+  },
+  "openGates": [
+    "Charon audio generation (credentials CADAS_AUDIO_BASE_URL / CADAS_AUDIO_TOKEN required)",
+    "Measured audio duration + subtitle/timing alignment (PROV-003)",
+    "Final MP4 render + post-render media QA (MEDIA-002/003)",
+    "Video factory QA + full batch QA (MEDIA-006)",
+    "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
+    "Workload validation (delivery map minutes are planning estimates)"
+  ],
+  "generatedAt": "2026-12-16T10:52:17.804Z"
+}

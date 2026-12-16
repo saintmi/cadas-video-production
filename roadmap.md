@@ -4,10 +4,10 @@
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
+**Status:** REFINEMENT BASELINE — G04-M01 HOLD; Batch 1 technical-prep PASS on PR #4 (academic and media gates remain open); owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
-**Latest verified full CI for implementation baseline:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`. The run includes disposable PostgreSQL + S3-compatible end-to-end worker execution, artifact checksum round-trip and expired-lease recovery.  
+**Current `main` baseline:** `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`.  
+**Latest verified full CI for `main`:** Run #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. The unmerged G04-M01 Batch 1 changes are tracked separately in PR #4; see Section 22.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
@@ -987,13 +987,25 @@ This is the **operational checklist** for the entire program. It is intentionall
 
 
 **P4.7 — Gemini gateway and task router (LD-007)**
-- [ ] Implement server-only Gemini client/gateway using the approved API surface and secret.
-- [ ] Implement model registry and task-to-model/effort routing.
-- [ ] Implement durable worker jobs, idempotency, timeout, bounded retry/backoff and quota stop behavior.
-- [ ] Implement request/usage/cost metadata, redacted logs and model-run manifests.
+- [x] Implement server-only Gemini client/gateway using the approved Gemini Developer API surface; preserve the legacy single-key variable for compatibility.
+- [x] Implement multi-key credential loading for `GEMINI_API_KEYS_JSON` (JSON array) or `GEMINI_API_KEYS` (comma/newline/semicolon separated) with duplicate removal and a 200-key safety cap.
+- [x] Implement process-local round-robin selection, per-key cooldown after HTTP 429/RESOURCE_EXHAUSTED and transient 5xx, and per-key disablement after 401/403. Requests remain bounded by maxAttempts; credentials are never logged or returned.
+- [x] Preserve model ID, usage metadata, request ID, attempt count and selected key slot (slot number only) in returned request metadata.
+- [ ] Add automated tests for 152-key rotation, duplicate/invalid configuration, 401/403 disablement, 429 cooldown, 503 recovery, exhausted pool, timeout, structured JSON and legacy single-key compatibility.
+- [ ] Move scheduler state/leases into the durable shared control plane before multi-process/worker production deployment; process-local cooldown is not shared across concurrent GitHub jobs, containers or Vercel instances.
+- [ ] Add provider-project identity/quota grouping so keys belonging to the same Google Cloud project share one project-level quota budget; do not assume 152 credentials equal 152 independent quotas.
+- [ ] Verify model-specific quota, RPM/TPM, daily limits and billing across projects using authorized Google Cloud inventory; do not rotate projects/keys to evade provider limits.
+- [ ] Implement request/usage/cost metadata, redacted logs, immutable model-run manifests and a shared operator dashboard.
 - [ ] Validate structured outputs against versioned schemas before persistence or compilation.
 - [ ] Test missing/invalid credentials, 401/403/429, timeout, malformed output and duplicate jobs.
 - [ ] Prove no Gemini credential or direct model request exists in browser/student HTML.
+
+**Multi-key operating policy (2026-12-16):**
+- 152 available key values are a credential inventory, not evidence of 152 independent quota buckets. The true quota boundary must be identified by Google project, model, region/API surface and billing tier.
+- Rotation is workload distribution only. It must not be used to evade HTTP 429/RESOURCE_EXHAUSTED; keys belonging to the same Google project share one aggregate quota and cooldown.
+- Recommended secret payload: `GEMINI_API_KEYS_JSON` as a server-side JSON array populated from an approved secret manager. Never commit key strings to Git, PR text, manifests, logs, artifacts or student HTML. Keep `GEMINI_API_KEY` only as a migration fallback.
+- First rollout requires a single-process smoke test with a non-sensitive prompt and a hard request budget. Multi-worker deployment remains blocked until shared quota accounting/locking is available and all credentials are grouped by their actual Google project IDs.
+- A completed AI audit must not restart from cycle 1 solely because the selected key changed; retain idempotent per-cycle results and retry only the failed cycle against identical input/prompt/model hashes.
 
 **P4.8 — Versioned AI prompt registry (LD-008)**
 - [ ] Create one canonical prompt registry in the approved repository path.
@@ -2030,7 +2042,7 @@ Common acceptance criteria for every chapter task:
 ### LD-006 — AI academic source audit and refinement engine
 
 - **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject against the applicable CADAS production/QA standards and official curriculum, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
-- **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
+- **Current state:** G04 pilot now has a two-cycle source audit runner: cycle 1 source-grounded author audit (gemini-3.8-flash), cycle 2 distinct-model adversarial evaluation (gemini-4-argon candidate), deterministic backtests before each cycle, and a hash-bound combined report. This is a CLI/workflow pilot, not yet a reusable cross-subject engine. Live evaluator-model access and an exact-head run remain unverified; the same Gemini provider/API credential path is used, so this does not replace a separate-provider external audit.
 - **Scope:** source ingestion/version pinning; subject/curriculum adapters; versioned CADAS-standard and subject-specific audit rubrics; claim/evidence extraction; AI audit; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
@@ -2056,14 +2068,14 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
 - **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
-- **Status:** NOT STARTED.
+- **Status:** IN PROGRESS — G04 two-cycle pilot implemented; cross-subject reuse, refinement workflow, benchmark corpus and dependency invalidation remain open.
 
 
 
 ### LD-007 — Gemini AI gateway and task router
 
 - **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
-- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` and `.github/workflows/g04-ai-audit.yml` provide a manual G04 audit runner. One authorized `GEMINI_API_KEY` repository secret is required to run it; central durable API/worker routing and live runtime smoke test remain pending.
+- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` now runs two distinct model cycles and deterministic backtests before each; `.github/workflows/g04-ai-audit.yml` is the manual runner. One authorized `GEMINI_API_KEY` repository secret is required. The second model ID/API access, live two-cycle report, central durable API/worker routing and runtime smoke remain pending.
 - **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
 - **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
 - **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
@@ -2079,7 +2091,7 @@ Common acceptance criteria for every chapter task:
 ### LD-008 — Versioned prompt registry and task contracts
 
 - **Objective:** make all production prompts inspectable, testable and versioned in Git.
-- **Current state:** one versioned G04 source-audit prompt is stored at `prompts/ai/g04-source-audit-v1.md`; the full task registry and prompt-version test suite are not yet implemented.
+- **Current state:** G04 has versioned author and adversarial audit prompts at `prompts/ai/g04-source-audit-v1.md` and `prompts/ai/g04-source-adversarial-audit-v1.md`; task registry, schema registry and prompt-version regression suite remain incomplete.
 - **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
 - **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
 - **Dependencies:** GOV-008, LD-001, LD-002.
@@ -2090,7 +2102,7 @@ Common acceptance criteria for every chapter task:
 - **Failure behavior:** reject a run if its prompt/schema version is missing, changed or not approved for the target environment.
 - **Owner role:** AI systems lead and academic prompt owners.
 - **Next task:** LD-009 benchmark harness and LD-011/LD-012 task agents.
-- **Status:** IN PROGRESS — first G04 audit prompt only.
+- **Status:** IN PROGRESS — two G04 audit prompts for author and adversarial evaluator; broader task registry remains open.
 
 ### LD-009 — Task-specific model and prompt evaluation harness
 
@@ -2159,7 +2171,7 @@ Common acceptance criteria for every chapter task:
 ### LD-013 — Separate AI refinement and production backtest orchestration
 
 - **Objective:** run the correct independent backtest suites for each AI task and each generated artifact.
-- **Current state:** source audits and media QA requirements exist; unified task-specific orchestration and regression invalidation are not verified.
+- **Current state:** the G04 pilot now executes arithmetic, session-map, delivery-map, narration and HTML-preview backtests before each of its two AI audit cycles. Unified cross-task orchestration, third-cycle closure automation, regression invalidation and rendered media evaluator remain unverified.
 - **Scope:** source/curriculum audit, source-refinement regression, learning-design/content selection, renderer choice, prompt/model regression, rendered video/HTML acceptance and dependency invalidation.
 - **Out of scope:** a single blended AI score or AI self-approval.
 - **Dependencies:** LD-006, LD-008, LD-009, LD-010, LD-011, LD-012, OPS-001.
@@ -2866,7 +2878,7 @@ Until then, use DRAFT, CONTROLLED_TEST, PILOT_PENDING_GATES, BLOCKED or APPROVED
 
 ## 18. Current execution board
 
-This board is reconciled against the independent full audit at implementation commit `c6b527b0` and documentation commits through `107e129`. Detailed task contracts and Section 0.0.2 findings control acceptance. The latest verified full CI is #1166 at `c6b527b0`; current HEAD CI remains unverified until a new run completes.
+This board preserves the 2026-12-14 audit snapshot. The authoritative current operational override is Section 22 (2026-12-16); where statuses differ, Section 22 controls until the detailed board is fully reconciled. Detailed task contracts and Section 0.0.2 findings continue to control acceptance.
 
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
@@ -2880,11 +2892,11 @@ This board is reconciled against the independent full audit at implementation co
 | GOV-008 AI gateway/prompt architecture | IN PROGRESS | Manual M01 Gemini audit tooling and live run exist; no central durable task gateway/worker E2E verified. | Close M01 audit cycle; do not build broader platform beyond approved G04 need. |
 | GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified. | Defer universal registry; use current chapter references for G04. |
 | GOV-010 Renderer decision rubric | NOT STARTED | 2D-default proposal exists; owner approval/benchmark pending. | Use current safe deterministic pilot policy; do not mandate Canva or unnecessary 3D. |
-| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | M01 Gemini disposition HOLD; source refinement/re-audit and reusable runtime orchestration remain incomplete. | Close M01 evidence/refinement/re-audit before expanding the AI platform. |
+| LD-007–LD-013 AI platform | IN PROGRESS — layered G04 audit pilot | Two-cycle runner, distinct author/evaluator prompts and deterministic pre-cycle backtests are now implemented in PR #4; evaluator model access/live run, source-refinement diff workflow, Learning Creative Director, multi-model gateway, session Project Manifest and cross-subject orchestration remain incomplete. | Run exact-head layered audit; prove evaluator access; then close refinement/third-cycle workflow before expanding beyond G04. |
 | G04-000 Pilot preflight | PASS — CI #1166 at implementation baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; CI #1166 passed 5/5 at `c6b527b0`. This does not prove academic or release gates. | Rerun after source changes; current roadmap commit requires CI verification. |
 | G04-001 Session plan approval | BLOCKED | Canonical plan remains a working baseline; qualified independent academic and owner approval are absent. | Obtain authorized reviewer and hash-bound approval. |
 | G04-002 Source verification | IN PROGRESS | M01 official excerpts exist; claim-level traceability/review still needs revised-hash re-audit; M02–M09 claim-level dispositions incomplete (B-03). | Complete M01 first, then proceed chapter by chapter in owner-approved order. |
-| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | First M01 Gemini audit returned HOLD (AUD-001–006); some findings were remediated; independent audit still requires a fresh review on current hashes and qualified human approval (B-01). | Re-run M01 audit against current dossier hashes; disposition every finding and obtain independent reviewer decision. |
+| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | Three academic source corrections are implemented in PR #4; layered runner now performs two model audits and two deterministic backtest passes. Exact-head CI, live evaluator model access, third-cycle closure after any accepted correction, formal external audit and qualified human approval remain open. | Run all backtests/CI and two-cycle AI audit on exact final hashes; resolve remaining findings and obtain independent reviewer decision. |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing packages carry HOLD/superseded warnings; approval/source gates not closed. | Rebuild only after M01 source and academic gates pass. |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
@@ -2901,7 +2913,7 @@ This board is reconciled against the independent full audit at implementation co
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified. | Defer broad implementation until pilot workflow proves the required contract. |
 | LD-004 AI-selected media/HTML toolchain | IMPLEMENTED — pilot pieces only | FFmpeg renderer and G04-M01 animated HTML exist; no full AI-selected scene toolchain E2E. | Integrate per-scene tool choice only as required by approved M01 design. |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence. | Defer until another subject adapter is actually onboarded. |
-| LD-006 AI academic source audit/refinement | IN PROGRESS — manual pilot only | G04 internal audit and manual Gemini audit exist; reusable controlled refinement loop not verified. | Validate bounded M01 audit → proposed diff → human review → re-audit. |
+| LD-006 AI academic source audit/refinement | IN PROGRESS — layered G04 CLI pilot | Two-cycle author/adversarial runner and deterministic pre-cycle backtests exist; AI-proposed diffs, authorized source apply, third-cycle closure, benchmark harness and cross-subject adapter orchestration are not verified. | Validate M01 two-cycle report, apply reviewed corrections as new hashes, run targeted closure and full regression. |
 | MEDIA-001 Pre-render readiness | NOT STARTED | No approved scene assets, narration or real render manifest; B-02. | Begin after M01 academic/source approval and asset prerequisites. |
 | MEDIA-002 Preview render and review | NOT STARTED | No G04 preview render evidenced. | Render from approved manifest and inspect actual scenes/audio. |
 | MEDIA-003 Final video render | IMPLEMENTED — synthetic smoke only | FFmpeg worker and synthetic container smoke pass; no real G04 MP4 or accepted final media. | Run real render after scene manifest/audio/assets and RLS/worker lifecycle gates pass. |
@@ -2937,7 +2949,7 @@ This board is reconciled against the independent full audit at implementation co
 
 ## 19. Immediate next execution order — audit-informed G04 fast track
 
-The independent audit confirms that the shortest safe path is **documentation/reproducibility/control-plane correction in parallel with M01 academic closure, followed by one real M01 production session**. Do not start M02 before M01 is approved. The order below preserves the existing G04-first product priority and avoids building broad infrastructure before it is needed.
+The independent audit confirms that the shortest safe path is **M01 academic closure followed by one real M01 production session**. Batch 1 technical preparation is now verified on PR #4 (see Section 22), but academic/media gates remain open. Do not start M02 before M01 is approved. The order below is superseded in its immediate M01 steps by Section 22; the remaining G04-wide sequence and stop conditions still apply.
 
 | Order | Task/batch | Required result | Dependencies / what remains deferred |
 |---|---|---|---|
@@ -3027,3 +3039,189 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+## 0.0.3 — Direct G04-M01 Batch 1 audit and pronunciation correction, 2026-12-16
+
+**Scope:** direct inspection of PR #4 (g04-m01-batch1-production-prep) against the current G04-M01 raw materials, thematic concept, canonical delivery map, Production Workflow and Video Factory QA.
+
+- **Initial finding:** the uploaded Revisi 2 QA report was not yet reflected in the repository when inspected. PR #4 still contained the older QA report and narration files. PR head at the start of this audit was 2f7db290ab772acde1a98bdfbdf467379016a9f8; earlier successful CI run #1449 / 49565955707 was attached to that older head and is not evidence for subsequent edits.
+- **Academic source boundary:** raw-materials.md is still DRAFT AKADEMIK TERSTRUKTUR — belum academic lock; chapter.json still records academic review PENDING, external audit NOT_RUN, and owner approval INVALIDATED. No production-prep output can override these sources.
+- **P0 correction applied:** O1/O2/O3 narration and matching TTS text were corrected so whole numbers are spoken by Indonesian place-value names rather than by saying “titik”. Digit-by-digit sequences remain digit-by-digit where the learner is being asked to identify digits. A second direct scan found and corrected one remaining O3 occurrence (“tiga titik sembilan lima nol”).
+- **TTS synchronization evidence:** current script blockquotes and TTS files were compared directly. O1: 826 words, synchronized, 0 occurrences of “titik”; O2: 682 words, synchronized, 0 occurrences; O3: 825 words, synchronized, 0 occurrences. These are text checks, not measured audio-duration evidence.
+- **Validator strengthened:** scripts/backtest-g04-m01-narration.mjs now contains 21 negative pronunciation examples, 24 positive self-tests, and a narration/TTS guard against “titik” as the reading of whole numbers. Required narration phrases were updated to the correct number names. The validator has not yet been executed on the updated checkout; do not mark it PASS until CI or a reproducible local run proves it.
+- **Manifest integrity:** SHA-256 and byte counts for revised narration and TTS files were refreshed in the three session manifests. Their deterministic-backtest result is explicitly marked pending revalidation.
+- **QA report:** production/chapters/mathematics/sd/g04-m01/qa/BATCH1-PRODUCTION-QA-REPORT.md was rewritten to report only verified text checks and to keep CI, audio, render, academic and owner gates open.
+- **Current verification boundary:** at the time of this roadmap update, no workflow run was returned for the latest corrected commit. The combined commit status reported a Vercel failure caused by a build-rate-limit response; that is not a substitute for the required GitHub CI suite. Earlier CI #1449 passed only on the pre-correction head.
+- **Production gates remain OPEN:** Charon audio, measured duration, subtitle timing, Canva deck/export verification, final MP4 and post-render QA, independent academic review, renewed owner approval bound to exact hashes, and workload validation. No public YouTube upload was made.
+- **Sequencing:** M02–M09 remain blocked until M01's required academic and production gates are closed. Do not claim G04 final completion from text-level checks or CI alone.
+- **Governance:** PR #4 remains open and unmerged. Preserve required approving review and branch protections. The repository roadmap still states the main-branch policy; reconcile this feature-branch workflow with that policy before merge rather than silently changing governance.
+
+**Commit trail for this audit:** narration corrections and regenerated TTS; validator pronunciation tests; three refreshed session manifests; revised QA report. Latest commit before this roadmap update: f1c68cc9f2c01c8bcad6c3c2b632b4469b4c41bc.
+
+
+### 0.0.3.1 — Additional P1 academic scope finding
+
+The direct source comparison found a boundary inconsistency that blocks academic closure: raw-materials.md says “bilangan cacah sampai 10.000”, while the current O1 narration and thematic model teach four place-value positions (ribuan, ratusan, puluhan, satuan) and describe the range as “kode empat digit sampai sepuluh ribu”. The value 10.000 requires a fifth position (puluh ribuan). Do not silently fix this in production output. The academic owner/reviewer must decide whether M01 includes 10.000 (then add the fifth place value consistently to raw materials, thematic concept, narration, slides, HTML, and validators) or the intended upper bound is 9.999 (then revise the canonical scope and all dependent sources). Until that decision is recorded, M01 remains academically HOLD and M02–M09 remain sequenced behind M01 closure. The QA report records this as P1.
+
+
+### 0.0.3.2 — Narration validator integrated into CI; missing O1 slide plan recovered
+
+- Added `node scripts/backtest-g04-m01-narration.mjs` as a required step in `.github/workflows/ci.yml`, before the broader G04 backtests.
+- CI #1466 (run `49597964915`) proved the value of the new gate: it failed closed because the O1 `slide-plan-canva.md` referenced by the validator was absent from the branch. This is a real repository omission, not an academic failure.
+- Restored the O1 Canva-ready slide plan from the supplied Batch 1 production package to `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/slide-plan-canva.md`.
+- Recorded the CI finding and recovery in the G04-M01 Batch 1 QA report. A new CI run for the post-recovery head is still required; do not reuse the earlier #1464 PASS as evidence for the corrected workflow.
+- The current academic blocker remains: canonical title/scope says “sampai 10.000”, while the instructional model only defines four place-value positions. Resolve explicitly in source materials, thematic concept, O1 narration/slides/HTML, and validators before academic approval. Do not quietly narrow to 9.999 or claim 10.000 is taught.
+- Production blockers remain: actual Charon audio, measured audio and subtitle timing, final MP4/post-render QA, verified Canva deck or approved deterministic slide render, workload validation, independent academic review, external audit, and renewed owner approval tied to current hashes.
+
+
+### 0.0.3.4 — CI evidence boundary and manifest refresh, 2026-12-16
+
+- Confirmed CI #1469 / run `49598325848` SUCCESS with 5/5 jobs on commit `2ed2ef6de6c377af51d71337a2577b06f7614284`; this is post-slide-plan recovery but pre-inclusive-10.000 alignment.
+- Updated all three session manifests with the current raw-materials and thematic-concept SHA-256 values. O1 narration, TTS, storyboard and slide-plan hashes/byte counts were refreshed. O1 TTS was regenerated from narration blockquotes and exact synchronization was checked.
+- Validator now requires `10.000`, “sepuluh ribu”, and “puluh ribuan” in O1 and rejects the obsolete phrase “kode empat digit sampai sepuluh ribu”.
+- Current PR head is newer than CI #1469; no fresh run is returned yet. Do not mark the new changes PASS until CI runs on the exact current head.
+- Still required: rebuild generated student HTML from current sources, run HTML/player/browser and full backtests, create/verify Canva slide deck or deterministic render, generate real Charon WAV in the secure Voice Studio environment, measure duration and caption timing, render MP4, perform post-render media QA, obtain independent academic/external audit and workload evidence, then bind approval to final hashes. No public YouTube upload or release authorization is implied.
+
+
+### 0.0.3.5 — CI #1475 failures corrected; current-head rerun required
+
+- CI #1475 / run `49653629480` ran on commit `c407a5aea24cace97e95e04d25199da42a231136`; it failed in `verify` and `player-browser-smoke`.
+- `verify` failure was a false positive: the legacy four-digit phrase appeared only in the QA note, while validator scanned the entire Markdown. Guard now scans only spoken narration blockquotes (`7cc8cd0`).
+- Browser failure resulted from the intentional five-position scanner: the hundreds index shifted from 1 to 2 and the old smoke still expected four racks. Browser smoke now checks the correct hundreds index, all five racks, and actual selection of 10.000 (`afce8d9`).
+- HTML preview test string was aligned to the generated decomposition representation (`92a3494`).
+- These fixes are on the current PR branch, but no workflow result has yet been returned for the exact latest head. Fresh CI is mandatory before calling technical backtest PASS.
+
+
+### 0.0.3.6 — YouTube provenance repair, AI audit branch access, latest CI blockers
+
+- Added G04-M01 to the reusable thematic chapter registry; fixed null provenance fields for all O1/O2/O3 YouTube package reports and added chapter-provenance/theme-reference files. Added a test that generates a G04-M01 package and asserts chapter source provenance and session-specific title behavior.
+- O1 YouTube metadata now explicitly explains the inclusive endpoint: four lower place positions through 9.999, and a fifth puluh-ribuan position for 10.000. O2/O3 retain their session-specific four-place examples. YouTube packages remain prepared/private-review only; no upload has occurred.
+- CI #1483 / `49654612678` failed on an older head due to (a) a missing comma in the new chapter registry entry and (b) a stale four-place browser expectation for 7.003. Both corrected: `c07b24a` and `9c97f23`.
+- AI source audit workflow now permits dispatch from the M01 review branch and checks out `github.ref`, avoiding the previous main-only gate. Dispatch still requires `GEMINI_API_KEY` in repository secrets.
+- Latest PR head at this update: `bccf7bc7279335ffac7de69ac5a07165d54ca506`. No CI run for this exact head is available. Fresh CI must be manually dispatched if GitHub does not auto-start it; do not merge until all jobs pass.
+- Still blocked from final media: no Charon audio has been generated or duration-measured; no subtitle timing evidence or final MP4/post-render QA exists. Secure Voice Studio connection requires `CADAS_AUDIO_BASE_URL` and `CADAS_AUDIO_TOKEN` in the execution environment (token must match the Voice Studio automation token; never paste it into chat). External Gemini audit requires owner-authorized `GEMINI_API_KEY`; human academic/owner approval remains pending.
+
+
+### 0.0.3.7 — CI #1490 and Gemini audit 503 recovery
+
+- CI #1490 failed one test only: a G04-M01 title assertion was placed in the G07-M04 dossier test and read metadata from the wrong output directory. Moved the assertion into the dedicated M01 package test; it now asserts the exact session title `Kode yang Salah Rak`. All other CI jobs in #1490 passed, including browser, migration/API/renderer smoke, deterministic G04 backtests, typecheck and npm audit. This does not substitute for rerunning the corrected head.
+- Gemini audit run #4 reached Gemini with the configured secret but the provider returned HTTP 503 `UNAVAILABLE`. This is a transient service failure, not an audit finding. Gemini client now retries only 503 up to two retries with 1s/2s backoff; 429/quota errors remain non-retried. Added a regression test for this behavior.
+- AI audit workflow now uses Node 22, matching package engine `>=22.12 <23` (previously it ran Node 24 and emitted EBADENGINE warnings).
+- Current branch must be re-run through CI and Gemini audit; inspect the actual audit report after successful generation. No merge, render, audio generation, or YouTube publication authorized by this recovery.
+
+---
+
+## 22. Current execution update — 2026-12-16
+
+**Authority:** this section is the current operational status and supersedes stale 2026-12-14 snapshot claims in Sections 18–19 where they conflict. It does not change academic approval, release criteria, or the single-main-branch governance rule.
+
+### 22.1 Repository and verification baseline
+
+- `main` is at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`; CI #1256 / run `49438686593` is SUCCESS, 5/5 jobs PASS.
+- G04-M01 Batch 1 changes are in existing PR #4, branch `g04-m01-batch1-production-prep`; Source/content commit `b36222cc` passed CI #1520 (5/5); refreshed manifests commit `9c7b45cb` passed CI #1521 (5/5); QA/roadmap evidence commit `53426b6` passed CI #1522 (5/5); final roadmap cleanup commit `3456d67272bee3e446b60c9f0bca9a5d00855e80` passed CI #1523 (5/5) and is the current PR head. Earlier documentation commits #1510–#1515 completed 5/5. Intermediate failures #1516–#1519 were caused by the O1 guided-prompt assertion being added before the exact student-facing sentence/punctuation was present; the final source text and test now match. PR #4 remains OPEN and unmerged; GitHub is recalculating mergeability, no approving review is recorded, and branch protection requires one approving review. Do not bypass branch protection or claim these changes are already in main. Do not create additional branches.
+- CI #1509 / run `49717397448` ran on the production-prep/code-content head `1661458d2e6d77c9bc954c0d7b18aefc01d0c0f1` and completed SUCCESS, 5/5 jobs PASS: verify, player-browser-smoke, renderer-container-smoke, API-container-smoke and database-migration-smoke. The verify job includes the M01 narration validator, G04 backtests, HTML preview and YouTube-HTML checks, typecheck, tests, lint and production build. CI #1510 and #1511 also passed 5/5 on the two subsequent documentation commits. CI #1520 and #1521 now pass all five jobs on the source and refreshed-manifest commits. The exact current branch head is `3456d67272bee3e446b60c9f0bca9a5d00855e80`; CI #1523 passed all five jobs. These are technical checks for PR content only, not for main or academic/media approval. These are technical checks for PR content only, not for main or academic/media approval.
+
+### 22.2 G04-M01 Batch 1 — technical preparation
+
+- Scope remains one canonical cycle: O1/O2/O3 online plus one manual clinic; the manual clinic remains in the canonical delivery map and is not duplicated.
+- O1/O2/O3 narration and TTS text were corrected for Indonesian whole-number pronunciation. Digit-by-digit speech remains only where digits themselves are being identified. The owner-confirmed inclusive upper bound is retained: 0–9.999 uses up to four place positions; exactly 10.000 uses a fifth position, puluh ribuan.
+- Raw materials, thematic concept, O1 narration/slide plan/storyboard, HTML interaction and deterministic checks represent 10.000 explicitly. The O1 guided HTML task was corrected from the duplicated video example 7.003 to the new item 6.004; the narration validator now explicitly forbids 6.004 in spoken narration, and the HTML preview test requires the exact student prompt. The item-bank answer is `enam ribu empat`; the two zeroes preserve the hundreds/tens positions. This resolves Gemini source-audit finding AUD-001. Three session manifests were re-pinned to the updated raw/theme hashes and source commit `b36222cc`. CI #1520 (source) and #1521 (manifests) both passed 5/5. YouTube package unit tests PASS 10/10; thumbnail visual QA PASS 3/3.
+- **Word-count reconciliation CLOSED:** direct re-count using the validator's whitespace tokenization gives O1 895, O2 682, O3 824 words. Each TTS file exactly matches the joined narration-script blockquotes after normalization. QA report Section 2 and its Charon handoff note were corrected in commit `174719e`; this is a documentation correction, not a change to narration content.
+- The Batch 1 result is **TECHNICAL PREPARED / NOT RELEASE-READY**. It contains narration, TTS text, storyboard, Canva slide plans, YouTube metadata/thumbnail packages and manifests. It does not contain accepted final audio/video media.
+
+### 22.3 Academic and production gates — still HOLD
+
+- `chapter.json` still records `productionStatus=HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT`, `academicReview.status=PENDING`, `externalAudit.status=NOT_RUN`, and prior owner production approval `INVALIDATED_BY_RAW_THEME_SESSION_REVISION`. Owner confirmation of the 10.000 scope resolves that one scope decision only; it does not constitute academic approval or renewed production approval.
+- The raw-materials dossier remains `DRAFT AKADEMIK TERSTRUKTUR — belum academic lock`. Page-level textbook/curriculum anchors are not item-level verification. Complete item/claim-level traceability and independent qualified academic review; record every finding against exact source hashes.
+- **10.000 source-summary wording CLOSED:** raw-materials Section 6 now explicitly distinguishes four positions for 0–9.999 from the fifth puluh-ribuan position at 10.000, and the mastery summary names the boundary. Raw/theme hashes were refreshed in the three manifests; CI #1520/#1521 verified the updated source and manifests.
+- Real Charon WAV is not generated. `measuredAudioSeconds` remains null. The Voice Studio integration requires `CADAS_AUDIO_BASE_URL` and `CADAS_AUDIO_TOKEN` in a secure execution environment; neither was available to the Batch 1 executor. Never request or place the token in chat.
+- Canva slide plans exist, but final per-session decks are not accepted. The previously inspected chapter-level Canva drafts do not satisfy the O1/O2/O3 slide plans (including pause/checkpoint, branding and prohibited-example requirements). Create or adapt final per-session decks only after academic content is approved, then inspect every page against its matching slide plan. Canva access/write capability must be rechecked in the active execution session; do not rely on an earlier read-only limitation as a permanent fact.
+- The external audit prompt's contradictory dependency-repository instruction was corrected in `EXTERNAL-AUDIT-PROMPT.md` by commit `33921ee`; software inspection is limited to modules invoked within `saintmi/cadas-video-production`.
+- A recursive tree inspection confirmed that the active repository contains `G04-SESSION-STUDENT-DELIVERY-MAP.md` but no shared `G04-SESSION-DELIVERY-MAP.md`. The stale teacher-map reference in `G04-HTML-VIDEO-PLAYER.md` and the corresponding assumption in `EXTERNAL-AUDIT-PROMPT.md` were corrected in commits `05cdc9d` and `f27620c`. Teacher-only QA/source records remain chapter-specific; do not invent a missing shared map.
+- **Gemini AI Source Audit #5:** run `49693492624`, model `gemini-3.8-flash`, input commit `27bf2c2d`, overall disposition HOLD, five findings AUD-001–AUD-005. This is a scoped source-dossier audit, not the formal independent academic/software audit; `chapter.json` correctly remains `externalAudit=NOT_RUN`. AUD-001 is now fixed by the 6.004 guided task and CI checks; AUD-005 is fixed by removing the duplicate inclusive-10,000 block from `references.md`. AUD-002 remains a guardrail (rounding is CADAS-authored contextual reasoning, not mastery; midpoint scoring remains unapproved). AUD-003 remains HOLD pending a timed Grade-4 learner pilot. AUD-004 has a fail-closed student-content extraction boundary and static leak checks, but an independent sentinel-mutation review remains pending.
+- No measured audio timeline, subtitle alignment, final MP4, actual-byte post-render QA, verified YouTube publication, or exact video-to-HTML binding is evidenced. No public upload or release is authorized by CI PASS.
+- Workload remains an estimate; complete a timed learner pilot or record an explicit owner-approved disposition. Renew owner approval against the final source and artefact hashes.
+
+### 22.4 Immediate execution order
+
+1. Obtain the required approving review for PR #4; do not bypass branch protection. After approval, integrate into `main` and verify CI on the resulting main commit. If review is unavailable, keep the existing PR open; do not create another branch.
+2. Run Gemini AI Source Audit again on the exact latest PR head and execute the updated `EXTERNAL-AUDIT-PROMPT.md` with an independent LLM. Explicitly close AUD-002, perform the AUD-004 sentinel/privacy test, and keep AUD-003 open until a timed Grade-4 learner pilot is completed.
+3. Obtain qualified academic approval and renewed owner production approval against the final source and manifest hashes. M01 remains HOLD until all three review states are valid.
+4. In the secure Voice Studio environment, generate the three real Charon WAV files from the approved TTS text; inspect provenance and audio, measure actual durations, and regenerate storyboard timing/subtitles from measured audio.
+5. Produce/verify the three per-session visual decks or approved deterministic slide renders; render actual preview/final MP4s; run Video Factory QA and post-render audio/visual/timing checks.
+6. Verify one complete M01 video → YouTube (unlisted by default, only with owner publication authorization) → exact HTML binding and timestamped student checkpoint flow. Build and test the full M01 online package set after the first session path is proven.
+7. Only after M01 closure, proceed sequentially through M02–M09 and the remaining G04 online/manual allocation. Preserve the canonical total of 9 chapters, 12 cycles, 36 online HTML packages and 12 manual clinics.
+
+
+
+
+**Documentation reconciliation:** TTS word counts and script synchronization are reconciled; the O1 guided-task duplication is fixed; 10.000 source wording is harmonized; the non-existent shared teacher-map reference and single-repository audit-scope contradiction are corrected; the references duplicate is removed. CI #1520/#1521 pass 5/5 on source and manifest commits. The final roadmap cleanup commit is verified by CI #1523 (5/5).
+
+**Stop conditions:** no merge without required review; no academic PASS from deterministic CI alone; no fake audio/render evidence; no token in chat; no public upload, production database mutation or release without the corresponding explicit authorization; no M02–M09 production before M01's gates close.
+
+---
+
+## 23. Change log addendum
+
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| 1.1 — G04-M01 source-audit disposition and production gates | 2026-12-16 | Recorded Gemini AI Source Audit #5 (HOLD), fixed O1 guided-task duplication with 6.004, removed duplicate reference block, harmonized 10.000 summary, refreshed manifests, corrected delivery-map and audit-prompt references, and verified CI #1520/#1521 5/5. Final roadmap cleanup commit `3456d672` passed CI #1523 (5/5). | Technical source/manifest CI PASS; academic/workload/media/owner gates remain HOLD |
+
+
+## 24. Current update — G04 academic corrections and AI audit pilot (2026-12-16)
+
+**Scope:** PR #4 branch `g04-m01-batch1-production-prep`. This is a candidate branch only; no merge, academic lock, supplier qualification or release is implied.
+
+### 24.1 Academic source corrections implemented
+- **Nearest-hundred example 4.860:** raw materials, O3 narration/TTS, storyboard and slide plan now compare adjacent hundreds 4.800 (distance 60) and 4.900 (distance 40); nearest hundred is 4.900. The 5.000 mark may remain as a later number-line tick, but is not the adjacent lower/upper comparator.
+- **O3 transfer exercise 3.480:** delivery map and raw-materials item G04-M01-T03 now align; compare 3.400 (distance 80) and 3.500 (distance 20), so the transfer answer is 3.500. Its hint ladder and feedback use the same numbers as the student prompt. This is separate from the video worked example 4.860.
+- **Inclusive 10.000 boundary:** delivery-map prompts/hints, raw materials, thematic concept, five-position HTML interaction and browser assertion now explicitly represent puluh ribuan, ribuan, ratusan, puluhan and satuan.
+- **10.000 decomposition:** canonical raw materials and interactive HTML now display 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1. Thematic visual specification requires digit, place label, place value and contribution.
+- **Regression gates:** arithmetic and delivery-map backtests now assert the two rounding cases, explicit five-place decomposition and student-safe boundary coverage. The browser smoke asserts the rendered HTML decomposition.
+- **Manifests:** O1/O2/O3 source pins and O3 narration/TTS/storyboard/slide-plan hashes were refreshed; QA evidence reset to PENDING until exact-head checks pass.
+
+### 24.2 AI audit pilot — current implementation
+- Cycle 1 uses pinned author model gemini-3.8-flash and the versioned source-audit prompt.
+- Cycle 2 uses a distinct pinned evaluator model ID gemini-4-argon and a separate adversarial prompt. It is a distinct-model review on the same Gemini provider/API credential path, not a separate-provider external audit.
+- Before each model cycle, the runner builds and includes the generated student HTML, then executes deterministic arithmetic, session-map, delivery-map and HTML-preview backtests; M01 additionally executes narration backtest. The model receives the generated HTML source and hash so it can inspect student prompts, hints, feedback, sequencing and student-safe boundaries. Any failure blocks the AI call.
+- The combined report records exact source and generated-HTML hashes, model IDs, prompt hashes, request IDs, usage, both audit dispositions and whether a third targeted closure cycle is required. Actual browser screenshot/visual Vision inspection remains a separate capability to implement.
+- The workflow is wired to the evaluator model candidate, but live access to gemini-4-argon through the configured API credential and a successful two-cycle run are not yet proven. Do not call the AI pilot PASS until the workflow artifact is inspected.
+- AI does not write canonical files. A third closure cycle is run only after authorized corrections have changed the source hashes; unresolved P0/P1/P2 after that cycle remains HOLD and escalates to human review.
+
+### 24.3 Remaining AI roadmap work
+1. Prove the evaluator model/API surface with a live run; if unavailable, select a genuinely separate external evaluator/provider and benchmark it.
+2. Validate the layered runner output against M01, including deterministic backtest results and adversarial finding quality.
+3. Build controlled source-refinement proposals as reviewable diffs, with human approval and new immutable hashes.
+4. Automate the third targeted closure run after approved corrections, including impact analysis and all dependent regressions.
+5. Build a task-specific benchmark corpus for mathematics: definitions, worked steps, boundary cases, answer keys, distractors, item quality, hint/feedback, difficulty progression and raw/theme/session crosswalk.
+6. Implement the Learning Creative Director, Multi-Model Gateway and session Project Manifest using existing capabilities first; do not add image/video providers until access and task-specific quality benchmarks are proven.
+7. Extend subject adapters only after the G04 pilot is reliable. No single Mathematics rubric may be reused as a universal rubric for other subjects.
+
+### 24.4 Status boundary
+G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit, formal independent external audit, qualified academic review, renewed owner approval, timed workload evidence and media production QA. Technical CI PASS alone does not qualify the supplier or authorize publication.
+
+
+### 24.5 Gemini 152-account key-pool scheduler — implementation update (2026-12-16)
+
+**Implemented on PR #4 branch; not yet live-credential verified.**
+- scripts/lib/gemini-client.mjs now accepts preferred GEMINI_CREDENTIALS_JSON records (apiKey, projectId, optional accountAlias) and legacy key-pool formats for backward compatibility. Credential values remain server-side and are sent only in the API request header. Snapshots and audit metadata expose slot/project alias only, never the key.
+- Round-robin scheduling is bounded to 200 unique credentials. A 152-entry pool rotates through all slots and wraps; duplicate credentials are collapsed. A credential mapped to conflicting project IDs is rejected.
+- A quota response cools down the whole (projectId, model) group, not merely one API key. Other models and genuinely distinct projects remain eligible. Authentication failures disable the affected credential; transient server failures cool down that credential. Retry counts and cooldowns remain bounded. If project mapping is absent, legacy keys are assigned one shared unmapped-project group so a 429 cannot be bypassed by switching to another unverified key.
+- scripts/g04-gemini-source-audit.mjs no longer pins a single GEMINI_API_KEY; it routes both audit cycles through the scheduler. .github/workflows/g04-ai-audit.yml now accepts the credential-pool secrets. The G04 audit workflow uses one global GitHub Actions concurrency group with cancel-in-progress=false so separate chapter audits in this workflow cannot concurrently spend the same configured quota pool.
+- gemini-key-pool-preflight.yml validates credential shape, deduplicates credentials, checks conflicting project mappings, and reports only counts and number of distinct projects. It never prints keys.
+- Tests cover 152-slot rotation/wraparound, project/model quota cooldown, cross-project failover after 429, auth disablement, transient cooldown, idempotent release, unmapped-key fail-closed behavior and quota-pool exhaustion. CI #1655 passed all five jobs on commit 286a4f7; subsequent scheduler/preflight/workflow hardening commits are awaiting their own exact-head CI.
+
+**Quota and deployment boundary (must not be overstated):**
+- The owner's report that the 152 keys come from 152 different Google accounts is useful provenance, but does not prove 152 independent Google Cloud project/model quota buckets. Populate the exact project ID for every credential, then inspect the effective Gemini model quota and billing tier in each project before estimating aggregate token capacity.
+- The scheduler's cooldown map is process-local. The global GitHub Actions concurrency group protects only runs of this G04 audit workflow in this repository; it does not coordinate other repositories, Vercel instances, local workers or other services using the same keys. Do not enable shared-key use across those workloads until a durable shared quota coordinator (for example a transactional database-backed lease/cooldown service) is implemented and load-tested.
+- A quota 429 is respected, not evaded. Do not rotate accounts/projects to defeat provider limits, use undocumented quota resets, or increase concurrency to chase a nominal token maximum. Capacity optimisation means fair use of genuinely independent approved quotas, model-aware routing, caching, avoiding duplicate audits and bounded retry after provider reset.
+- Live operation is still blocked until the owner configures repository secret GEMINI_CREDENTIALS_JSON as an array of records, runs the preflight, and confirms the unique credential count and distinct project count. Do not paste keys into chat, commits, issues, workflow logs or artifacts.
+
+**Next steps**
+1. Owner configures GEMINI_CREDENTIALS_JSON securely and runs Gemini key pool preflight; inspect count and distinct-project count only.
+2. Verify every project/model quota and billing tier from Google Cloud Console or an authorized quota export; store only project IDs/aliases and secret references in any inventory, never key values.
+3. Run a controlled, low-volume live G04 audit with the pool; inspect report metadata for project/slot, attempt count and usage, then verify both cycles complete without 429 or secret disclosure.
+4. Before using the pool from more than this serialized workflow, implement and test a durable shared quota coordinator and request-level usage ledger; do not rely on process-local state across workers.
+
+| 1.2 — Gemini project-aware key pool | 2026-12-16 | Added bounded round-robin for up to 200 credentials, per-project/model cooldown, auth/transient handling, G04 workflow integration, secure preflight, 152-key tests and global workflow serialization. CI #1655 passed before the final hardening commits; latest hardening remains subject to exact-head CI and live-secret preflight. | Technical implementation in PR #4; live key/project inventory and quota verification pending; no release approval |

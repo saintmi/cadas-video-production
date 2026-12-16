@@ -76,10 +76,19 @@ for (let index = 1; index <= 9; index += 1) {
         }
       }
     }
-        const requiredFreshPrompts = [
+        const requiredTenThousandBoundary = ["Batas 10.000", "PULUH RIBUAN", "1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1", "puluh ribuan"];
+    for (const evidence of requiredTenThousandBoundary) {
+      if (!html.toLocaleLowerCase("id").includes(evidence.toLocaleLowerCase("id"))) failures.push("G04-M01: inclusive 10,000 student boundary missing: " + evidence);
+    }
+    if ((html.match(/class="numeria-rack"/g) || []).length < 5) failures.push("G04-M01: interactive place-value scanner must render five positions including puluh ribuan");
+    if (/kode empat digit sampai sepuluh ribu/i.test(html)) failures.push("G04-M01: legacy four-digit upper-bound wording remains in student HTML");
+    const requiredFreshPrompts = [
+      "Tuliskan cara membaca 6.004.",
       "Tuliskan cara membaca 6.080.",
       "Arsip kota mencatat 8.006 dokumen.",
       "Tentukan nilai digit 8 pada 2.083.",
+      "Tentukan nilai tempat dan nilai digit angka 5 pada 4.052.",
+      "Sebuah gudang mencatat 3.860 paket.",
       "Uraikan 5.040 menurut nilai tempat",
       "Urutkan 2.604, 2.640, dan 2.046",
       "Gudang mencatat 3.480 paket."
@@ -87,6 +96,15 @@ for (let index = 1; index <= 9; index += 1) {
     for (const prompt of requiredFreshPrompts) {
       if (!html.includes(prompt)) failures.push("G04-M01: fresh student prompt missing: " + prompt);
     }
+    for (const internalId of ["H-G04-M01-C1-O1:", "H-G04-M01-C1-O2:", "H-G04-M01-C1-O3:", "G04-M01-D01", "G04-M01-D02", "G04-M01-T04"]) {
+      if (html.includes(internalId)) failures.push("G04-M01: internal authoring identifier is visible in student HTML: " + internalId);
+    }
+    if (!html.includes("6.004 dibaca enam ribu empat") || !html.includes("dua nol menjaga posisi ratusan dan puluhan")) failures.push("G04-M01: O1 guided feedback does not match the 6.004 reading task");
+    if (!html.includes("Angka 5 berada pada posisi puluhan, sehingga nilainya 50")) failures.push("G04-M01: O2 guided feedback must match digit 5 in 4.052");
+    if (!html.includes("Jarak ke 3.800 = 60; ke 3.900 = 40") || !html.includes("3.860 dibulatkan menjadi 3.900")) failures.push("G04-M01: O3 guided feedback must solve the fresh 3.860 example");
+    if (html.includes("jadi 3.500") || html.includes("jarak 80 ke 3.400 dan jarak 20 ke 3.500")) failures.push("G04-M01: O3 guided feedback leaks the 3.480 transfer answer");
+    if (!html.includes('data-position-count="4"') || !html.includes('data-place-position="ten-thousands" hidden') || !html.includes('item.digits.length === 5')) failures.push("G04-M01: scanner must hide the ten-thousands place until 10.000 is selected");
+    if (!html.includes('digits:["3","2","8","6"]') || !html.includes('digits:["7","0","0","3"]')) failures.push("G04-M01: four-digit scanner examples must not use a leading zero in the ten-thousands position");
   }
   // Verify the protected boundary for every chapter, not only M01.
   const learningStart = raw.search(/^## 2\./m);
@@ -172,9 +190,10 @@ for (let index = 1; index <= 9; index += 1) {
     const videoId = safe[2];
     const guidedId = safe[3];
     if (!videoPlan.includes(videoId) || !htmlTask.includes(guidedId)) failures.push(sessionId + ": raw video/task IDs mismatch student-safe map");
-    for (const value of [sessionId, videoId, guidedId, safe[4], safe[5], safe[6], safe[7]]) {
+    for (const value of [sessionId, videoId, safe[4], safe[5], safe[6], safe[7]]) {
       if (value && !html.includes(value)) failures.push(sessionId + ": HTML missing source-derived field " + value.slice(0, 80));
     }
+    if (html.includes(guidedId)) failures.push(sessionId + ": internal guided-task ID must not be visible in learner HTML");
     if (!html.includes("./media/" + videoId + ".mp4")) failures.push(sessionId + ": missing embedded video source slot");
     const hintParts = safe[8].match(/H[123]:\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g) || [];
     for (const hint of hintParts) { const text = hint.replace(/^H[123]:\s*/, "").trim(); if (text && !html.includes(text)) failures.push(sessionId + ": missing staged hint " + text.slice(0, 60)); }

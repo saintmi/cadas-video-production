@@ -11,7 +11,7 @@ Mapping CADAS menempatkan materi ini pada G04-M01. Sumber buku *Matematika untuk
 
 **Kompetensi**
 1. Membaca dan menulis bilangan cacah sampai 10.000, termasuk nol pada posisi tengah/akhir.
-2. Menentukan nilai digit berdasarkan posisi satuan, puluhan, ratusan, dan ribuan.
+2. Menentukan nilai digit berdasarkan posisi satuan, puluhan, ratusan, ribuan, serta puluh ribuan pada bilangan batas 10.000.
 3. Membandingkan dan mengurutkan bilangan dengan alasan nilai tempat.
 4. Menyusun dan mengurai bilangan dalam bentuk nilai tempat; menerima bentuk ekuivalen yang benar.
 5. Mengestimasi besaran dan menilai kewajaran bilangan/hasil sesuai konteks.
@@ -21,23 +21,26 @@ Mapping CADAS menempatkan materi ini pada G04-M01. Sumber buku *Matematika untuk
 ## 2. Materi inti untuk siswa
 
 ### A. Membaca dan menulis bilangan
-Bilangan empat angka dibaca menurut nilai tempatnya. Contoh:
+Bilangan dari 0 sampai 9.999 menggunakan paling banyak empat posisi: ribuan, ratusan, puluhan, dan satuan. Batas atas cakupan, 10.000, adalah pengecualian yang wajib diajarkan secara eksplisit: dibaca *sepuluh ribu* dan ditulis dengan lima posisi, yaitu 1 pada puluh ribuan serta 0 pada ribuan, ratusan, puluhan, dan satuan. Jadi, 10.000 tidak boleh disebut bilangan empat angka atau dipaksakan ke tabel empat posisi.
+
+Contoh bilangan empat angka:
 - 3.286 dibaca *tiga ribu dua ratus delapan puluh enam*.
 - 7.003 dibaca *tujuh ribu tiga*; dua posisi kosong tidak dibaca sebagai angka yang diucapkan, tetapi nol tetap menjaga posisi.
 - 6.570 dibaca *enam ribu lima ratus tujuh puluh*.
 - 1.025 dibaca *seribu dua puluh lima*.
 
-Saat menulis dari nama bilangan, tentukan dahulu posisi ribuan, ratusan, puluhan, satuan. Jangan menghilangkan nol pada posisi yang tidak memiliki nilai.
+Saat menulis dari nama bilangan sampai 9.999, tentukan posisi ribuan, ratusan, puluhan, dan satuan. Untuk 10.000, tambahkan posisi puluh ribuan: satu puluh ribuan dan empat nol penjaga posisi.
 
 ### B. Nilai tempat
 | Posisi | Nilai satu digit 2 pada posisi itu |
 |---|---:|
+| Puluh ribuan | 20.000 |
 | Ribuan | 2.000 |
 | Ratusan | 200 |
 | Puluhan | 20 |
 | Satuan | 2 |
 
-Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya.
+Contoh: 2.150 = 2.000 + 100 + 50 + 0. Angka 0 pada satuan tetap diperlukan untuk mempertahankan posisi digit lainnya. Untuk batas atas, uraikan setiap kontribusi nilai tempat secara eksplisit: **10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1**. Artinya, satu puluh ribuan bernilai 10.000; nol ribuan, nol ratusan, nol puluhan, dan nol satuan masing-masing menyumbang 0. Koefisien digit dan nilai tempat harus terlihat, bukan hanya menambahkan empat angka nol tanpa label posisi.
 
 ### C. Membandingkan dan mengurutkan
 Bandingkan dari posisi terbesar (ribuan), lalu bergerak ke kanan hanya jika digit sebelumnya sama. Materi inti bab ini berfokus pada dua bilangan empat angka. Sebagai pengingat batas prasyarat, jika jumlah digit berbeda, bilangan dengan lebih banyak digit lebih besar untuk bilangan cacah positif: 987 = 0987 < 1.003. Jangan menerapkan aturan digit pertama berbeda tanpa terlebih dahulu menyamakan panjang representasi. Contoh 4.582 dan 4.528: ribuan sama (4), ratusan sama (5), puluhan berbeda (8 > 2), maka 4.582 > 4.528. Untuk mengurutkan beberapa bilangan, gunakan aturan perbandingan yang sama secara berulang.
@@ -99,12 +102,14 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 
 | ID | Kompetensi | Prompt | Kunci untuk review | Alasan/validator | Level |
 |---|---|---|---|---|---|
-| G04-M01-D01 | Membaca | Tuliskan cara membaca 7.003. | tujuh ribu tiga | Nol menjaga posisi ratusan dan puluhan; jangan dibaca “tujuh ribu nol nol tiga”. | Dasar |
+| G04-M01-D01 | Membaca | Tuliskan cara membaca 6.004. | enam ribu empat | Dua nol menjaga posisi ratusan dan puluhan; jangan dibaca “enam ribu nol nol empat”. | Dasar |
 | G04-M01-D02 | Nilai tempat | Berapa nilai digit 5 pada 4.052? | 50 | Digit 5 berada pada puluhan. | Dasar |
 | G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
 | G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
 | G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
-| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Apakah 4.900 atau 5.000 lebih masuk akal? Jelaskan. | 4.900; 4.860 lebih dekat ke 4.900 daripada 5.000. | Jarak ke 4.900 = 40; ke 5.000 = 140. | Transfer |
+| G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Bandingkan dua ratusan berurutan yang mengapit 4.860, yaitu 4.800 dan 4.900. Jelaskan jaraknya. | 4.900; 4.860 lebih dekat ke 4.900 daripada 4.800. | Jarak ke 4.800 = 60; ke 4.900 = 40. | Transfer |
+| G04-M01-T03 | Transfer estimasi | Gudang mencatat 3.480 paket. Bulatkan ke ratusan terdekat dengan membandingkan dua ratusan berurutan yang mengapitnya. Jelaskan jaraknya. | 3.500. | Jarak 80 ke 3.400 dan jarak 20 ke 3.500. | Transfer |
+| G04-M01-T04 | Dekomposisi dan batas | Uraikan 5.040 menurut nilai tempat; lalu uraikan 10.000 dengan tabel lima posisi. | 5.000 + 0 + 40 + 0; 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. | Nol menjaga posisi; 10.000 memiliki satu puluh ribuan dan empat posisi nol. | Transfer |
 
 Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
@@ -120,10 +125,10 @@ Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan s
 Satu kesalahan belum cukup untuk menetapkan diagnosis. Cari pola pada beberapa item dan respons siswa.
 
 ## 6. Paket belajar dan asesmen
-- Core Learning: konsep nilai tempat, visual empat kolom, demonstrasi membaca/menulis, membandingkan, mengurai, checkpoint.
+- Core Learning: konsep nilai tempat; visual empat kolom untuk 0–9.999 dengan posisi kelima puluh ribuan khusus untuk 10.000; demonstrasi membaca/menulis, membandingkan, mengurai, checkpoint.
 - Game Practice: misi pemindai kode, pengurutan arsip, bongkar-pasang bilangan; skor game bukan keputusan mastery.
 - Teacher Test: siswa menjelaskan alasan nilai tempat dan menyelesaikan soal transfer baru.
-- Mastery: bilangan dengan nol internal, awalan digit sama, dan bentuk dekomposisi ekuivalen.
+- Mastery: bilangan dengan nol internal, awalan digit sama, bentuk dekomposisi ekuivalen, serta pengenalan batas 10.000 pada tabel lima posisi.
 - Reinforcement/Bridge: mulai dari bundel satuan/puluhan/ratusan dan tabel nilai tempat.
 - Kunci/rubrik privat tidak disimpan pada HTML publik.
 
@@ -163,9 +168,9 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 
 | Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
 |---|---|---|---|---|---|---|
-| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (7.003); siswa menulis nama bilangan dan menjelaskan nol. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
-| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
-| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
+| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 9.999 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: Tuliskan cara membaca 6.004. Jelaskan bagaimana dua angka nol menjaga posisi ratusan dan puluhan. | H1: Susun 6.004 pada tabel empat kolom ribuan, ratusan, puluhan, satuan. H2: Tunjuk kolom ratusan dan puluhan yang berisi 0. H3: Baca digit dari kiri ke kanan; dua nol mempertahankan posisi. Feedback: 6.004 dibaca enam ribu empat; dua nol menjaga posisi ratusan dan puluhan, sehingga bilangan tidak tertukar dengan 64 atau 604. | Baca/tulis bilangan dengan nol internal. |
+| M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan, termasuk representasi batas 10.000. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat; tunjukkan 10.000 pada tabel lima posisi. | H-G04-M01-C1-O2: Tentukan nilai tempat dan nilai digit angka 5 pada 4.052. Kemudian uraikan 10.000 menggunakan tabel lima posisi: puluh ribuan, ribuan, ratusan, puluhan, dan satuan. | H1: Temukan angka 5 pada 4.052. H2: Tentukan kolom tempat angka 5 berada. H3: Kalikan digit 5 dengan nilai tempatnya. Feedback: Angka 5 berada pada posisi puluhan, sehingga nilainya 50. Pada 10.000, gunakan lima posisi: digit 1 berada di puluh ribuan; empat digit 0 berada di ribuan, ratusan, puluhan, dan satuan. | Nilai digit, dekomposisi ekuivalen dan batas lima posisi. |
+| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: Sebuah gudang mencatat 3.860 paket. Bulatkan ke ratusan terdekat. Tuliskan dua ratusan berurutan yang mengapit 3.860 dan hitung jaraknya. | H1: Tentukan dua ratusan berurutan yang mengapit 3.860. H2: Bandingkan 3.800 dan 3.900. H3: Hitung jarak 3.860 ke masing-masing patokan. Feedback: Jarak ke 3.800 = 60; ke 3.900 = 40. Jadi, 3.860 dibulatkan menjadi 3.900. | Alasan perbandingan dan kewajaran estimasi. |
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.

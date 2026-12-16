@@ -40,5 +40,42 @@ export const thematicChapterCatalog = {
       Manual2: "Teacher Clinic: bukti penerapan, perbaikan miskonsepsi, dan tindak lanjut."
     },
     scopeExclusions: ["SPLDV", "fungsi dan grafik fungsi", "pertidaksamaan", "ekspansi/faktorisasi tingkat lanjut tanpa dukungan mapping"]
-  }
+  },
+  "G04-M01": {
+    chapterCode: "G04-M01",
+    directory: "mathematics/sd/g04-m01",
+    subject: "Matematika",
+    program: "Reguler",
+    level: "SD",
+    grade: 4,
+    semester: 1,
+    canonicalTitle: "Bilangan cacah sampai 10.000",
+    thematicTitle: "Operasi Arsip Rahasia: Buka Kode Kota Numeria",
+    thematicTitleStatus: "PROPOSED",
+    academicSubtitle: "Bilangan cacah sampai 10.000",
+    reusableThemeId: "mission-lab-investigation",
+    premise: "Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi Codebreaker yang membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.",
+    studentRole: "Codebreaker junior",
+    world: "Kota Numeria dan gudang arsip",
+    hookQuestion: "Bagaimana menemukan kode yang benar ketika satu digit salah tempat dapat mengirim paket ke rak yang keliru?",
+    visualMotifs: ["scanner kode", "rak nilai tempat", "kartu digit", "mesin bongkar-pasang", "gerbang duel"],
+    visualPreset: "adventure-quest",
+    thumbnailTitle: "Operasi Arsip Rahasia",
+    academicFocus: ["membaca dan menulis bilangan cacah sampai 10.000", "nilai tempat termasuk puluh ribuan khusus pada 10.000", "komposisi dan dekomposisi", "membandingkan dan mengurutkan", "estimasi dan kewajaran"],
+    sourceOfTruth: {
+      repository: "saintmi/cadas-cara-cerdas",
+      ref: "cfd5aedd94476c491748a7e391342fe54757540e",
+      paths: [
+        "docs/materi/reguler/matematika/SD/Kelas 4/MATERIAL-MAPPING-KELAS-4.md",
+        "docs/materi/reguler/matematika/SD/Kelas 4/Semester 1/Bab 1 - Misi Kurir Angka/00-Academic-Spec/"
+      ]
+    },
+    sessionArc: {
+      O1: "Membaca dan menulis bilangan sampai 10.000; empat posisi untuk 0–9.999 dan posisi puluh ribuan khusus untuk 10.000.",
+      O2: "Menentukan nilai digit, komposisi dan dekomposisi bilangan dengan menjaga nol pada posisinya.",
+      O3: "Membandingkan, mengurutkan, dan mengestimasi bilangan dengan alasan nilai tempat.",
+      Manual1: "Teacher Clinic: memeriksa strategi siswa melalui penjelasan lisan, kerja tulis, dan tugas transfer."
+    },
+    scopeExclusions: ["operasi hitung sebagai kompetensi utama", "faktor dan kelipatan", "materi di luar bilangan cacah sampai 10.000"]
+  },
 };
