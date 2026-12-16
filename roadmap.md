@@ -3241,3 +3241,41 @@ G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit,
 1. Run `G04 AI Source Audit` manually on `main`, select `G04-M01` and `full`, and allow the workflow to use the configured credential pool. Do not launch concurrent audits.
 2. Inspect the resulting report and workflow logs for both cycle statuses, model IDs, usage, 429/RESOURCE_EXHAUSTED outcomes and absence of secret disclosure. If quota is exhausted, stop and respect the provider cooldown; do not rotate unknown-project credentials to bypass it.
 3. Keep G04-M01 on HOLD unless both audit cycles complete and the separate academic, learner-trial, owner-approval and media QA gates are met.
+
+
+### 24.7 G04-M01 layered AI audit #12 — cycle-1 findings and remediation (2026-12-17)
+
+**Run evidence:** GitHub Actions run [49877726784](https://github.com/saintmi/cadas-video-production/actions/runs/49877726784), workflow `G04 AI Source Audit`, chapter `G04-M01`, mode `full`, input commit `ce1fa6f87d60e9b9427a0191ababb466efc2f073`. The workflow successfully installed dependencies, built all G04 HTML packages, ran all five deterministic M01 backtests, and saved report artifact ID `17036442200`. The workflow ended **FAIL** only because the required completed two-cycle disposition check rejected the report as HOLD/incomplete.
+
+**Deterministic verification (cycle 1 and pre-cycle 2):**
+- Arithmetic: 83 deterministic fixtures PASS.
+- Session map: 9 chapters, 48 sessions (36 online + 12 manual) PASS.
+- Student delivery map PASS.
+- Integrated HTML preview/backtest PASS on the generated pre-remediation HTML.
+- M01 narration/TTS/storyboard backtest PASS for O1/O2/O3; latest measured word counts in this report: 895 / 682 / 842 (duration estimates only; not recorded audio duration).
+
+**AI cycle 1:** `gemini-3.8-flash`, 47,837 prompt tokens, 2,423 candidate tokens, 3,752 thought tokens; result **HOLD**. The audit reported:
+1. Academic approval is still PENDING; owner approval was invalidated by source/session revisions; separate external audit is NOT_RUN.
+2. Learner HTML included curriculum/editorial source notes from the M01 scope section and the technical CADAS-authored rounding caveat. The previous generator passed the raw scope and the full M01 learning text directly into student HTML.
+3. Nearest-hundred rounding is CADAS-authored contextual estimation, not a separate formal CP or textbook competency. Do not treat mechanical nearest-hundred rounding as required/core mastery or use midpoint cases as scored items without an approved school convention/rubric.
+4. Activity-level minutes are still `PENDING_WORKLOAD_VALIDATION`; 20/25-minute planning estimates are not learner timing evidence.
+5. Audio/MP4 final assets are not produced; media remains separately gated.
+
+**AI cycle 2:** distinct evaluator `gemini-4-carbon` did not complete. The report records `API_OR_SCHEMA_FAILURE` and scheduler error `GEMINI_KEY_POOL_COOLDOWN`, with retry time `2026-12-16T19:56:07.550Z` (UTC). Because all credentials still use the explicit `unmapped-project` sentinel, they share one conservative quota cooldown per model. This was not a completed two-model audit and must not be represented as PASS. Do not shorten the cooldown, rotate unknown-project keys after 429, or treat the 150 credentials as 150 quota projects.
+
+**Remediation committed in this PR branch (awaiting exact-head CI):**
+- `scripts/build-g04-student-html.mjs`: M01 no longer renders the internal curriculum crosswalk/scope panel or the technical project-status line. The M01 student-learning extraction now stops before the QA-only regression examples and replaces the authoring-specific estimation caveat with a short student-facing explanation of estimation and reasonableness. The original academic/CP attribution caveat remains in teacher/source documentation.
+- `scripts/backtest-g04-html-preview.mjs`: added explicit forbidden-string assertions for curriculum mapping/source crosswalk and CADAS-only rounding editorial notes; added assertions that QA regression examples do not leak and the student-facing estimate explanation remains present.
+- `production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md`: M01-O3 teacher follow-up now explicitly says nearest-hundred transfer is contextual CADAS estimation, not core mastery and not a pass requirement.
+- `scripts/backtest-g04-session-delivery-map.mjs`: enforces that the contextual/non-mastery guardrail remains in the M01-O3 teacher follow-up.
+
+**Pool inventory remains:** preflight run `49821062575` succeeded and reported 150 unique key values from 152 JSON records (two duplicate entries were removed). All 150 unique entries have `unmapped-project`; known project count is 0, mapping is incomplete. This validates JSON shape, not live key validity, model entitlement, billing or independent quotas.
+
+**Still blocked / next steps:**
+1. Require exact-head PR CI to pass for the learner-HTML sanitization and new regression guards; inspect its generated output, not just source code.
+2. After the recorded provider cooldown has elapsed, rerun a fresh full two-cycle G04-M01 audit on the corrected exact source hashes. Preserve provider quota limits; stop on any new 429 rather than attempting account/key rotation.
+3. Complete a timed Grade-4 learner workload trial; record real duration and task completion evidence.
+4. Complete qualified academic review, separate-provider external academic audit, and renewed owner approval bound to the final source/output hashes.
+5. Produce actual Charon audio, measured captions, Canva decks/MP4 and post-render QA. G04-M01 remains HOLD until every applicable gate is closed.
+
+**Disposition:** the first Gemini audit cycle produced actionable findings, but the two-cycle protocol is incomplete. The remediation branch is not merged or released. No student publication or YouTube upload is authorized.
