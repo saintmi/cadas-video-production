@@ -6,6 +6,14 @@
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
 **Latest verified CI on audited main baseline:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb` (2026-12-16 audit reconciliation). Jobs: verify, API container, renderer container, database migration smoke, and player browser smoke. Historical verified baselines retained for reference only: #1166, #1087, #462 and #231. Documentation and code commits after this SHA still require their own CI evidence.
 
+## Latest G04-M01 source candidate — 2026-12-16
+
+- Latest material revision is PR [#4](https://github.com/saintmi/cadas-video-production/pull/4), head `344b4edcfb6e5da3f722ddecd98df8621f5bf6fe` (unmerged).
+- CI [#1524](https://github.com/saintmi/cadas-video-production/actions/runs/49724743162) passed 5/5 on that exact head. This does not grant academic approval or supplier qualification.
+- Current source statuses remain: owner review invalidated; academic review pending; formal external audit not run. The scoped AI source audit #5 returned HOLD and used hashes that predate later source edits.
+- Open academic correction: the student delivery map's O3 rounding feedback for 4.860 to nearest hundred compares 4.900 with 5.000; it should use adjacent hundreds 4.800 and 4.900. Fix at the authoritative source and rerun dependent backtests before qualification.
+- Verify the inclusive 10.000/five-place boundary across all student-safe delivery prompts, HTML, visual assets and assessments.
+
 ## Current G04 pilot status — 2026-12-16
 
 **Latest fully completed CI:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. The five completed jobs were verify, API container, renderer container, database migration smoke, and player browser smoke. This confirms the audited baseline only; later commits still require their own CI.
