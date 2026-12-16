@@ -118,6 +118,7 @@ function buildAuditCycle({ cycle, model, systemInstruction, prompt, role }) {
     promptSha256: sha256(systemInstruction),
     responseId: result.responseId,
     finishReason: result.finishReason,
+    attempts: result.attempts ?? 1,
     usage: result.usage,
     audit: enforceSourceEvidence(validateAudit(result.data, role))
   }));
@@ -230,22 +231,36 @@ if (closureReportPath) {
     const isAdversarial = cycle === 2;
     const model = isAdversarial ? evaluatorModel : authorModel;
     const systemInstruction = isAdversarial ? systemAdversarial : systemAuthor;
+    const role = isAdversarial ? "independent-adversarial-model-evaluator" : "source-grounded-author-auditor";
     const prompt = isAdversarial
       ? sourcePrompt + "\n\nCYCLE 1 AUTHOR AUDIT (LEADS ONLY — NOT AN ANSWER KEY):\n" + JSON.stringify(cycles[0].audit) + "\n\nIndependently inspect the source dossier. Confirm, reject, or add each finding using direct evidence. Do not assume cycle 1 is correct."
       : sourcePrompt;
-    const cycleResult = await buildAuditCycle({
-      cycle,
-      model,
-      systemInstruction,
-      prompt,
-      role: isAdversarial ? "independent-adversarial-model-evaluator" : "source-grounded-author-auditor"
-    });
-    cycleResult.deterministicBacktests = deterministic;
-    cycles.push(cycleResult);
+    try {
+      const cycleResult = await buildAuditCycle({ cycle, model, systemInstruction, prompt, role });
+      cycleResult.deterministicBacktests = deterministic;
+      cycleResult.status = "COMPLETED";
+      cycles.push(cycleResult);
+    } catch (error) {
+      cycles.push({
+        cycle, role, model, promptSha256: sha256(systemInstruction),
+        status: "API_OR_SCHEMA_FAILURE",
+        deterministicBacktests: deterministic,
+        error: {
+          name: error?.name ?? "Error",
+          message: String(error?.message ?? error).slice(0, 700),
+          status: error?.status ?? null,
+          code: error?.code ?? null,
+          attempts: error?.attempts ?? null,
+          providerMessage: error?.providerMessage ?? null
+        }
+      });
+      break;
+    }
   }
 
-  const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition) || ["P0", "P1", "P2"].includes(finding.severity)));
-  const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD") || needsThirdCycle;
+  const apiFailed = cycles.some((cycle) => cycle.status === "API_OR_SCHEMA_FAILURE");
+  const needsThirdCycle = !apiFailed && cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition) || ["P0", "P1", "P2"].includes(finding.severity)));
+  const blocking = apiFailed || cycles.some((cycle) => cycle.audit?.overallDisposition === "HOLD") || needsThirdCycle;
   const manifest = {
     schemaVersion: "2.0.0",
     taskId: "g04-layered-source-audit-v2",
@@ -260,12 +275,13 @@ if (closureReportPath) {
     overallDisposition: blocking ? "HOLD" : "PASS",
     thirdCycle: {
       required: needsThirdCycle,
-      status: "NOT_RUN",
-      trigger: "After an authorized source correction, rerun targeted closure and all affected deterministic backtests on the new exact hashes. Never reuse this report as closure evidence."
+      status: apiFailed ? "BLOCKED_BY_PROVIDER_OR_SCHEMA_FAILURE" : "NOT_RUN",
+      trigger: apiFailed ? "A model/API/schema failure prevented completion of both audit cycles; restore service and rerun the full two-cycle audit before considering academic disposition." : "After an authorized source correction, rerun targeted closure and all affected deterministic backtests on the new exact hashes. Never reuse this report as closure evidence."
     },
     mustRemainBlocked: [
       "Qualified human academic approval and owner approval bound to exact hashes.",
-      "Formal independent external academic/software audit; two Gemini model cycles do not replace it."
+      "Formal independent external academic/software audit; two Gemini model cycles do not replace it.",
+      ...(apiFailed ? ["AI model/API/schema failure: no complete two-cycle academic disposition exists."] : [])
     ]
   };
   const outputDir = path.join(base, "outputs/qa");
@@ -278,7 +294,7 @@ if (closureReportPath) {
     authorModel,
     evaluatorModel,
     disposition: manifest.overallDisposition,
-    cycleDispositions: cycles.map((cycle) => cycle.audit.overallDisposition),
+    cycleDispositions: cycles.map((cycle) => cycle.audit?.overallDisposition ?? cycle.status),
     thirdCycleRequired: needsThirdCycle,
     outputPath
   }, null, 2) + "\n");
