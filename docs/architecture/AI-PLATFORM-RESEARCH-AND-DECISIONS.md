@@ -4,7 +4,8 @@
 **Status:** Technical recommendation for owner review; not yet an approved production configuration  
 **Scope:** CADAS Automatic Material Generator, all subjects and curricula; G04 is the first pilot  
 **Canonical program roadmap:** [CADAS Unified Platform — Master Roadmap](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md)  
-**Production execution ledger:** [roadmap.md](../../roadmap.md)
+**Production supplier roadmap:** [roadmap.md](../../roadmap.md)  
+**Supplier role:** build and qualify production outputs for acceptance by `cadas-cara-cerdas`; this research record is technical supporting detail, not an owner-approved configuration.
 
 ## 1. Executive decisions
 
