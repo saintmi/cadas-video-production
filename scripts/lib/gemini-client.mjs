@@ -5,8 +5,6 @@ const QUOTA_STATUSES = new Set(["RESOURCE_EXHAUSTED", "QUOTA_EXCEEDED", "RATE_LI
 const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
 function loadKeyPool(env = process.env) {
-  // Support either a JSON array or comma/newline-separated secret. Keep the
-  // legacy single-key variable for a one-key deployment.
   let values = [];
   if (env.GEMINI_API_KEYS_JSON?.trim()) {
     let parsed;
@@ -28,22 +26,6 @@ function loadKeyPool(env = process.env) {
   return keys;
 }
 
-function createPool(keys, now = Date.now()) {
-  return keys.map((key, index) => ({ key, index, cooldownUntil: now, disabled: false, inFlight: 0, lastUsedAt: 0 }));
-}
-
-function chooseNextKey(pool, cursor, now = Date.now()) {
-  if (!pool.length) throw new Error("Gemini key pool is empty.");
-  for (let offset = 0; offset < pool.length; offset += 1) {
-    const index = (cursor + offset) % pool.length;
-    const entry = pool[index];
-    if (!entry.disabled && entry.cooldownUntil <= now) {
-      return { entry, nextCursor: (index + 1) % pool.length };
-    }
-  }
-  return { entry: null, nextCursor: cursor };
-}
-
 function safeRetryDelay(response, attempt) {
   const header = Number(response?.headers?.get?.("retry-after"));
   if (Number.isFinite(header) && header > 0) return Math.min(60_000, header * 1000);
@@ -62,49 +44,57 @@ function buildProviderError(response, payload, attempts) {
   return error;
 }
 
-/**
- * Selects keys round-robin and applies per-key cooldown for quota/rate failures.
- * This distributes legitimate workloads; it does not increase project quota or
- * bypass Google limits. State is process-local; multi-worker deployments should
- * move the same scheduler state/leases into the durable shared control plane.
- */
 export function createGeminiKeyScheduler({
   keys = loadKeyPool(),
   now = () => Date.now(),
   quotaCooldownMs = 60 * 60 * 1000,
   transientCooldownMs = 15_000
 } = {}) {
-  if (!Array.isArray(keys) || keys.length === 0) throw new Error("At least one Gemini API key is required.");
-  const pool = createPool([...new Set(keys)]);
+  const uniqueKeys = [...new Set(keys)];
+  if (!uniqueKeys.length || uniqueKeys.some((key) => typeof key !== "string" || key.length < 20)) {
+    throw new Error("Gemini key pool must contain valid, unique credentials.");
+  }
+  if (uniqueKeys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds " + MAX_KEY_COUNT + " credentials.");
+  const pool = uniqueKeys.map((key, index) => ({ key, index, cooldownUntil: 0, disabled: false, inFlight: 0, lastUsedAt: 0 }));
   let cursor = 0;
 
   return {
     get size() { return pool.length; },
     acquire() {
-      const selected = chooseNextKey(pool, cursor, now());
-      cursor = selected.nextCursor;
-      if (!selected.entry) {
-        const retryAt = Math.min(...pool.filter((entry) => !entry.disabled).map((entry) => entry.cooldownUntil));
-        const error = new Error("All Gemini keys are cooling down or unavailable; retry after " + new Date(retryAt).toISOString() + ".");
-        error.code = "GEMINI_KEY_POOL_COOLDOWN";
-        error.retryAt = retryAt;
-        throw error;
-      }
-      selected.entry.inFlight += 1;
-      selected.entry.lastUsedAt = now();
-      let released = false;
-      return {
-        key: selected.entry.key,
-        index: selected.entry.index,
-        release({ status, code } = {}) {
-          if (released) return;
-          released = true;
-          selected.entry.inFlight = Math.max(0, selected.entry.inFlight - 1);
-          if (status === 401 || status === 403) selected.entry.disabled = true;
-          else if (status === 429 || QUOTA_STATUSES.has(code)) selected.entry.cooldownUntil = Math.max(selected.entry.cooldownUntil, now() + quotaCooldownMs);
-          else if (TRANSIENT_STATUSES.has(status)) selected.entry.cooldownUntil = Math.max(selected.entry.cooldownUntil, now() + transientCooldownMs);
+      const currentTime = now();
+      for (let offset = 0; offset < pool.length; offset += 1) {
+        const index = (cursor + offset) % pool.length;
+        const entry = pool[index];
+        if (!entry.disabled && entry.cooldownUntil <= currentTime) {
+          cursor = (index + 1) % pool.length;
+          entry.inFlight += 1;
+          entry.lastUsedAt = currentTime;
+          let released = false;
+          return {
+            key: entry.key,
+            index: entry.index,
+            release({ status, code } = {}) {
+              if (released) return;
+              released = true;
+              entry.inFlight = Math.max(0, entry.inFlight - 1);
+              if (status === 401 || status === 403) entry.disabled = true;
+              else if (status === 429 || QUOTA_STATUSES.has(code)) {
+                entry.cooldownUntil = Math.max(entry.cooldownUntil, now() + quotaCooldownMs);
+              } else if (TRANSIENT_STATUSES.has(status)) {
+                entry.cooldownUntil = Math.max(entry.cooldownUntil, now() + transientCooldownMs);
+              }
+            }
+          };
         }
-      };
+      }
+      const eligible = pool.filter((entry) => !entry.disabled);
+      const retryAt = eligible.length ? Math.min(...eligible.map((entry) => entry.cooldownUntil)) : null;
+      const error = new Error(eligible.length
+        ? "All Gemini API keys are cooling down; retry after " + new Date(retryAt).toISOString() + "."
+        : "All Gemini API keys are disabled after authentication/authorization failures.");
+      error.code = eligible.length ? "GEMINI_KEY_POOL_COOLDOWN" : "GEMINI_KEY_POOL_UNAVAILABLE";
+      error.retryAt = retryAt;
+      throw error;
     },
     snapshot() {
       return pool.map(({ index, cooldownUntil, disabled, inFlight, lastUsedAt }) => ({
@@ -116,8 +106,6 @@ export function createGeminiKeyScheduler({
 
 let defaultScheduler;
 function getDefaultScheduler() {
-  // Lazy initialization lets tests and callers inject a scheduler without
-  // reading process secrets at module-import time.
   defaultScheduler ??= createGeminiKeyScheduler();
   return defaultScheduler;
 }
@@ -130,13 +118,14 @@ export async function generateGeminiJson({
   fetchImpl = fetch,
   timeoutMs = 120_000,
   maxAttempts = 8,
-  scheduler = apiKey ? null : getDefaultScheduler(),
+  scheduler,
   sleep = (ms) => new Promise((resolve) => delayTimer(resolve, ms))
 }) {
   if (!/^[a-z0-9.-]+$/i.test(model)) throw new Error("GEMINI_MODEL_ID is invalid.");
   if (!systemInstruction?.trim() || !prompt?.trim()) throw new Error("Gemini system instruction and prompt are required.");
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 20) throw new Error("maxAttempts must be an integer from 1 to 20.");
   if (apiKey !== undefined && (typeof apiKey !== "string" || apiKey.length < 20)) throw new Error("apiKey is invalid.");
+  const keyScheduler = apiKey ? null : (scheduler ?? getDefaultScheduler());
   const controller = new AbortController();
   const timeout = delayTimer(() => controller.abort(), timeoutMs);
   let attempts = 0;
@@ -144,11 +133,11 @@ export async function generateGeminiJson({
   try {
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       attempts += 1;
-      const lease = apiKey ? { key: apiKey, index: 0, release() {} } : scheduler.acquire();
-      let response;
-      let payload = {};
+      const lease = apiKey
+        ? { key: apiKey, index: 0, release() {} }
+        : keyScheduler.acquire();
       try {
-        response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+        const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": lease.key },
           signal: controller.signal,
@@ -158,14 +147,11 @@ export async function generateGeminiJson({
             generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
           })
         });
-        payload = await response.json().catch(() => ({}));
+        const payload = await response.json().catch(() => ({}));
         if (!response.ok) {
           const error = buildProviderError(response, payload, attempts);
           lease.release({ status: error.status, code: error.code });
           lastError = error;
-          // Credentials rejected by auth are disabled. Quota/rate and transient
-          // errors cause a different eligible key to be selected, with no
-          // unbounded loops and no logging of any credential material.
           if (error.status === 401 || error.status === 403) continue;
           if (error.status === 429 || QUOTA_STATUSES.has(error.code) || TRANSIENT_STATUSES.has(error.status)) {
             if (attempt < maxAttempts - 1) {
@@ -181,10 +167,10 @@ export async function generateGeminiJson({
         if (!candidate || !["STOP", "MAX_TOKENS"].includes(finishReason)) {
           throw new Error("Gemini returned no usable candidate (finish reason: " + finishReason + ").");
         }
-        const text = (candidate.content?.parts ?? []).map((part) => part.text ?? "").join("").trim();
-        if (!text) throw new Error("Gemini returned an empty structured response.");
+        const responseText = (candidate.content?.parts ?? []).map((part) => part.text ?? "").join("").trim();
+        if (!responseText) throw new Error("Gemini returned an empty structured response.");
         let data;
-        try { data = JSON.parse(text); }
+        try { data = JSON.parse(responseText); }
         catch { throw new Error("Gemini response was not valid JSON; no output was saved."); }
         return {
           data,
@@ -196,11 +182,8 @@ export async function generateGeminiJson({
           keySlot: lease.index + 1
         };
       } catch (error) {
-        // A lease is idempotently releasable; do not cool a key for schema,
-        // network or application errors unless provider status indicated it.
         lease.release();
         if (error?.name === "AbortError") throw new Error("Gemini request timed out after " + timeoutMs + "ms.");
-        if (error?.status) throw error;
         throw error;
       }
     }
