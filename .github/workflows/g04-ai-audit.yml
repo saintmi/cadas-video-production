@@ -1,6 +1,19 @@
 name: G04 AI Source Audit
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths:
+      - '.github/workflows/g04-ai-audit.yml'
+      - 'scripts/g04-gemini-source-audit.mjs'
+      - 'scripts/lib/gemini-client.mjs'
+      - 'scripts/backtest-g04-*.mjs'
+      - 'scripts/build-g04-student-html.mjs'
+      - 'prompts/ai/g04-source-*.md'
+      - 'production/chapters/mathematics/sd/g04-m01/**'
+      - 'production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md'
+      - 'package.json'
   workflow_dispatch:
     inputs:
       chapter:
@@ -43,17 +56,19 @@ concurrency:
 
 jobs:
   audit:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/g04-m01-batch1-production-prep'
+    if: (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/g04-m01-batch1-production-prep')) || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'g04-m01-batch1-production-prep')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL_ID: gemini-3.8-flash
-      GEMINI_EVALUATOR_MODEL_ID: gemini-4-argon
+      GEMINI_EVALUATOR_MODEL_ID: gemini-4-carbon
+      AUDIT_CHAPTER: ${{ inputs.chapter || 'G04-M01' }}
+      AUDIT_MODE: ${{ inputs.audit_mode || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -71,7 +86,7 @@ jobs:
       - name: Build G04 student HTML packages
         run: npm run html:g04:build
       - name: Validate closure inputs
-        if: inputs.audit_mode == 'closure'
+        if: env.AUDIT_MODE == 'closure'
         env:
           PRIOR_RUN_ID: ${{ inputs.prior_report_run_id }}
           PRIOR_ARTIFACT_NAME: ${{ inputs.prior_report_artifact_name }}
@@ -89,14 +104,14 @@ jobs:
           run-id: ${{ inputs.prior_report_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Run initial two-cycle G04 source audit and deterministic backtests
-        if: inputs.audit_mode == 'full'
-        run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
+        if: env.AUDIT_MODE == 'full'
+        run: npm run g04:ai-audit -- "$AUDIT_CHAPTER"
       - name: Run targeted third-cycle closure audit and deterministic backtests
         if: inputs.audit_mode == 'closure'
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}" --closure "prior-audit/gemini-layered-source-audit-v2.json"
       - name: Resolve report path
         run: |
-          if [ "${{ inputs.audit_mode }}" = "closure" ]; then
+          if [ "$AUDIT_MODE" = "closure" ]; then
             echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-closure-v1.json" >> "$GITHUB_ENV"
           else
             echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-v2.json" >> "$GITHUB_ENV"
@@ -104,7 +119,7 @@ jobs:
       - name: Retain AI audit report
         uses: actions/upload-artifact@v4
         with:
-          name: g04-layered-ai-source-audit-${{ inputs.chapter }}-${{ inputs.audit_mode }}-${{ github.sha }}
+          name: g04-layered-ai-source-audit-${{ env.AUDIT_CHAPTER }}-${{ env.AUDIT_MODE }}-${{ github.sha }}
           path: ${{ env.AUDIT_REPORT }}
           if-no-files-found: error
           retention-days: 30
