@@ -1,7 +1,7 @@
 # QA REPORT — G04-M01 Production Batch 1 (audit koreksi pelafalan)
 
 **Batch:** G04-M01 · 1 siklus · 3 sesi online O1/O2/O3 + 1 klinik manual kanonis.  
-**Status saat laporan ini dibuat:** NASKAH DAN TTS DIREVISI; VALIDASI OTOMATIS MENUNGGU CI TERBARU; RELEASE HOLD.  
+**Status saat laporan ini dibuat:** VALIDASI OTOMATIS PASS PADA HEAD TERBARU (CI #1502, 5/5 jobs); PRODUKSI MEDIA (AUDIO/CANVA/MP4) DAN AKREDITASI AKADEMIK TETAP HOLD.  
 **Branch:** `g04-m01-batch1-production-prep`.  
 **Batas bukti:** laporan ini hanya menyatakan pemeriksaan yang benar-benar dilakukan. PASS CI lama tidak dipindahkan ke commit revisi.
 
@@ -142,3 +142,20 @@ The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix cod
 **Push limitation recorded:** the execution sandbox has no git credentials, so commits reach GitHub through the repository API (text files only). Not part of these API commits: the three thumbnail PNG binaries and the `roadmap.md` section 0.0.3.8 append (the file is ~305 KB, beyond what the API commit path can carry reliably). The PNGs regenerate byte-identically from the committed input snapshots (`node scripts/youtube-package.mjs <session>/youtube-package/input-snapshot.json <session>/youtube-package`) and their sha256 values are pinned in the committed reports; the roadmap text is preserved in the QA report above. An owner-side `git push` of the prepared patch lands both; this is a storage convenience, not a gate — the sha256 records make the expected pixels verifiable anywhere.
 
 **Status unchanged:** audio, Canva decks, MP4, subtitles, academic audit and owner approval remain open gates (Section 6).
+
+
+## 17. Continuation session evidence: CI green on every pushed head; audio and Canva inventory (2026-12-16)
+
+**CI evidence (real runs, not inherited):** every commit pushed to the branch through the repository API has its own CI run, and all are green: CI #1498 (`43fb1d4`, generator/test fix), #1499 (`a0fec4c`, O1 package), #1500 (`7a66791`, O2 package), #1501 (`2c43158`, O3 package), #1502 (`44d3339`, this report) — each 5/5 jobs PASS (`verify`, `player-browser-smoke`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`). Combined with the local backtest battery, the *technical* PASS condition from Section 7 is now met on head `44d3339`. Academic review, media production and owner approval remain HOLD.
+
+**Charon audio (Priority 1) — blocked, no fake success:** the execution environment has neither `CADAS_AUDIO_BASE_URL` nor `CADAS_AUDIO_TOKEN` (both absent from the process environment; `GEMINI_API_KEY` likewise absent). The tool is ready and fail-closed: `npm run voice:generate` (`scripts/generate-narration.mjs`) refuses to run without a base URL and a 32+ character token, and `src/integrations/cadas-audio.ts` `inspectWav` validates the RIFF/WAVE response plus `x-cadas-*`/`x-tts-*` provenance headers. The three session TTS texts (`outputs/sessions/M01-C1-O1/O2/O3/narration-tts.txt`, 826/682/825 words per Section 2) are ready to send unchanged. **No audio was generated in this session.** Request to owner: provide the two environment variables (token must match the Voice Studio automation token; never paste it into chat) in a secure execution environment, then run generation and record real durations.
+
+**Canva (Priority 2) — decks exist as drafts, none matches the per-session final spec; creation not possible from this session:** the connected Canva account (ANTHANOSIUS KOEN BROTO DRIYATMO) was queried directly. Findings per deck (page thumbnails downloaded and inspected one by one):
+
+| Design ID | Title | Pages | Created / updated (UTC) | Assessment |
+|---|---|---|---|---|
+| `DAHdyjj_Kcs` | Operasi Arsip Rahasia | 12 | 2026-12-15 10:23 / 2026-12-15 21:36 | Chapter-level overview in the clean light/dark style; math and pronunciation correct (3.286 "tiga ribu dua ratus delapan puluh enam", 7.003 "tujuh ribu tiga", inclusive 10.000 boundary). Not per-session; uses forbidden number 4.052 on page 8; no jeda-prediksi screens; no CADAS logo. |
+| `DAHdfNU7f6M` | Operasi Arsip Rahasia | 8 | 2026-12-12 04:50 / 2026-12-15 10:22 | Older dark-navy draft; on-screen title reads "MISI ARSIP NUMERIA" (crossed naming); uses 4.052 on page 7; no logo, no jeda. |
+| `DAHdx2MgOTg` | Arsip Rahasia Numeria | 11 | 2026-12-15 08:00 / 2026-12-15 08:05 | Warm-orange chapter overview; correct math/pronunciation/10.000 boundary; uses 4.052 on page 8; page 11 lists HTML mission numbers (5.070, 4.206, 6.407/6.470); no logo, no jeda. |
+
+None of the three matches `slide-plan-canva.md` per session (O1 = 10 slides ending in the 9.005 jeda + Lencana Pembaca Kode; O2 = 9 slides ending in the 4.062 jeda + Lencana Ahli Posisi; O3 = 10 slides ending in the 5.308-vs-5.380 jeda + two badges; light palette `#F5F8FF`, CADAS logo top-right, forbidden numbers 4.052/2.083/5.040/8.206 on O2 and 3.905/3.509/2.604/2.640/2.046/3.480 on O3). **Final per-session decks therefore remain MISSING.** The Canva integration available to the executor is read-only (list/metadata/pages only) — deck creation cannot be done from this session even though the account connection works. Two page-1 thumbnails failed to download (expired search-listing signatures); pages 2+ verified instead. Request to owner: either build the three final decks in Canva from the slide plans, or grant a write-capable Canva integration, then record design IDs per session in the manifests.
