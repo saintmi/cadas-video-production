@@ -1,12 +1,12 @@
 # Audit Dokumentasi CADAS dan Penyederhanaan — Status Akhir Tahap 1
 
 **Tanggal:** 12 Desember 2026  
-**Rumah dokumentasi tunggal:** `saintmi/cadas-video-production`  
-**Status:** Struktur dan konsolidasi kurikulum sesuai arahan owner diterapkan; CI final, link/dependency scan lengkap, dan review akademik tetap menjadi gate.
+**Status dokumen:** HISTORICAL SNAPSHOT — audit restrukturisasi dokumentasi tahap 1 pada 12 Desember 2026.  
+**Governance correction (2026-12-16):** pernyataan lama bahwa semua dokumentasi CADAS berada di satu repository sudah superseded. Rujukan final CADAS adalah `cadas-cara-cerdas/docs/ROADMAP.md`; `cadas-video-production` memiliki roadmap produksi sendiri dan menjadi Qualified CADAS Material Supplier. Isi bagian berikut dipertahankan sebagai bukti sejarah migrasi, bukan kebijakan repository terkini.
 
 ## 1. Hasil utama
 
-Seluruh dokumentasi CADAS kini dipusatkan di satu repository dengan dua domain:
+Pada tahap migrasi 12 Desember 2026, dokumentasi CADAS dipusatkan sementara di satu repository dengan dua domain. Pernyataan ini adalah catatan sejarah dan tidak lagi menggambarkan pembagian kepemilikan terkini:
 
 - `docs/` — arsitektur produk/aplikasi, API, integrasi, keamanan, assessment, operasi, deployment, dan governance teknis.
 - `production/` — kurikulum, standar akademik, workflow produksi, dossier bab, output media/HTML, QA, dan release evidence.
@@ -95,7 +95,7 @@ Dokumen lintas bab kini berada di [G04 shared program records](../chapters/mathe
 - [ ] Complete the chapter template 1.0.0 reference scan before deleting it.
 - [ ] Owner manual audit and final acceptance.
 
-**Kesimpulan:** satu rumah dokumentasi telah diterapkan, sumber duplikat di repo aplikasi/Voice Studio telah dipensiunkan, dan sumber lama dipertahankan di arsip terpusat/chapter-local. Tahap struktur dan kompatibilitas kode yang diuji sudah lulus. Persetujuan akademik, policy eksternal, integrasi audio durable, dan keputusan owner tetap terbuka secara eksplisit.
+**Kesimpulan historis tahap 1:** migrasi dan preservasi file ke rumah sementara telah dilakukan sesuai keputusan saat itu. Kesimpulan ini tidak berarti `cadas-video-production` tetap menjadi satu-satunya rumah dokumentasi; lihat koreksi tata kelola 2026-12-16 di bagian awal. Tahap struktur dan kompatibilitas kode yang diuji sudah lulus. Persetujuan akademik, policy eksternal, integrasi audio durable, dan keputusan owner tetap terbuka secara eksplisit.
 
 ## 8. Link integrity check
 
