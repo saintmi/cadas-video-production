@@ -1,6 +1,6 @@
-# CADAS Automatic Material Generator — Master Execution Roadmap
+# CADAS Automatic Material Generator — Production Execution Ledger
 
-**Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
+**Document role:** Production-domain execution ledger subordinate to the sole cross-repository program roadmap in `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`; tracks detailed production tasks, checklists, status, evidence and next actions.  
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
@@ -208,7 +208,7 @@ Still requiring document reconciliation:
 
 ---
 
-## 0. How this roadmap governs work
+## 0. How this production execution ledger governs work
 
 ### 0.1 Authority and boundaries
 
