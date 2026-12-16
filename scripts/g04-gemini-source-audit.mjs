@@ -126,8 +126,8 @@ for (const cycle of [1, 2]) {
   });
 }
 
-const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD" || cycle.audit.findings.some((finding) => ["P0", "P1", "P2"].includes(finding.severity) && finding.disposition !== "NO_CHANGE"));
-const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition)));
+const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition) || ["P0", "P1", "P2"].includes(finding.severity)));
+const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD") || needsThirdCycle;
 const manifest = {
   schemaVersion: "2.0.0",
   taskId: "g04-layered-source-audit-v2",
