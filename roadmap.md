@@ -3200,3 +3200,28 @@ The direct source comparison found a boundary inconsistency that blocks academic
 
 ### 24.4 Status boundary
 G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit, formal independent external audit, qualified academic review, renewed owner approval, timed workload evidence and media production QA. Technical CI PASS alone does not qualify the supplier or authorize publication.
+
+
+### 24.5 Gemini 152-account key-pool scheduler — implementation update (2026-12-16)
+
+**Implemented on PR #4 branch; not yet live-credential verified.**
+- scripts/lib/gemini-client.mjs now accepts preferred GEMINI_CREDENTIALS_JSON records (apiKey, projectId, optional accountAlias) and legacy key-pool formats for backward compatibility. Credential values remain server-side and are sent only in the API request header. Snapshots and audit metadata expose slot/project alias only, never the key.
+- Round-robin scheduling is bounded to 200 unique credentials. A 152-entry pool rotates through all slots and wraps; duplicate credentials are collapsed. A credential mapped to conflicting project IDs is rejected.
+- A quota response cools down the whole (projectId, model) group, not merely one API key. Other models and genuinely distinct projects remain eligible. Authentication failures disable the affected credential; transient server failures cool down that credential. Retry counts and cooldowns remain bounded. If project mapping is absent, legacy keys are assigned one shared unmapped-project group so a 429 cannot be bypassed by switching to another unverified key.
+- scripts/g04-gemini-source-audit.mjs no longer pins a single GEMINI_API_KEY; it routes both audit cycles through the scheduler. .github/workflows/g04-ai-audit.yml now accepts the credential-pool secrets. The G04 audit workflow uses one global GitHub Actions concurrency group with cancel-in-progress=false so separate chapter audits in this workflow cannot concurrently spend the same configured quota pool.
+- gemini-key-pool-preflight.yml validates credential shape, deduplicates credentials, checks conflicting project mappings, and reports only counts and number of distinct projects. It never prints keys.
+- Tests cover 152-slot rotation/wraparound, project/model quota cooldown, cross-project failover after 429, auth disablement, transient cooldown, idempotent release, unmapped-key fail-closed behavior and quota-pool exhaustion. CI #1655 passed all five jobs on commit 286a4f7; subsequent scheduler/preflight/workflow hardening commits are awaiting their own exact-head CI.
+
+**Quota and deployment boundary (must not be overstated):**
+- The owner's report that the 152 keys come from 152 different Google accounts is useful provenance, but does not prove 152 independent Google Cloud project/model quota buckets. Populate the exact project ID for every credential, then inspect the effective Gemini model quota and billing tier in each project before estimating aggregate token capacity.
+- The scheduler's cooldown map is process-local. The global GitHub Actions concurrency group protects only runs of this G04 audit workflow in this repository; it does not coordinate other repositories, Vercel instances, local workers or other services using the same keys. Do not enable shared-key use across those workloads until a durable shared quota coordinator (for example a transactional database-backed lease/cooldown service) is implemented and load-tested.
+- A quota 429 is respected, not evaded. Do not rotate accounts/projects to defeat provider limits, use undocumented quota resets, or increase concurrency to chase a nominal token maximum. Capacity optimisation means fair use of genuinely independent approved quotas, model-aware routing, caching, avoiding duplicate audits and bounded retry after provider reset.
+- Live operation is still blocked until the owner configures repository secret GEMINI_CREDENTIALS_JSON as an array of records, runs the preflight, and confirms the unique credential count and distinct project count. Do not paste keys into chat, commits, issues, workflow logs or artifacts.
+
+**Next steps**
+1. Owner configures GEMINI_CREDENTIALS_JSON securely and runs Gemini key pool preflight; inspect count and distinct-project count only.
+2. Verify every project/model quota and billing tier from Google Cloud Console or an authorized quota export; store only project IDs/aliases and secret references in any inventory, never key values.
+3. Run a controlled, low-volume live G04 audit with the pool; inspect report metadata for project/slot, attempt count and usage, then verify both cycles complete without 429 or secret disclosure.
+4. Before using the pool from more than this serialized workflow, implement and test a durable shared quota coordinator and request-level usage ledger; do not rely on process-local state across workers.
+
+| 1.2 — Gemini project-aware key pool | 2026-12-16 | Added bounded round-robin for up to 200 credentials, per-project/model cooldown, auth/transient handling, G04 workflow integration, secure preflight, 152-key tests and global workflow serialization. CI #1655 passed before the final hardening commits; latest hardening remains subject to exact-head CI and live-secret preflight. | Technical implementation in PR #4; live key/project inventory and quota verification pending; no release approval |
