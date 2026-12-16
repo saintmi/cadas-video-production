@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O2",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "bcf8de21e04a75bc3405299783fe979de7173acb",
+  "sourceCommitAtAudit": "f61e2eb0c6395f92cccbf36c368a8b5efb9ba56b",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -22,15 +22,15 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "e64bce19cbce905199367385e9ce1baaf59ce4441055c61762a638dd26ecd642"
+      "sha256": "62ff508b536f5ace1b3109b3b1ebd3b44b4ae3089b42d850b30957a8f2ab295f"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "e6f3581a731b67681b7b10b3245baa3d7938c880b56aca0a3758d6a17e50e7f4"
+      "sha256": "c6d3263e87735618158d2a8a0b7dcdb238e3a3c90efc06ee4c40fe2bc87184be"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
-      "sha256": "c95d7b98f92b6422cfc1646beb261858276ab0374a2c4307f75d45ae5e53b1b3"
+      "sha256": "e217dc0f14ae84a6f9ca4da5987a069e2df4cec3f6a92213219f6d2c9381366f"
     },
     "session-planning": {
       "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — manifests repinned to the corrected raw/theme/student-delivery sources; rerun exact-head CI and layered AI audit before recording final PASS."
+      "result": "PENDING — cycle-1 AI audit identified AUD-001–004; learner prompts, hint alignment, no-transfer-answer leakage, and conditional ten-thousands rack have been revised. Run exact-head deterministic and Chromium backtests; live second AI cycle was blocked by Gemini 429 quota exhaustion. Do not reuse the previous HOLD report as approval."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T10:03:14.061Z"
+  "generatedAt": "2026-12-16T10:45:02.379Z"
 }
