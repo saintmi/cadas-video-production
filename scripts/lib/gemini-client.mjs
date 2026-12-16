@@ -5,6 +5,15 @@ const QUOTA_STATUSES = new Set(["RESOURCE_EXHAUSTED", "QUOTA_EXCEEDED", "RATE_LI
 const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
 function loadKeyPool(env = process.env) {
+  if (env.GEMINI_CREDENTIALS_JSON?.trim()) {
+    let records;
+    try { records = JSON.parse(env.GEMINI_CREDENTIALS_JSON); } catch { throw new Error("GEMINI_CREDENTIALS_JSON must be an array of credential objects."); }
+    if (!Array.isArray(records) || records.some((item) => !item || typeof item !== "object" || Array.isArray(item) || typeof item.apiKey !== "string" || item.apiKey.trim().length < 20 || typeof item.projectId !== "string" || !/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(item.projectId))) throw new Error("GEMINI_CREDENTIALS_JSON entries require apiKey and a valid Google Cloud projectId.");
+    const seen = new Set();
+    const credentials = records.map((item) => ({ key: item.apiKey.trim(), projectId: item.projectId, accountAlias: typeof item.accountAlias === "string" ? item.accountAlias.slice(0, 80) : null })).filter((item) => { if (seen.has(item.key)) return false; seen.add(item.key); return true; });
+    if (!credentials.length || credentials.length > MAX_KEY_COUNT) throw new Error("Gemini credential pool has invalid size.");
+    return credentials;
+  }
   let values = [];
   if (env.GEMINI_API_KEYS_JSON?.trim()) {
     let parsed;
@@ -23,7 +32,7 @@ function loadKeyPool(env = process.env) {
   if (!keys.length) throw new Error("Configure GEMINI_API_KEYS_JSON, GEMINI_API_KEYS, or GEMINI_API_KEY as a server-side secret.");
   if (keys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds the configured safety maximum of " + MAX_KEY_COUNT + ".");
   if (keys.some((key) => key.length < 20)) throw new Error("Gemini key pool contains an invalid/too-short credential.");
-  return keys;
+  return keys.map((key, index) => ({ key, projectId: "unmapped-key-" + (index + 1), accountAlias: null }));
 }
 
 function safeRetryDelay(response, attempt) {
@@ -50,22 +59,24 @@ export function createGeminiKeyScheduler({
   quotaCooldownMs = 60 * 60 * 1000,
   transientCooldownMs = 15_000
 } = {}) {
-  const uniqueKeys = [...new Set(keys)];
-  if (!uniqueKeys.length || uniqueKeys.some((key) => typeof key !== "string" || key.length < 20)) {
-    throw new Error("Gemini key pool must contain valid, unique credentials.");
-  }
+  const records = keys.map((item, index) => typeof item === "string" ? { key: item, projectId: "unmapped-key-" + (index + 1), accountAlias: null } : item);
+  const uniqueKeys = [...new Map(records.map((item) => [item.key, item])).values()];
+  if (!uniqueKeys.length || uniqueKeys.some((item) => typeof item.key !== "string" || item.key.length < 20 || typeof item.projectId !== "string" || !item.projectId)) throw new Error("Gemini key pool must contain valid credentials with project IDs.");
   if (uniqueKeys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds " + MAX_KEY_COUNT + " credentials.");
-  const pool = uniqueKeys.map((key, index) => ({ key, index, cooldownUntil: 0, disabled: false, inFlight: 0, lastUsedAt: 0 }));
+  const pool = uniqueKeys.map((item, index) => ({ ...item, index, cooldownUntil: 0, disabled: false, inFlight: 0, lastUsedAt: 0 }));
+  const projectModelCooldowns = new Map();
   let cursor = 0;
 
   return {
     get size() { return pool.length; },
-    acquire() {
+    acquire(model = "unknown") {
       const currentTime = now();
       for (let offset = 0; offset < pool.length; offset += 1) {
         const index = (cursor + offset) % pool.length;
         const entry = pool[index];
-        if (!entry.disabled && entry.cooldownUntil <= currentTime) {
+        const projectModelKey = entry.projectId + "::" + model;
+        const projectCooldownUntil = projectModelCooldowns.get(projectModelKey) ?? 0;
+        if (!entry.disabled && entry.cooldownUntil <= currentTime && projectCooldownUntil <= currentTime) {
           cursor = (index + 1) % pool.length;
           entry.inFlight += 1;
           entry.lastUsedAt = currentTime;
@@ -73,13 +84,17 @@ export function createGeminiKeyScheduler({
           return {
             key: entry.key,
             index: entry.index,
+            projectId: entry.projectId,
+            accountAlias: entry.accountAlias,
             release({ status, code } = {}) {
               if (released) return;
               released = true;
               entry.inFlight = Math.max(0, entry.inFlight - 1);
               if (status === 401 || status === 403) entry.disabled = true;
               else if (status === 429 || QUOTA_STATUSES.has(code)) {
-                entry.cooldownUntil = Math.max(entry.cooldownUntil, now() + quotaCooldownMs);
+                const cooldownUntil = now() + quotaCooldownMs;
+                const quotaKey = entry.projectId + "::" + model;
+                projectModelCooldowns.set(quotaKey, Math.max(projectModelCooldowns.get(quotaKey) ?? 0, cooldownUntil));
               } else if (TRANSIENT_STATUSES.has(status)) {
                 entry.cooldownUntil = Math.max(entry.cooldownUntil, now() + transientCooldownMs);
               }
@@ -88,7 +103,7 @@ export function createGeminiKeyScheduler({
         }
       }
       const eligible = pool.filter((entry) => !entry.disabled);
-      const retryAt = eligible.length ? Math.min(...eligible.map((entry) => entry.cooldownUntil)) : null;
+      const retryAt = eligible.length ? Math.min(...eligible.map((entry) => Math.max(entry.cooldownUntil, projectModelCooldowns.get(entry.projectId + "::" + model) ?? 0))) : null;
       const error = new Error(eligible.length
         ? "All Gemini API keys are cooling down; retry after " + new Date(retryAt).toISOString() + "."
         : "All Gemini API keys are disabled after authentication/authorization failures.");
@@ -97,8 +112,8 @@ export function createGeminiKeyScheduler({
       throw error;
     },
     snapshot() {
-      return pool.map(({ index, cooldownUntil, disabled, inFlight, lastUsedAt }) => ({
-        index, cooldownUntil, disabled, inFlight, lastUsedAt
+      return pool.map(({ index, projectId, accountAlias, cooldownUntil, disabled, inFlight, lastUsedAt }) => ({
+        index, projectId, accountAlias, cooldownUntil, disabled, inFlight, lastUsedAt
       }));
     }
   };
@@ -134,8 +149,8 @@ export async function generateGeminiJson({
     for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       attempts += 1;
       const lease = apiKey
-        ? { key: apiKey, index: 0, release() {} }
-        : keyScheduler.acquire();
+        ? { key: apiKey, index: 0, projectId: "explicit-single-key", accountAlias: null, release() {} }
+        : keyScheduler.acquire(model);
       try {
         const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
           method: "POST",
@@ -187,7 +202,9 @@ export async function generateGeminiJson({
           usage: payload.usageMetadata ?? null,
           responseId: response.headers.get("x-goog-request-id") ?? response.headers.get("x-request-id") ?? null,
           attempts,
-          keySlot: lease.index + 1
+          keySlot: lease.index + 1,
+          quotaProjectId: lease.projectId,
+          accountAlias: lease.accountAlias
         };
       } catch (error) {
         lease.release();
