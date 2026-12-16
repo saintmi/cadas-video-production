@@ -6,9 +6,9 @@
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
 **Latest verified CI on audited main baseline:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb` (2026-12-16 audit reconciliation). Jobs: verify, API container, renderer container, database migration smoke, and player browser smoke. Historical verified baselines retained for reference only: #1166, #1087, #462 and #231. Documentation and code commits after this SHA still require their own CI evidence.
 
-## Current G04 pilot status — 2026-12-14
+## Current G04 pilot status — 2026-12-16
 
-**Latest fully completed CI:** [#1166 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592), commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. The verify job runs G04 preflight, session/raw-theme synchronization, arithmetic fixtures, M09 integration, delivery-map and video-plan backtests, Gemini client/CLI and prompt contract tests, the YouTube processing gate, dossier validation, typecheck/unit/lint/build, the G04 HTML build with privacy backtest and the YouTube-HTML backtest; the other jobs cover API container, disposable database migration, renderer container and Chromium player smoke.
+**Latest fully completed CI:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. The five completed jobs were verify, API container, renderer container, database migration smoke, and player browser smoke. This confirms the audited baseline only; later commits still require their own CI.
 
 **Verified by CI #1075:**
 - G04 structural preflight passed for 9 chapter dossiers and exactly 48 sessions: 36 online and 12 manual. The preflight emits source hashes and explicitly reports human approvals, zero real YouTube records and public teacher-key exposure as release gates.
