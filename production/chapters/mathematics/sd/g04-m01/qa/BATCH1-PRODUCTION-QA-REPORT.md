@@ -188,3 +188,25 @@ This section records the three academic corrections implemented in the current P
 5. **Approval boundary — UNCHANGED HOLD.** CI #1524 / run `49724743162` passed 5/5 on PR #4 head `344b4edcfb6e5da3f722ddecd98df8621f5bf6fe`. The scoped AI source audit #5 remains HOLD and predates the latest source hashes. `ownerReview` remains invalidated, `academicReview` remains PENDING, and formal `externalAudit` remains NOT_RUN. No media or learner release is authorized by this technical CI result.
 
 **Disposition:** all three source-level corrections are implemented in this branch. Re-run every dependent deterministic/browser backtest and a fresh two-cycle AI source audit on the exact resulting hashes. Renew owner and qualified academic approval before `SUPPLIER_QUALIFIED`.
+
+
+## 20. Layered AI source audit #11 — new student-experience blockers and remediation (2026-12-16)
+
+**Run:** GitHub Actions G04 AI Source Audit #11, run ID `49776564083`, input head `c658c303dc5801cdf40af8b519e46b216522068e`. Retained report artifact: [g04-layered-ai-source-audit-G04-M01-full-ad442a486b5f5c55485774316e64d7a61ee02aff](https://github.com/saintmi/cadas-video-production/actions/runs/49776564083/artifacts/16988147481), artifact ID `16988147481`, ZIP SHA-256 `d847d32fc73edbe84c5759fb548f4696704d8675be400d76e842e62059d4978a`.
+
+Cycle 1 completed with `gemini-3.8-flash`, 47,486 prompt tokens, 2,874 candidate tokens, 5,931 thought tokens and disposition **HOLD**. All five deterministic suites passed before the model call: 83 arithmetic fixtures; 9-chapter/48-session map; delivery map; integrated HTML preview; and M01 narration/TTS/storyboard checks.
+
+Cycle 2 attempted the distinct `gemini-4-carbon` evaluator but stopped with HTTP 429 `RESOURCE_EXHAUSTED` after one request. The provider response explicitly reported quota exhaustion. This is not a completed adversarial audit. No key rotation or quota bypass was attempted. The combined report is therefore HOLD and must not be represented as a two-cycle academic disposition.
+
+| Finding | Severity | Cycle-1 disposition | Remediation applied in this PR branch | Verification state |
+|---|---|---|---|---|
+| AUD-001 — O3 guided HTML contained an internal placeholder and its feedback revealed the 3.480 transfer answer | P0 | FIX | Replaced guided practice with a separate 3.860 example (3.800 distance 60; 3.900 distance 40). Transfer remains 3.480. Feedback no longer reveals the transfer answer. The HTML builder strips internal H-G04 task IDs and no longer displays the technical ID in the learner heading. | Deterministic and Chromium checks added; exact-head CI pending. |
+| AUD-002 — O1 prompt asked students to read 6.004 while hints/feedback taught 10.000 | P1 | FIX | O1 hint ladder and feedback now address the two internal zeros in 6.004. O1 transfer is also about zero-position meaning. The 10.000 boundary is taught in O2 instead. | Deterministic delivery-map and browser checks added; exact-head CI pending. |
+| AUD-003 — O2 guided prompt exposed internal D02/T04 identifiers | P1 | FIX | Replaced the prompt with a complete student instruction: identify the place and value of digit 5 in 4.052, then decompose 10.000 using five named positions. The builder removes the internal H-G04 identifier before rendering. | HTML preview and Chromium assertions added; exact-head CI pending. |
+| AUD-004 — scanner showed a leading zero in the ten-thousands rack for four-digit numbers | P2 | FIX | Four-digit examples now contain four digit/value entries and render four racks. The fifth rack is hidden by default and shown only when 10.000 is selected. | Browser assertions cover 3.286, 7.003 and 10.000; exact-head CI pending. |
+| AUD-005 — activity workload has not been timed with Grade-4 learners | P2 | VERIFY | No change: the proposed 20–25 minute online allocation is not empirical evidence. | HOLD until a representative learner timing trial is completed. |
+| AUD-006 — nearest-hundred rounding is CADAS contextual enrichment, not a separate formal textbook/CP competency | P3 | NO_CHANGE | Retain the existing guardrail: contextual estimation only; do not treat mechanical rounding as core mastery or score midpoint cases without an approved school convention/rubric. | Keep this scope note in teacher/student materials and external review. |
+
+**Source changes invalidate the cycle-1 report as closure evidence.** After the new source hashes pass deterministic/browser CI and Gemini quota is available, run a fresh full two-cycle audit on the exact new head. Only after a completed two-cycle report and any authorized corrections may the targeted third-cycle closure mode be run. The prior artifact cannot be reused as a PASS or as a two-cycle parent report.
+
+**Disposition remains HOLD.** No academic approval, owner approval, external audit, supplier qualification or student release is granted by this remediation work.
