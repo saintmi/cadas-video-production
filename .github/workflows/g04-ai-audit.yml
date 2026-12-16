@@ -55,7 +55,7 @@ jobs:
       - name: Run two-cycle G04 source audit and deterministic backtests
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
       - name: Resolve report path
-        run: echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-source-audit-v1.json" >> "$GITHUB_ENV"
+        run: echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-v2.json" >> "$GITHUB_ENV"
       - name: Retain AI audit report
         uses: actions/upload-artifact@v4
         with:
