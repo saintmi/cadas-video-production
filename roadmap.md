@@ -623,7 +623,7 @@ Findings identify severity, evidence/source IDs, exact location and defect, affe
 
 The initial general-purpose CADAS AI model recommendation is `gemini-3.8-flash` on the Gemini Developer API. The initial Voice Studio TTS baseline remains the separate `gemini-3.8-flash-lite-tts` model with Charon. Do not confuse TTS with text reasoning. Source refinement, learning design/HTML content selection, renderer selection, script/storyboard generation and rendered-output evaluation are separate AI tasks with separate prompt versions, schemas, effort settings, datasets and acceptance gates. They may initially share the same base general-purpose model; they are not one generic prompt or one generic backtest.
 
-The independent evaluator candidate remains `gemini-4-argon` on the Gemini platform API surface, conditional on confirmation of the actual Agent Platform API route, project access, approved credentials, billing, region, latency and task benchmark. Google's current official lifecycle table lists Argon as available (released 2026-10-13; retirement 2027-10-13 or later); it is not marked deprecated there. Availability in the lifecycle table does not prove access through the existing Developer API key. An additional call to the same model is a self-critique, not an independent evaluator. If Argon cannot be used through an approved credential/API path or fails the benchmark, use a genuinely separate external evaluator model/provider.
+The current G04 pilot uses `gemini-4-carbon` as its explicit evaluator model ID on the Gemini Developer API path. Google's Gemini API forum support announcement states that `gemini-4-argon` is deprecated and automatically routes to Carbon from 2026-12-15; therefore do not pin Argon for new Developer API runs. Google's separate Gemini Platform lifecycle table still lists Argon through 2027-10-13 or later, illustrating why API-surface distinctions matter. Carbon entitlement through the existing CADAS key, billing, region, latency and task benchmark remain unverified. A distinct model ID is not a substitute for separate-provider external academic audit.
 
 The AI gateway belongs in the CADAS Video Production server/control plane and durable workers. Proposed implementation boundaries are `src/server/ai/` for model routing, credential resolution, task contracts, schemas and request validation; `worker/ai/` for long-running AI jobs; and one canonical versioned prompt registry at `prompts/ai/<task>/<version>.md`. Confirm exact current paths before implementation; do not create duplicate prompt stores. Browser code and student HTML must never call Gemini directly.
 
@@ -769,7 +769,7 @@ This is the **operational checklist** for the entire program. It is intentionall
 - [ ] Set task-level effort policy: source refinement HIGH; lesson design/content selection MEDIUM; extraction and renderer recommendation LOW/MEDIUM, subject to benchmark.
 - [ ] Keep TTS separate: `gemini-3.8-flash-lite-tts` with Charon remains the Voice Studio baseline.
 - [ ] Keep `gemini-3.5-flash-lite` as a valid optional low-risk extraction/normalization candidate (Google lists it as available); benchmark quality, lifecycle, cost and project access before adoption.
-- [ ] Evaluate `gemini-4-argon` as a valid but API-surface-conditional independent evaluator candidate; prove Agent Platform route, credentials, billing, region, cost and task benchmark before production use.
+- [ ] Evaluate `gemini-4-carbon` as the explicit Gemini Developer API evaluator; prove project entitlement, credentials, billing, region, cost and task benchmark before production use. Do not pin Argon for new Developer API runs after its 2026-12-15 automatic routing change.
 - [ ] If the independent Gemini evaluator cannot be used, choose an independent external model/provider; do not label same-model self-critique as independent.
 - [ ] Record lifecycle/retirement monitoring, model migration tests, rollback and monthly review.
 - [x] Publish the dated model/architecture research record with official source links and current Voice Studio model configuration in `docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md`.
@@ -1499,7 +1499,7 @@ Not allowed:
 - **Objective:** pin the initial Gemini models and routing policy for each CADAS AI task.
 - **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified; the pilot pin is now `gemini-4-carbon`, with Argon auto-routing deprecated from 2026-12-15.
 - **Scope:** model/API surface matrix, effort settings, model lifecycle, benchmark-based migration, TTS separation and independent evaluator direction.
-- **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-argon` is accessible through existing AI Studio keys.
+- **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-carbon` is accessible through existing AI Studio keys.
 - **Dependencies:** GOV-001, GOV-002.
 - **Deliverables:** approved model matrix and model lifecycle register in the AI research decision record.
 - **Acceptance criteria:** each AI task has a pinned model/API surface, effort level, reason, task benchmark and fallback; the independent evaluator is genuinely separate; TTS remains separate from text reasoning; model migration is benchmark-gated.
@@ -3097,10 +3097,10 @@ Until the owner completes the final row, this document is a refinement candidate
 The two-cycle requirement above has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`, latest verified CI head `7a74ce4d01f79f772c91d83e615d9fdc57a68c27` (CI #1595, 5/5 PASS).
 
 - Cycle 1: source-grounded author audit using pinned `gemini-3.8-flash`.
-- Cycle 2: adversarial evaluator using a distinct `gemini-4-argon` model ID and separate prompt. Both calls currently use the same Gemini provider/API credential path; this is not separate-provider external audit.
+- Cycle 2: adversarial evaluator using a distinct `gemini-4-carbon` model ID and separate prompt. Both calls currently use the same Gemini provider/API credential path; this is not separate-provider external audit.
 - Each cycle runs deterministic arithmetic, session-map and delivery-map checks; M01 also runs narration and HTML-preview backtests. A deterministic failure blocks model evaluation.
 - Combined report: `gemini-layered-source-audit-v2.json`, with source hashes, model/prompt/request metadata, findings and third-cycle requirement.
-- **Not yet verified:** live `gemini-4-argon` access using the configured API credential, live two-cycle output quality, and live execution of third-cycle closure. Reviewable AI-proposed source diffs and their authorized human-apply workflow remain future work.
+- **Not yet verified:** live `gemini-4-carbon` access using the configured API credential, live two-cycle output quality, and live execution of third-cycle closure. Reviewable AI-proposed source diffs and their authorized human-apply workflow remain future work.
 - CI #1555 / run 49764518963 failed on earlier head `76557259` at the G04 preflight because raw/theme O3 session rows differed. The rows were subsequently aligned and O2's five-position boundary coverage added; the failed run must not be presented as current-head CI.
 - G04-M01 remains HOLD until the live AI audit, formal independent external audit, qualified academic review, renewed owner approval and workload evidence pass. Exact-head technical CI is PASS but does not satisfy these academic gates.
 
