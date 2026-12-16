@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterCode": "G04-M01",
+  "reusableThemeId": "mission-lab-investigation",
+  "thematicTitleStatus": "PROPOSED",
+  "thematicTitle": "Operasi Arsip Rahasia: Buka Kode Kota Numeria",
+  "academicSubtitle": "Bilangan cacah sampai 10.000",
+  "premise": "Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi Codebreaker yang membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.",
+  "studentRole": "Codebreaker junior",
+  "world": "Kota Numeria dan gudang arsip",
+  "hookQuestion": "Bagaimana menemukan kode yang benar ketika satu digit salah tempat dapat mengirim paket ke rak yang keliru?",
+  "visualMotifs": [
+    "scanner kode",
+    "rak nilai tempat",
+    "kartu digit",
+    "mesin bongkar-pasang",
+    "gerbang duel"
+  ],
+  "learningObjectives": [
+    "Menentukan nilai digit berdasarkan posisi ribuan, ratusan, puluhan, dan satuan",
+    "Menguraikan bilangan menjadi bentuk nilai tempat (dekomposisi)",
+    "Merakit bilangan dari kartu nilai tempat (komposisi)",
+    "Menjaga nilai total tetap sama saat menguraikan dan merakit"
+  ],
+  "engagementArc": [
+    {
+      "stage": "HOOK",
+      "purpose": "Bangkitkan rasa ingin tahu melalui masalah cerita; jangan mulai dengan definisi panjang.",
+      "studentAction": "Memprediksi dan menyampaikan dugaan."
+    },
+    {
+      "stage": "DISCOVER",
+      "purpose": "Hubungkan pengalaman konkret dengan konsep matematika.",
+      "studentAction": "Mengamati pola, objek, atau situasi."
+    },
+    {
+      "stage": "EXPLAIN",
+      "purpose": "Ajarkan konsep secara eksplisit dengan contoh bertahap dan strategi yang benar.",
+      "studentAction": "Mengikuti model konkret → visual → simbol."
+    },
+    {
+      "stage": "GUIDED_MISSION",
+      "purpose": "Berikan latihan bertingkat dengan petunjuk dan umpan balik yang menjelaskan.",
+      "studentAction": "Mencoba, menerima hint, lalu memperbaiki strategi."
+    },
+    {
+      "stage": "CHALLENGE",
+      "purpose": "Uji transfer ke situasi baru tanpa menyelipkan konsep yang belum diajarkan.",
+      "studentAction": "Memilih strategi dan menjelaskan alasan."
+    },
+    {
+      "stage": "REFLECT",
+      "purpose": "Tunjukkan bahwa matematika adalah alat yang membantu memecahkan masalah.",
+      "studentAction": "Menyebutkan strategi yang dipelajari dan kapan menggunakannya."
+    }
+  ],
+  "learningDesignRules": [
+    "Cerita membuka rasa ingin tahu; konsep matematika tetap menjadi pusat penyelesaian.",
+    "Setiap istilah dan strategi matematika dijelaskan eksplisit, bukan disamarkan sebagai permainan.",
+    "Setiap contoh dan jawaban harus terhubung ke data soal yang tervalidasi.",
+    "Hint menjelaskan langkah berpikir; jangan hanya memberi penalti atau menyatakan salah.",
+    "Kesulitan meningkat bertahap dan memberi kesempatan mencoba ulang.",
+    "Tidak menggunakan timer wajib, hukuman skor, hadiah acak berbayar, atau mekanisme mempermalukan siswa.",
+    "Akhiri dengan refleksi singkat tentang kegunaan konsep matematika."
+  ]
+}
