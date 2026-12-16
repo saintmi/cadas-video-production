@@ -1,11 +1,10 @@
 # CADAS Video — Blocker Register and Release Audit
 
-**Last reviewed:** 2026-12-14  
+**Last reviewed:** 2026-12-16  
 **Repository:** `saintmi/cadas-video-production`  
-**Branch policy:** `main` only; no feature branches  
+**Branch policy:** one long-lived `main`; short-lived task branches and PRs required by active branch protection  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
-**Latest fully verified CI:** [#1166 PASS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49306736592), commit `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3` (main HEAD, 2026-12-14); runs #1164 (`d16ab2e…`) and #1165 (`1dd7a97…`) also passed. Historical verified baselines retained for reference only: #1087 (`9e194541…`, 86 tests), #462 (`cac0f4d…`, built the nine G04 HTML drafts), #231 (`2649853…`). Documentation commits after any baseline must still be verified by their own CI run.  
-**Branch policy:** main only; one branch.
+**Latest verified CI on audited main baseline:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb` (2026-12-16 audit reconciliation). Jobs: verify, API container, renderer container, database migration smoke, and player browser smoke. Historical verified baselines retained for reference only: #1166, #1087, #462 and #231. Documentation and code commits after this SHA still require their own CI evidence.
 
 ## Current G04 pilot status — 2026-12-14
 
@@ -172,6 +171,6 @@ Still open:
 
 | ID | Priority | Area | Status and required action |
 |---|---|---|---|
-| GH-01 | P0 | `main` branch protection | **OPEN — GitHub administration permission unavailable to the connected integration.** Repository metadata confirms the owner account has admin permission, but the connected GitHub integration receives HTTP 403 on the branch-protection read endpoint and exposes no write action for branch protection/rulesets. The rulesets endpoint is readable and currently returns `[]`. Do not claim protection is enabled. | Enable GitHub App/connection repository Administration: read/write permission (or configure manually in GitHub Settings → Rules → Rulesets). Require PR before merge, require all five CI checks (`verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `player-browser-smoke`), require branch up-to-date, block force pushes and deletion. Then verify active ruleset against `main`. |
+| GH-01 | P0 | `main` branch protection | **PARTIALLY VERIFIED — GitHub branch metadata reports `main.protected=true`; the connected integration cannot read the full active ruleset/required-check configuration (HTTP 403).** The factual claim that protection is absent is closed; exact enforcement settings remain unverified. | Owner/admin: verify in GitHub Settings → Rules that PR review, required five CI checks, up-to-date branch, force-push block and deletion block are enabled. Update this row only after the exact active rules are confirmed. |
 
-**Policy note:** Once PR-only protection is enabled, routine changes must use a short-lived working branch and PR; keep `main` as the sole long-lived branch. Existing direct-to-main content updates will no longer be an acceptable workflow.
+**Policy note:** `main` is the sole long-lived branch. Active protection requires routine work to use a short-lived working branch and PR; direct-to-main changes are not the workflow. Exact required-check/review settings still need owner/admin verification.
