@@ -15,7 +15,7 @@ function loadKeyPool(env = process.env) {
     }
     values = parsed;
   } else if (env.GEMINI_API_KEYS?.trim()) {
-    values = env.GEMINI_API_KEYS.split(/[\\r\\n,;]+/);
+    values = env.GEMINI_API_KEYS.split(/[\r\n,;]+/);
   } else if (env.GEMINI_API_KEY?.trim()) {
     values = [env.GEMINI_API_KEY];
   }
