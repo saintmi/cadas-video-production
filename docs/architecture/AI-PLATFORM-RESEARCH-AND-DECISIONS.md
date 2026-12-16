@@ -176,7 +176,7 @@ If findings are corrected, the closure audit must run against the new source has
 - The manual GitHub Actions workflow supports `full` and `closure` modes; closure downloads the exact prior report artifact using its workflow run ID and artifact name. It rejects unchanged sources and mismatched chapter/report lineage.
 - Both audit prompts explicitly inspect how mathematics is taught and practiced: raw-material explanation, worked examples, thematic/storyboard pedagogy, exercise design, distractors, keys, hints, feedback, assessment coverage, learner workload and cross-artifact consistency.
 - Live evaluator-model access and successful exact-head execution still need to be proven; do not assume gemini-4-carbon is available with the configured credential.
-- The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates.
+- The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates. The first author cycle surfaced AUD-001–004 learner-experience blockers; these are being corrected and re-tested on new source hashes. AUD-005 still requires a timed Grade-4 learner trial.
 
 ## 6. Official sources for every subject
 
