@@ -167,7 +167,7 @@ If findings are corrected, the closure audit must run against the new source has
 
 **G04 implementation status in the current PR branch (2026-12-16):**
 - The pilot runner now invokes gemini-3.8-flash for cycle 1 and a distinct gemini-4-argon model ID for cycle 2; both use the same Gemini API credential/provider path. This is distinct-model adversarial review, not a separate-provider external audit.
-- Before each cycle, the runner executes arithmetic, session-map and delivery-map backtests; M01 also runs narration and HTML-preview backtests. Any deterministic failure blocks the AI call.
+- Before each cycle, the runner builds and includes the generated student HTML, then executes arithmetic, session-map, delivery-map and HTML-preview backtests; M01 also runs narration backtest. The model receives the HTML source/hash to audit student prompts, hints, feedback, progression and student-safe boundaries. Actual browser screenshot/visual Vision inspection remains a separate capability to implement.
 - The machine-readable report pins source hashes and records both model cycles plus whether a third closure cycle is required. The workflow and model/API access still need a live run on the exact branch head; gemini-4-argon access through the configured API key must be proven, not assumed.
 - The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates.
 
