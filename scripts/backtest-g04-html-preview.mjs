@@ -87,6 +87,8 @@ for (let index = 1; index <= 9; index += 1) {
       "Tuliskan cara membaca 6.080.",
       "Arsip kota mencatat 8.006 dokumen.",
       "Tentukan nilai digit 8 pada 2.083.",
+      "Tentukan nilai tempat dan nilai digit angka 5 pada 4.052.",
+      "Sebuah gudang mencatat 3.860 paket.",
       "Uraikan 5.040 menurut nilai tempat",
       "Urutkan 2.604, 2.640, dan 2.046",
       "Gudang mencatat 3.480 paket."
