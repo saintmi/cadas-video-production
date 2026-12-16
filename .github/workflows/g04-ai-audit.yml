@@ -17,9 +17,25 @@ on:
           - G04-M07
           - G04-M08
           - G04-M09
+      audit_mode:
+        description: Run the initial two-cycle audit or the targeted third-cycle closure
+        required: true
+        type: choice
+        options:
+          - full
+          - closure
+      prior_report_run_id:
+        description: Required for closure — workflow run ID that contains the prior two-cycle report artifact
+        required: false
+        type: string
+      prior_report_artifact_name:
+        description: Required for closure — exact artifact name from the prior audit run
+        required: false
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: g04-ai-audit-${{ inputs.chapter }}
@@ -54,14 +70,41 @@ jobs:
           npm ci --no-audit --no-fund
       - name: Build G04 student HTML packages
         run: npm run html:g04:build
-      - name: Run two-cycle G04 source audit and deterministic backtests
+      - name: Validate closure inputs
+        if: inputs.audit_mode == 'closure'
+        env:
+          PRIOR_RUN_ID: ${{ inputs.prior_report_run_id }}
+          PRIOR_ARTIFACT_NAME: ${{ inputs.prior_report_artifact_name }}
+        run: |
+          if [ -z "$PRIOR_RUN_ID" ] || [ -z "$PRIOR_ARTIFACT_NAME" ]; then
+            echo "::error::Closure mode requires prior_report_run_id and prior_report_artifact_name from the two-cycle audit run."
+            exit 1
+          fi
+      - name: Download prior two-cycle report
+        if: inputs.audit_mode == 'closure'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.prior_report_artifact_name }}
+          path: prior-audit
+          run-id: ${{ inputs.prior_report_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run initial two-cycle G04 source audit and deterministic backtests
+        if: inputs.audit_mode == 'full'
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
+      - name: Run targeted third-cycle closure audit and deterministic backtests
+        if: inputs.audit_mode == 'closure'
+        run: npm run g04:ai-audit -- "${{ inputs.chapter }}" --closure "prior-audit/gemini-layered-source-audit-v2.json"
       - name: Resolve report path
-        run: echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-v2.json" >> "$GITHUB_ENV"
+        run: |
+          if [ "${{ inputs.audit_mode }}" = "closure" ]; then
+            echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-closure-v1.json" >> "$GITHUB_ENV"
+          else
+            echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-v2.json" >> "$GITHUB_ENV"
+          fi
       - name: Retain AI audit report
         uses: actions/upload-artifact@v4
         with:
-          name: g04-layered-ai-source-audit-${{ inputs.chapter }}-${{ github.sha }}
+          name: g04-layered-ai-source-audit-${{ inputs.chapter }}-${{ inputs.audit_mode }}-${{ github.sha }}
           path: ${{ env.AUDIT_REPORT }}
           if-no-files-found: error
           retention-days: 30
