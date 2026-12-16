@@ -16,7 +16,10 @@ export async function generateGeminiJson({
   try {
     let response;
     let payload;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    let attempts = 0;
+    const maxAttempts = 5;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      attempts = attempt + 1;
       response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
@@ -28,13 +31,23 @@ export async function generateGeminiJson({
         })
       });
       payload = await response.json().catch(() => ({}));
-      if (response.ok || response.status !== 503 || attempt === 2) break;
-      await new Promise((resolve) => delayTimer(resolve, 1000 * (2 ** attempt)));
+      if (response.ok || response.status !== 503 || attempt === maxAttempts - 1) break;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delayMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(20_000, retryAfter * 1000)
+        : Math.min(20_000, 1000 * (2 ** attempt));
+      await new Promise((resolve) => delayTimer(resolve, delayMs));
     }
     if (!response.ok) {
       const status = response.status;
       const code = payload?.error?.status ?? payload?.error?.code ?? "GEMINI_API_ERROR";
-      throw new Error("Gemini API request failed (" + status + ", " + code + "). Do not rotate keys to bypass quota or rate limits.");
+      const providerMessage = String(payload?.error?.message ?? "").slice(0, 300);
+      const error = new Error("Gemini API request failed (" + status + ", " + code + ") after " + attempts + " attempt(s). " + providerMessage + " Do not rotate keys to bypass quota or rate limits.");
+      error.status = status;
+      error.code = code;
+      error.attempts = attempts;
+      error.providerMessage = providerMessage;
+      throw error;
     }
     const candidate = payload?.candidates?.[0];
     const finishReason = candidate?.finishReason ?? "UNKNOWN";
@@ -48,7 +61,8 @@ export async function generateGeminiJson({
       model,
       finishReason,
       usage: payload.usageMetadata ?? null,
-      responseId: response.headers.get("x-request-id") ?? null
+      responseId: response.headers.get("x-goog-request-id") ?? response.headers.get("x-request-id") ?? null,
+      attempts
     };
   } finally {
     clearTimeout(timeout);
