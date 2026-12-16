@@ -58,6 +58,38 @@ Rejected claims are P0. Pending claims are P1. An AI-assisted result without req
 
 A semantic AI reviewer cannot autonomously certify high-stakes correctness from confidence alone. Deterministic recomputation or human academic approval is required for quantitative content.
 
+### 3.1 Mandatory layered source audit and mathematics backtest
+
+A learning package may not enter storyboard/production approval on the strength of one AI review. Every candidate source dossier must pass a minimum of two distinct audit-and-backtest cycles. If a cycle identifies a defect and a correction is made, run a third targeted closure cycle. Three is the maximum automated cycle count for the same candidate revision; unresolved P0/P1/P2 findings after cycle 3 remain HOLD and require qualified human disposition.
+
+**Cycle 1 — source-grounded audit**
+- Audit pinned curriculum/source evidence, `raw-materials.md`, `thematic-concept.md`, and their mapping to the intended sessions.
+- Inspect concept explanations, definitions, worked examples, exercise stems/options, answer keys, solutions, rubrics, hints, feedback, misconceptions, difficulty and objective coverage.
+- Run the complete deterministic subject-specific suite and retain proposed corrections as diffs, not silent edits.
+
+**Cycle 2 — independent adversarial audit**
+- Use an independent evaluator model/provider or demonstrably independent configuration. It must not merely repeat the author model's critique or treat cycle-1 findings as the answer key.
+- Re-examine the candidate against source evidence; actively search for counterexamples, boundary cases, ambiguous wording, alternate valid solutions, misleading diagrams, invalid shortcuts, answer-key errors and student misconceptions.
+- Re-run the complete deterministic suite and compare the raw-material/theme/session crosswalk.
+
+**Cycle 3 — targeted closure**
+- After corrections, re-audit each affected claim, example and question; run the full relevant regression suite, including neighboring unchanged items and downstream lesson artifacts.
+- Confirm the fix did not alter scope, approved meaning, answer keys, student/teacher boundaries or unrelated approved content.
+- If a blocker remains, stop and escalate. Do not loop indefinitely, lower thresholds or mark the package PASS because the cycle limit was reached.
+
+**Mathematics-specific audit rubric**
+- **Scope and prerequisites:** grade/strand/objective, vocabulary, prior knowledge, permitted methods, scope boundaries and concept coverage.
+- **Concept accuracy:** definitions, properties, conditions, place value, symbols, units, equivalent forms, domain restrictions and edge/boundary cases.
+- **Worked solutions:** independently recompute every step; check operation order, equality-preserving transformations, substitutions, diagrams, units, final answers and explanatory reasoning. Flag skipped or invalid steps and shortcuts that do not preserve meaning.
+- **Question quality:** stem clarity, objective alignment, one defensible answer unless multi-select is explicit, complete options, plausible but demonstrably wrong distractors, answer key, full solution, rubric/partial credit, difficulty and cognitive demand.
+- **Practice progression:** concept recognition and representation → worked/guided practice → independent fluency → application/transfer → cumulative assessment, where appropriate to the objective. Check sufficient variety/quantity, progressive difficulty, no unexplained jumps, repeated clones, accidental clues or answer leakage.
+- **Pedagogy and learner presentation:** concrete/visual-to-symbolic progression where appropriate, age-appropriate language, explanation quality, misconception anticipation, hints and actionable feedback, cognitive load and time required for learner thinking.
+- **Cross-document consistency:** every objective and taught concept is represented in raw materials and thematic concept; every worked example and question is supported by taught content; theme, story, characters and visual metaphors do not change mathematical truth; teacher and student versions agree while preserving answer-key separation.
+
+**Deterministic proof requirement:** recompute all computable arithmetic, algebraic transformations, substitutions, equivalence, constraints, units and answer keys with exact integer/rational arithmetic or an approved symbolic/numeric checker. Add boundary/property-based fixtures. For geometry and measurement, use subject-specific checks for dimensions, units, constructions and stated relationships. LLM agreement, OCR, confidence scores and plausible prose are not proof. Claims that cannot be deterministically checked must be identified and sent to qualified human review.
+
+Every cycle report records source hashes, source evidence IDs, model/provider/API surface, independence declaration, prompt/rubric/schema versions, request IDs and usage metadata, deterministic results, structured findings, proposed diffs, reviewer dispositions and resulting hashes. AI may propose corrections; only authorized reviewers may accept canonical academic changes. Each accepted change invalidates affected downstream evidence.
+
 ## 4. Script and duration gate
 
 Use measured audio duration when available. Before audio exists, estimate using configurable speech-rate ranges and preserve explicit pauses. Record:
