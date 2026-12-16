@@ -1,19 +1,6 @@
 name: G04 AI Source Audit
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
-    paths:
-      - '.github/workflows/g04-ai-audit.yml'
-      - 'scripts/g04-gemini-source-audit.mjs'
-      - 'scripts/lib/gemini-client.mjs'
-      - 'scripts/backtest-g04-*.mjs'
-      - 'scripts/build-g04-student-html.mjs'
-      - 'prompts/ai/g04-source-*.md'
-      - 'production/chapters/mathematics/sd/g04-m01/**'
-      - 'production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md'
-      - 'package.json'
   workflow_dispatch:
     inputs:
       chapter:
@@ -56,15 +43,15 @@ concurrency:
 
 jobs:
   audit:
-    if: (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/g04-m01-batch1-production-prep')) || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'g04-m01-batch1-production-prep')
+    if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/g04-m01-batch1-production-prep')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL_ID: gemini-3.8-flash
       GEMINI_EVALUATOR_MODEL_ID: gemini-4-carbon
-      AUDIT_CHAPTER: ${{ inputs.chapter || 'G04-M01' }}
-      AUDIT_MODE: ${{ inputs.audit_mode || 'full' }}
+      AUDIT_CHAPTER: ${{ inputs.chapter }}
+      AUDIT_MODE: ${{ inputs.audit_mode }}
     steps:
       - uses: actions/checkout@v4
         with:
