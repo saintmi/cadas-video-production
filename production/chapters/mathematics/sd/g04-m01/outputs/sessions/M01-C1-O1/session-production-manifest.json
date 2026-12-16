@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O1",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "d18555a1f2aa3bcb59ee7802dbede80b5ffde291",
+  "sourceCommitAtAudit": "bcf8de21e04a75bc3405299783fe979de7173acb",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -22,15 +22,15 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "52333412104affed6fb583920a84aaf188de7f561accd28a9937ea89d5eadff6"
+      "sha256": "e64bce19cbce905199367385e9ce1baaf59ce4441055c61762a638dd26ecd642"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "6b47edc74b8f7a547d4d4510c3b5f255940fbd3472f8544a3f7ce7b0d64f7539"
+      "sha256": "e6f3581a731b67681b7b10b3245baa3d7938c880b56aca0a3758d6a17e50e7f4"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
-      "sha256": "4adca48783ab1f7169980de99157d0c41cc40ae35dd5b328b2fd8c82f385fe53"
+      "sha256": "c95d7b98f92b6422cfc1646beb261858276ab0374a2c4307f75d45ae5e53b1b3"
     },
     "session-planning": {
       "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — latest academic and O3 storyboard revisions require exact-head deterministic/browser backtests and CI."
+      "result": "PENDING — manifests repinned to the corrected raw/theme/student-delivery sources; rerun exact-head CI and layered AI audit before recording final PASS."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T09:36:53.168Z"
+  "generatedAt": "2026-12-16T10:03:10.284Z"
 }
