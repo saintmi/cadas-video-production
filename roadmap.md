@@ -250,7 +250,7 @@ This ledger does not override the canonical program roadmap. No private task lis
 11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
 12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
 13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
-14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
+14. This production ledger tracks detailed execution of the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Cross-repository ownership, priorities, architecture decisions and integrated acceptance gates are governed only by the canonical application roadmap. Mathematics G04 is the first end-to-end pilot; G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
@@ -1325,9 +1325,9 @@ Not allowed:
 **Phase owner:** Production lead  
 **Current phase status:** IN PROGRESS — roadmap scope and task contracts are refined; owner freeze approval and final commit CI remain open. GOV-005 is an explicit post-freeze execution gate and blocks provider production/HTML preflight until passed.
 
-### GOV-001 — Establish the master execution contract
+### GOV-001 — Establish the production-domain execution ledger
 
-- **Objective:** make this roadmap the program-level master execution contract for the CADAS Automatic Material Generator across subjects and scoped supporting-repository integrations.
+- **Objective:** establish a detailed production-domain task ledger for the CADAS Automatic Material Generator, subordinate to the canonical program roadmap in `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`; do not define cross-repository ownership, priorities, architecture decisions, or integrated acceptance gates here.
 - **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
 - **Scope:** status vocabulary, task specification, change control, reporting format, authority boundaries, freeze policy.
 - **Out of scope:** rewriting academic standards or technical contracts.
