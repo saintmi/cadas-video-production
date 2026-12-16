@@ -65,12 +65,37 @@ for (const code of chapterCodes) {
   if (teacherOnlyStart < 0 || learningSection.indexOf(teacherOnlyMarker, teacherOnlyStart + teacherOnlyMarker.length) >= 0) {
     throw new Error(`${code}: protected teacher-only boundary missing or ambiguous; refusing to build HTML`);
   }
-  const learningText = learningSection.slice(0, teacherOnlyStart).trim();
+  // The M01 regression-answer block is QA-only even though it appears before the
+  // teacher-test boundary. Never serialize it into the learner preview.
+  const qaOnlyMarker = code === "G04-M01"
+    ? "**Contoh kerja tambahan untuk latihan dan regresi aritmetika**"
+    : null;
+  const qaOnlyStart = qaOnlyMarker ? learningSection.indexOf(qaOnlyMarker) : -1;
+  if (code === "G04-M01" && (qaOnlyStart < 0
+      || learningSection.indexOf(qaOnlyMarker, qaOnlyStart + qaOnlyMarker.length) >= 0
+      || qaOnlyStart > teacherOnlyStart)) {
+    throw new Error(`${code}: QA-only regression block missing, duplicated or outside the protected source boundary; refusing to build HTML`);
+  }
+  const studentSectionEnd = qaOnlyStart >= 0 ? Math.min(qaOnlyStart, teacherOnlyStart) : teacherOnlyStart;
+  let learningText = learningSection.slice(0, studentSectionEnd).trim();
   if (!learningText || /(?:kunci dan rubrik hanya untuk area privat guru)/i.test(learningText)) {
     throw new Error(`${code}: teacher-only material detected before the student boundary; refusing to build HTML`);
   }
-  if (code === "G04-M01" && (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran"))) {
-    throw new Error(`${code}: student material extraction is incomplete; refusing to build HTML`);
+  if (code === "G04-M01") {
+    if (!learningText.includes("### A. Membaca dan menulis bilangan") || !learningText.includes("### E. Estimasi dan kewajaran")) {
+      throw new Error(`${code}: student material extraction is incomplete; refusing to build HTML`);
+    }
+    // Replace the curriculum-authoring caveat with an age-appropriate explanation.
+    // The full CADAS-authored/enrichment boundary remains in teacher/source QA,
+    // not in the student-facing lesson copy.
+    const estimateHeading = "### E. Estimasi dan kewajaran";
+    const estimateIndex = learningText.indexOf(estimateHeading);
+    const estimateBodyStart = learningText.indexOf("\\n", estimateIndex) + 1;
+    if (estimateIndex < 0 || estimateBodyStart <= estimateIndex) {
+      throw new Error(`${code}: student estimation section could not be safely extracted`);
+    }
+    learningText = learningText.slice(0, estimateBodyStart)
+      + "Estimasi membantu kita memperkirakan banyak benda saat jumlah tepat belum diketahui. Pilih dua bilangan patokan yang berdekatan, lalu bandingkan jarak bilangan awal ke setiap patokan. Jelaskan alasanmu dan periksa apakah perkiraan itu masuk akal untuk situasinya.";
   }
   const rows = parseSessionRows(raw);
   if (!rows.length) throw new Error(`${code}: canonical session map missing; refusing to build preview`);
@@ -187,8 +212,8 @@ button:active{transform:translateY(0)}
 <section class="panel"><h2>Misi pembelajaran</h2><p>${escapeHtml(premise)}</p><p><strong>Yang akan kamu kuasai:</strong> ${escapeHtml(learningPromise)}</p></section>
 ${animatedExperience}
 <p class="meta"><strong>Judul akademik:</strong> ${escapeHtml(academicTitle)}</p>
-<p class="meta"><strong>Status metadata:</strong> ${escapeHtml(status)} · <strong>Siklus:</strong> ${metadata.sessionArchitecture?.cycles ?? "PENDING"} · <strong>Sesi online:</strong> ${onlineRows.length} · <strong>Manual:</strong> ${manualRows.length}</p>
-<section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(scope || "Belum tersedia.")}</pre></section>
+
+<section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(studentScope || "Belum tersedia.")}</pre></section>
 <section class="panel"><h2>Materi inti — preview</h2><pre class="material">${escapeHtml(learningText || "Bagian materi inti belum ditemukan.")}</pre></section>
 <section class="panel"><h2>Rencana alur video → latihan langsung</h2>
 <p class="muted">Player HTML terpadu: video sesi, latihan terbimbing, latihan mandiri, transfer, hint bertahap, feedback, dan penyimpanan progres lokal berada dalam satu pengalaman belajar. Slot video mengikuti Video ID kanonis. File MP4 final masih harus diproduksi dan ditempatkan pada folder media. .</p>
