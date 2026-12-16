@@ -26,6 +26,20 @@ In addition to recalculating answers, actively challenge the way the lesson is p
 
 For every P0/P1/P2, cite the exact item or artifact evidence and explain the learner consequence. Do not lower severity merely because the deterministic test passes.
 
+## Third-cycle closure output extension
+
+When the system instruction identifies this run as CLOSURE MODE, include this additional top-level field in the JSON response:
+```json
+"closureCoverage": [
+  {
+    "priorFindingId": "exact finding ID from the parent two-cycle report",
+    "status": "RESOLVED|UNRESOLVED|SUPERSEDED",
+    "evidence": "specific evidence from the current source hashes and dependent artifacts"
+  }
+]
+```
+Include one entry for every prior finding whose disposition was FIX, HOLD or VERIFY, or whose severity was P0, P1 or P2. Do not omit a finding because the source changed. Mark RESOLVED only when the current source and dependent artifacts demonstrate the correction; mark SUPERSEDED only with a clear evidence-based explanation. Missing coverage, unsupported resolution or any remaining blocking defect must result in HOLD.
+
 ## Severity
 - P0: mathematically false or unsafe content likely to teach a fundamental false rule.
 - P1: material academic defect, wrong key/solution, scope conflict, or missing required learning evidence.
