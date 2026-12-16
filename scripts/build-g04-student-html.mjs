@@ -214,7 +214,7 @@ button:active{transform:translateY(0)}
 ${animatedExperience}
 <p class="meta"><strong>Judul akademik:</strong> ${escapeHtml(academicTitle)}</p>
 
-<section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">${escapeHtml(studentScope || "Belum tersedia.")}</pre></section>
+${studentScope ? '<section class="panel"><h2>Batas dan kompetensi</h2><pre class="material">' + escapeHtml(studentScope) + '</pre></section>' : ""}
 <section class="panel"><h2>Materi inti — preview</h2><pre class="material">${escapeHtml(learningText || "Bagian materi inti belum ditemukan.")}</pre></section>
 <section class="panel"><h2>Rencana alur video → latihan langsung</h2>
 <p class="muted">Player HTML terpadu: video sesi, latihan terbimbing, latihan mandiri, transfer, hint bertahap, feedback, dan penyimpanan progres lokal berada dalam satu pengalaman belajar. Slot video mengikuti Video ID kanonis. File MP4 final masih harus diproduksi dan ditempatkan pada folder media. .</p>
