@@ -174,8 +174,12 @@ const source=input.sourceVideo ? "\n\nVideo pembelajaran: "+clean(input.sourceVi
 const website=input.includeWebsite===false ? "" : "\n\nMateri belajar dan latihan: https://lescadas.site";
 const storyText=experience ? "\n\nMisi cerita: "+experience.premise+"\nPeranmu: "+experience.studentRole+". Dunia misi: "+experience.world+".\nPertanyaan pembuka: "+experience.hookQuestion+"\n\nMateri matematika: "+experience.academicSubtitle : "";
 const description=[cleanTitle,experience ? experience.academicSubtitle : "",cleanDescription(input.videoDescription).trim(),storyText,objectiveText,chapterText,source,website,"",hashtags.join(" ")].join("\n").replace(/\n{3,}/g,"\n\n").trim().slice(0,5000);
+// Session-specific packages (useSessionTitle === true) carry the owner-approved
+// per-session framing, so their own academicSubtitle wins over the chapter-level
+// one in the public title; regeneration must reproduce committed titles exactly.
+const publicAcademicSubtitle = clean(input.useSessionTitle === true ? (input.academicSubtitle ?? experience?.academicSubtitle ?? "") : (experience?.academicSubtitle ?? input.academicSubtitle ?? ""));
 const metadata={
-  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" \u00b7 " : "")+cleanTitle+((experience?.academicSubtitle ?? input.academicSubtitle) ? " \u2014 "+clean(experience?.academicSubtitle ?? input.academicSubtitle) : "")+" | CADAS").slice(0,100),
+  title:((clean(input.lessonNumber) ? clean(input.lessonNumber)+" \u00b7 " : "")+cleanTitle+(publicAcademicSubtitle ? " \u2014 "+publicAcademicSubtitle : "")+" | CADAS").slice(0,100),
   description,tags,hashtags,categoryId:"27",language:"id",
   playlistTitle:clean(input.series ?? "CADAS Belajar"),
   chapters:chapterData.map(item=>({time:timecode(item.seconds),title:clean(item.title)}))
@@ -222,8 +226,6 @@ if (registeredChapter) {
     thematicTitleStatus: registeredChapter.thematicTitleStatus,
     reusableThemeId: registeredChapter.reusableThemeId,
     sourceOfTruth: registeredChapter.sourceOfTruth,
-    generator: "scripts/youtube-package.mjs",
-    generatedAt: new Date().toISOString(),
     inputSnapshot: "input-snapshot.json"
   },null,2)+"\n");
 }

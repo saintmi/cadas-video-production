@@ -184,10 +184,25 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(report.sourceOfTruth.repository).toBe("saintmi/cadas-cara-cerdas");
     expect(report.sourceOfTruth.paths.length).toBeGreaterThanOrEqual(2);
     const generatedMetadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as { title: string };
-    expect(generatedMetadata.title).toBe("Kode yang Salah Rak");
+    expect(generatedMetadata.title).toBe("G04-M01 · Sesi 1 dari 3 · Kode yang Salah Rak — Membaca Bilangan sampai 10.000 | CADAS");
     const provenance = JSON.parse(await readFile(path.join(output, "chapter-provenance.json"), "utf8")) as { chapterCode: string; reusableThemeId: string };
     expect(provenance.chapterCode).toBe("G04-M01");
     expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
+    const sessionTitles: Record<string, string> = {
+      "M01-C1-O2": "G04-M01 · Sesi 2 dari 3 · Nilai di Balik Digit — Nilai Tempat, Komposisi dan Dekomposisi | CADAS",
+      "M01-C1-O3": "G04-M01 · Sesi 3 dari 3 · Gerbang Duel Kode — Membandingkan, Mengurutkan dan Mengestimasi | CADAS"
+    };
+    for (const [session, expectedTitle] of Object.entries(sessionTitles)) {
+      const sessionOutput = await mkdtemp(path.join(os.tmpdir(), `cadas-youtube-${session}-`));
+      try {
+        const sessionRun = spawnSync(process.execPath, ["scripts/youtube-package.mjs", path.join(root, `production/chapters/mathematics/sd/g04-m01/outputs/sessions/${session}/youtube-package/input-snapshot.json`), sessionOutput], { cwd: root, encoding: "utf8" });
+        expect(sessionRun.status, sessionRun.stderr).toBe(0);
+        const sessionMetadata = JSON.parse(await readFile(path.join(sessionOutput, "youtube-metadata.json"), "utf8")) as { title: string };
+        expect(sessionMetadata.title, `${session} must preserve its committed session title`).toBe(expectedTitle);
+      } finally {
+        await rm(sessionOutput, { recursive: true, force: true });
+      }
+    }
   });
 
 });
