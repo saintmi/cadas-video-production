@@ -44,7 +44,7 @@ try {
   assert.equal(await numeria.locator('[data-value="2"]').innerText(), "0", "zero must remain visible in the hundreds place");
   assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "7.003 must still show four place-value racks");
   assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), false, "7.003 must not show a leading-zero ten-thousands position");
-  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 0 + 7.000 + 0 + 0 + 3");
+  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 7.000 + 0 + 0 + 3", "four-digit decomposition must not add a leading-zero ten-thousands term");
   await numeria.locator('[data-compare-choice="5308"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Belum tepat/);
   await numeria.locator('[data-compare-choice="5380"]').click();
