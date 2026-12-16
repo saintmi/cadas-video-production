@@ -43,6 +43,13 @@ for (const line of manual) {
   if (!/60 min/.test(workload ?? "") || !/student warm-up\/evidence check 5/.test(workload ?? "") || !/teacher instruction\/demo 10/.test(workload ?? "") || !/student practice 30/.test(workload ?? "") || !/feedback\/discussion 10/.test(workload ?? "") || !/transfer recheck 5/.test(workload ?? "")) failures.push(`${sessionId}: manual workload must be 5+10+30+10+5 minutes`);
 }
 if (new Set(sessionIds).size !== 48) failures.push(`expected 48 unique session IDs, found ${new Set(sessionIds).size}`);
+const m01O1 = online.find((line) => line.startsWith("| M01-C1-O1 |")) ?? "";
+const m01O2 = online.find((line) => line.startsWith("| M01-C1-O2 |")) ?? "";
+const m01O3 = online.find((line) => line.startsWith("| M01-C1-O3 |")) ?? "";
+if (!m01O1.includes("puluh ribuan") || !m01O1.includes("10.000") || !m01O1.includes("lima posisi")) failures.push("M01-O1: student-safe hint/transfer must explicitly teach the fifth puluh-ribuan position for 10.000");
+if (!m01O2.includes("puluh ribuan") || !m01O2.includes("10.000")) failures.push("M01-O2: place-value/decomposition feedback must retain the 10.000 boundary");
+if (!m01O3.includes("4.800") || !m01O3.includes("4.900") || !m01O3.includes("jarak 60") || !m01O3.includes("jarak 40")) failures.push("M01-O3: nearest-hundred hint must compare 4.800 and 4.900 with distances 60 and 40");
+if (m01O3.includes("4.900 daripada 5.000") || m01O3.includes("ke 5.000 = 140")) failures.push("M01-O3: obsolete nearest-hundred comparator 5.000 remains");
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
 if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push("student HTML generator must read canonical delivery map");
 if (generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("generator references retired delivery source");
