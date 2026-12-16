@@ -111,3 +111,11 @@ The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix cod
 - CI #1483 / run `49654612678` ran on the pre-fix commit and failed: `verify` due a missing comma after the G07 catalog entry; player browser smoke due an expected four-place decomposition while the new scanner correctly includes a leading zero in the fifth position. Fixed the catalog separator (`c07b24a`) and changed the expected 7.003 decomposition to `0 + 7.000 + 0 + 0 + 3` (`9c97f23`).
 - The current branch head includes subsequent YouTube provenance/title and workflow updates. No CI run has yet been returned for the exact latest head. Do not mark PASS based on #1483.
 - `G04 AI Source Audit` workflow was adjusted to allow dispatch on `g04-m01-batch1-production-prep` and check out the selected branch, rather than hard-coding `main`. It still requires the owner-configured `GEMINI_API_KEY` repository secret.
+
+
+## 15. CI #1490 and Gemini audit run #4: root causes and fixes
+
+- CI #1490 / `49655059316` failed only one Vitest assertion in `scripts/youtube-package.test.ts` (97/98 tests passed; 18/19 files passed). The new G04-M01 session-title assertion had been inserted into the G07-M04 permanent-dossier test and attempted to read `youtube-metadata.json` from the temporary output directory. Moved the assertion into the dedicated G04-M01 package test and asserted the exact session title `Kode yang Salah Rak` (`80f17f0`, `9db31c5`). Other CI jobs, browser smoke, migration/API/renderer smoke, G04 deterministic backtests, typecheck and npm audit passed in #1490.
+- Gemini AI audit run #4 / `49679497280` did find the repository secret and checked out the requested branch. It failed on a transient Gemini API response `503 UNAVAILABLE`, not a missing/invalid key and not a source-audit finding. The client now retries only HTTP 503, at most twice after the initial request with bounded 1s/2s backoff; 429/quota errors remain fail-closed and are not retried (`7a6e366`, test `7f57051`).
+- AI audit workflow runtime changed from Node 24 to Node 22 to comply with package engine `>=22.12 <23` (`c1766f3`).
+- New CI and Gemini workflow runs must verify the latest branch head; no PASS claim is made until results are returned. Gemini report must be inspected for substantive findings after a successful API response.
