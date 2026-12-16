@@ -48,9 +48,9 @@
 **Teks layar:** 4.860 → perkiraan 4.900 · "jarak 40 < 140" · label "estimasi kontekstual CADAS".
 
 > Misi terakhir sebelum keluar gerbang: menaksir muatan gudang. Papan petunjuk menulis: gudang menyimpan empat ribu delapan ratus enam puluh paket. Petugas meminta perkiraan ke ratusan terdekat.
-> Dua patokan yang dibandingkan itu apa? empat ribu sembilan ratus dan lima ribu. Hitung jaraknya. Dari empat ribu delapan ratus enam puluh ke empat ribu sembilan ratus ada empat puluh paket. Ke lima ribu ada seratus empat puluh paket. Jarak terdekat adalah empat puluh, jadi perkiraan yang masuk akal adalah empat ribu sembilan ratus.
+> Dua ratusan berurutan yang mengapit empat ribu delapan ratus enam puluh adalah empat ribu delapan ratus dan empat ribu sembilan ratus. Bandingkan jaraknya. Dari empat ribu delapan ratus enam puluh ke empat ribu delapan ratus ada enam puluh paket. Ke empat ribu sembilan ratus ada empat puluh paket. Jarak terdekat adalah empat puluh, jadi pembulatan ke ratusan terdekat adalah empat ribu sembilan ratus.
 > Perhatikan, ini perkiraan, bukan nilai tepat.
-> Cara memeriksa kewajaran: kembalikan perkiraan ke konteksnya. Kalau gudang berisi sekitar empat ribu sembilan ratus paket, apakah muatan truk besar masih masuk akal? Kalau perkiraanmu melompat ke lima ribu atau turun ke empat ribu, periksa lagi jarak yang kamu hitung. Perkiraan dipakai ketika angka pas tidak dibutuhkan, misalnya memperkirakan muatan truk atau isi rak. Satu catatan penting: latihan perkiraan seperti ini adalah konteks yang dirancang CADAS untuk melatih penalaran kewajaran, bukan kutipan subbab buku. Kalau kodenya berada tepat di tengah dua ratusan, konvensi pembulatannya mengikuti kesepakatan gurumu. Selalu sebutkan alasan dan patokanmu, bukan sekadar menebak.
+> Cara memeriksa kewajaran: kembalikan perkiraan ke konteksnya. Kalau gudang berisi sekitar empat ribu sembilan ratus paket, apakah muatan truk besar masih masuk akal? Kalau perkiraanmu melompat ke lima ribu atau turun ke empat ribu delapan ratus, periksa lagi dua ratusan berurutan yang mengapit bilangan dan jarak yang kamu hitung. Perkiraan dipakai ketika angka pas tidak dibutuhkan, misalnya memperkirakan muatan truk atau isi rak. Satu catatan penting: latihan perkiraan seperti ini adalah konteks yang dirancang CADAS untuk melatih penalaran kewajaran, bukan kutipan subbab buku. Kalau kodenya berada tepat di tengah dua ratusan, konvensi pembulatannya mengikuti kesepakatan gurumu. Selalu sebutkan alasan dan patokanmu, bukan sekadar menebak.
 
 ## Segmen 6 — Jeda prediksi: 5.308 vs 5.380 (Slide 9 · target 4:55–5:35)
 **Visual:** scanner duel; layar jeda prediksi; setelah jeda, sorot berhenti di rak puluhan (0 vs 8).
@@ -67,7 +67,7 @@
 > Buka sesi latihan di halaman belajar CADAS untuk mengurutkan arsip baru dan menaksir muatan dengan kodemu sendiri. Sampai jumpa di misi kota Numeria berikutnya, Codebreaker!
 
 ## Catatan QA naskah
-- Angka kanonis yang dipakai: 4.582, 4.528 (worked example kanonis O3), 7.406, 7.409 (raw materials Bagian 3 non-contoh), 4.905, 3.590, 4.509, 3.950 (fixture regresi aritmetika kanonis), 4.860 → 4.900 dengan jarak 40/140 (worked example kanonis O3 + raw materials T02-level reasoning), 5.308, 5.380 (raw materials contoh kerja tambahan).
+- Angka kanonis yang dipakai: 4.582, 4.528 (worked example kanonis O3), 7.406, 7.409 (raw materials Bagian 3 non-contoh), 4.905, 3.590, 4.509, 3.950 (fixture regresi aritmetika kanonis), 4.860 → 4.900; jarak ke 4.800 = 60 dan ke 4.900 = 40 (worked example kanonis O3 + raw materials T02-level reasoning), 5.308, 5.380 (raw materials contoh kerja tambahan).
 - Angka tugas siswa yang dilarang muncul: 3.905, 3.509 (T01), 2.604, 2.640, 2.046 (latihan mandiri), 3.480 (transfer). Angka 3.590 dan 3.950 milik fixture kanonis, bukan T01.
 - Guardrail estimasi (Bagian 2E raw materials) diucapkan eksplisit: aplikasi kontekstual CADAS, konvensi titik tengah mengikuti kesepakatan guru.
 - File `narration-tts.txt` harus identik dengan gabungan baris blok kutip di file ini (divalidasi `scripts/backtest-g04-m01-narration.mjs`).
