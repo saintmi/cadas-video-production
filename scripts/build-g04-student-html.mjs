@@ -74,7 +74,7 @@ for (const code of chapterCodes) {
   const qaOnlyStart = qaOnlyMarker ? learningSection.indexOf(qaOnlyMarker) : -1;
   if (code === "G04-M01" && (qaOnlyStart < 0
       || learningSection.indexOf(qaOnlyMarker, qaOnlyStart + qaOnlyMarker.length) >= 0
-      || qaOnlyStart > teacherOnlyStart)) {
+      || qaOnlyStart < teacherOnlyStart)) {
     throw new Error(`${code}: QA-only regression block missing, duplicated or outside the protected source boundary; refusing to build HTML`);
   }
   const studentSectionEnd = qaOnlyStart >= 0 ? Math.min(qaOnlyStart, teacherOnlyStart) : teacherOnlyStart;
