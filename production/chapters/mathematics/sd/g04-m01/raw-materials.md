@@ -109,6 +109,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 | G04-M01-T01 | Transfer | Empat kotak menyimpan 3.905, 3.950, 3.509, 3.590 paket. Urutkan dari paling sedikit dan jelaskan posisi digit yang menentukan. | 3.509; 3.590; 3.905; 3.950 | Bandingkan dari kiri ke kanan. | Transfer |
 | G04-M01-T02 | Estimasi | Sebuah gudang mencatat 4.860 paket. Jika dibulatkan ke ratusan terdekat, berapa perkiraannya? Bandingkan dua ratusan berurutan yang mengapit 4.860, yaitu 4.800 dan 4.900. Jelaskan jaraknya. | 4.900; 4.860 lebih dekat ke 4.900 daripada 4.800. | Jarak ke 4.800 = 60; ke 4.900 = 40. | Transfer |
 | G04-M01-T03 | Transfer estimasi | Gudang mencatat 3.480 paket. Bulatkan ke ratusan terdekat dengan membandingkan dua ratusan berurutan yang mengapitnya. Jelaskan jaraknya. | 3.500. | Jarak ke 3.400 = 80; ke 3.500 = 20. | Transfer |
+| G04-M01-T04 | Dekomposisi dan batas | Uraikan 5.040 menurut nilai tempat; lalu uraikan 10.000 dengan tabel lima posisi. | 5.000 + 0 + 40 + 0; 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. | Nol menjaga posisi; 10.000 memiliki satu puluh ribuan dan empat posisi nol. | Transfer |
 
 Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan soal buku dan belum melewati review guru. Kunci tidak boleh dipindahkan ke HTML publik siswa.
 
