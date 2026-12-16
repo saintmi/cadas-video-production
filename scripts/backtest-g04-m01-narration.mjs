@@ -13,7 +13,7 @@ const normalize = (text) => text.replace(/\s+/g, " ").trim().toLowerCase();
 const sessions = [
   { id: "M01-C1-O1", targetMinutes: 6, videoId: "V-G04-M01-C1-O1", htmlId: "H-G04-M01-C1-O1",
     requiredNumerals: ["10.000", "3.286", "7.003", "703", "7.300", "1.025", "8.070", "6.570", "9.005"],
-    forbiddenNumerals: ["6.080", "8.006", "2.083", "5.040", "8.206", "4.052"],
+    forbiddenNumerals: ["6.004", "6.080", "8.006", "2.083", "5.040", "8.206", "4.052"],
     requiredPhrases: ["sepuluh ribu", "puluh ribuan", "tiga ribu dua ratus delapan puluh enam", "tujuh ribu tiga", "seribu dua puluh lima", "delapan ribu tujuh puluh", "enam ribu lima ratus tujuh puluh", "sembilan ribu lima", "tujuh ratus tiga", "tujuh ribu tiga ratus"],
     requiredStoryboardSlides: 10 },
   { id: "M01-C1-O2", targetMinutes: 5, videoId: "V-G04-M01-C1-O2", htmlId: "H-G04-M01-C1-O2",

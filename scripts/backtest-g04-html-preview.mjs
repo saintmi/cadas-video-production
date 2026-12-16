@@ -83,6 +83,7 @@ for (let index = 1; index <= 9; index += 1) {
     if ((html.match(/class="numeria-rack"/g) || []).length < 5) failures.push("G04-M01: interactive place-value scanner must render five positions including puluh ribuan");
     if (/kode empat digit sampai sepuluh ribu/i.test(html)) failures.push("G04-M01: legacy four-digit upper-bound wording remains in student HTML");
     const requiredFreshPrompts = [
+      "Tuliskan cara membaca 6.004.",
       "Tuliskan cara membaca 6.080.",
       "Arsip kota mencatat 8.006 dokumen.",
       "Tentukan nilai digit 8 pada 2.083.",

@@ -102,7 +102,7 @@ Evaluasi efisiensi dan persetujuan metode wajib mengikuti protokol di [productio
 
 | ID | Kompetensi | Prompt | Kunci untuk review | Alasan/validator | Level |
 |---|---|---|---|---|---|
-| G04-M01-D01 | Membaca | Tuliskan cara membaca 7.003. | tujuh ribu tiga | Nol menjaga posisi ratusan dan puluhan; jangan dibaca “tujuh ribu nol nol tiga”. | Dasar |
+| G04-M01-D01 | Membaca | Tuliskan cara membaca 6.004. | enam ribu empat | Dua nol menjaga posisi ratusan dan puluhan; jangan dibaca “enam ribu nol nol empat”. | Dasar |
 | G04-M01-D02 | Nilai tempat | Berapa nilai digit 5 pada 4.052? | 50 | Digit 5 berada pada puluhan. | Dasar |
 | G04-M01-M01 | Membandingkan | Isi tanda: 6.409 __ 6.490. Jelaskan. | < | Ribuan sama; ratusan 4 sama; puluhan 0 < 9. | Menengah |
 | G04-M01-M02 | Dekomposisi | Uraikan 8.206 dalam bentuk nilai tempat. | 8.000 + 200 + 6 | Nol puluhan tetap dipertahankan dalam lambang bilangan. | Menengah |
@@ -123,10 +123,10 @@ Soal di atas adalah contoh rancangan yang ditulis untuk dossier, bukan kutipan s
 Satu kesalahan belum cukup untuk menetapkan diagnosis. Cari pola pada beberapa item dan respons siswa.
 
 ## 6. Paket belajar dan asesmen
-- Core Learning: konsep nilai tempat, visual empat kolom, demonstrasi membaca/menulis, membandingkan, mengurai, checkpoint.
+- Core Learning: konsep nilai tempat; visual empat kolom untuk 0–9.999 dengan posisi kelima puluh ribuan khusus untuk 10.000; demonstrasi membaca/menulis, membandingkan, mengurai, checkpoint.
 - Game Practice: misi pemindai kode, pengurutan arsip, bongkar-pasang bilangan; skor game bukan keputusan mastery.
 - Teacher Test: siswa menjelaskan alasan nilai tempat dan menyelesaikan soal transfer baru.
-- Mastery: bilangan dengan nol internal, awalan digit sama, dan bentuk dekomposisi ekuivalen.
+- Mastery: bilangan dengan nol internal, awalan digit sama, bentuk dekomposisi ekuivalen, serta pengenalan batas 10.000 pada tabel lima posisi.
 - Reinforcement/Bridge: mulai dari bundel satuan/puluhan/ratusan dan tabel nilai tempat.
 - Kunci/rubrik privat tidak disimpan pada HTML publik.
 
@@ -166,7 +166,7 @@ Tiga sesi online + satu klinik adalah baseline operasional CADAS, bukan alokasi 
 
 | Session ID | Type | Objective | Video worked example / demonstration | New HTML task | Staged hint and explanatory feedback | Evidence |
 |---|---|---|---|---|---|---|
-| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (7.003); siswa menulis nama bilangan dan menjelaskan nol. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
+| M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (6.004); siswa menulis nama bilangan dan menjelaskan dua nol internal. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
 | M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
 | M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |

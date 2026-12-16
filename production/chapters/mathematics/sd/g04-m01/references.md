@@ -141,7 +141,3 @@ This directly supports the M01 example that digit 5 in 2.150 has place value ten
 
 The mapped scope “bilangan cacah sampai 10.000” is inclusive. Numbers 0–9.999 use up to four decimal place positions (ribuan, ratusan, puluhan, satuan); the endpoint 10.000 uses a fifth position, puluh ribuan, with zero in the other four positions. Do not describe 10.000 as a four-digit number. The owner confirmed this interpretation on 2026-12-16. This implementation note preserves the existing Fase B scope and does not claim that every textbook example in Chapter 1 A–D explicitly teaches the endpoint; the endpoint explanation is a CADAS-authored clarification aligned to the curriculum scope.
 
-
-## Explicit boundary interpretation — inclusive 10,000 (owner decision, 2026-12-16)
-
-The mapped scope “bilangan cacah sampai 10.000” is inclusive. Numbers 0–9.999 use up to four decimal place positions (ribuan, ratusan, puluhan, satuan); the endpoint 10.000 uses a fifth position, puluh ribuan, with zero in the other four positions. Do not describe 10.000 as a four-digit number. The owner confirmed this interpretation on 2026-12-16. This implementation note preserves the existing Fase B scope and does not claim that every textbook example in Chapter 1 A–D explicitly teaches the endpoint; the endpoint explanation is a CADAS-authored clarification aligned to the curriculum scope.
