@@ -3336,3 +3336,31 @@ G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit,
 **Required next actions:** (1) finish secure project-ID inventory and verify evaluator model quota/entitlement; (2) rerun a fresh full two-cycle audit only when the evaluator quota is legitimately available; (3) close AUD-002 with page/item-level official-source evidence and qualified human review; (4) retain AUD-003 until a timed Grade-4 pilot is completed; (5) keep the HTML guided-feedback boundary covered by a sentinel test; (6) obtain formal independent external academic/software audit and renewed owner/qualified academic approvals bound to exact hashes; (7) produce and QA actual Charon audio, measured captions and final MP4. No student publication or YouTube upload is authorized.
 
 **Disposition:** author cycle completed and produced actionable findings; evaluator cycle blocked by shared unknown-project quota cooldown. Two-cycle protocol remains incomplete. G04-M01 remains HOLD.
+
+
+
+### 24.11 G04-M01 official student-book source reopened and HTML answer-boundary review (2026-12-17)
+
+**Official source recovered and inspected directly:** Hobri et al. (2022), *Matematika untuk SD/MI Kelas IV*, official Pusat Perbukuan / BSKAP PDF: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf. The title page identifies the authors, 2022 edition and ISBN 978-602-244-908-9. Chapter 1 sections A–D occupy printed pp. 4–27: A pp. 4–11, B pp. 12–15, C pp. 16–23, D pp. 24–27; section E begins p. 28. Representative anchors inspected:
+- p. 6: reading 3.286, 7.003 and 6.570; zero positions are not pronounced.
+- pp. 8–9: writing number names as numerals, including 3.254, 4.327 and 1.025.
+- pp. 13–14: place-value activity and worked example 2.150, including digit 5 in tens and zero in ones.
+- pp. 17–20: compare numbers by checking highest place first, including 8.750 vs 7.500 and 4.352 vs 4.365 / 4.355.
+- pp. 22–23: ordering numbers and a reasoning task constructing numbers from four digits.
+- pp. 25–27: composition/decomposition examples 6.348, 6.849 and 6.035.
+
+This resolves the earlier inability to reopen the official student-book PDF and confirms the A–D source anchors/page boundaries. It does **not** turn CADAS-authored prompts, examples, transfer items, hints or keys into textbook content. Chapter 1 sections E–I begin on pp. 28, 34, 39, 44 and 48, outside M01 A–D. Estimation is separately anchored to the 2025 Fase B mathematics guide; nearest-hundred rounding examples remain CADAS-authored contextual applications, not a formal A–D textbook subtopic.
+
+**Item-level closure still required:** map every learner-facing M01 objective, worked example, independent/transfer prompt, hint and feedback to (a) a specific official-book page/concept, (b) the 2025 curriculum guide, or (c) an explicit CADAS-authored label. Independently verify mathematical correctness and ensure no textbook provenance is implied for CADAS-authored material. A qualified academic reviewer must sign the matrix against exact source hashes. The source-anchor verification is VERIFIED/PARTIAL PASS; full CADAS item-level traceability remains OPEN.
+
+**HTML privacy boundary review:** the student HTML builder reads the student-safe delivery map rather than the teacher master map. Guided feedback is intentionally embedded and revealed after guided submission. Independent and transfer answer keys must remain absent from client HTML/DOM. The earlier finite phrase/field checks were useful but insufficient as a broad regression sentinel; the follow-up sentinel was therefore implemented and merged as recorded below.
+
+### 24.12 G04-M01 private-answer HTML sentinel merged (2026-12-17)
+
+**PR:** [#11 — test: derive G04-M01 private answer leak sentinels](https://github.com/saintmi/cadas-video-production/pull/11). Merged to `main` by squash commit `fa732f7b3316185a3fb27e749e17b935c790bf1b`. Exact PR head `1383525c065c3ecb2a47afea81f159629444c1ea`; exact-head CI run [#49909422870](https://github.com/saintmi/cadas-video-production/actions/runs/49909422870) completed **5/5 jobs PASS**: verify, player-browser-smoke, api-container-smoke, renderer-container-smoke and database-migration-smoke. The verify job ran the integrated G04 HTML preview backtest; browser smoke exercised the integrated G04 student HTML in Chromium.
+
+**Sentinel behavior:** derives candidate private answer material from the teacher-only QA source block and the draft answer-key table in `g04-m01/raw-materials.md`; normalizes candidate strings and scans the complete serialized `g04-m01/outputs/student-html/index.html`, including hidden nodes, attributes and inline script/data payloads. It fails if source markers are missing, too few private fixtures are extracted, or a candidate private answer is present. Short ambiguous mathematical tokens are excluded to reduce false positives; the approved guided-feedback corpus is explicitly preserved.
+
+**Limit of evidence:** this is a deterministic string-derived regression sentinel, not a formal proof against every semantically equivalent encoding, paraphrase, runtime-generated answer or future alternate source. Continue to keep independent-practice and transfer keys out of the student delivery schema; retain browser-level DOM/source checks and review any new answer-bearing fields. Do not remove legitimate guided corrective feedback.
+
+**Disposition:** HTML sentinel implementation = MERGED; exact-head CI = PASS. Official source anchors = VERIFIED; item-level traceability = OPEN; evaluator cycle = NOT COMPLETED; timed Grade-4 workload pilot = NOT RUN; qualified external academic/software audit and renewed approvals = OUTSTANDING. G04-M01 remains **HOLD**. No student publication or YouTube upload is authorized.
