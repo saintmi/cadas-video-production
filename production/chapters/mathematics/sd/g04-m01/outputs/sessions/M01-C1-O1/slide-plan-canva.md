@@ -15,6 +15,6 @@
 | 7 | Tiga kembar | 703 · 7.300 · 7.003 berdampingan dengan panjang bar nilai berbeda | "nol menjaga posisi" | Bar nilai = visual penjelas, bukan dekorasi |
 | 8 | Mesin penulis | Nama bilangan → rak → 1.025 lalu 8.070 | "seribu dua puluh lima" → 1.025 · "delapan ribu tujuh puluh" → 8.070 | Panah arah menulis kiri→kanan |
 | 9 | Tiga posisi nol | Ringkasan 1.025 / 8.070 / 6.570; posisi nol ditandai kotak | "enam ribu lima ratus tujuh puluh" → 6.570 | Kotak penanda + kata "kosong" |
-| 10 | Scanner jeda & penutup | Layar jeda prediksi 9.005; setelah jeda jawaban; lencana; pintu latihan | "Jeda: tulis cara membaca 9.005" → "sembilan ribu lima" · "Lencana Pembaca Kode" | Jeda ≥45s; jawaban hanya tampil setelah jeda |
+| 10 | Scanner jeda & penutup | Layar jeda prediksi 9.005; setelah jeda jawaban; lencana; pintu latihan | "Jeda: tulis cara membaca 9.005" → "sembilan ribu lima" · "Lencana Pembaca Kode" | Jeda dikendalikan pemutar (rekomendasi ≥45s); jawaban muncul saat narasi dilanjutkan, tanpa jeda tertanam di timeline |
 
 **Checkpoint visual:** slide 10 = jeda prediksi (jawaban 9.005 dibaca Nara setelah jeda, sesuai naskah Segmen 5). Slide tanpa angka tugas mandiri/transfer. Slide 3 wajib memperlihatkan bahwa 10.000 memakai posisi puluh ribuan, sedangkan 3.286 memakai empat posisi di bawahnya.

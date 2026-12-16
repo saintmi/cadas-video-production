@@ -13,7 +13,7 @@
 | 6 | Urutan final | Pengurutan bertahap; hasil akhir | 3.590 < 3.950 < 4.509 < 4.905 | Tanda < besar; urutan dibaca kiri→kanan |
 | 7 | Papan muatan | Papan petunjuk gudang; garis bilangan 4.800–5.000 dengan titik 4.860 | 4.860 paket · "perkiraan ke ratusan terdekat" | Garis bilangan berlabel tick 4.800/4.900/5.000 |
 | 8 | Jarak terdekat | Busur jarak 40 (ke 4.900) vs 140 (ke 5.000); label estimasi kontekstual CADAS | 4.860 → 4.900 · "jarak 40 < 140" | Label guardrail: "estimasi kontekstual CADAS" |
-| 9 | Scanner jeda | Jeda prediksi 5.308 vs 5.380; setelah jeda sorot puluhan | "Jeda: mana lebih besar?" → 5.308 < 5.380 | Jeda ≥35s; jawaban setelah jeda |
+| 9 | Scanner jeda | Jeda prediksi 5.308 vs 5.380; setelah jeda sorot puluhan | "Jeda: mana lebih besar?" → 5.308 < 5.380 | Jeda dikendalikan pemutar (rekomendasi ≥35s); jawaban muncul saat narasi dilanjutkan |
 | 10 | Penutup | Gerbang terbuka; lencana Pengurut Arsip + Perakit Bilangan; pintu latihan | "Gerbang terbuka" · "Lanjutkan ke sesi latihan" | Dua lencana dengan nama terbaca |
 
 **Checkpoint visual:** slide 9 = jeda prediksi (5.308 vs 5.380). Slide tanpa 3.905 / 3.509 / 2.604 / 2.640 / 2.046 / 3.480.
