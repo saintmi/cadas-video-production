@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_REVALIDATION — O1 guided task updated to 6.004 and prompt normalized after AUD-001; rerun validator and CI on refreshed source/manifest commit before PASS."
+      "result": "PASS 3/3 (O1 895w, O2 682w, O3 824w); narration validator and HTML preview verified in CI #1520 (run 49724086790) on source commit b36222cc; refreshed manifests and all five CI jobs PASS in CI #1521 (run 49724144117) on commit 9c7b45cb."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T03:45:16.655Z"
+  "generatedAt": "2026-12-16T05:11:16Z"
 }
