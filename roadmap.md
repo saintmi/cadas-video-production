@@ -208,7 +208,7 @@ Still requiring document reconciliation:
 
 ---
 
-## 0. How this production execution ledger governs work
+## 0. How this production roadmap governs work
 
 ### 0.1 Authority and boundaries
 
@@ -227,6 +227,18 @@ The production repository is the **supplier**, not the learner-facing CADAS appl
 7. `APPLICATION_ACCEPTED` — `cadas-cara-cerdas` independently validates and accepts the supplier package against its application contract. This state is owned by the application roadmap; production cannot self-assign it.
 
 A later source change invalidates the affected downstream states and requires explicit revalidation. The production repo can declare a package `SUPPLIER_QUALIFIED`; only the application repo can record `APPLICATION_ACCEPTED` and final CADAS release readiness.
+
+#### Current material-document authority map (verified 2026-12-16)
+
+- **Entry point:** `production/README.md`. Start here for material, curriculum, dossier, workflow and QA navigation.
+- **Mathematics Regular Grades 4–9 and TKA Grades 6/9 mapping/session allocation:** `production/curriculum/mathematics/regular/grade-4-9-session-planning.md` is the current consolidated working baseline and mandatory full read before Mathematics chapter design/HTML production. It is not yet owner/academic approved; its status must not be represented as final academic approval.
+- **Each chapter's active source dossier:** `references.md` records official source pins, curriculum crosswalk, scope and decisions; `raw-materials.md` is the sole academic content source for that chapter; `thematic-concept.md` is the sole learning-experience design source, subordinate to raw materials. `chapter.json` is machine metadata only; `README.md` is navigation/status only.
+- **G04 shared session-level sources:** `G04-SESSION-ARCHITECTURE.md` holds the shared allocation/architecture; `G04-SESSION-STUDENT-DELIVERY-MAP.md` is the maintained student-safe delivery map; teacher-master/answer-key data remains separate. The student delivery map currently states `DRAFT FOR INTERNAL BACKTEST`, not approved for student release.
+- **G04-M01 latest inspected dossier:** `references.md` pins the original CADAS source snapshot at `cfd5aedd94476c491748a7e391342fe54757540e` as provenance and records official 2025 Fase B curriculum and 2022 textbook crosswalk; `raw-materials.md` is `DRAFT AKADEMIK TERSTRUKTUR`, not academic lock; `thematic-concept.md` contains the latest Numeria/session/video packaging addenda. Its `chapter.json` still records owner review invalidated, academic review pending and external audit not run. These statuses govern; do not infer approval from a newer edit, preview HTML, or green CI.
+- **Derived outputs:** HTML, video, audio, captions, YouTube metadata/publication records, manifests and QA reports are derived evidence. They must reference exact source revision/hash and be revalidated when a controlling source changes.
+- **Historical migration:** legacy app-repository material files are provenance/archive only unless a current active dossier explicitly references a source snapshot. The migration register and file-level inventory record their disposition; they are not parallel active authoring sources.
+
+This map is a navigation/authority summary, not a replacement for the linked material sources. Subject/programs outside the Mathematics scope require their own explicitly named canonical curriculum/session plan; do not extend the Mathematics plan by assumption.
 
 The **final CADAS roadmap and final cross-repository authority** is [`saintmi/cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). That roadmap controls the overall product outcome, repository ownership boundaries, supplier-to-application contract, integration dependencies, cross-repository decisions, application acceptance and final CADAS release. This production roadmap may decide how the supplier is built and qualified within its own domain, but it must not redefine application behavior, identity/security/database ownership, integration contracts or final product acceptance. Any decision crossing that boundary must be recorded in the application roadmap first (or in the same coordinated change set with the application roadmap as the final authority). If a conflict exists, the application roadmap controls the cross-repository/final product decision; this roadmap controls only the production-domain implementation detail once aligned. It governs:
 - what work is authorized;
@@ -513,7 +525,7 @@ Known G04 academic holds that must remain visible:
 3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
 4. Canva metadata/page thumbnails are implemented; immutable export bytes are not. Canva is an optional provider, not a mandated authoring/rendering tool.
 5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
-6. `production/README.md` and canonical standards remain the academic/technical authority; this ledger is the detailed production-domain execution record. The cross-repository program roadmap in `cadas-cara-cerdas/docs/ROADMAP.md` is the sole program/integration authority. Do not create a competing document hierarchy.
+6. `production/README.md` and linked curriculum/chapter sources remain the material/academic authority; this production roadmap governs supplier strategy and production execution. `cadas-cara-cerdas/docs/ROADMAP.md` is the final CADAS cross-repository, application and release authority. Do not create a competing document hierarchy.
 
 ---
 
@@ -1343,7 +1355,7 @@ Not allowed:
 
 ### GOV-001 — Establish the production-domain execution ledger
 
-- **Objective:** establish a detailed production-domain task ledger for the CADAS Automatic Material Generator, subordinate to the canonical program roadmap in `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`; do not define cross-repository ownership, priorities, architecture decisions, or integrated acceptance gates here.
+- **Objective:** establish the production roadmap for building and qualifying `cadas-video-production` as a Qualified CADAS Material Supplier. Own production-domain strategy, priorities, phases, tasks and supplier evidence. Do not redefine application behavior, supplier/application contract or final CADAS acceptance governed by `cadas-cara-cerdas/docs/ROADMAP.md`.
 - **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
 - **Scope:** status vocabulary, task specification, change control, reporting format, authority boundaries, freeze policy.
 - **Out of scope:** rewriting academic standards or technical contracts.
