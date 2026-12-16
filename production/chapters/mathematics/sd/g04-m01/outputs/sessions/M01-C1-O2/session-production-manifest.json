@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O2",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "76557259b1c1585d595a8f9ce019ee39504c2aa8",
+  "sourceCommitAtAudit": "32963765cab29c3576d807534ddab5ad622f95dd",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -22,7 +22,7 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "64e2dab0dbe15918115ba6689eab20ca8f96b81e2933e99f3fe6e9ccac05ad1d"
+      "sha256": "3b74bdd6c07b95531ee92c540248cc21d76510654b1cd09dd2ced4fc6949d239"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — academic source, delivery-map, narration, HTML and manifest inputs changed; rerun all deterministic backtests and exact-head CI before recording PASS."
+      "result": "PENDING — raw/theme session map changed; rerun preflight, deterministic backtests and exact-head CI before recording PASS."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T09:31:49.699Z"
+  "generatedAt": "2026-12-16T09:34:33.041Z"
 }
