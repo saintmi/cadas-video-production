@@ -156,8 +156,8 @@ if (closureReportPath) {
   const inheritedCycles = parentReport.cycles;
   const allCycles = [...inheritedCycles, closureCycle];
   const unresolved = closureCycle.audit.findings.some((finding) =>
-    ["P0", "P1", "P2"].includes(finding.severity)
-    && finding.disposition !== "NO_CHANGE"
+    ["FIX", "HOLD", "VERIFY"].includes(finding.disposition)
+    || ["P0", "P1", "P2"].includes(finding.severity)
   ) || closureCycle.audit.overallDisposition === "HOLD";
   const manifest = {
     schemaVersion: "2.1.0",
