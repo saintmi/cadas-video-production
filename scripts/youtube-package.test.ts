@@ -89,8 +89,6 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(provenance.canonicalTitle).toBe("Bentuk Aljabar dan Persamaan Linear");
     expect(provenance.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
-    const generatedMetadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as { title: string };
-    expect(generatedMetadata.title).toBe("Kode yang Salah Rak");
     const report = JSON.parse(await readFile(path.join(autoOutput, "youtube-package-report.json"), "utf8")) as {
       chapterCode: string; sourceOfTruth: { repository: string; ref: string };
     };
@@ -185,6 +183,8 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(report.reusableThemeId).toBe("mission-lab-investigation");
     expect(report.sourceOfTruth.repository).toBe("saintmi/cadas-cara-cerdas");
     expect(report.sourceOfTruth.paths.length).toBeGreaterThanOrEqual(2);
+    const generatedMetadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as { title: string };
+    expect(generatedMetadata.title).toBe("Kode yang Salah Rak");
     const provenance = JSON.parse(await readFile(path.join(output, "chapter-provenance.json"), "utf8")) as { chapterCode: string; reusableThemeId: string };
     expect(provenance.chapterCode).toBe("G04-M01");
     expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
