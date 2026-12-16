@@ -1,20 +1,23 @@
 # CADAS Documentation Migration Register
 
 **Updated:** 13 December 2026  
-**Canonical documentation home:** `saintmi/cadas-video-production`  
-**Policy:** all CADAS product, technical, academic, curriculum, production, and QA documentation is maintained in this repository.
+**Production documentation home:** `saintmi/cadas-video-production`  
+**Final CADAS roadmap:** `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`  
+**Current policy:** production-owned curriculum, academic dossiers, material standards, generator, media QA and supplier evidence live in `cadas-video-production`; application-owned roadmap, application contracts, auth/runtime/database/security and final integration acceptance live in `cadas-cara-cerdas`. The 12 December 2026 centralization statement below is a historical migration snapshot and is superseded by this explicit repository ownership boundary.
 
 ## 1. Repository boundary
 
 | Repository | Responsibility | Documentation policy |
 |---|---|---|
-| `cadas-video-production` | Sole documentation home | Active application/system documentation under `docs/`; academic/curriculum/production/QA under `production/`; Voice Studio architecture documentation is out of scope |
-| `cadas-cara-cerdas` | Application code | `docs/README.md` pointer only; machine template remains in `templates/` because code/CI consumes it |
-| `cadas-voice-studio` | Voice Studio service code | `docs/README.md` pointer only |
+| `cadas-video-production` | Production supplier documentation and evidence | Production roadmap, curriculum/source dossiers, academic standards, production workflow, generator, media/HTML QA, release and supplier qualification evidence |
+| `cadas-cara-cerdas` | Final CADAS roadmap and application | `docs/ROADMAP.md` is the final cross-repository/product authority; app-owned contracts, auth, API, database/security, runtime, supplier integration and final acceptance remain here; runtime templates remain with app code |
+| `cadas-voice-studio` | Voice capability/service | Service implementation; no separate technical documentation project unless explicitly required. Operator instructions remain in production workflow/QA |
 
-"One location" means one repository, not one giant file or one flat folder. Chapter dossiers retain their own sources, outputs, and QA evidence.
+Documentation is split by ownership, not centralized into one repository: one final CADAS roadmap in the application repo, one production roadmap and material/QA evidence system in the production repo. This is not duplication: each document governs a distinct domain.
 
-## 2. Backup baseline
+## 2. Historical centralization snapshot and backup baseline
+
+The original 12 December 2026 centralization pass treated `cadas-video-production` as the single documentation home. That was an interim migration arrangement, not the final operating model. It is superseded by the owner-confirmed split: the application roadmap is the final CADAS authority; the production repo is the material supplier and owns its production roadmap and academic/production evidence. Preserve the historical file-migration records for provenance; do not use their former 'sole documentation home' wording as current governance.
 
 The following Git snapshots were recorded before simplification:
 
