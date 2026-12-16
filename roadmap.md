@@ -1966,12 +1966,12 @@ Common acceptance criteria for every chapter task:
 
 ### LD-001 — Deterministic academic content compiler
 
-- **Objective:** transform approved academic and thematic sources into stable lesson/session/claim/checkpoint manifests.
-- **Current state:** G04 HTML builder parses canonical sources and student delivery map; a general approved-source compiler is not verified.
-- **Scope:** stable IDs, source links, session map, claim map, student/teacher separation, manifest validation.
-- **Out of scope:** generating new academic content or replacing raw materials.
+- **Objective:** transform approved academic and thematic sources into stable lesson/session/claim/checkpoint manifests and a per-session Project Manifest that binds every derived production artifact to exact source versions.
+- **Current state:** G04 HTML builder parses canonical sources and student delivery map; O1/O2/O3 production manifests exist, but a validated complete Project Manifest/compiler and dependency graph are not yet verified.
+- **Scope:** stable IDs; raw/theme/reference hashes; curriculum/objective/claim/session crosswalk; approved learning brief; storyboard/scene/asset IDs; narration/TTS/audio/video/caption/HTML hashes; QA evidence; YouTube publication/binding records; student/teacher separation; dependency invalidation and manifest validation.
+- **Out of scope:** a second academic source of truth, generating new academic content in the manifest, or silently rewriting raw materials.
 - **Dependencies:** G04-005.
-- **Deliverables:** compiler, versioned schema, deterministic fixtures and reports.
+- **Deliverables:** deterministic source compiler, versioned Project Manifest schema, dependency graph, fixtures and provenance reports.
 - **Acceptance criteria:**
   1. Inputs must be approved and pinned.
   2. Every objective, claim, example, question, key, checkpoint and scene has a stable ID.
@@ -2125,13 +2125,13 @@ Common acceptance criteria for every chapter task:
 
 ### LD-007 — Gemini AI gateway and task router
 
-- **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
-- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` and `.github/workflows/g04-ai-audit.yml` provide a manual G04 audit runner. One authorized `GEMINI_API_KEY` repository secret is required to run it; central durable API/worker routing and live runtime smoke test remain pending.
-- **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
+- **Objective:** provide one secure, observable, server-side Multi-Model Gateway and capability-aware task router for CADAS AI jobs.
+- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side Gemini REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; the G04 layered audit runner uses two pinned Gemini models. A provider-neutral capability registry, central durable API/worker routing and live model-entitlement smoke tests remain pending.
+- **Scope:** credential resolution; provider/API-surface/model capability registry; task routing for reasoning, source audit, learning design, image, video, vision QA and TTS; benchmark-approved fallbacks; structured output; job lifecycle; cost/usage; quotas; latency; safety; and redacted audit logs.
 - **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
 - **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
 - **Deliverables:** Gemini gateway, task router, model registry, run manifest and contract tests.
-- **Acceptance criteria:** server-only secret; pinned model/API surface; task-specific effort; structured schema validation; idempotent durable jobs; bounded retry/backoff; 429 fail-closed behavior; request/cost metadata; no secret in logs/client bundle.
+- **Acceptance criteria:** server-only secrets; every task pins provider, API surface, model and capability; access/region/billing/quota are proven rather than inferred from a shared key; task-specific schema/effort and benchmark; fallbacks are enabled only after parity tests; idempotent durable jobs; bounded retry/backoff; 429 fail-closed behavior; request/cost/latency metadata; no secret in logs/client bundle.
 - **Verification:** mocked contract tests plus real non-sensitive Preview smoke test; auth, schema, quota, timeout and duplicate-job negative fixtures.
 - **Evidence:** source commit, tests, Vercel deployment ID, redacted request IDs and usage records.
 - **Failure behavior:** block AI job creation on missing/invalid credentials or unapproved model/API surface; do not fall back to an unapproved provider.
@@ -2187,15 +2187,15 @@ Common acceptance criteria for every chapter task:
 - **Next task:** LD-006 refinement engine and LD-011 content selection.
 - **Status:** NOT STARTED.
 
-### LD-011 — Learning design and HTML content selection agent
+### LD-011 — Learning Creative Director and lesson/HTML content selection agent
 
-- **Objective:** select and structure approved lesson content for the exact student session without rewriting academic truth.
-- **Current state:** G04-specific HTML generation exists; a reusable AI content-selection agent is not verified.
-- **Scope:** lesson AST generation, objective coverage, sequencing, examples, response types, practice, hints, feedback and checkpoint mapping.
+- **Objective:** direct the pedagogical and creative design of each approved lesson from learning brief through explanation, examples, narrative, storyboard, visual scenes, narration, checkpoints, practice and assessment without changing academic truth.
+- **Current state:** G04-specific HTML generation and some M01 visual/narration plans exist; a reusable Learning Creative Director agent and structured lesson-design workflow are not verified.
+- **Scope:** learning brief and objective/prerequisite map; concept explanation and valid subject method; worked-example sequence; misconception strategy; story/theme and visual identity; storyboard/scene plan; image/diagram prompts; narration direction; pause/continue checkpoints; guided/independent/transfer practice; question/distractor design; staged hints and explanatory feedback; assessment coverage; lesson AST generation.
 - **Out of scope:** direct canonical-source edits or raw executable HTML/JavaScript generation.
 - **Dependencies:** LD-001, LD-002, LD-007, LD-008, LD-009, LD-010 and approved source manifest.
 - **Deliverables:** learning-design/content-selection agent, lesson AST schema and benchmark reports.
-- **Acceptance criteria:** only approved source IDs are selected; objective and session mapping are complete; practice and checkpoints are coherent with video; age/grade fit and student/teacher separation pass; output is deterministic-schema-valid and compiles through the trusted renderer.
+- **Acceptance criteria:** only approved source IDs and claims are used; every creative choice serves a learning objective; objective/prerequisite/session mapping is complete; examples and questions are mathematically verified; practice and checkpoints are coherent with video; age/grade fit, accessibility and student/teacher separation pass; a revision to one scene preserves unrelated approved sections; output is deterministic-schema-valid and compiles through the trusted renderer; AI emits structured plans/diffs, never executable HTML/JavaScript.
 - **Verification:** gold lesson-plan fixtures, schema/coverage tests, HTML browser E2E and human instructional review.
 - **Evidence:** pinned prompt/model/schema, lesson AST, source trace, benchmark and browser reports.
 - **Failure behavior:** block HTML composition when selected content is untraceable, incomplete or mismatched to the session.
@@ -2219,15 +2219,15 @@ Common acceptance criteria for every chapter task:
 - **Next task:** LD-004 adaptive production and LD-005 modality benchmark.
 - **Status:** NOT STARTED.
 
-### LD-013 — Separate AI refinement and production backtest orchestration
+### LD-013 — AI Work Orchestrator and separate refinement/production backtest orchestration
 
-- **Objective:** run the correct independent backtest suites for each AI task and each generated artifact.
-- **Current state:** source audits and media QA requirements exist; unified task-specific orchestration and regression invalidation are not verified.
-- **Scope:** source/curriculum audit, source-refinement regression, learning-design/content selection, renderer choice, prompt/model regression, rendered video/HTML acceptance and dependency invalidation.
+- **Objective:** coordinate durable, resumable AI-directed production jobs while enforcing independent task-specific audit/backtest gates for every source and generated artifact.
+- **Current state:** G04 audit can be manually launched through GitHub Actions; durable AI task orchestration, multi-agent dependency scheduling and end-to-end resume across the complete production chain are not verified.
+- **Scope:** job state machine; dependencies; AI role handoff; model routing; idempotency; retries/resume; timeouts; budget/quota controls; run provenance; source/curriculum audit; source-refinement regression; Learning Creative Director; renderer choice; prompt/model regression; rendered video/HTML acceptance; artifact dependency invalidation and recovery.
 - **Out of scope:** a single blended AI score or AI self-approval.
 - **Dependencies:** LD-006, LD-008, LD-009, LD-010, LD-011, LD-012, OPS-001.
 - **Deliverables:** backtest runners, task-specific rubrics, finding codes, evidence reports and impact/retest orchestration.
-- **Acceptance criteria:** every suite has its own data/rubric/pass gate; every source candidate completes at least two distinct audit/backtest cycles; a third targeted closure cycle follows any accepted correction; cycle 2 uses an independent adversarial evaluator; Mathematics content receives deterministic recomputation and exercise/pedagogy checks; raw-material/theme/question crosswalks are complete; AI proposals are diffs; human approval is required for canonical academic changes; actual rendered artifacts are inspected; affected descendants and approvals are invalidated and retested; unresolved P0/P1/P2 findings after cycle 3 remain HOLD and escalate to human review.
+- **Acceptance criteria:** every suite has its own data/rubric/pass gate; every source candidate completes at least two distinct audit/backtest cycles; a third targeted closure cycle follows accepted corrections and disposition of every prior blocking finding; cycle 2 uses a distinct pinned adversarial evaluator model; Mathematics receives deterministic recomputation and explicit raw-material/theme/exercise pedagogy checks; AI proposals are reviewable diffs; human approval is required for canonical academic changes; actual rendered artifacts are inspected; affected descendants and approvals are invalidated and retested; jobs resume without duplicating completed artifacts; unresolved P0/P1/P2 findings after cycle 3 remain HOLD and escalate to human review.
 - **Verification:** positive/negative fixtures per suite, source mutation tests, prompt/model migration tests, actual browser/media inspections and audit-trail review.
 - **Evidence:** task reports, exact model/prompt/source/artifact hashes, reviewer decisions and regression results.
 - **Failure behavior:** block only the affected task and its dependent outputs; do not mark a combined package PASS when any mandatory suite is blocked.
