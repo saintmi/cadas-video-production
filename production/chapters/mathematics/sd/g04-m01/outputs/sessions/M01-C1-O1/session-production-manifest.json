@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O1",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "f61e2eb0c6395f92cccbf36c368a8b5efb9ba56b",
+  "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -22,15 +22,15 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "62ff508b536f5ace1b3109b3b1ebd3b44b4ae3089b42d850b30957a8f2ab295f"
+      "sha256": "8aa28e1f672eb1edbf96dd08d90dae2f438c9026539a4f2628f639469cc5ca55"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "c6d3263e87735618158d2a8a0b7dcdb238e3a3c90efc06ee4c40fe2bc87184be"
+      "sha256": "550f6e6cd0f637a13a5535d6ba11f604c444a48b02c10df2d7005cdd8f114530"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
-      "sha256": "e217dc0f14ae84a6f9ca4da5987a069e2df4cec3f6a92213219f6d2c9381366f"
+      "sha256": "1d987335214f5a11c291e109e6c1b80b326c9e5975110d605a46681e6f52ca19"
     },
     "session-planning": {
       "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — cycle-1 AI audit identified AUD-001–004; learner prompts, hint alignment, no-transfer-answer leakage, and conditional ten-thousands rack have been revised. Run exact-head deterministic and Chromium backtests; live second AI cycle was blocked by Gemini 429 quota exhaustion. Do not reuse the previous HOLD report as approval."
+      "result": "PENDING — cycle-1 AI audit identified AUD-001–004; learner prompts, hint alignment, no-transfer-answer leakage, and conditional ten-thousands rack have been revised. O2 boundary feedback now explicitly names all five positions. Run exact-head deterministic and Chromium backtests; live second AI cycle was blocked by Gemini 429 quota exhaustion. Do not reuse the previous HOLD report as approval."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T10:44:58.362Z"
+  "generatedAt": "2026-12-16T10:49:01.703Z"
 }
