@@ -95,6 +95,10 @@ for (const code of chapterCodes) {
     const videoMarkup = publication
       ? '<iframe class="lesson-youtube" src="' + escapeHtml(publication.embedUrl) + '" title="Video pembelajaran ' + escapeHtml(sessionId) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="youtube-direct-link"><a href="' + escapeHtml(publication.watchUrl) + '" target="_blank" rel="noopener noreferrer">Tonton video ' + escapeHtml(sessionId) + ' langsung di YouTube</a></p><p class="video-status" role="status">Video YouTube tersedia.</p>'
       : '<video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ' + escapeHtml(sessionId) + '"><source src="./media/' + escapeHtml(delivery.videoId) + '.mp4" type="video/mp4">Browser tidak mendukung video.</video><p class="video-status" role="status">Aset video final belum tersedia. Video YouTube final belum terbit/terverifikasi. Gunakan scene animasi dan materi interaktif di halaman ini; slot video lokal aktif setelah aset final tersedia.</p>';
+    const studentTaskPrompt = htmlTask.replace(/^H-G04-M\d{2}-C\d-O[123]:\s*/, "").trim();
+    if (!studentTaskPrompt || /^(?:H-G04-M\d{2}-C\d-O[123]:|G04-M01-(?:D\d{2}|T\d{2}))/i.test(studentTaskPrompt)) {
+      throw new Error(\`${code}/${sessionId}: guided task prompt contains an internal authoring ID or is empty\`);
+    }
     const hintParts = [...delivery.hints.matchAll(/H([123]):\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g)];
     const feedback = delivery.hints.split("Feedback:")[1]?.trim() ?? "Periksa kembali alasan dan satuan jawabanmu.";
     const hintMarkup = hintParts.map((match, index) => `<button type="button" class="hint-button" data-hint-index="${index}">Petunjuk ${index + 1}</button><p class="hint-text" data-hint-text="${index}" hidden>${escapeHtml(match[2].trim())}</p>`).join("");
@@ -106,7 +110,7 @@ for (const code of chapterCodes) {
         <button type="button" class="preview-unlock" hidden>Buka aktivitas preview untuk QA (tanpa video)</button>
       </section>
       <section class="activities" hidden>
-        <div class="stage"><h3>Latihan terbimbing · ${escapeHtml(delivery.guidedId)}</h3><p>${escapeHtml(htmlTask)}</p>
+        <div class="stage"><h3>Latihan terbimbing</h3><p>${escapeHtml(studentTaskPrompt)}</p>
           <label>Jawaban dan langkah berpikirmu<textarea class="response" data-field="guided" rows="3" maxlength="1200"></textarea></label>
           <div class="hint-controls">${hintMarkup}</div><p class="feedback" hidden>${escapeHtml(feedback)}</p>
         </div>
