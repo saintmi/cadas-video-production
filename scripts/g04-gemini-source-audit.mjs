@@ -9,7 +9,7 @@ if (!/^G04-M0[1-9]$/.test(chapterCode ?? "")) throw new Error("Usage: node scrip
 if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not configured. Configure it as a server-side secret; never put it in Git or student HTML.");
 
 const authorModel = process.env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
-const evaluatorModel = process.env.GEMINI_EVALUATOR_MODEL_ID ?? "gemini-4-argon";
+const evaluatorModel = process.env.GEMINI_EVALUATOR_MODEL_ID ?? "gemini-4-carbon";
 if (authorModel === evaluatorModel) throw new Error("The author and adversarial evaluator must use different pinned model IDs; same-model self-critique is not an independent second cycle.");
 
 const base = path.join("production/chapters/mathematics/sd", chapterCode.toLowerCase());
