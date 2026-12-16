@@ -33,6 +33,62 @@ describe("Gemini structured API client", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 
+  it("retries a timed-out request with a fresh per-attempt abort signal", async () => {
+    const base = { apiKey: "x".repeat(32), systemInstruction: "Return JSON.", prompt: "Audit." };
+    const signals = [];
+    const fetchImpl = vi.fn()
+      .mockImplementationOnce((_url, init) => {
+        signals.push(init.signal);
+        return new Promise((_resolve, reject) => {
+          init.signal.addEventListener("abort", () => {
+            const error = new Error("aborted");
+            error.name = "AbortError";
+            reject(error);
+          }, { once: true });
+        });
+      })
+      .mockImplementationOnce((_url, init) => {
+        signals.push(init.signal);
+        return Promise.resolve(new Response(JSON.stringify({
+          candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"ok":true}' }] } }]
+        }), { status: 200 }));
+      });
+    const result = await generateGeminiJson({
+      ...base,
+      fetchImpl,
+      timeoutMs: 10,
+      maxAttempts: 2,
+      sleep: vi.fn().mockResolvedValue(undefined)
+    });
+    expect(result.data).toEqual({ ok: true });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(signals[0]).not.toBe(signals[1]);
+    expect(signals[0].aborted).toBe(true);
+    expect(signals[1].aborted).toBe(false);
+  });
+
+  it("does not retry timeouts when retryTimeouts is disabled", async () => {
+    const fetchImpl = vi.fn().mockImplementation((_url, init) =>
+      new Promise((_resolve, reject) => {
+        init.signal.addEventListener("abort", () => {
+          const error = new Error("aborted");
+          error.name = "AbortError";
+          reject(error);
+        }, { once: true });
+      })
+    );
+    await expect(generateGeminiJson({
+      apiKey: "x".repeat(32),
+      systemInstruction: "Return JSON.",
+      prompt: "Audit.",
+      fetchImpl,
+      timeoutMs: 10,
+      maxAttempts: 3,
+      retryTimeouts: false
+    })).rejects.toThrow(/timed out after 10ms/);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("fails closed on invalid JSON, safety stops, and quota errors", async () => {
     const base = { apiKey: "x".repeat(32), systemInstruction: "Return JSON.", prompt: "Audit." };
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "not json" }] } }] }), { status: 200 })) })).rejects.toThrow(/not valid JSON/);
