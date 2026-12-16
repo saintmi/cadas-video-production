@@ -12,7 +12,7 @@
 | 4 | 5 | 2:55–3:20 | Empat kode mengambang; dikelompokkan menurut rak ribuan | S4 kalimat 1–2 | 4.905 · 3.590 · 4.509 · 3.950 |
 | 4 | 6 | 3:20–3:55 | Pengurutan bertahap dalam kelompok; hasil akhir dengan tanda < | S4 kalimat 3–6 | 3.590 < 3.950 < 4.509 < 4.905 |
 | 5 | 7 | 3:55–4:25 | Papan petunjuk gudang 4.860; garis bilangan 4.800–5.000 | S5 kalimat 1–2 | 4.860 paket · "perkiraan ke ratusan terdekat" |
-| 5 | 8 | 4:25–4:55 | Jarak 60 ke 4.800 vs 40 ke 4.900; label estimasi kontekstual CADAS; cek kewajaran | S5 kalimat 3–6 | 4.860 → 4.900 · "jarak 40 < 140" |
+| 5 | 8 | 4:25–4:55 | Jarak 60 ke 4.800 vs 40 ke 4.900; label estimasi kontekstual CADAS; cek kewajaran | S5 kalimat 3–6 | 4.860 → 4.900 · "jarak ke 4.800 = 60; ke 4.900 = 40" |
 | 6 | 9 | 4:55–5:35 | Scanner duel jeda prediksi 5.308 vs 5.380; sorot puluhan setelah jeda | S6 semua | "Jeda: mana lebih besar?" → 5.308 < 5.380 |
 | 7 | 10 | 5:35–6:00 | Gerbang terbuka; dua lencana; pintu ke latihan CADAS | S7 semua | "Gerbang terbuka" · "Lanjutkan ke sesi latihan" |
 
