@@ -13,7 +13,8 @@ const quotient = (dividend, divisor) => ({
   remainder: dividend % divisor,
 });
 const checks = [
-  { chapter: "g04-m01", label: "round 4,860 to nearest hundred", evidence: ["4.860", "4.900"], actual: Math.round(4860 / 100) * 100, expected: 4900 },
+  { chapter: "g04-m01", label: "10,000 five-place decomposition", evidence: ["1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1"], actual: 1 * 10000 + 0 * 1000 + 0 * 100 + 0 * 10 + 0 * 1, expected: 10000 },
+  { chapter: "g04-m01", label: "round 4,860 to nearest hundred", evidence: ["4.860", "4.800", "4.900"], actual: Math.round(4860 / 100) * 100, expected: 4900 },
   { chapter: "g04-m01", label: "read 8,070", evidence: ["8.070"], actual: 8000 + 70, expected: 8070 },
   { chapter: "g04-m01", label: "digit value 6 in 4,062", evidence: ["4.062"], actual: 6 * 10, expected: 60 },
   { chapter: "g04-m01", label: "compare 5,308 and 5,380", evidence: ["5.308", "5.380"], actual: 5308 < 5380, expected: true },
@@ -97,6 +98,10 @@ const checks = [
 ];
 
 const failures = [];
+const m01Raw = contents.get("g04-m01") ?? "";
+const explicitTenThousand = "1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1";
+if (!m01Raw.includes(explicitTenThousand)) failures.push("g04-m01: 10.000 must show all five digit × place-value contributions");
+if (m01Raw.includes("10.000 = 10.000 + 0 + 0 + 0 + 0")) failures.push("g04-m01: ambiguous legacy 10.000 decomposition notation remains");
 for (const check of checks) {
   const source = contents.get(check.chapter) ?? "";
   for (const evidence of check.evidence) {
@@ -112,5 +117,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log(`G04 arithmetic backtest PASS: ${checks.length} deterministic calculation/representation fixtures across 8 chapters, including G04-M01 zero, shared-prefix and multi-number edge cases.`);
+console.log(`G04 arithmetic backtest PASS: ${checks.length} deterministic calculation/representation fixtures across 8 chapters, including G04-M01 zero, shared-prefix, nearest-hundred and five-place 10.000 edge cases.`);
 console.log("NOTE: this is an arithmetic regression suite, not source verification or human academic approval.");
