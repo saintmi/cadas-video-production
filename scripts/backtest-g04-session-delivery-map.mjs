@@ -66,6 +66,11 @@ if (!m01O3Cells[8]?.includes("3.860") || !m01O3Cells[8]?.includes("3.800") || !m
 if (/3\.480|3\.500|3\.400/.test(m01O3Cells[8] ?? "")) failures.push("M01-O3: guided feedback must not leak the 3.480 transfer answer");
 if (!rawO3[5]?.includes("Jarak ke 3.800 = 60") || !rawO3[5]?.includes("ke 3.900 = 40")) failures.push("M01-O3: raw-materials hint ladder must match the student-safe delivery map");
 if (m01O3.includes("3.500 daripada 5.000") || m01O3.includes("ke 5.000 = 140")) failures.push("M01-O3: invalid nearest-hundred comparator remains");
+if (!m01O3Cells[10]?.includes("aplikasi estimasi kontekstual CADAS")
+    || !m01O3Cells[10]?.includes("bukan kompetensi mastery inti")
+    || !m01O3Cells[10]?.includes("jangan jadikan syarat lulus")) {
+  failures.push("M01-O3: contextual nearest-hundred transfer must be explicitly marked non-core/non-mastery for teachers");
+}
 
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
 if (!generator.includes("const studentTaskPrompt = htmlTask.replace") || !generator.includes("<h3>Latihan terbimbing</h3><p>${escapeHtml(studentTaskPrompt)}</p>")) failures.push("student HTML generator must strip internal guided-task IDs from visible learner prompts");
