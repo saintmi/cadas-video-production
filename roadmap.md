@@ -7,10 +7,10 @@
 **Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
 **Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
-**Latest verified full CI for implementation baseline:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`. The run includes disposable PostgreSQL + S3-compatible end-to-end worker execution, artifact checksum round-trip and expired-lease recovery.  
+**Historical implementation-baseline CI:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`; it verified disposable PostgreSQL + S3-compatible worker execution, artifact checksum round-trip and expired-lease recovery. **Latest verified main-baseline CI at the 2026-12-16 audit:** #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. Documentation PR #5 separately passed CI #1526 / 49747517175 (5/5) on its PR head; this is PR validation, not a main-branch baseline.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
-**Branch policy:** main only, as currently declared by repository governance  
+**Branch policy:** `main` is the sole long-lived integration branch; routine changes use short-lived branches and PRs. GitHub reports `main.protected=true`, while the exact required-review/check rules remain partially verified.  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
 ## 0.0.1 — Audit and corrective action, 2026-12-14
@@ -101,7 +101,7 @@ Still requiring document reconciliation:
 - Add gate-to-command mapping to VIDEO-FACTORY-QA (B-16).
 - Reconcile this roadmap's execution board and current baseline (this change).
 
-**Current main HEAD before this roadmap update:** `107e1295223167595439209934a605e763256d32`. CI #1166 verifies its parent implementation baseline `c6b527b0`; a CI result for the documentation-only commits through `107e129` was not found during this audit. The updated roadmap commit must receive its own CI run before GOV-002 can claim current-HEAD CI verification.
+**Historical audit snapshot (2026-12-14):** main HEAD was `107e1295223167595439209934a605e763256d32`. This is retained as historical evidence, not as the current repository baseline. Current main-baseline CI evidence is recorded in the document header and blocker register.
 
 ---
 
@@ -196,7 +196,7 @@ Still requiring document reconciliation:
 - **Production configuration remains absent:** Vercel environment variable inventory returned zero variables. Readiness reports `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`, and `API_CONTEXT_SECRET` as missing. No credentials, production DB migration, private bucket, or queue enablement were performed.
 - **CI limitation found in independent review:** CI #1238 `api-container-smoke` only built the API image; it did not execute the prepared degraded/configured HTTP smoke commands. The current workflow also did not invoke `scripts/validate-vercel-config.mjs`. These are follow-up CI hardening items, not evidence that #1238 tested those behaviors.
 - **Documentation gap found:** `docs/operations/VERCEL-RUNTIME-CONFIGURATION.md` was not present on `main` during this review.
-- **Governance:** `main` branch protection is disabled; no required status checks are configured.
+- **Governance correction (2026-12-16):** GitHub repository metadata reports `main.protected=true`. The connected integration could not read the full active ruleset/required-check configuration (HTTP 403), so protection is **PARTIALLY VERIFIED**; do not claim protection is disabled, and do not claim specific required checks/reviews are enforced until owner/admin verification.
 - **Status boundaries:** RUN-001 and RUN-002 remain BLOCKED; RUN-003 remains PARTIAL (disposable S3 adapter/E2E only); RUN-004 remains PARTIAL (consumer source/CI verified, daemon idle; production runtime and operator controls not verified); RUN-005 is PARTIAL for Vercel compute deployment only. Academic and release gates for G04 are unchanged.
 
 ### Section 18 board correction
@@ -254,9 +254,9 @@ This ledger does not override the canonical program roadmap. No private task lis
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
-18. At task completion, update this roadmap in the same change set with status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory and must be reconciled after every fix, revision, audit finding or decision.
+18. At task completion, update this production ledger in the same change set with production-domain status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory for production work. Cross-repository program decisions and integrated gates must also be recorded in the canonical application roadmap.
 19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
-20. Every new fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this roadmap; add a task/sub-phase/checklist item if no existing item covers it. Never leave execution progress only in chat, a commit message or a separate tracker.
+20. Every production-domain fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this ledger; add a task/sub-phase/checklist item if no existing item covers it. Cross-repository decisions must be recorded in the canonical application roadmap first and cross-linked here. Never leave execution progress only in chat, a commit message or a separate tracker.
 21. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
 
 ### 0.3 Status vocabulary
@@ -415,7 +415,7 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, sub
 | Current main HEAD CI | Not verified for `107e129`; #1166 applies to its implementation parent `c6b527b0` only |
 | Historical CI commit | `6309d64b89dbd28ba008765a98d817da7f8bec72` (Run #1033) |
 | Workflow | .github/workflows/ci.yml |
-| Branch policy recorded in roadmap | main only |
+| Branch policy | one long-lived `main`; short-lived task branches and PRs; protection metadata true, exact required rules partially verified |
 
 Pre-refinement CI #1033 jobs:
 1. verify — PASS;
@@ -497,7 +497,7 @@ Known G04 academic holds that must remain visible:
 3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
 4. Canva metadata/page thumbnails are implemented; immutable export bytes are not. Canva is an optional provider, not a mandated authoring/rendering tool.
 5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
-6. production/README.md and canonical standards remain the academic/technical authority; this roadmap is the execution authority. Do not create a competing document hierarchy.
+6. `production/README.md` and canonical standards remain the academic/technical authority; this ledger is the detailed production-domain execution record. The cross-repository program roadmap in `cadas-cara-cerdas/docs/ROADMAP.md` is the sole program/integration authority. Do not create a competing document hierarchy.
 
 ---
 
@@ -655,7 +655,7 @@ This is the **operational checklist** for the entire program. It is intentionall
 #### P0 — Governance, scope and verified baseline (Phase 0)
 
 **P0.1 — Establish the execution contract (GOV-001)**
-- [ ] Confirm this roadmap is the sole program-level execution source of truth.
+- [ ] Confirm `cadas-cara-cerdas/docs/ROADMAP.md` is the sole cross-repository program/integration authority and this file is only the subordinate production-domain execution ledger.
 - [ ] Confirm CADAS-wide scope: all subjects, grades, curricula/programs and future approved domains.
 - [ ] Confirm G04 is the first controlled pilot, not the product scope limit.
 - [ ] Confirm mandatory video publication to YouTube and automatic exact-session HTML binding.
