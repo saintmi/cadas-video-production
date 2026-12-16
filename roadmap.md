@@ -3089,3 +3089,11 @@ The direct source comparison found a boundary inconsistency that blocks academic
 - AI source audit workflow now permits dispatch from the M01 review branch and checks out `github.ref`, avoiding the previous main-only gate. Dispatch still requires `GEMINI_API_KEY` in repository secrets.
 - Latest PR head at this update: `bccf7bc7279335ffac7de69ac5a07165d54ca506`. No CI run for this exact head is available. Fresh CI must be manually dispatched if GitHub does not auto-start it; do not merge until all jobs pass.
 - Still blocked from final media: no Charon audio has been generated or duration-measured; no subtitle timing evidence or final MP4/post-render QA exists. Secure Voice Studio connection requires `CADAS_AUDIO_BASE_URL` and `CADAS_AUDIO_TOKEN` in the execution environment (token must match the Voice Studio automation token; never paste it into chat). External Gemini audit requires owner-authorized `GEMINI_API_KEY`; human academic/owner approval remains pending.
+
+
+### 0.0.3.7 — CI #1490 and Gemini audit 503 recovery
+
+- CI #1490 failed one test only: a G04-M01 title assertion was placed in the G07-M04 dossier test and read metadata from the wrong output directory. Moved the assertion into the dedicated M01 package test; it now asserts the exact session title `Kode yang Salah Rak`. All other CI jobs in #1490 passed, including browser, migration/API/renderer smoke, deterministic G04 backtests, typecheck and npm audit. This does not substitute for rerunning the corrected head.
+- Gemini audit run #4 reached Gemini with the configured secret but the provider returned HTTP 503 `UNAVAILABLE`. This is a transient service failure, not an audit finding. Gemini client now retries only 503 up to two retries with 1s/2s backoff; 429/quota errors remain non-retried. Added a regression test for this behavior.
+- AI audit workflow now uses Node 22, matching package engine `>=22.12 <23` (previously it ran Node 24 and emitted EBADENGINE warnings).
+- Current branch must be re-run through CI and Gemini audit; inspect the actual audit report after successful generation. No merge, render, audio generation, or YouTube publication authorized by this recovery.
