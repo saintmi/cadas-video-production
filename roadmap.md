@@ -2030,7 +2030,7 @@ Common acceptance criteria for every chapter task:
 ### LD-006 — AI academic source audit and refinement engine
 
 - **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject against the applicable CADAS production/QA standards and official curriculum, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
-- **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
+- **Current state:** G04 pilot now has a two-cycle source audit runner: cycle 1 source-grounded author audit (gemini-3.8-flash), cycle 2 distinct-model adversarial evaluation (gemini-4-argon candidate), deterministic backtests before each cycle, and a hash-bound combined report. This is a CLI/workflow pilot, not yet a reusable cross-subject engine. Live evaluator-model access and an exact-head run remain unverified; the same Gemini provider/API credential path is used, so this does not replace a separate-provider external audit.
 - **Scope:** source ingestion/version pinning; subject/curriculum adapters; versioned CADAS-standard and subject-specific audit rubrics; claim/evidence extraction; AI audit; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
@@ -2056,14 +2056,14 @@ Common acceptance criteria for every chapter task:
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
 - **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
-- **Status:** NOT STARTED.
+- **Status:** IN PROGRESS — G04 two-cycle pilot implemented; cross-subject reuse, refinement workflow, benchmark corpus and dependency invalidation remain open.
 
 
 
 ### LD-007 — Gemini AI gateway and task router
 
 - **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
-- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` and `.github/workflows/g04-ai-audit.yml` provide a manual G04 audit runner. One authorized `GEMINI_API_KEY` repository secret is required to run it; central durable API/worker routing and live runtime smoke test remain pending.
+- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` now runs two distinct model cycles and deterministic backtests before each; `.github/workflows/g04-ai-audit.yml` is the manual runner. One authorized `GEMINI_API_KEY` repository secret is required. The second model ID/API access, live two-cycle report, central durable API/worker routing and runtime smoke remain pending.
 - **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
 - **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
 - **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
@@ -2079,7 +2079,7 @@ Common acceptance criteria for every chapter task:
 ### LD-008 — Versioned prompt registry and task contracts
 
 - **Objective:** make all production prompts inspectable, testable and versioned in Git.
-- **Current state:** one versioned G04 source-audit prompt is stored at `prompts/ai/g04-source-audit-v1.md`; the full task registry and prompt-version test suite are not yet implemented.
+- **Current state:** G04 has versioned author and adversarial audit prompts at `prompts/ai/g04-source-audit-v1.md` and `prompts/ai/g04-source-adversarial-audit-v1.md`; task registry, schema registry and prompt-version regression suite remain incomplete.
 - **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
 - **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
 - **Dependencies:** GOV-008, LD-001, LD-002.
@@ -2090,7 +2090,7 @@ Common acceptance criteria for every chapter task:
 - **Failure behavior:** reject a run if its prompt/schema version is missing, changed or not approved for the target environment.
 - **Owner role:** AI systems lead and academic prompt owners.
 - **Next task:** LD-009 benchmark harness and LD-011/LD-012 task agents.
-- **Status:** IN PROGRESS — first G04 audit prompt only.
+- **Status:** IN PROGRESS — two G04 audit prompts for author and adversarial evaluator; broader task registry remains open.
 
 ### LD-009 — Task-specific model and prompt evaluation harness
 
@@ -2159,7 +2159,7 @@ Common acceptance criteria for every chapter task:
 ### LD-013 — Separate AI refinement and production backtest orchestration
 
 - **Objective:** run the correct independent backtest suites for each AI task and each generated artifact.
-- **Current state:** source audits and media QA requirements exist; unified task-specific orchestration and regression invalidation are not verified.
+- **Current state:** the G04 pilot now executes arithmetic, session-map, delivery-map, narration and HTML-preview backtests before each of its two AI audit cycles. Unified cross-task orchestration, third-cycle closure automation, regression invalidation and rendered media evaluator remain unverified.
 - **Scope:** source/curriculum audit, source-refinement regression, learning-design/content selection, renderer choice, prompt/model regression, rendered video/HTML acceptance and dependency invalidation.
 - **Out of scope:** a single blended AI score or AI self-approval.
 - **Dependencies:** LD-006, LD-008, LD-009, LD-010, LD-011, LD-012, OPS-001.
@@ -2880,11 +2880,11 @@ This board preserves the 2026-12-14 audit snapshot. The authoritative current op
 | GOV-008 AI gateway/prompt architecture | IN PROGRESS | Manual M01 Gemini audit tooling and live run exist; no central durable task gateway/worker E2E verified. | Close M01 audit cycle; do not build broader platform beyond approved G04 need. |
 | GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified. | Defer universal registry; use current chapter references for G04. |
 | GOV-010 Renderer decision rubric | NOT STARTED | 2D-default proposal exists; owner approval/benchmark pending. | Use current safe deterministic pilot policy; do not mandate Canva or unnecessary 3D. |
-| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | M01 Gemini disposition HOLD; source refinement/re-audit and reusable runtime orchestration remain incomplete. | Close M01 evidence/refinement/re-audit before expanding the AI platform. |
+| LD-007–LD-013 AI platform | IN PROGRESS — layered G04 audit pilot | Two-cycle runner, distinct author/evaluator prompts and deterministic pre-cycle backtests are now implemented in PR #4; evaluator model access/live run, source-refinement diff workflow, Learning Creative Director, multi-model gateway, session Project Manifest and cross-subject orchestration remain incomplete. | Run exact-head layered audit; prove evaluator access; then close refinement/third-cycle workflow before expanding beyond G04. |
 | G04-000 Pilot preflight | PASS — CI #1166 at implementation baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; CI #1166 passed 5/5 at `c6b527b0`. This does not prove academic or release gates. | Rerun after source changes; current roadmap commit requires CI verification. |
 | G04-001 Session plan approval | BLOCKED | Canonical plan remains a working baseline; qualified independent academic and owner approval are absent. | Obtain authorized reviewer and hash-bound approval. |
 | G04-002 Source verification | IN PROGRESS | M01 official excerpts exist; claim-level traceability/review still needs revised-hash re-audit; M02–M09 claim-level dispositions incomplete (B-03). | Complete M01 first, then proceed chapter by chapter in owner-approved order. |
-| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | First M01 Gemini audit returned HOLD (AUD-001–006); some findings were remediated; independent audit still requires a fresh review on current hashes and qualified human approval (B-01). | Re-run M01 audit against current dossier hashes; disposition every finding and obtain independent reviewer decision. |
+| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | Three academic source corrections are implemented in PR #4; layered runner now performs two model audits and two deterministic backtest passes. Exact-head CI, live evaluator model access, third-cycle closure after any accepted correction, formal external audit and qualified human approval remain open. | Run all backtests/CI and two-cycle AI audit on exact final hashes; resolve remaining findings and obtain independent reviewer decision. |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing packages carry HOLD/superseded warnings; approval/source gates not closed. | Rebuild only after M01 source and academic gates pass. |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
@@ -2901,7 +2901,7 @@ This board preserves the 2026-12-14 audit snapshot. The authoritative current op
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified. | Defer broad implementation until pilot workflow proves the required contract. |
 | LD-004 AI-selected media/HTML toolchain | IMPLEMENTED — pilot pieces only | FFmpeg renderer and G04-M01 animated HTML exist; no full AI-selected scene toolchain E2E. | Integrate per-scene tool choice only as required by approved M01 design. |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence. | Defer until another subject adapter is actually onboarded. |
-| LD-006 AI academic source audit/refinement | IN PROGRESS — manual pilot only | G04 internal audit and manual Gemini audit exist; reusable controlled refinement loop not verified. | Validate bounded M01 audit → proposed diff → human review → re-audit. |
+| LD-006 AI academic source audit/refinement | IN PROGRESS — layered G04 CLI pilot | Two-cycle author/adversarial runner and deterministic pre-cycle backtests exist; AI-proposed diffs, authorized source apply, third-cycle closure, benchmark harness and cross-subject adapter orchestration are not verified. | Validate M01 two-cycle report, apply reviewed corrections as new hashes, run targeted closure and full regression. |
 | MEDIA-001 Pre-render readiness | NOT STARTED | No approved scene assets, narration or real render manifest; B-02. | Begin after M01 academic/source approval and asset prerequisites. |
 | MEDIA-002 Preview render and review | NOT STARTED | No G04 preview render evidenced. | Render from approved manifest and inspect actual scenes/audio. |
 | MEDIA-003 Final video render | IMPLEMENTED — synthetic smoke only | FFmpeg worker and synthetic container smoke pass; no real G04 MP4 or accepted final media. | Run real render after scene manifest/audio/assets and RLS/worker lifecycle gates pass. |
@@ -3155,3 +3155,36 @@ The direct source comparison found a boundary inconsistency that blocks academic
 | Version | Date | Change | Approval |
 |---|---|---|---|
 | 1.1 — G04-M01 source-audit disposition and production gates | 2026-12-16 | Recorded Gemini AI Source Audit #5 (HOLD), fixed O1 guided-task duplication with 6.004, removed duplicate reference block, harmonized 10.000 summary, refreshed manifests, corrected delivery-map and audit-prompt references, and verified CI #1520/#1521 5/5. Final roadmap cleanup commit `3456d672` passed CI #1523 (5/5). | Technical source/manifest CI PASS; academic/workload/media/owner gates remain HOLD |
+
+
+## 24. Current update — G04 academic corrections and AI audit pilot (2026-12-16)
+
+**Scope:** PR #4 branch `g04-m01-batch1-production-prep`. This is a candidate branch only; no merge, academic lock, supplier qualification or release is implied.
+
+### 24.1 Academic source corrections implemented
+- **Nearest-hundred example 4.860:** raw materials, O3 narration/TTS, storyboard and slide plan now compare adjacent hundreds 4.800 (distance 60) and 4.900 (distance 40); nearest hundred is 4.900. The 5.000 mark may remain as a later number-line tick, but is not the adjacent lower/upper comparator.
+- **O3 transfer exercise 3.480:** delivery map and raw-materials item G04-M01-T03 now align; compare 3.400 (distance 80) and 3.500 (distance 20), so the transfer answer is 3.500. Its hint ladder and feedback use the same numbers as the student prompt. This is separate from the video worked example 4.860.
+- **Inclusive 10.000 boundary:** delivery-map prompts/hints, raw materials, thematic concept, five-position HTML interaction and browser assertion now explicitly represent puluh ribuan, ribuan, ratusan, puluhan and satuan.
+- **10.000 decomposition:** canonical raw materials and interactive HTML now display 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1. Thematic visual specification requires digit, place label, place value and contribution.
+- **Regression gates:** arithmetic and delivery-map backtests now assert the two rounding cases, explicit five-place decomposition and student-safe boundary coverage. The browser smoke asserts the rendered HTML decomposition.
+- **Manifests:** O1/O2/O3 source pins and O3 narration/TTS/storyboard/slide-plan hashes were refreshed; QA evidence reset to PENDING until exact-head checks pass.
+
+### 24.2 AI audit pilot — current implementation
+- Cycle 1 uses pinned author model gemini-3.8-flash and the versioned source-audit prompt.
+- Cycle 2 uses a distinct pinned evaluator model ID gemini-4-argon and a separate adversarial prompt. It is a distinct-model review on the same Gemini provider/API credential path, not a separate-provider external audit.
+- Before each model cycle, the runner executes deterministic arithmetic, session-map and delivery-map backtests; M01 additionally executes narration and HTML-preview backtests. Any failure blocks the AI call.
+- The combined report records exact source hashes, model IDs, prompt hashes, request IDs, usage, both audit dispositions and whether a third targeted closure cycle is required.
+- The workflow is wired to the evaluator model candidate, but live access to gemini-4-argon through the configured API credential and a successful two-cycle run are not yet proven. Do not call the AI pilot PASS until the workflow artifact is inspected.
+- AI does not write canonical files. A third closure cycle is run only after authorized corrections have changed the source hashes; unresolved P0/P1/P2 after that cycle remains HOLD and escalates to human review.
+
+### 24.3 Remaining AI roadmap work
+1. Prove the evaluator model/API surface with a live run; if unavailable, select a genuinely separate external evaluator/provider and benchmark it.
+2. Validate the layered runner output against M01, including deterministic backtest results and adversarial finding quality.
+3. Build controlled source-refinement proposals as reviewable diffs, with human approval and new immutable hashes.
+4. Automate the third targeted closure run after approved corrections, including impact analysis and all dependent regressions.
+5. Build a task-specific benchmark corpus for mathematics: definitions, worked steps, boundary cases, answer keys, distractors, item quality, hint/feedback, difficulty progression and raw/theme/session crosswalk.
+6. Implement the Learning Creative Director, Multi-Model Gateway and session Project Manifest using existing capabilities first; do not add image/video providers until access and task-specific quality benchmarks are proven.
+7. Extend subject adapters only after the G04 pilot is reliable. No single Mathematics rubric may be reused as a universal rubric for other subjects.
+
+### 24.4 Status boundary
+G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit, formal independent external audit, qualified academic review, renewed owner approval, timed workload evidence and media production QA. Technical CI PASS alone does not qualify the supplier or authorize publication.
