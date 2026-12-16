@@ -3094,7 +3094,7 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ### 3.4C Implementation evidence — layered G04 AI pilot (2026-12-16)
 
-The two-cycle requirement above has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`, latest known head `843491a479ce76f20934b5ad4bd77fe875c4b4ee`.
+The two-cycle requirement above has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`, latest known head `4d210b7ccbc31c170d023e5afb40e68a3ec465b1`.
 
 - Cycle 1: source-grounded author audit using pinned `gemini-3.8-flash`.
 - Cycle 2: adversarial evaluator using a distinct `gemini-4-argon` model ID and separate prompt. Both calls currently use the same Gemini provider/API credential path; this is not separate-provider external audit.
