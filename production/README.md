@@ -34,6 +34,16 @@ Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 
 **Dilarang:** membuat salinan raw materials atau thematic concepts di folder produksi lain; membuat dokumen acuan bab kedua; menyalin keputusan yang sama ke banyak dokumen; menganggap output video/HTML sebagai sumber akademik.
 
+## 2.1 Status sumber materi G04-M01 terbaru yang diperiksa (2026-12-16)
+
+- `main` masih menjadi baseline repository; perubahan materi paling baru berada pada PR [#4](https://github.com/saintmi/cadas-video-production/pull/4), branch `g04-m01-batch1-production-prep`, head `344b4edcfb6e5da3f722ddecd98df8621f5bf6fe`. PR ini belum merged.
+- Pada head tersebut, `references.md`, `raw-materials.md`, `thematic-concept.md` dan G04 student delivery map adalah sumber kandidat terbaru yang harus dibaca bersama, bukan digabung menjadi dokumen baru. `chapter.json` tetap metadata dan belum mengubah status approval.
+- CI #1524 / [run 49724743162](https://github.com/saintmi/cadas-video-production/actions/runs/49724743162) PASS 5/5 pada head PR #4. Ini bukti teknis saja.
+- M01 tetap HOLD: `ownerReview` invalidated, `academicReview` PENDING, `externalAudit` NOT_RUN. Audit Gemini terbatas yang dicatat di QA report berstatus HOLD dan bukan pengganti independent academic review.
+- **Temuan akademik terbuka:** O3 delivery-map feedback untuk pembulatan 4.860 ke ratusan membandingkan 4.900 dengan 5.000. Untuk pembulatan ke ratusan terdekat, batas pembanding yang berdekatan adalah 4.800 dan 4.900. Koreksi harus dilakukan pada sumber materi yang berwenang dan backtest terkait harus diulang; jangan mengubahnya hanya di output video/HTML.
+- Pastikan pengecualian lima posisi pada 10.000 konsisten pada student-safe map, hint, HTML, visual dan assessment. Jangan menyebut 10.000 sebagai bilangan empat angka.
+- Pin commit lama `cfd5aedd...` adalah jejak provenance mapping awal, bukan instruksi untuk kembali menulis materi di repo aplikasi.
+
 ## 3. Alur kerja wajib
 
 ### 3.1 Gate wajib sebelum produksi HTML Matematika
