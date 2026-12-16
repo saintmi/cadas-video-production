@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { generateGeminiJson } from "./lib/gemini-client.mjs";
+import { createGeminiKeyScheduler, generateGeminiJson } from "./lib/gemini-client.mjs";
 
 describe("Gemini structured API client", () => {
   it("sends the key only in a header and parses JSON output", async () => {
@@ -38,5 +38,86 @@ describe("Gemini structured API client", () => {
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "not json" }] } }] }), { status: 200 })) })).rejects.toThrow(/not valid JSON/);
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "SAFETY", content: { parts: [] } }] }), { status: 200 })) })).rejects.toThrow(/no usable candidate/);
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: { status: "RESOURCE_EXHAUSTED" } }), { status: 429 })) })).rejects.toThrow(/Do not rotate keys/);
+  });
+});
+
+
+describe("Gemini project-aware key scheduler", () => {
+  const makeKeys = (count, projectFor = (index) => "project-" + String(index + 1).padStart(4, "0")) =>
+    Array.from({ length: count }, (_, index) => ({
+      key: String(index + 1).padStart(32, "k"),
+      projectId: projectFor(index),
+      accountAlias: "account-" + (index + 1)
+    }));
+
+  it("rotates fairly across 152 configured credentials and wraps without leaking key material", () => {
+    const scheduler = createGeminiKeyScheduler({ keys: makeKeys(152) });
+    const slots = [];
+    for (let index = 0; index < 153; index += 1) {
+      const lease = scheduler.acquire("gemini-3.8-flash");
+      slots.push(lease.index);
+      lease.release();
+    }
+    expect(slots.slice(0, 152)).toEqual(Array.from({ length: 152 }, (_, index) => index));
+    expect(slots[152]).toBe(0);
+    expect(scheduler.snapshot()).toHaveLength(152);
+    expect(JSON.stringify(scheduler.snapshot())).not.toContain("kkkk");
+  });
+
+  it("applies 429 cooldown to every credential in the same project and model only", () => {
+    let now = 1_000;
+    const scheduler = createGeminiKeyScheduler({
+      keys: makeKeys(3, (index) => index < 2 ? "shared-project-01" : "separate-project-02"),
+      now: () => now,
+      quotaCooldownMs: 10_000
+    });
+    const first = scheduler.acquire("gemini-3.8-flash");
+    first.release({ status: 429, code: "RESOURCE_EXHAUSTED" });
+    const secondModel = scheduler.acquire("gemini-4-carbon");
+    expect(secondModel.index).toBe(1);
+    secondModel.release();
+    const separateProject = scheduler.acquire("gemini-3.8-flash");
+    expect(separateProject.index).toBe(2);
+    separateProject.release();
+    const blockedScheduler = createGeminiKeyScheduler({
+      keys: makeKeys(2, () => "shared-project-01"),
+      now: () => now,
+      quotaCooldownMs: 10_000
+    });
+    const blocked = blockedScheduler.acquire("gemini-3.8-flash");
+    blocked.release({ status: 429, code: "RESOURCE_EXHAUSTED" });
+    expect(() => blockedScheduler.acquire("gemini-3.8-flash")).toThrow(/cooling down/);
+    now += 10_001;
+    expect(blockedScheduler.acquire("gemini-3.8-flash").index).toBe(1);
+  });
+
+  it("disables only credentials with auth failures and applies transient cooldown per credential", () => {
+    let now = 5_000;
+    const scheduler = createGeminiKeyScheduler({
+      keys: makeKeys(3),
+      now: () => now,
+      transientCooldownMs: 2_000
+    });
+    const first = scheduler.acquire();
+    first.release({ status: 401 });
+    expect(scheduler.snapshot()[0].disabled).toBe(true);
+    const second = scheduler.acquire();
+    expect(second.index).toBe(1);
+    second.release({ status: 503 });
+    expect(scheduler.snapshot()[1].cooldownUntil).toBe(7_000);
+    const third = scheduler.acquire();
+    expect(third.index).toBe(2);
+    third.release();
+    now += 2_001;
+    expect(scheduler.acquire().index).toBe(1);
+  });
+
+  it("makes lease release idempotent and rejects an all-disabled pool", () => {
+    const scheduler = createGeminiKeyScheduler({ keys: makeKeys(1) });
+    const lease = scheduler.acquire();
+    lease.release({ status: 403 });
+    lease.release({ status: 403 });
+    expect(scheduler.snapshot()[0].inFlight).toBe(0);
+    expect(() => scheduler.acquire()).toThrow(/All Gemini API keys are disabled/);
   });
 });
