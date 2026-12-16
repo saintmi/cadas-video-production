@@ -6,7 +6,7 @@ import { generateGeminiJson } from "./lib/gemini-client.mjs";
 
 const chapterCode = process.argv[2];
 if (!/^G04-M0[1-9]$/.test(chapterCode ?? "")) throw new Error("Usage: node scripts/g04-gemini-source-audit.mjs G04-M01..G04-M09");
-if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not configured. Configure it as a server-side secret; never put it in Git or student HTML.");
+if (!process.env.GEMINI_CREDENTIALS_JSON && !process.env.GEMINI_API_KEYS_JSON && !process.env.GEMINI_API_KEYS && !process.env.GEMINI_API_KEY) throw new Error("Configure GEMINI_CREDENTIALS_JSON (preferred) or a legacy Gemini key-pool secret; never put credentials in Git or student HTML.");
 
 const authorModel = process.env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
 const evaluatorModel = process.env.GEMINI_EVALUATOR_MODEL_ID ?? "gemini-4-carbon";
@@ -106,7 +106,6 @@ if (cliArgs.length) {
 
 function buildAuditCycle({ cycle, model, systemInstruction, prompt, role }) {
   return generateGeminiJson({
-    apiKey: process.env.GEMINI_API_KEY,
     model,
     systemInstruction,
     prompt,
