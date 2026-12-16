@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O2",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "a1ac37b6e8ea533c31cc36d11a5b359c085edefb",
+  "sourceCommitAtAudit": "cb75806716935d64e37bb17befd4aedea9964292",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -30,7 +30,7 @@
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
-      "sha256": "056772fb1dec09832d8cfda99a9009b9749e4decfc776861e9c24fd74e1ec838"
+      "sha256": "78694f0c0dab0451f29a32bc309712019289b0a028c63c99737a2a75d833ea3a"
     },
     "session-planning": {
       "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
@@ -50,13 +50,13 @@
     },
     "storyboard": {
       "path": "storyboard.md",
-      "sha256": "44f9cb4e8fcdf925304d3279342b30ee676d7ec71af9c4919f796432d7e19e28",
-      "bytes": 2217
+      "sha256": "e3c307d70bc0c1760ad570a2696d757bccf4fe78c8d9372ef3dba734fa4a965a",
+      "bytes": 2211
     },
     "slidePlanCanva": {
       "path": "slide-plan-canva.md",
-      "sha256": "9c05dabc00ab5f8d0f48b8ee3c61bdca0de7d1f367b216a3a6685458de6c3849",
-      "bytes": 1986
+      "sha256": "d172ca6459f6b84c2e30f507ea1993b36759886328f35a8343d8f9f4a6472249",
+      "bytes": 2039
     },
     "youtubeThumbnail": {
       "path": "youtube-package/youtube-thumbnail.png",
@@ -65,8 +65,8 @@
     },
     "youtubeMetadata": {
       "path": "youtube-package/youtube-metadata.json",
-      "sha256": "80985afd94f3e3a90c23ce8fcc130c59dc5a9f1e2f02c5247ccfd7c306001554",
-      "bytes": 3403
+      "sha256": "517cc10f381852b4d995d91e9b1ccc64403f179d58531207938f2abe1259bd3d",
+      "bytes": 3902
     },
     "youtubeTitle": {
       "path": "youtube-package/youtube-title.txt",
@@ -75,8 +75,8 @@
     },
     "youtubeDescription": {
       "path": "youtube-package/youtube-description.txt",
-      "sha256": "2c81b1c26c3267648a7912d0d295166de20281548f07a468d1fd253ac3692022",
-      "bytes": 1999
+      "sha256": "ab17c2453c6830b82d8f545be0794b3ab77f4fa32c06183059b5ef4645c58137",
+      "bytes": 2492
     },
     "youtubeTags": {
       "path": "youtube-package/youtube-tags.csv",
@@ -90,23 +90,23 @@
     },
     "youtubeInputSnapshot": {
       "path": "youtube-package/input-snapshot.json",
-      "sha256": "d549e97370f4482205646417e26e102a8e834d84d5f0b600eb5bd2f53ac30475",
-      "bytes": 2824
+      "sha256": "384c36a2a5dd5c0331aa35d77f8c1f5f6d61efffcc510c9940a86a3cc4b45c98",
+      "bytes": 2879
     },
     "youtubePackageReport": {
       "path": "youtube-package/youtube-package-report.json",
-      "sha256": "1c2cc09e941671040ed78830ed16d0985063dcf5bb63950b8c3cf16dd08bbedd",
-      "bytes": 608
+      "sha256": "3a1a2bfaf1be419543ae15caf5b2a615050554b24a482b0165df33129876ea22",
+      "bytes": 1091
     }
   },
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_FRESH_CI_AFTER_10K_ALIGNMENT"
+      "result": "PASS 3/3 (O1 895w, O2 682w, O3 824w); validator rerun at branch head cb7580671693; CI green 5/5 jobs on every branch commit"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
-      "result": "PASS 9/9"
+      "result": "PASS 10/10"
     }
   },
   "openGates": [
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-15T13:18:09.637Z"
+  "generatedAt": "2026-12-16T03:45:16.658Z"
 }

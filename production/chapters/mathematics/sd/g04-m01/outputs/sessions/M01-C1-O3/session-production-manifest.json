@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O3",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "a1ac37b6e8ea533c31cc36d11a5b359c085edefb",
+  "sourceCommitAtAudit": "cb75806716935d64e37bb17befd4aedea9964292",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -30,7 +30,7 @@
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
-      "sha256": "056772fb1dec09832d8cfda99a9009b9749e4decfc776861e9c24fd74e1ec838"
+      "sha256": "78694f0c0dab0451f29a32bc309712019289b0a028c63c99737a2a75d833ea3a"
     },
     "session-planning": {
       "path": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
@@ -40,13 +40,13 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "ded2993d81aec5ff4ddf783607c966ac9948b8206b0630420264f188ee2ece1a",
-      "bytes": 9667
+      "sha256": "98e1e620c687dea8ea501b4d90dd1e438ad03b7a90656728af545fff33e348e4",
+      "bytes": 9665
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "5cb71e92b2c01ec53947fa3f3dc95534216ca9b682f6f7bda1fa5767989c157f",
-      "bytes": 5600
+      "sha256": "be5efe66f927f58985bc2bbc8a627d66c86e99964268a6d83dd999bf2b73ae1a",
+      "bytes": 5598
     },
     "storyboard": {
       "path": "storyboard.md",
@@ -55,8 +55,8 @@
     },
     "slidePlanCanva": {
       "path": "slide-plan-canva.md",
-      "sha256": "0961a2b53e3bd2d0a8396414d61313c57cb4c5315dc40513221fab47e7afe3d6",
-      "bytes": 2354
+      "sha256": "d78c7b9f7a9081ae2cf64d196510c83cc6bd9f3c9daf2752e53e9ae756f63d20",
+      "bytes": 2407
     },
     "youtubeThumbnail": {
       "path": "youtube-package/youtube-thumbnail.png",
@@ -65,8 +65,8 @@
     },
     "youtubeMetadata": {
       "path": "youtube-package/youtube-metadata.json",
-      "sha256": "42a3cec5bcd2a74446b4f670b32ab1ceb4f27ff6ee0c8aa7076afb80b0a016f9",
-      "bytes": 3663
+      "sha256": "141f8b8b34c6ba5ddd222cc5b12723b3a47b7803541816e8fcfa3a7d6cd9767c",
+      "bytes": 4162
     },
     "youtubeTitle": {
       "path": "youtube-package/youtube-title.txt",
@@ -75,8 +75,8 @@
     },
     "youtubeDescription": {
       "path": "youtube-package/youtube-description.txt",
-      "sha256": "c3fda7819bd90eb93602a0f4f3178582d2bbe9a0ae0594ab898c942924c6b0e5",
-      "bytes": 2150
+      "sha256": "de8d9207551c01c699010be92b66070e56e5dcce4844efa2328f16ba751b679d",
+      "bytes": 2643
     },
     "youtubeTags": {
       "path": "youtube-package/youtube-tags.csv",
@@ -90,23 +90,23 @@
     },
     "youtubeInputSnapshot": {
       "path": "youtube-package/input-snapshot.json",
-      "sha256": "392b5d9e839ba2a703bb282186be2b204c67f636eb0a5fe7053c47caabbac7d7",
-      "bytes": 3018
+      "sha256": "194067b2ab34b10528c5d1313d0d777ce0b83deb8db695bbd0d9164946fc19c3",
+      "bytes": 3073
     },
     "youtubePackageReport": {
       "path": "youtube-package/youtube-package-report.json",
-      "sha256": "6d77cb3d813ce9e6e4cd08a0d7ea4e137540da5a29147d1352b43103465dad76",
-      "bytes": 608
+      "sha256": "47dafda7d1077091d2767c6ff003958fd8e117be231dcb1e6508036dc135145b",
+      "bytes": 1091
     }
   },
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING_FRESH_CI_AFTER_10K_ALIGNMENT"
+      "result": "PASS 3/3 (O1 895w, O2 682w, O3 824w); validator rerun at branch head cb7580671693; CI green 5/5 jobs on every branch commit"
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
-      "result": "PASS 9/9"
+      "result": "PASS 10/10"
     }
   },
   "openGates": [
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-15T13:18:09.638Z"
+  "generatedAt": "2026-12-16T03:45:16.660Z"
 }
