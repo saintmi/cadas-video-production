@@ -37,9 +37,13 @@ try {
   const numeria = page.locator('[data-numeria-scene="G04-M01"]');
   assert.equal(await numeria.count(), 1, "M01 must render its animated Numeria scene");
   assert.equal(await numeria.locator("#numeria-number").innerText(), "3.286");
+  assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "four-digit numbers must show only four place-value racks");
+  assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), false, "ten-thousands rack must be hidden for 3.286");
   await numeria.locator('[data-number="7003"]').click();
   assert.equal(await numeria.locator("#numeria-number").innerText(), "7.003", "selecting an example must update the place-value display");
   assert.equal(await numeria.locator('[data-value="2"]').innerText(), "0", "zero must remain visible in the hundreds place");
+  assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "7.003 must still show four place-value racks");
+  assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), false, "7.003 must not show a leading-zero ten-thousands position");
   assert.equal(await numeria.locator("#numeria-decomp").innerText(), "7.003 = 0 + 7.000 + 0 + 0 + 3");
   await numeria.locator('[data-compare-choice="5308"]').click();
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Belum tepat/);
@@ -47,10 +51,15 @@ try {
   assert.match(await numeria.locator("#numeria-compare-result").innerText(), /Tepat!/);
   await numeria.locator('[data-number="10000"]').click();
   assert.equal(await numeria.locator("#numeria-number").innerText(), "10.000", "the inclusive upper bound must be selectable");
+  assert.equal(await numeria.locator(".numeria-rack:visible").count(), 5, "exactly 10.000 must show five place-value racks");
+  assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), true, "ten-thousands rack must appear for 10.000");
+  assert.equal(await numeria.locator("#numeria-racks").getAttribute("data-position-count"), "5");
   assert.equal(await numeria.locator('[data-value="0"]').innerText(), "10.000", "10.000 must occupy the ten-thousands place");
   assert.equal(await numeria.locator('[data-digit="4"]').innerText(), "0", "10.000 must retain its ones-place zero");
   assert.equal(await numeria.locator("#numeria-decomp").innerText(), "10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1", "10.000 must expose all five digit × place-value contributions");
   await numeria.locator('[data-number="3286"]').click();
+  assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "returning to a four-digit number must hide the fifth place");
+  assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), false);
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
   assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);
@@ -65,10 +74,14 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileMetrics = await page.evaluate(() => ({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth }));
   assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.width + 1, "M01 HTML must not overflow horizontally on a mobile viewport");
-  assert.equal(await numeria.locator(".numeria-rack").count(), 5, "all five place-value positions must remain visible on mobile");
+  assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "mobile scanner must show four places for a four-digit number");
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene-mobile.png"), fullPage: true });
   await first.locator(".preview-unlock").click();
   await first.locator(".activities").waitFor({ state: "visible" });
+  const firstGuidedPrompt = await first.locator(".activities .stage").first().locator("p").first().innerText();
+  assert.match(firstGuidedPrompt, /Tuliskan cara membaca 6\.004/);
+  assert.doesNotMatch(firstGuidedPrompt, /H-G04-M01|G04-M01-D01/);
+  assert.match(await first.locator(".feedback").textContent(), /6\.004 dibaca enam ribu empat/);
   await first.locator(".hint-button").nth(0).click();
   assert.equal(await first.locator(".hint-text").nth(0).isVisible(), true, "first staged hint must reveal");
   await first.locator('[data-field="guided"]').fill("Jawaban latihan terbimbing");
@@ -79,6 +92,18 @@ try {
 
   const second = page.locator('.session[data-session="M01-C1-O2"]');
   await second.locator(".preview-unlock").click();
+  const secondGuidedPrompt = await second.locator(".activities .stage").first().locator("p").first().innerText();
+  assert.match(secondGuidedPrompt, /nilai digit angka 5 pada 4\.052/);
+  assert.doesNotMatch(secondGuidedPrompt, /H-G04-M01|G04-M01-D02|G04-M01-T04/);
+  assert.match(await second.locator(".feedback").textContent(), /nilainya 50/);
+  const third = page.locator('.session[data-session="M01-C1-O3"]');
+  await third.locator(".preview-unlock").click();
+  const thirdGuidedPrompt = await third.locator(".activities .stage").first().locator("p").first().innerText();
+  assert.match(thirdGuidedPrompt, /3\.860 paket/);
+  assert.doesNotMatch(thirdGuidedPrompt, /H-G04-M01|G04-M01-T03/);
+  const thirdFeedback = await third.locator(".feedback").textContent();
+  assert.match(thirdFeedback, /3\.860 dibulatkan menjadi 3\.900/);
+  assert.doesNotMatch(thirdFeedback, /3\.480|3\.500/);
   await second.locator('[data-field="independent"]').fill("Respons sesi kedua");
   await second.locator(".submit-response").click();
 
