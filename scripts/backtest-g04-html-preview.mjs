@@ -230,6 +230,62 @@ for (let index = 1; index <= 9; index += 1) {
 if (totalOnline !== 36) failures.push("expected 36 online sessions in integrated HTML, found " + totalOnline);
 if (safeRows.length !== 36) failures.push("expected 36 student-safe map rows, found " + safeRows.length);
 
+// Stronger M01 answer-boundary sentinel: derive private answer material from
+// the teacher-only QA block and the draft answer-key table, then scan the entire
+// serialized HTML (including hidden nodes, attributes and inline script data).
+// Short mathematical tokens are intentionally excluded because they are valid
+// instructional content and create false positives (e.g. "50", "<", "3.500").
+{
+  const rawM01 = fs.readFileSync(path.join(root, "g04-m01/raw-materials.md"), "utf8");
+  const htmlM01 = fs.readFileSync(path.join(root, "g04-m01/outputs/student-html/index.html"), "utf8");
+  const normalize = (value) => String(value).normalize("NFKC").toLocaleLowerCase("id")
+    .replace(/<[^>]*>/g, " ").replace(/&(?:nbsp|amp|lt|gt|quot);/g, " ")
+    .replace(/\\s+/g, " ").trim();
+  const privateCandidates = [];
+  const teacherMarker = "**Item terbuka untuk Teacher Test";
+  const teacherStart = rawM01.indexOf(teacherMarker);
+  const teacherEnd = teacherStart >= 0 ? rawM01.indexOf("\\n## 3.", teacherStart) : -1;
+  if (teacherStart < 0 || teacherEnd < 0) {
+    failures.push("G04-M01: answer-boundary sentinel cannot locate the teacher-only source block");
+  } else {
+    const teacherBlock = rawM01.slice(teacherStart, teacherEnd);
+    for (const line of teacherBlock.split("\\n")) {
+      const candidate = line.replace(/^\\s*-\\s*/, "").replace(/^\\*\\*|\\*\\*$/g, "").trim();
+      if (candidate.length >= 18) privateCandidates.push(candidate);
+    }
+  }
+  const keySectionStart = rawM01.indexOf("## 4. Contoh latihan draft");
+  const keySectionEnd = keySectionStart >= 0 ? rawM01.indexOf("\\n## 5.", keySectionStart) : -1;
+  if (keySectionStart < 0 || keySectionEnd < 0) {
+    failures.push("G04-M01: answer-boundary sentinel cannot locate the draft answer-key table");
+  } else {
+    const keyRows = rawM01.slice(keySectionStart, keySectionEnd).split("\\n")
+      .filter((line) => /^\\| G04-M01-/.test(line));
+    for (const line of keyRows) {
+      const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+      const key = cells[3] ?? "";
+      if (key.length >= 12) privateCandidates.push(key);
+    }
+  }
+  const htmlNormalized = normalize(htmlM01);
+  const approvedGuidedFeedback = [
+    "6.004 dibaca enam ribu empat",
+    "Angka 5 berada pada posisi puluhan, sehingga nilainya 50",
+    "Jarak ke 3.800 = 60; ke 3.900 = 40",
+    "3.860 dibulatkan menjadi 3.900"
+  ].map(normalize);
+  const seen = new Set();
+  for (const candidate of privateCandidates) {
+    const normalized = normalize(candidate);
+    if (normalized.length < 18 || seen.has(normalized)) continue;
+    seen.add(normalized);
+    if (approvedGuidedFeedback.some((allowed) => allowed && normalized.includes(allowed))) continue;
+    if (htmlNormalized.includes(normalized)) {
+      failures.push("G04-M01: private teacher answer/key corpus leaked into serialized student HTML: " + candidate.slice(0, 100));
+    }
+  }
+  if (seen.size < 8) failures.push("G04-M01: answer-boundary sentinel extracted too few private answer fixtures (" + seen.size + ")");
+}
 if (failures.length) {
   console.error("G04 integrated HTML backtest FAILED:");
   for (const failure of failures) console.error("- " + failure);
