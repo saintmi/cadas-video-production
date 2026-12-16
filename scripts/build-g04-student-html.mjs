@@ -52,6 +52,7 @@ for (const code of chapterCodes) {
   const learningPromise = theme.match(/^- \*\*Janji belajar:\*\*\s*(.+)$/m)?.[1]?.trim() ?? "";
   const academicTitle = metadata.canonicalTitle;
   const scope = extractSection(raw, /^## 1\./, /^## 2\./);
+  const studentScope = code === "G04-M01" ? "" : scope;
   const learningSection = extractSection(raw, /^## 2\./, /^## 3\./);
   // Teacher Test prompts, worked answer examples and regression keys are QA-only.
   // Fail closed: if the boundary marker is absent or renamed, do not emit student HTML.
@@ -90,7 +91,7 @@ for (const code of chapterCodes) {
     // not in the student-facing lesson copy.
     const estimateHeading = "### E. Estimasi dan kewajaran";
     const estimateIndex = learningText.indexOf(estimateHeading);
-    const estimateBodyStart = learningText.indexOf("\\n", estimateIndex) + 1;
+    const estimateBodyStart = learningText.indexOf("\n", estimateIndex) + 1;
     if (estimateIndex < 0 || estimateBodyStart <= estimateIndex) {
       throw new Error(`${code}: student estimation section could not be safely extracted`);
     }
