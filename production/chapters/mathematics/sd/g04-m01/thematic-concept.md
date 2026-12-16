@@ -33,7 +33,7 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
 2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
 3. Explain: empat posisi angka untuk bilangan sampai 9.999; posisi kelima, puluh ribuan, digunakan pada batas 10.000.
-4. Demonstrasi: Nara mengurai kode ke tabel ribuan–ratusan–puluhan–satuan, lalu menunjukkan 10.000 pada tabel lima posisi.
+4. Demonstrasi: Nara mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1.
 5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
 6. Guided practice: siswa memindahkan digit ke rak yang tepat.
 7. Independent practice: membandingkan dan mengurutkan kode.
@@ -54,10 +54,10 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 | Kompetensi | Mekanik | Umpan balik yang diberikan |
 |---|---|---|
 | Membaca/menulis | Scanner digit: pilih nama bilangan atau susun digit dari nama | Sorot posisi yang kosong; minta siswa mengisi nol yang menjaga tempat |
-| Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom |
+| Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom; saat 10.000 muncul, tampilkan kolom puluh ribuan kelima secara eksplisit. |
 | Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda |
 | Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar |
-| Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa menyebutkan patokan pembulatan |
+| Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa mengidentifikasi dua kelipatan ratusan berurutan yang mengapit bilangan, lalu membandingkan jaraknya. |
 
 Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stabil. Hint bertahap, bukan langsung menampilkan jawaban.
 
@@ -71,7 +71,7 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 ## 7. Art direction
 - Gaya: ruang kendali arsip futuristik yang hangat, ramah anak kelas 4, bukan UI gelap/teknis.
 - Palet: warna CADAS sebagai aksen; latar terang, kontras teks tinggi, satu fokus visual per layar.
-- Visual wajib: empat rak posisi ribuan–ratusan–puluhan–satuan untuk bilangan sampai 9.999, serta satu posisi puluh ribuan yang ditampilkan jelas saat membahas 10.000; label kata + simbol, jangan mengandalkan warna saja.
+- Visual wajib: empat rak posisi ribuan–ratusan–puluhan–satuan untuk bilangan sampai 9.999, serta satu posisi puluh ribuan yang ditampilkan jelas saat membahas 10.000. Pada visual 10.000, labeli kontribusi setiap kolom (1×10.000; 0×1.000; 0×100; 0×10; 0×1). Pada garis bilangan 4.860, tampilkan dua ratusan berurutan 4.800 dan 4.900 sebagai pembanding terdekat; 5.000 hanya boleh tampil sebagai tick berikutnya, bukan sebagai kandidat ratusan terdekat. Label kata + simbol, jangan mengandalkan warna saja.
 - Gerak: kode berpindah ke rak, digit yang menentukan disorot; reduced-motion menyediakan transisi statis.
 - Bahasa: instruksi pendek, aktif, tidak kekanak-kanakan berlebihan.
 - Audio: efek scanner singkat opsional; semua instruksi penting tetap tampil sebagai teks.
@@ -103,7 +103,7 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 |---|---|---|---|---|---|---|
 | M01-C1-O1 | Online O1 — Explain | Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi. | V-G04-M01-C1-O1: baca 3.286 dan 7.003 dengan tabel empat nilai tempat. | H-G04-M01-C1-O1: G04-M01-D01 (6.004); Tuliskan cara membaca 6.004. Jelaskan dua nol yang menjaga posisi ratusan dan puluhan. | Hint: tunjukkan kolom kosong. Feedback: nol mempertahankan posisi ratusan/puluhan. | Baca/tulis bilangan dengan nol internal. |
 | M01-C1-O2 | Online O2 — Guided Practice | Menentukan nilai digit serta komposisi/dekomposisi bilangan. | V-G04-M01-C1-O2: nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat. | H-G04-M01-C1-O2: G04-M01-D02 (nilai digit 5 pada 4.052). | Hint: tunjuk posisi digit. Feedback: digit 5 berada di puluhan, nilainya 50. | Nilai digit dan dekomposisi ekuivalen. |
-| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 5.000. | Alasan perbandingan dan kewajaran estimasi. |
+| M01-C1-O3 | Online O3 — Apply & Reason | Membandingkan/mengurutkan dan mengestimasi besaran dengan alasan. | V-G04-M01-C1-O3: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan. | H-G04-M01-C1-O3: G04-M01-T01 dan T02 dengan urutan/angka baru sesuai item draft. | Hint: bandingkan dari nilai tempat terbesar. Feedback: 4.860 lebih dekat ke 4.900 daripada 4.800. | Alasan perbandingan dan kewajaran estimasi. |
 | M01-C1-MANUAL | Manual — Teacher Clinic | Memeriksa transfer mandiri pada nol internal, nilai digit, bentuk uraian ekuivalen dan estimasi. | Tidak ada video wajib; guru memakai bukti O1–O3. | Tugas lisan/tulisan baru yang tidak mengulang item online. | Guru menelusuri alasan; koreksi miskonsepsi berdasarkan pola beberapa respons. | Catatan diagnosis dan keputusan bridge/mastery. |
 
 **Delivery invariant:** video is embedded in the same integrated HTML lesson. After each video demonstration, HTML immediately presents the different task above, then guided input, hint 1 conceptual cue, hint 2 next-step cue, hint 3 partial scaffold, explanatory feedback, independent practice and transfer. Manual sessions use stored evidence for diagnosis and intervention.
