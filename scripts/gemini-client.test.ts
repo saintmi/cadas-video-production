@@ -139,6 +139,14 @@ describe("Gemini project-aware key scheduler", () => {
     expect(scheduler.acquire().index).toBe(1);
   });
 
+
+  it("does not rotate between legacy keys when their project quota is unmapped", () => {
+    const scheduler = createGeminiKeyScheduler({ keys: ["a".repeat(32), "b".repeat(32)] });
+    const lease = scheduler.acquire("gemini-3.8-flash");
+    lease.release({ status: 429, code: "RESOURCE_EXHAUSTED" });
+    expect(() => scheduler.acquire("gemini-3.8-flash")).toThrow(/cooling down/);
+  });
+
   it("makes lease release idempotent and rejects an all-disabled pool", () => {
     const scheduler = createGeminiKeyScheduler({ keys: makeKeys(1) });
     const lease = scheduler.acquire();
