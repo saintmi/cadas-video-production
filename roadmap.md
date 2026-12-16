@@ -2947,7 +2947,7 @@ This board is reconciled against the independent full audit at implementation co
 | G04-000 Pilot preflight | PASS — CI #1166 at implementation baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; CI #1166 passed 5/5 at `c6b527b0`. This does not prove academic or release gates. | Rerun after source changes; current roadmap commit requires CI verification. |
 | G04-001 Session plan approval | BLOCKED | Canonical plan remains a working baseline; qualified independent academic and owner approval are absent. | Obtain authorized reviewer and hash-bound approval. |
 | G04-002 Source verification | IN PROGRESS | M01 official excerpts exist; claim-level traceability/review still needs revised-hash re-audit; M02–M09 claim-level dispositions incomplete (B-03). | Complete M01 first, then proceed chapter by chapter in owner-approved order. |
-| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | Two-cycle runner implemented in PR #4 head `843491a`; distinct author/evaluator models and deterministic pre-cycle backtests are wired. CI #1555 failed on an earlier head because raw/theme O3 rows differed; the mismatch and O2 boundary alignment were corrected afterward. Exact-head CI and live evaluator model/API access are not yet proven. | Run CI and the two-cycle audit on the latest PR #4 head; inspect both cycle results; after any further approved correction run targeted closure on new hashes; obtain formal external and qualified human approval. |
+| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | PR #4 exact head `bcf8de21e04a75bc3405299783fe979de7173acb` passes CI #1589 (5/5). Two-cycle runner plus hash-gated third-cycle closure and evidence-backed closure coverage are implemented. Live Gemini model access/run, formal external audit and qualified human approvals remain unverified. | Run full two-cycle audit on exact current hashes; inspect JSON findings; apply only approved corrections; run closure mode against parent artifact and new hashes; obtain formal external and qualified human approval. |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing packages carry HOLD/superseded warnings; approval/source gates not closed. | Rebuild only after M01 source and academic gates pass. |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
@@ -2964,7 +2964,7 @@ This board is reconciled against the independent full audit at implementation co
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified. | Defer broad implementation until pilot workflow proves the required contract. |
 | LD-004 AI-selected media/HTML toolchain | IMPLEMENTED — pilot pieces only | FFmpeg renderer and G04-M01 animated HTML exist; no full AI-selected scene toolchain E2E. | Integrate per-scene tool choice only as required by approved M01 design. |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence. | Defer until another subject adapter is actually onboarded. |
-| LD-006 AI academic source audit/refinement | IN PROGRESS — G04 two-cycle CLI pilot | PR #4 has a two-cycle author/adversarial runner, distinct prompts, hash-bound v2 report and deterministic arithmetic/session/delivery/narration/HTML-preview backtests before each model call. Live execution, AI-proposed diffs, authorized apply workflow, targeted third-cycle automation, benchmark corpus and cross-subject adapters remain open. | Prove live M01 audit on exact hashes; implement reviewable diff/refinement and third-cycle closure only after human-approved corrections. |
+| LD-006 AI academic source audit/refinement | IN PROGRESS — layered G04 pilot implemented | PR #4 implements two distinct-model audit cycles, per-cycle deterministic backtests, math-pedagogy/exercise audit prompts, and hash-gated third-cycle closure. Closure rejects unchanged hashes and requires evidence-backed disposition of every prior blocking finding. CI #1589 passes 5/5; live AI execution and actual evaluator entitlement remain unverified. | Run full audit and closure via workflow_dispatch; inspect retained JSON; keep AI-proposed source diffs review-only; benchmark and cross-subject adapters remain later work. |
 | MEDIA-001 Pre-render readiness | NOT STARTED | No approved scene assets, narration or real render manifest; B-02. | Begin after M01 academic/source approval and asset prerequisites. |
 | MEDIA-002 Preview render and review | NOT STARTED | No G04 preview render evidenced. | Render from approved manifest and inspect actual scenes/audio. |
 | MEDIA-003 Final video render | IMPLEMENTED — synthetic smoke only | FFmpeg worker and synthetic container smoke pass; no real G04 MP4 or accepted final media. | Run real render after scene manifest/audio/assets and RLS/worker lifecycle gates pass. |
@@ -3094,7 +3094,7 @@ Until the owner completes the final row, this document is a refinement candidate
 
 ### 3.4C Implementation evidence — layered G04 AI pilot (2026-12-16)
 
-The two-cycle requirement above has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`, latest known head `4d210b7ccbc31c170d023e5afb40e68a3ec465b1`.
+The two-cycle requirement above has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`, latest verified CI head `bcf8de21e04a75bc3405299783fe979de7173acb` (CI #1589, 5/5 PASS).
 
 - Cycle 1: source-grounded author audit using pinned `gemini-3.8-flash`.
 - Cycle 2: adversarial evaluator using a distinct `gemini-4-argon` model ID and separate prompt. Both calls currently use the same Gemini provider/API credential path; this is not separate-provider external audit.
@@ -3103,3 +3103,17 @@ The two-cycle requirement above has moved from specification into a G04 pilot im
 - **Not yet verified:** live `gemini-4-argon` access using the configured API credential, successful exact-head CI, live two-cycle output quality, authorized AI refinement diff workflow, and automated third-cycle closure.
 - CI #1555 / run 49764518963 failed on earlier head `76557259` at the G04 preflight because raw/theme O3 session rows differed. The rows were subsequently aligned and O2's five-position boundary coverage added; the failed run must not be presented as current-head CI.
 - G04-M01 remains HOLD until exact-head CI, live AI audit, formal independent external audit, qualified academic review, renewed owner approval and workload evidence pass.
+
+
+### 3.4D Third-cycle closure implementation and current verification (2026-12-16)
+
+PR #4 now implements the complete bounded audit loop:
+1. **Cycle 1 — author audit:** source-grounded Gemini review of the raw dossier, theme, official references, student-safe map and learner-facing artifacts.
+2. **Cycle 2 — adversarial audit:** a different pinned Gemini model independently recomputes mathematics and challenges pedagogy, exercises, distractors, keys, hints, feedback, assessment and cross-artifact consistency.
+3. **Cycle 3 — targeted closure:** only when the parent report requires it, the source hashes have changed, and a matching prior two-cycle report is supplied. The closure evaluator must return evidence-backed `closureCoverage` for every prior blocking finding ID. Missing coverage or unresolved findings forces HOLD.
+
+Each cycle is gated by deterministic backtests; M01 includes arithmetic, session-map, student delivery-map, HTML-preview and narration/TTS checks. The manual workflow accepts `full` or `closure`; closure retrieves the exact prior report artifact by run ID and artifact name. The runner stores the parent report hash, changed source list, model ID and closure evidence.
+
+**Exact repository verification:** PR #4 head `bcf8de21e04a75bc3405299783fe979de7173acb`, CI run #1589, all 5 jobs PASS. This is technical CI evidence only; the live Gemini workflow has not yet been executed, so evaluator model entitlement and actual audit output remain unverified. The same provider/API credential path is used for both Gemini model cycles; this does not replace a separate-provider external academic audit.
+
+The AI audit prompt now examines not only arithmetic answers but the complete learning presentation: how raw materials explain concepts, whether thematic/story choices teach the objective, how worked examples are scaffolded, whether exercises and distractors are sound, whether hints and feedback build reasoning, whether assessment covers objectives, and whether Grade-4 workload and all derivative artifacts are coherent.
