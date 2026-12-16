@@ -119,3 +119,26 @@ The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix cod
 - Gemini AI audit run #4 / `49679497280` did find the repository secret and checked out the requested branch. It failed on a transient Gemini API response `503 UNAVAILABLE`, not a missing/invalid key and not a source-audit finding. The client now retries only HTTP 503, at most twice after the initial request with bounded 1s/2s backoff; 429/quota errors remain fail-closed and are not retried (`7a6e366`, test `7f57051`).
 - AI audit workflow runtime changed from Node 24 to Node 22 to comply with package engine `>=22.12 <23` (`c1766f3`).
 - New CI and Gemini workflow runs must verify the latest branch head; no PASS claim is made until results are returned. Gemini report must be inspected for substantive findings after a successful API response.
+
+
+## 16. CI failure on head `086924c`: root cause fixed and packages made deterministic
+
+**Failure reproduced locally first.** `verify` / "Unit and contract tests" failed at `scripts/youtube-package.test.ts:187`: the assertion expected the generated public title to be `Kode yang Salah Rak`, but the generator composes the session-framed public title. The assertion compared against the input's lesson title, not the composed output — the same semantic mistake recorded in Section 15, moved but not fixed by `086924c`.
+
+**Root causes fixed:**
+1. Generator precedence: for session packages (`useSessionTitle === true`) the chapter-level `academicSubtitle` overrode the session-level one in the composed title once G04-M01 was registered in the chapter catalog. Fixed so the session-level `academicSubtitle` wins, mirroring the thumbnail composition. The three committed session titles are preserved exactly:
+   - O1: `G04-M01 · Sesi 1 dari 3 · Kode yang Salah Rak — Membaca Bilangan sampai 10.000 | CADAS`
+   - O2: `G04-M01 · Sesi 2 dari 3 · Nilai di Balik Digit — Nilai Tempat, Komposisi dan Dekomposisi | CADAS`
+   - O3: `G04-M01 · Sesi 3 dari 3 · Gerbang Duel Kode — Membandingkan, Mengurutkan dan Mengestimasi | CADAS`
+2. Determinism: `chapter-provenance.json` no longer embeds `generator`/`generatedAt` (unverified runtime timestamps were already removed from committed artifacts; the generator still emitted them, silently breaking byte-identical regeneration). Provenance is now fully deterministic.
+3. Test: the dedicated G04-M01 package test now asserts the three exact committed session titles (regenerating O1/O2/O3 from their committed input snapshots), so any future drift between generator and committed packages fails CI instead of being asserted away.
+
+**Affected artifacts regenerated** from the committed `input-snapshot.json` files with the fixed generator: the three `youtube-metadata.json`, `youtube-description.txt` and `youtube-package-report.json` files, plus `creative-brief.json` and `lesson-storyboard.json` now emitted for the registered chapter. Descriptions gain the registered-chapter mission-story block (additive; consistent with the G07-M04 standard asserted in CI); no approved sentence was removed. Full-package rerun is byte-identical.
+
+**Thumbnail verification (visual QA, 3/3 PASS):** O1 — 7.003 read as "tujuh ribu tiga" with two zero place-keeper tiles; O2 — 2.150 = 2.000 + 100 + 50 + 0 with digit 5 = 50; O3 — 4.582 vs 4.528 duel highlighting the tens digits 8 and 2. All three: correct math, session subtitle, CADAS branding, 1280x720. The recorded report `sha256` values match the regenerated PNGs byte-for-byte (`bb994d4c…`, `0cf53e3b…`, `c281d9a9…`).
+
+**Local verification at the new head (executed, not inherited):** all seven G04 backtests PASS; full Vitest suite 21 files / 107 tests PASS (the two compiled `dist-server` duplicates run only locally, CI executes 19 files); typecheck, lint, vite build, worker/player/server builds PASS; `html:g04:build` + HTML preview backtest + YouTube-HTML backtest PASS; G07-M04 sample package assertion PASS. CI on the pushed head is the remaining confirmation and must return before any PASS claim for the remote head.
+
+**Push limitation recorded:** the execution sandbox has no git credentials, so commits reach GitHub through the repository API (text files only). Not part of these API commits: the three thumbnail PNG binaries and the `roadmap.md` section 0.0.3.8 append (the file is ~305 KB, beyond what the API commit path can carry reliably). The PNGs regenerate byte-identically from the committed input snapshots (`node scripts/youtube-package.mjs <session>/youtube-package/input-snapshot.json <session>/youtube-package`) and their sha256 values are pinned in the committed reports; the roadmap text is preserved in the QA report above. An owner-side `git push` of the prepared patch lands both; this is a storage convenience, not a gate — the sha256 records make the expected pixels verifiable anywhere.
+
+**Status unchanged:** audio, Canva decks, MP4, subtitles, academic audit and owner approval remain open gates (Section 6).
