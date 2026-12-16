@@ -2,7 +2,7 @@
 
 **Last reviewed:** 2026-12-16  
 **Repository:** `saintmi/cadas-video-production`  
-**Branch policy:** one long-lived `main`; short-lived task branches and PRs required by active branch protection  
+**Branch policy:** one long-lived `main`; use short-lived task branches and PRs. GitHub metadata reports `main.protected=true`; exact required-review/check settings remain partially verified.  
 **Operator handoff:** [Canonical CADAS production links, owner source verification, and release gates](OPERATIONS-HANDOFF.md)  
 **Latest verified CI on audited main baseline:** [#1256 SUCCESS — 5/5 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/49438686593), commit `a1ac37b6e8ea533c31cc36d11a5b359c085edefb` (2026-12-16 audit reconciliation). Jobs: verify, API container, renderer container, database migration smoke, and player browser smoke. Historical verified baselines retained for reference only: #1166, #1087, #462 and #231. Documentation and code commits after this SHA still require their own CI evidence.
 
