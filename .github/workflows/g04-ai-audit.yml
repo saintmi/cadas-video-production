@@ -47,6 +47,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      GEMINI_CREDENTIALS_JSON: ${{ secrets.GEMINI_CREDENTIALS_JSON }}
+      GEMINI_API_KEYS_JSON: ${{ secrets.GEMINI_API_KEYS_JSON }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL_ID: gemini-3.8-flash
       GEMINI_EVALUATOR_MODEL_ID: gemini-4-carbon
@@ -62,8 +65,8 @@ jobs:
           cache: npm
       - name: Require authorized Gemini secret
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::Add one owner-authorized GEMINI_API_KEY repository secret before running the G04 AI audit."
+          if [ -z "$GEMINI_CREDENTIALS_JSON" ] && [ -z "$GEMINI_API_KEYS_JSON" ] && [ -z "$GEMINI_API_KEYS" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Configure GEMINI_CREDENTIALS_JSON (preferred) or a legacy Gemini key-pool secret before running the G04 AI audit."
             exit 1
           fi
       - name: Regenerate lockfile and install dependencies
