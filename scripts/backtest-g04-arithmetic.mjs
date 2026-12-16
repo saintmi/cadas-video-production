@@ -14,7 +14,7 @@ const quotient = (dividend, divisor) => ({
 });
 const checks = [
   { chapter: "g04-m01", label: "10,000 five-place decomposition", evidence: ["1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1"], actual: 1 * 10000 + 0 * 1000 + 0 * 100 + 0 * 10 + 0 * 1, expected: 10000 },
-  { chapter: "g04-m01", label: "10,000 five-place decomposition", evidence: ["1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1"], actual: 1 * 10000 + 0 * 1000 + 0 * 100 + 0 * 10 + 0 * 1, expected: 10000 },
+  { chapter: "g04-m01", label: "round 3,480 to nearest hundred", evidence: ["3.480", "3.400", "3.500"], actual: Math.round(3480 / 100) * 100, expected: 3500 },
   { chapter: "g04-m01", label: "round 4,860 to nearest hundred", evidence: ["4.860", "4.800", "4.900"], actual: Math.round(4860 / 100) * 100, expected: 4900 },
   { chapter: "g04-m01", label: "read 8,070", evidence: ["8.070"], actual: 8000 + 70, expected: 8070 },
   { chapter: "g04-m01", label: "digit value 6 in 4,062", evidence: ["4.062"], actual: 6 * 10, expected: 60 },
@@ -99,10 +99,6 @@ const checks = [
 ];
 
 const failures = [];
-const m01Raw = contents.get("g04-m01") ?? "";
-const explicitTenThousand = "1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1";
-if (!m01Raw.includes(explicitTenThousand)) failures.push("g04-m01: 10.000 must show all five digit × place-value contributions");
-if (m01Raw.includes("10.000 = 10.000 + 0 + 0 + 0 + 0")) failures.push("g04-m01: ambiguous legacy 10.000 decomposition notation remains");
 const m01Raw = contents.get("g04-m01") ?? "";
 const explicitTenThousand = "1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1";
 if (!m01Raw.includes(explicitTenThousand)) failures.push("g04-m01: 10.000 must show all five digit × place-value contributions");
