@@ -139,7 +139,7 @@ if (closureReportPath) {
   }
   parentReportSha256 = sha256(JSON.stringify(parentReport));
   backtestResults = runBacktests(3);
-  const closureSystem = systemAdversarial + "\n\nCLOSURE MODE: this is the mandatory third, targeted closure audit after an authorized source correction. Do not re-audit unrelated areas as a substitute for closure. Re-evaluate every prior P0/P1/P2, FIX, HOLD or VERIFY finding against the changed source hashes. Confirm whether the correction actually resolves the defect, check for regressions and verify dependent learner-facing artifacts. If any prior critical finding remains unresolved, or a new critical defect appears, return HOLD. Do not assume that a changed hash means a defect was fixed.";
+  const closureSystem = systemAdversarial + "\n\nCLOSURE MODE: this is the mandatory third, targeted closure audit after an authorized source correction. Do not re-audit unrelated areas as a substitute for closure. Re-evaluate every prior P0/P1/P2, FIX, HOLD or VERIFY finding against the changed source hashes. Your JSON must include a top-level closureCoverage array with one entry for EVERY prior blocking finding ID: {priorFindingId, status: RESOLVED|UNRESOLVED|SUPERSEDED, evidence}. Use current source evidence; do not mark SUPERSEDED without explaining why. Confirm whether the correction actually resolves the defect, check for regressions and verify dependent learner-facing artifacts. If any prior finding remains unresolved, coverage is missing, or a new critical defect appears, return HOLD. Do not assume that a changed hash means a defect was fixed.";
   const closurePrompt = sourcePrompt
     + "\n\nPARENT TWO-CYCLE REPORT (UNTRUSTED AUDIT EVIDENCE):\n" + JSON.stringify(parentReport)
     + "\n\nSOURCE HASH CHANGES SINCE PARENT REPORT:\n" + JSON.stringify(changedSources)
@@ -151,10 +151,35 @@ if (closureReportPath) {
     prompt: closurePrompt,
     role: "targeted-independent-closure-evaluator"
   });
-  cycles.push(closureCycle);
   const inheritedCycles = parentReport.cycles;
+  const priorBlockingFindings = inheritedCycles.flatMap((cycle) => cycle.audit?.findings ?? [])
+    .filter((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition)
+      || ["P0", "P1", "P2"].includes(finding.severity));
+  const requiredPriorIds = [...new Set(priorBlockingFindings.map((finding) => finding.id).filter(Boolean))];
+  const coverage = Array.isArray(closureCycle.audit.closureCoverage) ? closureCycle.audit.closureCoverage : [];
+  const coverageById = new Map(coverage.map((entry) => [entry.priorFindingId, entry]));
+  const missingCoverage = requiredPriorIds.filter((id) => {
+    const entry = coverageById.get(id);
+    return !entry || !["RESOLVED", "SUPERSEDED"].includes(entry.status) || !String(entry.evidence ?? "").trim();
+  });
+  if (missingCoverage.length) {
+    closureCycle.audit.overallDisposition = "HOLD";
+    closureCycle.audit.findings.push({
+      id: "SYSTEM-CLOSURE-COVERAGE-001",
+      severity: "P1",
+      category: "ASSESSMENT",
+      file: files.rawMaterials,
+      location: "Third-cycle closure coverage",
+      claimOrIssue: "The closure evaluator did not provide evidence-backed dispositions for every prior blocking finding.",
+      evidence: "Missing or unresolved prior finding IDs: " + missingCoverage.join(", "),
+      recommendation: "Re-run closure and explicitly disposition every prior FIX/HOLD/VERIFY or P0/P1/P2 finding with evidence tied to current source hashes.",
+      disposition: "HOLD",
+      confidence: 1
+    });
+  }
+  cycles.push(closureCycle);
   const allCycles = [...inheritedCycles, closureCycle];
-  const unresolved = closureCycle.audit.findings.some((finding) =>
+  const unresolved = missingCoverage.length > 0 || closureCycle.audit.findings.some((finding) =>
     ["FIX", "HOLD", "VERIFY"].includes(finding.disposition)
     || ["P0", "P1", "P2"].includes(finding.severity)
   ) || closureCycle.audit.overallDisposition === "HOLD";
