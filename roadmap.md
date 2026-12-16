@@ -212,7 +212,7 @@ Still requiring document reconciliation:
 
 ### 0.1 Authority and boundaries
 
-This roadmap is the **program-level master execution contract** for the CADAS Automatic Material Generator across all subjects, grades, curricula and future material domains. It is maintained in `saintmi/cadas-video-production`, which owns generator orchestration, production manifests, assets, QA and release workflows. It governs integrated generator work in this repository and explicitly scoped integrations in supporting CADAS repositories; each supporting repository's own product/technical contracts remain authoritative for its implementation details. It governs:
+This document is the **production-domain execution ledger** for the CADAS Automatic Material Generator across subjects, grades, curricula and material domains. It is maintained in `saintmi/cadas-video-production`, which owns generator orchestration, production manifests, assets, QA and release workflows. It records detailed production tasks, checklists, status, evidence and next actions for this repository. It is subordinate to the sole program-level roadmap at [`saintmi/cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md), which alone governs cross-repository ownership, program scope, priorities, dependencies, architecture decisions and integrated acceptance gates. This ledger must not create competing cross-repository decisions or gates; any such decision must first be recorded in the canonical application roadmap. It governs:
 - what work is authorized;
 - why the work exists;
 - what is in scope and out of scope;
@@ -233,7 +233,7 @@ This roadmap does **not** replace canonical academic source documents or technic
 
 If this roadmap conflicts with an academic source, the academic source controls academic content. If it conflicts with a technical contract, the relevant technical contract controls implementation details. The roadmap must then be updated through change control; developers must not silently choose a third interpretation.
 
-No parallel roadmap, private task list, chat message, or developer interpretation may override this document. A task can link to supporting detail, but its scope and acceptance criteria must be represented here.
+This ledger does not override the canonical program roadmap. No private task list, chat message, or developer interpretation may override either document. Cross-repository decisions and integrated gates belong in the canonical application roadmap; detailed production execution evidence and domain tasks belong here.
 
 ### 0.2 Non-negotiable execution rules
 
@@ -564,9 +564,11 @@ Findings identify severity, evidence/source IDs, affected artifact/version, exac
 
 ### 3.4C AI model, gateway, prompt and evidence architecture
 
+**Authority:** this section is production-domain implementation detail under canonical roadmap Section 10.28. The canonical roadmap controls cross-repository architecture and acceptance gates. The linked AI research record is supporting detail pending owner approval.
+
 The initial general-purpose CADAS AI model recommendation is `gemini-3.8-flash` on the Gemini Developer API. The initial Voice Studio TTS baseline remains the separate `gemini-3.8-flash-lite-tts` model with Charon. Do not confuse TTS with text reasoning. Source refinement, learning design/HTML content selection, renderer selection, script/storyboard generation and rendered-output evaluation are separate AI tasks with separate prompt versions, schemas, effort settings, datasets and acceptance gates. They may initially share the same base general-purpose model; they are not one generic prompt or one generic backtest.
 
-The independent evaluator candidate is `gemini-4-argon` on the Gemini platform API surface, conditional on a real credential/API-surface, billing, region, latency and benchmark verification. An additional call to the same model is a self-critique, not an independent evaluator. If Argon cannot be used with an approved credential path, use a genuinely separate external evaluator model/provider.
+The independent evaluator candidate remains `gemini-4-argon` on the Gemini platform API surface, conditional on confirmation of the actual Agent Platform API route, project access, approved credentials, billing, region, latency and task benchmark. Google's current official lifecycle table lists Argon as available (released 2026-10-13; retirement 2027-10-13 or later); it is not marked deprecated there. Availability in the lifecycle table does not prove access through the existing Developer API key. An additional call to the same model is a self-critique, not an independent evaluator. If Argon cannot be used through an approved credential/API path or fails the benchmark, use a genuinely separate external evaluator model/provider.
 
 The AI gateway belongs in the CADAS Video Production server/control plane and durable workers. Proposed implementation boundaries are `src/server/ai/` for model routing, credential resolution, task contracts, schemas and request validation; `worker/ai/` for long-running AI jobs; and one canonical versioned prompt registry at `prompts/ai/<task>/<version>.md`. Confirm exact current paths before implementation; do not create duplicate prompt stores. Browser code and student HTML must never call Gemini directly.
 
@@ -711,8 +713,8 @@ This is the **operational checklist** for the entire program. It is intentionall
 - [ ] Pin exact model IDs and API surfaces; do not use a moving latest alias.
 - [ ] Set task-level effort policy: source refinement HIGH; lesson design/content selection MEDIUM; extraction and renderer recommendation LOW/MEDIUM, subject to benchmark.
 - [ ] Keep TTS separate: `gemini-3.8-flash-lite-tts` with Charon remains the Voice Studio baseline.
-- [ ] Benchmark `gemini-3.5-flash-lite` only for low-risk extraction/normalization before any adoption.
-- [ ] Evaluate `gemini-4-argon` as an independent evaluator candidate; prove API surface, credentials, billing, region, cost and task benchmark before production use.
+- [ ] Keep `gemini-3.5-flash-lite` as a valid optional low-risk extraction/normalization candidate (Google lists it as available); benchmark quality, lifecycle, cost and project access before adoption.
+- [ ] Evaluate `gemini-4-argon` as a valid but API-surface-conditional independent evaluator candidate; prove Agent Platform route, credentials, billing, region, cost and task benchmark before production use.
 - [ ] If the independent Gemini evaluator cannot be used, choose an independent external model/provider; do not label same-model self-critique as independent.
 - [ ] Record lifecycle/retirement monitoring, model migration tests, rollback and monthly review.
 - [x] Publish the dated model/architecture research record with official source links and current Voice Studio model configuration in `docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md`.
