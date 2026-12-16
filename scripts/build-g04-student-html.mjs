@@ -97,7 +97,7 @@ for (const code of chapterCodes) {
       : '<video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ' + escapeHtml(sessionId) + '"><source src="./media/' + escapeHtml(delivery.videoId) + '.mp4" type="video/mp4">Browser tidak mendukung video.</video><p class="video-status" role="status">Aset video final belum tersedia. Video YouTube final belum terbit/terverifikasi. Gunakan scene animasi dan materi interaktif di halaman ini; slot video lokal aktif setelah aset final tersedia.</p>';
     const studentTaskPrompt = htmlTask.replace(/^H-G04-M\d{2}-C\d-O[123]:\s*/, "").trim();
     if (!studentTaskPrompt || /^(?:H-G04-M\d{2}-C\d-O[123]:|G04-M01-(?:D\d{2}|T\d{2}))/i.test(studentTaskPrompt)) {
-      throw new Error(\`${code}/${sessionId}: guided task prompt contains an internal authoring ID or is empty\`);
+      throw new Error(`${code}/${sessionId}: guided task prompt contains an internal authoring ID or is empty`);
     }
     const hintParts = [...delivery.hints.matchAll(/H([123]):\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g)];
     const feedback = delivery.hints.split("Feedback:")[1]?.trim() ?? "Periksa kembali alasan dan satuan jawabanmu.";
