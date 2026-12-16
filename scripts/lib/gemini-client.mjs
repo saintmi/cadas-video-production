@@ -231,6 +231,8 @@ export async function generateGeminiJson({
           throw lastError;
         }
         throw error;
+      } finally {
+        clearTimeout(timeout);
       }
     }
     throw lastError ?? new Error("No eligible Gemini API key remains.");
