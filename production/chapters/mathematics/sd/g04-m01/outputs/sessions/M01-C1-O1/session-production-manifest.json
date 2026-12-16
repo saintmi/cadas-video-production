@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — cycle-1 AI audit identified AUD-001–004; learner prompts, hint alignment, no-transfer-answer leakage, and conditional ten-thousands rack have been revised. O2 boundary feedback now explicitly names all five positions. Run exact-head deterministic and Chromium backtests; live second AI cycle was blocked by Gemini 429 quota exhaustion. Do not reuse the previous HOLD report as approval."
+      "result": "PASS — CI #1634 / run 49779216225 passed 5/5, including G04 preflight, arithmetic (83 fixtures), session-map, delivery-map, HTML preview, narration and Chromium player smoke. This is technical verification only; AI two-cycle audit remains HOLD because cycle 2 hit Gemini 429 quota exhaustion, and workload/academic/owner approvals remain pending."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T10:49:01.703Z"
+  "generatedAt": "2026-12-16T10:52:10.909Z"
 }
