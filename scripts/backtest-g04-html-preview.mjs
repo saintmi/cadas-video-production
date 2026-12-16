@@ -76,7 +76,7 @@ for (let index = 1; index <= 9; index += 1) {
         }
       }
     }
-        const requiredTenThousandBoundary = ["Batas 10.000", "PULUH RIBUAN", "10.000 + 0 + 0 + 0 + 0", "puluh ribuan"];
+        const requiredTenThousandBoundary = ["Batas 10.000", "PULUH RIBUAN", "1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1", "puluh ribuan"];
     for (const evidence of requiredTenThousandBoundary) {
       if (!html.toLocaleLowerCase("id").includes(evidence.toLocaleLowerCase("id"))) failures.push("G04-M01: inclusive 10,000 student boundary missing: " + evidence);
     }
