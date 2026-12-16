@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O2",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "cb75806716935d64e37bb17befd4aedea9964292",
+  "sourceCommitAtAudit": "f38b7c03bb49950043622f538bfda94f89033371",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -22,11 +22,11 @@
   "lockedSources": {
     "raw-materials": {
       "path": "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
-      "sha256": "63d84b464bd2a73d13bd419c7e8cc03856950fcef6e9d9b0b14af9fb13b8d41d"
+      "sha256": "fda7773b8401a2c32938051f2b397376250f59480d3849fa02da87add80b3770"
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "76733a9821a4c70e26eea08c6a8f9907633692f85a6e47a2dbd15978081c156c"
+      "sha256": "79e59123908f05da84fc34da7e258a77c15e8ad705b6d324e0552ce8708aff92"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PASS 3/3 (O1 895w, O2 682w, O3 824w); validator rerun at branch head cb7580671693; CI green 5/5 jobs on every branch commit"
+      "result": "PENDING_REVALIDATION — guided O1 task updated to 6.004 after AUD-001; rerun validator and CI on the refreshed source/manifest commit before claiming PASS."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
