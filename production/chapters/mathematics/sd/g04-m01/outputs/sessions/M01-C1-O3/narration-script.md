@@ -48,7 +48,7 @@
 **Teks layar:** 4.860 → perkiraan 4.900 · "jarak 40 < 140" · label "estimasi kontekstual CADAS".
 
 > Misi terakhir sebelum keluar gerbang: menaksir muatan gudang. Papan petunjuk menulis: gudang menyimpan empat ribu delapan ratus enam puluh paket. Petugas meminta perkiraan ke ratusan terdekat.
-> Ratusan terdekat di sekitar kode itu apa? empat ribu delapan ratus dan lima ribu. Hitung jaraknya. Dari empat ribu delapan ratus enam puluh ke empat ribu sembilan ratus ada empat puluh paket. Ke lima ribu ada seratus empat puluh paket. Jarak terdekat adalah empat puluh, jadi perkiraan yang masuk akal adalah empat ribu sembilan ratus.
+> Dua patokan yang dibandingkan itu apa? empat ribu sembilan ratus dan lima ribu. Hitung jaraknya. Dari empat ribu delapan ratus enam puluh ke empat ribu sembilan ratus ada empat puluh paket. Ke lima ribu ada seratus empat puluh paket. Jarak terdekat adalah empat puluh, jadi perkiraan yang masuk akal adalah empat ribu sembilan ratus.
 > Perhatikan, ini perkiraan, bukan nilai tepat.
 > Cara memeriksa kewajaran: kembalikan perkiraan ke konteksnya. Kalau gudang berisi sekitar empat ribu sembilan ratus paket, apakah muatan truk besar masih masuk akal? Kalau perkiraanmu melompat ke lima ribu atau turun ke empat ribu, periksa lagi jarak yang kamu hitung. Perkiraan dipakai ketika angka pas tidak dibutuhkan, misalnya memperkirakan muatan truk atau isi rak. Satu catatan penting: latihan perkiraan seperti ini adalah konteks yang dirancang CADAS untuk melatih penalaran kewajaran, bukan kutipan subbab buku. Kalau kodenya berada tepat di tengah dua ratusan, konvensi pembulatannya mengikuti kesepakatan gurumu. Selalu sebutkan alasan dan patokanmu, bukan sekadar menebak.
 
