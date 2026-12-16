@@ -156,8 +156,7 @@ export async function generateGeminiJson({
   const keyScheduler = apiKey ? null : (scheduler ?? getDefaultScheduler());
   let attempts = 0;
   let lastError;
-  try {
-    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       attempts += 1;
       const lease = apiKey
         ? { key: apiKey, index: 0, projectId: "explicit-single-key", accountAlias: null, release() {} }
