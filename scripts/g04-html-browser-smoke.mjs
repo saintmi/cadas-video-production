@@ -49,6 +49,7 @@ try {
   assert.equal(await numeria.locator("#numeria-number").innerText(), "10.000", "the inclusive upper bound must be selectable");
   assert.equal(await numeria.locator('[data-value="0"]').innerText(), "10.000", "10.000 must occupy the ten-thousands place");
   assert.equal(await numeria.locator('[data-digit="4"]').innerText(), "0", "10.000 must retain its ones-place zero");
+  assert.equal(await numeria.locator("#numeria-decomp").innerText(), "10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1", "10.000 must expose all five digit × place-value contributions");
   await numeria.locator('[data-number="3286"]').click();
   const first = page.locator('.session[data-session="M01-C1-O1"]');
   await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
