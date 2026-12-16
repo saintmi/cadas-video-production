@@ -987,13 +987,25 @@ This is the **operational checklist** for the entire program. It is intentionall
 
 
 **P4.7 — Gemini gateway and task router (LD-007)**
-- [ ] Implement server-only Gemini client/gateway using the approved API surface and secret.
-- [ ] Implement model registry and task-to-model/effort routing.
-- [ ] Implement durable worker jobs, idempotency, timeout, bounded retry/backoff and quota stop behavior.
-- [ ] Implement request/usage/cost metadata, redacted logs and model-run manifests.
+- [x] Implement server-only Gemini client/gateway using the approved Gemini Developer API surface; preserve the legacy single-key variable for compatibility.
+- [x] Implement multi-key credential loading for `GEMINI_API_KEYS_JSON` (JSON array) or `GEMINI_API_KEYS` (comma/newline/semicolon separated) with duplicate removal and a 200-key safety cap.
+- [x] Implement process-local round-robin selection, per-key cooldown after HTTP 429/RESOURCE_EXHAUSTED and transient 5xx, and per-key disablement after 401/403. Requests remain bounded by maxAttempts; credentials are never logged or returned.
+- [x] Preserve model ID, usage metadata, request ID, attempt count and selected key slot (slot number only) in returned request metadata.
+- [ ] Add automated tests for 152-key rotation, duplicate/invalid configuration, 401/403 disablement, 429 cooldown, 503 recovery, exhausted pool, timeout, structured JSON and legacy single-key compatibility.
+- [ ] Move scheduler state/leases into the durable shared control plane before multi-process/worker production deployment; process-local cooldown is not shared across concurrent GitHub jobs, containers or Vercel instances.
+- [ ] Add provider-project identity/quota grouping so keys belonging to the same Google Cloud project share one project-level quota budget; do not assume 152 credentials equal 152 independent quotas.
+- [ ] Verify model-specific quota, RPM/TPM, daily limits and billing across projects using authorized Google Cloud inventory; do not rotate projects/keys to evade provider limits.
+- [ ] Implement request/usage/cost metadata, redacted logs, immutable model-run manifests and a shared operator dashboard.
 - [ ] Validate structured outputs against versioned schemas before persistence or compilation.
 - [ ] Test missing/invalid credentials, 401/403/429, timeout, malformed output and duplicate jobs.
 - [ ] Prove no Gemini credential or direct model request exists in browser/student HTML.
+
+**Multi-key operating policy (2026-12-16):**
+- 152 available key values are a credential inventory, not evidence of 152 independent quota buckets. The true quota boundary must be identified by Google project, model, region/API surface and billing tier.
+- Rotation is workload distribution only. It must not be used to evade HTTP 429/RESOURCE_EXHAUSTED; keys belonging to the same Google project share one aggregate quota and cooldown.
+- Recommended secret payload: `GEMINI_API_KEYS_JSON` as a server-side JSON array populated from an approved secret manager. Never commit key strings to Git, PR text, manifests, logs, artifacts or student HTML. Keep `GEMINI_API_KEY` only as a migration fallback.
+- First rollout requires a single-process smoke test with a non-sensitive prompt and a hard request budget. Multi-worker deployment remains blocked until shared quota accounting/locking is available and all credentials are grouped by their actual Google project IDs.
+- A completed AI audit must not restart from cycle 1 solely because the selected key changed; retain idempotent per-cycle results and retry only the failed cycle against identical input/prompt/model hashes.
 
 **P4.8 — Versioned AI prompt registry (LD-008)**
 - [ ] Create one canonical prompt registry in the approved repository path.
