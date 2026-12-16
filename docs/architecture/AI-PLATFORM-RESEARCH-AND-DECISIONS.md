@@ -30,7 +30,7 @@
 | Independent deep evaluator candidate | `gemini-4-argon` (Gemini platform; conditional) | HIGH | Separate evaluator report | Frontier reasoning candidate; API surface and credential compatibility must be verified |
 | TTS narration | `gemini-3.8-flash-lite-tts` | TTS-specific | Audio bytes | Existing Voice Studio model and Charon voice |
 
-Optional low-cost model `gemini-3.5-flash-lite` may be benchmarked later for simple extraction, tagging or normalization. It is not a default until quality, lifecycle, and cost tests pass. Do not add models merely to make the architecture look sophisticated.
+Optional low-cost model `gemini-3.5-flash-lite` is an available Gemini model (Google lifecycle table: released 2026-07-21; retirement 2027-07-21 or later) and may be benchmarked for simple extraction, tagging or normalization. It is not a default until project access, quality, lifecycle, and cost tests pass. Do not add models merely to make the architecture look sophisticated.
 
 ### 2.2 Why not force one model for every job?
 
@@ -41,6 +41,8 @@ Material refinement, lesson-content selection, script generation, renderer selec
 - **Post-render evaluation:** it inspects actual video/HTML output, not just the prompt or source JSON.
 
 The base model can initially be shared to simplify credentials and operations. Task-specific prompts, schemas, effort levels, datasets, evaluators and PASS gates must remain separate. Model routing can change only after head-to-head task benchmarks and a recorded decision.
+
+**Official lifecycle correction (2026-12-16):** the independent audit report incorrectly described `gemini-4-argon` as deprecated and `gemini-3.5-flash-lite` as unverified. Google's current [model lifecycle table](https://docs.cloud.google.com/gemini/platform/models/model-versions) lists Argon with retirement 2027-10-13 or later and Flash-Lite with retirement 2027-07-21 or later. The [supported-model matrix](https://firebase.google.com/docs/ai-logic/models) identifies model availability by API surface. These entries remain conditional candidates only; actual CADAS project entitlement, API endpoint, credentials, billing, and benchmark must be tested. The Gemini 3.8 TTS workflow must pin the documented `v1beta` speech-generation API route and verify the Voice Studio request/response contract against [official speech-generation documentation](https://ai.google.dev/gemini-api/docs/speech-generation).
 
 ### 2.3 Model lifecycle controls
 
