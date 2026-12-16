@@ -3100,9 +3100,9 @@ The two-cycle requirement above has moved from specification into a G04 pilot im
 - Cycle 2: adversarial evaluator using a distinct `gemini-4-argon` model ID and separate prompt. Both calls currently use the same Gemini provider/API credential path; this is not separate-provider external audit.
 - Each cycle runs deterministic arithmetic, session-map and delivery-map checks; M01 also runs narration and HTML-preview backtests. A deterministic failure blocks model evaluation.
 - Combined report: `gemini-layered-source-audit-v2.json`, with source hashes, model/prompt/request metadata, findings and third-cycle requirement.
-- **Not yet verified:** live `gemini-4-argon` access using the configured API credential, successful exact-head CI, live two-cycle output quality, authorized AI refinement diff workflow, and automated third-cycle closure.
+- **Not yet verified:** live `gemini-4-argon` access using the configured API credential, live two-cycle output quality, and live execution of third-cycle closure. Reviewable AI-proposed source diffs and their authorized human-apply workflow remain future work.
 - CI #1555 / run 49764518963 failed on earlier head `76557259` at the G04 preflight because raw/theme O3 session rows differed. The rows were subsequently aligned and O2's five-position boundary coverage added; the failed run must not be presented as current-head CI.
-- G04-M01 remains HOLD until exact-head CI, live AI audit, formal independent external audit, qualified academic review, renewed owner approval and workload evidence pass.
+- G04-M01 remains HOLD until the live AI audit, formal independent external audit, qualified academic review, renewed owner approval and workload evidence pass. Exact-head technical CI is PASS but does not satisfy these academic gates.
 
 
 ### 3.4D Third-cycle closure implementation and current verification (2026-12-16)
