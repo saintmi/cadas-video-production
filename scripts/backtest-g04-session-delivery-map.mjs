@@ -56,18 +56,19 @@ const rawM01ById = new Map(rawM01Rows.map((line) => [line.split("|")[1].trim(), 
 const rawO1 = rawM01ById.get("M01-C1-O1") ?? [];
 const rawO2 = rawM01ById.get("M01-C1-O2") ?? [];
 const rawO3 = rawM01ById.get("M01-C1-O3") ?? [];
-if (!rawO1[4]?.includes("Tuliskan cara membaca 6.004") || /H-G04-M01-C1-O1:|G04-M01-D01/.test(rawO1[4] ?? "")) failures.push("M01-O1: guided prompt must be student-facing, not an internal task ID");
+if (!rawO1[4]?.startsWith("H-G04-M01-C1-O1: Tuliskan cara membaca 6.004") || /G04-M01-D01/.test(rawO1[4] ?? "")) failures.push("M01-O1: raw guided task must retain its source ID and a complete learner prompt");
 if (!m01O1.includes("6.004") || !m01O1.includes("dua nol") || !m01O1.includes("ratusan") || !m01O1.includes("puluhan")) failures.push("M01-O1: hints/feedback must address the two internal zeros in 6.004");
 if (m01O1.includes("10.000") || m01O1.includes("puluh ribuan")) failures.push("M01-O1: boundary 10.000 hints must not replace the 6.004 reading task");
-if (!rawO2[4]?.includes("nilai tempat dan nilai digit angka 5 pada 4.052") || /H-G04-M01-C1-O2:|G04-M01-D02|G04-M01-T04/.test(rawO2[4] ?? "")) failures.push("M01-O2: guided prompt must be a complete student instruction, not internal task IDs");
+if (!rawO2[4]?.startsWith("H-G04-M01-C1-O2: Tentukan nilai tempat dan nilai digit angka 5 pada 4.052") || /G04-M01-D02|G04-M01-T04/.test(rawO2[4] ?? "")) failures.push("M01-O2: raw guided task must retain its source ID and a complete learner prompt");
 if (!m01O2.includes("puluh ribuan") || !m01O2.includes("10.000") || !m01O2.includes("lima posisi")) failures.push("M01-O2: place-value/decomposition feedback must retain the 10.000 boundary");
-if (!rawO3[4]?.includes("3.860") || /H-G04-M01-C1-O3:|G04-M01-T0[13]/.test(rawO3[4] ?? "")) failures.push("M01-O3: guided prompt must use a fresh student-facing example");
+if (!rawO3[4]?.startsWith("H-G04-M01-C1-O3: Sebuah gudang mencatat 3.860 paket") || /G04-M01-T0[13]/.test(rawO3[4] ?? "")) failures.push("M01-O3: raw guided task must retain its source ID and a fresh learner-facing example");
 if (!m01O3Cells[8]?.includes("3.860") || !m01O3Cells[8]?.includes("3.800") || !m01O3Cells[8]?.includes("3.900") || !m01O3Cells[8]?.includes("Jarak ke 3.800 = 60") || !m01O3Cells[8]?.includes("ke 3.900 = 40")) failures.push("M01-O3: guided hints/feedback must solve 3.860 using adjacent hundreds 3.800 and 3.900");
 if (/3\.480|3\.500|3\.400/.test(m01O3Cells[8] ?? "")) failures.push("M01-O3: guided feedback must not leak the 3.480 transfer answer");
 if (!rawO3[5]?.includes("Jarak ke 3.800 = 60") || !rawO3[5]?.includes("ke 3.900 = 40")) failures.push("M01-O3: raw-materials hint ladder must match the student-safe delivery map");
 if (m01O3.includes("3.500 daripada 5.000") || m01O3.includes("ke 5.000 = 140")) failures.push("M01-O3: invalid nearest-hundred comparator remains");
 
 const generator = fs.readFileSync(path.resolve("scripts/build-g04-student-html.mjs"), "utf8");
+if (!generator.includes("const studentTaskPrompt = htmlTask.replace") || !generator.includes("<h3>Latihan terbimbing</h3><p>${escapeHtml(studentTaskPrompt)}</p>")) failures.push("student HTML generator must strip internal guided-task IDs from visible learner prompts");
 if (!generator.includes("G04-SESSION-STUDENT-DELIVERY-MAP.md")) failures.push("student HTML generator must read canonical delivery map");
 if (generator.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("generator references retired delivery source");
 if (content.includes("G04-SESSION-DELIVERY-MAP.md")) failures.push("canonical map references retired delivery source");
