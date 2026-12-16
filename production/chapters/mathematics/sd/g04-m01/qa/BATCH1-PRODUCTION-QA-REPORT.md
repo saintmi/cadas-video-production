@@ -162,7 +162,7 @@ None of the three matches `slide-plan-canva.md` per session (O1 = 10 slides endi
 
 ## 18. Gemini AI Source Audit #5 — findings and current disposition (2026-12-16)
 
-**Run:** GitHub Actions `G04 AI Source Audit` #5, run ID `49693492624`, input commit `27bf2c2d1fff7db3abf26bc47c7ed3913adcc65a`, model `gemini-3.8-flash`. Result artifact: `g04-ai-source-audit-G04-M01-27bf2c2d1fff7db3abf26bc47c7ed3913adcc65a` (JSON, SHA-256 `f050bac2fc70ebac309d7d847462b32313cbce9e57554009034b39636c07fa58`). Overall disposition: **HOLD**. This was a scoped source-dossier audit, not a full independent academic/software audit; `chapter.json` therefore correctly remains `externalAudit=NOT_RUN`.
+**Run:** GitHub Actions `G04 AI Source Audit` #5, run ID `49693492624`, input commit `27bf2c2d1fff7db3abf26bc47c7ed3913adcc65a`, model `gemini-3.8-flash`. Result artifact: `g04-ai-source-audit-G04-M01-27bf2c2d1fff7db3abf26bc47c7ed3913adcc65a` (JSON, SHA-256 `f050bac2fc70ebac309d7d847462b32313cbce9e57554009034b39636c07fa58`). Overall disposition: **HOLD**. This was a scoped source-dossier audit, not a full independent academic/software audit; `chapter.json` therefore correctly remains `externalAudit=NOT_RUN`. The run #5 source hashes predate the subsequent 6.004 guided-task correction and reference cleanup; do not reuse run #5 as a PASS for the revised source. A fresh source-audit run is required on the latest PR head.
 
 | Finding | Severity | Current disposition | Evidence / remaining gate |
 |---|---|---|---|
