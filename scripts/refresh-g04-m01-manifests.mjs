@@ -22,6 +22,7 @@ for (const session of sessions) {
   const manifestPath = path.join(base, session, "session-production-manifest.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const changes = [];
+  let evidenceInvalidated = false;
   for (const [key, entry] of Object.entries(manifest.artifacts ?? {})) {
     const filePath = path.join(base, session, entry.path);
     const buf = readFileSync(filePath);
@@ -29,6 +30,7 @@ for (const session of sessions) {
     const bytes = buf.length;
     if (entry.sha256 !== sha || entry.bytes !== bytes) {
       changes.push(`${key}: ${entry.sha256.slice(0, 12)}/${entry.bytes}B -> ${sha.slice(0, 12)}/${bytes}B`);
+      evidenceInvalidated = true;
       entry.sha256 = sha;
       entry.bytes = bytes;
     }
@@ -40,6 +42,7 @@ for (const session of sessions) {
     const sha = createHash("sha256").update(buf).digest("hex");
     if (entry.sha256 !== sha) {
       changes.push(`lockedSources.${key}: ${entry.sha256.slice(0, 12)} -> ${sha.slice(0, 12)}`);
+      evidenceInvalidated = true;
       entry.sha256 = sha;
     }
   }
@@ -48,14 +51,13 @@ for (const session of sessions) {
     manifest.sourceCommitAtAudit = HEAD;
   }
   const qa = manifest.qa ?? {};
-  const oldBacktest = qa.deterministicBacktest?.result;
-  qa.deterministicBacktest = {
-    command: "node scripts/backtest-g04-m01-narration.mjs",
-    result: `PASS 3/3 (O1 895w, O2 682w, O3 824w); validator rerun at branch head ${HEAD.slice(0, 12)}; CI green 5/5 jobs on every branch commit`
-  };
-  if (oldBacktest && oldBacktest !== qa.deterministicBacktest.result) changes.push(`qa.deterministicBacktest: "${oldBacktest}" -> "${qa.deterministicBacktest.result}"`);
-  const oldUnit = qa.youtubePackageUnitTests?.result;
-  if (oldUnit && oldUnit !== "PASS 10/10") { qa.youtubePackageUnitTests.result = "PASS 10/10"; changes.push(`qa.youtubePackageUnitTests: "${oldUnit}" -> "PASS 10/10"`); }
+  if (evidenceInvalidated) {
+    qa.deterministicBacktest = {
+      command: "node scripts/backtest-g04-m01-narration.mjs",
+      result: "PENDING — source or artifact hashes changed; rerun deterministic backtests and exact-head CI before recording PASS."
+    };
+    changes.push("QA evidence invalidated: deterministic backtest reset to PENDING");
+  }
   manifest.qa = qa;
   manifest.generatedAt = new Date().toISOString();
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
