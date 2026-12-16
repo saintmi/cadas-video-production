@@ -20,11 +20,11 @@ Revisi dilakukan langsung pada tiga naskah dan tiga file TTS:
 
 | Sesi | Kata TTS saat ini | Blok narasi dan TTS | Kata “titik” di TTS |
 |---|---:|---|---:|
-| M01-C1-O1 | 826 | SINKRON | 0 |
+| M01-C1-O1 | 895 | SINKRON | 0 |
 | M01-C1-O2 | 682 | SINKRON | 0 |
-| M01-C1-O3 | 825 | SINKRON | 0 |
+| M01-C1-O3 | 824 | SINKRON | 0 |
 
-Pemeriksaan ini membandingkan gabungan seluruh blok kutip narasi dengan file TTS setelah normalisasi spasi dan huruf. Ini adalah pemeriksaan konten/sinkronisasi, **bukan** pengukuran durasi audio Charon.
+Jumlah kata dihitung dengan tokenisasi whitespace yang sama dengan validator; isi TTS sama persis dengan gabungan blok kutip narasi setelah normalisasi spasi dan huruf. Ini adalah pemeriksaan konten/sinkronisasi, **bukan** pengukuran durasi audio Charon.
 
 ## 3. Perubahan validator
 
@@ -148,7 +148,7 @@ The run's `verify` and `player-browser-smoke` jobs therefore reflect pre-fix cod
 
 **CI evidence (real runs, not inherited):** every commit pushed to the branch through the repository API has its own CI run, and all are green: CI #1498 (`43fb1d4`, generator/test fix), #1499 (`a0fec4c`, O1 package), #1500 (`7a66791`, O2 package), #1501 (`2c43158`, O3 package), #1502 (`44d3339`, this report) — each 5/5 jobs PASS (`verify`, `player-browser-smoke`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`). Combined with the local backtest battery, the *technical* PASS condition from Section 7 is now met on head `44d3339`. Academic review, media production and owner approval remain HOLD.
 
-**Charon audio (Priority 1) — blocked, no fake success:** the execution environment has neither `CADAS_AUDIO_BASE_URL` nor `CADAS_AUDIO_TOKEN` (both absent from the process environment; `GEMINI_API_KEY` likewise absent). The tool is ready and fail-closed: `npm run voice:generate` (`scripts/generate-narration.mjs`) refuses to run without a base URL and a 32+ character token, and `src/integrations/cadas-audio.ts` `inspectWav` validates the RIFF/WAVE response plus `x-cadas-*`/`x-tts-*` provenance headers. The three session TTS texts (`outputs/sessions/M01-C1-O1/O2/O3/narration-tts.txt`, 826/682/825 words per Section 2) are ready to send unchanged. **No audio was generated in this session.** Request to owner: provide the two environment variables (token must match the Voice Studio automation token; never paste it into chat) in a secure execution environment, then run generation and record real durations.
+**Charon audio (Priority 1) — blocked, no fake success:** the execution environment has neither `CADAS_AUDIO_BASE_URL` nor `CADAS_AUDIO_TOKEN` (both absent from the process environment; `GEMINI_API_KEY` likewise absent). The tool is ready and fail-closed: `npm run voice:generate` (`scripts/generate-narration.mjs`) refuses to run without a base URL and a 32+ character token, and `src/integrations/cadas-audio.ts` `inspectWav` validates the RIFF/WAVE response plus `x-cadas-*`/`x-tts-*` provenance headers. The three session TTS texts (`outputs/sessions/M01-C1-O1/O2/O3/narration-tts.txt`, 895/682/824 words per Section 2) are ready to send unchanged. **No audio was generated in this session.** Request to owner: provide the two environment variables (token must match the Voice Studio automation token; never paste it into chat) in a secure execution environment, then run generation and record real durations.
 
 **Canva (Priority 2) — decks exist as drafts, none matches the per-session final spec; creation not possible from this session:** the connected Canva account (ANTHANOSIUS KOEN BROTO DRIYATMO) was queried directly. Findings per deck (page thumbnails downloaded and inspected one by one):
 
