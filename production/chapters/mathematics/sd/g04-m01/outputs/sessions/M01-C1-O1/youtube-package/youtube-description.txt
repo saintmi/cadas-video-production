@@ -1,3 +1,5 @@
+Kode yang Salah Rak
+Bilangan cacah sampai 10.000
 Video pembelajaran Matematika Kelas 4 SD — Bab Bilangan cacah sampai 10.000 (G04-M01), sesi 1 dari 3: Kode yang Salah Rak.
 
 Kamu adalah Codebreaker junior di Kota Numeria! Menara arsip kota sedang kacau: satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bersama Nara, penjaga arsip, kamu akan belajar membaca dan menulis bilangan sampai 10.000, menggunakan empat posisi untuk bilangan 0–9.999 dan posisi puluh ribuan khusus pada 10.000, serta menjaga nol adalah penjaga posisi yang wajib dijaga.
@@ -8,10 +10,25 @@ Cara pakai: tonton sampai layar jeda prediksi, ikuti instruksinya (tulis jawaban
 
 Catatan: pembagian waktu pada daftar bab di bawah adalah rencana produksi; versi final mengikuti audio terukur sebelum unggah. Materi ini mengikuti kurikulum CADAS (Fase B, Bilangan cacah sampai 10.000) dengan pendekatan pengajaran langkah demi langkah, contoh bertahap, dan umpan balik yang menjelaskan alasan.
 
+Misi cerita: Kota Numeria kehilangan susunan arsip kode pengiriman. Siswa menjadi Codebreaker yang membaca kode, menemukan nilai digit, membongkar susunan angka, dan mengurutkan paket agar arsip kota kembali benar.
+Peranmu: Codebreaker junior. Dunia misi: Kota Numeria dan gudang arsip.
+Pertanyaan pembuka: Bagaimana menemukan kode yang benar ketika satu digit salah tempat dapat mengirim paket ke rak yang keliru?
+
+Materi matematika: Bilangan cacah sampai 10.000
+
 Tujuan pembelajaran:
 • Membaca dan menulis bilangan cacah sampai 10.000
 • Memahami nol sebagai penjaga posisi pada bilangan dengan nol tengah/akhir
 • Membaca bilangan dari nilai tempat terbesar; posisi puluh ribuan digunakan khusus untuk 10.000
 • Menulis bilangan dengan empat posisi sampai 9.999 dan posisi puluh ribuan pada 10.000
 
+00:00 Pembuka: kode yang salah rak
+00:50 Rak nilai tempat dan kode 3.286; batas 10.000
+02:00 Membaca 7.003: nol penjaga posisi
+03:20 Menulis kode dari nama (1.025, 8.070, 6.570)
+04:30 Jeda prediksi: kode 9.005
+05:25 Penutup dan arahan latihan
 
+Materi belajar dan latihan: https://lescadas.site
+
+#CADAS #Pendidikan #Matematika #bilangancacah #nilaitempat #membacabilangan #menulisbilangan #bilangansampai10000
