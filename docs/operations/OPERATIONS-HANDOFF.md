@@ -1,6 +1,8 @@
 # CADAS Production Links & Owner Handoff
 
-**Reviewed:** 2026-12-14 (Batch 0 reconciliation: synchronized with roadmap and blocker register)  
+**Repository role:** `cadas-video-production` is the upstream material supplier; `cadas-cara-cerdas` is the final learner-facing application and acceptance authority. The final cross-repository/product roadmap is [cadas-cara-cerdas/docs/ROADMAP.md](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). This handoff records production operator links and evidence only.
+
+**Reviewed:** 2026-12-16 (repository ownership and supplier role reconciliation)  
 **Purpose:** canonical operator entry points and explicit readiness boundary for the CADAS lesson-production chain.  
 **Release rule:** G04 materials remain drafts until the owner completes source verification and records written academic approval. This document does not grant approval or publish content.
 
