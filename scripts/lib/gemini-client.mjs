@@ -14,17 +14,23 @@ export async function generateGeminiJson({
   const controller = new AbortController();
   const timeout = delayTimer(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
-      signal: controller.signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
-      })
-    });
-    const payload = await response.json().catch(() => ({}));
+    let response;
+    let payload;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+        signal: controller.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+        })
+      });
+      payload = await response.json().catch(() => ({}));
+      if (response.ok || response.status !== 503 || attempt === 2) break;
+      await new Promise((resolve) => delayTimer(resolve, 1000 * (2 ** attempt)));
+    }
     if (!response.ok) {
       const status = response.status;
       const code = payload?.error?.status ?? payload?.error?.code ?? "GEMINI_API_ERROR";
