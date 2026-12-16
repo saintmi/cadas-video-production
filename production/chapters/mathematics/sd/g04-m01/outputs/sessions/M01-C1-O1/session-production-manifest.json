@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O1",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "d5dca7b53f9cefc58e26b4068f4ea19d053da0f5",
+  "sourceCommitAtAudit": "d18555a1f2aa3bcb59ee7802dbede80b5ffde291",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -102,7 +102,7 @@
   "qa": {
     "deterministicBacktest": {
       "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PENDING — O2/O3 delivery, raw/theme and five-place assessment updated; rerun preflight, deterministic backtests, HTML browser smoke and exact-head CI before recording PASS."
+      "result": "PENDING — latest academic and O3 storyboard revisions require exact-head deterministic/browser backtests and CI."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",
@@ -117,5 +117,5 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T09:35:55.482Z"
+  "generatedAt": "2026-12-16T09:36:53.168Z"
 }
