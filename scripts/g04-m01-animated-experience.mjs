@@ -15,7 +15,7 @@ export function renderG04M01AnimatedExperience() {
 .numeria button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 13px;font-weight:800}
 .numeria-example{background:#e5edf6;color:#25425f}.numeria-example[aria-pressed=true]{background:#175b91;color:white;box-shadow:0 4px 12px #175b9140}
 .numeria-number{font-size:clamp(34px,7vw,54px);font-weight:950;letter-spacing:.05em;color:#153d63;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
-.numeria-racks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.numeria-racks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.numeria-racks[data-position-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 .numeria-rack{position:relative;min-height:126px;padding:12px 8px 10px;text-align:center;border-radius:13px;background:linear-gradient(180deg,#fff,#eaf1f8);border:1px solid #d8e2ed;overflow:hidden}
 .numeria-rack-label{font-size:11px;color:#526b83;font-weight:800}.numeria-digit{display:grid;place-items:center;margin:10px auto 7px;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#4e9fe0,#24649e);color:#fff;font-size:28px;font-weight:950;box-shadow:0 7px 15px #174b7735;animation:numeria-pop .38s cubic-bezier(.2,.8,.2,1) both}
 .numeria-rack:nth-child(2) .numeria-digit{background:linear-gradient(145deg,#42bda5,#218875)}.numeria-rack:nth-child(3) .numeria-digit{background:linear-gradient(145deg,#f3b34e,#d88922)}.numeria-rack:nth-child(4) .numeria-digit{background:linear-gradient(145deg,#a58be9,#7355bd)}
@@ -42,8 +42,8 @@ export function renderG04M01AnimatedExperience() {
       <button class="numeria-example" type="button" data-number="10000" aria-pressed="false">Batas 10.000</button>
     </div>
     <div class="numeria-number" id="numeria-number" aria-live="polite">3.286</div>
-    <div class="numeria-racks" id="numeria-racks">
-      <div class="numeria-rack"><div class="numeria-rack-label">PULUH RIBUAN</div><div class="numeria-digit" data-digit="0">0</div><div class="numeria-value" data-value="0">0</div></div>
+    <div class="numeria-racks" id="numeria-racks" data-position-count="4">
+      <div class="numeria-rack" data-place-position="ten-thousands" hidden><div class="numeria-rack-label">PULUH RIBUAN</div><div class="numeria-digit" data-digit="0">0</div><div class="numeria-value" data-value="0">0</div></div>
       <div class="numeria-rack"><div class="numeria-rack-label">RIBUAN</div><div class="numeria-digit" data-digit="1">3</div><div class="numeria-value" data-value="1">3.000</div></div>
       <div class="numeria-rack"><div class="numeria-rack-label">RATUSAN</div><div class="numeria-digit" data-digit="2">2</div><div class="numeria-value" data-value="2">200</div></div>
       <div class="numeria-rack"><div class="numeria-rack-label">PULUHAN</div><div class="numeria-digit" data-digit="3">8</div><div class="numeria-value" data-value="3">80</div></div>
@@ -60,21 +60,28 @@ export function renderG04M01AnimatedExperience() {
   if (!root || root.dataset.ready === "true") return;
   root.dataset.ready = "true";
   const examples = {
-    "3286": {label:"3.286", digits:["0","3","2","8","6"], values:["0","3.000","200","80","6"], sum:"0 + 3.000 + 200 + 80 + 6"},
-    "7003": {label:"7.003", digits:["0","7","0","0","3"], values:["0","7.000","0","0","3"], sum:"0 + 7.000 + 0 + 0 + 3"},
-    "2150": {label:"2.150", digits:["0","2","1","5","0"], values:["0","2.000","100","50","0"], sum:"0 + 2.000 + 100 + 50 + 0"},
+    "3286": {label:"3.286", digits:["3","2","8","6"], values:["3.000","200","80","6"], sum:"3.000 + 200 + 80 + 6"},
+    "7003": {label:"7.003", digits:["7","0","0","3"], values:["7.000","0","0","3"], sum:"7.000 + 0 + 0 + 3"},
+    "2150": {label:"2.150", digits:["2","1","5","0"], values:["2.000","100","50","0"], sum:"2.000 + 100 + 50 + 0"},
     "10000": {label:"10.000", digits:["1","0","0","0","0"], values:["10.000","0","0","0","0"], sum:"1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1"}
   };
   const number = root.querySelector("#numeria-number");
   const decomposition = root.querySelector("#numeria-decomp");
+  const racks = root.querySelector("#numeria-racks");
+  const tenThousandsRack = root.querySelector('[data-place-position="ten-thousands"]');
   root.querySelectorAll(".numeria-example").forEach((button) => button.addEventListener("click", () => {
     const item = examples[button.dataset.number];
     if (!item) return;
     root.querySelectorAll(".numeria-example").forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
+    const hasTenThousandsPosition = item.digits.length === 5;
+    tenThousandsRack.hidden = !hasTenThousandsPosition;
+    racks.dataset.positionCount = hasTenThousandsPosition ? "5" : "4";
     number.textContent = item.label;
+    const positionOffset = hasTenThousandsPosition ? 0 : 1;
     item.digits.forEach((digit, index) => {
-      const digitNode = root.querySelector('[data-digit="' + index + '"]');
-      const valueNode = root.querySelector('[data-value="' + index + '"]');
+      const positionIndex = index + positionOffset;
+      const digitNode = root.querySelector('[data-digit="' + positionIndex + '"]');
+      const valueNode = root.querySelector('[data-value="' + positionIndex + '"]');
       digitNode.textContent = digit;
       digitNode.style.animation = "none";
       void digitNode.offsetWidth;
