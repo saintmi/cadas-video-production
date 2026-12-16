@@ -38,8 +38,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: g04-ai-audit-${{ inputs.chapter || 'G04-M01' }}
-  cancel-in-progress: true
+  group: cadas-gemini-audit-global
+  cancel-in-progress: false
 
 jobs:
   audit:
