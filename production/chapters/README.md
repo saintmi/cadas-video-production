@@ -26,7 +26,7 @@ Setiap bab Matematika wajib menganalisis dan menetapkan satu metode inti CADAS y
 Jika tidak ada shortcut yang benar-benar valid, dokumentasikan keputusan `NO_VALID_SHORTCUT` dan alasan. Jangan mengarang trik demi memenuhi label. Jawaban benar dengan cara lain tetap diterima, tetapi penguasaan metode inti dicatat terpisah dari akurasi jawaban.
 
 ## Source authority and release
-Academic source repository is authoritative. Dossier production never silently replaces it. Green CI/rendered media is not academic approval. Keep Reguler and TKA separate; version every output and mark affected outputs `NEEDS_REVALIDATION` when any source document changes.
+For CADAS final product and cross-repository decisions, `cadas-cara-cerdas/docs/ROADMAP.md` is the final authority. Within the production domain, official curriculum/source references and approved academic decisions govern content; `cadas-video-production` owns the current active dossier and supplier evidence. Legacy source pins identify provenance, not an alternative current authoring location. Dossier production never silently overrides an official source or approved academic decision. Green CI/rendered media is not academic approval. Keep Reguler and TKA separate; version every output and mark affected outputs `NEEDS_REVALIDATION` when any source document changes.
 
 
 ## Protokol evaluasi strategi efisien/Cara Cepat (versi revisi untuk persetujuan owner)
