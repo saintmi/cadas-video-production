@@ -151,7 +151,7 @@ const manifest = {
   ]
 };
 const outputDir = path.join(base, "outputs/qa");
-const outputPath = path.join(outputDir, "gemini-source-audit-v1.json");
+const outputPath = path.join(outputDir, "gemini-layered-source-audit-v2.json");
 await mkdir(outputDir, { recursive: true });
 await writeFile(outputPath, JSON.stringify(manifest, null, 2) + "\n");
 process.stdout.write(JSON.stringify({
