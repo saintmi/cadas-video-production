@@ -1,10 +1,12 @@
 # CADAS Production — Pusat Acuan Tunggal
 
-Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, dan audio CADAS.
+Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, audio, QA, dan release yang dimiliki supplier `cadas-video-production`. Untuk keputusan lintas-repo dan status akhir produk CADAS, rujukan final tetap `cadas-cara-cerdas/docs/ROADMAP.md`.
 
 **Aturan utama:** jika pekerjaan menyangkut apa yang diajarkan, kepada siapa, urutannya, sumbernya, atau bagaimana siswa mempelajarinya, mulai dari folder `production/`. Folder `docs/` hanya untuk dokumentasi teknis aplikasi dan operasional, bukan sumber materi akademik.
 
 ## 1. Peta lokasi — baca sesuai kebutuhan
+
+**Peran repo:** `cadas-video-production` membangun dan mengoperasikan Qualified CADAS Material Supplier. Repo ini menghasilkan paket materi yang memenuhi standar sumber, akademik, desain pembelajaran, QA, provenance, versi dan release. `cadas-cara-cerdas` adalah aplikasi penerima sekaligus pemilik keputusan akhir apakah paket memenuhi kontrak aplikasi dan dapat dipakai dalam pengalaman belajar. Supplier tidak dapat menyatakan paketnya telah diterima aplikasi.
 
 | Kebutuhan | Lokasi kanonis |
 |---|---|
@@ -19,6 +21,8 @@ Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, 
 | Output produksi dan bukti QA | Di dalam folder `outputs/` dan `qa/` dossier bab masing-masing |
 
 ## 2. Aturan sumber kebenaran materi
+
+Urutan otoritas lintas domain: (1) `cadas-cara-cerdas/docs/ROADMAP.md` adalah keputusan akhir CADAS untuk produk, batas repo, kontrak supplier–aplikasi dan acceptance akhir; (2) roadmap ini mengatur strategi dan eksekusi supplier di domain produksi; (3) dokumen kurikulum dan dossier di bawah mengatur materi akademik pada scope masing-masing; (4) standar workflow/QA mengatur proses produksi. Jika ada konflik lintas-repo, roadmap aplikasi menang. Jika ada konflik isi akademik, sumber kurikulum resmi dan keputusan akademik yang disetujui mengendalikan isi; roadmap tidak boleh mengubah materi.
 
 Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 
