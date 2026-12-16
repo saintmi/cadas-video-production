@@ -3,14 +3,16 @@
 **Research date:** 2026-12-14  
 **Status:** Technical recommendation for owner review; not yet an approved production configuration  
 **Scope:** CADAS Automatic Material Generator, all subjects and curricula; G04 is the first pilot  
-**Canonical roadmap:** [roadmap.md](../../roadmap.md)
+**Canonical program roadmap:** [CADAS Unified Platform — Master Roadmap](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md)  
+**Production supplier roadmap:** [roadmap.md](../../roadmap.md)  
+**Supplier role:** build and qualify production outputs for acceptance by `cadas-cara-cerdas`; this research record is technical supporting detail, not an owner-approved configuration.
 
 ## 1. Executive decisions
 
 1. **Primary general-purpose model:** use `gemini-3.8-flash` as the initial CADAS text/multimodal reasoning model for source refinement, learning-design planning, HTML lesson-content selection, and renderer/toolchain recommendations. It is listed as a stable Gemini Developer API model and supports system instructions, structured output, thinking levels, multimodal inputs and tool use. Pin the exact model ID in every run manifest; do not use an unpinned "latest" alias.
 2. **Different task, different prompt and evaluation—not necessarily a different base model.** The first implementation may use the same `gemini-3.8-flash` model for several tasks, but each task must have a distinct prompt ID/version, input contract, output schema, thinking setting, rubric, benchmark dataset and release gate.
 3. **Voice is a separate model/service:** keep Voice Studio responsible for TTS using `gemini-3.8-flash-lite-tts` and Charon as the current voice default. TTS model IDs are not text-reasoning model IDs. Do not route lesson planning through the TTS model.
-4. **Independent evaluator:** evaluate `gemini-4-argon` as a separate Gemini-family evaluator candidate through the Gemini platform API surface. Do not assume the existing AI Studio API keys can call it: prove authentication, endpoint, region, billing, rate limits and actual benchmark performance first. If it cannot be used with an authorized credential path, select a genuinely separate external evaluator model/provider. A second prompt call to the same model is useful self-critique, but is not independent evaluation.
+4. **Independent evaluator:** the G04 pilot explicitly pins `gemini-4-carbon` on the Gemini Developer API path. Google's Gemini API forum support announcement states that `gemini-4-argon` is deprecated and automatically routes to Carbon from 2026-12-15. The separate Google Cloud Gemini Platform lifecycle table still lists Argon through 2027-10-13 or later, so model availability must always be stated with its API surface. Prove Carbon entitlement, authentication, endpoint, region, billing, rate limits and actual benchmark performance before production use. A second prompt call to the same model is useful self-critique, but is not independent evaluation.
 5. **AI output is structured learning data, not executable HTML.** The model returns validated lesson/scene JSON. Deterministic compilers and allowlisted renderers create the HTML and video assets. Never execute arbitrary model-generated JavaScript.
 6. **All subjects require authoritative source evidence.** Maintain subject/program/grade-specific source profiles and chapter-level pinned references. Do not bulk-embed every textbook or source document into the application. Store metadata, exact source locations, version/hash and only those permitted source snapshots/excerpts needed for traceability and retrieval.
 7. **2D is the default; 3D must earn its place.** The AI may recommend a renderer, but a deterministic capability/risk policy and QA gate must reject unjustified 3D or unsupported outputs.
@@ -27,10 +29,10 @@
 | HTML lesson-content selection | `gemini-3.8-flash` | MEDIUM | Lesson AST/content manifest JSON | Same academic source, but task-specific prompt/schema and benchmark |
 | Renderer/modality recommendation | `gemini-3.8-flash` | LOW/MEDIUM | Candidate renderer, rationale, alternatives, risks | Decision is bounded by deterministic capability registry |
 | Script/storyboard generation | `gemini-3.8-flash` | MEDIUM | Scene/script JSON | Grounded in approved lesson plan and source claims |
-| Independent deep evaluator candidate | `gemini-4-argon` (Gemini platform; conditional) | HIGH | Separate evaluator report | Frontier reasoning candidate; API surface and credential compatibility must be verified |
+| Independent deep evaluator candidate | `gemini-4-carbon` (Gemini Developer API; conditional) | HIGH | Separate evaluator report | Explicit current model ID after Argon automatic routing change; project entitlement and credential compatibility must be verified |
 | TTS narration | `gemini-3.8-flash-lite-tts` | TTS-specific | Audio bytes | Existing Voice Studio model and Charon voice |
 
-Optional low-cost model `gemini-3.5-flash-lite` may be benchmarked later for simple extraction, tagging or normalization. It is not a default until quality, lifecycle, and cost tests pass. Do not add models merely to make the architecture look sophisticated.
+Optional low-cost model `gemini-3.5-flash-lite` is an available Gemini model (Google lifecycle table: released 2026-07-21; retirement 2027-07-21 or later) and may be benchmarked for simple extraction, tagging or normalization. It is not a default until project access, quality, lifecycle, and cost tests pass. Do not add models merely to make the architecture look sophisticated.
 
 ### 2.2 Why not force one model for every job?
 
@@ -41,6 +43,8 @@ Material refinement, lesson-content selection, script generation, renderer selec
 - **Post-render evaluation:** it inspects actual video/HTML output, not just the prompt or source JSON.
 
 The base model can initially be shared to simplify credentials and operations. Task-specific prompts, schemas, effort levels, datasets, evaluators and PASS gates must remain separate. Model routing can change only after head-to-head task benchmarks and a recorded decision.
+
+**Official lifecycle correction (2026-12-16):** the independent audit report incorrectly described `gemini-4-argon` as deprecated and `gemini-3.5-flash-lite` as unverified. Google's current [model lifecycle table](https://docs.cloud.google.com/gemini/platform/models/model-versions) lists Argon with retirement 2027-10-13 or later and Flash-Lite with retirement 2027-07-21 or later. The [supported-model matrix](https://firebase.google.com/docs/ai-logic/models) identifies model availability by API surface. These entries remain conditional candidates only; actual CADAS project entitlement, API endpoint, credentials, billing, and benchmark must be tested. For the Gemini Developer API, Argon automatic routing to Carbon from 2026-12-15 must be reflected in new run manifests; Vertex/Google Cloud lifecycle listings are a distinct API surface. The Gemini 3.8 TTS workflow must pin the documented `v1beta` speech-generation API route and verify the Voice Studio request/response contract against [official speech-generation documentation](https://ai.google.dev/gemini-api/docs/speech-generation).
 
 ### 2.3 Model lifecycle controls
 
@@ -116,6 +120,22 @@ Every AI task has its own versioned prompt contract:
 
 Prompt files must specify role, task objective, allowed sources, forbidden behavior, input schema, output schema, evidence requirements, uncertainty/abstention behavior, examples and failure conditions. Each run records prompt ID, semver/version, content hash, model ID, parameters and schema version. A prompt edit is a behavior change: it triggers the task's regression suite before production use.
 
+### 4.3 Learning Creative Director and AI Work Orchestrator
+
+CADAS should separate pedagogical/creative direction from job execution:
+- **AI Work Orchestrator:** owns durable job state, queues, dependencies, idempotency, retries/resume, model routing, usage/cost metadata, timeouts and immutable run evidence. It does not make academic approval decisions.
+- **Learning Creative Director:** turns an approved learning brief into a learning-design plan: objective/prerequisite map, explanation strategy, worked-example sequence, misconception plan, story/world/character role, visual identity, storyboard, narration direction, pause/checkpoint moments, guided and independent practice, transfer and assessment. It checks that every creative choice serves the learning objective and remains faithful to raw materials and thematic concept.
+- **Academic authority boundary:** the Learning Creative Director may propose revisions and structured diffs, but cannot silently rewrite canonical raw materials, thematic concept, answer keys or approved learning scope. Approved sections remain pinned; a request to revise one scene must not regenerate or overwrite unrelated approved sections.
+- **Production engine:** trusted deterministic adapters/renderers execute approved structured plans: CADAS Voice Studio/Charon TTS, Canva or deterministic SVG/HTML, FFmpeg, integrated HTML player and post-render QA. AI returns validated data, never executable JavaScript or arbitrary shell commands.
+
+### 4.4 Multi-Model Gateway and session Project Manifest
+
+- Route tasks through one model/capability registry rather than hard-coding provider calls in each agent. Each adapter declares task capability, accepted input/output, API surface, model ID, credentials, region, quota, cost, latency, safety limits and fallback eligibility.
+- Keep reasoning, image generation, video generation, visual inspection and TTS as distinct capabilities. A text-reasoning model is not automatically an image/video model; a shared API key does not prove entitlement to every model.
+- Gemini image/video candidates and Veo are optional capabilities, not production dependencies. Benchmark each against deterministic 2D/HTML/SVG/Canva alternatives. Veo is not the default for mathematics: use it only when motion materially improves understanding and the output passes mathematical frame-level QA.
+- A session Project Manifest links exact raw-material/theme/reference hashes, approved learning brief, lesson plan, storyboard, scene IDs, image/diagram assets, narration/TTS text, audio, video, captions, HTML, QA reports and publication/binding records. It is the session provenance index, not a second academic source of truth. Every artifact stores its own hash, generator/model/prompt version and review status.
+- A changed source claim invalidates only its dependent artifacts through an explicit dependency graph; unchanged approved assets may be reused only when their source dependencies and hashes remain valid.
+
 ## 5. Separate refinement and backtest suites
 
 These are distinct tasks and must not be collapsed into one generic "AI quality score".
@@ -142,6 +162,21 @@ Refinement loop:
 8. regenerate only impacted descendants;
 9. rerun the relevant source, learning-design, prompt, renderer and rendered-output backtests;
 10. stop after three unsuccessful automated cycles on the same defect and escalate to a human.
+
+### 5.1 Mandatory layered academic audit protocol — G04 pilot
+
+Every source candidate must pass two distinct audit/backtest cycles. Cycle 1 is a source-grounded author audit; cycle 2 is an adversarial evaluation by a different pinned model that independently rechecks the source, examples, questions, keys, hints, feedback, progression and learner-facing presentation. Each cycle runs the deterministic subject suites before its model review and records exact input hashes, model ID, prompt hash, request ID, usage, findings and backtest output.
+
+If findings are corrected, the closure audit must run against the new source hashes and rerun all affected deterministic/browser/media backtests. This is the third targeted cycle; the system must never reuse an earlier report as closure evidence. P0/P1/P2 findings remaining after the third cycle keep the package HOLD and escalate to qualified human review. AI may propose diffs but cannot apply canonical academic changes or approve its own findings.
+
+**G04 implementation status in the current PR branch (2026-12-16):**
+- The pilot runner invokes gemini-3.8-flash for cycle 1 and a distinct gemini-4-carbon model ID for cycle 2; both use the same Gemini Developer API credential/provider path. This is distinct-model adversarial review, not a separate-provider external audit.
+- Before each cycle, the runner executes arithmetic, session-map and delivery-map backtests; M01 also runs narration and HTML-preview backtests. Any deterministic failure blocks the AI call.
+- The machine-readable report pins source hashes and records both model cycles plus whether a third closure cycle is required. A hash-gated `--closure` mode requires the matching v2 parent report, a pending third cycle and changed source hashes; it reruns deterministic backtests and a targeted evaluator, then writes a separate closure report with parent lineage.
+- The manual GitHub Actions workflow supports `full` and `closure` modes; closure downloads the exact prior report artifact using its workflow run ID and artifact name. It rejects unchanged sources and mismatched chapter/report lineage.
+- Both audit prompts explicitly inspect how mathematics is taught and practiced: raw-material explanation, worked examples, thematic/storyboard pedagogy, exercise design, distractors, keys, hints, feedback, assessment coverage, learner workload and cross-artifact consistency.
+- Live evaluator-model access and successful exact-head execution still need to be proven; do not assume gemini-4-carbon is available with the configured credential.
+- The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates. The first author cycle surfaced AUD-001–004 learner-experience blockers; these are being corrected and re-tested on new source hashes. AUD-005 still requires a timed Grade-4 learner trial.
 
 ## 6. Official sources for every subject
 
@@ -235,7 +270,7 @@ Every scene-level decision records: learning objective and concept; proposed mod
 
 - Approve `gemini-3.8-flash` as the initial general-purpose CADAS AI model.
 - Approve `gemini-3.8-flash-lite-tts` + Charon as the current Voice Studio TTS baseline (already reflected in Voice Studio source configuration; no TTS deployment change is proposed here).
-- Approve the independent evaluator direction and authorize a bounded `gemini-4-argon` access/benchmark check or an independent external model alternative.
+- Approve the independent evaluator direction and authorize a bounded `gemini-4-carbon` access/benchmark check or an independent external model alternative.
 - Approve one-key credential bridge for Video Production, with sensitive Vercel storage and no quota-circumvention key rotation.
 - Approve the subject-specific official source registry and the principle of pinned source metadata/allowed snapshots rather than indiscriminate full-document embedding.
 - Approve 2D-by-default and the renderer-selection rubric as the production policy baseline.

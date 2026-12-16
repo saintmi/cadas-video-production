@@ -1,10 +1,12 @@
-# CADAS Production — Pusat Acuan Tunggal
+# CADAS Production — Pusat Acuan Materi & Supplier
 
-Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, dan audio CADAS.
+Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, audio, QA, dan release yang dimiliki supplier `cadas-video-production`. Untuk keputusan lintas-repo dan status akhir produk CADAS, rujukan final tetap `cadas-cara-cerdas/docs/ROADMAP.md`.
 
 **Aturan utama:** jika pekerjaan menyangkut apa yang diajarkan, kepada siapa, urutannya, sumbernya, atau bagaimana siswa mempelajarinya, mulai dari folder `production/`. Folder `docs/` hanya untuk dokumentasi teknis aplikasi dan operasional, bukan sumber materi akademik.
 
 ## 1. Peta lokasi — baca sesuai kebutuhan
+
+**Peran repo:** `cadas-video-production` membangun dan mengoperasikan Qualified CADAS Material Supplier. Repo ini menghasilkan paket materi yang memenuhi standar sumber, akademik, desain pembelajaran, QA, provenance, versi dan release. `cadas-cara-cerdas` adalah aplikasi penerima sekaligus pemilik keputusan akhir apakah paket memenuhi kontrak aplikasi dan dapat dipakai dalam pengalaman belajar. Supplier tidak dapat menyatakan paketnya telah diterima aplikasi.
 
 | Kebutuhan | Lokasi kanonis |
 |---|---|
@@ -20,6 +22,8 @@ Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, 
 
 ## 2. Aturan sumber kebenaran materi
 
+Urutan otoritas lintas domain: (1) `cadas-cara-cerdas/docs/ROADMAP.md` adalah keputusan akhir CADAS untuk produk, batas repo, kontrak supplier–aplikasi dan acceptance akhir; (2) roadmap ini mengatur strategi dan eksekusi supplier di domain produksi; (3) dokumen kurikulum dan dossier di bawah mengatur materi akademik pada scope masing-masing; (4) standar workflow/QA mengatur proses produksi. Jika ada konflik lintas-repo, roadmap aplikasi menang. Jika ada konflik isi akademik, sumber kurikulum resmi dan keputusan akademik yang disetujui mengendalikan isi; roadmap tidak boleh mengubah materi.
+
 Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 
 1. `references.md` — sumber resmi, pin versi/commit, pemetaan kurikulum, kompetensi, prasyarat, batas materi, keputusan akademik.
@@ -29,6 +33,19 @@ Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 `chapter.json` hanya metadata mesin. `README.md` hanya indeks/status bab. Keduanya tidak boleh menjadi sumber materi alternatif.
 
 **Dilarang:** membuat salinan raw materials atau thematic concepts di folder produksi lain; membuat dokumen acuan bab kedua; menyalin keputusan yang sama ke banyak dokumen; menganggap output video/HTML sebagai sumber akademik.
+
+## 2.1 Status sumber materi G04-M01 terbaru yang diperiksa (2026-12-16)
+
+- Kandidat materi terbaru berada pada PR [#4](https://github.com/saintmi/cadas-video-production/pull/4), branch `g04-m01-batch1-production-prep`, head `7a74ce4d01f79f772c91d83e615d9fdc57a68c27`. PR belum merged; jangan menganggap kandidat sebagai materi rilis.
+- Sumber yang harus dibaca bersama: `references.md`, `raw-materials.md`, `thematic-concept.md`, dan G04 student delivery map. `chapter.json` hanya metadata approval/status.
+- CI #1595 / [run 49770591300](https://github.com/saintmi/cadas-video-production/actions/runs/49770591300) PASS 5/5 pada head tersebut. Ini bukti teknis, bukan persetujuan akademik.
+- **Tiga cacat akademis yang sebelumnya ditemukan telah dikoreksi pada kandidat PR #4:**
+  1. Pembulatan 4.860 ke ratusan membandingkan ratusan berurutan 4.800 (jarak 60) dan 4.900 (jarak 40), sehingga hasil 4.900.
+  2. Soal transfer 3.480 membandingkan 3.400 (jarak 80) dan 3.500 (jarak 20), sehingga hasil 3.500. Raw materials, thematic concept dan student delivery map harus tetap identik.
+  3. Batas inklusif 10.000 diajarkan dengan lima posisi; dekomposisi ditulis eksplisit sebagai 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. O2 memiliki item transfer khusus T04.
+- Manifest sesi O1/O2/O3 telah dipasang ulang dengan hash terbaru untuk raw materials, thematic concept dan student delivery map. Status backtest pada manifest tetap PENDING sampai audit akademik berlapis dan approval ditutup.
+- **M01 tetap HOLD:** `ownerReview` invalidated karena revisi sumber, `academicReview` PENDING, `externalAudit` NOT_RUN. Live two-cycle Gemini audit dan third-cycle closure belum dijalankan; CI PASS bukan bukti bahwa model evaluator dapat diakses atau bahwa materi telah disetujui.
+- Pin commit lama `cfd5aedd...` adalah jejak provenance mapping awal, bukan instruksi untuk kembali menulis materi di repo aplikasi.
 
 ## 3. Alur kerja wajib
 
@@ -45,6 +62,17 @@ Gate ini berlaku untuk produksi HTML baru maupun revisi besar. Produksi tidak bo
 `REFERENCES` → `RAW MATERIALS` → `THEMATIC CONCEPT` → `VIDEO / HTML / AUDIO` → `QA / BACKTEST` → `APPROVAL` → `RELEASE`.
 
 Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak harus ditandai perlu validasi ulang. CI PASS tidak sama dengan persetujuan akademik.
+
+### 3.2 Audit AI akademik berlapis — wajib untuk Matematika G04
+
+Setiap kandidat sumber harus menjalani dua siklus audit dan backtest yang berbeda:
+1. Audit author berbasis sumber: raw materials, thematic concept, references, student delivery map dan artefak pembelajaran diperiksa terhadap kurikulum, matematika, urutan penjelasan dan latihan.
+2. Audit adversarial oleh model evaluator berbeda: hitung ulang contoh/soal/kunci, cari counterexample dan miskonsepsi, uji distraktor, hint/feedback, tingkat kesulitan, assessment, workload dan konsistensi seluruh artefak.
+3. Setelah koreksi yang disetujui, jalankan closure audit terarah pada hash baru. Setiap temuan blocking dari dua siklus sebelumnya harus mendapat status RESOLVED/SUPERSEDED dengan bukti; coverage yang hilang atau temuan belum selesai berarti HOLD.
+
+Setiap siklus menjalankan deterministic backtests sebelum model dipanggil. Untuk M01, cakupan minimum meliputi arithmetic, session map, student delivery map, HTML preview/browser, serta sinkronisasi narration/TTS. AI hanya mengusulkan temuan/perubahan; AI tidak boleh mengubah sumber kanonis atau menyetujui materinya sendiri.
+
+Panduan dan status implementasi: [Production Roadmap](../roadmap.md) dan [AI Platform Research and Decisions](../docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md). Runner G04 tersedia pada PR #4; live Gemini execution, model entitlement dan independent external audit tetap merupakan gate terpisah.
 
 ## 4. Penempatan dokumen
 

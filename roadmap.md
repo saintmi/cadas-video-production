@@ -1,19 +1,19 @@
-# CADAS Automatic Material Generator — Master Execution Roadmap
+# CADAS Material Production Roadmap — Qualified CADAS Material Supplier
 
-**Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
+**Document role:** roadmap domain untuk `cadas-video-production`: mengatur strategi, scope, prioritas internal, fase, task, checklist, status, evidence, QA dan release agar repo ini berkembang menjadi **Qualified CADAS Material Supplier** bagi `cadas-cara-cerdas`. Roadmap `cadas-cara-cerdas/docs/ROADMAP.md` tetap menjadi rujukan akhir CADAS untuk keputusan lintas-repo, kontrak supplier–aplikasi, integrasi, prioritas produk keseluruhan dan acceptance akhir aplikasi.  
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
+**Status:** REFINEMENT BASELINE — supplier qualification not yet achieved; G04 pilot HOLD; owner/academic approvals and qualification evidence remain open.  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
 **Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
-**Latest verified full CI for implementation baseline:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`. The run includes disposable PostgreSQL + S3-compatible end-to-end worker execution, artifact checksum round-trip and expired-lease recovery.  
+**Historical implementation-baseline CI:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`; it verified disposable PostgreSQL + S3-compatible worker execution, artifact checksum round-trip and expired-lease recovery. **Latest verified main-baseline CI at the 2026-12-16 audit:** #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. Documentation PR #5 separately passed CI #1526 / 49747517175 (5/5) on its PR head; this is PR validation, not a main-branch baseline.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
-**Branch policy:** main only, as currently declared by repository governance  
+**Branch policy:** `main` is the sole long-lived integration branch; routine changes use short-lived branches and PRs. GitHub reports `main.protected=true`, while the exact required-review/check rules remain partially verified.  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
-## 0.0.1 — Audit and corrective action, 2026-12-14
+## 0.0.1 — Audit and corrective action, 2026-12-14 (historical snapshot)
 
 **Scope:** G04-M01 student-HTML answer-key boundary, owner-accepted repository exposure risk, and roadmap evidence freshness.
 
@@ -26,7 +26,7 @@
 
 **Required evidence for M01 closure:** (1) latest CI run and logs; (2) independent inspection of generated M01 HTML and student/teacher source boundary; (3) measured student pilot report or owner-approved disposition of pilot requirement; (4) fresh owner and qualified academic approvals bound to exact source hashes; (5) final media verification and release manifest. Repository privacy remediation is not required under the accepted-risk decision.
 
-## 0.0.2 — Independent full audit and roadmap reconciliation, 2026-12-14
+## 0.0.2 — Independent full audit and roadmap reconciliation, 2026-12-14 (historical snapshot)
 
 **Audit source:** `CADAS-Independent-Audit-Report` (33-page PDF and DOCX), read-only audit of `main` at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. The auditor inspected the full 2,828-line roadmap, maintained documentation (excluding content review of the 56-file legacy-source archive), 509 files under `production/`, 17 Vitest files (89 cases), 9 executable validators/backtests, 2 Playwright browser smokes, both CI workflows and migrations 0001–0007. It ran the local test battery in an isolated scratch copy and independently recomputed 85 arithmetic claims. Three subsequent main commits (`c3ad5c2`, `8199815`, `107e129`) updated the blocker register, operations handoff and arithmetic fixture count; those commits are documentation changes and do not constitute fixes for the code/runtime findings below.
 
@@ -101,7 +101,7 @@ Still requiring document reconciliation:
 - Add gate-to-command mapping to VIDEO-FACTORY-QA (B-16).
 - Reconcile this roadmap's execution board and current baseline (this change).
 
-**Current main HEAD before this roadmap update:** `107e1295223167595439209934a605e763256d32`. CI #1166 verifies its parent implementation baseline `c6b527b0`; a CI result for the documentation-only commits through `107e129` was not found during this audit. The updated roadmap commit must receive its own CI run before GOV-002 can claim current-HEAD CI verification.
+**Historical audit snapshot (2026-12-14):** main HEAD was `107e1295223167595439209934a605e763256d32`. This is retained as historical evidence, not as the current repository baseline. Current main-baseline CI evidence is recorded in the document header and blocker register.
 
 ---
 
@@ -196,7 +196,7 @@ Still requiring document reconciliation:
 - **Production configuration remains absent:** Vercel environment variable inventory returned zero variables. Readiness reports `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`, and `API_CONTEXT_SECRET` as missing. No credentials, production DB migration, private bucket, or queue enablement were performed.
 - **CI limitation found in independent review:** CI #1238 `api-container-smoke` only built the API image; it did not execute the prepared degraded/configured HTTP smoke commands. The current workflow also did not invoke `scripts/validate-vercel-config.mjs`. These are follow-up CI hardening items, not evidence that #1238 tested those behaviors.
 - **Documentation gap found:** `docs/operations/VERCEL-RUNTIME-CONFIGURATION.md` was not present on `main` during this review.
-- **Governance:** `main` branch protection is disabled; no required status checks are configured.
+- **Governance correction (2026-12-16):** GitHub repository metadata reports `main.protected=true`. The connected integration could not read the full active ruleset/required-check configuration (HTTP 403), so protection is **PARTIALLY VERIFIED**; do not claim protection is disabled, and do not claim specific required checks/reviews are enforced until owner/admin verification.
 - **Status boundaries:** RUN-001 and RUN-002 remain BLOCKED; RUN-003 remains PARTIAL (disposable S3 adapter/E2E only); RUN-004 remains PARTIAL (consumer source/CI verified, daemon idle; production runtime and operator controls not verified); RUN-005 is PARTIAL for Vercel compute deployment only. Academic and release gates for G04 are unchanged.
 
 ### Section 18 board correction
@@ -208,11 +208,46 @@ Still requiring document reconciliation:
 
 ---
 
-## 0. How this roadmap governs work
+## 0. How this production roadmap governs work
 
 ### 0.1 Authority and boundaries
 
-This roadmap is the **program-level master execution contract** for the CADAS Automatic Material Generator across all subjects, grades, curricula and future material domains. It is maintained in `saintmi/cadas-video-production`, which owns generator orchestration, production manifests, assets, QA and release workflows. It governs integrated generator work in this repository and explicitly scoped integrations in supporting CADAS repositories; each supporting repository's own product/technical contracts remain authoritative for its implementation details. It governs:
+This document is the **production roadmap** for `saintmi/cadas-video-production`. Its strategic outcome is to make this repository a **Qualified CADAS Material Supplier**: a dependable upstream producer of academically grounded, instructionally designed, traceable, versioned, QA-verified and release-approved learning materials that `cadas-cara-cerdas` can consume. It governs the production domain across subjects, grades, curricula and material domains: production scope, internal priorities, phases, generator/toolchain capability, source dossiers, production manifests, assets, QA, approval workflow, release packaging, supplier evidence and operational readiness.
+
+#### Supplier outcome and qualification boundary
+
+The production repository is the **supplier**, not the learner-facing CADAS application. A package is not qualified merely because it exists, builds, renders, or passes CI. Qualification is evidence-based and must be bound to the exact source revision and immutable package/release manifest. The production roadmap must track these distinct states without collapsing them:
+
+1. `DRAFT_SOURCE` — references/raw materials/thematic concept are being authored; not a supplier deliverable.
+2. `SOURCE_TRACEABLE` — curriculum and official-source crosswalk, chapter/session mapping, source hashes and scope boundaries are verified.
+3. `ACADEMICALLY_APPROVED` — qualified human academic review and owner approval cover the exact source hashes.
+4. `INSTRUCTIONALLY_VALIDATED` — session sequence, worked examples, guided/independent/transfer tasks, checkpoints, hints, feedback, workload and student/teacher boundaries pass the applicable backtests and review.
+5. `PRODUCTION_QA_PASSED` — required audio/video/HTML/media/browser/accessibility/privacy/integrity checks pass for the exact package version; real-provider claims carry real-provider evidence, not mocks.
+6. `SUPPLIER_QUALIFIED` — all required evidence is bound to one immutable release manifest, approvals are current, package is reproducible/retrievable, and the supplier can hand off the defined contract and support revalidation/versioning.
+7. `APPLICATION_ACCEPTED` — `cadas-cara-cerdas` independently validates and accepts the supplier package against its application contract. This state is owned by the application roadmap; production cannot self-assign it.
+
+A later source change invalidates the affected downstream states and requires explicit revalidation. The production repo can declare a package `SUPPLIER_QUALIFIED`; only the application repo can record `APPLICATION_ACCEPTED` and final CADAS release readiness.
+
+#### Current material-document authority map (verified 2026-12-16)
+
+- **Entry point:** `production/README.md`. Start here for material, curriculum, dossier, workflow and QA navigation.
+- **Mathematics Regular Grades 4–9 and TKA Grades 6/9 mapping/session allocation:** `production/curriculum/mathematics/regular/grade-4-9-session-planning.md` is the current consolidated working baseline and mandatory full read before Mathematics chapter design/HTML production. It is not yet owner/academic approved; its status must not be represented as final academic approval.
+- **Each chapter's active source dossier:** `references.md` records official source pins, curriculum crosswalk, scope and decisions; `raw-materials.md` is the sole academic content source for that chapter; `thematic-concept.md` is the sole learning-experience design source, subordinate to raw materials. `chapter.json` is machine metadata only; `README.md` is navigation/status only.
+- **G04 shared session-level sources:** `G04-SESSION-ARCHITECTURE.md` holds the shared allocation/architecture; `G04-SESSION-STUDENT-DELIVERY-MAP.md` is the maintained student-safe delivery map; teacher-master/answer-key data remains separate. The student delivery map currently states `DRAFT FOR INTERNAL BACKTEST`, not approved for student release.
+- **G04-M01 latest source candidate (not yet merged):** PR [#4](https://github.com/saintmi/cadas-video-production/pull/4), head `344b4edcfb6e5da3f722ddecd98df8621f5bf6fe`, contains the newest inspected `references.md`, `raw-materials.md`, `thematic-concept.md`, student delivery map, session scripts and QA report. CI [#1524](https://github.com/saintmi/cadas-video-production/actions/runs/49724743162) passed all five jobs on that exact head. It remains an unmerged PR candidate, not the current `main` source. Its M01 `references.md` pins the original CADAS source snapshot at `cfd5aedd94476c491748a7e391342fe54757540e` as provenance and adds the owner-confirmed inclusive 10.000 boundary; `raw-materials.md` remains `DRAFT AKADEMIK TERSTRUKTUR`, not academic lock; `thematic-concept.md` has the Numeria/session/video packaging addenda. The scoped Gemini source audit #5 on an earlier input hash returned HOLD and is not formal independent academic approval. `chapter.json` still records owner review invalidated, academic review pending and external audit not run. These statuses govern; do not infer approval from a newer edit, preview HTML, scoped AI audit or green CI.
+- **Derived outputs:** HTML, video, audio, captions, YouTube metadata/publication records, manifests and QA reports are derived evidence. They must reference exact source revision/hash and be revalidated when a controlling source changes.
+- **Historical migration:** legacy app-repository material files are provenance/archive only unless a current active dossier explicitly references a source snapshot. The migration register and file-level inventory record their disposition; they are not parallel active authoring sources.
+
+This map is a navigation/authority summary, not a replacement for the linked material sources. Subject/programs outside the Mathematics scope require their own explicitly named canonical curriculum/session plan; do not extend the Mathematics plan by assumption.
+
+**Material findings held for academic correction (not silently edited in this documentation pass):**
+- In the latest PR #4 G04 student delivery map, the O3 feedback for rounding 4.860 to the nearest hundred compares 4.900 with 5.000. The correct adjacent-hundred comparison is 4.800 versus 4.900; the current feedback should be corrected/reviewed before `INSTRUCTIONALLY_VALIDATED`.
+- The inclusive 10.000 boundary is now explicit in the latest M01 references/raw/theme and O1 narration, but the five-position exception must remain consistent in every related task, delivery-map hint, slide, HTML interaction and assessment item. Audit the exact student-safe map before qualification.
+- The legacy CADAS mapping commit in M01 `references.md` / `chapter.json` is a provenance pin, not a current authoring location. Keep active authority in the current production session plan and dossier; do not revive the old application path as a parallel source.
+
+The source issue above is a material-quality finding, not a repository-governance decision. Resolve it in the owning academic dossier/map and re-run the linked backtests before supplier qualification.
+
+The **final CADAS roadmap and final cross-repository authority** is [`saintmi/cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). That roadmap controls the overall product outcome, repository ownership boundaries, supplier-to-application contract, integration dependencies, cross-repository decisions, application acceptance and final CADAS release. This production roadmap may decide how the supplier is built and qualified within its own domain, but it must not redefine application behavior, identity/security/database ownership, integration contracts or final product acceptance. Any decision crossing that boundary must be recorded in the application roadmap first (or in the same coordinated change set with the application roadmap as the final authority). If a conflict exists, the application roadmap controls the cross-repository/final product decision; this roadmap controls only the production-domain implementation detail once aligned. It governs:
 - what work is authorized;
 - why the work exists;
 - what is in scope and out of scope;
@@ -233,7 +268,7 @@ This roadmap does **not** replace canonical academic source documents or technic
 
 If this roadmap conflicts with an academic source, the academic source controls academic content. If it conflicts with a technical contract, the relevant technical contract controls implementation details. The roadmap must then be updated through change control; developers must not silently choose a third interpretation.
 
-No parallel roadmap, private task list, chat message, or developer interpretation may override this document. A task can link to supporting detail, but its scope and acceptance criteria must be represented here.
+This production roadmap is not a second CADAS-wide product roadmap. It is the authoritative roadmap for building and qualifying the production supplier within its repository. No private task list, chat message, or developer interpretation may override the application roadmap's final cross-repository decisions. Detailed production-domain execution evidence and supplier qualification progress belong here; supplier/application contract and final acceptance belong in the application roadmap.
 
 ### 0.2 Non-negotiable execution rules
 
@@ -250,13 +285,13 @@ No parallel roadmap, private task list, chat message, or developer interpretatio
 11. OCR is a QA instrument for detecting text/layout mismatches. It is not a separate product, phase, or deliverable.
 12. Voice Studio's purpose in this workflow is to produce verified voice output. Do not create a separate Voice Studio documentation project.
 13. Every student-facing instructional session/package MUST include its corresponding YouTube-hosted instructional video, including sessions whose main activity is guided or independent practice. Upload, processing/playability verification, canonical URL capture and automatic binding into the exact HTML lesson are mandatory—not optional distribution. The video teaches concepts, valid subject-appropriate methods/strategies (Cara Cepat where relevant), worked examples and guided application; it also gives clear step-by-step directions for students to try the method. HTML embeds it and orchestrates timestamp-aligned instructions/checkpoints/application.
-14. This roadmap governs the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Mathematics G04 is only the first end-to-end pilot to validate the shared engine and quality gates. G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
+14. This production ledger tracks detailed execution of the reusable CADAS-wide Automatic Material Generator for every subject, grade, curriculum/program and future material domain. Cross-repository ownership, priorities, architecture decisions and integrated acceptance gates are governed only by the canonical application roadmap. Mathematics G04 is the first end-to-end pilot; G04 completion is a pilot exit gate for staged generalization, not a permanent scope restriction.
 15. Do not start production deployment, persistent database migration, external service provisioning, or public/student publication unless the required explicit authorization and target are recorded.
 16. Preserve existing approved artifacts and history. Regeneration creates a new version; it never silently overwrites a released artifact.
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
-18. At task completion, update this roadmap in the same change set with status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory and must be reconciled after every fix, revision, audit finding or decision.
+18. At task completion, update this production ledger in the same change set with production-domain status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory for production work. Cross-repository program decisions and integrated gates must also be recorded in the canonical application roadmap.
 19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
-20. Every new fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this roadmap; add a task/sub-phase/checklist item if no existing item covers it. Never leave execution progress only in chat, a commit message or a separate tracker.
+20. Every production-domain fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this production roadmap; add a task/sub-phase/checklist item if no existing item covers it. Cross-repository decisions and supplier/application contract changes must also be reflected in the canonical application roadmap, which remains the final authority. Never leave execution progress only in chat, a commit message or a separate tracker.
 21. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
 
 ### 0.3 Status vocabulary
@@ -333,7 +368,7 @@ If a task fails, record the exact failed criterion, reproducible command/steps, 
 
 ### 0.6 Change control and freeze policy
 
-The roadmap is frozen only after the owner accepts the refinement baseline and the freeze checklist in Section 20 passes.
+The production roadmap is frozen only after the owner accepts the production supplier baseline and the freeze checklist in Section 20 passes; this does not replace final CADAS product approval in the application roadmap.
 
 After freeze:
 - routine progress updates are allowed and required; they do not change scope;
@@ -415,7 +450,7 @@ The YouTube-hosted video is mandatory and must teach the session's concepts, sub
 | Current main HEAD CI | Not verified for `107e129`; #1166 applies to its implementation parent `c6b527b0` only |
 | Historical CI commit | `6309d64b89dbd28ba008765a98d817da7f8bec72` (Run #1033) |
 | Workflow | .github/workflows/ci.yml |
-| Branch policy recorded in roadmap | main only |
+| Branch policy | one long-lived `main`; short-lived task branches and PRs; protection metadata true, exact required rules partially verified |
 
 Pre-refinement CI #1033 jobs:
 1. verify — PASS;
@@ -497,7 +532,7 @@ Known G04 academic holds that must remain visible:
 3. The old roadmap described Voice Studio generation as entirely unimplemented. scripts/generate-narration.mjs already performs authenticated Charon/Gemini TTS, WAV checks, checksum verification and FFprobe duration measurement. Durable CADAS storage, retrieval and production job integration remain unverified.
 4. Canva metadata/page thumbnails are implemented; immutable export bytes are not. Canva is an optional provider, not a mandated authoring/rendering tool.
 5. CI PASS is not real-provider PASS, deployment PASS, academic approval, production approval, or student release.
-6. production/README.md and canonical standards remain the academic/technical authority; this roadmap is the execution authority. Do not create a competing document hierarchy.
+6. `production/README.md` and linked curriculum/chapter sources remain the material/academic authority; this production roadmap governs supplier strategy and production execution. `cadas-cara-cerdas/docs/ROADMAP.md` is the final CADAS cross-repository, application and release authority. Do not create a competing document hierarchy.
 
 ---
 
@@ -557,16 +592,38 @@ Upload API success alone is insufficient. Missing video, unverified processing, 
 
 ### 3.4B AI academic and production backtest/refinement loop
 
-AI-assisted backtesting is a core platform capability. It audits source dossiers and generated student experiences, proposes evidence-backed refinements and reruns affected tests after changes. Audit layers: (1) official source validity and curriculum alignment; (2) raw-material factual/procedural correctness, examples, calculations, keys, rubrics, questions, ambiguity, misconceptions and progression; (3) thematic concept age/level fit, engagement, narrative coherence, sequence and source alignment; (4) video/script/narration/captions/timing and taught-claim correctness; (5) HTML rendered correctness, responsiveness, accessibility, interactions, checkpoints, student/teacher separation, answer leakage and progress; (6) asset provenance, hashes, chapter/session mapping and YouTube binding.
+AI-assisted academic validation is a mandatory supplier capability, not an optional proofreading step. The system must validate the complete learning source chain before production: official references and curriculum mapping → `raw-materials.md` → `thematic-concept.md` → lesson/assessment plan → narration/storyboard/visuals → student HTML and rendered media. It must inspect how concepts are explained and how worked examples, practice questions, answer choices, hints, feedback and assessments are presented—not merely whether the files exist or share keywords.
 
-Findings identify severity, evidence/source IDs, affected artifact/version, exact defect, recommended patch and regression tests. AI may prepare raw-materials/thematic-concept edits, but canonical changes require academic approval. Independent deterministic validators and qualified human review remain mandatory for high-impact claims. AI cannot self-certify correctness or approve release. Every accepted refinement triggers impact analysis and reruns all affected downstream backtests.
+**Mandatory two-cycle minimum; third-cycle maximum per candidate revision.** Every candidate dossier must complete two distinct audit-and-backtest cycles. A third targeted cycle is required when cycle 1 or 2 produces findings that are corrected. The three cycles are a bounded closure protocol, not permission to pass after three attempts:
+1. **Cycle 1 — source-grounded author audit.** A task-specialized author/reviewer model audits the pinned official evidence, curriculum scope, raw materials and thematic concept. Deterministic subject validators run alongside it. The report must identify unsupported claims, missing concepts, incorrect methods/calculations/keys, weak explanations, unsuitable examples/questions, progression gaps, and source-to-theme contradictions. Produce proposed diffs only.
+2. **Cycle 2 — independent adversarial audit.** A separate evaluator model/provider or demonstrably independent model configuration reviews the revised candidate against the source evidence and rubric without relying on cycle-1 conclusions as its answer key. It must actively seek counterexamples, ambiguous interpretations, alternate valid solutions, edge cases, misconception traps, wrong distractors, and teaching sequences that could lead a learner to a false rule. Re-run the full deterministic suite and compare the raw-material/thematic-concept alignment matrix.
+3. **Cycle 3 — targeted closure and full regression.** If either earlier cycle found defects, re-audit each corrected claim/item and rerun the complete affected suite, including unchanged neighboring items and downstream lesson outputs. The evaluator must verify that the fix is correct, did not introduce regressions, and did not silently change scope or approved content. If blocking findings remain after this cycle, stop and escalate; do not auto-loop, lower thresholds, or relabel the result PASS.
+
+Each cycle is an auditable bundle containing exact source hashes, official evidence pins, model/provider/API surface, evaluator independence declaration, prompt/rubric/schema versions, request IDs and usage metadata, deterministic test results, structured findings, proposed diffs, reviewer dispositions and resulting hashes. The system must distinguish AI-generated proposals, deterministic proof, independent AI review and qualified human approval. AI confidence or agreement between two models is never mathematical proof.
+
+**Mathematics adapter — mandatory checks for every mathematical dossier and lesson:**
+- Curriculum/scope: grade, strand, learning objective, prerequisites, vocabulary, expected representations and permitted methods; flag content beyond scope or assumed knowledge not taught.
+- Concept integrity: definitions, properties, rules, conditions, notation, place value/units, domain restrictions, equivalence and boundary cases; check that a theme, story or shortcut never changes the mathematical meaning.
+- Worked examples: recompute every step; verify operation order, transformations, equality preservation, units, labels, diagrams, final answer and explanation of why the method works. Detect skipped steps, invalid shortcuts and examples that only demonstrate a procedure without the target concept.
+- Questions/items: verify stem clarity, one defensible intended answer (or explicitly stated multi-answer rule), all options, distractor plausibility, answer key, worked solution, rubric/partial credit, difficulty, cognitive demand, objective alignment, item independence and absence of accidental clues or answer leakage. Generate/inspect edge cases and alternative valid methods.
+- Practice design: check that the sequence moves from concept recognition and representation to worked/guided practice, independent fluency, application/transfer and cumulative assessment as intended. Verify adequate variety and quantity, progressive difficulty, spacing, hints and feedback; identify repetitive items, sudden difficulty jumps and practice that does not measure the stated objective.
+- Learner-facing explanation: check concrete-to-representational-to-symbolic progression where appropriate, age/grade-appropriate language, visual/verbal alignment, misconception anticipation, meaningful feedback and sufficient learner thinking time. Thematic storytelling must support rather than obscure the mathematics.
+- Cross-document consistency: map every objective/concept/example/question/key/rubric in raw materials to its treatment in thematic concept and session delivery; flag concepts introduced only in the theme, questions unsupported by the raw material, changed notation, missing practice, and differences between teacher and student versions.
+
+**Independent deterministic mathematics proof is required wherever computable.** Use exact integer/rational arithmetic or an approved symbolic/numeric checker for arithmetic, algebraic equivalence, substitutions, constraints, units and answer keys; use property-based/boundary fixtures for edge cases. For geometry/measurement, verify dimensions, units, constructions and stated relationships with subject-specific checks. OCR, LLM reasoning, a second LLM opinion or a plausible-looking solution cannot replace recomputation. Where a claim cannot be deterministically checked, record the limitation and require qualified human review.
+
+Thematic-concept audit must explicitly assess teaching architecture: objective-to-scene alignment, explanation sequence, story/character purpose, visual metaphor correctness, worked-example placement, guided/independent practice, question/checkpoint design, misconception feedback, transfer and assessment. It must confirm the concept is faithful to raw materials and official sources. A visually engaging theme that teaches the wrong abstraction is a P0 failure.
+
+Findings identify severity, evidence/source IDs, exact location and defect, affected item/claim/artifact/version, impact, recommended patch and mandatory regression tests. AI may prepare raw-materials/thematic-concept edits as reviewable diffs, but canonical changes require designated academic approval. Every accepted refinement creates a new source hash, invalidates affected downstream evidence and triggers impact analysis plus reruns. AI cannot self-certify correctness, close its own P0/P1/P2 finding, or approve academic/release status.
 
 
 ### 3.4C AI model, gateway, prompt and evidence architecture
 
+**Authority:** this section is production-domain implementation detail under canonical roadmap Section 10.28. The canonical roadmap controls cross-repository architecture and acceptance gates. The linked AI research record is supporting detail pending owner approval.
+
 The initial general-purpose CADAS AI model recommendation is `gemini-3.8-flash` on the Gemini Developer API. The initial Voice Studio TTS baseline remains the separate `gemini-3.8-flash-lite-tts` model with Charon. Do not confuse TTS with text reasoning. Source refinement, learning design/HTML content selection, renderer selection, script/storyboard generation and rendered-output evaluation are separate AI tasks with separate prompt versions, schemas, effort settings, datasets and acceptance gates. They may initially share the same base general-purpose model; they are not one generic prompt or one generic backtest.
 
-The independent evaluator candidate is `gemini-4-argon` on the Gemini platform API surface, conditional on a real credential/API-surface, billing, region, latency and benchmark verification. An additional call to the same model is a self-critique, not an independent evaluator. If Argon cannot be used with an approved credential path, use a genuinely separate external evaluator model/provider.
+The current G04 pilot uses `gemini-4-carbon` as its explicit evaluator model ID on the Gemini Developer API path. Google's Gemini API forum support announcement states that `gemini-4-argon` is deprecated and automatically routes to Carbon from 2026-12-15; therefore do not pin Argon for new Developer API runs. Google's separate Gemini Platform lifecycle table still lists Argon through 2027-10-13 or later, illustrating why API-surface distinctions matter. Carbon entitlement through the existing CADAS key, billing, region, latency and task benchmark remain unverified. A distinct model ID is not a substitute for separate-provider external academic audit.
 
 The AI gateway belongs in the CADAS Video Production server/control plane and durable workers. Proposed implementation boundaries are `src/server/ai/` for model routing, credential resolution, task contracts, schemas and request validation; `worker/ai/` for long-running AI jobs; and one canonical versioned prompt registry at `prompts/ai/<task>/<version>.md`. Confirm exact current paths before implementation; do not create duplicate prompt stores. Browser code and student HTML must never call Gemini directly.
 
@@ -608,14 +665,14 @@ CADAS Video sends immutable released package metadata and assets. The app pins a
 **Minimum work required before the first automated G04 batch**
 1. **Use existing G04 foundations.** Reuse the nine existing G04 dossiers, session plan, audit scripts, HTML builder, M01 animation example, player, API, worker and YouTube upload code. Do not rebuild them or start cross-subject generalization.
 2. **Close the initial G04 source baseline.** Complete G04-001 and G04-002 first: confirm the 48-session plan (36 online + 12 manual) and verify official source references for G04-M01–M09. Existing internal PASS is not a substitute for source verification or academic approval.
-3. **Enable only the minimum AI path.** Complete GOV-006 and GOV-007; use the approved Gemini general model and one owner-authorized server-side key. Implement only the gateway/task contracts needed for the pilot under GOV-008 / LD-007–LD-009. Keep source audit/refinement, lesson/video/HTML design and rendered-output evaluation as distinct prompts, schemas and backtests. Do not wait for a separate Gemini evaluator if qualified human review and deterministic checks cover the pilot acceptance gates.
+3. **Enable the mandatory layered academic AI path.** Complete GOV-006 and GOV-007; use an owner-authorized server-side credential and a centrally governed model registry. Every G04 source candidate must pass cycle 1 source-grounded author audit and cycle 2 adversarial audit using a different pinned evaluator model, with deterministic mathematics and learner-facing backtests before each model call. After accepted corrections, run cycle 3 targeted closure against new source hashes and explicitly disposition every prior blocking finding. Keep source audit/refinement, Learning Creative Director lesson/video/HTML design and rendered-output evaluation as separate task contracts, prompts, schemas and backtests. Qualified human academic approval and formal independent external audit remain separate gates; neither replaces the required AI cycles.
 4. **Complete G04 source refinement and freeze.** After the minimum AI path is operational, complete G04-003 through G04-005: run deterministic and task-specific AI source/content backtests, independent qualified academic review, resolve holds, rebuild the nine chapter blueprints and freeze exact approved source hashes.
 4. **Generate from approved G04 sources.** Complete the minimum LD-001–LD-004 path: validated source/session input → structured lesson and scene plan → approved visual toolchain → Charon narration via existing Voice Studio workflow → video and student HTML. Reuse the existing G04 HTML builder and renderer where they pass; change only demonstrated gaps.
 5. **Automate the real production chain.** Complete only the runtime/provider pieces required for repeatable jobs: authorized API/worker execution, durable storage of outputs and manifests, retry/idempotency, real Charon audio retrieval, actual video render, YouTube upload, processing/playability verification, canonical video ID capture and automatic exact-session HTML binding. Use existing services where verified; do not create a new database/project.
 6. **Run the full G04 package backtest.** Verify source-to-claim traceability, answer/key correctness, video/audio duration and timing, scene/session mapping, actual render bytes, YouTube availability, exact HTML embed, checkpoint timestamps, browser/mobile behavior, accessibility, student/teacher separation and package hashes.
 7. **Human approval and controlled handoff.** Academic reviewer approves content; production reviewer approves technical/media quality; owner authorizes the controlled G04 pilot. CADAS LMS import and broad student release remain a later gate unless separately authorized.
 
-**Pilot scope is deliberately limited:** G04 M01–M09 and its approved online sessions only. Do not start other subjects, all-78-chapter audits, a universal source registry, a full cross-subject benchmark suite, a generalized renderer marketplace, advanced evaluator routing, analytics dashboards, or broad CADAS LMS integration before the G04 automated package path is demonstrated.
+**Pilot scope is deliberately limited:** G04 M01–M09 and its approved online sessions only. Do not start other subjects, all-78-chapter audits, a universal source registry, a full cross-subject benchmark suite, a generalized renderer marketplace, cross-subject generalized evaluator routing, analytics dashboards, or broad CADAS LMS integration before the G04 automated package path is demonstrated.
 
 **Student-delivery boundary (not repository-visibility gate):** the GitHub repository is public and the teacher/QA delivery map contains answer keys. The owner has accepted this exposure as a proportionate risk for a normal SD/SMP learning product; it does not block G04 generation, M01 completion, or student release. The generated student package must still be built from the student-safe delivery map and must not serialize teacher-only answer keys or private rubrics. Keep the structural HTML boundary test in CI. Do not change repository visibility, relocate keys, or rewrite history unless separately authorized by the owner.
 
@@ -653,7 +710,7 @@ This is the **operational checklist** for the entire program. It is intentionall
 #### P0 — Governance, scope and verified baseline (Phase 0)
 
 **P0.1 — Establish the execution contract (GOV-001)**
-- [ ] Confirm this roadmap is the sole program-level execution source of truth.
+- [ ] Confirm `cadas-cara-cerdas/docs/ROADMAP.md` is the final CADAS cross-repository/product authority; this file is the production roadmap for building and qualifying the material supplier.
 - [ ] Confirm CADAS-wide scope: all subjects, grades, curricula/programs and future approved domains.
 - [ ] Confirm G04 is the first controlled pilot, not the product scope limit.
 - [ ] Confirm mandatory video publication to YouTube and automatic exact-session HTML binding.
@@ -711,8 +768,8 @@ This is the **operational checklist** for the entire program. It is intentionall
 - [ ] Pin exact model IDs and API surfaces; do not use a moving latest alias.
 - [ ] Set task-level effort policy: source refinement HIGH; lesson design/content selection MEDIUM; extraction and renderer recommendation LOW/MEDIUM, subject to benchmark.
 - [ ] Keep TTS separate: `gemini-3.8-flash-lite-tts` with Charon remains the Voice Studio baseline.
-- [ ] Benchmark `gemini-3.5-flash-lite` only for low-risk extraction/normalization before any adoption.
-- [ ] Evaluate `gemini-4-argon` as an independent evaluator candidate; prove API surface, credentials, billing, region, cost and task benchmark before production use.
+- [ ] Keep `gemini-3.5-flash-lite` as a valid optional low-risk extraction/normalization candidate (Google lists it as available); benchmark quality, lifecycle, cost and project access before adoption.
+- [ ] Evaluate `gemini-4-carbon` as the explicit Gemini Developer API evaluator; prove project entitlement, credentials, billing, region, cost and task benchmark before production use. Do not pin Argon for new Developer API runs after its 2026-12-15 automatic routing change.
 - [ ] If the independent Gemini evaluator cannot be used, choose an independent external model/provider; do not label same-model self-critique as independent.
 - [ ] Record lifecycle/retirement monitoring, model migration tests, rollback and monthly review.
 - [x] Publish the dated model/architecture research record with official source links and current Voice Studio model configuration in `docs/architecture/AI-PLATFORM-RESEARCH-AND-DECISIONS.md`.
@@ -1323,9 +1380,9 @@ Not allowed:
 **Phase owner:** Production lead  
 **Current phase status:** IN PROGRESS — roadmap scope and task contracts are refined; owner freeze approval and final commit CI remain open. GOV-005 is an explicit post-freeze execution gate and blocks provider production/HTML preflight until passed.
 
-### GOV-001 — Establish the master execution contract
+### GOV-001 — Establish the production supplier roadmap
 
-- **Objective:** make this roadmap the program-level master execution contract for the CADAS Automatic Material Generator across subjects and scoped supporting-repository integrations.
+- **Objective:** establish the production roadmap for building and qualifying `cadas-video-production` as a Qualified CADAS Material Supplier. Own production-domain strategy, priorities, phases, tasks and supplier evidence. Do not redefine application behavior, supplier/application contract or final CADAS acceptance governed by `cadas-cara-cerdas/docs/ROADMAP.md`.
 - **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
 - **Scope:** status vocabulary, task specification, change control, reporting format, authority boundaries, freeze policy.
 - **Out of scope:** rewriting academic standards or technical contracts.
@@ -1440,9 +1497,9 @@ Not allowed:
 ### GOV-006 — Approve Gemini model matrix and lifecycle policy
 
 - **Objective:** pin the initial Gemini models and routing policy for each CADAS AI task.
-- **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified.
+- **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified; the pilot pin is now `gemini-4-carbon`, with Argon auto-routing deprecated from 2026-12-15.
 - **Scope:** model/API surface matrix, effort settings, model lifecycle, benchmark-based migration, TTS separation and independent evaluator direction.
-- **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-argon` is accessible through existing AI Studio keys.
+- **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-carbon` is accessible through existing AI Studio keys.
 - **Dependencies:** GOV-001, GOV-002.
 - **Deliverables:** approved model matrix and model lifecycle register in the AI research decision record.
 - **Acceptance criteria:** each AI task has a pinned model/API surface, effort level, reason, task benchmark and fallback; the independent evaluator is genuinely separate; TTS remains separate from text reasoning; model migration is benchmark-gated.
@@ -1472,7 +1529,7 @@ Not allowed:
 ### GOV-008 — Approve AI API gateway and prompt registry architecture
 
 - **Objective:** define one secure, versioned AI service architecture with separate task prompts and schemas.
-- **Current state:** a server-side Gemini REST client, one versioned G04 source-audit prompt, CLI report runner and manual GitHub Actions workflow_dispatch entry point now exist. The workflow expects one owner-authorized repository secret GEMINI_API_KEY; it is not configured. This remains a pilot-only CLI path, not yet the durable central API/worker gateway or full task registry.
+- **Current state:** a server-side Gemini REST client, separate author/adversarial prompts, two-cycle G04 runner, deterministic pre-call backtests, hash-bound report, bounded 503 retries and failure-report retention now exist. The repository secret GEMINI_API_KEY is present. Live cycle 1 completed, but cycle 2 (gemini-4-carbon) returned HTTP 429 RESOURCE_EXHAUSTED; the combined result is HOLD. Automatic PR-triggered Gemini calls are paused to avoid repeated quota exhaustion; manual workflow_dispatch remains available after the owner confirms quota/billing is restored. This remains a pilot CLI path, not the durable central API/worker gateway or full task registry.
 - **Scope:** model/task routing, server-only credentials, prompt versioning, structured output, schema validation, job manifests, observability, budget/retry policy and deterministic compilation.
 - **Out of scope:** direct browser calls, arbitrary generated code execution, unversioned prompts hidden in environment variables or duplicated prompt libraries.
 - **Dependencies:** GOV-006, GOV-007, RUN-002, RUN-004.
@@ -1584,10 +1641,14 @@ Not allowed:
   5. All arithmetic/key/rubric checks pass.
   6. Existing holds (M03 scope, M02/M04 candidate methods, M07 Q07, M06 tolerance, M09 rubric) are resolved or remain explicitly excluded from student output.
   7. Revised exact source hashes receive renewed human approval.
-  8. Every AI finding has a recorded disposition; fixes are linked to regression evidence and the audit is rerun against revised exact hashes.
-  9. Source-page evidence is supplied as inspected official content, not only URL/page pointers; unresolved source claims remain HOLD.
-  10. M01 workload is timed with representative Grade 4 learners/teacher observation; estimates alone do not PASS.
-- **Verification:** AI source backtest, deterministic subject-specific fixtures, independent external LLM audit, qualified human review and regression rerun after every accepted correction. For M01, run `node scripts/backtest-g04-arithmetic.mjs`; inspect the retained Gemini report; verify official source content at claim level; and separately record timed learner workload and human approvals.
+  8. Every candidate completes at least two distinct audit-and-backtest cycles; a third targeted closure cycle is mandatory after any correction. Each cycle is bound to exact hashes and retains model/prompt/rubric, findings, diffs, deterministic results and reviewer disposition.
+  9. Cycle 2 uses an independent evaluator that is not merely the author model repeating its own critique; it performs adversarial checks against source evidence, examples, questions, keys, rubrics and learner-facing presentation.
+  10. The Mathematics adapter recomputes every computable worked step, answer key and option; checks edge/boundary cases, alternate valid methods, units/notation, question ambiguity, distractors, difficulty progression and objective coverage.
+  11. Raw materials and thematic concept have a claim/concept/question crosswalk; every exercise is traceable to taught content and every required objective receives suitable explanation and practice.
+  12. All P0/P1/P2 findings are corrected and retested; unresolved findings after cycle 3 remain HOLD and escalate to qualified human review. P3 findings require correction or documented human disposition.
+  13. Source-page evidence is supplied as inspected official content, not only URL/page pointers; unresolved source claims remain HOLD.
+  14. M01 workload is timed with representative Grade 4 learners/teacher observation; estimates alone do not PASS.
+- **Verification:** minimum two-cycle AI audit/backtest protocol (author audit + independent adversarial audit), third targeted closure cycle after corrections, deterministic subject-specific fixtures, qualified human review and full regression rerun after every accepted correction. For M01, run `node scripts/backtest-g04-arithmetic.mjs`; additionally validate every worked example, question, option, key and rubric against exact source hashes; inspect raw-material/theme alignment; retain all cycle reports; verify official source content at claim level; and separately record timed learner workload and human approvals.
 - **Owner role:** Academic lead, independent LLM auditor and qualified human reviewer.
 - **Evidence:** Gemini run `https://github.com/saintmi/cadas-video-production/actions/runs/49221141766`; artifact ID `16721441310`, SHA-256 `5873242077b07a594ff8c545e73eec4c359e6d71b74026ea394d9f121971a30b`; findings AUD-001–006; source correction commits `2d5027f`, `bfcb844`, `64a3c2e`, regression commits `c938b80`, `7f3d023`, `62b637e`; CI `49222541576` failed on a missing source evidence string, corrected; retest CI `49222615644` pending.
 - **Failure behavior:** Any unresolved P0/P1/P2 finding or unverified source keeps the affected dossier and G04-004/005 BLOCKED; no generated media may use the held claim.
@@ -1905,12 +1966,12 @@ Common acceptance criteria for every chapter task:
 
 ### LD-001 — Deterministic academic content compiler
 
-- **Objective:** transform approved academic and thematic sources into stable lesson/session/claim/checkpoint manifests.
-- **Current state:** G04 HTML builder parses canonical sources and student delivery map; a general approved-source compiler is not verified.
-- **Scope:** stable IDs, source links, session map, claim map, student/teacher separation, manifest validation.
-- **Out of scope:** generating new academic content or replacing raw materials.
+- **Objective:** transform approved academic and thematic sources into stable lesson/session/claim/checkpoint manifests and a per-session Project Manifest that binds every derived production artifact to exact source versions.
+- **Current state:** G04 HTML builder parses canonical sources and student delivery map; O1/O2/O3 production manifests exist, but a validated complete Project Manifest/compiler and dependency graph are not yet verified.
+- **Scope:** stable IDs; raw/theme/reference hashes; curriculum/objective/claim/session crosswalk; approved learning brief; storyboard/scene/asset IDs; narration/TTS/audio/video/caption/HTML hashes; QA evidence; YouTube publication/binding records; student/teacher separation; dependency invalidation and manifest validation.
+- **Out of scope:** a second academic source of truth, generating new academic content in the manifest, or silently rewriting raw materials.
 - **Dependencies:** G04-005.
-- **Deliverables:** compiler, versioned schema, deterministic fixtures and reports.
+- **Deliverables:** deterministic source compiler, versioned Project Manifest schema, dependency graph, fixtures and provenance reports.
 - **Acceptance criteria:**
   1. Inputs must be approved and pinned.
   2. Every objective, claim, example, question, key, checkpoint and scene has a stable ID.
@@ -2030,45 +2091,47 @@ Common acceptance criteria for every chapter task:
 ### LD-006 — AI academic source audit and refinement engine
 
 - **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject against the applicable CADAS production/QA standards and official curriculum, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
-- **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
+- **Current state:** G04 pilot implementation now includes a source-grounded author audit, a distinct-model adversarial audit, per-cycle deterministic backtests, hash-bound reports and a hash-gated third-cycle closure workflow. A reusable cross-subject audit/refinement engine, AI-proposed patch review/apply workflow and benchmark suite are not yet verified.
 - **Scope:** source ingestion/version pinning; subject/curriculum adapters; versioned CADAS-standard and subject-specific audit rubrics; claim/evidence extraction; AI audit; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
 - **Deliverables:** reusable audit schemas and runners; subject-specific rubric adapters; raw-material and thematic-concept audit reports; proposed patches; regression suite; audit history tied to source hashes.
 - **Acceptance criteria:**
   1. Every finding cites the exact source file/version and claim/question/section ID.
-  2. Academic correctness, curriculum scope, completeness, sequencing, examples, calculations, keys, rubrics, ambiguity, misconceptions and learner-level fit are checked where applicable.
-  3. Thematic concept is checked for age fit, engagement, coherent narrative, pedagogy and source consistency.
-  4. Subject-specific validators and CADAS standard profiles are selected by explicit versioned adapters; missing adapter/rubric fails closed rather than applying Mathematics assumptions.
-  5. AI findings are structured by severity, evidence, exact defect, suggested patch and required regression tests.
-  6. Proposed changes are diffs; no canonical source is silently overwritten.
-  7. Accepted changes require designated academic approval and create a new source version/hash.
-  8. Source changes invalidate affected video, HTML, assessment and QA artifacts through a tested dependency graph.
-  9. Regression backtests rerun on changed and dependent outputs; prior PASS is invalidated when relevant inputs change.
-  10. AI cannot mark its own findings resolved or approve final academic/release status.
-  11. P0/P1/P2 findings block; P3 findings require correction or documented human disposition.
-  12. Refinement iterates until no blocking findings remain; after three unsuccessful automated refinement cycles on the same defect, escalate to a human reviewer rather than looping or silently lowering the standard.
-  13. The audit report covers both canonical source materials and downstream generated script/video/HTML outputs for source consistency, CADAS standard compliance and student safety.
-  14. HTML audit inspects actual browser-rendered output and interaction traces, and video audit inspects actual frames/audio/captions against the approved script/source; source-code or metadata inspection alone cannot PASS a rendered-content audit.
-  15. If a required rendered/browser/media inspection artifact is unavailable, the corresponding audit result is BLOCKED rather than inferred from source text.
+  2. Every candidate completes two independent audit/backtest cycles and, after any correction, a third targeted closure cycle; unresolved blockers after cycle 3 escalate to a qualified human reviewer.
+  3. Academic correctness, curriculum scope, completeness, sequencing, examples, calculations, keys, rubrics, ambiguity, misconceptions and learner-level fit are checked against exact source evidence.
+  4. For Mathematics, every computable worked step, answer key, option, unit, notation and boundary case is independently recomputed; exercise quality, distractors, solution validity, difficulty progression and objective coverage are explicitly assessed.
+  5. The raw-materials ↔ thematic-concept crosswalk proves that explanations, worked examples, practice questions, hints, feedback and assessments are mutually consistent and traceable to approved source content.
+  6. Thematic concept is checked for age fit, engagement, coherent narrative, pedagogy and source consistency; story/visual metaphors may not distort mathematical meaning.
+  7. Subject-specific validators and CADAS standard profiles are selected by explicit versioned adapters; missing adapter/rubric fails closed rather than applying Mathematics assumptions.
+  8. AI findings are structured by severity, evidence, exact defect, suggested patch and required regression tests.
+  9. Proposed changes are diffs; no canonical source is silently overwritten.
+  10. Accepted changes require designated academic approval and create a new source version/hash.
+  11. Source changes invalidate affected video, HTML, assessment and QA artifacts through a tested dependency graph.
+  12. Regression backtests rerun on changed and dependent outputs; prior PASS is invalidated when relevant inputs change.
+  13. AI cannot mark its own findings resolved or approve final academic/release status.
+  14. P0/P1/P2 findings block; P3 findings require correction or documented human disposition.
+  15. The audit report covers canonical source materials and downstream generated script/video/HTML outputs for source consistency, CADAS standard compliance and student safety.
+  16. HTML audit inspects actual browser-rendered output and interaction traces, and video audit inspects actual frames/audio/captions against the approved script/source; source-code or metadata inspection alone cannot PASS a rendered-content audit.
+  17. If a required rendered/browser/media inspection artifact is unavailable, the corresponding audit result is BLOCKED rather than inferred from source text.
 - **Verification:** benchmark corpus across pilot and subsequent subjects, adversarial source-injection tests, independent evaluator model/config (separate from the content generator where available), browser-rendered HTML inspection, actual video-frame/audio/caption inspection, deterministic subject validators, human academic review and change-impact tests.
 - **Owner role:** AI evaluation lead and subject academic leads.
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
-- **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
-- **Status:** NOT STARTED.
+- **Next task:** Execute the live G04-M01 full audit on exact source hashes, inspect the two model reports, correct only owner-approved findings, then execute third-cycle closure using the parent artifact. After G04 evidence is accepted, extract reusable subject adapters and the reviewable patch workflow.
+- **Status:** IN PROGRESS — G04 layered audit runner and closure workflow implemented; live execution and cross-subject engine remain pending.
 
 
 
 ### LD-007 — Gemini AI gateway and task router
 
-- **Objective:** provide one secure, observable, server-side Gemini API layer for all CADAS AI jobs.
-- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; `scripts/g04-gemini-source-audit.mjs` and `.github/workflows/g04-ai-audit.yml` provide a manual G04 audit runner. One authorized `GEMINI_API_KEY` repository secret is required to run it; central durable API/worker routing and live runtime smoke test remain pending.
-- **Scope:** credential resolution, approved API surface, model registry, task routing, structured output, job lifecycle, cost/usage and redacted audit logs.
+- **Objective:** provide one secure, observable, server-side Multi-Model Gateway and capability-aware task router for CADAS AI jobs.
+- **Current state:** `scripts/lib/gemini-client.mjs` provides a server-side Gemini REST client with header-only credentials, JSON output, timeout and fail-closed quota handling; the G04 layered audit runner uses two pinned Gemini models. A provider-neutral capability registry, central durable API/worker routing and live model-entitlement smoke tests remain pending.
+- **Scope:** credential resolution; provider/API-surface/model capability registry; task routing for reasoning, source audit, learning design, image, video, vision QA and TTS; benchmark-approved fallbacks; structured output; job lifecycle; cost/usage; quotas; latency; safety; and redacted audit logs.
 - **Out of scope:** browser-side Gemini access, direct provider calls scattered across task code, credential pools used to evade quota.
 - **Dependencies:** GOV-006, GOV-007, GOV-008, RUN-002, RUN-004.
 - **Deliverables:** Gemini gateway, task router, model registry, run manifest and contract tests.
-- **Acceptance criteria:** server-only secret; pinned model/API surface; task-specific effort; structured schema validation; idempotent durable jobs; bounded retry/backoff; 429 fail-closed behavior; request/cost metadata; no secret in logs/client bundle.
+- **Acceptance criteria:** server-only secrets; every task pins provider, API surface, model and capability; access/region/billing/quota are proven rather than inferred from a shared key; task-specific schema/effort and benchmark; fallbacks are enabled only after parity tests; idempotent durable jobs; bounded retry/backoff; 429 fail-closed behavior; request/cost/latency metadata; no secret in logs/client bundle.
 - **Verification:** mocked contract tests plus real non-sensitive Preview smoke test; auth, schema, quota, timeout and duplicate-job negative fixtures.
 - **Evidence:** source commit, tests, Vercel deployment ID, redacted request IDs and usage records.
 - **Failure behavior:** block AI job creation on missing/invalid credentials or unapproved model/API surface; do not fall back to an unapproved provider.
@@ -2079,7 +2142,7 @@ Common acceptance criteria for every chapter task:
 ### LD-008 — Versioned prompt registry and task contracts
 
 - **Objective:** make all production prompts inspectable, testable and versioned in Git.
-- **Current state:** one versioned G04 source-audit prompt is stored at `prompts/ai/g04-source-audit-v1.md`; the full task registry and prompt-version test suite are not yet implemented.
+- **Current state:** versioned G04 author and adversarial prompts are stored at `prompts/ai/g04-source-audit-v1.md` and `prompts/ai/g04-source-adversarial-audit-v1.md`; the full task registry, JSON schema registry and prompt-version regression suite are not yet implemented.
 - **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
 - **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
 - **Dependencies:** GOV-008, LD-001, LD-002.
@@ -2124,15 +2187,15 @@ Common acceptance criteria for every chapter task:
 - **Next task:** LD-006 refinement engine and LD-011 content selection.
 - **Status:** NOT STARTED.
 
-### LD-011 — Learning design and HTML content selection agent
+### LD-011 — Learning Creative Director and lesson/HTML content selection agent
 
-- **Objective:** select and structure approved lesson content for the exact student session without rewriting academic truth.
-- **Current state:** G04-specific HTML generation exists; a reusable AI content-selection agent is not verified.
-- **Scope:** lesson AST generation, objective coverage, sequencing, examples, response types, practice, hints, feedback and checkpoint mapping.
+- **Objective:** direct the pedagogical and creative design of each approved lesson from learning brief through explanation, examples, narrative, storyboard, visual scenes, narration, checkpoints, practice and assessment without changing academic truth.
+- **Current state:** G04-specific HTML generation and some M01 visual/narration plans exist; a reusable Learning Creative Director agent and structured lesson-design workflow are not verified.
+- **Scope:** learning brief and objective/prerequisite map; concept explanation and valid subject method; worked-example sequence; misconception strategy; story/theme and visual identity; storyboard/scene plan; image/diagram prompts; narration direction; pause/continue checkpoints; guided/independent/transfer practice; question/distractor design; staged hints and explanatory feedback; assessment coverage; lesson AST generation.
 - **Out of scope:** direct canonical-source edits or raw executable HTML/JavaScript generation.
 - **Dependencies:** LD-001, LD-002, LD-007, LD-008, LD-009, LD-010 and approved source manifest.
 - **Deliverables:** learning-design/content-selection agent, lesson AST schema and benchmark reports.
-- **Acceptance criteria:** only approved source IDs are selected; objective and session mapping are complete; practice and checkpoints are coherent with video; age/grade fit and student/teacher separation pass; output is deterministic-schema-valid and compiles through the trusted renderer.
+- **Acceptance criteria:** only approved source IDs and claims are used; every creative choice serves a learning objective; objective/prerequisite/session mapping is complete; examples and questions are mathematically verified; practice and checkpoints are coherent with video; age/grade fit, accessibility and student/teacher separation pass; a revision to one scene preserves unrelated approved sections; output is deterministic-schema-valid and compiles through the trusted renderer; AI emits structured plans/diffs, never executable HTML/JavaScript.
 - **Verification:** gold lesson-plan fixtures, schema/coverage tests, HTML browser E2E and human instructional review.
 - **Evidence:** pinned prompt/model/schema, lesson AST, source trace, benchmark and browser reports.
 - **Failure behavior:** block HTML composition when selected content is untraceable, incomplete or mismatched to the session.
@@ -2156,15 +2219,15 @@ Common acceptance criteria for every chapter task:
 - **Next task:** LD-004 adaptive production and LD-005 modality benchmark.
 - **Status:** NOT STARTED.
 
-### LD-013 — Separate AI refinement and production backtest orchestration
+### LD-013 — AI Work Orchestrator and separate refinement/production backtest orchestration
 
-- **Objective:** run the correct independent backtest suites for each AI task and each generated artifact.
-- **Current state:** source audits and media QA requirements exist; unified task-specific orchestration and regression invalidation are not verified.
-- **Scope:** source/curriculum audit, source-refinement regression, learning-design/content selection, renderer choice, prompt/model regression, rendered video/HTML acceptance and dependency invalidation.
+- **Objective:** coordinate durable, resumable AI-directed production jobs while enforcing independent task-specific audit/backtest gates for every source and generated artifact.
+- **Current state:** G04 audit can be manually launched through GitHub Actions; durable AI task orchestration, multi-agent dependency scheduling and end-to-end resume across the complete production chain are not verified.
+- **Scope:** job state machine; dependencies; AI role handoff; model routing; idempotency; retries/resume; timeouts; budget/quota controls; run provenance; source/curriculum audit; source-refinement regression; Learning Creative Director; renderer choice; prompt/model regression; rendered video/HTML acceptance; artifact dependency invalidation and recovery.
 - **Out of scope:** a single blended AI score or AI self-approval.
 - **Dependencies:** LD-006, LD-008, LD-009, LD-010, LD-011, LD-012, OPS-001.
 - **Deliverables:** backtest runners, task-specific rubrics, finding codes, evidence reports and impact/retest orchestration.
-- **Acceptance criteria:** every suite has its own data/rubric/pass gate; AI proposals are diffs; human approval required for canonical academic changes; actual rendered artifacts are inspected; affected descendants and approvals are invalidated and retested; three failed refinement cycles escalate to human review.
+- **Acceptance criteria:** every suite has its own data/rubric/pass gate; every source candidate completes at least two distinct audit/backtest cycles; a third targeted closure cycle follows accepted corrections and disposition of every prior blocking finding; cycle 2 uses a distinct pinned adversarial evaluator model; Mathematics receives deterministic recomputation and explicit raw-material/theme/exercise pedagogy checks; AI proposals are reviewable diffs; human approval is required for canonical academic changes; actual rendered artifacts are inspected; affected descendants and approvals are invalidated and retested; jobs resume without duplicating completed artifacts; unresolved P0/P1/P2 findings after cycle 3 remain HOLD and escalate to human review.
 - **Verification:** positive/negative fixtures per suite, source mutation tests, prompt/model migration tests, actual browser/media inspections and audit-trail review.
 - **Evidence:** task reports, exact model/prompt/source/artifact hashes, reviewer decisions and regression results.
 - **Failure behavior:** block only the affected task and its dependent outputs; do not mark a combined package PASS when any mandatory suite is blocked.
@@ -2870,7 +2933,7 @@ This board is reconciled against the independent full audit at implementation co
 
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
-| GOV-001 Master execution contract | IN PROGRESS | Refinement baseline is detailed; owner freeze remains pending. | Owner review and freeze checklist only after current baseline/board reconciliation and CI. |
+| GOV-001 Production supplier roadmap | IN PROGRESS | Production strategy, repository boundaries and supplier qualification states are reconciled; owner freeze remains pending. | Owner review and freeze checklist after current baseline/board reconciliation, supplier criteria review and CI. |
 | GOV-002 Repository baseline | IMPLEMENTED | Current main before this edit: `107e129`; implementation audit at `c6b527b0`; CI #1166 5/5 PASS at that implementation commit, not current docs HEAD. | Verify CI for the roadmap reconciliation commit and refresh on later progress updates. |
 | GOV-003 Progress discipline | NOT STARTED | Governance rules are defined; enforcement on subsequent implementation tasks not yet evidenced. | Apply task/report contract to the next authorized code task. |
 | GOV-004 Current dossier inventory | PASS | 78 registered dossiers; template excluded; repository-wide scope remains CADAS-wide. | Refresh only when registry changes. |
@@ -2880,11 +2943,11 @@ This board is reconciled against the independent full audit at implementation co
 | GOV-008 AI gateway/prompt architecture | IN PROGRESS | Manual M01 Gemini audit tooling and live run exist; no central durable task gateway/worker E2E verified. | Close M01 audit cycle; do not build broader platform beyond approved G04 need. |
 | GOV-009 Official source registry | NOT STARTED | Chapter references exist; cross-subject machine-readable registry not verified. | Defer universal registry; use current chapter references for G04. |
 | GOV-010 Renderer decision rubric | NOT STARTED | 2D-default proposal exists; owner approval/benchmark pending. | Use current safe deterministic pilot policy; do not mandate Canva or unnecessary 3D. |
-| LD-007–LD-013 AI platform | IN PROGRESS — pilot tooling only | M01 Gemini disposition HOLD; source refinement/re-audit and reusable runtime orchestration remain incomplete. | Close M01 evidence/refinement/re-audit before expanding the AI platform. |
+| LD-007–LD-013 AI platform | IN PROGRESS — G04 audit pilot; first cycle completed, second blocked by quota | PR #4 has two distinct-model cycles, deterministic backtests, hash-bound reports, third-cycle closure gate and failure-artifact retention. AI run #11 cycle 1 completed with HOLD and four student-experience blockers; cycle 2 returned 429 RESOURCE_EXHAUSTED. Remediation is implemented in PR #4; exact-head CI is still being re-run. Automatic PR triggers are paused; manual workflow_dispatch resumes only after quota is restored. | Pass exact-head deterministic/Chromium CI; restore Gemini quota; run a fresh full two-cycle audit against new source hashes; inspect the JSON report. Keep source refinement and third-cycle closure as later gates. |
 | G04-000 Pilot preflight | PASS — CI #1166 at implementation baseline | 9 chapters / 48 sessions / 36 online / 12 manual; source hashes emitted; CI #1166 passed 5/5 at `c6b527b0`. This does not prove academic or release gates. | Rerun after source changes; current roadmap commit requires CI verification. |
 | G04-001 Session plan approval | BLOCKED | Canonical plan remains a working baseline; qualified independent academic and owner approval are absent. | Obtain authorized reviewer and hash-bound approval. |
 | G04-002 Source verification | IN PROGRESS | M01 official excerpts exist; claim-level traceability/review still needs revised-hash re-audit; M02–M09 claim-level dispositions incomplete (B-03). | Complete M01 first, then proceed chapter by chapter in owner-approved order. |
-| G04-003 AI backtest + external academic audit | IN PROGRESS — M01 HOLD | First M01 Gemini audit returned HOLD (AUD-001–006); some findings were remediated; independent audit still requires a fresh review on current hashes and qualified human approval (B-01). | Re-run M01 audit against current dossier hashes; disposition every finding and obtain independent reviewer decision. |
+| G04-003 AI backtest + external academic audit | HOLD — M01 cycle 1 found blockers; cycle 2 quota-blocked | AI run #11 / 49776564083: gemini-3.8-flash completed cycle 1 with HOLD; AUD-001 P0, AUD-002/003 P1, AUD-004/005 P2, AUD-006 P3. The distinct gemini-4-carbon cycle 2 stopped with HTTP 429 RESOURCE_EXHAUSTED, so this is not a complete two-cycle disposition. Four student-facing fixes and regression/browser checks are in PR #4. CI #1634 / run 49779216225 passed 5/5 on source/test head 2c93767; session manifests and QA evidence were then refreshed, with CI #1637 / run 49779588733 queued on the latest manifest/report head. Workload trial, formal external audit and qualified human approvals remain open. | After exact-head CI passes and Gemini quota is restored, run a new full two-cycle audit on the changed source hashes; review every finding; then run the hash-gated third closure cycle if corrections are accepted; obtain qualified human and separate-provider external approval. |
 | G04-004 Production blueprint rebuild | BLOCKED | Existing packages carry HOLD/superseded warnings; approval/source gates not closed. | Rebuild only after M01 source and academic gates pass. |
 | G04-005 Source manifest freeze | NOT STARTED | Depends on G04-001–004. | Freeze exact approved source/session hashes after closure. |
 | RUN-001 Persistent DB | BLOCKED | No authorized persistent target/provisioning verified (B-09). | Confirm target and obtain explicit owner authorization. |
@@ -2901,7 +2964,7 @@ This board is reconciled against the independent full audit at implementation co
 | LD-003 AI Material/Learning Director | NOT STARTED | No subject-agnostic planner E2E verified. | Defer broad implementation until pilot workflow proves the required contract. |
 | LD-004 AI-selected media/HTML toolchain | IMPLEMENTED — pilot pieces only | FFmpeg renderer and G04-M01 animated HTML exist; no full AI-selected scene toolchain E2E. | Integrate per-scene tool choice only as required by approved M01 design. |
 | LD-005 Cross-subject learning benchmark | NOT STARTED | No cross-subject benchmark evidence. | Defer until another subject adapter is actually onboarded. |
-| LD-006 AI academic source audit/refinement | IN PROGRESS — manual pilot only | G04 internal audit and manual Gemini audit exist; reusable controlled refinement loop not verified. | Validate bounded M01 audit → proposed diff → human review → re-audit. |
+| LD-006 AI academic source audit/refinement | IN PROGRESS — cycle-1 findings remediated; fresh two-cycle run pending quota | The runner completed cycle 1 and retained the report. Cycle 2 was blocked by Gemini quota (429). AUD-001–004 are corrected in PR #4: O3 guided task no longer leaks the transfer answer; O1/O2 prompts and hints align; internal IDs are stripped from learner HTML; four-digit scanner shows four positions and only 10.000 shows five. Deterministic/Chromium checks were added; CI #1634 / run 49779216225 passed 5/5, including the delivery-map and Chromium checks; manifests and QA report were subsequently refreshed, and CI #1637 / run 49779588733 is queued on the latest head. Timed Grade-4 workload validation remains unimplemented. | Confirm exact-head CI; restore evaluator quota; run a fresh full two-cycle audit on new hashes; only then allow authorized source diffs and a third closure audit. Benchmark and cross-subject adapters remain later work. |
 | MEDIA-001 Pre-render readiness | NOT STARTED | No approved scene assets, narration or real render manifest; B-02. | Begin after M01 academic/source approval and asset prerequisites. |
 | MEDIA-002 Preview render and review | NOT STARTED | No G04 preview render evidenced. | Render from approved manifest and inspect actual scenes/audio. |
 | MEDIA-003 Final video render | IMPLEMENTED — synthetic smoke only | FFmpeg worker and synthetic container smoke pass; no real G04 MP4 or accepted final media. | Run real render after scene manifest/audio/assets and RLS/worker lifecycle gates pass. |
@@ -3027,3 +3090,37 @@ Until the owner completes the final row, this document is a refinement candidate
 | 1.0 candidate — M01 CI gate confirmation and next audit handoff | 2026-12-14 | Confirmed CI run 49222787450 (#1104) completed SUCCESS at commit eeafe1e717a50387c3fc085c4a4b2edf70a2e2; all five jobs passed: verify, renderer-container-smoke, database-migration-smoke, api-container-smoke and player-browser-smoke. Updated G04-002/G04-003 execution rows: next gate is a fresh manual Gemini audit of G04-M01 against the updated references.md; do not advance to M02 until M01 findings are dispositioned. | CI PASS; M01 academic re-audit awaiting owner dispatch |
 | 1.0 candidate — independent full audit reconciliation | 2026-12-14 | Reconciled the 2026-12-14 independent full audit (audited implementation c6b527b0) into Sections 0.0.2, 2, 18 and 19; refreshed main baseline to 107e129; corrected 81 arithmetic fixtures across 8 arithmetic-relevant chapters; removed duplicate G04-000 row; split media/operations status by actual task; recorded verified P0–P3 findings including lockfile, artifacts INSERT RLS/lifecycle, worker queue, release authorization and student HTML defects. No code/runtime fixes are claimed by this roadmap change. | Pending CI for this roadmap commit; owner/academic gates remain open |
 | 1.0 candidate — owner risk decision and CI #1114 | 2026-12-14 | Owner explicitly accepted public-repository teacher-key exposure as a low-probability risk for an ordinary SD/SMP learning product, not a release blocker. Reclassified repository visibility remediation from hard gate to accepted risk; retained mandatory structural separation of teacher-only keys from student HTML. CI #1114 / run 49235247155 completed SUCCESS, 5/5 jobs PASS (verify, player-browser-smoke, renderer-container-smoke, api-container-smoke, database-migration-smoke). | Owner decision recorded; CI PASS |
+
+
+### 3.4C Implementation evidence — layered G04 AI pilot (2026-12-16)
+
+The two-cycle requirement has moved from specification into a G04 pilot implementation on PR #4, branch `g04-m01-batch1-production-prep`.
+
+- Cycle 1: source-grounded author audit using pinned `gemini-3.8-flash`.
+- Cycle 2: adversarial evaluator using a distinct `gemini-4-carbon` model ID and separate prompt. Both calls use the same Gemini Developer API credential/provider path; this is not a separate-provider external academic audit.
+- Each cycle runs deterministic arithmetic, session-map, delivery-map and HTML-preview checks; M01 also runs narration/TTS/storyboard checks. Any deterministic failure blocks the model call.
+- The combined report is hash-bound and retained as a GitHub Actions artifact even when a provider/schema error forces HOLD.
+- The runner retries HTTP 503 a bounded five times, records provider status/message/attempts, and does not retry HTTP 429 quota errors or rotate keys.
+- AI run #11 / 49776564083 completed cycle 1 with `gemini-3.8-flash`, 47,486 prompt tokens and HOLD. It found AUD-001 P0, AUD-002/003 P1, AUD-004/005 P2 and AUD-006 P3. Cycle 2 on `gemini-4-carbon` failed with HTTP 429 RESOURCE_EXHAUSTED; no two-cycle academic disposition exists.
+- Retained report: [AI audit artifact #11](https://github.com/saintmi/cadas-video-production/actions/runs/49776564083/artifacts/16988147481). Its input hashes predate the new remediation; do not reuse it as a current-source closure report.
+- AUD-001–004 have been corrected in PR #4: O3 guided practice now uses 3.860 and does not reveal the 3.480 transfer answer; O1 hints align with 6.004; O2 has a complete learner prompt for 4.052 and 10.000; internal task IDs are stripped from learner HTML; the ten-thousands rack is hidden for four-digit numbers and appears only for 10.000.
+- Added delivery-map, HTML preview and Chromium assertions for those corrections. Normal CI #1626 / 49778312089 failed lint due two unused parsed variables; CI #1627 / 49778500512 then caught an HTML-preview assertion that still expected internal guided IDs to appear in student HTML. Both test issues were corrected. CI #1634 / 49779216225 passed 5/5 on source/test head `2c93767`, including G04 delivery-map and integrated Chromium checks. Manifests and QA report were then refreshed; CI #1637 / 49779588733 is queued on the latest head.
+- Automatic PR-triggered Gemini calls are paused after the confirmed 429 quota response to avoid repeated API usage. Manual `workflow_dispatch` remains available after the owner confirms quota/billing is restored.
+- **Still open:** a fresh successful two-cycle audit on new hashes; targeted third-cycle closure after approved corrections; actual Grade-4 workload trial; formal external academic audit; qualified academic approval and renewed owner approval.
+
+### 3.4D G04-M01 AI audit finding disposition and release boundary
+
+The first author-model cycle is useful evidence but cannot approve a candidate by itself. The current source branch remains HOLD until the fresh two-cycle audit completes and the independent human gates pass. AUD-005 workload VERIFY cannot be closed by static tests; it needs a timed trial with representative Grade-4 learners. AUD-006 remains NO_CHANGE: nearest-hundred rounding is contextual CADAS enrichment, not a claim about a formal textbook subchapter or a standalone core mastery target. The previous audit artifact is bound to old source hashes and must not be treated as closure evidence after the remediation.
+
+### 3.4E Third-cycle closure implementation and current verification (2026-12-16)
+
+PR #4 now implements the complete bounded audit loop:
+1. **Cycle 1 — author audit:** source-grounded Gemini review of the raw dossier, theme, official references, student-safe map and learner-facing artifacts.
+2. **Cycle 2 — adversarial audit:** a different pinned Gemini model independently recomputes mathematics and challenges pedagogy, exercises, distractors, keys, hints, feedback, assessment and cross-artifact consistency.
+3. **Cycle 3 — targeted closure:** only when the parent report requires it, the source hashes have changed, and a matching prior two-cycle report is supplied. The closure evaluator must return evidence-backed `closureCoverage` for every prior blocking finding ID. Missing coverage or unresolved findings forces HOLD.
+
+Each cycle is gated by deterministic backtests; M01 includes arithmetic, session-map, student delivery-map, HTML-preview and narration/TTS checks. The manual workflow accepts `full` or `closure`; closure retrieves the exact prior report artifact by run ID and artifact name. The runner stores the parent report hash, changed source list, model ID and closure evidence.
+
+**Exact repository verification:** PR #4 head `7a74ce4d01f79f772c91d83e615d9fdc57a68c27`, CI run #1595, all 5 jobs PASS. The verify job reports: narration/TTS backtest PASS for O1/O2/O3; 48-session raw/theme map PASS; 83 arithmetic/representation fixtures PASS (including nearest-hundred and five-place 10.000); delivery map PASS for 36 online + 12 manual; all 36 video/session mappings PASS; integrated HTML PASS for 9 chapter players and 36 video slots. O1/O2/O3 manifests are repinned to corrected raw/theme/student-delivery hashes; manifest QA remains PENDING until live AI and human academic gates close. This is technical CI evidence only; live Gemini workflow execution and evaluator entitlement remain unverified. Both model cycles use the same Gemini provider/API credential path; this does not replace a separate-provider external academic audit.
+
+The AI audit prompt now examines not only arithmetic answers but the complete learning presentation: how raw materials explain concepts, whether thematic/story choices teach the objective, how worked examples are scaffolded, whether exercises and distractors are sound, whether hints and feedback build reasoning, whether assessment covers objectives, and whether Grade-4 workload and all derivative artifacts are coherent.

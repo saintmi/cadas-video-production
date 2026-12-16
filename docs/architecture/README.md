@@ -1,5 +1,7 @@
 # Architecture Documentation
 
+These documents describe production-system architecture and supporting CADAS product boundaries. The final cross-repository/application decisions remain in [the application roadmap](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md).
+
 - [Product and Learning Platform](PRODUCT-AND-LEARNING-PLATFORM.md) — CADAS-wide product and learning principles.
 - [HTML Learning Player Contract](HTML-LEARNING-PLAYER-CONTRACT.md) — student package runtime, progress, security and evidence.
 - [Video Production Product Contract](VIDEO-PRODUCTION-PRODUCT-CONTRACT.md) — CADAS Video product scope and operating boundaries.

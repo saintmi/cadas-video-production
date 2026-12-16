@@ -1,12 +1,13 @@
 # File-Level Documentation Migration Inventory
 
+**Document status:** HISTORICAL MIGRATION SNAPSHOT — 12 December 2026.  
 **Generated:** 12 December 2026  
-**Purpose:** exact file-by-file audit checklist for owner review.  
+**Purpose:** exact file-by-file audit checklist for provenance and owner review. This inventory records the centralization pass at that time; it is not the current repository ownership policy. Current policy is in [CADAS Documentation Migration Register](ACADEMIC-DOCUMENT-MIGRATION.md).  
 **Source commits:** app `c506febc112d4be3d07ad8702c30b0585343ab73`; Voice Studio `44302675d7b6dbcd0dd6d8bfd0b83e44e1fd5a47`.
 
 ## 1. Application repository — 79 source files
 
-All original files are now in the central repository. Most are in `docs/legacy-source/cadas-cara-cerdas/`; G04 Bab 1 and G07-M04 legacy files are stored inside their chapter-local archive folders so chapter history remains with each dossier. The application repository's `docs/` contains only a pointer. The generator template is also restored as a code asset at `cadas-cara-cerdas/templates/CANONICAL_LESSON_DATA.template.json`.
+At the time of the 12 December migration, original files were copied into a central archive. That historical copy remains for provenance. It does not mean this repository is the single documentation home today; the application roadmap and application-owned contracts remain in `cadas-cara-cerdas`, while production-owned material and supplier evidence remain here. The application repository's `docs/` contains only a pointer. The generator template is also restored as a code asset at `cadas-cara-cerdas/templates/CANONICAL_LESSON_DATA.template.json`.
 
 | Original relative path under `docs/` | Category | Final central path | Original blob SHA | Disposition / review note |
 |---|---|---|---|---|

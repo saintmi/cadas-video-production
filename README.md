@@ -1,12 +1,14 @@
 # CADAS Video Production
 
-CADAS Video Production is the single workspace for CADAS academic materials, learning design, video/HTML production, and audio generation. It is also the production control plane for validating, rendering, auditing, and releasing learning assets.
+`cadas-video-production` is the production workspace and upstream material supplier for CADAS: curriculum/source dossiers, learning design, video/HTML/audio production, generator workflows, QA and release evidence. Its strategic target is to become a **Qualified CADAS Material Supplier** for `cadas-cara-cerdas`.
 
-> **Start here:** [Production Source of Truth](production/README.md). This is the single navigation point for curriculum references, chapter dossiers, raw materials, thematic concepts, outputs, and QA.
+The final CADAS cross-repository/product roadmap is maintained in [`cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). That application roadmap controls the overall product, supplier/application contract, integration, application acceptance and final release. This repository's [`roadmap.md`](roadmap.md) governs production strategy and supplier qualification within this domain.
+
+> **Start here for materials:** [Production Material Authority](production/README.md). It is the single navigation point for curriculum references, chapter dossiers, raw materials, thematic concepts, outputs and QA within the production repository.
 
 ## Repository boundaries
 
-- **This repository:** all production standards and chapter source documents; video, HTML and audio production tools; generated media packages; production QA and release evidence.
+- **This repository:** production-owned standards and chapter source documents; video, HTML and audio production tools; generated media packages; production QA, supplier qualification and release evidence.
 - **cadas-cara-cerdas:** the CADAS learning application and its runtime.
 - **Canva:** visual authoring. Approved exports/snapshots used in production are tracked here.
 - **ChatGPT:** operator interface, not the authoritative store of production state.

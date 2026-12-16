@@ -1,6 +1,6 @@
-# CADAS Technical Documentation
+# CADAS Video Production — Technical Documentation
 
-Dokumentasi teknis CADAS dipusatkan dalam repository ini. Mulai dari [production/README.md](../production/README.md) untuk semua materi, dan gunakan folder ini hanya untuk dokumentasi sistem:
+Folder ini memuat dokumentasi teknis yang dimiliki oleh sistem produksi (generator, worker, provider adapter, production control plane dan operasi produksi). Ini bukan rumah semua dokumentasi CADAS. Rujukan akhir lintas-repo/produk adalah [CADAS Unified Platform Master Roadmap](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). Kontrak aplikasi, auth, learner runtime dan database final dimiliki `cadas-cara-cerdas`. Mulai dari [Production Material Authority](../production/README.md) untuk seluruh dokumen materi, kurikulum dan QA produksi; gunakan folder ini hanya untuk kontrak teknis produksi:
 
 - `architecture/`: arsitektur aplikasi, worker dan data flow.
 
@@ -18,7 +18,7 @@ Dokumen aktif hasil konsolidasi berada di:
 
 Empat dokumen sumber lama sudah dipindahkan ke [legacy-source](legacy-source/cadas-video-production/README.md) dan path lamanya kini hanya berisi compatibility pointers. Jangan menambah aturan baru ke pointer tersebut; seluruh authoring rules dikelola pada satu standar aktif.
 
-## Centralized application and service contracts
+## Production-owned system and provider contracts
 
 - [Product and Learning Platform](architecture/PRODUCT-AND-LEARNING-PLATFORM.md)
 - [HTML Learning Player Contract](architecture/HTML-LEARNING-PLAYER-CONTRACT.md)
