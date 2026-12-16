@@ -33,7 +33,7 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
 2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
 3. Explain: empat posisi angka untuk bilangan sampai 9.999; posisi kelima, puluh ribuan, digunakan pada batas 10.000.
-4. Demonstrasi: Nara mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1.
+4. Demonstrasi: Nara mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. Visual harus menampilkan digit, nama posisi, nilai tempat, dan jumlah kontribusi; jangan hanya menampilkan empat nol setelah angka 10.000.
 5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
 6. Guided practice: siswa memindahkan digit ke rak yang tepat.
 7. Independent practice: membandingkan dan mengurutkan kode.
@@ -55,8 +55,8 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 |---|---|---|
 | Membaca/menulis | Scanner digit: pilih nama bilangan atau susun digit dari nama | Sorot posisi yang kosong; minta siswa mengisi nol yang menjaga tempat |
 | Nilai tempat | Rak empat tingkat: seret digit ke kolom ribuan/ratusan/puluhan/satuan | Tampilkan nilai digit, bukan hanya nama kolom; saat 10.000 muncul, tampilkan kolom puluh ribuan kelima secara eksplisit. |
-| Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda |
-| Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar |
+| Banding/urut | Gerbang duel: pilih kode lebih besar; lanjutkan ke urutan beberapa kode | Animasi menyorot posisi pertama yang berbeda; untuk pembulatan ratusan 4.860, sorot dua ratusan berurutan 4.800 dan 4.900 dengan jarak 60 dan 40 |
+| Komposisi/dekomposisi | Mesin bongkar-pasang: gabungkan kartu nilai dan uraikan kode | Terima bentuk ekuivalen jika nilai total benar; untuk 10.000 tampilkan lima kontribusi digit × nilai tempat secara eksplisit |
 | Estimasi | Perkiraan muatan: pilih rentang/besaran yang masuk akal | Minta siswa mengidentifikasi dua kelipatan ratusan berurutan yang mengapit bilangan, lalu membandingkan jaraknya. |
 
 Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stabil. Hint bertahap, bukan langsung menampilkan jawaban.
