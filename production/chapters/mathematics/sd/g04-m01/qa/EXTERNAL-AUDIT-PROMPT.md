@@ -26,7 +26,7 @@ The target is not a friendly review. Find defects. Attempt to falsify correctnes
 1. Identify the exact commit SHA, branch and audited revision for the single repository in scope. Record date/time and tool/runtime versions.
 2. Read the complete relevant source files, not only README summaries:
    - In `cadas-video-production`: `raw-materials.md`, `references.md`, `thematic-concept.md`, chapter README and all QA evidence.
-   - Canonical teacher and student delivery maps, shared session architecture and curriculum mapping/source files.
+   - Canonical student-safe delivery map, shared session architecture and curriculum mapping/source files. Inspect only chapter-specific teacher/QA source records that actually exist; do not assume a separate shared teacher delivery map exists.
    - HTML builder, generated student HTML, all G04-M01 backtests, package scripts, CI workflows, media metadata and YouTube publisher.
    - Relevant video/audio production workflow and QA contracts.
    - In the primary repository, inspect the actual generator, HTML player, control-plane API, media worker and workflow modules invoked by G04-M01, including their tests and contracts. Do not inspect software in any other repository.
