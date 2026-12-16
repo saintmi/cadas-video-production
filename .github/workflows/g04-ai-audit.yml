@@ -110,16 +110,22 @@ jobs:
         if: env.AUDIT_MODE == 'closure'
         run: npm run g04:ai-audit -- "${{ env.AUDIT_CHAPTER }}" --closure "prior-audit/gemini-layered-source-audit-v2.json"
       - name: Resolve report path
+        if: always()
         run: |
           if [ "$AUDIT_MODE" = "closure" ]; then
             echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ env.AUDIT_CHAPTER }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-closure-v1.json" >> "$GITHUB_ENV"
           else
             echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ env.AUDIT_CHAPTER }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-layered-source-audit-v2.json" >> "$GITHUB_ENV"
           fi
+      - name: Require completed two-cycle academic disposition
+        if: env.AUDIT_MODE == 'full' && hashFiles(env.AUDIT_REPORT) != ''
+        run: |
+          node --input-type=module -e 'import { readFile } from "node:fs/promises"; const report = JSON.parse(await readFile(process.env.AUDIT_REPORT, "utf8")); if (report.overallDisposition !== "PASS" || report.cycles?.length !== 2 || report.cycles.some((cycle) => cycle.status !== "COMPLETED")) { console.error("G04 AI audit is HOLD or incomplete:", report.overallDisposition, report.cycles?.map((cycle) => cycle.status ?? cycle.audit?.overallDisposition)); process.exit(1); }'
       - name: Retain AI audit report
+        if: always() && hashFiles(env.AUDIT_REPORT) != ''
         uses: actions/upload-artifact@v4
         with:
           name: g04-layered-ai-source-audit-${{ env.AUDIT_CHAPTER }}-${{ env.AUDIT_MODE }}-${{ github.sha }}
           path: ${{ env.AUDIT_REPORT }}
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 30
