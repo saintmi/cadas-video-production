@@ -25,7 +25,7 @@ Each player contains only that chapter's online O1/O2/O3 sessions. Manual teache
 - `raw-materials.md`: academic objective, worked-example plan, guided HTML task and evidence.
 - `thematic-concept.md`: student title, story premise, learning promise and chapter experience.
 - `production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md`: student-safe video/task IDs, independent and transfer prompts, staged hints, workload estimate and evidence.
-- `production/chapters/mathematics/sd/g04-shared/G04-SESSION-DELIVERY-MAP.md`: teacher/QA master containing answer keys; the student HTML builder must never read it.
+- Teacher-only answer keys and rubrics are held in the chapter's designated restricted QA/source records. There is no active shared `G04-SESSION-DELIVERY-MAP.md` in this repository; do not treat that historical path as a dependency. The student builder must read only the student-safe delivery map and permitted student-facing source fields.
 
 The HTML generator checks that the raw-materials session row, student-safe delivery row, video ID and guided HTML ID agree. It does not import teacher answer keys.
 
