@@ -1,7 +1,7 @@
 # CADAS Chapter Registry
 
-**Sumber inventaris:** `saintmi/cadas-cara-cerdas` pada commit `cfd5aedd94476c491748a7e391342fe54757540e`.  
-**Status:** dossier dasar tersedia; semua raw materials dan thematic concepts masuk antrean revisi menyeluruh mengikuti standar umum baru. Keberadaan dossier tidak berarti materi rinci, shortcut, video, HTML atau approval sudah selesai.
+**Sumber inventaris historis:** `saintmi/cadas-cara-cerdas` pada commit `cfd5aedd94476c491748a7e391342fe54757540e` (provenance snapshot, bukan lokasi authoring aktif).  
+**Status registry:** inventaris 78 dossier yang dipindahkan/ditata ulang pada 2026-12-12. Status per dossier harus dibaca dari file `README.md`, `chapter.json`, references/raw/theme dan QA terbaru; kalimat status migrasi lama di bawah bukan klaim bahwa semua 78 dossier saat ini berada pada status yang sama. Materi, media atau approval tidak dianggap selesai hanya karena dossier terdaftar.
 
 ## Cakupan inventaris
 
