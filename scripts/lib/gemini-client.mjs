@@ -32,7 +32,7 @@ function loadKeyPool(env = process.env) {
   if (!keys.length) throw new Error("Configure GEMINI_API_KEYS_JSON, GEMINI_API_KEYS, or GEMINI_API_KEY as a server-side secret.");
   if (keys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds the configured safety maximum of " + MAX_KEY_COUNT + ".");
   if (keys.some((key) => key.length < 20)) throw new Error("Gemini key pool contains an invalid/too-short credential.");
-  return keys.map((key, index) => ({ key, projectId: "unmapped-key-" + (index + 1), accountAlias: null }));
+  return keys.map((key) => ({ key, projectId: "unmapped-project", accountAlias: null }));
 }
 
 function safeRetryDelay(response, attempt) {
@@ -59,7 +59,7 @@ export function createGeminiKeyScheduler({
   quotaCooldownMs = 60 * 60 * 1000,
   transientCooldownMs = 15_000
 } = {}) {
-  const records = keys.map((item, index) => typeof item === "string" ? { key: item, projectId: "unmapped-key-" + (index + 1), accountAlias: null } : item);
+  const records = keys.map((item) => typeof item === "string" ? { key: item, projectId: "unmapped-project", accountAlias: null } : item);
   const uniqueKeys = [...new Map(records.map((item) => [item.key, item])).values()];
   if (!uniqueKeys.length || uniqueKeys.some((item) => typeof item.key !== "string" || item.key.length < 20 || typeof item.projectId !== "string" || !item.projectId)) throw new Error("Gemini key pool must contain valid credentials with project IDs.");
   if (uniqueKeys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds " + MAX_KEY_COUNT + " credentials.");
