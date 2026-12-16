@@ -3297,3 +3297,20 @@ G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit,
 **Key pool and safety posture unchanged:** 150 unique credentials were reported by preflight from 152 entries; all retain `unmapped-project`, so all share a conservative quota bucket per model. This PR does not discover project IDs, validate individual credentials, create independent quotas, or bypass quota. If a 429 occurs, stop and respect provider retry/cooldown guidance.
 
 **Next:** CI must pass on the exact PR head; then rerun full G04-M01 on `main`. Examine cycle status, prompt characters, duration, token usage, and API error code. Both distinct model cycles must be COMPLETED. A timeout after two attempts remains HOLD; do not claim academic PASS. Separate qualified academic/owner approvals, independent external audit, timed learner pilot and media gates remain open.
+
+
+### 24.9 Gemini timeout remediation merged and verified (2026-12-17)
+
+**Final merge:** PR [#8](https://github.com/saintmi/cadas-video-production/pull/8) merged to `main` at `8a968bf279cce3a86638824344dec07a37b6a43f`. Exact PR-head CI run [49882742787](https://github.com/saintmi/cadas-video-production/actions/runs/49882742787) passed all five jobs: verify, player-browser-smoke, api-container-smoke, renderer-container-smoke, database-migration-smoke. Post-merge main CI run [49883148021](https://github.com/saintmi/cadas-video-production/actions/runs/49883148021) also passed 5/5.
+
+**Current Gemini client behavior on main:**
+- One AbortController and timeout timer per request attempt; each retry receives a fresh AbortSignal.
+- Timeout timer always clears in the per-attempt `finally` block.
+- Optional bounded timeout retry, with exponential backoff capped at 30 seconds. G04 audit config uses per-attempt timeout 240 seconds and max 2 attempts.
+- Cycle metadata records `promptCharacters` and `durationMs`, with no prompt body or API key logging.
+- Quota 429 behavior remains unchanged: the unknown-project bucket is respected; no rotation to bypass provider quota.
+- Tests cover timeout then success with a fresh signal and the opt-out `retryTimeouts=false`; Gemini client suite passed 11 tests in CI.
+
+**Latest audit failure clarified:** run [49880608517](https://github.com/saintmi/cadas-video-production/actions/runs/49880608517), job `153714873803`, input SHA `459e206c0bad9da199190508ef6fe7b1453db116`, was not a quota failure. Its report artifact `17036434376` records only one cycle, `gemini-3.8-flash`, ending in `Gemini request timed out after 180000ms.`; no HTTP status was received and `gemini-4-carbon` was never called. The five deterministic backtests passed. Overall audit disposition remains HOLD/API_OR_SCHEMA_FAILURE.
+
+**Next controlled action:** run a fresh `G04 AI Source Audit` on `main`, chapter `G04-M01`, mode `full`, after this merged timeout fix. Inspect both cycle statuses, request duration, prompt character count, usage and errors. A successful workflow execution alone does not equal academic PASS; both cycles must be COMPLETED and report disposition PASS, and the separate qualified academic review, external audit, workload pilot and renewed owner approval remain mandatory. No project ID mapping has been inferred: preflight still reports 150 unique keys from 152 records with all project IDs unknown.
