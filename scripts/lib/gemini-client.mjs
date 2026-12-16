@@ -154,8 +154,6 @@ export async function generateGeminiJson({
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 20) throw new Error("maxAttempts must be an integer from 1 to 20.");
   if (apiKey !== undefined && (typeof apiKey !== "string" || apiKey.length < 20)) throw new Error("apiKey is invalid.");
   const keyScheduler = apiKey ? null : (scheduler ?? getDefaultScheduler());
-  const controller = new AbortController();
-  const timeout = delayTimer(() => controller.abort(), timeoutMs);
   let attempts = 0;
   let lastError;
   try {
@@ -164,6 +162,8 @@ export async function generateGeminiJson({
       const lease = apiKey
         ? { key: apiKey, index: 0, projectId: "explicit-single-key", accountAlias: null, release() {} }
         : keyScheduler.acquire(model);
+      const controller = new AbortController();
+      const timeout = delayTimer(() => controller.abort(), timeoutMs);
       try {
         const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
           method: "POST",
