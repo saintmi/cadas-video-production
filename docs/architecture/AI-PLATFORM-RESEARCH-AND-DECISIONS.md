@@ -120,6 +120,22 @@ Every AI task has its own versioned prompt contract:
 
 Prompt files must specify role, task objective, allowed sources, forbidden behavior, input schema, output schema, evidence requirements, uncertainty/abstention behavior, examples and failure conditions. Each run records prompt ID, semver/version, content hash, model ID, parameters and schema version. A prompt edit is a behavior change: it triggers the task's regression suite before production use.
 
+### 4.3 Learning Creative Director and AI Work Orchestrator
+
+CADAS should separate pedagogical/creative direction from job execution:
+- **AI Work Orchestrator:** owns durable job state, queues, dependencies, idempotency, retries/resume, model routing, usage/cost metadata, timeouts and immutable run evidence. It does not make academic approval decisions.
+- **Learning Creative Director:** turns an approved learning brief into a learning-design plan: objective/prerequisite map, explanation strategy, worked-example sequence, misconception plan, story/world/character role, visual identity, storyboard, narration direction, pause/checkpoint moments, guided and independent practice, transfer and assessment. It checks that every creative choice serves the learning objective and remains faithful to raw materials and thematic concept.
+- **Academic authority boundary:** the Learning Creative Director may propose revisions and structured diffs, but cannot silently rewrite canonical raw materials, thematic concept, answer keys or approved learning scope. Approved sections remain pinned; a request to revise one scene must not regenerate or overwrite unrelated approved sections.
+- **Production engine:** trusted deterministic adapters/renderers execute approved structured plans: CADAS Voice Studio/Charon TTS, Canva or deterministic SVG/HTML, FFmpeg, integrated HTML player and post-render QA. AI returns validated data, never executable JavaScript or arbitrary shell commands.
+
+### 4.4 Multi-Model Gateway and session Project Manifest
+
+- Route tasks through one model/capability registry rather than hard-coding provider calls in each agent. Each adapter declares task capability, accepted input/output, API surface, model ID, credentials, region, quota, cost, latency, safety limits and fallback eligibility.
+- Keep reasoning, image generation, video generation, visual inspection and TTS as distinct capabilities. A text-reasoning model is not automatically an image/video model; a shared API key does not prove entitlement to every model.
+- Gemini image/video candidates and Veo are optional capabilities, not production dependencies. Benchmark each against deterministic 2D/HTML/SVG/Canva alternatives. Veo is not the default for mathematics: use it only when motion materially improves understanding and the output passes mathematical frame-level QA.
+- A session Project Manifest links exact raw-material/theme/reference hashes, approved learning brief, lesson plan, storyboard, scene IDs, image/diagram assets, narration/TTS text, audio, video, captions, HTML, QA reports and publication/binding records. It is the session provenance index, not a second academic source of truth. Every artifact stores its own hash, generator/model/prompt version and review status.
+- A changed source claim invalidates only its dependent artifacts through an explicit dependency graph; unchanged approved assets may be reused only when their source dependencies and hashes remain valid.
+
 ## 5. Separate refinement and backtest suites
 
 These are distinct tasks and must not be collapsed into one generic "AI quality score".
@@ -146,6 +162,18 @@ Refinement loop:
 8. regenerate only impacted descendants;
 9. rerun the relevant source, learning-design, prompt, renderer and rendered-output backtests;
 10. stop after three unsuccessful automated cycles on the same defect and escalate to a human.
+
+### 5.1 Mandatory layered academic audit protocol — G04 pilot
+
+Every source candidate must pass two distinct audit/backtest cycles. Cycle 1 is a source-grounded author audit; cycle 2 is an adversarial evaluation by a different pinned model that independently rechecks the source, examples, questions, keys, hints, feedback, progression and learner-facing presentation. Each cycle runs the deterministic subject suites before its model review and records exact input hashes, model ID, prompt hash, request ID, usage, findings and backtest output.
+
+If findings are corrected, the closure audit must run against the new source hashes and rerun all affected deterministic/browser/media backtests. This is the third targeted cycle; the system must never reuse an earlier report as closure evidence. P0/P1/P2 findings remaining after the third cycle keep the package HOLD and escalate to qualified human review. AI may propose diffs but cannot apply canonical academic changes or approve its own findings.
+
+**G04 implementation status in the current PR branch (2026-12-16):**
+- The pilot runner invokes gemini-3.8-flash for cycle 1 and a distinct gemini-4-argon model ID for cycle 2; both use the same Gemini API credential/provider path. This is distinct-model adversarial review, not a separate-provider external audit.
+- Before each cycle, the runner executes arithmetic, session-map and delivery-map backtests; M01 also runs narration and HTML-preview backtests. Any deterministic failure blocks the AI call.
+- The machine-readable report pins source hashes and records both model cycles plus whether a third closure cycle is required. Live evaluator-model access and a successful exact-head run still need to be proven; do not assume gemini-4-argon is available with the configured credential.
+- The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates.
 
 ## 6. Official sources for every subject
 
