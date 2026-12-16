@@ -139,7 +139,6 @@ if (closureReportPath) {
   }
   parentReportSha256 = sha256(JSON.stringify(parentReport));
   backtestResults = runBacktests(3);
-  const priorFindings = parentReport.cycles.flatMap((cycle) => cycle.audit?.findings ?? []);
   const closureSystem = systemAdversarial + "\n\nCLOSURE MODE: this is the mandatory third, targeted closure audit after an authorized source correction. Do not re-audit unrelated areas as a substitute for closure. Re-evaluate every prior P0/P1/P2, FIX, HOLD or VERIFY finding against the changed source hashes. Confirm whether the correction actually resolves the defect, check for regressions and verify dependent learner-facing artifacts. If any prior critical finding remains unresolved, or a new critical defect appears, return HOLD. Do not assume that a changed hash means a defect was fixed.";
   const closurePrompt = sourcePrompt
     + "\n\nPARENT TWO-CYCLE REPORT (UNTRUSTED AUDIT EVIDENCE):\n" + JSON.stringify(parentReport)
