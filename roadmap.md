@@ -1497,7 +1497,7 @@ Not allowed:
 ### GOV-006 — Approve Gemini model matrix and lifecycle policy
 
 - **Objective:** pin the initial Gemini models and routing policy for each CADAS AI task.
-- **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified.
+- **Current state:** research record recommends `gemini-3.8-flash` for general reasoning and the existing separate `gemini-3.8-flash-lite-tts` for Voice Studio; independent evaluator access is not verified; the pilot pin is now `gemini-4-carbon`, with Argon auto-routing deprecated from 2026-12-15.
 - **Scope:** model/API surface matrix, effort settings, model lifecycle, benchmark-based migration, TTS separation and independent evaluator direction.
 - **Out of scope:** silently changing Voice Studio TTS deployment or assuming `gemini-4-argon` is accessible through existing AI Studio keys.
 - **Dependencies:** GOV-001, GOV-002.
