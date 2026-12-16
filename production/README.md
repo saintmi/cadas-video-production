@@ -1,4 +1,4 @@
-# CADAS Production — Pusat Acuan Tunggal
+# CADAS Production — Pusat Acuan Materi & Supplier
 
 Dokumen ini adalah pintu masuk tunggal untuk seluruh acuan akademik, kurikulum, materi, desain pembelajaran, produksi video, HTML, audio, QA, dan release yang dimiliki supplier `cadas-video-production`. Untuk keputusan lintas-repo dan status akhir produk CADAS, rujukan final tetap `cadas-cara-cerdas/docs/ROADMAP.md`.
 
