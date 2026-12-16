@@ -1,10 +1,10 @@
-# CADAS Automatic Material Generator — Production Execution Ledger
+# CADAS Material Production Roadmap — Qualified CADAS Material Supplier
 
-**Document role:** Production-domain execution ledger subordinate to the sole cross-repository program roadmap in `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`; tracks detailed production tasks, checklists, status, evidence and next actions.  
+**Document role:** roadmap domain untuk `cadas-video-production`: mengatur strategi, scope, prioritas internal, fase, task, checklist, status, evidence, QA dan release agar repo ini berkembang menjadi **Qualified CADAS Material Supplier** bagi `cadas-cara-cerdas`. Roadmap `cadas-cara-cerdas/docs/ROADMAP.md` tetap menjadi rujukan akhir CADAS untuk keputusan lintas-repo, kontrak supplier–aplikasi, integrasi, prioritas produk keseluruhan dan acceptance akhir aplikasi.  
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
+**Status:** REFINEMENT BASELINE — supplier qualification not yet achieved; G04 pilot HOLD; owner/academic approvals and qualification evidence remain open.  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
 **Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
 **Historical implementation-baseline CI:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`; it verified disposable PostgreSQL + S3-compatible worker execution, artifact checksum round-trip and expired-lease recovery. **Latest verified main-baseline CI at the 2026-12-16 audit:** #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. Documentation PR #5 separately passed CI #1526 / 49747517175 (5/5) on its PR head; this is PR validation, not a main-branch baseline.  
@@ -212,7 +212,23 @@ Still requiring document reconciliation:
 
 ### 0.1 Authority and boundaries
 
-This document is the **production-domain execution ledger** for the CADAS Automatic Material Generator across subjects, grades, curricula and material domains. It is maintained in `saintmi/cadas-video-production`, which owns generator orchestration, production manifests, assets, QA and release workflows. It records detailed production tasks, checklists, status, evidence and next actions for this repository. It is subordinate to the sole program-level roadmap at [`saintmi/cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md), which alone governs cross-repository ownership, program scope, priorities, dependencies, architecture decisions and integrated acceptance gates. This ledger must not create competing cross-repository decisions or gates; any such decision must first be recorded in the canonical application roadmap. It governs:
+This document is the **production roadmap** for `saintmi/cadas-video-production`. Its strategic outcome is to make this repository a **Qualified CADAS Material Supplier**: a dependable upstream producer of academically grounded, instructionally designed, traceable, versioned, QA-verified and release-approved learning materials that `cadas-cara-cerdas` can consume. It governs the production domain across subjects, grades, curricula and material domains: production scope, internal priorities, phases, generator/toolchain capability, source dossiers, production manifests, assets, QA, approval workflow, release packaging, supplier evidence and operational readiness.
+
+#### Supplier outcome and qualification boundary
+
+The production repository is the **supplier**, not the learner-facing CADAS application. A package is not qualified merely because it exists, builds, renders, or passes CI. Qualification is evidence-based and must be bound to the exact source revision and immutable package/release manifest. The production roadmap must track these distinct states without collapsing them:
+
+1. `DRAFT_SOURCE` — references/raw materials/thematic concept are being authored; not a supplier deliverable.
+2. `SOURCE_TRACEABLE` — curriculum and official-source crosswalk, chapter/session mapping, source hashes and scope boundaries are verified.
+3. `ACADEMICALLY_APPROVED` — qualified human academic review and owner approval cover the exact source hashes.
+4. `INSTRUCTIONALLY_VALIDATED` — session sequence, worked examples, guided/independent/transfer tasks, checkpoints, hints, feedback, workload and student/teacher boundaries pass the applicable backtests and review.
+5. `PRODUCTION_QA_PASSED` — required audio/video/HTML/media/browser/accessibility/privacy/integrity checks pass for the exact package version; real-provider claims carry real-provider evidence, not mocks.
+6. `SUPPLIER_QUALIFIED` — all required evidence is bound to one immutable release manifest, approvals are current, package is reproducible/retrievable, and the supplier can hand off the defined contract and support revalidation/versioning.
+7. `APPLICATION_ACCEPTED` — `cadas-cara-cerdas` independently validates and accepts the supplier package against its application contract. This state is owned by the application roadmap; production cannot self-assign it.
+
+A later source change invalidates the affected downstream states and requires explicit revalidation. The production repo can declare a package `SUPPLIER_QUALIFIED`; only the application repo can record `APPLICATION_ACCEPTED` and final CADAS release readiness.
+
+The **final CADAS roadmap and final cross-repository authority** is [`saintmi/cadas-cara-cerdas/docs/ROADMAP.md`](https://github.com/saintmi/cadas-cara-cerdas/blob/main/docs/ROADMAP.md). That roadmap controls the overall product outcome, repository ownership boundaries, supplier-to-application contract, integration dependencies, cross-repository decisions, application acceptance and final CADAS release. This production roadmap may decide how the supplier is built and qualified within its own domain, but it must not redefine application behavior, identity/security/database ownership, integration contracts or final product acceptance. Any decision crossing that boundary must be recorded in the application roadmap first (or in the same coordinated change set with the application roadmap as the final authority). If a conflict exists, the application roadmap controls the cross-repository/final product decision; this roadmap controls only the production-domain implementation detail once aligned. It governs:
 - what work is authorized;
 - why the work exists;
 - what is in scope and out of scope;
@@ -233,7 +249,7 @@ This roadmap does **not** replace canonical academic source documents or technic
 
 If this roadmap conflicts with an academic source, the academic source controls academic content. If it conflicts with a technical contract, the relevant technical contract controls implementation details. The roadmap must then be updated through change control; developers must not silently choose a third interpretation.
 
-This ledger does not override the canonical program roadmap. No private task list, chat message, or developer interpretation may override either document. Cross-repository decisions and integrated gates belong in the canonical application roadmap; detailed production execution evidence and domain tasks belong here.
+This production roadmap is not a second CADAS-wide product roadmap. It is the authoritative roadmap for building and qualifying the production supplier within its repository. No private task list, chat message, or developer interpretation may override the application roadmap's final cross-repository decisions. Detailed production-domain execution evidence and supplier qualification progress belong here; supplier/application contract and final acceptance belong in the application roadmap.
 
 ### 0.2 Non-negotiable execution rules
 
@@ -256,7 +272,7 @@ This ledger does not override the canonical program roadmap. No private task lis
 17. Keep commits focused on the authorized task. Do not mix unrelated cleanup, refactoring, documentation, and feature work.
 18. At task completion, update this production ledger in the same change set with production-domain status, evidence, findings, affected checkboxes, phase/sub-phase state, and next task. The P0–PF checklist in Section 4.1 is mandatory for production work. Cross-repository program decisions and integrated gates must also be recorded in the canonical application roadmap.
 19. If implementation reveals a requirement gap, stop at the boundary, write a change proposal, and wait for approval rather than expanding scope.
-20. Every production-domain fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this ledger; add a task/sub-phase/checklist item if no existing item covers it. Cross-repository decisions must be recorded in the canonical application roadmap first and cross-linked here. Never leave execution progress only in chat, a commit message or a separate tracker.
+20. Every production-domain fix, revision, audit finding, test failure, dependency change or owner decision must be recorded in this production roadmap; add a task/sub-phase/checklist item if no existing item covers it. Cross-repository decisions and supplier/application contract changes must also be reflected in the canonical application roadmap, which remains the final authority. Never leave execution progress only in chat, a commit message or a separate tracker.
 21. The developer's final report must state the task ID, changed paths, exact test commands, results, CI run/commit, evidence links, remaining blockers, and roadmap update.
 
 ### 0.3 Status vocabulary
@@ -333,7 +349,7 @@ If a task fails, record the exact failed criterion, reproducible command/steps, 
 
 ### 0.6 Change control and freeze policy
 
-The roadmap is frozen only after the owner accepts the refinement baseline and the freeze checklist in Section 20 passes.
+The production roadmap is frozen only after the owner accepts the production supplier baseline and the freeze checklist in Section 20 passes; this does not replace final CADAS product approval in the application roadmap.
 
 After freeze:
 - routine progress updates are allowed and required; they do not change scope;
@@ -655,7 +671,7 @@ This is the **operational checklist** for the entire program. It is intentionall
 #### P0 — Governance, scope and verified baseline (Phase 0)
 
 **P0.1 — Establish the execution contract (GOV-001)**
-- [ ] Confirm `cadas-cara-cerdas/docs/ROADMAP.md` is the sole cross-repository program/integration authority and this file is only the subordinate production-domain execution ledger.
+- [ ] Confirm `cadas-cara-cerdas/docs/ROADMAP.md` is the final CADAS cross-repository/product authority; this file is the production roadmap for building and qualifying the material supplier.
 - [ ] Confirm CADAS-wide scope: all subjects, grades, curricula/programs and future approved domains.
 - [ ] Confirm G04 is the first controlled pilot, not the product scope limit.
 - [ ] Confirm mandatory video publication to YouTube and automatic exact-session HTML binding.
