@@ -23,7 +23,13 @@ for (let index = 1; index <= 9; index += 1) {
       "delapan ribu tujuh puluh", "sembilan ribu lima",
       "7.000 + 300 + 4", "7.900, karena digit puluhan",
       "Rak buku kelas memiliki beberapa tingkat",
-      "enam ribu tiga ratus tujuh", "lima ribu tiga ratus delapan"
+      "enam ribu tiga ratus tujuh", "lima ribu tiga ratus delapan",
+      "Mapping CADAS menempatkan materi ini",
+      "Sumber buku Matematika untuk SD/MI Kelas IV",
+      "bagian E–I pada buku",
+      "Pembulatan ke puluhan/ratusan terdekat dalam dossier ini",
+      "aplikasi kontekstual yang ditulis CADAS",
+      "kompetensi pembulatan formal yang dinyatakan tersendiri dalam CP"
     ];
     for (const secret of forbiddenStudentLeaks) {
       if (html.toLocaleLowerCase("id").includes(secret.toLocaleLowerCase("id"))) {
@@ -42,6 +48,8 @@ for (let index = 1; index <= 9; index += 1) {
       for (const phrase of [
         "Item terbuka untuk Teacher Test",
         "Contoh kerja tambahan untuk latihan dan regresi aritmetika",
+        "Membaca 8.070:",
+        "Pembulatan 7.940 ke ratusan terdekat: 7.900",
         "Keamanan materi guru",
         "Tidak ada satu angka kunci universal"
       ]) {
@@ -100,6 +108,19 @@ for (let index = 1; index <= 9; index += 1) {
       if (html.includes(internalId)) failures.push("G04-M01: internal authoring identifier is visible in student HTML: " + internalId);
     }
     if (!html.includes("6.004 dibaca enam ribu empat") || !html.includes("dua nol menjaga posisi ratusan dan puluhan")) failures.push("G04-M01: O1 guided feedback does not match the 6.004 reading task");
+    const studentEstimateExplanation = "Estimasi membantu kita memperkirakan banyak benda saat jumlah tepat belum diketahui.";
+    if (!html.includes(studentEstimateExplanation)) failures.push("G04-M01: student estimation explanation is missing after editorial source-note filtering");
+    for (const internalPhrase of [
+      "Mapping CADAS menempatkan materi ini",
+      "bukan kutipan, subbab formal Buku Siswa",
+      "kompetensi pembulatan formal yang dinyatakan tersendiri dalam CP",
+      "Status metadata:"
+    ]) {
+      if (html.toLocaleLowerCase("id").includes(internalPhrase.toLocaleLowerCase("id"))) {
+        failures.push("G04-M01: internal curriculum/editorial text leaked into student HTML: " + internalPhrase);
+      }
+    }
+
     if (!html.includes("Angka 5 berada pada posisi puluhan, sehingga nilainya 50")) failures.push("G04-M01: O2 guided feedback must match digit 5 in 4.052");
     if (!html.includes("Jarak ke 3.800 = 60; ke 3.900 = 40") || !html.includes("3.860 dibulatkan menjadi 3.900")) failures.push("G04-M01: O3 guided feedback must solve the fresh 3.860 example");
     if (html.includes("jadi 3.500") || html.includes("jarak 80 ke 3.400 dan jarak 20 ke 3.500")) failures.push("G04-M01: O3 guided feedback leaks the 3.480 transfer answer");
