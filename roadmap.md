@@ -3279,3 +3279,21 @@ G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit,
 5. Produce actual Charon audio, measured captions, Canva decks/MP4 and post-render QA. G04-M01 remains HOLD until every applicable gate is closed.
 
 **Disposition:** the first Gemini audit cycle produced actionable findings, but the two-cycle protocol is incomplete. The remediation branch is not merged or released. No student publication or YouTube upload is authorized.
+
+
+### 24.8 G04-M01 AI audit run #13 — first-cycle request timeout and bounded retry remediation (2026-12-17)
+
+**Run evidence:** [GitHub Actions #49880608517](https://github.com/saintmi/cadas-video-production/actions/runs/49880608517), job `153714873803`, branch `main`, input SHA `459e206c0bad9da199190508ef6fe7b1453db116`. Secret gate, dependency installation, G04 HTML build and all five deterministic backtests succeeded. The saved report artifact `17036434376` records only one attempted model cycle and `overallDisposition=HOLD`.
+
+**Exact failure (artifact inspected):** cycle 1 (`gemini-3.8-flash`) returned `API_OR_SCHEMA_FAILURE` with `Gemini request timed out after 180000ms.`; no HTTP status or quota response was received. Cycle 2 (`gemini-4-carbon`) was not called. This run must not be described as 429/quota exhaustion. The five deterministic checks passed: arithmetic (83 fixtures), 9-chapter/48-session map, student delivery-map, integrated HTML preview, and M01 narration/TTS/storyboard.
+
+**Code diagnosis:** prior `generateGeminiJson` had one AbortController/timer shared outside its retry loop; that structure cannot safely retry a timed-out attempt because the same signal remains aborted. The audit wrapper also had only a single 180-second request window and did not record prompt character count or elapsed time.
+
+**Remediation in this PR branch (exact-head CI pending):**
+- `scripts/lib/gemini-client.mjs`: timeout controller and timer are scoped to each attempt; on AbortError a retry may occur with bounded exponential backoff (1s, 2s, ... capped at 30s), controlled by `retryTimeouts`. Timer is cleared in each attempt's `finally`. Authentication errors and quota protections are unchanged; 429 still does not permit rotation among unknown-project credentials.
+- `scripts/gemini-client.test.ts`: added deterministic tests for a timeout followed by success using a fresh AbortSignal per attempt, and for disabling timeout retries.
+- `scripts/g04-gemini-source-audit.mjs`: author/evaluator calls now use a 240-second per-attempt timeout, at most two attempts, bounded timeout retry, and record prompt character count and total request duration (never prompt/key content) in each completed cycle.
+
+**Key pool and safety posture unchanged:** 150 unique credentials were reported by preflight from 152 entries; all retain `unmapped-project`, so all share a conservative quota bucket per model. This PR does not discover project IDs, validate individual credentials, create independent quotas, or bypass quota. If a 429 occurs, stop and respect provider retry/cooldown guidance.
+
+**Next:** CI must pass on the exact PR head; then rerun full G04-M01 on `main`. Examine cycle status, prompt characters, duration, token usage, and API error code. Both distinct model cycles must be COMPLETED. A timeout after two attempts remains HOLD; do not claim academic PASS. Separate qualified academic/owner approvals, independent external audit, timed learner pilot and media gates remain open.

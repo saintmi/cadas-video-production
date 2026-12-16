@@ -105,16 +105,21 @@ if (cliArgs.length) {
 }
 
 function buildAuditCycle({ cycle, model, systemInstruction, prompt, role }) {
+  const requestStartedAt = Date.now();
   return generateGeminiJson({
     model,
     systemInstruction,
     prompt,
-    timeoutMs: 180_000
+    timeoutMs: 240_000,
+    maxAttempts: 2,
+    retryTimeouts: true
   }).then((result) => ({
     cycle,
     role,
     model: result.model,
     promptSha256: sha256(systemInstruction),
+    promptCharacters: prompt.length,
+    durationMs: Date.now() - requestStartedAt,
     responseId: result.responseId,
     finishReason: result.finishReason,
     attempts: result.attempts ?? 1,

@@ -146,6 +146,7 @@ export async function generateGeminiJson({
   timeoutMs = 120_000,
   maxAttempts = 8,
   scheduler,
+  retryTimeouts = true,
   sleep = (ms) => new Promise((resolve) => delayTimer(resolve, ms))
 }) {
   if (!/^[a-z0-9.-]+$/i.test(model)) throw new Error("GEMINI_MODEL_ID is invalid.");
@@ -153,16 +154,15 @@ export async function generateGeminiJson({
   if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 20) throw new Error("maxAttempts must be an integer from 1 to 20.");
   if (apiKey !== undefined && (typeof apiKey !== "string" || apiKey.length < 20)) throw new Error("apiKey is invalid.");
   const keyScheduler = apiKey ? null : (scheduler ?? getDefaultScheduler());
-  const controller = new AbortController();
-  const timeout = delayTimer(() => controller.abort(), timeoutMs);
   let attempts = 0;
   let lastError;
-  try {
-    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       attempts += 1;
       const lease = apiKey
         ? { key: apiKey, index: 0, projectId: "explicit-single-key", accountAlias: null, release() {} }
         : keyScheduler.acquire(model);
+      const controller = new AbortController();
+      const timeout = delayTimer(() => controller.abort(), timeoutMs);
       try {
         const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
           method: "POST",
@@ -220,12 +220,20 @@ export async function generateGeminiJson({
         };
       } catch (error) {
         lease.release();
-        if (error?.name === "AbortError") throw new Error("Gemini request timed out after " + timeoutMs + "ms.");
+        if (error?.name === "AbortError") {
+          lastError = new Error("Gemini request timed out after " + timeoutMs + "ms.");
+          lastError.code = "GEMINI_REQUEST_TIMEOUT";
+          lastError.attempts = attempts;
+          if (retryTimeouts && attempt < maxAttempts - 1) {
+            await sleep(Math.min(30_000, 1000 * (2 ** Math.min(attempt, 5))));
+            continue;
+          }
+          throw lastError;
+        }
         throw error;
+      } finally {
+        clearTimeout(timeout);
       }
     }
     throw lastError ?? new Error("No eligible Gemini API key remains.");
-  } finally {
-    clearTimeout(timeout);
-  }
 }
