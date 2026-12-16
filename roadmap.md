@@ -4,10 +4,10 @@
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 HOLD; owner review required before freeze  
+**Status:** REFINEMENT BASELINE — G04-M01 HOLD; Batch 1 technical-prep PASS on PR #4 (academic and media gates remain open); owner review required before freeze  
 **Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current implementation baseline:** `97e51cebce6762682ec1fbca29a8f32d5a8dca1b` (durable queue consumer, S3-compatible adapter and output checksum round-trip E2E).  
-**Latest verified full CI for implementation baseline:** Run #1233 / 49391145968 — SUCCESS, 5/5 jobs PASS at `97e51cebce6762682ec1fbca29a8f32d5a8dca1b`. The run includes disposable PostgreSQL + S3-compatible end-to-end worker execution, artifact checksum round-trip and expired-lease recovery.  
+**Current `main` baseline:** `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`.  
+**Latest verified full CI for `main`:** Run #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. The unmerged G04-M01 Batch 1 changes are tracked separately in PR #4; see Section 22.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
@@ -2866,7 +2866,7 @@ Until then, use DRAFT, CONTROLLED_TEST, PILOT_PENDING_GATES, BLOCKED or APPROVED
 
 ## 18. Current execution board
 
-This board is reconciled against the independent full audit at implementation commit `c6b527b0` and documentation commits through `107e129`. Detailed task contracts and Section 0.0.2 findings control acceptance. The latest verified full CI is #1166 at `c6b527b0`; current HEAD CI remains unverified until a new run completes.
+This board preserves the 2026-12-14 audit snapshot. The authoritative current operational override is Section 22 (2026-12-16); where statuses differ, Section 22 controls until the detailed board is fully reconciled. Detailed task contracts and Section 0.0.2 findings continue to control acceptance.
 
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
@@ -2937,7 +2937,7 @@ This board is reconciled against the independent full audit at implementation co
 
 ## 19. Immediate next execution order — audit-informed G04 fast track
 
-The independent audit confirms that the shortest safe path is **documentation/reproducibility/control-plane correction in parallel with M01 academic closure, followed by one real M01 production session**. Do not start M02 before M01 is approved. The order below preserves the existing G04-first product priority and avoids building broad infrastructure before it is needed.
+The independent audit confirms that the shortest safe path is **M01 academic closure followed by one real M01 production session**. Batch 1 technical preparation is now verified on PR #4 (see Section 22), but academic/media gates remain open. Do not start M02 before M01 is approved. The order below is superseded in its immediate M01 steps by Section 22; the remaining G04-wide sequence and stop conditions still apply.
 
 | Order | Task/batch | Required result | Dependencies / what remains deferred |
 |---|---|---|---|
@@ -3097,3 +3097,52 @@ The direct source comparison found a boundary inconsistency that blocks academic
 - Gemini audit run #4 reached Gemini with the configured secret but the provider returned HTTP 503 `UNAVAILABLE`. This is a transient service failure, not an audit finding. Gemini client now retries only 503 up to two retries with 1s/2s backoff; 429/quota errors remain non-retried. Added a regression test for this behavior.
 - AI audit workflow now uses Node 22, matching package engine `>=22.12 <23` (previously it ran Node 24 and emitted EBADENGINE warnings).
 - Current branch must be re-run through CI and Gemini audit; inspect the actual audit report after successful generation. No merge, render, audio generation, or YouTube publication authorized by this recovery.
+
+---
+
+## 22. Current execution update — 2026-12-16
+
+**Authority:** this section is the current operational status and supersedes stale 2026-12-14 snapshot claims in Sections 18–19 where they conflict. It does not change academic approval, release criteria, or the single-main-branch governance rule.
+
+### 22.1 Repository and verification baseline
+
+- `main` is at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`; CI #1256 / run `49438686593` is SUCCESS, 5/5 jobs PASS.
+- G04-M01 Batch 1 changes are in existing PR #4, branch `g04-m01-batch1-production-prep`, head `1661458d2e6d77c9bc954c0d7b18aefc01d0c0f1`, based on the current main SHA above. PR #4 remains OPEN and unmerged; GitHub reports `mergeable_state=blocked`, no approving review is recorded, and the owner-reported branch protection requires one approving review. Do not bypass branch protection or claim these changes are already in main. Do not create additional branches.
+- CI #1509 / run `49717397448` ran on the exact PR head `1661458d2e6d77c9bc954c0d7b18aefc01d0c0f1` and completed SUCCESS, 5/5 jobs PASS: verify, player-browser-smoke, renderer-container-smoke, API-container-smoke and database-migration-smoke. The verify job includes the M01 narration validator, G04 backtests, HTML preview and YouTube-HTML checks, typecheck, tests, lint and production build. This is technical evidence for the PR head only, not for main or academic/media approval.
+
+### 22.2 G04-M01 Batch 1 — technical preparation
+
+- Scope remains one canonical cycle: O1/O2/O3 online plus one manual clinic; the manual clinic remains in the canonical delivery map and is not duplicated.
+- O1/O2/O3 narration and TTS text were corrected for Indonesian whole-number pronunciation. Digit-by-digit speech remains only where digits themselves are being identified. The owner-confirmed inclusive upper bound is retained: 0–9.999 uses up to four place positions; exactly 10.000 uses a fifth position, puluh ribuan.
+- Raw materials, thematic concept, O1 narration/slide plan/storyboard, HTML interaction and deterministic checks were updated to represent 10.000 explicitly. Three session production manifests were refreshed against the regenerated artefacts and locked-source hashes. The deterministic narration validator is recorded PASS 3/3 on the PR head; YouTube package unit tests PASS 10/10; thumbnail visual QA PASS 3/3. The exact current PR head is covered by CI #1509.
+- **Evidence consistency item:** QA report Section 2 lists earlier TTS word counts (O1 826, O2 682, O3 825), while the refreshed manifests record validator narration counts (O1 895, O2 682, O3 824). These may be different counting scopes, but the report does not currently label that distinction. Reconcile the metric definitions and report values; do not silently overwrite one set or treat the mismatch as a content failure without reproducing the counting method.
+- The Batch 1 result is **TECHNICAL PREPARED / NOT RELEASE-READY**. It contains narration, TTS text, storyboard, Canva slide plans, YouTube metadata/thumbnail packages and manifests. It does not contain accepted final audio/video media.
+
+### 22.3 Academic and production gates — still HOLD
+
+- `chapter.json` still records `productionStatus=HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT`, `academicReview.status=PENDING`, `externalAudit.status=NOT_RUN`, and prior owner production approval `INVALIDATED_BY_RAW_THEME_SESSION_REVISION`. Owner confirmation of the 10.000 scope resolves that one scope decision only; it does not constitute academic approval or renewed production approval.
+- The raw-materials dossier remains `DRAFT AKADEMIK TERSTRUKTUR — belum academic lock`. Page-level textbook/curriculum anchors are not item-level verification. Complete item/claim-level traceability and independent qualified academic review; record every finding against exact source hashes.
+- Real Charon WAV is not generated. `measuredAudioSeconds` remains null. The Voice Studio integration requires `CADAS_AUDIO_BASE_URL` and `CADAS_AUDIO_TOKEN` in a secure execution environment; neither was available to the Batch 1 executor. Never request or place the token in chat.
+- Canva slide plans exist, but final per-session decks are not accepted. The previously inspected chapter-level Canva drafts do not satisfy the O1/O2/O3 slide plans (including pause/checkpoint, branding and prohibited-example requirements). Create or adapt final per-session decks only after academic content is approved, then inspect every page against its matching slide plan. Canva access/write capability must be rechecked in the active execution session; do not rely on an earlier read-only limitation as a permanent fact.
+- No measured audio timeline, subtitle alignment, final MP4, actual-byte post-render QA, verified YouTube publication, or exact video-to-HTML binding is evidenced. No public upload or release is authorized by CI PASS.
+- Workload remains an estimate; complete a timed learner pilot or record an explicit owner-approved disposition. Renew owner approval against the final source and artefact hashes.
+
+### 22.4 Immediate execution order
+
+1. Complete the required approving review for PR #4; after approval, integrate the verified Batch 1 changes into `main` without bypassing protection, then verify CI on the resulting main commit. If approval is unavailable, keep PR #4 open and do not fork the work into another branch.
+2. Reconcile the QA-report/manifest word-count definitions and any remaining source-to-delivery-map discrepancies. Keep the current technical CI evidence; do not change acceptance criteria to hide inconsistencies.
+3. Run the independent M01 academic audit on the exact merged source hashes; disposition all findings, then obtain qualified academic approval and renewed owner production approval. M01 remains HOLD until these records exist.
+4. In the secure Voice Studio environment, generate the three real Charon WAV files from the approved TTS text; inspect provenance and audio, measure actual durations, and regenerate storyboard timing/subtitles from measured audio.
+5. Produce/verify the three per-session visual decks or approved deterministic slide renders; render actual preview/final MP4s; run Video Factory QA and post-render audio/visual/timing checks.
+6. Verify one complete M01 video → YouTube (unlisted by default, only with owner publication authorization) → exact HTML binding and timestamped student checkpoint flow. Build and test the full M01 online package set after the first session path is proven.
+7. Only after M01 closure, proceed sequentially through M02–M09 and the remaining G04 online/manual allocation. Preserve the canonical total of 9 chapters, 12 cycles, 36 online HTML packages and 12 manual clinics.
+
+**Stop conditions:** no merge without required review; no academic PASS from deterministic CI alone; no fake audio/render evidence; no token in chat; no public upload, production database mutation or release without the corresponding explicit authorization; no M02–M09 production before M01's gates close.
+
+---
+
+## 23. Change log addendum
+
+| Version | Date | Change | Approval |
+|---|---|---|---|
+| 1.0 candidate — G04-M01 Batch 1 current-state reconciliation | 2026-12-16 | Refreshed `main` baseline and CI #1256; recorded PR #4 exact head and CI #1509 evidence without claiming merge; recorded technical Batch 1 status, inclusive 10.000 implementation, manifest/QA word-count reconciliation item, and remaining academic/Charon/Canva/MP4/subtitle/YouTube/HTML/workload/owner gates. Immediate execution order now prioritizes completing M01 rather than expanding the platform. | Technical PR CI PASS; academic/media/owner gates remain HOLD |
