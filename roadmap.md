@@ -3172,8 +3172,8 @@ The direct source comparison found a boundary inconsistency that blocks academic
 ### 24.2 AI audit pilot — current implementation
 - Cycle 1 uses pinned author model gemini-3.8-flash and the versioned source-audit prompt.
 - Cycle 2 uses a distinct pinned evaluator model ID gemini-4-argon and a separate adversarial prompt. It is a distinct-model review on the same Gemini provider/API credential path, not a separate-provider external audit.
-- Before each model cycle, the runner executes deterministic arithmetic, session-map and delivery-map backtests; M01 additionally executes narration and HTML-preview backtests. Any failure blocks the AI call.
-- The combined report records exact source hashes, model IDs, prompt hashes, request IDs, usage, both audit dispositions and whether a third targeted closure cycle is required.
+- Before each model cycle, the runner builds and includes the generated student HTML, then executes deterministic arithmetic, session-map, delivery-map and HTML-preview backtests; M01 additionally executes narration backtest. The model receives the generated HTML source and hash so it can inspect student prompts, hints, feedback, sequencing and student-safe boundaries. Any failure blocks the AI call.
+- The combined report records exact source and generated-HTML hashes, model IDs, prompt hashes, request IDs, usage, both audit dispositions and whether a third targeted closure cycle is required. Actual browser screenshot/visual Vision inspection remains a separate capability to implement.
 - The workflow is wired to the evaluator model candidate, but live access to gemini-4-argon through the configured API credential and a successful two-cycle run are not yet proven. Do not call the AI pilot PASS until the workflow artifact is inspected.
 - AI does not write canonical files. A third closure cycle is run only after authorized corrections have changed the source hashes; unresolved P0/P1/P2 after that cycle remains HOLD and escalates to human review.
 
