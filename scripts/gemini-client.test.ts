@@ -23,6 +23,16 @@ describe("Gemini structured API client", () => {
     expect(JSON.parse(init.body).generationConfig.responseMimeType).toBe("application/json");
   });
 
+  it("retries transient 503 service unavailability but does not retry quota errors", async () => {
+    const base = { apiKey: "x".repeat(32), systemInstruction: "Return JSON.", prompt: "Audit." };
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: { status: "UNAVAILABLE" } }), { status: 503 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"ok":true}' }] } }] }), { status: 200 }));
+    const result = await generateGeminiJson({ ...base, fetchImpl });
+    expect(result.data).toEqual({ ok: true });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
   it("fails closed on invalid JSON, safety stops, and quota errors", async () => {
     const base = { apiKey: "x".repeat(32), systemInstruction: "Return JSON.", prompt: "Audit." };
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "not json" }] } }] }), { status: 200 })) })).rejects.toThrow(/not valid JSON/);
