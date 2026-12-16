@@ -1,0 +1,92 @@
+{
+  "chapterCode": "G04-M01",
+  "title": "Operasi Arsip Rahasia: Buka Kode Kota Numeria",
+  "academicSubtitle": "Bilangan cacah sampai 10.000",
+  "beats": [
+    {
+      "stage": "HOOK",
+      "purpose": "Bangkitkan rasa ingin tahu melalui masalah cerita; jangan mulai dengan definisi panjang.",
+      "studentAction": "Memprediksi dan menyampaikan dugaan."
+    },
+    {
+      "stage": "DISCOVER",
+      "purpose": "Hubungkan pengalaman konkret dengan konsep matematika.",
+      "studentAction": "Mengamati pola, objek, atau situasi."
+    },
+    {
+      "stage": "EXPLAIN",
+      "purpose": "Ajarkan konsep secara eksplisit dengan contoh bertahap dan strategi yang benar.",
+      "studentAction": "Mengikuti model konkret → visual → simbol."
+    },
+    {
+      "stage": "GUIDED_MISSION",
+      "purpose": "Berikan latihan bertingkat dengan petunjuk dan umpan balik yang menjelaskan.",
+      "studentAction": "Mencoba, menerima hint, lalu memperbaiki strategi."
+    },
+    {
+      "stage": "CHALLENGE",
+      "purpose": "Uji transfer ke situasi baru tanpa menyelipkan konsep yang belum diajarkan.",
+      "studentAction": "Memilih strategi dan menjelaskan alasan."
+    },
+    {
+      "stage": "REFLECT",
+      "purpose": "Tunjukkan bahwa matematika adalah alat yang membantu memecahkan masalah.",
+      "studentAction": "Menyebutkan strategi yang dipelajari dan kapan menggunakannya."
+    }
+  ],
+  "sessionArc": {
+    "O1": "Membaca dan menulis bilangan sampai 10.000; empat posisi untuk 0–9.999 dan posisi puluh ribuan khusus untuk 10.000.",
+    "O2": "Menentukan nilai digit, komposisi dan dekomposisi bilangan dengan menjaga nol pada posisinya.",
+    "O3": "Membandingkan, mengurutkan, dan mengestimasi bilangan dengan alasan nilai tempat.",
+    "Manual1": "Teacher Clinic: memeriksa strategi siswa melalui penjelasan lisan, kerja tulis, dan tugas transfer."
+  },
+  "visualMotifs": [
+    "scanner kode",
+    "rak nilai tempat",
+    "kartu digit",
+    "mesin bongkar-pasang",
+    "gerbang duel"
+  ],
+  "reusableThemeId": "mission-lab-investigation",
+  "themeReference": {
+    "version": "1.0.0",
+    "id": "mission-lab-investigation",
+    "family": "mission-based discovery",
+    "status": "reusable_reference",
+    "corePromise": "Siswa menjadi penyelidik yang memecahkan masalah melalui bukti dan pengetahuan mata pelajaran.",
+    "narrativePattern": [
+      "muncul masalah yang jelas",
+      "siswa menerima peran dan tujuan",
+      "mengumpulkan petunjuk",
+      "mempelajari konsep sebagai alat",
+      "menguji solusi",
+      "menjelaskan temuan"
+    ],
+    "visualLanguage": [
+      "ruang kerja/laboratorium yang ramah",
+      "panel misi",
+      "kartu petunjuk",
+      "diagram yang menjelaskan konsep",
+      "karakter pendamping yang tidak mengambil alih"
+    ],
+    "learningRules": [
+      "Tantangan cerita harus diselesaikan dengan konsep yang sedang diajarkan.",
+      "Setiap visual dekoratif harus mendukung orientasi, penalaran, atau pemahaman.",
+      "Petunjuk diberikan bertahap dan menjelaskan alasan.",
+      "Tidak mengubah fakta akademik agar cocok dengan cerita.",
+      "Akhiri dengan refleksi tentang konsep dan penerapannya."
+    ],
+    "adaptationBySubject": {
+      "mathematics": "Gunakan pola, pengukuran, model, persamaan, data atau strategi hitung sebagai bukti penyelesaian.",
+      "science": "Gunakan observasi, variabel, data, model dan penjelasan sebab-akibat; hindari klaim eksperimen fiktif sebagai fakta.",
+      "language": "Gunakan petunjuk teks, tujuan komunikasi, pilihan diksi, struktur dan bukti bacaan sebagai alat investigasi.",
+      "socialStudies": "Gunakan sumber, peta, kronologi, perspektif dan bukti kontekstual; pisahkan fakta dari interpretasi.",
+      "english": "Gunakan listening/reading clues, vocabulary in context, communicative purpose and language patterns."
+    },
+    "reuseConstraints": [
+      "Jangan menyalin nama karakter, alur, atau visual spesifik antar mata pelajaran tanpa alasan.",
+      "Pertahankan pola naratif; ganti masalah, bukti, alat, dan representasi sesuai disiplin.",
+      "Satu themeId dapat dipakai beberapa bab, tetapi setiap bab tetap memiliki creative brief dan approval sendiri."
+    ]
+  }
+}
