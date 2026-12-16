@@ -30,8 +30,14 @@ jobs:
           if (process.env.GEMINI_CREDENTIALS_JSON) {
             keys = JSON.parse(process.env.GEMINI_CREDENTIALS_JSON);
             if (!Array.isArray(keys) || keys.some((item) => !item || typeof item.apiKey !== "string" || item.apiKey.trim().length < 20 || typeof item.projectId !== "string" || !/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(item.projectId))) throw new Error("Credential records must include apiKey and a valid Google Cloud projectId.");
-            projectCount = new Set(keys.map((item) => item.projectId)).size;
-            keys = keys.map((item) => item.apiKey);
+            const seen = new Map();
+            for (const item of keys) {
+              const key = item.apiKey.trim();
+              if (seen.has(key) && seen.get(key) !== item.projectId) throw new Error("One credential is mapped to multiple quota projects.");
+              seen.set(key, item.projectId);
+            }
+            projectCount = new Set([...seen.values()]).size;
+            keys = [...seen.keys()];
           } else if (process.env.GEMINI_API_KEYS_JSON) {
             keys = JSON.parse(process.env.GEMINI_API_KEYS_JSON);
             if (!Array.isArray(keys) || keys.some((key) => typeof key !== "string")) throw new Error("JSON pool must be an array of strings.");
