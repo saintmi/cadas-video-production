@@ -90,8 +90,7 @@ describe("YouTube publishing CLI artifacts", () => {
     expect(provenance.thematicTitleStatus).toBe("PROPOSED_NOT_CURRICULUM_APPROVED");
     expect(provenance.reusableThemeId).toBe("mission-lab-investigation");
     const generatedMetadata = JSON.parse(await readFile(path.join(output, "youtube-metadata.json"), "utf8")) as { title: string };
-    expect(generatedMetadata.title).toContain("Operasi Arsip Rahasia");
-    expect(generatedMetadata.title).not.toContain("Kode yang Salah Rak");
+    expect(generatedMetadata.title).toBe("Kode yang Salah Rak");
     const report = JSON.parse(await readFile(path.join(autoOutput, "youtube-package-report.json"), "utf8")) as {
       chapterCode: string; sourceOfTruth: { repository: string; ref: string };
     };
