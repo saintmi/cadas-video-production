@@ -43,6 +43,33 @@ describe("Gemini structured API client", () => {
 
 
 describe("Gemini project-aware key scheduler", () => {
+  it("fails over to a different project after 429 without rotating within the exhausted project", async () => {
+    const scheduler = createGeminiKeyScheduler({
+      keys: [
+        { key: "a".repeat(32), projectId: "shared-project-01" },
+        { key: "b".repeat(32), projectId: "shared-project-01" },
+        { key: "c".repeat(32), projectId: "separate-project-02" }
+      ],
+      quotaCooldownMs: 60_000
+    });
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: { status: "RESOURCE_EXHAUSTED" } }), { status: 429 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"ok":true}' }] } }] }), { status: 200 }));
+    const result = await generateGeminiJson({
+      scheduler,
+      model: "gemini-3.8-flash",
+      systemInstruction: "Return JSON.",
+      prompt: "Audit.",
+      fetchImpl,
+      sleep: vi.fn(),
+      maxAttempts: 2
+    });
+    expect(result.data).toEqual({ ok: true });
+    expect(result.keySlot).toBe(3);
+    expect(result.quotaProjectId).toBe("separate-project-02");
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
   const makeKeys = (count, projectFor = (index) => "project-" + String(index + 1).padStart(4, "0")) =>
     Array.from({ length: count }, (_, index) => ({
       key: String(index + 1).padStart(32, "k"),
