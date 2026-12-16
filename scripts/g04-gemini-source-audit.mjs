@@ -95,71 +95,167 @@ const sourcePrompt = buildSourcePrompt();
 if (sourcePrompt.length > 900_000) throw new Error("G04 audit input exceeds the safe prompt limit; split by chapter section before retrying.");
 const inputSha256 = Object.fromEntries(Object.entries(sourceTexts).map(([key, value]) => [key, sha256(value)]));
 const cycles = [];
+const cliArgs = process.argv.slice(3);
+let closureReportPath = null;
+if (cliArgs.length) {
+  if (cliArgs.length !== 2 || cliArgs[0] !== "--closure") {
+    throw new Error("Usage: node scripts/g04-gemini-source-audit.mjs G04-M01..G04-M09 [--closure path/to/prior-report.json]");
+  }
+  closureReportPath = cliArgs[1];
+}
 
-for (const cycle of [1, 2]) {
-  const deterministic = runBacktests(cycle);
-  const isAdversarial = cycle === 2;
-  const model = isAdversarial ? evaluatorModel : authorModel;
-  const systemInstruction = isAdversarial ? systemAdversarial : systemAuthor;
-  const prompt = isAdversarial
-    ? sourcePrompt + "\n\nCYCLE 1 AUTHOR AUDIT (LEADS ONLY — NOT AN ANSWER KEY):\n" + JSON.stringify(cycles[0].audit) + "\n\nIndependently inspect the source dossier. Confirm, reject, or add each finding using direct evidence. Do not assume cycle 1 is correct."
-    : sourcePrompt;
-  const result = await generateGeminiJson({
+function buildAuditCycle({ cycle, model, systemInstruction, prompt, role }) {
+  return generateGeminiJson({
     apiKey: process.env.GEMINI_API_KEY,
     model,
     systemInstruction,
     prompt,
     timeoutMs: 180_000
-  });
-  const audit = enforceSourceEvidence(validateAudit(result.data, isAdversarial ? "Adversarial evaluator" : "Author audit"));
-  cycles.push({
+  }).then((result) => ({
     cycle,
-    role: isAdversarial ? "independent-adversarial-model-evaluator" : "source-grounded-author-auditor",
+    role,
     model: result.model,
     promptSha256: sha256(systemInstruction),
     responseId: result.responseId,
     finishReason: result.finishReason,
     usage: result.usage,
-    deterministicBacktests: deterministic,
-    audit
-  });
+    audit: enforceSourceEvidence(validateAudit(result.data, role))
+  }));
 }
 
-const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition) || ["P0", "P1", "P2"].includes(finding.severity)));
-const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD") || needsThirdCycle;
-const manifest = {
-  schemaVersion: "2.0.0",
-  taskId: "g04-layered-source-audit-v2",
-  protocol: "two-audit-two-backtest-cycles; third targeted closure required after accepted source corrections",
-  chapterCode,
-  authorModel,
-  evaluatorModel,
-  evaluatorIndependence: "distinct pinned model ID; same provider/API credential path, therefore not a substitute for a separate-provider external audit",
-  inputSha256,
-  generatedAt: new Date().toISOString(),
-  cycles,
-  overallDisposition: blocking ? "HOLD" : "PASS",
-  thirdCycle: {
-    required: needsThirdCycle,
-    status: "NOT_RUN",
-    trigger: "After an authorized source correction, rerun targeted closure and all affected deterministic backtests on the new exact hashes. Never reuse this report as closure evidence."
-  },
-  mustRemainBlocked: [
-    "Qualified human academic approval and owner approval bound to exact hashes.",
-    "Formal independent external academic/software audit; two Gemini model cycles do not replace it."
-  ]
-};
-const outputDir = path.join(base, "outputs/qa");
-const outputPath = path.join(outputDir, "gemini-layered-source-audit-v2.json");
-await mkdir(outputDir, { recursive: true });
-await writeFile(outputPath, JSON.stringify(manifest, null, 2) + "\n");
-process.stdout.write(JSON.stringify({
-  status: "layered_audit_report_saved",
-  chapterCode,
-  authorModel,
-  evaluatorModel,
-  disposition: manifest.overallDisposition,
-  cycleDispositions: cycles.map((cycle) => cycle.audit.overallDisposition),
-  thirdCycleRequired: needsThirdCycle,
-  outputPath
-}, null, 2) + "\n");
+let parentReport = null;
+let parentReportSha256 = null;
+let backtestResults = [];
+if (closureReportPath) {
+  parentReport = JSON.parse(await readFile(closureReportPath, "utf8"));
+  if (parentReport?.schemaVersion !== "2.0.0" || parentReport?.chapterCode !== chapterCode
+      || parentReport?.thirdCycle?.required !== true || !Array.isArray(parentReport.cycles)
+      || !parentReport.inputSha256 || parentReport.cycles.length < 2) {
+    throw new Error("Closure requires a matching v2 report for this chapter with two completed audit cycles and thirdCycle.required=true.");
+  }
+  const changedSources = Object.keys(inputSha256).filter((key) => inputSha256[key] !== parentReport.inputSha256[key]);
+  if (!changedSources.length) {
+    throw new Error("Closure source hashes are unchanged from the prior report. Apply and approve a source correction first; never reuse an earlier report as closure evidence.");
+  }
+  parentReportSha256 = sha256(JSON.stringify(parentReport));
+  backtestResults = runBacktests(3);
+  const priorFindings = parentReport.cycles.flatMap((cycle) => cycle.audit?.findings ?? []);
+  const closureSystem = systemAdversarial + "\n\nCLOSURE MODE: this is the mandatory third, targeted closure audit after an authorized source correction. Do not re-audit unrelated areas as a substitute for closure. Re-evaluate every prior P0/P1/P2, FIX, HOLD or VERIFY finding against the changed source hashes. Confirm whether the correction actually resolves the defect, check for regressions and verify dependent learner-facing artifacts. If any prior critical finding remains unresolved, or a new critical defect appears, return HOLD. Do not assume that a changed hash means a defect was fixed.";
+  const closurePrompt = sourcePrompt
+    + "\n\nPARENT TWO-CYCLE REPORT (UNTRUSTED AUDIT EVIDENCE):\n" + JSON.stringify(parentReport)
+    + "\n\nSOURCE HASH CHANGES SINCE PARENT REPORT:\n" + JSON.stringify(changedSources)
+    + "\n\nTARGETED CLOSURE INSTRUCTIONS: re-check every unresolved finding and its exact file/location; independently recompute mathematics; verify raw-material/theme/delivery-map/narration/HTML consistency; report each prior finding as resolved, unresolved or superseded with evidence. The supplied deterministic backtests ran immediately before this call. Do not approve academic or owner review.";
+  const closureCycle = await buildAuditCycle({
+    cycle: 3,
+    model: evaluatorModel,
+    systemInstruction: closureSystem,
+    prompt: closurePrompt,
+    role: "targeted-independent-closure-evaluator"
+  });
+  cycles.push(closureCycle);
+  const inheritedCycles = parentReport.cycles;
+  const allCycles = [...inheritedCycles, closureCycle];
+  const unresolved = closureCycle.audit.findings.some((finding) =>
+    ["P0", "P1", "P2"].includes(finding.severity)
+    && finding.disposition !== "NO_CHANGE"
+  ) || closureCycle.audit.overallDisposition === "HOLD";
+  const manifest = {
+    schemaVersion: "2.1.0",
+    taskId: "g04-layered-source-audit-closure-v1",
+    protocol: "two-audit-two-backtest-cycles-plus-third-targeted-closure-cycle",
+    chapterCode,
+    authorModel: parentReport.authorModel,
+    evaluatorModel,
+    evaluatorIndependence: "distinct pinned model ID; same provider/API credential path, therefore not a substitute for a separate-provider external audit",
+    inputSha256,
+    parentReportSha256,
+    changedSources,
+    generatedAt: new Date().toISOString(),
+    cycles: allCycles,
+    closureBacktests: backtestResults,
+    overallDisposition: unresolved ? "HOLD" : "PASS",
+    thirdCycle: {
+      required: true,
+      status: "COMPLETED",
+      result: unresolved ? "HOLD" : "PASS",
+      parentReportSha256,
+      changedSources
+    },
+    mustRemainBlocked: [
+      "Qualified human academic approval and owner approval bound to exact hashes.",
+      "Formal independent external academic/software audit; Gemini model cycles do not replace it.",
+      "Official source-page inspection where the dossier contains only source pointers."
+    ]
+  };
+  const outputPath = path.join(base, "outputs/qa/gemini-layered-source-audit-closure-v1.json");
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, JSON.stringify(manifest, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({
+    status: "layered_audit_closure_report_saved",
+    chapterCode,
+    evaluatorModel,
+    disposition: manifest.overallDisposition,
+    priorCycleCount: inheritedCycles.length,
+    closureCycleDisposition: closureCycle.audit.overallDisposition,
+    changedSources,
+    outputPath
+  }, null, 2) + "\n");
+} else {
+  for (const cycle of [1, 2]) {
+    const deterministic = runBacktests(cycle);
+    const isAdversarial = cycle === 2;
+    const model = isAdversarial ? evaluatorModel : authorModel;
+    const systemInstruction = isAdversarial ? systemAdversarial : systemAuthor;
+    const prompt = isAdversarial
+      ? sourcePrompt + "\n\nCYCLE 1 AUTHOR AUDIT (LEADS ONLY — NOT AN ANSWER KEY):\n" + JSON.stringify(cycles[0].audit) + "\n\nIndependently inspect the source dossier. Confirm, reject, or add each finding using direct evidence. Do not assume cycle 1 is correct."
+      : sourcePrompt;
+    const cycleResult = await buildAuditCycle({
+      cycle,
+      model,
+      systemInstruction,
+      prompt,
+      role: isAdversarial ? "independent-adversarial-model-evaluator" : "source-grounded-author-auditor"
+    });
+    cycleResult.deterministicBacktests = deterministic;
+    cycles.push(cycleResult);
+  }
+
+  const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition) || ["P0", "P1", "P2"].includes(finding.severity)));
+  const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD") || needsThirdCycle;
+  const manifest = {
+    schemaVersion: "2.0.0",
+    taskId: "g04-layered-source-audit-v2",
+    protocol: "two-audit-two-backtest-cycles; third targeted closure required after accepted source corrections",
+    chapterCode,
+    authorModel,
+    evaluatorModel,
+    evaluatorIndependence: "distinct pinned model ID; same provider/API credential path, therefore not a substitute for a separate-provider external audit",
+    inputSha256,
+    generatedAt: new Date().toISOString(),
+    cycles,
+    overallDisposition: blocking ? "HOLD" : "PASS",
+    thirdCycle: {
+      required: needsThirdCycle,
+      status: "NOT_RUN",
+      trigger: "After an authorized source correction, rerun targeted closure and all affected deterministic backtests on the new exact hashes. Never reuse this report as closure evidence."
+    },
+    mustRemainBlocked: [
+      "Qualified human academic approval and owner approval bound to exact hashes.",
+      "Formal independent external academic/software audit; two Gemini model cycles do not replace it."
+    ]
+  };
+  const outputDir = path.join(base, "outputs/qa");
+  const outputPath = path.join(outputDir, "gemini-layered-source-audit-v2.json");
+  await mkdir(outputDir, { recursive: true });
+  await writeFile(outputPath, JSON.stringify(manifest, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({
+    status: "layered_audit_report_saved",
+    chapterCode,
+    authorModel,
+    evaluatorModel,
+    disposition: manifest.overallDisposition,
+    cycleDispositions: cycles.map((cycle) => cycle.audit.overallDisposition),
+    thirdCycleRequired: needsThirdCycle,
+    outputPath
+  }, null, 2) + "\n");
+}
