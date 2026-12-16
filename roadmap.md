@@ -3112,7 +3112,7 @@ The two-cycle requirement has moved from specification into a G04 pilot implemen
 
 The first author-model cycle is useful evidence but cannot approve a candidate by itself. The current source branch remains HOLD until the fresh two-cycle audit completes and the independent human gates pass. AUD-005 workload VERIFY cannot be closed by static tests; it needs a timed trial with representative Grade-4 learners. AUD-006 remains NO_CHANGE: nearest-hundred rounding is contextual CADAS enrichment, not a claim about a formal textbook subchapter or a standalone core mastery target. The previous audit artifact is bound to old source hashes and must not be treated as closure evidence after the remediation.
 
-### 3.4D Third-cycle closure implementation and current verification (2026-12-16)
+### 3.4E Third-cycle closure implementation and current verification (2026-12-16)
 
 PR #4 now implements the complete bounded audit loop:
 1. **Cycle 1 — author audit:** source-grounded Gemini review of the raw dossier, theme, official references, student-safe map and learner-facing artifacts.
