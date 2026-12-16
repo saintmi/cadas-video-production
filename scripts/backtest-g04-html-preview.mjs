@@ -240,27 +240,27 @@ if (safeRows.length !== 36) failures.push("expected 36 student-safe map rows, fo
   const htmlM01 = fs.readFileSync(path.join(root, "g04-m01/outputs/student-html/index.html"), "utf8");
   const normalize = (value) => String(value).normalize("NFKC").toLocaleLowerCase("id")
     .replace(/<[^>]*>/g, " ").replace(/&(?:nbsp|amp|lt|gt|quot);/g, " ")
-    .replace(/\\s+/g, " ").trim();
+    .replace(/\s+/g, " ").trim();
   const privateCandidates = [];
   const teacherMarker = "**Item terbuka untuk Teacher Test";
   const teacherStart = rawM01.indexOf(teacherMarker);
-  const teacherEnd = teacherStart >= 0 ? rawM01.indexOf("\\n## 3.", teacherStart) : -1;
+  const teacherEnd = teacherStart >= 0 ? rawM01.indexOf("\n## 3.", teacherStart) : -1;
   if (teacherStart < 0 || teacherEnd < 0) {
     failures.push("G04-M01: answer-boundary sentinel cannot locate the teacher-only source block");
   } else {
     const teacherBlock = rawM01.slice(teacherStart, teacherEnd);
-    for (const line of teacherBlock.split("\\n")) {
-      const candidate = line.replace(/^\\s*-\\s*/, "").replace(/^\\*\\*|\\*\\*$/g, "").trim();
+    for (const line of teacherBlock.split("\n")) {
+      const candidate = line.replace(/^\s*-\s*/, "").replace(/^\*\*|\*\*$/g, "").trim();
       if (candidate.length >= 18) privateCandidates.push(candidate);
     }
   }
   const keySectionStart = rawM01.indexOf("## 4. Contoh latihan draft");
-  const keySectionEnd = keySectionStart >= 0 ? rawM01.indexOf("\\n## 5.", keySectionStart) : -1;
+  const keySectionEnd = keySectionStart >= 0 ? rawM01.indexOf("\n## 5.", keySectionStart) : -1;
   if (keySectionStart < 0 || keySectionEnd < 0) {
     failures.push("G04-M01: answer-boundary sentinel cannot locate the draft answer-key table");
   } else {
-    const keyRows = rawM01.slice(keySectionStart, keySectionEnd).split("\\n")
-      .filter((line) => /^\\| G04-M01-/.test(line));
+    const keyRows = rawM01.slice(keySectionStart, keySectionEnd).split("\n")
+      .filter((line) => /^\| G04-M01-/.test(line));
     for (const line of keyRows) {
       const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
       const key = cells[3] ?? "";
