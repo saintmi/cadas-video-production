@@ -9,8 +9,14 @@ function loadKeyPool(env = process.env) {
     let records;
     try { records = JSON.parse(env.GEMINI_CREDENTIALS_JSON); } catch { throw new Error("GEMINI_CREDENTIALS_JSON must be an array of credential objects."); }
     if (!Array.isArray(records) || records.some((item) => !item || typeof item !== "object" || Array.isArray(item) || typeof item.apiKey !== "string" || item.apiKey.trim().length < 20 || typeof item.projectId !== "string" || !/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(item.projectId))) throw new Error("GEMINI_CREDENTIALS_JSON entries require apiKey and a valid Google Cloud projectId.");
-    const seen = new Set();
-    const credentials = records.map((item) => ({ key: item.apiKey.trim(), projectId: item.projectId, accountAlias: typeof item.accountAlias === "string" ? item.accountAlias.slice(0, 80) : null })).filter((item) => { if (seen.has(item.key)) return false; seen.add(item.key); return true; });
+    const seen = new Map();
+    const credentials = records.map((item) => ({ key: item.apiKey.trim(), projectId: item.projectId, accountAlias: typeof item.accountAlias === "string" ? item.accountAlias.slice(0, 80) : null })).filter((item) => {
+      const priorProject = seen.get(item.key);
+      if (priorProject && priorProject !== item.projectId) throw new Error("The same Gemini credential is mapped to multiple quota projects.");
+      if (priorProject) return false;
+      seen.set(item.key, item.projectId);
+      return true;
+    });
     if (!credentials.length || credentials.length > MAX_KEY_COUNT) throw new Error("Gemini credential pool has invalid size.");
     return credentials;
   }
@@ -60,7 +66,13 @@ export function createGeminiKeyScheduler({
   transientCooldownMs = 15_000
 } = {}) {
   const records = keys.map((item) => typeof item === "string" ? { key: item, projectId: "unmapped-project", accountAlias: null } : item);
-  const uniqueKeys = [...new Map(records.map((item) => [item.key, item])).values()];
+  const byKey = new Map();
+  for (const item of records) {
+    const prior = byKey.get(item.key);
+    if (prior && prior.projectId !== item.projectId) throw new Error("The same Gemini credential is mapped to multiple quota projects.");
+    byKey.set(item.key, item);
+  }
+  const uniqueKeys = [...byKey.values()];
   if (!uniqueKeys.length || uniqueKeys.some((item) => typeof item.key !== "string" || item.key.length < 20 || typeof item.projectId !== "string" || !item.projectId)) throw new Error("Gemini key pool must contain valid credentials with project IDs.");
   if (uniqueKeys.length > MAX_KEY_COUNT) throw new Error("Gemini key pool exceeds " + MAX_KEY_COUNT + " credentials.");
   const pool = uniqueKeys.map((item, index) => ({ ...item, index, cooldownUntil: 0, disabled: false, inFlight: 0, lastUsedAt: 0 }));
