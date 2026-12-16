@@ -94,6 +94,15 @@ for (let index = 1; index <= 9; index += 1) {
     for (const prompt of requiredFreshPrompts) {
       if (!html.includes(prompt)) failures.push("G04-M01: fresh student prompt missing: " + prompt);
     }
+    for (const internalId of ["H-G04-M01-C1-O1:", "H-G04-M01-C1-O2:", "H-G04-M01-C1-O3:", "G04-M01-D01", "G04-M01-D02", "G04-M01-T04"]) {
+      if (html.includes(internalId)) failures.push("G04-M01: internal authoring identifier is visible in student HTML: " + internalId);
+    }
+    if (!html.includes("6.004 dibaca enam ribu empat") || !html.includes("dua nol menjaga posisi ratusan dan puluhan")) failures.push("G04-M01: O1 guided feedback does not match the 6.004 reading task");
+    if (!html.includes("Angka 5 berada pada posisi puluhan, sehingga nilainya 50")) failures.push("G04-M01: O2 guided feedback must match digit 5 in 4.052");
+    if (!html.includes("Jarak ke 3.800 = 60; ke 3.900 = 40") || !html.includes("3.860 dibulatkan menjadi 3.900")) failures.push("G04-M01: O3 guided feedback must solve the fresh 3.860 example");
+    if (html.includes("jadi 3.500") || html.includes("jarak 80 ke 3.400 dan jarak 20 ke 3.500")) failures.push("G04-M01: O3 guided feedback leaks the 3.480 transfer answer");
+    if (!html.includes('data-position-count="4"') || !html.includes('data-place-position="ten-thousands" hidden') || !html.includes('item.digits.length === 5')) failures.push("G04-M01: scanner must hide the ten-thousands place until 10.000 is selected");
+    if (!html.includes('digits:["3","2","8","6"]') || !html.includes('digits:["7","0","0","3"]')) failures.push("G04-M01: four-digit scanner examples must not use a leading zero in the ten-thousands position");
   }
   // Verify the protected boundary for every chapter, not only M01.
   const learningStart = raw.search(/^## 2\./m);
