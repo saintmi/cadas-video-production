@@ -44,8 +44,8 @@
 > Terakhir, periksa hasil urutanmu dengan membaca ulang dari yang terkecil. Kalau ada dua kode yang kamu bandingkan dari satuan, ada kemungkinan urutan mereka tertukar. Perbaiki dengan membandingkan ulang dari rak ribuan. Mengurutkan hanyalah membandingkan yang diulang dengan rapi.
 
 ## Segmen 5 — Estimasi 4.860 ke ratusan terdekat (Slide 7–8 · target 3:55–4:55)
-**Visual:** papan petunjuk gudang 4.860 paket; garis bilangan 4.800–5.000; jarak 40 ke 4.900 dan 140 ke 5.000 ditandai.
-**Teks layar:** 4.860 → perkiraan 4.900 · "jarak 40 < 140" · label "estimasi kontekstual CADAS".
+**Visual:** papan petunjuk gudang 4.860 paket; garis bilangan 4.800–5.000; dua ratusan yang dibandingkan adalah 4.800 dan 4.900, dengan jarak 60 dan 40 ditandai.
+**Teks layar:** 4.860 → perkiraan 4.900 · "jarak ke 4.800 = 60; ke 4.900 = 40" · label "estimasi kontekstual CADAS".
 
 > Misi terakhir sebelum keluar gerbang: menaksir muatan gudang. Papan petunjuk menulis: gudang menyimpan empat ribu delapan ratus enam puluh paket. Petugas meminta perkiraan ke ratusan terdekat.
 > Dua ratusan berurutan yang mengapit empat ribu delapan ratus enam puluh adalah empat ribu delapan ratus dan empat ribu sembilan ratus. Bandingkan jaraknya. Dari empat ribu delapan ratus enam puluh ke empat ribu delapan ratus ada enam puluh paket. Ke empat ribu sembilan ratus ada empat puluh paket. Jarak terdekat adalah empat puluh, jadi pembulatan ke ratusan terdekat adalah empat ribu sembilan ratus.
