@@ -153,11 +153,19 @@ export async function generateGeminiJson({
           lease.release({ status: error.status, code: error.code });
           lastError = error;
           if (error.status === 401 || error.status === 403) continue;
-          if (error.status === 429 || QUOTA_STATUSES.has(error.code) || TRANSIENT_STATUSES.has(error.status)) {
+          if (error.status === 429 || QUOTA_STATUSES.has(error.code)) {
+            if (apiKey) {
+              error.message += " Do not rotate keys to bypass provider quota; wait for the documented reset or use the configured project-aware scheduler.";
+              throw error;
+            }
             if (attempt < maxAttempts - 1) {
               await sleep(safeRetryDelay(response, attempt));
               continue;
             }
+          }
+          if (TRANSIENT_STATUSES.has(error.status) && attempt < maxAttempts - 1) {
+            await sleep(safeRetryDelay(response, attempt));
+            continue;
           }
           throw error;
         }
