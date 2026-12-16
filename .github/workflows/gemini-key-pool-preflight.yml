@@ -1,0 +1,64 @@
+name: Gemini key pool preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-key-pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GEMINI_CREDENTIALS_JSON: ${{ secrets.GEMINI_CREDENTIALS_JSON }}
+      GEMINI_API_KEYS_JSON: ${{ secrets.GEMINI_API_KEYS_JSON }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate key-pool configuration without exposing secrets
+        run: |
+          node --input-type=module <<'NODE'
+          const raw = process.env.GEMINI_CREDENTIALS_JSON || process.env.GEMINI_API_KEYS_JSON || process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY;
+          if (!raw) throw new Error("No Gemini secret configured.");
+          let keys;
+          let projectCount = null;
+          let unknownProjectCredentialCount = 0;
+          if (process.env.GEMINI_CREDENTIALS_JSON) {
+            keys = JSON.parse(process.env.GEMINI_CREDENTIALS_JSON);
+            if (!Array.isArray(keys) || keys.some((item) => !item || typeof item.apiKey !== "string" || item.apiKey.trim().length < 20 || typeof item.projectId !== "string" || !(item.projectId === "unmapped-project" || /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(item.projectId)))) throw new Error("Credential records must include apiKey and either a valid Google Cloud projectId or the explicit unmapped-project sentinel.");
+            const seen = new Map();
+            for (const item of keys) {
+              const key = item.apiKey.trim();
+              if (seen.has(key) && seen.get(key) !== item.projectId) throw new Error("One credential is mapped to multiple quota projects.");
+              seen.set(key, item.projectId);
+            }
+            const uniqueRecords = [...seen.entries()];
+            unknownProjectCredentialCount = uniqueRecords.filter(([, projectId]) => projectId === "unmapped-project").length;
+            projectCount = new Set(uniqueRecords.map(([, projectId]) => projectId).filter((projectId) => projectId !== "unmapped-project")).size;
+            keys = uniqueRecords.map(([key]) => key);
+          } else if (process.env.GEMINI_API_KEYS_JSON) {
+            keys = JSON.parse(process.env.GEMINI_API_KEYS_JSON);
+            if (!Array.isArray(keys) || keys.some((key) => typeof key !== "string")) throw new Error("JSON pool must be an array of strings.");
+          } else if (process.env.GEMINI_API_KEYS) {
+            keys = process.env.GEMINI_API_KEYS.split(/[\\r\\n,;]+/);
+          } else {
+            keys = [process.env.GEMINI_API_KEY];
+          }
+          keys = [...new Set(keys.map((key) => key.trim()).filter(Boolean))];
+          if (!keys.length || keys.length > 200 || keys.some((key) => key.length < 20)) throw new Error("Gemini pool has invalid size or credential shape.");
+          console.log(JSON.stringify({
+            configured: true,
+            uniqueCredentialCount: keys.length,
+            expectedCount: 152,
+            countMatchesExpected: keys.length === 152,
+            distinctKnownProjectCount: projectCount,
+            unknownProjectCredentialCount,
+            projectMappingComplete: projectCount !== null && unknownProjectCredentialCount === 0,
+            unknownProjectQuotaPolicy: unknownProjectCredentialCount ? "All unmapped credentials share one conservative unknown-project/model cooldown bucket; no project identity is inferred." : "not_applicable"
+          }));
+          NODE
