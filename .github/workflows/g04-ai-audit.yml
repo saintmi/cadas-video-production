@@ -52,6 +52,8 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
+      - name: Build G04 student HTML packages
+        run: npm run html:g04:build
       - name: Run two-cycle G04 source audit and deterministic backtests
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
       - name: Resolve report path
