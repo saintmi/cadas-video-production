@@ -2091,7 +2091,7 @@ Common acceptance criteria for every chapter task:
 ### LD-006 — AI academic source audit and refinement engine
 
 - **Objective:** systematically audit raw materials and thematic concepts for every CADAS subject against the applicable CADAS production/QA standards and official curriculum, inspect downstream generated script/video/HTML outputs, and generate traceable, reviewable refinement proposals before production.
-- **Current state:** G04 has internal audit scripts/reports; a reusable cross-subject AI audit/refinement engine and benchmark suite are not verified.
+- **Current state:** G04 pilot implementation now includes a source-grounded author audit, a distinct-model adversarial audit, per-cycle deterministic backtests, hash-bound reports and a hash-gated third-cycle closure workflow. A reusable cross-subject audit/refinement engine, AI-proposed patch review/apply workflow and benchmark suite are not yet verified.
 - **Scope:** source ingestion/version pinning; subject/curriculum adapters; versioned CADAS-standard and subject-specific audit rubrics; claim/evidence extraction; AI audit; deterministic validators; structured findings; proposed source diffs; downstream script/video/HTML audit; reviewer workflow; impact/dependency invalidation; regression backtests.
 - **Out of scope:** silent edits to canonical dossiers, AI self-approval, replacing qualified academic review, or treating one subject's rubric as universal.
 - **Dependencies:** GOV-004, LD-001, LD-002, RUN-002 and approved model/provider configuration; G04 is the first benchmark corpus.
@@ -2118,8 +2118,8 @@ Common acceptance criteria for every chapter task:
 - **Owner role:** AI evaluation lead and subject academic leads.
 - **Evidence:** Audit reports tied to source hashes, structured findings, proposed diffs, evaluator/model config, reviewer dispositions and regression results.
 - **Failure behavior:** Any unresolved blocking finding or missing subject adapter keeps source/output BLOCKED; no AI self-approval or silent canonical edits.
-- **Next task:** Use the reusable runner to reproduce/refine the G04 pilot audit and then support EXP-001 cross-subject source readiness; the initial G04-003 pilot audit may proceed with controlled AI prompts and deterministic fixtures before LD-006 automation is complete.
-- **Status:** NOT STARTED.
+- **Next task:** Execute the live G04-M01 full audit on exact source hashes, inspect the two model reports, correct only owner-approved findings, then execute third-cycle closure using the parent artifact. After G04 evidence is accepted, extract reusable subject adapters and the reviewable patch workflow.
+- **Status:** IN PROGRESS — G04 layered audit runner and closure workflow implemented; live execution and cross-subject engine remain pending.
 
 
 
@@ -2142,7 +2142,7 @@ Common acceptance criteria for every chapter task:
 ### LD-008 — Versioned prompt registry and task contracts
 
 - **Objective:** make all production prompts inspectable, testable and versioned in Git.
-- **Current state:** one versioned G04 source-audit prompt is stored at `prompts/ai/g04-source-audit-v1.md`; the full task registry and prompt-version test suite are not yet implemented.
+- **Current state:** versioned G04 author and adversarial prompts are stored at `prompts/ai/g04-source-audit-v1.md` and `prompts/ai/g04-source-adversarial-audit-v1.md`; the full task registry, JSON schema registry and prompt-version regression suite are not yet implemented.
 - **Scope:** task-specific prompts, schemas, prompt IDs/versions/hashes, untrusted source handling and prompt regression triggers.
 - **Out of scope:** prompts embedded only in source strings, copied into multiple documents or modified silently in production.
 - **Dependencies:** GOV-008, LD-001, LD-002.
