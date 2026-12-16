@@ -1,6 +1,6 @@
 # CADAS Documentation Migration Register
 
-**Updated:** 13 December 2026  
+**Updated:** 16 December 2026  
 **Production documentation home:** `saintmi/cadas-video-production`  
 **Final CADAS roadmap:** `saintmi/cadas-cara-cerdas/docs/ROADMAP.md`  
 **Current policy:** production-owned curriculum, academic dossiers, material standards, generator, media QA and supplier evidence live in `cadas-video-production`; application-owned roadmap, application contracts, auth/runtime/database/security and final integration acceptance live in `cadas-cara-cerdas`. The 12 December 2026 centralization statement below is a historical migration snapshot and is superseded by this explicit repository ownership boundary.
