@@ -3225,3 +3225,19 @@ G04-M01 remains HOLD pending exact-head deterministic CI, live layered AI audit,
 4. Before using the pool from more than this serialized workflow, implement and test a durable shared quota coordinator and request-level usage ledger; do not rely on process-local state across workers.
 
 | 1.2 — Gemini project-aware key pool | 2026-12-16 | Added bounded round-robin for up to 200 credentials, per-project/model cooldown, auth/transient handling, G04 workflow integration, secure preflight, 152-key tests and global workflow serialization. CI #1655 passed before the final hardening commits; latest hardening remains subject to exact-head CI and live-secret preflight. | Technical implementation in PR #4; live key/project inventory and quota verification pending; no release approval |
+
+
+### 24.6 Gemini pool preflight and main integration — 2026-12-17
+
+- PR #6 added `.github/workflows/gemini-key-pool-preflight.yml` to `main`; merge commit: `788eeb270cad9282b1bc121e4518811e7e9ecfa8`. Manual preflight run `49821062575` completed successfully.
+- The preflight log reported **150 unique credentials** after deduplication, not 152. The supplied 152 records therefore contain two duplicate entries (or otherwise collapse to 150 unique API-key values). Do not infer which entries are duplicates from logs; never print or expose key material. The workflow's deduplication behavior is intentional.
+- All 150 unique credentials use `projectId: unmapped-project`; known distinct project count is 0 and project mapping is incomplete. This is not a failure of JSON structure validation. It means the scheduler must conservatively treat all unmapped credentials as one shared quota group per model. Do not claim 150 independent quota pools or rotate around a 429.
+- PR #4 (G04-M01 Batch 1 + Gemini multi-key scheduler integration) was merged to `main` at `ce1fa6f87d60e9b9427a0191ababb466efc2f073`. Its exact head `0c1bd54ac9f40adf842b704271a58c255124088b` had CI run `49815718665` complete successfully with all five jobs: verify, player-browser-smoke, api-container-smoke, renderer-container-smoke and database-migration-smoke. PR #4 is closed/merged.
+- `scripts/g04-gemini-source-audit.mjs` now routes author and evaluator calls through the multi-key scheduler; `.github/workflows/g04-ai-audit.yml` receives `GEMINI_CREDENTIALS_JSON` and pins distinct author/evaluator model IDs. This integration is present on `main` after PR #4.
+- The live two-cycle G04-M01 audit has **not** been run after this integration. Preflight success verifies secret structure/count only; it does not verify that any key is accepted by Gemini, model entitlement, billing, effective quota, or completion of either audit cycle. The current unmapped-project configuration may stop after the first 429 for a model, by design.
+- Scheduler cooldown state remains process-local. Repository-level Actions concurrency serializes this audit workflow only; it is not a cross-repository or cross-runtime quota coordinator.
+
+**Next controlled step**
+1. Run `G04 AI Source Audit` manually on `main`, select `G04-M01` and `full`, and allow the workflow to use the configured credential pool. Do not launch concurrent audits.
+2. Inspect the resulting report and workflow logs for both cycle statuses, model IDs, usage, 429/RESOURCE_EXHAUSTED outcomes and absence of secret disclosure. If quota is exhausted, stop and respect the provider cooldown; do not rotate unknown-project credentials to bypass it.
+3. Keep G04-M01 on HOLD unless both audit cycles complete and the separate academic, learner-trial, owner-approval and media QA gates are met.
