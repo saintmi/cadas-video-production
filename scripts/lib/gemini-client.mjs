@@ -146,6 +146,7 @@ export async function generateGeminiJson({
   timeoutMs = 120_000,
   maxAttempts = 8,
   scheduler,
+  retryTimeouts = true,
   sleep = (ms) => new Promise((resolve) => delayTimer(resolve, ms))
 }) {
   if (!/^[a-z0-9.-]+$/i.test(model)) throw new Error("GEMINI_MODEL_ID is invalid.");
@@ -220,7 +221,16 @@ export async function generateGeminiJson({
         };
       } catch (error) {
         lease.release();
-        if (error?.name === "AbortError") throw new Error("Gemini request timed out after " + timeoutMs + "ms.");
+        if (error?.name === "AbortError") {
+          lastError = new Error("Gemini request timed out after " + timeoutMs + "ms.");
+          lastError.code = "GEMINI_REQUEST_TIMEOUT";
+          lastError.attempts = attempts;
+          if (retryTimeouts && attempt < maxAttempts - 1) {
+            await sleep(Math.min(30_000, 1000 * (2 ** Math.min(attempt, 5))));
+            continue;
+          }
+          throw lastError;
+        }
         throw error;
       }
     }
