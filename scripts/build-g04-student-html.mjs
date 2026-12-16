@@ -287,6 +287,12 @@ ${sessionCards}
     }));
     card.querySelector(".submit-response").addEventListener("click", () => {
       if (!learner) { status.textContent = "Mulai belajar dengan mengisi nama dan kelas terlebih dahulu."; return; }
+      const guidedResponse = card.querySelector('[data-field="guided"]').value.trim();
+      if (!guidedResponse) {
+        status.textContent = "Isi jawaban latihan terbimbing sebelum membuka umpan balik.";
+        card.querySelector('[data-field="guided"]').focus();
+        return;
+      }
       card.querySelector(".feedback").hidden = false; save(card, { submitted: true });
       const responses = Object.fromEntries([...card.querySelectorAll("textarea[data-field]")].map((field) => [field.dataset.field, field.value]));
       notify("CADAS_VIDEO_CHECKPOINT_ANSWER", { chapter, sessionId: card.dataset.session, responses });
