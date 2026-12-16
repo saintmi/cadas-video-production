@@ -13,7 +13,7 @@
 **Branch policy:** `main` is the sole long-lived integration branch; routine changes use short-lived branches and PRs. GitHub reports `main.protected=true`, while the exact required-review/check rules remain partially verified.  
 **Release rule:** No student-facing package may be released until the exact source, assets, QA evidence, and required human approvals are bound to one immutable release manifest.
 
-## 0.0.1 — Audit and corrective action, 2026-12-14
+## 0.0.1 — Audit and corrective action, 2026-12-14 (historical snapshot)
 
 **Scope:** G04-M01 student-HTML answer-key boundary, owner-accepted repository exposure risk, and roadmap evidence freshness.
 
@@ -26,7 +26,7 @@
 
 **Required evidence for M01 closure:** (1) latest CI run and logs; (2) independent inspection of generated M01 HTML and student/teacher source boundary; (3) measured student pilot report or owner-approved disposition of pilot requirement; (4) fresh owner and qualified academic approvals bound to exact source hashes; (5) final media verification and release manifest. Repository privacy remediation is not required under the accepted-risk decision.
 
-## 0.0.2 — Independent full audit and roadmap reconciliation, 2026-12-14
+## 0.0.2 — Independent full audit and roadmap reconciliation, 2026-12-14 (historical snapshot)
 
 **Audit source:** `CADAS-Independent-Audit-Report` (33-page PDF and DOCX), read-only audit of `main` at `c6b527b0b1f5303dd25e04c7cbc117e0d5ca10e3`. The auditor inspected the full 2,828-line roadmap, maintained documentation (excluding content review of the 56-file legacy-source archive), 509 files under `production/`, 17 Vitest files (89 cases), 9 executable validators/backtests, 2 Playwright browser smokes, both CI workflows and migrations 0001–0007. It ran the local test battery in an isolated scratch copy and independently recomputed 85 arithmetic claims. Three subsequent main commits (`c3ad5c2`, `8199815`, `107e129`) updated the blocker register, operations handoff and arithmetic fixture count; those commits are documentation changes and do not constitute fixes for the code/runtime findings below.
 
@@ -1353,7 +1353,7 @@ Not allowed:
 **Phase owner:** Production lead  
 **Current phase status:** IN PROGRESS — roadmap scope and task contracts are refined; owner freeze approval and final commit CI remain open. GOV-005 is an explicit post-freeze execution gate and blocks provider production/HTML preflight until passed.
 
-### GOV-001 — Establish the production-domain execution ledger
+### GOV-001 — Establish the production supplier roadmap
 
 - **Objective:** establish the production roadmap for building and qualifying `cadas-video-production` as a Qualified CADAS Material Supplier. Own production-domain strategy, priorities, phases, tasks and supplier evidence. Do not redefine application behavior, supplier/application contract or final CADAS acceptance governed by `cadas-cara-cerdas/docs/ROADMAP.md`.
 - **Current state:** existing roadmap has high-level phases but insufficient task-level execution contracts.
@@ -2900,7 +2900,7 @@ This board is reconciled against the independent full audit at implementation co
 
 | Task/area | Current status | Evidence or blocker | Next action |
 |---|---|---|---|
-| GOV-001 Master execution contract | IN PROGRESS | Refinement baseline is detailed; owner freeze remains pending. | Owner review and freeze checklist only after current baseline/board reconciliation and CI. |
+| GOV-001 Production supplier roadmap | IN PROGRESS | Production strategy, repository boundaries and supplier qualification states are reconciled; owner freeze remains pending. | Owner review and freeze checklist after current baseline/board reconciliation, supplier criteria review and CI. |
 | GOV-002 Repository baseline | IMPLEMENTED | Current main before this edit: `107e129`; implementation audit at `c6b527b0`; CI #1166 5/5 PASS at that implementation commit, not current docs HEAD. | Verify CI for the roadmap reconciliation commit and refresh on later progress updates. |
 | GOV-003 Progress discipline | NOT STARTED | Governance rules are defined; enforcement on subsequent implementation tasks not yet evidenced. | Apply task/report contract to the next authorized code task. |
 | GOV-004 Current dossier inventory | PASS | 78 registered dossiers; template excluded; repository-wide scope remains CADAS-wide. | Refresh only when registry changes. |
