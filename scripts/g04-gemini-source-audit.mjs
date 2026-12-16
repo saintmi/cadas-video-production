@@ -1,85 +1,166 @@
 import { createHash } from "node:crypto";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { generateGeminiJson } from "./lib/gemini-client.mjs";
 
 const chapterCode = process.argv[2];
 if (!/^G04-M0[1-9]$/.test(chapterCode ?? "")) throw new Error("Usage: node scripts/g04-gemini-source-audit.mjs G04-M01..G04-M09");
 if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not configured. Configure it as a server-side secret; never put it in Git or student HTML.");
-const model = process.env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
+
+const authorModel = process.env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
+const evaluatorModel = process.env.GEMINI_EVALUATOR_MODEL_ID ?? "gemini-4-argon";
+if (authorModel === evaluatorModel) throw new Error("The author and adversarial evaluator must use different pinned model IDs; same-model self-critique is not an independent second cycle.");
+
 const base = path.join("production/chapters/mathematics/sd", chapterCode.toLowerCase());
 const files = {
   metadata: path.join(base, "chapter.json"),
   rawMaterials: path.join(base, "raw-materials.md"),
   thematicConcept: path.join(base, "thematic-concept.md"),
-  references: path.join(base, "references.md")
+  references: path.join(base, "references.md"),
+  deliveryMap: "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"
 };
-const promptPath = "prompts/ai/g04-source-audit-v1.md";
-const [metadataText, rawMaterials, thematicConcept, references, systemInstruction] = await Promise.all([
-  readFile(files.metadata, "utf8"),
-  readFile(files.rawMaterials, "utf8"),
-  readFile(files.thematicConcept, "utf8"),
-  readFile(files.references, "utf8"),
-  readFile(promptPath, "utf8")
+if (chapterCode === "G04-M01") {
+  files.o3Narration = path.join(base, "outputs/sessions/M01-C1-O3/narration-script.md");
+  files.o3Tts = path.join(base, "outputs/sessions/M01-C1-O3/narration-tts.txt");
+  files.o3Storyboard = path.join(base, "outputs/sessions/M01-C1-O3/storyboard.md");
+  files.o3SlidePlan = path.join(base, "outputs/sessions/M01-C1-O3/slide-plan-canva.md");
+}
+const promptPaths = {
+  author: "prompts/ai/g04-source-audit-v1.md",
+  adversarial: "prompts/ai/g04-source-adversarial-audit-v1.md"
+};
+const [systemAuthor, systemAdversarial, ...texts] = await Promise.all([
+  readFile(promptPaths.author, "utf8"),
+  readFile(promptPaths.adversarial, "utf8"),
+  ...Object.values(files).map((file) => readFile(file, "utf8"))
 ]);
+const sourceTexts = Object.fromEntries(Object.keys(files).map((key, index) => [key, texts[index]]));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
-const prompt = [
-  "AUDIT TARGET: " + chapterCode,
-  "CHAPTER METADATA (JSON):\n" + metadataText,
-  "RAW MATERIALS (Markdown):\n" + rawMaterials,
-  "THEMATIC CONCEPT (Markdown):\n" + thematicConcept,
-  "REFERENCES AND SOURCE POINTERS (Markdown):\n" + references,
-  "Important: official PDF page contents are not attached unless directly quoted in the supplied files. Do not infer that a URL/page range was inspected."
-].join("\n\n---\n\n");
-if (prompt.length > 900_000) throw new Error("G04 audit input exceeds the safe prompt limit; split by chapter section before retrying.");
-const result = await generateGeminiJson({
-  apiKey: process.env.GEMINI_API_KEY,
-  model,
-  systemInstruction,
-  prompt,
-  timeoutMs: 180_000
-});
-const audit = result.data;
-if (audit?.schemaVersion !== "1.0.0" || audit?.chapterCode !== chapterCode || !["PASS", "HOLD"].includes(audit?.overallDisposition) || !Array.isArray(audit?.findings) || !Array.isArray(audit?.sourceCoverage) || !Array.isArray(audit?.mustRemainBlocked)) {
-  throw new Error("Gemini audit response does not satisfy the G04 source-audit schema; no report was saved.");
+
+const backtestCommands = [
+  ["arithmetic", "scripts/backtest-g04-arithmetic.mjs"],
+  ["session-map", "scripts/backtest-g04-session-map.mjs"],
+  ["delivery-map", "scripts/backtest-g04-session-delivery-map.mjs"],
+  ...(chapterCode === "G04-M01" ? [
+    ["narration", "scripts/backtest-g04-m01-narration.mjs"],
+    ["html-preview", "scripts/backtest-g04-html-preview.mjs"]
+  ] : [])
+];
+function runBacktests(cycle) {
+  const results = [];
+  for (const [name, script] of backtestCommands) {
+    try {
+      const output = execFileSync(process.execPath, [script], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      results.push({ name, script, status: "PASS", output: output.trim() });
+    } catch (error) {
+      results.push({ name, script, status: "FAIL", output: String(error.stdout ?? "") + String(error.stderr ?? "") });
+      throw new Error("Deterministic backtest failed in cycle " + cycle + " (" + name + "); AI audit is blocked. " + String(error.stderr ?? error.message));
+    }
+  }
+  return results;
 }
-const sourceContentIncluded = /##\s+Official source excerpts|SOURCE_EXCERPT_BEGIN/i.test(references);
-if (!sourceContentIncluded && audit.overallDisposition === "PASS") {
-  audit.overallDisposition = "HOLD";
-  audit.findings.push({
-    id: "SYSTEM-SOURCE-001",
-    severity: "P1",
-    category: "SOURCE",
-    file: files.references,
-    location: "Source evidence coverage",
-    claimOrIssue: "The dossier contains official source pointers/page ranges but no attached official source-page excerpts for independent verification.",
-    evidence: "The audit input contains references and page ranges only.",
-    recommendation: "Attach/verify the exact official source pages and complete a qualified human page-level review before academic approval.",
-    disposition: "HOLD",
-    confidence: 1
+
+function buildSourcePrompt() {
+  return [
+    "AUDIT TARGET: " + chapterCode,
+    ...Object.entries(sourceTexts).map(([key, value]) => key.toUpperCase() + ":\n" + value),
+    "Important: official PDF page contents are not attached unless directly quoted in the supplied references. Do not infer that a URL/page range was inspected."
+  ].join("\n\n---\n\n");
+}
+function validateAudit(audit, label) {
+  if (audit?.schemaVersion !== "1.0.0" || audit?.chapterCode !== chapterCode || !["PASS", "HOLD"].includes(audit?.overallDisposition) || !Array.isArray(audit?.findings) || !Array.isArray(audit?.sourceCoverage) || !Array.isArray(audit?.mustRemainBlocked)) {
+    throw new Error(label + " response does not satisfy the G04 source-audit schema; no report was saved.");
+  }
+  return audit;
+}
+function enforceSourceEvidence(audit) {
+  const references = sourceTexts.references;
+  const sourceContentIncluded = /##\s+Official source excerpts|SOURCE_EXCERPT_BEGIN/i.test(references);
+  if (!sourceContentIncluded && audit.overallDisposition === "PASS") {
+    audit.overallDisposition = "HOLD";
+    audit.findings.push({
+      id: "SYSTEM-SOURCE-001", severity: "P1", category: "SOURCE",
+      file: files.references, location: "Source evidence coverage",
+      claimOrIssue: "Official source page content is not attached for independent claim-level verification.",
+      evidence: "The dossier contains references and page ranges only.",
+      recommendation: "Verify exact official source pages and complete qualified human page-level review before academic approval.",
+      disposition: "HOLD", confidence: 1
+    });
+    audit.mustRemainBlocked.push("Official source-page inspection and qualified academic approval.");
+  }
+  return audit;
+}
+
+const sourcePrompt = buildSourcePrompt();
+if (sourcePrompt.length > 900_000) throw new Error("G04 audit input exceeds the safe prompt limit; split by chapter section before retrying.");
+const inputSha256 = Object.fromEntries(Object.entries(sourceTexts).map(([key, value]) => [key, sha256(value)]));
+const cycles = [];
+
+for (const cycle of [1, 2]) {
+  const deterministic = runBacktests(cycle);
+  const isAdversarial = cycle === 2;
+  const model = isAdversarial ? evaluatorModel : authorModel;
+  const systemInstruction = isAdversarial ? systemAdversarial : systemAuthor;
+  const prompt = isAdversarial
+    ? sourcePrompt + "\n\nCYCLE 1 AUTHOR AUDIT (LEADS ONLY — NOT AN ANSWER KEY):\n" + JSON.stringify(cycles[0].audit) + "\n\nIndependently inspect the source dossier. Confirm, reject, or add each finding using direct evidence. Do not assume cycle 1 is correct."
+    : sourcePrompt;
+  const result = await generateGeminiJson({
+    apiKey: process.env.GEMINI_API_KEY,
+    model,
+    systemInstruction,
+    prompt,
+    timeoutMs: 180_000
   });
-  audit.mustRemainBlocked.push("Official source-page inspection and qualified academic approval.");
+  const audit = enforceSourceEvidence(validateAudit(result.data, isAdversarial ? "Adversarial evaluator" : "Author audit"));
+  cycles.push({
+    cycle,
+    role: isAdversarial ? "independent-adversarial-model-evaluator" : "source-grounded-author-auditor",
+    model: result.model,
+    promptSha256: sha256(systemInstruction),
+    responseId: result.responseId,
+    finishReason: result.finishReason,
+    usage: result.usage,
+    deterministicBacktests: deterministic,
+    audit
+  });
 }
+
+const blocking = cycles.some((cycle) => cycle.audit.overallDisposition === "HOLD" || cycle.audit.findings.some((finding) => ["P0", "P1", "P2"].includes(finding.severity) && finding.disposition !== "NO_CHANGE"));
+const needsThirdCycle = cycles.some((cycle) => cycle.audit.findings.some((finding) => ["FIX", "HOLD", "VERIFY"].includes(finding.disposition)));
 const manifest = {
-  schemaVersion: "1.0.0",
-  taskId: "g04-source-audit-v1",
+  schemaVersion: "2.0.0",
+  taskId: "g04-layered-source-audit-v2",
+  protocol: "two-audit-two-backtest-cycles; third targeted closure required after accepted source corrections",
   chapterCode,
-  model: result.model,
-  promptSha256: sha256(systemInstruction),
-  inputSha256: {
-    metadata: sha256(metadataText),
-    rawMaterials: sha256(rawMaterials),
-    thematicConcept: sha256(thematicConcept),
-    references: sha256(references)
-  },
+  authorModel,
+  evaluatorModel,
+  evaluatorIndependence: "distinct pinned model ID; same provider/API credential path, therefore not a substitute for a separate-provider external audit",
+  inputSha256,
   generatedAt: new Date().toISOString(),
-  responseId: result.responseId,
-  finishReason: result.finishReason,
-  usage: result.usage,
-  audit
+  cycles,
+  overallDisposition: blocking ? "HOLD" : "PASS",
+  thirdCycle: {
+    required: needsThirdCycle,
+    status: "NOT_RUN",
+    trigger: "After an authorized source correction, rerun targeted closure and all affected deterministic backtests on the new exact hashes. Never reuse this report as closure evidence."
+  },
+  mustRemainBlocked: [
+    "Qualified human academic approval and owner approval bound to exact hashes.",
+    "Formal independent external academic/software audit; two Gemini model cycles do not replace it."
+  ]
 };
 const outputDir = path.join(base, "outputs/qa");
 const outputPath = path.join(outputDir, "gemini-source-audit-v1.json");
 await mkdir(outputDir, { recursive: true });
 await writeFile(outputPath, JSON.stringify(manifest, null, 2) + "\n");
-process.stdout.write(JSON.stringify({ status: "audit_report_saved", chapterCode, model, disposition: audit.overallDisposition, findings: audit.findings.length, outputPath }, null, 2) + "\n");
+process.stdout.write(JSON.stringify({
+  status: "layered_audit_report_saved",
+  chapterCode,
+  authorModel,
+  evaluatorModel,
+  disposition: manifest.overallDisposition,
+  cycleDispositions: cycles.map((cycle) => cycle.audit.overallDisposition),
+  thirdCycleRequired: needsThirdCycle,
+  outputPath
+}, null, 2) + "\n");
