@@ -29,10 +29,11 @@ jobs:
   audit:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/g04-m01-batch1-production-prep'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL_ID: gemini-3.8-flash
+      GEMINI_EVALUATOR_MODEL_ID: gemini-4-argon
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,14 +52,14 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm ci --no-audit --no-fund
-      - name: Run G04 source audit
+      - name: Run two-cycle G04 source audit and deterministic backtests
         run: npm run g04:ai-audit -- "${{ inputs.chapter }}"
       - name: Resolve report path
         run: echo "AUDIT_REPORT=production/chapters/mathematics/sd/$(printf '%s' "${{ inputs.chapter }}" | tr '[:upper:]' '[:lower:]')/outputs/qa/gemini-source-audit-v1.json" >> "$GITHUB_ENV"
       - name: Retain AI audit report
         uses: actions/upload-artifact@v4
         with:
-          name: g04-ai-source-audit-${{ inputs.chapter }}-${{ github.sha }}
+          name: g04-layered-ai-source-audit-${{ inputs.chapter }}-${{ github.sha }}
           path: ${{ env.AUDIT_REPORT }}
           if-no-files-found: error
           retention-days: 30
