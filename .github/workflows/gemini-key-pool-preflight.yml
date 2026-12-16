@@ -42,7 +42,7 @@ jobs:
             keys = JSON.parse(process.env.GEMINI_API_KEYS_JSON);
             if (!Array.isArray(keys) || keys.some((key) => typeof key !== "string")) throw new Error("JSON pool must be an array of strings.");
           } else if (process.env.GEMINI_API_KEYS) {
-            keys = process.env.GEMINI_API_KEYS.split(/[\\r\\n,;]+/);
+            keys = process.env.GEMINI_API_KEYS.split(/[\r\n,;]+/);
           } else {
             keys = [process.env.GEMINI_API_KEY];
           }
