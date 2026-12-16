@@ -172,7 +172,10 @@ If findings are corrected, the closure audit must run against the new source has
 **G04 implementation status in the current PR branch (2026-12-16):**
 - The pilot runner invokes gemini-3.8-flash for cycle 1 and a distinct gemini-4-argon model ID for cycle 2; both use the same Gemini API credential/provider path. This is distinct-model adversarial review, not a separate-provider external audit.
 - Before each cycle, the runner executes arithmetic, session-map and delivery-map backtests; M01 also runs narration and HTML-preview backtests. Any deterministic failure blocks the AI call.
-- The machine-readable report pins source hashes and records both model cycles plus whether a third closure cycle is required. Live evaluator-model access and a successful exact-head run still need to be proven; do not assume gemini-4-argon is available with the configured credential.
+- The machine-readable report pins source hashes and records both model cycles plus whether a third closure cycle is required. A hash-gated `--closure` mode requires the matching v2 parent report, a pending third cycle and changed source hashes; it reruns deterministic backtests and a targeted evaluator, then writes a separate closure report with parent lineage.
+- The manual GitHub Actions workflow supports `full` and `closure` modes; closure downloads the exact prior report artifact using its workflow run ID and artifact name. It rejects unchanged sources and mismatched chapter/report lineage.
+- Both audit prompts explicitly inspect how mathematics is taught and practiced: raw-material explanation, worked examples, thematic/storyboard pedagogy, exercise design, distractors, keys, hints, feedback, assessment coverage, learner workload and cross-artifact consistency.
+- Live evaluator-model access and successful exact-head execution still need to be proven; do not assume gemini-4-argon is available with the configured credential.
 - The formal independent external audit, qualified academic approval and owner approval remain separate mandatory gates.
 
 ## 6. Official sources for every subject
