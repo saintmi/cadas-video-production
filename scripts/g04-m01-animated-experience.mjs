@@ -63,7 +63,7 @@ export function renderG04M01AnimatedExperience() {
     "3286": {label:"3.286", digits:["0","3","2","8","6"], values:["0","3.000","200","80","6"], sum:"0 + 3.000 + 200 + 80 + 6"},
     "7003": {label:"7.003", digits:["0","7","0","0","3"], values:["0","7.000","0","0","3"], sum:"0 + 7.000 + 0 + 0 + 3"},
     "2150": {label:"2.150", digits:["0","2","1","5","0"], values:["0","2.000","100","50","0"], sum:"0 + 2.000 + 100 + 50 + 0"},
-    "10000": {label:"10.000", digits:["1","0","0","0","0"], values:["10.000","0","0","0","0"], sum:"10.000 + 0 + 0 + 0 + 0"}
+    "10000": {label:"10.000", digits:["1","0","0","0","0"], values:["10.000","0","0","0","0"], sum:"1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1"}
   };
   const number = root.querySelector("#numeria-number");
   const decomposition = root.querySelector("#numeria-decomp");
