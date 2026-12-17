@@ -87,6 +87,8 @@ Configuration template: `.env.ai-worker.example`. Never reuse the API or render-
 
 ### Provider usage and budget accounting
 
+Malformed JSON, empty candidate and safety-stop responses with HTTP 200 are provider responses and may still have billable usage. The client attaches the raw usage metadata and request ID to these errors; the generator writes the private usage sidecar before propagating the failure. The worker charges the reconciled prompt and candidate-plus-thinking counts on failed jobs. If usage is missing or cannot be priced, the worker records `GEMINI_USAGE_RECONCILIATION_REQUIRED` with the provider request ID and raw counters for manual follow-up; do not interpret this state as zero cost.
+
 For Gemini 3.8 Flash, billable output tokens are the sum of `candidatesTokenCount` and `thoughtsTokenCount`. The worker must pass this combined value to the database budget/cost functions; visible JSON response tokens alone understate output cost when the model uses internal reasoning. The generation manifest and private usage sidecar preserve both component counts and the reconciled billable output count.
 
 The authoring request currently uses no tools or context caching. If provider usage reports `toolUsePromptTokenCount` or `cachedContentTokenCount`, the normalizer fails closed until a separately approved pricing policy and calculation are implemented. Missing or inconsistent usage metadata also blocks artifact publication; a usage sidecar is written before academic validation so a later validation failure does not erase provider cost.
