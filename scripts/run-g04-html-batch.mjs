@@ -23,6 +23,9 @@ const chapters = requested.length ? allChapters.filter((code) => requested.inclu
 const expectNoop = process.argv.includes("--expect-noop");
 const expectParallel = process.argv.includes("--expect-parallel");
 const retryFailed = process.argv.includes("--retry-failed");
+const simulateFailureOnce = option("simulate-failure-once", "").toUpperCase();
+const expectRetry = process.argv.includes("--expect-retry");
+if (simulateFailureOnce && process.env.CI !== "true") throw new Error("--simulate-failure-once is restricted to CI.");
 
 function digest(parts) {
   const hash = createHash("sha256");
@@ -182,6 +185,11 @@ async function worker() {
     maxActive = Math.max(maxActive, active);
     saveState();
     try {
+      if (simulateFailureOnce === code && !job.simulatedFailure) {
+        job.simulatedFailure = true;
+        saveState();
+        throw new Error("CI-only injected transient chapter failure for retry-path verification.");
+      }
       await runBuilder(code);
       const snapshot = outputSnapshot(code);
       job.status = "succeeded";
@@ -229,6 +237,7 @@ const report = {
   built,
   skipped,
   failed,
+  retryCount: chapters.reduce((sum, code) => sum + Math.max(0, Number(state.jobs[code]?.attempts ?? 0) - 1), 0),
   elapsedMs: Date.now() - startedAt,
   stateFile: statePath,
   note: "Filesystem state resumes on the same persistent workspace. This is the G04 HTML build-stage orchestrator, not yet the distributed PostgreSQL content-generation queue or the AI raw-material authoring pipeline."
@@ -236,6 +245,10 @@ const report = {
 process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 if (expectParallel && chapters.length > 1 && maxActive < 2) {
   console.error("Parallelism assertion failed: expected at least two concurrent chapter builds.");
+  process.exitCode = 1;
+}
+if (expectRetry && (!simulateFailureOnce || state.jobs[simulateFailureOnce]?.status !== "succeeded" || state.jobs[simulateFailureOnce]?.attempts < 2 || failed.length)) {
+  console.error("Retry assertion failed: injected transient failure did not recover to succeeded.");
   process.exitCode = 1;
 }
 if (expectNoop && built !== 0) {
