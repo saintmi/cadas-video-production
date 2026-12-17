@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "cadas.hyperframes-scene-plan.v1",
+  "status": "CANDIDATE_HOLD",
+  "chapterCode": "G04-M01",
+  "sessionId": "M01-C1-O1",
+  "canonicalVideoId": "V-G04-M01-C1-O1",
+  "title": "Kode yang Salah Rak",
+  "academicTitle": "Bilangan cacah sampai 10.000",
+  "renderer": {
+    "engine": "hyperframes",
+    "version": "0.10.46",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "templateLibrary": "cadas.hyperframes-learning-templates.v1"
+  },
+  "sourceLocks": {
+    "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
+    "rawMaterialsSha256": "8aa28e1f672eb1edbf96dd08d90dae2f438c9026539a4f2628f639469cc5ca55",
+    "thematicConceptSha256": "550f6e6cd0f637a13a5535d6ba11f604c444a48b02c10df2d7005cdd8f114530",
+    "narrationScriptSha256": "25984f19bc92ad97eba285855b58ae8f312145491db4b06ef14d74838385d1e0",
+    "storyboardSha256": "2f2057f34afd56c49d56b71b17bc76496b7e9e5f44413f7c32bde83107487a1a",
+    "slidePlanCanvaSha256": "1ec8ee1d3a596b5e0d978624ef8034ffbbe587569b51f4326768a52566024b32"
+  },
+  "targetDurationMs": 360000,
+  "audio": {
+    "provider": "CADAS Voice Studio",
+    "voice": "Charon",
+    "status": "PENDING",
+    "note": "Generate real WAV from the approved narration revision; measure duration and alignment before final render."
+  },
+  "scenePlan": [
+    {
+      "id": "o1-01-title",
+      "sourceSlide": 1,
+      "title": "Kode yang Salah Rak",
+      "startMs": 0,
+      "endMs": 25000,
+      "storyBeat": "HOOK",
+      "visualTemplate": {
+        "kind": "title_card",
+        "eyebrow": "OPERASI ARSIP RAHASIA · MISI 01",
+        "title": "Kode yang Salah Rak",
+        "subtitle": "Matematika · Kelas 4"
+      },
+      "requiredVisualTerms": [
+        "Kode yang Salah Rak",
+        "Matematika",
+        "Kelas 4"
+      ]
+    },
+    {
+      "id": "o1-02-briefing",
+      "sourceSlide": 2,
+      "title": "Briefing Misi",
+      "startMs": 25000,
+      "endMs": 50000,
+      "storyBeat": "DISCOVER",
+      "visualTemplate": {
+        "kind": "story",
+        "speaker": "Nara",
+        "dialogue": "Satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?",
+        "context": "Misi: baca kode · kenali posisi digit · jaga nol."
+      },
+      "requiredVisualTerms": [
+        "Nara",
+        "baca kode",
+        "posisi digit",
+        "jaga nol"
+      ]
+    },
+    {
+      "id": "o1-03-boundary-10000",
+      "sourceSlide": 3,
+      "title": "Rak Nilai Tempat",
+      "startMs": 50000,
+      "endMs": 70000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "place_value",
+        "title": "Sepuluh ribu membuka satu rak tambahan",
+        "number": "10.000",
+        "positions": [
+          {
+            "label": "Puluh ribuan",
+            "digit": "1",
+            "value": "10.000"
+          },
+          {
+            "label": "Ribuan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Satuan",
+            "digit": "0",
+            "value": "0"
+          }
+        ],
+        "note": "Bilangan sampai 9.999 memakai empat posisi kanan; 10.000 memakai posisi Puluh Ribuan."
+      },
+      "requiredVisualTerms": [
+        "10.000",
+        "Puluh ribuan",
+        "Ribuan",
+        "Ratusan",
+        "Puluhan",
+        "Satuan"
+      ]
+    },
+    {
+      "id": "o1-04-read-3286",
+      "sourceSlide": 4,
+      "title": "Kode Masuk 3.286",
+      "startMs": 70000,
+      "endMs": 100000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "place_value",
+        "title": "Susun digit pada rak yang benar",
+        "number": "3.286",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "3",
+            "value": "3.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "2",
+            "value": "200"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "8",
+            "value": "80"
+          },
+          {
+            "label": "Satuan",
+            "digit": "6",
+            "value": "6"
+          }
+        ],
+        "note": "Baca dari nilai tempat terbesar: tiga ribu dua ratus delapan puluh enam."
+      },
+      "requiredVisualTerms": [
+        "3.286",
+        "3.000",
+        "200",
+        "80",
+        "6"
+      ]
+    },
+    {
+      "id": "o1-05-decompose-3286",
+      "sourceSlide": 5,
+      "title": "Baca Kode",
+      "startMs": 100000,
+      "endMs": 120000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "decomposition",
+        "title": "Gabungkan nilai setiap digit",
+        "number": "3.286",
+        "terms": [
+          "3.000",
+          "200",
+          "80",
+          "6"
+        ],
+        "explanation": "Tiga ribu dua ratus delapan puluh enam."
+      },
+      "requiredVisualTerms": [
+        "3.286",
+        "3.000",
+        "200",
+        "80",
+        "6"
+      ]
+    },
+    {
+      "id": "o1-06-zero-guard",
+      "sourceSlide": 6,
+      "title": "Nol Penjaga",
+      "startMs": 120000,
+      "endMs": 165000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "place_value",
+        "title": "Nol menjaga posisi yang kosong",
+        "number": "7.003",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "7",
+            "value": "7.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Satuan",
+            "digit": "3",
+            "value": "3"
+          }
+        ],
+        "note": "Dibaca tujuh ribu tiga. Dua nol tetap wajib ditulis."
+      },
+      "requiredVisualTerms": [
+        "7.003",
+        "7.000",
+        "Ratusan",
+        "Puluhan",
+        "Satuan"
+      ]
+    },
+    {
+      "id": "o1-07-three-codes",
+      "sourceSlide": 7,
+      "title": "Tiga Kode Kembar",
+      "startMs": 165000,
+      "endMs": 200000,
+      "storyBeat": "GUIDED_MISSION",
+      "visualTemplate": {
+        "kind": "comparison",
+        "title": "Angka mirip, nilai berbeda",
+        "numbers": [
+          "703",
+          "7.300",
+          "7.003"
+        ],
+        "explanation": "Perhatikan jumlah digit dan posisi nol. Tujuh ratus tiga, tujuh ribu tiga ratus, dan tujuh ribu tiga bukan bilangan yang sama."
+      },
+      "requiredVisualTerms": [
+        "703",
+        "7.300",
+        "7.003",
+        "posisi nol"
+      ]
+    },
+    {
+      "id": "o1-08-write-1025",
+      "sourceSlide": 8,
+      "title": "Mesin Penulis",
+      "startMs": 200000,
+      "endMs": 240000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "place_value",
+        "title": "Tulis dari nama bilangan",
+        "number": "1.025",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "1",
+            "value": "1.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "2",
+            "value": "20"
+          },
+          {
+            "label": "Satuan",
+            "digit": "5",
+            "value": "5"
+          }
+        ],
+        "note": "Seribu dua puluh lima. Nol menjaga posisi ratusan."
+      },
+      "requiredVisualTerms": [
+        "1.025",
+        "1.000",
+        "20",
+        "seribu dua puluh lima"
+      ]
+    },
+    {
+      "id": "o1-09-zero-positions",
+      "sourceSlide": 9,
+      "title": "Tiga Posisi Nol",
+      "startMs": 240000,
+      "endMs": 270000,
+      "storyBeat": "EXPLAIN",
+      "visualTemplate": {
+        "kind": "recap",
+        "title": "Nol menjaga posisi yang berbeda",
+        "steps": [
+          {
+            "label": "1.025",
+            "description": "Nol pada posisi ratusan."
+          },
+          {
+            "label": "8.070",
+            "description": "Nol pada ratusan dan satuan."
+          },
+          {
+            "label": "6.570",
+            "description": "Nol pada posisi satuan."
+          }
+        ]
+      },
+      "requiredVisualTerms": [
+        "1.025",
+        "8.070",
+        "6.570",
+        "nol"
+      ]
+    },
+    {
+      "id": "o1-10-checkpoint",
+      "sourceSlide": 10,
+      "title": "Scanner Jeda",
+      "startMs": 270000,
+      "endMs": 325000,
+      "storyBeat": "CHALLENGE",
+      "visualTemplate": {
+        "kind": "checkpoint",
+        "title": "Baca kode rahasia",
+        "prompt": "Bagaimana cara membaca 9.005?",
+        "instruction": "Jeda video. Tulis jawaban dan jelaskan fungsi dua angka nol."
+      },
+      "requiredVisualTerms": [
+        "9.005",
+        "jeda"
+      ],
+      "checkpoint": {
+        "id": "CP-G04-M01-O1-9005",
+        "prompt": "Bagaimana cara membaca 9.005? Jelaskan fungsi dua angka nol.",
+        "atMs": 270000,
+        "maxResponseChars": 500,
+        "answerMustRemainHidden": true,
+        "forbiddenAnswerTerms": [
+          "sembilan ribu lima"
+        ]
+      }
+    },
+    {
+      "id": "o1-11-badge",
+      "sourceSlide": 10,
+      "title": "Lencana Pembaca Kode",
+      "startMs": 325000,
+      "endMs": 360000,
+      "storyBeat": "REFLECT",
+      "visualTemplate": {
+        "kind": "title_card",
+        "eyebrow": "MISI SELESAI",
+        "title": "Lencana Pembaca Kode",
+        "subtitle": "Lanjutkan ke sesi latihan HTML CADAS."
+      },
+      "requiredVisualTerms": [
+        "Lencana Pembaca Kode",
+        "latihan HTML"
+      ]
+    }
+  ],
+  "openGates": [
+    "Reconcile thematic-concept section 5 (example 2.150) with the current O1 narration and slide plan (examples 6.570, 1.025 and 8.070).",
+    "Complete academic review and approval for the exact locked source hashes.",
+    "Generate Charon WAV, attach per-scene audio segments, and measure actual duration/alignment.",
+    "Validate checkpoint pause behavior and ensure answer remains hidden until the learner responds.",
+    "Render the candidate with HyperFrames and complete visual QA on representative frames.",
+    "Run full G04 batch QA and application-side trial before any release."
+  ],
+  "policy": "This is a renderer candidate plan, not an approved production manifest. It must not be published or promoted to academic PASS."
+}
