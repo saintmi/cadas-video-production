@@ -20,7 +20,7 @@ if (!privateRootValue) {
 }
 const privateRoot = path.resolve(privateRootValue);
 const privateRootRelative = path.relative(repoRoot, privateRoot);
-if (privateRootRelative === "" || privateRootRelative === ".." || privateRootRelative.startsWith(".." + path.sep)) {
+if (privateRootRelative === "" || (privateRootRelative !== ".." && !privateRootRelative.startsWith(".." + path.sep))) {
   throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must be outside the repository working tree.");
 }
 const model = env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
@@ -122,7 +122,6 @@ const privateAssessmentSha256 = sha256(privateText);
 const outputFingerprint = sha256(studentText + "\0" + privateText);
 const outputDir = path.resolve(root, "outputs/ai-drafts", sessionId, sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16));
 const privateFileName = sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16) + ".json";
-const privateTarget = path.join(privateRoot, chapterCode, sessionId, privateFileName);
 let generatedAt = new Date().toISOString();
 try {
   const priorManifest = JSON.parse(await readFile(path.join(outputDir, "generation-manifest.json"), "utf8"));
