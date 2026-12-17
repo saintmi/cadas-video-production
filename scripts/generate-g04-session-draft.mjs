@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { link, mkdir, readFile, realpath, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateGeminiJson } from "./lib/gemini-client.mjs";
+import { normalizeGeminiUsage } from "./lib/gemini-usage.mjs";
 import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 
 const chapterCode = (process.argv[2] ?? "").toUpperCase();
@@ -111,6 +112,7 @@ const result = await generateGeminiJson({
   timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
   maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
 });
+const normalizedUsage = normalizeGeminiUsage(result.usage);
 const usageSidecarValue = env.CADAS_AI_USAGE_SIDECAR?.trim();
 if (usageSidecarValue) {
   const usageSidecar = path.resolve(usageSidecarValue);
@@ -119,7 +121,7 @@ if (usageSidecarValue) {
     throw new Error("CADAS_AI_USAGE_SIDECAR must be outside the repository working tree.");
   }
   await writeFile(usageSidecar, JSON.stringify({
-    model: result.model, responseId: result.responseId, usage: result.usage,
+    model: result.model, responseId: result.responseId, usage: { ...result.usage, ...normalizedUsage },
     attempts: result.attempts, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId
   }) + "\n", { flag: "wx", mode: 0o600 });
 }
@@ -136,12 +138,9 @@ for (const alignment of result.data.studentLesson.sourceAlignment) {
     throw new Error("Source alignment section is not present in the pinned source file: " + alignment.sourceFile + " :: " + alignment.section);
   }
 }
-const usage = result.usage;
-if (!usage || !Number.isFinite(usage.promptTokenCount) || !Number.isFinite(usage.candidatesTokenCount)) {
-  throw new Error("Provider usage metadata is missing; refusing to save an unmetered AI draft.");
-}
-if (usage.promptTokenCount > promptTokenCeiling || usage.candidatesTokenCount > outputTokenCeiling) {
-  throw new Error("AI token ceiling exceeded; refusing to save the generated draft.");
+const usage = normalizedUsage;
+if (usage.promptTokenCount > promptTokenCeiling || usage.billableOutputTokenCount > outputTokenCeiling) {
+  throw new Error("AI token ceiling exceeded, including thinking tokens; refusing to save the generated draft.");
 }
 const studentText = JSON.stringify(result.data.studentLesson, null, 2) + "\n";
 const privateText = JSON.stringify(result.data.privateAssessment, null, 2) + "\n";
@@ -169,7 +168,7 @@ const manifest = {
   sourceFiles: Object.fromEntries(Object.entries(source).map(([key, value]) => [key, sha256(value)])),
   prompt: { id: "cadas.math.session-draft.g04.v1", path: "prompts/ai/session-draft-g04-v1.md", sha256: sha256(source.prompt) },
   model: { provider: "Google Gemini Developer API", id: result.model, responseId: result.responseId, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId, accountAlias: result.accountAlias },
-  usage: { promptTokenCount: usage.promptTokenCount, candidatesTokenCount: usage.candidatesTokenCount, totalTokenCount: usage.totalTokenCount ?? null, estimatedCostUsd: null, costPolicy: "NOT_CONFIGURED_FOR_PRODUCTION" },
+  usage: { ...usage, estimatedCostUsd: null, costPolicy: "NOT_CONFIGURED_FOR_PRODUCTION" },
   attempts: result.attempts,
   validation,
   generatedAt,
