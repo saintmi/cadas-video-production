@@ -1,0 +1,35 @@
+import { spawnSync } from "node:child_process";
+import { describe, expect, it } from "vitest";
+
+describe("G04 AI session draft CLI", () => {
+  it("fails closed before provider access when no authorized credential is configured", () => {
+    const env = { ...process.env };
+    delete env.GEMINI_CREDENTIALS_JSON;
+    delete env.GEMINI_API_KEYS_JSON;
+    delete env.GEMINI_API_KEYS;
+    delete env.GEMINI_API_KEY;
+    const result = spawnSync(process.execPath, [
+      "scripts/generate-g04-session-draft.mjs",
+      "G04-M01",
+      "M01-C1-O1"
+    ], { encoding: "utf8", env });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("AI authoring is BLOCKED");
+    expect(result.stderr).toContain("No draft was written");
+  });
+
+  it("rejects non-O1 sessions until the first authoring vertical slice is accepted", () => {
+    const env = { ...process.env };
+    delete env.GEMINI_CREDENTIALS_JSON;
+    delete env.GEMINI_API_KEYS_JSON;
+    delete env.GEMINI_API_KEYS;
+    delete env.GEMINI_API_KEY;
+    const result = spawnSync(process.execPath, [
+      "scripts/generate-g04-session-draft.mjs",
+      "G04-M01",
+      "M01-C1-O2"
+    ], { encoding: "utf8", env });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("Usage:");
+  });
+});

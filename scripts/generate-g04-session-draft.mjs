@@ -1,0 +1,172 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { generateGeminiJson } from "./lib/gemini-client.mjs";
+import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
+
+const chapterCode = (process.argv[2] ?? "").toUpperCase();
+const sessionId = (process.argv[3] ?? "").toUpperCase();
+if (chapterCode !== "G04-M01" || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
+  throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 O1 pilot only).");
+}
+const env = process.env;
+if (!env.GEMINI_CREDENTIALS_JSON && !env.GEMINI_API_KEYS_JSON && !env.GEMINI_API_KEYS && !env.GEMINI_API_KEY) {
+  throw new Error("AI authoring is BLOCKED: configure an owner-authorized server-side Gemini credential. No draft was written.");
+}
+const model = env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
+const root = path.resolve("production/chapters/mathematics/sd", chapterCode.toLowerCase());
+const files = {
+  metadata: path.join(root, "chapter.json"),
+  references: path.join(root, "references.md"),
+  rawMaterials: path.join(root, "raw-materials.md"),
+  thematicConcept: path.join(root, "thematic-concept.md"),
+  deliveryMap: path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md"),
+  curriculum: path.resolve("production/curriculum/mathematics/regular/grade-4-9-session-planning.md"),
+  academicStandard: path.resolve("production/standards/ACADEMIC-CONTENT-STANDARD.md"),
+  prompt: path.resolve("prompts/ai/session-draft-g04-v1.md")
+};
+const source = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([key, file]) => [key, await readFile(file, "utf8")])));
+const metadata = JSON.parse(source.metadata);
+const privateSourceMarkers = [
+  "**Item terbuka untuk Teacher Test",
+  "**Contoh kerja tambahan untuk latihan dan regresi aritmetika**",
+  "**Keamanan materi guru:**"
+];
+const privateMarkerOffsets = privateSourceMarkers.map((marker) => source.rawMaterials.indexOf(marker)).filter((index) => index >= 0);
+const studentRawMaterials = source.rawMaterials.slice(0, privateMarkerOffsets.length ? Math.min(...privateMarkerOffsets) : source.rawMaterials.length);
+const deprecatedThemeMarker = "## 8. Peta sesi historis";
+const deprecatedThemeOffset = source.thematicConcept.indexOf(deprecatedThemeMarker);
+const studentThematicConcept = deprecatedThemeOffset >= 0 ? source.thematicConcept.slice(0, deprecatedThemeOffset) : source.thematicConcept;
+if (!studentThematicConcept.includes("## 7. Art direction")) {
+  throw new Error("Student thematic concept excerpt is incomplete; refusing to invoke the model.");
+}
+if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !studentRawMaterials.includes("### E. Estimasi dan kewajaran")) {
+  throw new Error("Student-only raw-materials excerpt is incomplete; refusing to invoke the model.");
+}
+if (metadata.chapterCode !== chapterCode || metadata.program !== "Reguler") throw new Error("Chapter metadata does not identify the requested Regular Mathematics chapter.");
+const sessionRows = source.deliveryMap.split(/\r?\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
+if (sessionRows.length !== 1) throw new Error("Expected exactly one canonical delivery-map row for " + sessionId + ".");
+const planningSection = source.curriculum.split(/\r?\n/).filter((line) => line.includes(chapterCode + " |"));
+if (planningSection.length !== 1) throw new Error("Expected exactly one canonical curriculum planning row for " + chapterCode + ".");
+const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+const sourceSnapshot = {
+  chapterCode,
+  sessionId,
+  chapterMetadata: source.metadata,
+  references: source.references,
+  rawMaterials: source.rawMaterials,
+  thematicConcept: source.thematicConcept,
+  canonicalCurriculumRow: planningSection[0],
+  deliveryMapRow: sessionRows[0],
+  academicStandard: source.academicStandard
+};
+const sourceFingerprint = sha256(JSON.stringify(sourceSnapshot));
+const prompt = [
+  "DRAFT ONE ONLINE SESSION. Do not modify canonical source files.",
+  "Requested chapter: " + chapterCode,
+  "Requested session: " + sessionId,
+  "Source fingerprint: " + sourceFingerprint,
+  "IMPORTANT STATUS: " + (metadata.productionStatus ?? "UNKNOWN") + ". This is draft generation only; no academic approval is implied.",
+  "CHAPTER METADATA:\n" + source.metadata,
+  "CANONICAL CURRICULUM ROW:\n" + planningSection[0],
+  "DELIVERY MAP ROW:\n" + sessionRows[0],
+  "REFERENCES:\n" + source.references,
+  "STUDENT-ONLY RAW MATERIALS EXCERPT (teacher-only sections excluded):\n" + studentRawMaterials,
+  "THEMATIC CONCEPT (deprecated historical session map excluded):\n" + studentThematicConcept,
+  "ACADEMIC CONTENT STANDARD:\n" + source.academicStandard,
+  "Return exactly the JSON contract in the system instruction. Do not omit any required field."
+].join("\n\n---\n\n");
+const promptTokenCeiling = Number(env.AI_MAX_PROMPT_TOKENS ?? 30000);
+const outputTokenCeiling = Number(env.AI_MAX_OUTPUT_TOKENS ?? 12000);
+if (prompt.length > promptTokenCeiling * 4) throw new Error("Prompt exceeds the conservative character ceiling; split/review source input before provider invocation.");
+const result = await generateGeminiJson({
+  model,
+  systemInstruction: source.prompt,
+  prompt,
+  timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
+  maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
+});
+const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
+const sourceFileText = {
+  "raw-materials.md": studentRawMaterials,
+  "thematic-concept.md": studentThematicConcept,
+  "references.md": source.references,
+  "grade-4-9-session-planning.md": source.curriculum,
+  "G04-SESSION-STUDENT-DELIVERY-MAP.md": source.deliveryMap
+};
+for (const alignment of result.data.studentLesson.sourceAlignment) {
+  if (!sourceFileText[alignment.sourceFile]?.includes(alignment.section)) {
+    throw new Error("Source alignment section is not present in the pinned source file: " + alignment.sourceFile + " :: " + alignment.section);
+  }
+}
+const usage = result.usage;
+if (!usage || !Number.isFinite(usage.promptTokenCount) || !Number.isFinite(usage.candidatesTokenCount)) {
+  throw new Error("Provider usage metadata is missing; refusing to save an unmetered AI draft.");
+}
+if (usage.promptTokenCount > promptTokenCeiling || usage.candidatesTokenCount > outputTokenCeiling) {
+  throw new Error("AI token ceiling exceeded; refusing to save the generated draft.");
+}
+const studentText = JSON.stringify(result.data.studentLesson, null, 2) + "\n";
+const privateText = JSON.stringify(result.data.privateAssessment, null, 2) + "\n";
+const outputFingerprint = sha256(studentText + "\0" + privateText);
+const outputDir = path.resolve(root, "outputs/ai-drafts", sessionId, sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16));
+const manifest = {
+  schemaVersion: "1.0.0",
+  status: "DRAFT_TECHNICAL_VALIDATION_ONLY_NOT_ACADEMIC_APPROVED",
+  chapterCode,
+  sessionId,
+  sourceFingerprint,
+  outputFingerprint,
+  sourceFiles: Object.fromEntries(Object.entries(source).map(([key, value]) => [key, sha256(value)])),
+  prompt: { id: "cadas.math.session-draft.g04.v1", path: "prompts/ai/session-draft-g04-v1.md", sha256: sha256(source.prompt) },
+  model: { provider: "Google Gemini Developer API", id: result.model, responseId: result.responseId, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId, accountAlias: result.accountAlias },
+  usage: { promptTokenCount: usage.promptTokenCount, candidatesTokenCount: usage.candidatesTokenCount, totalTokenCount: usage.totalTokenCount ?? null, estimatedCostUsd: null, costPolicy: "NOT_CONFIGURED_FOR_PRODUCTION" },
+  attempts: result.attempts,
+  validation,
+  generatedAt: new Date().toISOString(),
+  artifacts: {
+    studentLesson: "student-lesson.json",
+    privateAssessment: "private-assessment.json"
+  },
+  approval: { academic: "PENDING", owner: "PENDING", externalAudit: "NOT_RUN" }
+};
+await mkdir(path.dirname(outputDir), { recursive: true });
+try {
+  await mkdir(outputDir);
+} catch (error) {
+  if (error?.code !== "EEXIST") throw error;
+  const priorManifest = JSON.parse(await readFile(path.join(outputDir, "generation-manifest.json"), "utf8"));
+  if (priorManifest.sourceFingerprint !== sourceFingerprint || priorManifest.outputFingerprint !== outputFingerprint) {
+    throw new Error("Existing content-addressed draft directory has mismatched fingerprints; refusing overwrite.");
+  }
+  process.stdout.write(JSON.stringify({
+    status: "IDEMPOTENT_SKIP_EXISTING_DRAFT",
+    chapterCode,
+    sessionId,
+    outputDir: path.relative(process.cwd(), outputDir),
+    sourceFingerprint,
+    outputFingerprint
+  }, null, 2) + "\\n");
+  process.exit(0);
+}
+async function writeAtomic(fileName, content) {
+  const target = path.join(outputDir, fileName);
+  const temp = target + ".tmp-" + process.pid;
+  await writeFile(temp, content, { flag: "wx" });
+  await rename(temp, target);
+}
+await writeAtomic("student-lesson.json", studentText);
+await writeAtomic("private-assessment.json", privateText);
+await writeAtomic("generation-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+process.stdout.write(JSON.stringify({
+  status: manifest.status,
+  chapterCode,
+  sessionId,
+  outputDir: path.relative(process.cwd(), outputDir),
+  sourceFingerprint,
+  outputFingerprint,
+  validation,
+  model: result.model,
+  usage: manifest.usage,
+  attempts: result.attempts
+}, null, 2) + "\n");
