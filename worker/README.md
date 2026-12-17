@@ -146,3 +146,7 @@ npm run canva:export-import -- DAHdPUEymow 1,2,3 canva/G04-M01
 ```
 
 The command exports PNG pages, downloads them immediately, verifies their PNG signatures and SHA-256 values, and uploads content-addressed objects. It prints JSON asset records including design ID, export job ID, page number, private S3 URI, SHA-256, MIME type and byte size. Output remains candidate material: the operator must bind these records into a versioned scene manifest and pass pre-render validation. Do not use Canva thumbnail URLs as render assets.
+
+
+## Structured scene templates
+HyperFrames can render typed, trusted template scenes without Canva page images. Current templates: `title_card`, `story`, `place_value`, `decomposition`, `comparison`, `checkpoint`, and `recap`. A production manifest scene may supply either `visualTemplate` or an immutable `canvaAssetId`, never both. Template content is bounded and escaped; arbitrary model-authored HTML/JavaScript is not accepted. The queue routes these scenes to HyperFrames only; FFmpeg fails closed for template-only scenes.
