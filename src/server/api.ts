@@ -230,11 +230,8 @@ export function createApiServer(deps: ApiDependencies): Server {
           if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
           if (!video.rows[0].current_manifest_version_id) return { status: 409, body: { error: { code: "MANIFEST_REQUIRED", message: "Create and validate a manifest before rendering." } } };
           const validation = await client.query<{ id: string; status: string; phase: string; manifest_version_id: string }>("SELECT id,status,phase,manifest_version_id FROM cadas_video.validation_runs WHERE id=$1 AND video_id=$2", [parsed.data.validationRunId, videoId]);
-          if (!validation.rows[0] || validation.rows[0].status !== "pass" || validation.rows[0].phase !== "pre_render" || validation.rows[0].manifest_version_id !== video.rows[0].current_manifest_version_id) return { status: 409, body: { error: { code: "VALIDATION_GATE_FAILED", message: "A passing pre-render validation for the current manifest is required." } } };
-          if (parsed.data.jobType === "full_render") {
-            const approval = await client.query("SELECT 1 FROM cadas_video.approvals WHERE video_id=$1 AND manifest_version_id=$2 AND approval_type='preview' AND decision='approved' LIMIT 1", [videoId, video.rows[0].current_manifest_version_id]);
-            if (!approval.rowCount) return { status: 409, body: { error: { code: "PREVIEW_APPROVAL_REQUIRED", message: "Full render requires preview approval for the current manifest." } } };
-          }
+          if (!validation.rows[0] || validation.rows[0].phase !== "pre_render" || validation.rows[0].manifest_version_id !== video.rows[0].current_manifest_version_id) return { status: 409, body: { error: { code: "VALIDATION_EVIDENCE_REQUIRED", message: "A pre-render validation record for the current manifest is required. PASS, REVIEW, and FAIL findings are preserved as candidate evidence and do not block artifact generation." } } };
+          // Preview and human approval are app-side trial workflow decisions, never production pipeline gates.
           const created = await client.query<{ id: string }>(
             "INSERT INTO cadas_video.render_jobs(video_id,manifest_version_id,validation_run_id,job_type,idempotency_key) VALUES($1,$2,$3,$4,$5) ON CONFLICT(idempotency_key) DO NOTHING RETURNING id",
             [videoId, video.rows[0].current_manifest_version_id, validation.rows[0].id, parsed.data.jobType, parsed.data.idempotencyKey]

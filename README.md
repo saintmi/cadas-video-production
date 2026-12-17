@@ -15,7 +15,7 @@ CADAS Voice Studio remains a separate audio-generation service. The production p
 
 ## Non-negotiable quality principle
 
-A successful render, a green CI run, or an attractive theme is not evidence of academic correctness. Academic accuracy, learning design, visual correctness, narration correctness, timing, accessibility, playback, and human approvals are separate gates. A failed hard gate blocks release.
+A successful render, a green CI run, or an attractive theme is not evidence of academic correctness. Automated validation findings and academic review state are preserved as candidate evidence; they do not block HTML candidate generation or delivery to the app-side Trial Dashboard. This repository has no human approval gate. The main CADAS app owns trial access, reviewer decisions, quorum, revision routing, and final Full Release. Production-side hard safety/integrity checks may block unsafe artifact execution or corrupted artifact delivery, but must not suppress candidate creation.
 
 ## Production entry points
 

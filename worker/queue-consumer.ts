@@ -23,6 +23,18 @@ type ProductionManifest = {
 };
 type Artifact = { kind: "mp4" | "scene_preview" | "sequence_preview" | "audit_report"; uri: string; sha256: string; mimeType: string; byteSize: number; durationMs?: number; metadata: Record<string, unknown> };
 
+export function isCandidateValidationRecordEligible(validation: {
+  status: string;
+  phase: string;
+  inputSha256: string;
+  manifestSha256: string;
+}): boolean {
+  return ["pass", "review", "fail"].includes(validation.status)
+    && validation.phase === "pre_render"
+    && validation.inputSha256.length === 64
+    && validation.inputSha256 === validation.manifestSha256;
+}
+
 function required(name: string): string {
   const value = process.env[name]?.trim();
   if (!value) throw new Error("Missing required worker configuration: " + name);
@@ -73,8 +85,13 @@ async function loadManifest(pool: Pool, workerId: string, secret: Buffer, job: Q
       [job.manifest_version_id, job.video_id, job.validation_run_id]
     );
     if (!result.rows[0]) throw new Error("Claimed job manifest or pre-render validation is not visible or does not match its video.");
-    if (result.rows[0].validation_status !== "pass" || result.rows[0].validation_phase !== "pre_render" || result.rows[0].validation_input_sha256 !== result.rows[0].manifest_sha256) {
-      throw new Error("Worker refuses to render without a PASS pre-render validation bound to the exact manifest hash.");
+    if (!isCandidateValidationRecordEligible({
+      status: result.rows[0].validation_status,
+      phase: result.rows[0].validation_phase,
+      inputSha256: result.rows[0].validation_input_sha256,
+      manifestSha256: result.rows[0].manifest_sha256
+    })) {
+      throw new Error("Worker refuses candidate rendering without a recognized pre-render validation record bound to the exact manifest hash.");
     }
     if (!["full_render", "sequence_preview", "scene_preview"].includes(job.job_type)) throw new Error("Unsupported render job type: " + job.job_type);
     const manifest = result.rows[0].manifest;
