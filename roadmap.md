@@ -3571,3 +3571,10 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - A real 1920×1080 / 30 FPS / 4-second MP4 rendered with 120 frames. HyperFrames static/craft checks: 10/10 samples, 8/8 WCAG AA text checks, 0 errors and 0 warnings. CADAS post-render QA: PASS, 0 findings. MP4 and JSON evidence retained as a 3-day GitHub Actions artifact.
 - Forced low-memory mode was disabled and the CLI was run with `--no-low-memory-mode`. The renderer used BeginFrame capture on software GPU and completed in 4.8 seconds (4-second output); the earlier screenshot-capture run took 7.9 seconds. This is a CI baseline, not a production throughput promise. A 6-second smoke including a five-column place-value template is now running to prove a real mathematical scene, not just a title card.
 - The Docker worker keeps one render worker and 1 GiB shared memory in CI. Production memory/CPU sizing must be benchmarked against Railway's actual worker limits before activation.
+
+
+### 24.26 — Real learning-scene smoke and automatic brand lockup (2026-12-17)
+
+- The 1080p smoke now renders an actual five-column place-value scene (10.000) in addition to title, image and audio. The extracted PNG was visually inspected: labels, digits, number formatting and note are legible and correctly laid out at 1920×1080.
+- The renderer composition contract now supports an optional brand lockup with a pinned image asset, stable logo placement and the `lescadas.net` footer. The queue stages the repository's official `assets/branding/cadas-logo.png`, calculates its SHA-256 at runtime, and passes it as an immutable project asset. This applies to HyperFrames outputs; legacy FFmpeg parity remains a release gate.
+- Unit coverage verifies the lockup and rejects missing/non-image logo assets. CI for the latest integrated queue + Docker + brand changes is running; do not claim merge or production activation until all required checks pass and the PR is current with main.
