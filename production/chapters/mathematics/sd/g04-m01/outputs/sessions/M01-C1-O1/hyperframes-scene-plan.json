@@ -374,7 +374,6 @@
     }
   ],
   "openGates": [
-    "Refresh manifest/source hashes after thematic-concept update and rerun exact-head deterministic backtests.",
     "Complete academic review and approval for the exact locked source hashes.",
     "Generate Charon WAV, attach per-scene audio segments, and measure actual duration/alignment.",
     "Validate checkpoint pause behavior and ensure answer remains hidden until the learner responds.",
