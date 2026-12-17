@@ -20,6 +20,15 @@ jobs:
           cache: npm
       - name: Validate chapter dossier standards
         run: node scripts/validate-chapter-dossiers.mjs
+      - name: Reconcile canonical Mathematics G04-G09 curriculum and dossier inventory
+        run: npm run curriculum:math:audit -- --output /tmp/cadas-mathematics-curriculum-audit.json
+      - name: Retain Mathematics G04-G09 reconciliation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-mathematics-curriculum-audit-${{ github.sha }}
+          path: /tmp/cadas-mathematics-curriculum-audit.json
+          if-no-files-found: error
+          retention-days: 30
       - name: G04 pilot production preflight and source hash manifest
         run: npm run g04:preflight -- --output production/chapters/mathematics/sd/g04-shared/qa/G04-PILOT-PREFLIGHT.json
       - name: Retain G04 pilot preflight evidence
