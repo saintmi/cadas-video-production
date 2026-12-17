@@ -10,12 +10,12 @@ let totalExpected = 0;
 let totalBuilt = 0;
 let totalManualPlanned = 0;
 const planText = fs.readFileSync(PLAN_PATH, "utf8");
-const planLines = planText.split(/\\r?\\n/);
-const planHeading = planLines.findIndex((line) => /^##\\s+\\d+\\.\\s+Chapter Session Planning\\s+—\\s+Reguler Kelas 4\\b/.test(line));
+const planLines = planText.split(/\r?\n/);
+const planHeading = planLines.findIndex((line) => /^##\s+\d+\.\s+Chapter Session Planning\s+—\s+Reguler Kelas 4\b/.test(line));
 const planEnd = planLines.findIndex((line, index) => index > planHeading && /^##\\s/.test(line));
 if (planHeading < 0) throw new Error("Canonical G04 Regular planning section not found.");
 const planRows = planLines.slice(planHeading + 1, planEnd < 0 ? planLines.length : planEnd)
-  .filter((line) => /^\\| G04-M\\d{2} \\|/.test(line))
+  .filter((line) => /^\| G04-M\d{2} \|/.test(line))
   .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
 const planByCode = new Map(planRows.map((row) => [row[0], { cycles: Number(row[2]), totalSessions: Number(row[3]) }]));
 
