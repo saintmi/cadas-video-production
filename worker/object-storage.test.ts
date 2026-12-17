@@ -33,7 +33,7 @@ describe("S3ObjectStorage.deleteObject", () => {
   it("rejects object URIs outside the configured bucket before making a request", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    await expect(storage().deleteObject("s3://another-bucket/private.json")).rejects.toThrow(/configured private s3 bucket/);
+    await expect(storage().deleteObject("s3://another-bucket/private.json")).rejects.toThrow(/configured private s3:\/\/ bucket/);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
