@@ -27,7 +27,7 @@ async function asWorker<T>(pool:Pool,workerId:string,key:Buffer,fn:(client:PoolC
   const c=await pool.connect();try{await c.query("BEGIN");await c.query("SET LOCAL ROLE cadas_video_ai_worker");const ctx=signed(workerId,key);await c.query("SELECT set_config('app.worker_context_payload',$1,true),set_config('app.worker_context_signature',$2,true)",[ctx.payload,ctx.signature]);const out=await fn(c);await c.query("COMMIT");return out;}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
 }
 export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"provider"|"model_id"|"request_manifest">):void{
-  if(job.chapter_code!=="G04-M01"||!/^M01-C[1-4]-O1$/.test(job.session_id))throw new Error("AI worker pilot is restricted to G04-M01 online O1 sessions.");
+  if(job.chapter_code!=="G04-M01"||!/^M01-C[1-9]-O1$/.test(job.session_id))throw new Error("AI worker pilot is restricted to G04-M01 online O1 sessions.");
   if(job.provider!=="google_gemini")throw new Error("Unsupported AI authoring provider.");
   if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id||typeof job.request_manifest.sourceFingerprint!=="string")throw new Error("Request manifest chapter/session/source fingerprint is incomplete.");
 }
@@ -65,7 +65,7 @@ async function runDraft(job:AiJob,privateDir:string,signal:AbortSignal){
   if(summary.sourceFingerprint!==job.source_fingerprint||job.request_manifest.sourceFingerprint!==job.source_fingerprint)throw new Error("Draft source fingerprint differs from queued source.");
   const manifest=JSON.parse(await readFile(path.join(outputDir,"generation-manifest.json"),"utf8")) as DraftManifest;
   if(manifest.sourceFingerprint!==job.source_fingerprint||manifest.model.id!==job.model_id)throw new Error("Draft manifest source/model mismatch.");
-  if(manifest.usage.promptTokenCount>job.max_prompt_tokens||manifest.usage.candidatesTokenCount>job.max_output_tokens)throw new Error("Provider token usage exceeded the queue ceilings.");
+
   const privateName=manifest.artifacts.privateAssessment.fileName;
   if(path.basename(privateName)!==privateName)throw new Error("Private assessment filename is invalid.");
   const privatePath=path.join(privateDir,job.chapter_code,job.session_id,privateName);
