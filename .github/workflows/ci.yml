@@ -38,6 +38,10 @@ jobs:
           path: production/chapters/mathematics/sd/g04-shared/qa/G04-PILOT-PREFLIGHT.json
           if-no-files-found: error
           retention-days: 30
+      - name: Verify deterministic G04 AI source fingerprint without provider access
+        run: |
+          node scripts/g04-ai-source-fingerprint.mjs G04-M01 M01-C1-O1 > /tmp/cadas-g04-ai-source-pin.json
+          node -e "const fs=require('node:fs'); const x=JSON.parse(fs.readFileSync('/tmp/cadas-g04-ai-source-pin.json','utf8')); if(x.status!=='SOURCE_PIN_ONLY_NO_PROVIDER_CALL'||! /^[a-f0-9]{64}$/.test(x.sourceFingerprint)||! /^[a-f0-9]{64}$/.test(x.promptSha256)) process.exit(1)"
       - name: Backtest G04-M01 narration pronunciation and TTS synchronization
         run: node scripts/backtest-g04-m01-narration.mjs
       - name: Backtest G04 session map and raw/theme synchronization
