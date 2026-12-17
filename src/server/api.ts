@@ -12,6 +12,7 @@ type ApiDependencies = {
   bootstrapAdmins?: ReadonlySet<string>;
   contextSecret?: string;
   queueEnabled?: boolean;
+  aiAuthoringQueueEnabled?: boolean;
 };
 type Actor = { id: string; identity: VerifiedIdentity };
 const projectInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-Za-z0-9_-]+$/), title: z.string().trim().min(2).max(160), description: z.string().max(2000).optional() });
@@ -19,6 +20,21 @@ const videoInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-
 const manifestInput = z.object({ manifest: z.record(z.string(), z.unknown()), revision: z.string().trim().min(1).max(80) });
 const validationInput = z.object({ phase: z.literal("pre_render") });
 const renderJobInput = z.object({ jobType: z.enum(["scene_preview","sequence_preview","full_render"]), validationRunId: z.string().uuid(), idempotencyKey: z.string().trim().min(8).max(128) });
+const aiAuthoringJobInput = z.object({
+  chapterCode: z.literal("G04-M01"),
+  sessionId: z.string().regex(/^M01-C[1-9]-O1$/),
+  sourceFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+  promptSha256: z.string().regex(/^[a-f0-9]{64}$/),
+  provider: z.literal("google_gemini"),
+  modelId: z.string().regex(/^[A-Za-z0-9._-]{2,120}$/),
+  pricingPolicyId: z.string().trim().min(3).max(120),
+  idempotencyKey: z.string().trim().min(16).max(200),
+  budgetLimitUsd: z.number().positive().max(100),
+  maxPromptTokens: z.number().int().min(1).max(200000).default(30000),
+  maxOutputTokens: z.number().int().min(1).max(100000).default(12000),
+  maxAttempts: z.number().int().min(1).max(10).default(3),
+  priority: z.number().int().min(0).max(1000).default(100)
+});
 const approvalInput = z.object({ approvalType: z.enum(["preview","academic","production"]), decision: z.enum(["approved","rejected"]), artifactId: z.string().uuid(), rationale: z.string().trim().max(2000).optional() });
 const userProvisionInput = z.object({ issuer: z.string().url(), subject: z.string().trim().min(1).max(255), email: z.string().email().optional(), displayName: z.string().trim().max(160).optional() });
 const memberInput = z.object({ userId: z.string().uuid(), role: z.enum(["producer","academic_reviewer","production_reviewer","administrator","consumer"]) });
@@ -171,6 +187,30 @@ export function createApiServer(deps: ApiDependencies): Server {
           if (!deleted.rowCount) return { status: 404, body: { error: { code: "MEMBERSHIP_NOT_FOUND", message: "Project membership not found." } } };
           await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_removed','project_member',$2,$3::jsonb)", [actor.id, userId + ":" + role, JSON.stringify({ projectId, userId, role })]);
           return { status: 200, body: { userId, role, removed: true } };
+        }
+
+        const aiAuthoringJobsRoute = routeMatch(url.pathname, /^\\/api\\/projects\\/([0-9a-f-]{36})\\/ai-authoring-jobs$/i);
+        if (aiAuthoringJobsRoute && (method === "GET" || method === "POST")) {
+          const projectId = aiAuthoringJobsRoute[1];
+          if (!await requireRole(client, projectId, actor.id, ["producer","administrator"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Project not found." } } };
+          if (method === "GET") {
+            const rows = await client.query(
+              "SELECT id,chapter_code,session_id,source_fingerprint,prompt_sha256,provider,model_id,pricing_policy_id,status,attempt,max_attempts,prompt_tokens_total,output_tokens_total,estimated_cost_total_usd,budget_limit_usd,created_at,started_at,finished_at,error FROM cadas_video.ai_authoring_jobs WHERE project_id=$1 ORDER BY created_at DESC",
+              [projectId]
+            );
+            return { status: 200, body: { items: rows.rows } };
+          }
+          if (!deps.aiAuthoringQueueEnabled) return { status: 503, body: { error: { code: "AI_AUTHORING_QUEUE_DISABLED", message: "AI authoring enqueue is disabled until the dedicated worker, pricing policy, private storage and persistent database readiness are separately approved." } } };
+          const parsed = aiAuthoringJobInput.safeParse(await readJson(request));
+          if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
+          const input = parsed.data;
+          const requestManifest = { chapterCode: input.chapterCode, sessionId: input.sessionId, sourceFingerprint: input.sourceFingerprint, promptSha256: input.promptSha256 };
+          const queued = await client.query<{ id: string; status: string }>(
+            "SELECT id,status FROM cadas_video.enqueue_ai_authoring_job($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15)",
+            [projectId,input.chapterCode,input.sessionId,input.sourceFingerprint,input.promptSha256,input.provider,input.modelId,input.pricingPolicyId,input.idempotencyKey,JSON.stringify(requestManifest),input.budgetLimitUsd,input.maxPromptTokens,input.maxOutputTokens,input.maxAttempts,input.priority]
+          );
+          if (!queued.rows[0]) return { status: 500, body: { error: { code: "AI_AUTHORING_ENQUEUE_FAILED", message: "AI authoring job could not be enqueued." } } };
+          return { status: 202, body: { id: queued.rows[0].id, status: queued.rows[0].status, idempotencyKey: input.idempotencyKey } };
         }
 
         const projectVideos = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/videos$/i);
