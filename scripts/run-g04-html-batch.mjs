@@ -43,7 +43,14 @@ function sourceFingerprint(code) {
     ["thematic-concept.md", path.join(dir, "thematic-concept.md")],
     ["delivery-map.md", deliveryMap],
     ["builder.mjs", builder],
+    ["animated-experience.mjs", path.resolve("scripts/g04-m01-animated-experience.mjs")],
   ];
+  const publicationDir = path.join(dir, "outputs/youtube-publications");
+  if (fs.existsSync(publicationDir)) {
+    for (const name of fs.readdirSync(publicationDir).filter((item) => item.endsWith(".json")).sort()) {
+      files.push(["youtube-publications/" + name, path.join(publicationDir, name)]);
+    }
+  }
   return digest(files.map(([name, file]) => [name, fs.readFileSync(file)]));
 }
 
@@ -73,7 +80,9 @@ function outputSnapshot(code) {
   if (JSON.stringify(actualFiles) !== JSON.stringify(expectedFiles)) {
     throw new Error(code + ": standalone HTML inventory differs from canonical online session IDs");
   }
-  const parts = [["session-index.json", fs.readFileSync(indexPath)]];
+  const previewPath = path.join(dir, "index.html");
+  if (!fs.existsSync(previewPath)) throw new Error(code + ": chapter preview index.html missing");
+  const parts = [["index.html", fs.readFileSync(previewPath)], ["session-index.json", fs.readFileSync(indexPath)]];
   for (const id of expected) {
     const file = path.join(sessionDir, id + ".html");
     const html = fs.readFileSync(file, "utf8");
@@ -133,6 +142,7 @@ for (const code of chapters) {
     }
   }
   let attempts = prior.sourceFingerprint === fingerprint ? Number(prior.attempts ?? 0) : 0;
+  if (prior.status === "succeeded") attempts = 0;
   if (prior.status === "failed" && attempts >= maxAttempts && retryFailed) attempts = 0;
   state.jobs[code] = {
     chapterCode: code,
