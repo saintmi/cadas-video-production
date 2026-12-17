@@ -49,7 +49,7 @@ async function heartbeat(pool:Pool,workerId:string,key:Buffer,id:string):Promise
   return asWorker(pool,workerId,key,async c=>(await c.query<{alive:boolean}>("SELECT cadas_video.heartbeat_ai_authoring_job($1,$2,120) AS alive",[id,workerId])).rows[0]?.alive===true);
 }
 function parseOutput(stdout:string):Record<string,unknown>{
-  const lines=stdout.trim().split(/\r?\n/);for(let i=lines.length-1;i>=0;i--){try{const v=JSON.parse(lines[i]);if(v&&typeof v==="object"&&!Array.isArray(v))return v;}catch{}}
+  const lines=stdout.trim().split(/\r?\n/);for(let i=lines.length-1;i>=0;i--){try{const v=JSON.parse(lines[i]);if(v&&typeof v==="object"&&!Array.isArray(v))return v;}catch{continue;}}
   throw new Error("AI generation command returned no JSON manifest.");
 }
 async function prepareWorkspace(workDir:string):Promise<string>{
