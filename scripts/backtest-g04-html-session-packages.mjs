@@ -2,11 +2,22 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = "production/chapters/mathematics/sd";
+const PLAN_PATH = "production/curriculum/mathematics/regular/grade-4-9-session-planning.md";
 const EXPECTED_G04_ONLINE_HTML = 36;
 const failures = [];
 const chapters = [];
 let totalExpected = 0;
 let totalBuilt = 0;
+let totalManualPlanned = 0;
+const planText = fs.readFileSync(PLAN_PATH, "utf8");
+const planLines = planText.split(/\r?\n/);
+const planHeading = planLines.findIndex((line) => /^##\s+\d+\.\s+Chapter Session Planning\s+—\s+Reguler Kelas 4\b/.test(line));
+const planEnd = planLines.findIndex((line, index) => index > planHeading && /^##\s/.test(line));
+if (planHeading < 0) throw new Error("Canonical G04 Regular planning section not found.");
+const planRows = planLines.slice(planHeading + 1, planEnd < 0 ? planLines.length : planEnd)
+  .filter((line) => /^\| G04-M\d{2} \|/.test(line))
+  .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
+const planByCode = new Map(planRows.map((row) => [row[0], { cycles: Number(row[2]), totalSessions: Number(row[3]) }]));
 
 for (let number = 1; number <= 9; number += 1) {
   const code = "G04-M" + String(number).padStart(2, "0");
@@ -27,6 +38,17 @@ for (let number = 1; number <= 9; number += 1) {
     .filter((line) => /^\| M\d{2}-C\d-(?:O[123]|MANUAL) \|/.test(line))
     .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
   const online = rows.filter((row) => row[1]?.startsWith("Online")).map((row) => row[0]);
+  const manual = rows.filter((row) => row[1]?.startsWith("Manual"));
+  const planned = planByCode.get(code);
+  if (!planned || !Number.isInteger(planned.cycles) || planned.totalSessions !== planned.cycles * 4) {
+    failures.push({ code, issue: "canonical planning allocation missing or invalid" });
+  } else {
+    const expectedOnline = planned.cycles * 3;
+    if (online.length !== expectedOnline || manual.length !== planned.cycles) {
+      failures.push({ code, issue: "raw-material session map differs from canonical grade planning", expectedOnline, actualOnline: online.length, expectedManual: planned.cycles, actualManual: manual.length });
+    }
+    totalManualPlanned += planned.cycles;
+  }
   const outputDir = path.join(chapterDir, "outputs/student-html/sessions");
   const indexPath = path.join(chapterDir, "outputs/student-html/session-index.json");
   totalExpected += online.length;
@@ -69,6 +91,8 @@ const report = {
   status: failures.length === 0 && totalExpected === EXPECTED_G04_ONLINE_HTML && totalBuilt === EXPECTED_G04_ONLINE_HTML ? "PASS" : "FAIL",
   expectedOnlineHtml: EXPECTED_G04_ONLINE_HTML,
   totalCanonicalOnlineSessions: totalExpected,
+  totalManualSessions: totalManualPlanned,
+  canonicalPlanningSource: PLAN_PATH,
   totalStandaloneHtmlFiles: totalBuilt,
   chapters,
   failures
