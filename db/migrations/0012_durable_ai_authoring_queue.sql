@@ -320,9 +320,13 @@ AS $$
 DECLARE v_job cadas_video.ai_authoring_jobs%ROWTYPE;
 BEGIN
   IF cadas_video.current_ai_worker_id() IS DISTINCT FROM p_worker_id THEN RAISE EXCEPTION 'authenticated AI worker identity required'; END IF;
-  IF p_lease_seconds<10 OR p_lease_seconds>3600 THEN RAISE EXCEPTION 'lease_seconds must be between 10 and 3600'; END IF;
+  IF p_lease_seconds IS NULL OR p_lease_seconds<10 OR p_lease_seconds>3600 THEN RAISE EXCEPTION 'lease_seconds must be between 10 and 3600'; END IF;
   UPDATE cadas_video.ai_authoring_jobs SET status='dead_letter',worker_id=NULL,lease_expires_at=NULL,heartbeat_at=now(),finished_at=now()
   WHERE attempt>=max_attempts AND ((status IN ('queued','failed') AND available_at<=now()) OR (status IN ('leased','running') AND lease_expires_at<=now()));
+  UPDATE cadas_video.ai_authoring_job_attempts a SET status='lease_expired',finished_at=now()
+  FROM cadas_video.ai_authoring_jobs j
+  WHERE a.ai_authoring_job_id=j.id AND j.status='dead_letter'
+    AND a.attempt_number=j.attempt AND a.status IN ('claimed','running');
   UPDATE cadas_video.ai_authoring_jobs SET status='blocked_budget',worker_id=NULL,lease_expires_at=NULL,heartbeat_at=now(),finished_at=now(),
     error=jsonb_build_object('code','AI_BUDGET_EXHAUSTED','message','Accumulated estimated cost reached the job budget.')
   WHERE estimated_cost_total_usd>=budget_limit_usd AND status IN ('queued','failed') AND available_at<=now();
