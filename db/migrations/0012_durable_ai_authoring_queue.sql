@@ -612,6 +612,7 @@ BEGIN
 END;
 $;
 REVOKE ALL ON FUNCTION cadas_video.reject_ai_pricing_policy_mutation() FROM PUBLIC;
+DROP TRIGGER IF EXISTS ai_authoring_pricing_policy_immutable ON cadas_video.ai_authoring_pricing_policies;
 CREATE TRIGGER ai_authoring_pricing_policy_immutable
 BEFORE UPDATE OR DELETE ON cadas_video.ai_authoring_pricing_policies
 FOR EACH ROW EXECUTE FUNCTION cadas_video.reject_ai_pricing_policy_mutation();
