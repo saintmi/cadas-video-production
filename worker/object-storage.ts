@@ -59,7 +59,7 @@ export class S3ObjectStorage {
     }
   }
 
-  private signedRequest(method: "GET" | "PUT", key: string, payloadHash: string, contentType?: string): { url: URL; headers: Record<string, string> } {
+  private signedRequest(method: "GET" | "PUT" | "DELETE", key: string, payloadHash: string, contentType?: string): { url: URL; headers: Record<string, string> } {
     const url = new URL(this.endpoint);
     const basePath = url.pathname.replace(/\/+$/, "");
     url.pathname = basePath + "/" + encodedPath(this.config.bucket) + (key ? "/" + encodedPath(key) : "");
@@ -102,6 +102,20 @@ export class S3ObjectStorage {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, bytes, { flag: "wx" });
     return { sha256: digest, byteSize: bytes.byteLength };
+  }
+
+  async deleteObject(uri: string): Promise<void> {
+    const key = parseObjectUri(uri, this.config.bucket);
+    const request = this.signedRequest("DELETE", key, sha256(""));
+    const response = await fetch(request.url, {
+      method: "DELETE",
+      headers: request.headers,
+      signal: AbortSignal.timeout(30_000)
+    });
+    // Deletion is idempotent: a missing object is already in the desired state.
+    if (!response.ok && response.status !== 404) {
+      throw new Error("Object storage DELETE failed with HTTP " + response.status + ".");
+    }
   }
 
   async uploadFile(source: string, key: string, contentType: string): Promise<{ uri: string; sha256: string; byteSize: number }> {
