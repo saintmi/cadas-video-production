@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
@@ -133,7 +134,7 @@ async function main() {
   const allowedDraftRoot = path.join(chapterRoot, "outputs/ai-drafts") + path.sep;
   if (!draftDir.startsWith(allowedDraftRoot)) throw new Error("Input must be a content-addressed G04-M01 AI draft directory.");
   const manifest = JSON.parse(await fs.readFile(path.join(draftDir, "generation-manifest.json"), "utf8"));
-  if (manifest.status !== "DRAFT_TECHNICAL_VALIDATION_ONLY_NOT_ACADEMIC_APPROVED" || manifest.chapterCode !== chapterCode || !/^M\\d{2}-C\\d-O1$/.test(manifest.sessionId)) {
+  if (manifest.status !== "DRAFT_TECHNICAL_VALIDATION_ONLY_NOT_ACADEMIC_APPROVED" || manifest.chapterCode !== chapterCode || !/^M\d{2}-C\d-O1$/.test(manifest.sessionId)) {
     throw new Error("Draft manifest is not an eligible G04-M01 O1 technical draft.");
   }
   const studentText = await fs.readFile(path.join(draftDir, "student-lesson.json"), "utf8");
@@ -146,11 +147,11 @@ async function main() {
   if (relative === "" || (relative !== ".." && !relative.startsWith(".." + path.sep))) throw new Error("Private assessment directory resolves inside repository.");
   if (((await fs.stat(privateRoot)).mode & 0o077) !== 0) throw new Error("Private assessment directory must have mode 0700.");
   const privateName = manifest.artifacts?.privateAssessment?.fileName;
-  if (typeof privateName !== "string" || path.basename(privateName) !== privateName || !/^[a-f0-9-]+\\.json$/.test(privateName)) throw new Error("Private assessment manifest pointer is invalid.");
+  if (typeof privateName !== "string" || path.basename(privateName) !== privateName || !/^[a-f0-9-]+\.json$/.test(privateName)) throw new Error("Private assessment manifest pointer is invalid.");
   const privatePath = path.join(privateRoot, chapterCode, manifest.sessionId, privateName);
   const privateText = await fs.readFile(privatePath, "utf8");
   if (sha256(privateText) !== manifest.artifacts.privateAssessment.sha256) throw new Error("Private assessment hash mismatch; refusing compilation.");
-  const outputFingerprint = sha256(studentText + "\\0" + privateText);
+  const outputFingerprint = sha256(studentText + "\0" + privateText);
   if (outputFingerprint !== manifest.outputFingerprint) throw new Error("Draft output fingerprint mismatch; refusing compilation.");
   const validation = validateSessionDraft({ schemaVersion:"1.0.0", studentLesson, privateAssessment:JSON.parse(privateText) }, { chapterCode, sessionId:manifest.sessionId });
   const compiled = compileStudentHtml({ studentLesson, chapterCode, sessionId:manifest.sessionId, sourceFingerprint:manifest.sourceFingerprint });
@@ -173,15 +174,15 @@ async function main() {
     privateAssessmentEmbedded:false, approval:{ academic:"PENDING", owner:"PENDING", externalAudit:"NOT_RUN" }
   };
   const manifestPath = path.join(outputDir, manifest.outputFingerprint.slice(0,16) + ".manifest.json");
-  try { await fs.writeFile(manifestPath, JSON.stringify(candidateManifest,null,2)+"\\n", {flag:"wx",mode:0o644}); }
+  try { await fs.writeFile(manifestPath, JSON.stringify(candidateManifest,null,2)+"\n", {flag:"wx",mode:0o644}); }
   catch (error) {
     if (error.code !== "EEXIST") throw error;
     const existing = JSON.parse(await fs.readFile(manifestPath,"utf8"));
     if (existing.htmlSha256 !== htmlSha256) throw new Error("Existing candidate manifest differs; refusing overwrite.");
   }
-  process.stdout.write(JSON.stringify({ status:candidateManifest.status, htmlPath:path.relative(repoRoot,htmlPath), htmlSha256, validation, ...compiled },null,2)+"\\n");
+  process.stdout.write(JSON.stringify({ status:candidateManifest.status, htmlPath:path.relative(repoRoot,htmlPath), htmlSha256, validation, ...compiled },null,2)+"\n");
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  main().catch(error => { process.stderr.write(String(error.stack || error)+"\\n"); process.exitCode=1; });
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main().catch(error => { process.stderr.write(String(error.stack || error)+"\n"); process.exitCode=1; });
 }
