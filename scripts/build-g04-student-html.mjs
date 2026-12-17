@@ -46,7 +46,7 @@ const studentTitleFrom = (theme, fallback) =>
 const extractStudentSubsection = (content, heading) => {
   const start = content.indexOf(heading);
   if (start < 0) throw new Error("Required student lesson subsection missing: " + heading);
-  const bodyStart = content.indexOf("\\n", start) + 1;
+  const bodyStart = content.indexOf("\n", start) + 1;
   const nextHeading = content.indexOf("\\n### ", bodyStart);
   return content.slice(start, nextHeading < 0 ? content.length : nextHeading).trim();
 };
@@ -59,7 +59,7 @@ const sessionLearningTextFor = (code, sessionId, learningText) => {
   };
   const headings = focusBySession[sessionId];
   if (!headings) throw new Error(code + "/" + sessionId + ": no session-specific learning focus is defined");
-  return headings.map((heading) => extractStudentSubsection(learningText, heading)).join("\\n\\n");
+  return headings.map((heading) => extractStudentSubsection(learningText, heading)).join("\n\n");
 };
 
 for (const code of chaptersToBuild) {
