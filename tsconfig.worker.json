@@ -25,6 +25,7 @@
     "src/integrations/hyperframes.ts",
     "worker/hyperframes-render.ts",
     "worker/hyperframes-smoke.ts",
-    "worker/canva-export-import.ts"
+    "worker/canva-export-import.ts",
+    "src/integrations/hyperframes-templates.ts"
   ]
 }
