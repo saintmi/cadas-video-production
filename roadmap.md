@@ -3530,3 +3530,18 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 - Added a real synthetic MP4 smoke harness and dedicated container CI job. Merge/activation is still blocked until CI passes and external Vercel status is reconciled.
 
 **Still open:** production Canva export/download and immutable asset registration; Charon phrase-level timing sidecar; G04-M01 parity pilot; 10-scene visual review; Chalkboard compatibility test; operational cost/throughput and release approval. Do not set the production worker to HyperFrames yet.
+
+
+### 24.22 — Canva export integration and G04 asset/source gate (2026-12-17)
+
+**Canva export adapter implemented (candidate):**
+- `src/integrations/canva-export.ts` creates PNG export jobs through Canva Connect REST API, polls status, downloads the selected pages, validates the HTTPS Canva download host, content type, PNG signature and byte ceiling, and calculates SHA-256.
+- `worker/canva-export-import.ts` plus `npm run canva:export-import -- <designId> <pages> [prefix]` imports selected pages and stores immutable content-addressed bytes in private S3 using the new `S3ObjectStorage.uploadBytes` method. JSON output includes design/page/export job IDs, S3 URI, hash, MIME type and size.
+- OAuth supports a Canva service-app client-credentials token provider with in-memory expiry caching, or a manual access token. Production must use a valid, approved service app/team scope for unattended export. No token is committed. Live export remains unverified until worker credentials are configured and a real transaction is run.
+
+**Canva source discovery:**
+- Existing design `DAHdPUEymow` is “Bentuk Aljabar” (G07-M04, 9 pages, 1920×1080), not the G04-M01 lesson. Existing `DAHdfAIXTks` is “Pabrik Paket Numeria” and covers multiplication/division. Neither can be used as a G04-M01 source deck.
+- G04-M01 has a 10-page Canva-ready slide plan but no matching Canva design was found. The roadmap allows deterministic HTML/SVG scene generation where Canva is unavailable; do not block G04 video automation waiting for Canva.
+- Resolve the content traceability discrepancy between thematic-concept section 5 (third segment example 2.150) and current O1 narration/slide plan (examples 6.570, 1.025 and 8.070) before final academic render. This is a source-alignment hold, not a claim that the arithmetic is incorrect.
+
+**Current renderer evidence:** HyperFrames 0.10.46 candidate container built successfully; the synthetic 2-second MP4 rendered through Chromium/FFmpeg and passed CADAS post-render audit with SHA-256 retained in CI. HyperFrames check reported zero errors and one craft warning (closing caption hold); the smoke fixture is being adjusted to remove that warning and use a 1 GiB shared-memory allocation. This is technical engine evidence only, not a G04 lesson acceptance or production activation.
