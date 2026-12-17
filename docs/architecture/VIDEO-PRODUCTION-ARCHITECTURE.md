@@ -134,7 +134,7 @@ The repository is initially empty. Start with a minimal TypeScript modular appli
 - **Existing CADAS FFmpeg worker remains supported** for the current still-image + narration jobs, media normalization, encoding/probing, and post-render audit. Do not replace a working queue/worker until the new path passes parity tests.
 - Manim remains available for deterministic mathematics scenes and as the rendering technology underlying Chalkboard. Avoid a second independent Manim design system unless a specific gap is proven.
 
-HyperFrames repository: https://github.com/heygen-com/hyperframes (Apache-2.0). It provides CLI, Studio, composition/runtime packages, deterministic HTML/CSS/JS-to-MP4 rendering, reusable catalog blocks, and FFmpeg-based production. Pin a tested release; do not float to latest in production.
+HyperFrames repository: https://github.com/heygen-com/hyperframes (Apache-2.0). It provides CLI, Studio, composition/runtime packages, deterministic HTML/CSS/JS-to-MP4 rendering, reusable catalog blocks, and FFmpeg-based production. The isolated candidate worker currently pins CLI 0.10.46 and GSAP 3.14.2; do not float to latest in production.
 
 Chalkboard repository: https://github.com/nicglazkov/Chalkboard (MIT). It provides a self-hosted Manim explainer pipeline, scene design system, templates, script/fact-check/layout/visual-QA stages, and checkpointed jobs. Its documented default authoring/review pipeline is coupled to Anthropic Claude and its own narrator choices. Therefore it is **not provider-neutral or Charon-ready by default**. Do not enable it as a production dependency until provider, cost, narrator, and timing compatibility are proven.
 
@@ -203,3 +203,12 @@ No production queue activation, production credential changes, persistent DB mig
 ### 11.6 Initial adapter implementation status
 
 A pure TypeScript HyperFrames composition builder now exists at src/integrations/hyperframes.ts with focused Vitest coverage. It emits a declarative root composition, local image/video/audio clips, caption overlays, and an asset manifest; it validates stable IDs, SHA-256 values, timing bounds, asset kinds, and safe relative asset paths, and escapes title/caption text. This is a composition-generation primitive only. It does not yet download Canva exports, write a complete project directory, invoke the HyperFrames CLI, run in the durable render worker, upload artifacts, or prove a real MP4 render. Those remain explicit acceptance gates.
+
+
+### 11.7 Candidate worker integration implementation (2026-12-17)
+
+- The scene builder now emits the actual HyperFrames contract: timed media/caption clips, local GSAP bundle, paused seekable root timeline, explicit frame rate and finite composition duration. Audio clips use measured WAV duration instead of blindly inheriting the visual scene duration.
+- Added an isolated HyperFrames render runner. It copies only checksum-verified local assets into a per-job project directory, runs `hyperframes check`, renders with one worker, enforces a timeout/cancellation signal, and leaves the output inside the job work root.
+- Added `worker/Dockerfile.hyperframes`, pinned to HyperFrames CLI 0.10.46 / GSAP 3.14.2, and a real synthetic MP4 container smoke test. The existing FFmpeg image and default engine remain unchanged.
+- The durable queue consumer can select `CADAS_RENDER_ENGINE=hyperframes` for candidate execution; default remains `ffmpeg`. Both paths still pass through the same manifest hash, lease, artifact storage, and CADAS post-render audit gates.
+- This code is not production activation. The candidate image still needs CI build/render evidence, and no production worker environment has been changed.
