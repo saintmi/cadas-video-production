@@ -123,6 +123,42 @@ CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_artifacts (
 CREATE INDEX IF NOT EXISTS idx_ai_authoring_artifacts_job
   ON cadas_video.ai_authoring_artifacts(ai_authoring_job_id, artifact_type);
 
+CREATE OR REPLACE FUNCTION cadas_video.current_ai_worker_id()
+RETURNS text LANGUAGE plpgsql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, cadas_video, public
+SET row_security = off
+AS $$
+DECLARE v_payload text; v_signature text; v_secret bytea; v_expected text; v_claims jsonb; v_expires bigint; v_worker_id text;
+BEGIN
+  v_payload := current_setting('app.worker_context_payload', true);
+  v_signature := current_setting('app.worker_context_signature', true);
+  SELECT worker_context_secret INTO v_secret FROM cadas_video.security_config WHERE singleton=true;
+  IF v_payload IS NULL OR v_signature IS NULL OR v_secret IS NULL THEN RETURN NULL; END IF;
+  v_expected := encode(public.hmac(convert_to(v_payload,'UTF8'),v_secret,'sha256'),'hex');
+  IF v_expected <> v_signature THEN RETURN NULL; END IF;
+  v_claims := v_payload::jsonb;
+  v_expires := (v_claims->>'expiresAt')::bigint;
+  v_worker_id := v_claims->>'workerId';
+  IF v_claims->>'audience' <> 'cadas-video-ai-worker'
+     OR v_worker_id IS NULL OR length(trim(v_worker_id))=0
+     OR v_expires IS NULL OR v_expires <= extract(epoch FROM clock_timestamp())::bigint
+     OR v_expires > extract(epoch FROM clock_timestamp())::bigint+120 THEN RETURN NULL; END IF;
+  RETURN v_worker_id;
+EXCEPTION WHEN OTHERS THEN RETURN NULL;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION cadas_video.ai_worker_owns_live_job(p_job_id uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, cadas_video SET row_security = off
+AS $fn$
+  SELECT EXISTS (
+    SELECT 1 FROM cadas_video.ai_authoring_jobs job
+    WHERE job.id=p_job_id AND job.worker_id=cadas_video.current_ai_worker_id()
+      AND job.status IN ('leased','running') AND job.lease_expires_at>now()
+  )
+$fn$;
+
 ALTER TABLE cadas_video.ai_authoring_jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cadas_video.ai_authoring_jobs FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS ai_authoring_jobs_member_read ON cadas_video.ai_authoring_jobs;
@@ -177,42 +213,6 @@ GRANT SELECT ON cadas_video.security_config, cadas_video.projects, cadas_video.p
 GRANT SELECT, INSERT ON cadas_video.ai_authoring_pricing_policies TO cadas_video_ai_worker_fn;
 GRANT SELECT, INSERT, UPDATE ON cadas_video.ai_authoring_jobs, cadas_video.ai_authoring_job_attempts TO cadas_video_ai_worker_fn;
 GRANT SELECT, INSERT ON cadas_video.ai_authoring_artifacts TO cadas_video_ai_worker_fn;
-
-CREATE OR REPLACE FUNCTION cadas_video.current_ai_worker_id()
-RETURNS text LANGUAGE plpgsql STABLE SECURITY DEFINER
-SET search_path = pg_catalog, cadas_video, public
-SET row_security = off
-AS $$
-DECLARE v_payload text; v_signature text; v_secret bytea; v_expected text; v_claims jsonb; v_expires bigint; v_worker_id text;
-BEGIN
-  v_payload := current_setting('app.worker_context_payload', true);
-  v_signature := current_setting('app.worker_context_signature', true);
-  SELECT worker_context_secret INTO v_secret FROM cadas_video.security_config WHERE singleton=true;
-  IF v_payload IS NULL OR v_signature IS NULL OR v_secret IS NULL THEN RETURN NULL; END IF;
-  v_expected := encode(public.hmac(convert_to(v_payload,'UTF8'),v_secret,'sha256'),'hex');
-  IF v_expected <> v_signature THEN RETURN NULL; END IF;
-  v_claims := v_payload::jsonb;
-  v_expires := (v_claims->>'expiresAt')::bigint;
-  v_worker_id := v_claims->>'workerId';
-  IF v_claims->>'audience' <> 'cadas-video-ai-worker'
-     OR v_worker_id IS NULL OR length(trim(v_worker_id))=0
-     OR v_expires IS NULL OR v_expires <= extract(epoch FROM clock_timestamp())::bigint
-     OR v_expires > extract(epoch FROM clock_timestamp())::bigint+120 THEN RETURN NULL; END IF;
-  RETURN v_worker_id;
-EXCEPTION WHEN OTHERS THEN RETURN NULL;
-END;
-$$;
-
-CREATE OR REPLACE FUNCTION cadas_video.ai_worker_owns_live_job(p_job_id uuid)
-RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path = pg_catalog, cadas_video SET row_security = off
-AS $fn$
-  SELECT EXISTS (
-    SELECT 1 FROM cadas_video.ai_authoring_jobs job
-    WHERE job.id=p_job_id AND job.worker_id=cadas_video.current_ai_worker_id()
-      AND job.status IN ('leased','running') AND job.lease_expires_at>now()
-  )
-$fn$;
 
 CREATE OR REPLACE FUNCTION cadas_video.register_ai_authoring_pricing_policy(
   p_policy_id text, p_provider text, p_model_id text,
