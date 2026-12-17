@@ -298,7 +298,7 @@ BEGIN
     p_project_id,p_chapter_code,p_session_id,p_source_fingerprint,p_prompt_sha256,p_provider,p_model_id,
     p_pricing_policy_id,p_idempotency_key,p_request_manifest,p_budget_limit_usd,p_max_prompt_tokens,
     p_max_output_tokens,p_max_attempts,p_priority,v_user_id
-  ) ON CONFLICT(idempotency_key) DO NOTHING;
+  ) ON CONFLICT (idempotency_key) DO NOTHING;
   SELECT * INTO v_existing FROM cadas_video.ai_authoring_jobs WHERE idempotency_key=p_idempotency_key;
   IF NOT FOUND THEN RAISE EXCEPTION 'AI authoring enqueue failed'; END IF;
   IF v_existing.project_id<>p_project_id OR v_existing.chapter_code<>p_chapter_code
