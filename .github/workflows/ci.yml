@@ -79,8 +79,10 @@ jobs:
         run: npm run player:build
       - name: Control-plane API compilation
         run: npm run server:build
-      - name: Build G04 student HTML packages
-        run: npm run html:g04:build
+      - name: Build G04 student HTML packages with bounded parallelism, retry, and resume state
+        run: npm run html:g04:batch -- --concurrency=3 --max-attempts=2 --state-file=/tmp/cadas-g04-html-batch-state.json --expect-parallel --simulate-failure-once=G04-M01 --expect-retry
+      - name: Verify G04 HTML batch idempotency and resume
+        run: npm run html:g04:batch -- --concurrency=3 --max-attempts=2 --state-file=/tmp/cadas-g04-html-batch-state.json --expect-noop
       - name: Verify one standalone HTML per canonical G04 online session
         run: npm run html:g04:session-backtest
       - name: Backtest G04 HTML preview synchronization and release hold

@@ -4,6 +4,10 @@ import { renderG04M01AnimatedExperience } from "./g04-m01-animated-experience.mj
 
 const root = path.resolve("production/chapters/mathematics/sd");
 const chapterCodes = Array.from({ length: 9 }, (_, index) => `G04-M${String(index + 1).padStart(2, "0")}`);
+const requestedChapters = process.argv.slice(2).filter((arg) => arg.startsWith("--chapter=")).map((arg) => arg.slice("--chapter=".length).toUpperCase());
+const unknownChapters = requestedChapters.filter((code) => !chapterCodes.includes(code));
+if (unknownChapters.length) throw new Error("Unknown G04 chapter code(s): " + unknownChapters.join(", "));
+const chaptersToBuild = requestedChapters.length ? chapterCodes.filter((code) => requestedChapters.includes(code)) : chapterCodes;
 const escapeHtml = (value) => String(value).replace(/[&<>"]/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
 }[char]));
@@ -39,7 +43,7 @@ const loadYoutubePublication = (chapterDir, sessionId) => {
 const studentTitleFrom = (theme, fallback) =>
   theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
 
-for (const code of chapterCodes) {
+for (const code of chaptersToBuild) {
   const slug = code.toLowerCase();
   const chapterDir = path.join(root, slug);
   const metadata = JSON.parse(fs.readFileSync(path.join(chapterDir, "chapter.json"), "utf8"));
@@ -322,6 +326,9 @@ ${sessionCards}
   // online session, so also emit one file for every canonical O1/O2/O3 row.
   const sessionOutputDir = path.join(chapterDir, "outputs/student-html/sessions");
   fs.mkdirSync(sessionOutputDir, { recursive: true });
+  for (const entry of fs.readdirSync(sessionOutputDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".html")) fs.unlinkSync(path.join(sessionOutputDir, entry.name));
+  }
   const sessionIndex = [];
   for (const entry of sessionCardEntries) {
     let sessionHtml = html
