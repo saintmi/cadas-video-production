@@ -19,3 +19,18 @@ describe("HyperFrames template-backed scenes",()=>{
  it("rejects a scene that has neither a template nor a visual asset",()=>expect(()=>buildHyperFramesProject({title:"bad",width:640,height:360,fps:30,durationMs:1000,assets:[],scenes:[{id:"empty",startMs:0,durationMs:1000}]})).toThrow("trusted template or registered visual asset"));
  it("rejects mixing a template with an untrusted visual asset reference",()=>expect(()=>buildHyperFramesProject({title:"bad",width:640,height:360,fps:30,durationMs:1000,assets:[{id:"bg",kind:"image",relativePath:"assets/bg.png",sha256:"a".repeat(64),mimeType:"image/png"}],scenes:[{id:"mixed",startMs:0,durationMs:1000,visualAssetId:"bg",template:{kind:"title_card",title:"Hello"}}]})).toThrow("cannot combine a template and a visual asset"));
 });
+
+describe("CADAS branding overlay",()=>{
+ it("pins the official logo asset and renders the lescadas.net lockup over the whole timeline",()=>{
+  const result=buildHyperFramesProject({title:"Branded lesson",width:1920,height:1080,fps:30,durationMs:4000,assets:[{id:"logo",kind:"image",relativePath:"assets/cadas-logo.png",sha256:"b".repeat(64),mimeType:"image/png"}],scenes:[{id:"intro",startMs:0,durationMs:4000,template:{kind:"title_card",title:"CADAS"}}],branding:{logoAssetId:"logo",website:"lescadas.net"}});
+  expect(result.indexHtml).toContain('src="assets/cadas-logo.png"');
+  expect(result.indexHtml).toContain('data-track-index="30"');
+  expect(result.indexHtml).toContain("lescadas.net");
+  expect(result.indexHtml).toContain(".cadas-brand-logo");
+  expect(result.manifestJson).toContain('"website": "lescadas.net"');
+ });
+ it("rejects missing or non-image logo assets",()=>{
+  const base={title:"bad",width:640,height:360,fps:30,durationMs:1000,assets:[],scenes:[{id:"intro",startMs:0,durationMs:1000,template:{kind:"title_card" as const,title:"CADAS"}}]};
+  expect(()=>buildHyperFramesProject({...base,branding:{logoAssetId:"missing",website:"lescadas.net"}})).toThrow("registered image logo asset");
+ });
+});
