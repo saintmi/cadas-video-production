@@ -26,7 +26,7 @@
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "550f6e6cd0f637a13a5535d6ba11f604c444a48b02c10df2d7005cdd8f114530"
+      "sha256": "8c7ae956c49366e2abf61db12ac0d8d0f5224aa19f63f795f0839211c86bab54"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -101,8 +101,8 @@
   },
   "qa": {
     "deterministicBacktest": {
-      "command": "node scripts/backtest-g04-m01-narration.mjs",
-      "result": "PASS — CI #1634 / run 49779216225 passed 5/5, including G04 preflight, arithmetic (83 fixtures), session-map, delivery-map, HTML preview, narration and Chromium player smoke. This is technical verification only; AI two-cycle audit remains HOLD because cycle 2 hit Gemini 429 quota exhaustion, and workload/academic/owner approvals remain pending."
+      "command": "session-specific deterministic backtests",
+      "result": "PENDING — shared thematic-concept source hash changed; rerun session map, narration, HTML and exact-head CI before recording PASS."
     },
     "youtubePackageUnitTests": {
       "command": "npx vitest run scripts/youtube-package.test.ts",

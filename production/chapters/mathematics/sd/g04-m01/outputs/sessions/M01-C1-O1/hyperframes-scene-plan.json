@@ -17,7 +17,7 @@
   "sourceLocks": {
     "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
     "rawMaterialsSha256": "8aa28e1f672eb1edbf96dd08d90dae2f438c9026539a4f2628f639469cc5ca55",
-    "thematicConceptSha256": "550f6e6cd0f637a13a5535d6ba11f604c444a48b02c10df2d7005cdd8f114530",
+    "thematicConceptSha256": "8c7ae956c49366e2abf61db12ac0d8d0f5224aa19f63f795f0839211c86bab54",
     "narrationScriptSha256": "25984f19bc92ad97eba285855b58ae8f312145491db4b06ef14d74838385d1e0",
     "storyboardSha256": "2f2057f34afd56c49d56b71b17bc76496b7e9e5f44413f7c32bde83107487a1a",
     "slidePlanCanvaSha256": "1ec8ee1d3a596b5e0d978624ef8034ffbbe587569b51f4326768a52566024b32"
@@ -374,7 +374,6 @@
     }
   ],
   "openGates": [
-    "Reconcile thematic-concept section 5 (example 2.150) with the current O1 narration and slide plan (examples 6.570, 1.025 and 8.070).",
     "Complete academic review and approval for the exact locked source hashes.",
     "Generate Charon WAV, attach per-scene audio segments, and measure actual duration/alignment.",
     "Validate checkpoint pause behavior and ensure answer remains hidden until the learner responds.",
