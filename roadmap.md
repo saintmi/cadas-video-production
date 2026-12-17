@@ -1,3 +1,22 @@
+## 24.17 PR #35 — preserve provider usage on malformed/blocked responses (2026-12-17)
+
+**PR #35:** [Preserve Gemini usage when structured output parsing fails](https://github.com/saintmi/cadas-video-production/pull/35), merged to `main` as `acad36f9a42ded0fb6edeb7d1c3be50dc30212ca`.
+
+**Exact-head and post-merge verification:** PR workflow [#50055978817](https://github.com/saintmi/cadas-video-production/actions/runs/50055978817) completed SUCCESS 6/6. Post-merge workflow [#50056242460](https://github.com/saintmi/cadas-video-production/actions/runs/50056242460) also completed SUCCESS 6/6. The post-merge Vercel check for this commit is **SUCCESS**; this supersedes the earlier preview rate-limit failures on older commits.
+
+**Cost-recovery behavior now covered:**
+- On HTTP 200 responses that have no usable candidate, an empty structured response, or invalid JSON, the Gemini client attaches provider usage metadata, response ID, model and project context to the thrown error.
+- The generator persists a private usage sidecar before propagating those failures.
+- When the metadata is reconcilable, the worker charges prompt tokens and candidate + thinking output tokens even though the job fails to produce a usable draft.
+- When metadata is missing or includes unpriced categories, the worker records `GEMINI_USAGE_RECONCILIATION_REQUIRED`, response ID and raw token metadata for follow-up. It does not silently mark the job successful or invent a price.
+- A mocked-provider regression test verifies usage and request identity survive a malformed JSON response.
+
+**Remaining limitation:** if the provider returns no usage metadata at all, the exact billed amount cannot be reconstructed from the response. The job is recorded as requiring usage reconciliation, with provider request ID where available. This is intentionally distinct from a zero-cost result.
+
+**Production activation remains blocked:** no actual Gemini generation, pricing-policy insertion, production enqueue, persistent database migration or worker deployment was performed. `AI_AUTHORING_QUEUE_ENABLED=false`; G04-M01 O1 remains draft-only and academic HOLD. Before first paid pilot, owner approval must confirm the effective-dated Standard paid pricing policy and per-job cap; current official rates are recorded in section 24.16.
+
+---
+
 ## 24.16 PR #32 merged; post-merge CI and Gemini pricing/cost audit (2026-12-17)
 
 **PR #32:** merged to `main` as `cc07f7d6085b9809616b12d7dab85b469b57ff78`. The squash-merge tree exactly matched the tested PR head tree at `84c76afedf033dc558383549cc19f413f5dada73`; no code differences were introduced by the merge. Post-merge workflow run [#50053937262](https://github.com/saintmi/cadas-video-production/actions/runs/50053937262) completed **SUCCESS, 6/6**: verify, database migration smoke, API container, renderer container, AI authoring worker container and Chromium player. Vercel preview returned the free-plan build-rate-limit failure; this is not a production deployment and does not invalidate GitHub CI.
