@@ -124,6 +124,7 @@ async function finish(pool:Pool,workerId:string,key:Buffer,job:AiJob,succeeded:b
 }
 async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:Buffer,job:AiJob,workRoot:string){
   let lost=false,busy=false,usage:null|{promptTokenCount:number;outputTokenCount:number;responseId:string}=null;
+  const attemptedObjectUris:string[]=[];
   const controller=new AbortController(),dir=await mkdtemp(path.join(workRoot,"ai-"+job.id+"-")),privateDir=path.join(dir,"private");
   await mkdir(privateDir,{recursive:true,mode:0o700});
   const timer=setInterval(()=>{if(busy||lost)return;busy=true;void heartbeat(pool,workerId,key,job.id).then(alive=>{if(!alive){lost=true;controller.abort();}}).catch(()=>{lost=true;controller.abort();}).finally(()=>{busy=false;});},30_000);
@@ -142,7 +143,12 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     const prefix=["ai-authoring",job.chapter_code,job.session_id,job.source_fingerprint,job.id].join("/");
     const uploaded:Uploaded[]=[];
     for(const f of draft.files){
-      const u=await storage.uploadFile(f.path,prefix+"/"+f.type+"-"+path.basename(f.path),f.mime);
+      const objectKey=prefix+"/"+f.type+"-"+path.basename(f.path);
+      const objectUri="s3://"+process.env.OBJECT_STORAGE_BUCKET+"/"+objectKey;
+      // Record the deterministic key before PUT: a timeout can occur after the
+      // object store accepted the write but before the client received its response.
+      attemptedObjectUris.push(objectUri);
+      const u=await storage.uploadFile(f.path,objectKey,f.mime);
       const verifyPath=path.join(dir,"readback-"+f.type);
       const readback=await storage.download(u.uri,verifyPath,u.sha256);
       const verifiedStat=await stat(verifyPath);
@@ -156,6 +162,14 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     if(status!=="succeeded")throw new Error("AI queue completion returned "+status);
     process.stdout.write(JSON.stringify({event:"ai_authoring.succeeded",jobId:job.id,chapterCode:job.chapter_code,sessionId:job.session_id,artifactCount:uploaded.length,usage,status:"DRAFT_NOT_APPROVED"})+"\n");
   }catch(error){
+    // A partial upload must not leave unregistered private objects behind.
+    // Delete all deterministic keys attempted by this lease, including the
+    // object whose PUT may have succeeded before a network timeout.
+    const cleanup=await Promise.allSettled(attemptedObjectUris.map(uri=>storage.deleteObject(uri)));
+    const cleanupFailures=cleanup.filter(result=>result.status==="rejected");
+    if(cleanupFailures.length){
+      process.stderr.write(JSON.stringify({event:"ai_authoring.orphan_cleanup_incomplete",jobId:job.id,failedDeletes:cleanupFailures.length})+"\\n");
+    }
     if(!usage){
       try{
         const sidecar=JSON.parse(await readFile(path.join(dir,"provider-usage.json"),"utf8"));
