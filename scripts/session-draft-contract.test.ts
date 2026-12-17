@@ -83,6 +83,13 @@ describe("G04 AI session draft contract", () => {
       .toThrow(/unexpected fields|teacher-private field/);
   });
 
+  it("rejects missing private assessment coverage for a student practice item", () => {
+    const draft = validDraft();
+    draft.privateAssessment.items.pop();
+    expect(() => validateSessionDraft(draft, { chapterCode: "G04-M01", sessionId: "M01-C1-O1" }))
+      .toThrow(/Every student practice item must have a matching private assessment record/);
+  });
+
   it("rejects private assessment records that do not map to a student item", () => {
     const draft = validDraft();
     draft.privateAssessment.items[0].itemId = "UNRELATED-ITEM";
