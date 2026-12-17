@@ -17,12 +17,12 @@ const base: ProductionManifest = {
   humanApprovalGate: false,
   releaseAuthority: "cadas-cara-cerdas",
   targetDurationMs: 12000,
-  assets: [{ id: "a1", kind: "audio", uri: "blob://a1", durationMs: 9000, transcript: "Perhatikan bentuk aljabar berikut." }],
+  assets: [{ id: "a1", kind: "audio", uri: "blob://a1", durationMs: 9000, transcript: "Perhatikan bentuk aljabar berikut." }, { id: "page-1", kind: "canva_page", uri: "blob://page-1", pageNumber: 1, sha256: "a".repeat(64) }],
   academicChecks: [{ id: "check-1", claim: "Variabel menyatakan nilai yang belum diketahui.", sourceReference: "lesson-source#concept-1", category: "definition", decision: "verified", verificationMethod: "human", evidence: "Ditinjau terhadap sumber pembelajaran.", reviewerId: "academic-reviewer-1" }],
   scenes: [{
     id: "s1", title: "Contoh", learningObjective: "Mengenali variabel",
     startMs: 0, endMs: 12000, narrationText: "Perhatikan bentuk aljabar berikut.",
-    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], academicCheckIds: ["check-1"], canvaPage: 1, audioAssetId: "a1"
+    expectedWordsPerMinute: 125, pauseMs: 0, requiredVisualTerms: [], academicCheckIds: ["check-1"], canvaPage: 1, canvaAssetId: "page-1", audioAssetId: "a1"
   }]
 };
 
@@ -164,4 +164,34 @@ describe("pre-render deterministic validator", () => {
     const result = validateManifest(manifest);
     expect(result.findings.some((finding) => finding.code === "CHECKPOINT_ANSWER_LEAK_DETECTED" && finding.severity === "P0")).toBe(true);
   });
+  it("accepts a trusted template scene without Canva while checking its visual text", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].canvaPage = undefined;
+    manifest.scenes[0].canvaAssetId = undefined;
+    manifest.scenes[0].visualTemplate = { kind: "place_value", title: "Nilai tempat", number: "10.000", positions: [
+      { label: "Puluh ribuan", digit: "1", value: "10.000" }, { label: "Ribuan", digit: "0", value: "0" },
+      { label: "Ratusan", digit: "0", value: "0" }, { label: "Puluhan", digit: "0", value: "0" },
+      { label: "Satuan", digit: "0", value: "0" }
+    ] };
+    manifest.scenes[0].requiredVisualTerms = ["Puluh ribuan", "10.000"];
+    expect(validateManifest(manifest).status).toBe("PASS");
+    manifest.scenes[0].requiredVisualTerms = ["koefisien"];
+    expect(validateManifest(manifest).findings.some(finding => finding.code === "TEMPLATE_REQUIRED_TERMS_MISSING")).toBe(true);
+  });
+
+  it("rejects a scene that mixes Canva and template visual sources", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].visualTemplate = { kind: "title_card", title: "Bentuk Aljabar" };
+    expect(validateManifest(manifest).findings.some(finding => finding.code === "SCENE_VISUAL_SOURCE_CONFLICT")).toBe(true);
+  });
+
+  it("detects checkpoint answer leakage from a deterministic template", () => {
+    const manifest = structuredClone(base);
+    manifest.scenes[0].visualTemplate = { kind: "checkpoint", title: "Latihan", prompt: "Jawab 6a", instruction: "Jawaban: 6a" };
+    manifest.scenes[0].canvaAssetId = undefined;
+    manifest.scenes[0].canvaPage = undefined;
+    manifest.scenes[0].checkpoint = { id: "cp-template", prompt: "Sederhanakan", maxResponseChars: 500, answerMustRemainHidden: true, forbiddenAnswerTerms: ["6a"] };
+    expect(validateManifest(manifest).findings.some(finding => finding.code === "CHECKPOINT_ANSWER_LEAK_DETECTED" && finding.severity === "P0")).toBe(true);
+  });
+
 });
