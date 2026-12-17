@@ -7,7 +7,7 @@ import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 const chapterCode = (process.argv[2] ?? "").toUpperCase();
 const sessionId = (process.argv[3] ?? "").toUpperCase();
 if (!/^G04-M0[1-9]$/.test(chapterCode) || !/^M\d{2}-C\d-O[123]$/.test(sessionId)) {
-  throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 pilot only).");
+  throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 O1 pilot only).");
 }
 const env = process.env;
 if (!env.GEMINI_CREDENTIALS_JSON && !env.GEMINI_API_KEYS_JSON && !env.GEMINI_API_KEYS && !env.GEMINI_API_KEY) {
@@ -71,6 +71,18 @@ const result = await generateGeminiJson({
   maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
 });
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
+const sourceFileText = {
+  "raw-materials.md": source.rawMaterials,
+  "thematic-concept.md": source.thematicConcept,
+  "references.md": source.references,
+  "grade-4-9-session-planning.md": source.curriculum,
+  "G04-SESSION-STUDENT-DELIVERY-MAP.md": source.deliveryMap
+};
+for (const alignment of result.data.studentLesson.sourceAlignment) {
+  if (!sourceFileText[alignment.sourceFile]?.includes(alignment.section)) {
+    throw new Error("Source alignment section is not present in the pinned source file: " + alignment.sourceFile + " :: " + alignment.section);
+  }
+}
 const usage = result.usage;
 if (!usage || !Number.isFinite(usage.promptTokenCount) || !Number.isFinite(usage.candidatesTokenCount)) {
   throw new Error("Provider usage metadata is missing; refusing to save an unmetered AI draft.");
@@ -102,7 +114,25 @@ const manifest = {
   },
   approval: { academic: "PENDING", owner: "PENDING", externalAudit: "NOT_RUN" }
 };
-await mkdir(outputDir, { recursive: true });
+await mkdir(path.dirname(outputDir), { recursive: true });
+try {
+  await mkdir(outputDir);
+} catch (error) {
+  if (error?.code !== "EEXIST") throw error;
+  const priorManifest = JSON.parse(await readFile(path.join(outputDir, "generation-manifest.json"), "utf8"));
+  if (priorManifest.sourceFingerprint !== sourceFingerprint || priorManifest.outputFingerprint !== outputFingerprint) {
+    throw new Error("Existing content-addressed draft directory has mismatched fingerprints; refusing overwrite.");
+  }
+  process.stdout.write(JSON.stringify({
+    status: "IDEMPOTENT_SKIP_EXISTING_DRAFT",
+    chapterCode,
+    sessionId,
+    outputDir: path.relative(process.cwd(), outputDir),
+    sourceFingerprint,
+    outputFingerprint
+  }, null, 2) + "\\n");
+  process.exit(0);
+}
 async function writeAtomic(fileName, content) {
   const target = path.join(outputDir, fileName);
   const temp = target + ".tmp-" + process.pid;
