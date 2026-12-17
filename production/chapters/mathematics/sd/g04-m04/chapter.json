@@ -5,7 +5,7 @@
   "program": "Reguler",
   "level": "sd",
   "grade": "Kelas 4 SD",
-  "canonicalTitle": "Faktor, kelipatan, pola bilangan",
+  "canonicalTitle": "Faktor, kelipatan, pola, nilai belum diketahui",
   "thematicTitleProposal": "Kota Numeria: Festival Pola dan Mesin Kelipatan",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
@@ -29,7 +29,7 @@
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
-    "sessionPlanSource": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
+    "sessionPlanSource": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "mathFastMethod": {
     "required": true,
@@ -56,8 +56,8 @@
     "onlineSessions": 3,
     "manualSessions": 1,
     "totalSessions": 4,
-    "status": "BASELINE_RECONCILED_PENDING_WORKLOAD_VALIDATION",
-    "source": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-ARCHITECTURE.md"
+    "status": "CANONICAL_ALLOCATION_RECONCILED_PENDING_ACADEMIC_VALIDATION",
+    "source": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "academicReview": {
     "status": "PENDING",
@@ -66,5 +66,6 @@
   "externalAudit": {
     "status": "NOT_RUN",
     "required": true
-  }
+  },
+  "dossierTitleAlias": "Faktor, kelipatan, pola bilangan"
 }
