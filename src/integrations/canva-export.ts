@@ -51,8 +51,9 @@ export class CanvaExportClient{
  async exportPngPages(designId:string,pageNumbers:number[],signal?:AbortSignal):Promise<CanvaExportResult>{
   if(!/^D[a-zA-Z0-9_-]{10}$/.test(designId))throw new Error("Canva design ID is invalid.");
   if(!pageNumbers.length||new Set(pageNumbers).size!==pageNumbers.length||pageNumbers.some(n=>!Number.isSafeInteger(n)||n<1))throw new Error("Canva page numbers must be unique positive integers.");
+  const orderedPages=[...pageNumbers].sort((a,b)=>a-b);
   const token=await this.getAccessToken();
-  const create=await this.fetcher("https://api.canva.com/rest/v1/exports",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({design_id:designId,format:{type:"png",pages:pageNumbers}}),signal:abortSignal(signal)});
+  const create=await this.fetcher("https://api.canva.com/rest/v1/exports",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({design_id:designId,format:{type:"png",pages:orderedPages}}),signal:abortSignal(signal)});
   const created=await jsonResponse<CanvaExportResponse>(create,"Canva export creation");
   const job=created.job;if(!job?.id)throw new Error("Canva export response is missing its job ID.");
   const deadline=Date.now()+this.maxWaitMs;let current=job;
@@ -63,7 +64,7 @@ export class CanvaExportClient{
    current=(await jsonResponse<CanvaExportResponse>(statusResponse,"Canva export status")).job??{};
   }
   if(current.status==="failed")throw new Error("Canva export failed: "+(current.error?.code??"unknown")+" "+(current.error?.message??""));
-  if(current.status!=="success"||!Array.isArray(current.urls)||current.urls.length!==pageNumbers.length)throw new Error("Canva export completed without one PNG download URL per requested page.");
+  if(current.status!=="success"||!Array.isArray(current.urls)||current.urls.length!==orderedPages.length)throw new Error("Canva export completed without one PNG download URL per requested page.");
   const pages:CanvaExportPage[]=[];
   for(let index=0;index<current.urls.length;index++){
    const url=safeCanvaDownloadUrl(current.urls[index]);
@@ -76,7 +77,7 @@ export class CanvaExportClient{
    const bytes=new Uint8Array(await response.arrayBuffer());
    if(bytes.byteLength<8||bytes.byteLength>this.maxPageBytes)throw new Error("Canva PNG export has an invalid or excessive byte size.");
    if(bytes[0]!==137||bytes[1]!==80||bytes[2]!==78||bytes[3]!==71||bytes[4]!==13||bytes[5]!==10||bytes[6]!==26||bytes[7]!==10)throw new Error("Canva export response does not contain a valid PNG signature.");
-   pages.push({pageNumber:pageNumbers[index],bytes,sha256:sha256(bytes),byteSize:bytes.byteLength,mimeType:"image/png"});
+   pages.push({pageNumber:orderedPages[index],bytes,sha256:sha256(bytes),byteSize:bytes.byteLength,mimeType:"image/png"});
   }
   return{designId,exportJobId:job.id,pages};
  }
