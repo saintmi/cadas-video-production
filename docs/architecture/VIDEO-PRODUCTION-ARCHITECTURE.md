@@ -250,3 +250,10 @@ Compatibility decision:
 - Root composition declares its ID, dimensions and duration. Direct media/caption clips use the clip lifecycle; audio tracks remain separate from the visual clip layer.
 - The 1080p CI smoke passed HyperFrames checks (10/10 samples; 8/8 WCAG AA; zero errors/warnings) and CADAS post-render QA (zero findings). BeginFrame capture on software GPU rendered a 4-second, 1080p output in 4.8 seconds. A place-value scene is included in the next smoke iteration.
 - Candidate renderer image disables HyperFrames telemetry and disables low-memory capture mode by default; `CADAS_HYPERFRAMES_LOW_MEMORY_MODE=true` remains an explicit fallback if the target host has insufficient memory. Do not expose the renderer's browser/UI endpoints publicly.
+
+
+### 11.12 Automatic CADAS brand lockup (2026-12-17)
+
+- HyperFrames project input accepts an optional branding object. The queue stages the official repository logo as a registered, SHA-256-pinned image asset; the composition adds a persistent logo and `lescadas.net` footer across the full duration.
+- The logo is copied into the isolated renderer image from `assets/branding/cadas-logo.png`; no runtime remote logo fetch or external dependency is required. The project manifest records the branding configuration.
+- Automated unit tests cover asset registration, lockup rendering and fail-closed behavior for invalid logos. This is implemented for the HyperFrames candidate path; legacy FFmpeg parity and a branded full-lesson output remain pilot acceptance gates.
