@@ -120,7 +120,7 @@ if (usageSidecarValue) {
   await writeFile(usageSidecar, JSON.stringify({
     model: result.model, responseId: result.responseId, usage: result.usage,
     attempts: result.attempts, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId
-  }) + "\\n", { flag: "wx", mode: 0o600 });
+  }) + "\n", { flag: "wx", mode: 0o600 });
 }
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
