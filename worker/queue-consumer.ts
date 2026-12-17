@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import { Pool, type PoolClient } from "pg";
@@ -170,6 +170,11 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
     } else if (renderEngine === "hyperframes") {
       const projectAssets: Array<{ id:string; kind:"image"|"audio"; relativePath:string; sha256:string; mimeType:string }> = [];
       const assetFiles: Array<{ id:string; path:string }> = [];
+      const brandLogoPath=path.resolve(process.cwd(),"assets/branding/cadas-logo.png");
+      const brandLogoBytes=new Uint8Array(await readFile(brandLogoPath));
+      const brandLogoId="cadas-brand-logo-v1";
+      projectAssets.push({id:brandLogoId,kind:"image",relativePath:"assets/cadas-brand-logo.png",sha256:createHash("sha256").update(brandLogoBytes).digest("hex"),mimeType:"image/png"});
+      const assetFiles: Array<{ id:string; path:string }> = [{id:brandLogoId,path:brandLogoPath}];
       const projectScenes: Array<{ id:string; startMs:number; durationMs:number; visualAssetId?:string; template?:HyperFramesSceneTemplate; audioAssetId?:string; audioDurationMs?:number }> = [];
       for (let index = 0; index < scenes.length; index += 1) {
         const sourceScene = manifest.scenes[index];
@@ -201,7 +206,7 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
       }
       const expectedProjectDurationMs = manifest.targetDurationMs ?? Math.max(...manifest.scenes.map(scene => scene.endMs));
       await renderHyperFramesVideo({
-        project:{ title:"CADAS " + job.video_id, width:manifest.width, height:manifest.height, fps:30, durationMs:expectedProjectDurationMs, assets:projectAssets, scenes:projectScenes },
+        project:{ title:"CADAS " + job.video_id, width:manifest.width, height:manifest.height, fps:30, durationMs:expectedProjectDurationMs, assets:projectAssets, scenes:projectScenes, branding:{logoAssetId:brandLogoId,website:"lescadas.net"} },
         assetFiles,
         outputPath,
         workRoot,
