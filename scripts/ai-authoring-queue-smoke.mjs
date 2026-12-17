@@ -81,6 +81,8 @@ try {
   const workerId = "ai-worker-ci-success";
   await claim(first.id, workerId);
   const heartbeat = await client.query("SELECT cadas_video.heartbeat_ai_authoring_job($1,$2,30) AS alive", [first.id, workerId]);
+  const budgetAllowed = await client.query("SELECT cadas_video.ai_authoring_cost_within_budget($1,$2,1000,1000) AS allowed", [first.id, workerId]);
+  assert(budgetAllowed.rows[0].allowed === true, "AI worker budget preflight rejected a within-budget attempt");
   assert(heartbeat.rows[0].alive === true, "AI worker heartbeat failed");
   const artifact = await client.query(
     "INSERT INTO cadas_video.ai_authoring_artifacts(ai_authoring_job_id,artifact_type,storage_uri,sha256,mime_type,byte_size) VALUES($1,'private_assessment','private://ci/teacher-key.json',$2,'application/json',64) RETURNING id",
@@ -118,6 +120,8 @@ try {
   const budgetJob = await enqueue({ key:"ai-queue-ci-budget-block-001", budget:0.0001 });
   const budgetWorker = "ai-worker-ci-budget";
   await claim(budgetJob.id, budgetWorker);
+  const budgetPreflight = await client.query("SELECT cadas_video.ai_authoring_cost_within_budget($1,$2,1000,1000) AS allowed", [budgetJob.id, budgetWorker]);
+  assert(budgetPreflight.rows[0].allowed === false, "AI worker budget preflight allowed an over-budget attempt");
   const budgetStatus = await finish(budgetJob.id, budgetWorker, true, {
     promptTokens:1000, outputTokens:1000, responseId:"ci-budget-response",
     resultManifest:{ studentLesson:"private://ci/student-budget.json" }
