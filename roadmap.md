@@ -1,3 +1,23 @@
+## 24.15 Exact-head verification refresh — PR #32 documentation commits (2026-12-17)
+
+**Current PR head:** `f68b4de3257bdc3f3190f42b5155dc5b126afc4c`; PR [#32](https://github.com/saintmi/cadas-video-production/pull/32) remains open and unmerged at this verification snapshot. Base remains `main` at `04755370697293baf199b087f5f70e17847801c5`. Documentation additions in this PR are on the feature branch, not yet on `main`.
+
+**Exact-head CI:** [Run #50045120814](https://github.com/saintmi/cadas-video-production/actions/runs/50045120814), run number 1782, event `pull_request`, head SHA matches this record, completed **SUCCESS, 6/6 jobs PASS**:
+- `verify`
+- `database-migration-smoke`
+- `api-container-smoke`
+- `renderer-container-smoke`
+- `ai-authoring-worker-container-smoke`
+- `player-browser-smoke` (Chromium)
+
+**Exact-head Vercel:** deployment `dpl_FYPwdKUEAT7Ey18wXnTExiUv68cm`, preview commit `f68b4de...`, state **READY**; GitHub combined status context `Vercel` = **success**. This supersedes the earlier rate-limit failure recorded in 24.14 for an older head. Preview is not a production AI-worker deployment and is not evidence of real Gemini execution.
+
+**Repository state and merge policy:** repository permits squash merge; auto-merge is disabled. Branch protection status-checks endpoint is not reporting required checks (protection metadata currently says enforcement off), but the PR itself is mergeable and both exact-head CI and Vercel checks are green. Merge is now technically eligible; perform an expected-head-SHA guarded squash merge, then independently verify merge SHA, `main` head and post-merge CI. Never reuse the earlier head SHA if PR branch moves.
+
+**Operational boundary unchanged:** no persistent database migration, production queue configuration, worker deployment/scale-up, real Gemini call, budget spend, or source/API enqueue was performed. AI queue remains disabled by default. CI uses disposable PostgreSQL/S3 only. Pricing, quota-project mapping and owner approval must be verified explicitly before any paid generation. G04-M01 remains academic HOLD; the worker produces draft artifacts only.
+
+---
+
 ## 24.14 Durable AI authoring queue + worker implementation (2026-12-17)
 
 **Implementation branch:** `feat/ai-authoring-worker-runtime-2026-12-17`; tracked in [PR #32](https://github.com/saintmi/cadas-video-production/pull/32), currently open pending repository branch protection's Vercel check. Exact head at this record: `7ff146a35ad9cf3e8ea47b828de0482b6215b24e`; base `main` includes durable queue PR #30 merged at `04755370697293baf199b087f5f70e17847801c5`. This section records verified branch/CI facts and must be refreshed if the PR head changes.
