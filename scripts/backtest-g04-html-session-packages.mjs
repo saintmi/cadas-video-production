@@ -81,6 +81,17 @@ for (let number = 1; number <= 9; number += 1) {
     if (!html.includes('data-field="guided"') || !html.includes('data-field="independent"') || !html.includes('data-field="transfer"')) {
       failures.push({ code, sessionId, issue: "required guided/independent/transfer fields missing" });
     }
+    if (code === "G04-M01") {
+      const expectedSections = {
+        "M01-C1-O1": ["A"],
+        "M01-C1-O2": ["B", "D"],
+        "M01-C1-O3": ["C", "E"],
+      }[sessionId];
+      const actualSections = [...html.matchAll(/### ([A-E])\\./g)].map((match) => match[1]);
+      if (!expectedSections || JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
+        failures.push({ code, sessionId, issue: "M01 session HTML must contain only its assigned student lesson sections", expectedSections, actualSections });
+      }
+    }
     totalBuilt += 1;
   }
   chapters.push({ code, onlineSessions: online.length, builtSessionHtml: actualFiles.length });
