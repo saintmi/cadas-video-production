@@ -21,6 +21,7 @@ const appContext = async (userId, subject, platformAdmin = false) =>
 const workerContext = async (workerId, audience = "cadas-video-ai-worker") =>
   setContext("app.worker_context", { audience, workerId, expiresAt:Math.floor(Date.now()/1000)+90 }, workerSecret);
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
+let projectId;
 const jobIds = new Set();
 
 async function enqueue({ key, budget = 0.05, maxPrompt = 30000, maxOutput = 12000 }) {
