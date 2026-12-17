@@ -194,6 +194,7 @@ jobs:
           path: |
             /tmp/cadas-hyperframes-work/hyperframes-smoke.mp4
             /tmp/cadas-hyperframes-work/hyperframes-smoke-report.json
+            /tmp/cadas-hyperframes-work/hyperframes-smoke-brand-proof.png
           if-no-files-found: ignore
           retention-days: 3
 
