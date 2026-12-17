@@ -6,7 +6,7 @@ import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 
 const chapterCode = (process.argv[2] ?? "").toUpperCase();
 const sessionId = (process.argv[3] ?? "").toUpperCase();
-if (chapterCode !== "G04-M01" || !/^M\\d{2}-C\\d-O1$/.test(sessionId)) {
+if (chapterCode !== "G04-M01" || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
   throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 O1 pilot only).");
 }
 const env = process.env;
@@ -54,9 +54,9 @@ if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !stu
   throw new Error("Student-only raw-materials excerpt is incomplete; refusing to invoke the model.");
 }
 if (metadata.chapterCode !== chapterCode || metadata.program !== "Reguler") throw new Error("Chapter metadata does not identify the requested Regular Mathematics chapter.");
-const sessionRows = source.deliveryMap.split(/\\r?\\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
+const sessionRows = source.deliveryMap.split(/\r?\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
 if (sessionRows.length !== 1) throw new Error("Expected exactly one canonical delivery-map row for " + sessionId + ".");
-const planningSection = source.curriculum.split(/\\r?\\n/).filter((line) => line.includes(chapterCode + " |"));
+const planningSection = source.curriculum.split(/\r?\n/).filter((line) => line.includes(chapterCode + " |"));
 if (planningSection.length !== 1) throw new Error("Expected exactly one canonical curriculum planning row for " + chapterCode + ".");
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const sourceSnapshot = {
@@ -77,15 +77,15 @@ const prompt = [
   "Requested session: " + sessionId,
   "Source fingerprint: " + sourceFingerprint,
   "IMPORTANT STATUS: " + (metadata.productionStatus ?? "UNKNOWN") + ". This is draft generation only; no academic approval is implied.",
-  "CHAPTER METADATA:\\n" + source.metadata,
-  "CANONICAL CURRICULUM ROW:\\n" + planningSection[0],
-  "DELIVERY MAP ROW:\\n" + sessionRows[0],
-  "REFERENCES:\\n" + source.references,
-  "STUDENT-ONLY RAW MATERIALS EXCERPT (teacher-only sections excluded):\\n" + studentRawMaterials,
-  "THEMATIC CONCEPT (deprecated historical session map excluded):\\n" + studentThematicConcept,
-  "ACADEMIC CONTENT STANDARD:\\n" + source.academicStandard,
+  "CHAPTER METADATA:\n" + source.metadata,
+  "CANONICAL CURRICULUM ROW:\n" + planningSection[0],
+  "DELIVERY MAP ROW:\n" + sessionRows[0],
+  "REFERENCES:\n" + source.references,
+  "STUDENT-ONLY RAW MATERIALS EXCERPT (teacher-only sections excluded):\n" + studentRawMaterials,
+  "THEMATIC CONCEPT (deprecated historical session map excluded):\n" + studentThematicConcept,
+  "ACADEMIC CONTENT STANDARD:\n" + source.academicStandard,
   "Return exactly the JSON contract in the system instruction. Do not omit any required field."
-].join("\\n\\n---\\n\\n");
+].join("\n\n---\n\n");
 const promptTokenCeiling = Number(env.AI_MAX_PROMPT_TOKENS ?? 30000);
 const outputTokenCeiling = Number(env.AI_MAX_OUTPUT_TOKENS ?? 12000);
 if (prompt.length > promptTokenCeiling * 4) throw new Error("Prompt exceeds the conservative character ceiling; split/review source input before provider invocation.");
@@ -116,10 +116,10 @@ if (!usage || !Number.isFinite(usage.promptTokenCount) || !Number.isFinite(usage
 if (usage.promptTokenCount > promptTokenCeiling || usage.candidatesTokenCount > outputTokenCeiling) {
   throw new Error("AI token ceiling exceeded; refusing to save the generated draft.");
 }
-const studentText = JSON.stringify(result.data.studentLesson, null, 2) + "\\n";
-const privateText = JSON.stringify(result.data.privateAssessment, null, 2) + "\\n";
+const studentText = JSON.stringify(result.data.studentLesson, null, 2) + "\n";
+const privateText = JSON.stringify(result.data.privateAssessment, null, 2) + "\n";
 const privateAssessmentSha256 = sha256(privateText);
-const outputFingerprint = sha256(studentText + "\\0" + privateText);
+const outputFingerprint = sha256(studentText + "\0" + privateText);
 const outputDir = path.resolve(root, "outputs/ai-drafts", sessionId, sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16));
 const privateFileName = sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16) + ".json";
 const privateTarget = path.join(privateRoot, chapterCode, sessionId, privateFileName);
@@ -170,7 +170,7 @@ async function writeImmutable(target, content) {
 }
 await writeImmutable(path.join(privateRoot, chapterCode, sessionId, privateFileName), privateText);
 await writeImmutable(path.join(outputDir, "student-lesson.json"), studentText);
-await writeImmutable(path.join(outputDir, "generation-manifest.json"), JSON.stringify(manifest, null, 2) + "\\n");
+await writeImmutable(path.join(outputDir, "generation-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 process.stdout.write(JSON.stringify({
   status: manifest.status,
   chapterCode,
@@ -183,4 +183,4 @@ process.stdout.write(JSON.stringify({
   usage: manifest.usage,
   attempts: result.attempts,
   privateAssessmentStorage: "EXTERNAL_PRIVATE_DIRECTORY"
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
