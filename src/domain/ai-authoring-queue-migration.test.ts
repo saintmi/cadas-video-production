@@ -24,6 +24,8 @@ describe("dedicated durable AI authoring queue migration", () => {
   it("requires an immutable approved pricing version and calculates cost from token usage", () => {
     expect(migration).toContain("CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_pricing_policies");
     expect(migration).toContain("AI pricing policies are immutable");
+    expect(migration).toContain("register_ai_authoring_pricing_policy");
+    expect(migration).toContain("current_platform_admin()");
     expect(migration).toContain("active, approved provider pricing policy required for this model");
     expect(migration).toContain("v_attempt_cost := round((p_prompt_tokens::numeric * v_policy.input_usd_per_million_tokens");
     expect(migration).toContain("estimated_cost_total_usd = v_total_cost");
