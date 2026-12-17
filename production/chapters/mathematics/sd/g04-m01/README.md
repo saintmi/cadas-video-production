@@ -2,7 +2,7 @@
 
 **Matematika · Reguler · Kelas 4 SD**
 
-Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 telah memiliki automated/browser QA; status akademik tetap DRAFT sampai audit independen dan bukti persetujuan yang diwajibkan tersedia.
+Dossier ini dibuat dari mapping sumber yang dipin. HTML kandidat dan seluruh evidence QA otomatis harus tetap dihasilkan serta dikirim ke Dashboard Latihan Soal aplikasi utama, termasuk saat audit berstatus HOLD/FAIL. Status audit adalah evidence, bukan gerbang persetujuan produksi. Keputusan revisi, PASS guru/siswa trial, kuorum, dan Full Release hanya dikelola aplikasi utama.
 
 ## Tiga dokumen kerja
 - [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
@@ -19,7 +19,8 @@ Dossier ini dibuat dari mapping sumber yang dipin. Preview HTML animasi G04-M01 
 - Audio Charon nyata: PENDING kredensial (`CADAS_AUDIO_BASE_URL`, `CADAS_AUDIO_TOKEN`); naskah TTS (`outputs/sessions/*/narration-tts.txt`) siap dikirim ke Voice Studio begitu kredensial tersedia.
 - Video MP4/audio final: NOT AVAILABLE; slot video belum berisi media final yang lolos QA.
 - YouTube: belum ada publikasi nyata yang diverifikasi.
-- Release: HOLD.
+- Candidate delivery: wajib masuk Dashboard Latihan Soal di `cadas-cara-cerdas`; HOLD/FAIL tetap terlihat sebagai evidence. Eksekusi HTML hanya diizinkan setelah app-side automatic safety/integrity gate menyatakan aman.
+- Final release: hanya diputuskan aplikasi utama setelah kuorum trial minimum 2 guru + 2 siswa pada hash artefak yang sama; tidak ada persetujuan manusia di repository produksi.
 
 ## Audit independen — siap dijalankan
 - [External Audit Prompt](qa/EXTERNAL-AUDIT-PROMPT.md) adalah instruksi audit independen, evidence-first, untuk **repository `saintmi/cadas-video-production` saja**. Audit mencakup item matematika, kurikulum, pedagogi, cross-map, keamanan HTML, aksesibilitas, media, YouTube, dan uji mutasi validator.
@@ -46,4 +47,4 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 - Create that record only after successful upload using `npm run youtube:publish -- <final.mp4> <youtube-metadata.json> production/chapters/mathematics/sd/g04-m01/outputs/youtube-publications/<SESSION-ID>.json`.
 - Publisher checks authorized channel ID, uploaded resource, thumbnail, playlist, and source MP4 hash. Public release additionally requires `YOUTUBE_PUBLIC_RELEASE_APPROVED=true`.
 - Required secure environment values: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_EXPECTED_CHANNEL_ID`, `YOUTUBE_PRIVACY_STATUS`, `YOUTUBE_MADE_FOR_KIDS`. Never commit these values.
-- No final MP4/audio or verified YouTube upload currently exists. Academic and human release approvals remain pending; status is HOLD.
+- No final MP4/audio or verified YouTube upload currently exists. Production does not collect academic or owner approvals. Academic audit evidence is forwarded with the candidate; app-side trial workflow owns all human decisions and final Full Release.
