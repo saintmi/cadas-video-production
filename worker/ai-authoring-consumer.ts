@@ -29,7 +29,8 @@ async function asWorker<T>(pool:Pool,workerId:string,key:Buffer,fn:(client:PoolC
 export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"provider"|"model_id"|"request_manifest">):void{
   if(job.chapter_code!=="G04-M01"||!/^M01-C[1-9]-O1$/.test(job.session_id))throw new Error("AI worker pilot is restricted to G04-M01 online O1 sessions.");
   if(job.provider!=="google_gemini")throw new Error("Unsupported AI authoring provider.");
-  if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id||typeof job.request_manifest.sourceFingerprint!=="string")throw new Error("Request manifest chapter/session/source fingerprint is incomplete.");
+  if(typeof job.request_manifest.sourceFingerprint!=="string")throw new Error("Request manifest source fingerprint is incomplete.");
+  if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id)throw new Error("Request manifest chapter/session identity does not match the queue row.");
 }
 export function classifyAiError(error:unknown):{code:string;message:string}{
   const e=error as {message?:string;stderr?:string;code?:string};
