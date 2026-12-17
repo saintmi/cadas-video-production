@@ -104,6 +104,13 @@ export class S3ObjectStorage {
     return { sha256: digest, byteSize: bytes.byteLength };
   }
 
+  uriForKey(key: string): string {
+    if (!key || key.split("/").some((part) => !part || part === "." || part === "..") || key.includes("\\0")) {
+      throw new Error("Object key is invalid.");
+    }
+    return "s3://" + this.config.bucket + "/" + key;
+  }
+
   async deleteObject(uri: string): Promise<void> {
     const key = parseObjectUri(uri, this.config.bucket);
     const request = this.signedRequest("DELETE", key, sha256(""));
