@@ -11,7 +11,7 @@ describe("Canva export adapter",()=>{
    .mockResolvedValueOnce(new Response(png,{status:200,headers:{"content-type":"image/png"}}))
    .mockResolvedValueOnce(new Response(png,{status:200,headers:{"content-type":"image/png"}}));
   const client=new CanvaExportClient(async()=>"test-token",{fetcher,pollIntervalMs:0,maxWaitMs:1000});
-  const result=await client.exportPngPages("DAHdPUEymow",[1,2]);
+  const result=await client.exportPngPages("DAHdPUEymow",[2,1]);
   expect(result.exportJobId).toBe("export-1");expect(result.pages.map(p=>p.pageNumber)).toEqual([1,2]);expect(result.pages[0].sha256).toMatch(/^[a-f0-9]{64}$/);expect(result.pages[0].byteSize).toBe(png.length);
   expect(fetcher.mock.calls[0][0]).toBe("https://api.canva.com/rest/v1/exports");
   expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body)).format.pages).toEqual([1,2]);
