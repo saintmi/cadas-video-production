@@ -357,7 +357,7 @@ AS $$
 DECLARE v_updated_id uuid;
 BEGIN
   IF cadas_video.current_ai_worker_id() IS DISTINCT FROM p_worker_id THEN RAISE EXCEPTION 'authenticated AI worker identity required'; END IF;
-  IF p_lease_seconds<10 OR p_lease_seconds>3600 THEN RAISE EXCEPTION 'lease_seconds must be between 10 and 3600'; END IF;
+  IF p_lease_seconds IS NULL OR p_lease_seconds<10 OR p_lease_seconds>3600 THEN RAISE EXCEPTION 'lease_seconds must be between 10 and 3600'; END IF;
   UPDATE cadas_video.ai_authoring_jobs SET status='running',heartbeat_at=now(),lease_expires_at=now()+make_interval(secs=>p_lease_seconds)
   WHERE id=p_job_id AND worker_id=p_worker_id AND status IN ('leased','running') AND lease_expires_at>now()
   RETURNING id INTO v_updated_id;
