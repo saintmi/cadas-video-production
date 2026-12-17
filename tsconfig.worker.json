@@ -24,6 +24,7 @@
     "worker/ai-authoring-consumer.ts",
     "src/integrations/hyperframes.ts",
     "worker/hyperframes-render.ts",
-    "worker/hyperframes-smoke.ts"
+    "worker/hyperframes-smoke.ts",
+    "worker/canva-export-import.ts"
   ]
 }
