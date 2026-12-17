@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { access, copyFile, lstat, mkdir, mkdtemp, realpath, rm, stat, writeFile } from "node:fs/promises";
+import { access, copyFile, lstat, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { buildHyperFramesProject, type HyperFramesAsset, type HyperFramesProjectInput } from "../src/integrations/hyperframes.js";
+import { buildHyperFramesProject, type HyperFramesProjectInput } from "../src/integrations/hyperframes.js";
 
 export type HyperFramesLocalAsset = { id:string; path:string };
 export type HyperFramesRenderOptions = {
