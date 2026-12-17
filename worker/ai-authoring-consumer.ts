@@ -144,7 +144,7 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     const uploaded:Uploaded[]=[];
     for(const f of draft.files){
       const objectKey=prefix+"/"+f.type+"-"+path.basename(f.path);
-      const objectUri="s3://"+process.env.OBJECT_STORAGE_BUCKET+"/"+objectKey;
+      const objectUri=storage.uriForKey(objectKey);
       // Record the deterministic key before PUT: a timeout can occur after the
       // object store accepted the write but before the client received its response.
       attemptedObjectUris.push(objectUri);
