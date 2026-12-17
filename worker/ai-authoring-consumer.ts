@@ -75,7 +75,7 @@ async function runDraft(job:AiJob,root:string,privateDir:string,signal:AbortSign
   const model=process.env.GEMINI_MODEL_ID??"gemini-3.8-flash";
   if(job.model_id!==model)throw new Error("Queued model ID differs from the worker's configured Gemini model.");
   if(!process.env.GEMINI_CREDENTIALS_JSON?.trim())throw new Error("AI worker requires GEMINI_CREDENTIALS_JSON with verified Google Cloud project IDs; legacy unprojected key pools are not accepted.");
-  const env={...process.env,CADAS_PRIVATE_ASSESSMENT_DIR:privateDir,AI_MAX_PROMPT_TOKENS:String(job.max_prompt_tokens),AI_MAX_OUTPUT_TOKENS:String(job.max_output_tokens)};
+  const env={...process.env,CADAS_PRIVATE_ASSESSMENT_DIR:privateDir,CADAS_AI_USAGE_SIDECAR:path.join(path.dirname(privateDir),"provider-usage.json"),AI_MAX_PROMPT_TOKENS:String(job.max_prompt_tokens),AI_MAX_OUTPUT_TOKENS:String(job.max_output_tokens)};
   const generated=await execFileAsync(process.execPath,["scripts/generate-g04-session-draft.mjs",job.chapter_code,job.session_id,job.source_fingerprint],{cwd:root,env,signal,timeout:15*60_000,maxBuffer:8*1024*1024});
   const summary=parseOutput(generated.stdout),outputDir=path.resolve(root,String(summary.outputDir));
   const allowed=path.resolve(root,"production/chapters/mathematics/sd/g04-m01/outputs/ai-drafts")+path.sep;
@@ -155,6 +155,14 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     if(status!=="succeeded")throw new Error("AI queue completion returned "+status);
     process.stdout.write(JSON.stringify({event:"ai_authoring.succeeded",jobId:job.id,chapterCode:job.chapter_code,sessionId:job.session_id,artifactCount:uploaded.length,usage,status:"DRAFT_NOT_APPROVED"})+"\n");
   }catch(error){
+    if(!usage){
+      try{
+        const sidecar=JSON.parse(await readFile(path.join(dir,"provider-usage.json"),"utf8"));
+        if(Number.isFinite(sidecar.usage?.promptTokenCount)&&Number.isFinite(sidecar.usage?.candidatesTokenCount)&&typeof sidecar.responseId==="string"){
+          usage={promptTokenCount:sidecar.usage.promptTokenCount,outputTokenCount:sidecar.usage.candidatesTokenCount,responseId:sidecar.responseId};
+        }
+      }catch(sidecarError){if(!(sidecarError&&typeof sidecarError==="object"&&"code" in sidecarError&&(sidecarError as {code?:string}).code==="ENOENT"))process.stderr.write("AI usage sidecar could not be read: "+String(sidecarError)+"\\n");}
+    }
     if(lost){process.stderr.write("AI job "+job.id+" lease lost; leaving it for expiry recovery.\n");return;}
     try{const status=await finish(pool,workerId,key,job,false,error,usage,[]);process.stderr.write(JSON.stringify({event:"ai_authoring.failed",jobId:job.id,status,error:classifyAiError(error)})+"\n");}
     catch(finishError){process.stderr.write("AI failure could not be recorded: "+String(finishError)+"\n");}
