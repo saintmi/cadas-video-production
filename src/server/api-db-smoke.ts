@@ -115,7 +115,7 @@ async function main(): Promise<void> {
         narrationText: "",
         expectedWordsPerMinute: 125,
         pauseMs: 0,
-        canvaPage: 1,
+        visualTemplate: { kind: "title_card", title: "Scene smoke", subtitle: "Template-backed manifest validation" },
         requiredVisualTerms: [],
         academicCheckIds: ["claim-1"]
       }]

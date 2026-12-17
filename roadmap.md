@@ -23,6 +23,7 @@
 
 **Status boundary:** this closes session-content routing and student HTML packaging defects at technical/CI level. It does not mean G04 is ready for student release. All nine dossiers remain academic HOLD/PENDING; final Charon audio, instructional MP4, verified YouTube processing/publication, timed student workload/trial and fresh academic/owner disposition remain outstanding. No real Gemini provider call, production migration, AI queue activation, worker deployment or spend occurred.
 
+
 ---
 
 ## 24.19 PR #41 — session-specific G04-M01 student lesson content (2026-12-17)
@@ -135,10 +136,10 @@ PR #33 merged to `main` as `f1d0a935ef8344f7ee782000ea8ef7665a635dcc`; exact-hea
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — all 36 G04 online-session HTML packages are session-focused and CI-verified (PR #44); all nine chapter dossiers remain academic/media/release HOLD. Not approved for student release.  
-**Audit snapshot:** 2026-12-17 (independent full audit dated 2026-12-14 retained as historical baseline; implementation evidence refreshed through PR #44).  
-**Current `main` baseline:** `94149416047850b29ceba75d5ac1902251833b84`.  
-**Latest verified full CI for `main`:** Run #50078002046 — SUCCESS, 6/6 jobs PASS at `94149416047850b29ceba75d5ac1902251833b84`. All 36 G04 online HTML pages now render session-focused content; academic, real-media and release gates remain open.  
+**Status:** REFINEMENT BASELINE — G04-M01 session-specific HTML routing fixed and CI-verified (PR #41); academic/media/release HOLD remains. G04 has 36 draft HTML session packages; not approved for student release.  
+**Audit snapshot:** 2026-12-17 (independent full audit dated 2026-12-14 retained as historical baseline; implementation evidence refreshed through PR #41).  
+**Current `main` baseline:** `333ea532f99e0eccd50b86d57c446602669b06ba`.  
+**Latest verified full CI for `main`:** Run #50075672185 — SUCCESS, 6/6 jobs PASS at `333ea532f99e0eccd50b86d57c446602669b06ba`. G04-M01 session-specific HTML routing is merged; academic, real-media and release gates remain open.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
@@ -3519,3 +3520,89 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 **Next implementation gate (P0):** connect the durable queue to a dedicated AI worker service that (1) claims only signed leases, (2) resolves immutable canonical source snapshots, (3) invokes Gemini with explicit model/token ceilings and provider usage, (4) stores student drafts and teacher assessments in separate private/public storage boundaries, (5) records actual token/cost data under an approved pricing policy, (6) runs the existing session contract and academic/source-alignment validators, and (7) registers immutable artifacts before finishing the job. Add worker integration tests for crash recovery, duplicate delivery, quota cooldown, budget exhaustion, source change invalidation and no private artifact leakage. Only then implement the authenticated producer enqueue API. Do not turn on production generation or apply migration 0012 to persistent DB without explicit owner authorization and a separate operational readiness review.
 
 **G04–G09 scope:** initial production slice remains Mathematics Regular G04, one session at a time, before widening to all 320 allocated Regular online/manual sessions. A green CI or successful draft compile never implies academic approval or student release. G04-M01 remains HOLD under Section 24.13 and its open academic/pilot gates.
+
+
+### 24.20 — HyperFrames / Chalkboard / Canva renderer adoption (2026-12-17)
+
+**Decision and technical ownership**
+- HyperFrames is the primary final-video compositor and renderer. It is Apache-2.0 and exposes CLI/Studio plus core, engine, producer and reusable component catalog. It renders HTML/CSS/JS/media compositions to deterministic MP4.
+- Chalkboard is a specialized optional Manim mathematics explainer pipeline under MIT. It provides design tokens, scene components/templates, script/fact-check/layout/visual-QA stages and checkpointing. It is not the final CADAS master compositor.
+- Canva is the editable design workspace and source of reusable visual assets. CADAS must render immutable exported assets, never temporary thumbnail URLs.
+- CADAS Voice Studio / Charon remains the canonical audio provider. Chalkboard's built-in narrator is not allowed to silently replace it.
+- Existing FFmpeg worker and render queue remain operational until the new adapters pass controlled parity tests.
+
+**Compatibility and integration caveats**
+- The existing Canva adapter is currently metadata/page-thumbnail normalization only. It does not prove production export acquisition. Add export/download, immutable object storage, page mapping, checksum and manifest registration before claiming Canva-to-renderer E2E.
+- Chalkboard's documented pipeline currently uses Anthropic Claude for authoring/review and supports its own narrator backends. Do not assume Gemini compatibility or external Charon timing support. It remains opt-in for controlled mathematics pilots.
+- HyperFrames is the default for story/character, diagram, title, mixed scenes and master composition. Chalkboard/Manim may generate a math segment only after provider, audio, timing and security preflight passes.
+
+**Implementation work packages**
+1. VR-01 Canva export: add production export acquisition and content-addressed object storage; capture design/page IDs, format, dimensions, export revision/time and SHA-256.
+2. VR-02 scene contract: version the engine-neutral scene manifest with scene type, asset IDs/hashes, audio IDs/hash/duration, cues, timing, renderer preference and fallback.
+3. VR-03 HyperFrames worker: pinned container + adapter behind existing render queue; safe project generation, lint/preview/render, artifact registration and audit.
+4. VR-04 Chalkboard adapter: isolated optional runner; provider allowlist, budget/usage reporting, no credential rotation, and no built-in TTS for CADAS production unless explicitly approved.
+5. VR-05 Charon timing: phrase/word alignment sidecar and final master-timeline cue checks.
+6. VR-06 vertical slice: G04-M01 with frozen source and at least 10 representative scenes; compare old FFmpeg, HyperFrames and Chalkboard/Manim where eligible.
+7. VR-07 hardening: render reproducibility, media QA, timeout/cancel, lease-loss behavior, retry/dead-letter, concurrency and resource caps.
+
+**Status at this entry:** architecture decision and acceptance gates are recorded. Initial deterministic HyperFrames composition builder and unit tests have been added under src/integrations/hyperframes.ts; it is not yet wired to CLI/container/queue and no real MP4 render is claimed. Canva production-export acquisition, Chalkboard runner/provider/audio adapter, HyperFrames worker integration, parity benchmark and production activation remain open. Existing FFmpeg and AI-authoring workers remain the verified runtime paths. All new work is candidate-only until CI and real render evidence are retained.
+
+
+### 24.21 — HyperFrames candidate worker vertical slice (2026-12-17)
+
+**Implementation progress (candidate-only):**
+- Corrected the composition generator to follow HyperFrames' real HTML contract: root timeline registration, local GSAP, clip timing, caption overlays, finite duration, and separately measured audio duration.
+- Added `worker/hyperframes-render.ts`: isolated project staging, SHA-256 verification of every copied asset, local-only paths, HyperFrames lint/check, render invocation, cancellation/timeout, and output path containment.
+- Added `worker/Dockerfile.hyperframes`, pinned HyperFrames CLI 0.10.46 and GSAP 3.14.2. The existing FFmpeg image remains intact and remains the default runtime.
+- Added queue routing behind `CADAS_RENDER_ENGINE`; candidate output still uses the existing signed lease, private S3-compatible storage, artifact registration and post-render QA. No new queue or DB migration.
+- Added a real synthetic MP4 smoke harness and dedicated container CI job. Merge/activation is still blocked until CI passes and external Vercel status is reconciled.
+
+**Still open:** production Canva export/download and immutable asset registration; Charon phrase-level timing sidecar; G04-M01 parity pilot; 10-scene visual review; Chalkboard compatibility test; operational cost/throughput and release approval. Do not set the production worker to HyperFrames yet.
+
+
+### 24.22 — Canva export integration and G04 asset/source gate (2026-12-17)
+
+**Canva export adapter implemented (candidate):**
+- `src/integrations/canva-export.ts` creates PNG export jobs through Canva Connect REST API, polls status, downloads the selected pages, validates the HTTPS Canva download host, content type, PNG signature and byte ceiling, and calculates SHA-256.
+- `worker/canva-export-import.ts` plus `npm run canva:export-import -- <designId> <pages> [prefix]` imports selected pages and stores immutable content-addressed bytes in private S3 using the new `S3ObjectStorage.uploadBytes` method. JSON output includes design/page/export job IDs, S3 URI, hash, MIME type and size.
+- OAuth supports a Canva service-app client-credentials token provider with in-memory expiry caching, or a manual access token. Production must use a valid, approved service app/team scope for unattended export. No token is committed. Live export remains unverified until worker credentials are configured and a real transaction is run.
+
+**Canva source discovery:**
+- Existing design `DAHdPUEymow` is “Bentuk Aljabar” (G07-M04, 9 pages, 1920×1080), not the G04-M01 lesson. Existing `DAHdfAIXTks` is “Pabrik Paket Numeria” and covers multiplication/division. Neither can be used as a G04-M01 source deck.
+- G04-M01 has a 10-page Canva-ready slide plan but no matching Canva design was found. The roadmap allows deterministic HTML/SVG scene generation where Canva is unavailable; do not block G04 video automation waiting for Canva.
+- Resolve the content traceability discrepancy between thematic-concept section 5 (third segment example 2.150) and current O1 narration/slide plan (examples 6.570, 1.025 and 8.070) before final academic render. This is a source-alignment hold, not a claim that the arithmetic is incorrect.
+
+**Current renderer evidence:** HyperFrames 0.10.46 candidate container now renders a real 1920×1080, 30 FPS, 4-second MP4. HyperFrames check completed 10/10 samples, 8/8 WCAG AA text checks, 0 errors and 0 warnings. CADAS post-render QA returned PASS with zero findings; artifact SHA-256 and MP4/report are retained in CI. After disabling forced low-memory mode, the renderer used BeginFrame capture with software GPU and rendered 4 seconds in 4.8 seconds (capture 3.5 seconds, encode concurrent); this is the verified baseline, not a production throughput guarantee. The current smoke is being expanded to render a 5-column place-value template as well as title, image, and audio.
+
+
+### 24.23 — Structured scene templates and G04 O1 candidate plan (2026-12-17)
+
+**Reusable scene template library implemented:**
+- `title_card`, `story`, `place_value`, `decomposition`, `comparison`, `checkpoint`, and `recap` are now typed, bounded, HTML-escaped templates with a local GSAP timeline.
+- Production manifests support a `visualTemplate` source alternative to Canva page assets. Validator enforces one visual source per scene, required-visual-term coverage, and checkpoint leakage scanning across template content.
+- The durable render worker routes template scenes to HyperFrames and rejects them on the legacy FFmpeg engine rather than silently flattening or misrendering them. Canva asset scenes and template scenes can coexist in one HyperFrames project.
+- This creates the first repeatable no-Canva path for mathematics visuals. Canva remains useful for approved characters, backgrounds, props and branded artwork, but it is not a hard dependency for every mathematical scene.
+
+**G04-M01 O1 candidate scene plan:** `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json` maps the 10-page storyboard to 11 timeline scenes and template payloads. It is explicitly CANDIDATE_HOLD: no Charon audio, no final production manifest, no academic approval, and the prompt/answer pause timing is unresolved. The source discrepancy between thematic concept and current O1 narration/slide plan remains open.
+
+
+### 24.24 — Chalkboard compatibility decision refresh (2026-12-17)
+
+Upstream README confirms Chalkboard is MIT licensed and provides a polished Manim CE 0.21 design system, but its full multi-agent pipeline requires Anthropic/Claude (current README: Claude Opus 5.5) and its documented narrator choices are ElevenLabs, local Kokoro or OpenAI. It needs Python 3.10–3.12, TeX/LaTeX, FFmpeg and a roughly 4 GB Docker image. Its self-hosted web server has no authentication.
+
+**Decision:** no full Chalkboard deployment or Claude/TTS dependency in CADAS production. Keep it as an optional specialist for mathematically complex equations/graphs only. If the specialist is later justified, it must be isolated, network-restricted, provider/cost-governed, accept CADAS-owned script and Charon audio/cue timing, and export immutable SHA-pinned scene video segments for HyperFrames final assembly. This is not a blocker for the HyperFrames template path or the 80% target.
+
+
+### 24.25 — HyperFrames BeginFrame and 1080p render evidence (2026-12-17)
+
+- HyperFrames 0.10.46 container is pinned; CLI telemetry is disabled in the candidate image.
+- A real 1920×1080 / 30 FPS / 4-second MP4 rendered with 120 frames. HyperFrames static/craft checks: 10/10 samples, 8/8 WCAG AA text checks, 0 errors and 0 warnings. CADAS post-render QA: PASS, 0 findings. MP4 and JSON evidence retained as a 3-day GitHub Actions artifact.
+- Forced low-memory mode was disabled and the CLI was run with `--no-low-memory-mode`. The renderer used BeginFrame capture on software GPU and completed in 4.8 seconds (4-second output); the earlier screenshot-capture run took 7.9 seconds. This is a CI baseline, not a production throughput promise. A 6-second smoke including a five-column place-value template is now running to prove a real mathematical scene, not just a title card.
+- The Docker worker keeps one render worker and 1 GiB shared memory in CI. Production memory/CPU sizing must be benchmarked against Railway's actual worker limits before activation.
+
+
+### 24.26 — Real learning-scene smoke and automatic brand lockup (2026-12-17)
+
+- The 1080p smoke now renders an actual five-column place-value scene (10.000) in addition to title, image and audio. The extracted PNG was visually inspected: labels, digits, number formatting and note are legible and correctly laid out at 1920×1080.
+- The renderer composition contract now supports an optional brand lockup with a pinned image asset, stable logo placement and the `lescadas.net` footer. The queue stages the repository's official `assets/branding/cadas-logo.png`, calculates its SHA-256 at runtime, and passes it as an immutable project asset. This applies to HyperFrames outputs; legacy FFmpeg parity remains a release gate.
+- Unit coverage verifies the lockup and rejects missing/non-image logo assets. CI for the latest integrated queue + Docker + brand changes is running; do not claim merge or production activation until all required checks pass and the PR is current with main.

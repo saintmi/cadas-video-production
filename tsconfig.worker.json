@@ -21,6 +21,11 @@
     "src/domain/manifest.ts",
     "worker/queue-e2e-smoke.ts",
     "src/domain/post-render-audit.ts",
-    "worker/ai-authoring-consumer.ts"
+    "worker/ai-authoring-consumer.ts",
+    "src/integrations/hyperframes.ts",
+    "worker/hyperframes-render.ts",
+    "worker/hyperframes-smoke.ts",
+    "worker/canva-export-import.ts",
+    "src/integrations/hyperframes-templates.ts"
   ]
 }

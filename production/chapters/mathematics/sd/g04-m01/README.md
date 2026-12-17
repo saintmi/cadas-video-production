@@ -48,3 +48,15 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 - Publisher checks authorized channel ID, uploaded resource, thumbnail, playlist, and source MP4 hash. Public release additionally requires `YOUTUBE_PUBLIC_RELEASE_APPROVED=true`.
 - Required secure environment values: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_EXPECTED_CHANNEL_ID`, `YOUTUBE_PRIVACY_STATUS`, `YOUTUBE_MADE_FOR_KIDS`. Never commit these values.
 - No final MP4/audio or verified YouTube upload currently exists. Production does not collect academic or owner approvals. Academic audit evidence is forwarded with the candidate; app-side trial workflow owns all human decisions and final Full Release.
+
+
+## Video renderer and visual asset status — 2026-12-17
+- HyperFrames 0.10.46 is the candidate final compositor; the isolated worker, deterministic composition builder, queue routing, and synthetic MP4 smoke are implemented in the video-production repository. Existing FFmpeg remains the default renderer until the pilot release gates pass.
+- Canva Connect PNG export/import is implemented as a candidate preparation command. It stores immutable S3 assets with SHA-256 and page provenance; it does not use temporary thumbnails as render input. Live export still requires approved Canva credentials.
+- Canva design `DAHdPUEymow` is G07-M04 algebra and `DAHdfAIXTks` is multiplication/division. Neither is a G04-M01 visual source. No matching G04-M01 Canva deck was found. The current 10-page Canva-ready slide plan remains the design source; direct HTML/SVG templates may be used under the existing deterministic-render policy if Canva is unavailable.
+- **Source reconciliation hold:** thematic-concept section 5 lists 2.150 for the third video segment, while the current O1 narration and slide plan use 6.570, 1.025 and 8.070. Reconcile the approved dossier and regenerate source hashes before producing the final MP4. Do not promote candidate render status to academic PASS.
+- Charon audio is still pending real CADAS Voice Studio credentials. A synthetic renderer smoke is not a substitute for the real narration/timing test.
+
+
+## HyperFrames template candidate for O1
+The structured visual scene candidate is [hyperframes-scene-plan.json](outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json). It maps the existing O1 storyboard into 11 reusable template scenes (title, story, place-value, decomposition, comparison, checkpoint and recap). It is CANDIDATE_HOLD only: it is not a production manifest, has no real Charon audio, and does not override the academic/source-alignment gates above.

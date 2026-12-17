@@ -96,11 +96,23 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
       });
     }
 
-    if (scene.canvaPage === undefined) {
-      findings.push({ code: "SCENE_MISSING_CANVA_PAGE", severity: "P1", message: "Adegan belum dipetakan ke halaman Canva.", sceneId: scene.id });
+    if (scene.visualTemplate && scene.canvaAssetId) {
+      findings.push({ code: "SCENE_VISUAL_SOURCE_CONFLICT", severity: "P1", message: "Adegan tidak boleh menggunakan template deterministik dan halaman Canva sekaligus.", sceneId: scene.id });
+    }
+    if (!scene.visualTemplate && scene.canvaPage === undefined) {
+      findings.push({ code: "SCENE_MISSING_CANVA_PAGE", severity: "P1", message: "Adegan belum memiliki halaman Canva atau template visual deterministik.", sceneId: scene.id });
+    }
+    if (!scene.visualTemplate && !scene.canvaAssetId) {
+      findings.push({ code: "SCENE_VISUAL_SOURCE_MISSING", severity: "P1", message: "Adegan belum memiliki asset visual Canva yang immutable.", sceneId: scene.id });
     }
 
-    if (scene.canvaAssetId) {
+    if (scene.visualTemplate) {
+      const templateText = normalizeText(JSON.stringify(scene.visualTemplate));
+      const missing = scene.requiredVisualTerms.filter((term) => !templateText.includes(normalizeText(term)));
+      if (missing.length) {
+        findings.push({ code: "TEMPLATE_REQUIRED_TERMS_MISSING", severity: "P1", message: "Template visual tidak memuat seluruh istilah wajib.", sceneId: scene.id, evidence: { missingTerms: missing.join(", ") } });
+      }
+    } else if (scene.canvaAssetId) {
       const pageAsset = assetsById.get(scene.canvaAssetId);
       if (!pageAsset || pageAsset.kind !== "canva_page") {
         findings.push({ code: "INVALID_CANVA_ASSET_REFERENCE", severity: "P1", message: "Referensi halaman Canva tidak ditemukan atau jenis asset salah.", sceneId: scene.id });
@@ -177,7 +189,7 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
       findings.push({ code: "CHECKPOINT_ANSWER_POLICY_INVALID", severity: "P0", message: "Jawaban checkpoint tidak boleh disisipkan ke video.", sceneId: scene.id });
     }
     if (scene.checkpoint?.forbiddenAnswerTerms.length) {
-      const pageText = scene.canvaAssetId ? assetsById.get(scene.canvaAssetId)?.extractedText ?? "" : "";
+      const pageText = scene.visualTemplate ? JSON.stringify(scene.visualTemplate) : scene.canvaAssetId ? assetsById.get(scene.canvaAssetId)?.extractedText ?? "" : "";
       const audioText = scene.audioAssetId ? assetsById.get(scene.audioAssetId)?.transcript ?? "" : "";
       const searchableContent = normalizeText([scene.narrationText, pageText, audioText].join(" "));
       const leakedTerms = scene.checkpoint.forbiddenAnswerTerms.filter((term) => searchableContent.includes(normalizeText(term)));

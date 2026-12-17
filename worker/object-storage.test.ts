@@ -42,3 +42,27 @@ describe("S3ObjectStorage.deleteObject", () => {
     await expect(storage().deleteObject("s3://private-artifacts/private.json")).rejects.toThrow(/DELETE failed with HTTP 503/);
   });
 });
+
+describe("S3ObjectStorage.uploadBytes", () => {
+  it("uploads immutable bytes with a SHA-256 signed request", async () => {
+    const bytes = new Uint8Array([1, 2, 3, 4]);
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await storage().uploadBytes(bytes, "canva/design/page-1.png", "image/png");
+    expect(result.uri).toBe("s3://private-artifacts/canva/design/page-1.png");
+    expect(result.sha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(result.byteSize).toBe(4);
+    const [url, init] = fetchMock.mock.calls[0] as [URL, RequestInit];
+    expect(url.pathname).toContain("/private-artifacts/canva/design/page-1.png");
+    expect(init.method).toBe("PUT");
+    expect((init.headers as Record<string, string>).authorization).toContain("AWS4-HMAC-SHA256");
+  });
+
+  it("rejects empty payloads and unsafe keys before network access", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(storage().uploadBytes(new Uint8Array(), "canva/empty.png", "image/png")).rejects.toThrow("non-empty");
+    await expect(storage().uploadBytes(new Uint8Array([1]), "../escape.png", "image/png")).rejects.toThrow("Object key is invalid");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

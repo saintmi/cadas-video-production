@@ -125,6 +125,23 @@ export class S3ObjectStorage {
     }
   }
 
+  async uploadBytes(bytes: Uint8Array, key: string, contentType: string): Promise<{ uri: string; sha256: string; byteSize: number }> {
+    this.uriForKey(key);
+    const payload = Buffer.from(bytes);
+    if (payload.byteLength <= 0) throw new Error("Artifact must be a non-empty byte buffer.");
+    if (!contentType.trim()) throw new Error("Artifact content type is required.");
+    const digest = sha256(payload);
+    const request = this.signedRequest("PUT", key, digest, contentType);
+    const response = await fetch(request.url, {
+      method: "PUT",
+      headers: { ...request.headers, "content-length": String(payload.byteLength) },
+      body: payload as unknown as BodyInit,
+      signal: AbortSignal.timeout(120_000)
+    });
+    if (!response.ok) throw new Error("Object storage PUT failed with HTTP " + response.status + ".");
+    return { uri: this.uriForKey(key), sha256: digest, byteSize: payload.byteLength };
+  }
+
   async uploadFile(source: string, key: string, contentType: string): Promise<{ uri: string; sha256: string; byteSize: number }> {
     const info = await stat(source);
     if (!info.isFile() || info.size <= 0) throw new Error("Artifact must be a non-empty regular file.");
