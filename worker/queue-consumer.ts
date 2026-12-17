@@ -6,6 +6,7 @@ import { auditMediaFile } from "./audit.js";
 import { auditRenderedMedia } from "../src/domain/post-render-audit.js";
 import { renderVideo } from "./render.js";
 import { renderHyperFramesVideo } from "./hyperframes-render.js";
+import type { HyperFramesSceneTemplate } from "../src/integrations/hyperframes-templates.js";
 import { inspectWav } from "../src/integrations/cadas-audio.js";
 import { readFile } from "node:fs/promises";
 import { S3ObjectStorage } from "./object-storage.js";
@@ -138,14 +139,19 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
   try {
     const manifest = await loadManifest(pool, workerId, secret, job);
     const assets = new Map(manifest.assets.map((asset) => [asset.id, asset]));
-    const scenes = [];
+    const scenes: Array<{ id:string; imagePath?:string; audioPath?:string; durationMs:number; template?:HyperFramesSceneTemplate }> = [];
     for (let index = 0; index < manifest.scenes.length; index += 1) {
       const scene = manifest.scenes[index];
-      if (!scene.canvaAssetId) throw new Error("Scene " + scene.id + " has no immutable slide asset reference.");
-      const image = assets.get(scene.canvaAssetId);
-      if (!image || !image.sha256) throw new Error("Slide asset is missing or has no pinned SHA-256: " + scene.canvaAssetId);
-      const imagePath = path.join(jobDir, "scene-" + index + ".png");
-      await storage.download(image.uri, imagePath, image.sha256);
+      let imagePath: string | undefined;
+      if (scene.visualTemplate) {
+        if (scene.canvaAssetId) throw new Error("Scene " + scene.id + " cannot combine a Canva asset and a deterministic visual template.");
+      } else {
+        if (!scene.canvaAssetId) throw new Error("Scene " + scene.id + " has no immutable slide asset or approved visual template.");
+        const image = assets.get(scene.canvaAssetId);
+        if (!image || !image.sha256) throw new Error("Slide asset is missing or has no pinned SHA-256: " + scene.canvaAssetId);
+        imagePath = path.join(jobDir, "scene-" + index + ".png");
+        await storage.download(image.uri, imagePath, image.sha256);
+      }
       let audioPath: string | undefined;
       if (scene.audioAssetId) {
         const audio = assets.get(scene.audioAssetId);
@@ -153,41 +159,34 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
         audioPath = path.join(jobDir, "scene-" + index + ".wav");
         await storage.download(audio.uri, audioPath, audio.sha256);
       }
-      scenes.push({ id: scene.id, imagePath, audioPath, durationMs: scene.endMs - scene.startMs });
+      scenes.push({ id: scene.id, imagePath, audioPath, durationMs: scene.endMs - scene.startMs, template:scene.visualTemplate });
     }
-    if (leaseLost) throw new Error("Render lease lost before FFmpeg start.");
+    if (leaseLost) throw new Error("Render lease lost before renderer start.");
     const outputPath = path.join(jobDir, "render.mp4");
     const renderEngine = process.env.CADAS_RENDER_ENGINE || "ffmpeg";
     if (renderEngine === "ffmpeg") {
-      await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes }, controller.signal);
+      if (scenes.some(scene => scene.template || !scene.imagePath)) throw new Error("The FFmpeg renderer only accepts immutable raster slide assets; use the HyperFrames candidate worker for template scenes.");
+      await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes:scenes.map(scene=>({id:scene.id,imagePath:scene.imagePath!,audioPath:scene.audioPath,durationMs:scene.durationMs})) }, controller.signal);
     } else if (renderEngine === "hyperframes") {
       const projectAssets: Array<{ id:string; kind:"image"|"audio"; relativePath:string; sha256:string; mimeType:string }> = [];
       const assetFiles: Array<{ id:string; path:string }> = [];
-      const projectScenes: Array<{ id:string; startMs:number; durationMs:number; visualAssetId:string; audioAssetId?:string; audioDurationMs?:number }> = [];
+      const projectScenes: Array<{ id:string; startMs:number; durationMs:number; visualAssetId?:string; template?:HyperFramesSceneTemplate; audioAssetId?:string; audioDurationMs?:number }> = [];
       for (let index = 0; index < scenes.length; index += 1) {
         const sourceScene = manifest.scenes[index];
-        const visualSource = assets.get(sourceScene.canvaAssetId!)!;
-        const visualId = "visual-" + String(index + 1).padStart(4, "0");
-        projectAssets.push({ id:visualId, kind:"image", relativePath:"assets/" + visualId + ".png", sha256:visualSource.sha256!, mimeType:"image/png" });
-        assetFiles.push({ id:visualId, path:scenes[index].imagePath });
-        const sceneInput: { id:string; startMs:number; durationMs:number; visualAssetId:string; audioAssetId?:string; audioDurationMs?:number } = {
+        const sceneInput: { id:string; startMs:number; durationMs:number; visualAssetId?:string; template?:HyperFramesSceneTemplate; audioAssetId?:string; audioDurationMs?:number } = {
           id:"scene-" + String(index + 1).padStart(4, "0"),
           startMs:sourceScene.startMs,
-          durationMs:sourceScene.endMs - sourceScene.startMs,
-          visualAssetId:visualId
+          durationMs:sourceScene.endMs - sourceScene.startMs
         };
-        if (scenes[index].audioPath && sourceScene.audioAssetId) {
-          const audioSource = assets.get(sourceScene.audioAssetId);
-          if (!audioSource?.sha256) throw new Error("Audio asset is missing a pinned SHA-256: " + sourceScene.audioAssetId);
-          const audioId = "audio-" + String(index + 1).padStart(4, "0");
-          const audioMetadata = inspectWav(new Uint8Array(await readFile(scenes[index].audioPath!)));
-          projectAssets.push({ id:audioId, kind:"audio", relativePath:"assets/" + audioId + ".wav", sha256:audioSource.sha256, mimeType:"audio/wav" });
-          assetFiles.push({ id:audioId, path:scenes[index].audioPath! });
-          sceneInput.audioAssetId = audioId;
-          sceneInput.audioDurationMs = audioMetadata.actualWavDurationMs;
+        if (sourceScene.visualTemplate) {
+          sceneInput.template = sourceScene.visualTemplate;
+        } else {
+          const visualSource = assets.get(sourceScene.canvaAssetId!)!;
+          const visualId = "visual-" + String(index + 1).padStart(4, "0");
+          projectAssets.push({ id:visualId, kind:"image", relativePath:"assets/" + visualId + ".png", sha256:visualSource.sha256!, mimeType:"image/png" });
+          assetFiles.push({ id:visualId, path:scenes[index].imagePath! });
+          sceneInput.visualAssetId = visualId;
         }
-        projectScenes.push(sceneInput);
-      }
       const expectedProjectDurationMs = manifest.targetDurationMs ?? Math.max(...manifest.scenes.map(scene => scene.endMs));
       await renderHyperFramesVideo({
         project:{ title:"CADAS " + job.video_id, width:manifest.width, height:manifest.height, fps:30, durationMs:expectedProjectDurationMs, assets:projectAssets, scenes:projectScenes },
