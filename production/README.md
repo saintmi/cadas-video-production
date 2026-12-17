@@ -90,3 +90,22 @@ Lihat [Audit Dokumentasi dan Rekomendasi Penyederhanaan](migration/DOCUMENTATION
 ## Video production QA
 
 - [Video Factory QA](standards/VIDEO-FACTORY-QA.md) defines academic, instructional, media, rendered-MP4, severity, and release checks.
+
+
+## G04 HTML batch build (bounded parallel, resumable)
+
+The G04 HTML stage can be run chapter-by-chapter through the batch orchestrator:
+
+\`\`\`bash
+npm run html:g04:batch -- --concurrency=3 --max-attempts=2
+\`\`\`
+
+- One job is created per G04 chapter; a chapter failure does not cancel independent chapter jobs.
+- The builder can be targeted with \`--chapter=G04-M01\`.
+- The default state file is \`.cadas-runtime/g04-html-batch-state.json\` (ignored by Git). Pass \`--state-file=/persistent/path/state.json\` when a persistent workspace is available.
+- Re-running with the same source/output hashes skips completed chapters. Changed source files or missing/altered outputs trigger a rebuild.
+- Failed jobs retry up to \`--max-attempts\`; use \`--retry-failed\` after the limit is exhausted.
+- \`--expect-parallel\` and \`--expect-noop\` are CI assertions for bounded parallel execution and idempotent resume.
+- The runner records per-chapter attempts, source fingerprints, output hashes, elapsed time, and deterministic HTML build cost (USD 0). It then runs the 36-session G04 inventory backtest when all nine chapters are ready.
+
+**Scope limitation:** this is a persistent-workspace orchestrator for the deterministic HTML build stage. It is not yet the distributed PostgreSQL content-generation queue, and it does not author raw materials with AI. Multi-host durable scheduling, AI model/key routing, token-cost accounting, and the full G04–G09 batch remain separate implementation work.
