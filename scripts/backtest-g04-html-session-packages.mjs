@@ -1,0 +1,77 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = "production/chapters/mathematics/sd";
+const EXPECTED_G04_ONLINE_HTML = 36;
+const failures = [];
+const chapters = [];
+let totalExpected = 0;
+let totalBuilt = 0;
+
+for (let number = 1; number <= 9; number += 1) {
+  const code = "G04-M" + String(number).padStart(2, "0");
+  const chapterDir = path.join(ROOT, code.toLowerCase());
+  const rawPath = path.join(chapterDir, "raw-materials.md");
+  if (!fs.existsSync(rawPath)) {
+    failures.push({ code, issue: "raw-materials.md missing" });
+    continue;
+  }
+  const raw = fs.readFileSync(rawPath, "utf8");
+  const marker = "## Canonical session map — authoritative 48-session allocation";
+  const start = raw.indexOf(marker);
+  if (start < 0) {
+    failures.push({ code, issue: "canonical session map missing" });
+    continue;
+  }
+  const rows = raw.slice(start + marker.length).split(/\r?\n/)
+    .filter((line) => /^\| M\d{2}-C\d-(?:O[123]|MANUAL) \|/.test(line))
+    .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
+  const online = rows.filter((row) => row[1]?.startsWith("Online")).map((row) => row[0]);
+  const outputDir = path.join(chapterDir, "outputs/student-html/sessions");
+  const indexPath = path.join(chapterDir, "outputs/student-html/session-index.json");
+  totalExpected += online.length;
+  const index = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, "utf8")) : null;
+  if (!index) failures.push({ code, issue: "session-index.json missing" });
+  else if (index.count !== online.length || JSON.stringify(index.sessions.map((item) => item.sessionId).sort()) !== JSON.stringify([...online].sort())) {
+    failures.push({ code, issue: "session index does not match canonical online rows", expected: online, actual: index.sessions?.map((item) => item.sessionId) ?? [] });
+  }
+
+  const actualFiles = fs.existsSync(outputDir) ? fs.readdirSync(outputDir).filter((name) => name.endsWith(".html")).sort() : [];
+  const expectedFiles = online.map((id) => id + ".html").sort();
+  if (JSON.stringify(actualFiles) !== JSON.stringify(expectedFiles)) {
+    failures.push({ code, issue: "standalone HTML file inventory mismatch", expectedFiles, actualFiles });
+  }
+
+  for (const sessionId of online) {
+    const filePath = path.join(outputDir, sessionId + ".html");
+    if (!fs.existsSync(filePath)) {
+      failures.push({ code, sessionId, issue: "session HTML missing" });
+      continue;
+    }
+    const html = fs.readFileSync(filePath, "utf8");
+    const cards = [...html.matchAll(/<article class="session" data-session="([^"]+)"/g)].map((match) => match[1]);
+    if (cards.length !== 1 || cards[0] !== sessionId) {
+      failures.push({ code, sessionId, issue: "HTML must contain exactly its own one session card", cards });
+    }
+    if (!html.includes('<meta name="cadas-session-id" content="' + sessionId + '">')) {
+      failures.push({ code, sessionId, issue: "session identity meta tag missing" });
+    }
+    if (!html.includes('data-field="guided"') || !html.includes('data-field="independent"') || !html.includes('data-field="transfer"')) {
+      failures.push({ code, sessionId, issue: "required guided/independent/transfer fields missing" });
+    }
+    totalBuilt += 1;
+  }
+  chapters.push({ code, onlineSessions: online.length, builtSessionHtml: actualFiles.length });
+}
+
+const report = {
+  schemaVersion: "1.0.0",
+  status: failures.length === 0 && totalExpected === EXPECTED_G04_ONLINE_HTML && totalBuilt === EXPECTED_G04_ONLINE_HTML ? "PASS" : "FAIL",
+  expectedOnlineHtml: EXPECTED_G04_ONLINE_HTML,
+  totalCanonicalOnlineSessions: totalExpected,
+  totalStandaloneHtmlFiles: totalBuilt,
+  chapters,
+  failures
+};
+process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+if (report.status !== "PASS") process.exitCode = 1;
