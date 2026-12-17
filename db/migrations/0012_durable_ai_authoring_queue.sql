@@ -452,6 +452,8 @@ REVOKE ALL ON FUNCTION cadas_video.ai_worker_owns_live_job(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.claim_ai_authoring_job(text,integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.heartbeat_ai_authoring_job(uuid,text,integer) FROM PUBLIC;
 REVOKE ALL ON FUNCTION cadas_video.finish_ai_authoring_job(uuid,text,boolean,jsonb,integer,bigint,bigint,text,jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION cadas_video.current_ai_worker_id() TO PUBLIC;
+GRANT EXECUTE ON FUNCTION cadas_video.ai_worker_owns_live_job(uuid) TO PUBLIC;
 GRANT EXECUTE ON FUNCTION cadas_video.current_ai_worker_id() TO cadas_video_ai_worker;
 GRANT EXECUTE ON FUNCTION cadas_video.ai_worker_owns_live_job(uuid) TO cadas_video_ai_worker;
 GRANT EXECUTE ON FUNCTION cadas_video.claim_ai_authoring_job(text,integer) TO cadas_video_ai_worker;
