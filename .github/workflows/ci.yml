@@ -81,6 +81,8 @@ jobs:
         run: npm run server:build
       - name: Build G04 student HTML packages
         run: npm run html:g04:build
+      - name: Verify one standalone HTML per canonical G04 online session
+        run: npm run html:g04:session-backtest
       - name: Backtest G04 HTML preview synchronization and release hold
         run: node scripts/backtest-g04-html-preview.mjs
       - name: Backtest verified YouTube publication links in G04 HTML
