@@ -87,7 +87,7 @@ for (let number = 1; number <= 9; number += 1) {
         "M01-C1-O2": ["B", "D"],
         "M01-C1-O3": ["C", "E"],
       }[sessionId];
-      const actualSections = [...html.matchAll(/### ([A-E])\\./g)].map((match) => match[1]);
+      const actualSections = [...html.matchAll(/### ([A-E])\./g)].map((match) => match[1]);
       if (!expectedSections || JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
         failures.push({ code, sessionId, issue: "M01 session HTML must contain only its assigned student lesson sections", expectedSections, actualSections });
       }
