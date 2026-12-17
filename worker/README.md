@@ -150,3 +150,7 @@ The command exports PNG pages, downloads them immediately, verifies their PNG si
 
 ## Structured scene templates
 HyperFrames can render typed, trusted template scenes without Canva page images. Current templates: `title_card`, `story`, `place_value`, `decomposition`, `comparison`, `checkpoint`, and `recap`. A production manifest scene may supply either `visualTemplate` or an immutable `canvaAssetId`, never both. Template content is bounded and escaped; arbitrary model-authored HTML/JavaScript is not accepted. The queue routes these scenes to HyperFrames only; FFmpeg fails closed for template-only scenes.
+
+
+## Performance and capture mode
+The candidate Docker image disables HyperFrames low-memory mode to enable BeginFrame capture where supported. The worker still uses one render worker and a bounded timeout. Set `CADAS_HYPERFRAMES_LOW_MEMORY_MODE=true` only on constrained hosts; this may fall back to slower screenshot capture. CI uses a 1 GiB shared-memory allocation. The verified baseline is 1080p/30 FPS, 4 seconds rendered in 4.8 seconds on software GPU; benchmark the actual deployment host before scaling concurrency.
