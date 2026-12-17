@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+const visualTemplateSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("title_card"), eyebrow: z.string().max(80).optional(), title: z.string().min(1).max(120), subtitle: z.string().max(180).optional() }),
+  z.object({ kind: z.literal("story"), speaker: z.string().min(1).max(60), dialogue: z.string().min(1).max(320), context: z.string().max(180).optional() }),
+  z.object({ kind: z.literal("place_value"), title: z.string().min(1).max(120), number: z.string().min(1).max(24), positions: z.array(z.object({ label: z.string().min(1).max(40), digit: z.string().regex(/^\\d$/), value: z.string().min(1).max(40) })).min(4).max(5), note: z.string().max(180).optional() }),
+  z.object({ kind: z.literal("decomposition"), title: z.string().min(1).max(120), number: z.string().min(1).max(24), terms: z.array(z.string().min(1).max(32)).min(2).max(6), explanation: z.string().max(180).optional() }),
+  z.object({ kind: z.literal("comparison"), title: z.string().min(1).max(120), numbers: z.array(z.string().min(1).max(24)).min(2).max(4), explanation: z.string().min(1).max(220) }),
+  z.object({ kind: z.literal("checkpoint"), title: z.string().min(1).max(120), prompt: z.string().min(1).max(220), instruction: z.string().max(180).optional(), options: z.array(z.string().min(1).max(80)).max(6).optional() }),
+  z.object({ kind: z.literal("recap"), title: z.string().min(1).max(120), steps: z.array(z.object({ label: z.string().min(1).max(70), description: z.string().min(1).max(140) })).min(2).max(5) })
+]);
+
 export const sceneSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -12,6 +22,7 @@ export const sceneSchema = z.object({
   pauseMs: z.number().int().nonnegative().default(0),
   canvaPage: z.number().int().positive().optional(),
   canvaAssetId: z.string().optional(),
+  visualTemplate: visualTemplateSchema.optional(),
   requiredVisualTerms: z.array(z.string().min(1)).default([]),
   audioAssetId: z.string().optional(),
   checkpoint: z.object({
