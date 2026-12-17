@@ -8,7 +8,7 @@ describe("HyperFrames composition adapter",()=>{
  it("rejects remote and traversal paths",()=>{for(const p of ["https://cdn.test/a.png","../secret.png","assets/../../secret.png","/tmp/a.png"])expect(()=>buildHyperFramesProject({...fixture,assets:[{...fixture.assets[0],relativePath:p}],scenes:[{...fixture.scenes[0],audioAssetId:undefined}]})).toThrow("safe relative paths");});
  it("rejects missing/wrong-kind assets, bad hashes and invalid timing",()=>{expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],visualAssetId:"missing"}]})).toThrow("registered image or video");expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],audioAssetId:"bg"}]})).toThrow("registered audio asset");expect(()=>buildHyperFramesProject({...fixture,assets:[{...fixture.assets[0],sha256:"bad"}]})).toThrow("invalid SHA-256");expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],startMs:7000,durationMs:2000}]})).toThrow("exceeds the composition duration");});
  it("does not silently trim audio beyond the master timeline",()=>expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],audioDurationMs:9000}]})).toThrow("Audio for scene intro"));
- it("rejects duplicate caption identifiers",()=>expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],captions:[{id:"intro",startMs:0,durationMs:1000,text:"dup"}]}]})).toThrow("Duplicate scene or caption ID"));
+ it("rejects duplicate caption identifiers",()=>expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],captions:[{id:"intro",startMs:0,durationMs:1000,text:"dup"}]}]})).toThrow("Duplicate scene, audio or caption ID"));
 });
 
 describe("HyperFrames template-backed scenes",()=>{
