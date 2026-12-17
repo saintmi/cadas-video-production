@@ -92,7 +92,7 @@ export function validateSessionDraft(data, { chapterCode, sessionId } = {}) {
       if (!ITEM_ID.test(item.itemId) || publicItemIds.has(item.itemId)) fail("Practice item IDs must be valid and unique.");
       publicItemIds.add(item.itemId);
       nonEmpty(item.prompt, "practice item prompt", 3000);
-      if (!["numeric", "short_text", "ordered_steps", "multiple_choice", "constructed_response"].includes(item.responseType)) fail("Unsupported practice response type.");
+      if (!["numeric", "short_text", "ordered_steps", "constructed_response"].includes(item.responseType)) fail("Unsupported practice response type.");
       if (!Array.isArray(item.hintLadder) || item.hintLadder.length !== 3) fail("Every practice item must have exactly three hints.");
       item.hintLadder.forEach((hint, hintIndex) => nonEmpty(hint, "hintLadder[" + hintIndex + "]", 1000));
       nonEmpty(item.feedback, "practice item feedback", 1500);
