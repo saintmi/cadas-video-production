@@ -422,7 +422,7 @@ BEGIN
   UPDATE cadas_video.ai_authoring_jobs SET status=v_status,
     prompt_tokens_total=prompt_tokens_total+p_prompt_tokens,
     output_tokens_total=output_tokens_total+p_output_tokens,
-    estimated_cost_total_usd=v_total_cost,
+    estimated_cost_total_usd = v_total_cost,
     result_manifest=CASE WHEN v_status='succeeded' THEN p_result_manifest ELSE NULL END,
     error=CASE WHEN v_status='succeeded' THEN NULL ELSE v_error END,
     available_at=CASE WHEN v_status='failed' THEN now()+make_interval(secs=>p_retry_delay_seconds) ELSE available_at END,
