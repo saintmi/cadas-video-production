@@ -72,7 +72,7 @@ const prompt = [
   "DELIVERY MAP ROW:\n" + sessionRows[0],
   "REFERENCES:\n" + source.references,
   "STUDENT-ONLY RAW MATERIALS EXCERPT (teacher-only sections excluded):\n" + studentRawMaterials,
-  "THEMATIC CONCEPT:\n" + source.thematicConcept,
+  "THEMATIC CONCEPT (deprecated historical session map excluded):\n" + studentThematicConcept,
   "ACADEMIC CONTENT STANDARD:\n" + source.academicStandard,
   "Return exactly the JSON contract in the system instruction. Do not omit any required field."
 ].join("\n\n---\n\n");
