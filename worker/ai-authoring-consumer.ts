@@ -36,7 +36,8 @@ export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"p
 export function classifyAiError(error:unknown):{code:string;message:string}{
   const e=error as {message?:string;stderr?:string;code?:string};
   const message=[e?.message,e?.stderr].filter(Boolean).join(" ").slice(0,1200);
-  const code=message.match(/(GEMINI_KEY_POOL_COOLDOWN|GEMINI_KEY_POOL_UNAVAILABLE|RESOURCE_EXHAUSTED|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED)/)?.[1]
+  const code=e?.code==="GEMINI_USAGE_RECONCILIATION_REQUIRED"?"GEMINI_USAGE_RECONCILIATION_REQUIRED"
+    :message.match(/(GEMINI_KEY_POOL_COOLDOWN|GEMINI_KEY_POOL_UNAVAILABLE|RESOURCE_EXHAUSTED|QUOTA_EXCEEDED|RATE_LIMIT_EXCEEDED)/)?.[1]
     ??(message.includes("401")||message.includes("403")?"GEMINI_AUTH_FAILED":"AI_AUTHORING_FAILED");
   return{code,message:message.slice(0,900)||"AI authoring failed."};
 }
@@ -174,16 +175,22 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     if(cleanupFailures.length){
       process.stderr.write(JSON.stringify({event:"ai_authoring.orphan_cleanup_incomplete",jobId:job.id,failedDeletes:cleanupFailures.length})+"\\n");
     }
+    let usageReconciliationIssue: {code:string;message:string}|null=null;
     if(!usage){
       try{
         const sidecar=JSON.parse(await readFile(path.join(dir,"provider-usage.json"),"utf8"));
         if(Number.isFinite(sidecar.usage?.promptTokenCount)&&Number.isFinite(sidecar.usage?.billableOutputTokenCount)&&typeof sidecar.responseId==="string"){
           usage={promptTokenCount:sidecar.usage.promptTokenCount,outputTokenCount:sidecar.usage.billableOutputTokenCount,responseId:sidecar.responseId};
+        }else if(sidecar.providerResponseReceived===true){
+          usageReconciliationIssue={
+            code:"GEMINI_USAGE_RECONCILIATION_REQUIRED",
+            message:"Gemini returned a provider response but usage could not be reconciled. responseId="+String(sidecar.responseId??"unknown")+" normalizationError="+String(sidecar.normalizationError??"missing usage metadata")+" rawUsage="+JSON.stringify(sidecar.usage??null).slice(0,350)
+          };
         }
       }catch(sidecarError){if(!(sidecarError&&typeof sidecarError==="object"&&"code" in sidecarError&&(sidecarError as {code?:string}).code==="ENOENT"))process.stderr.write("AI usage sidecar could not be read: "+String(sidecarError)+"\\n");}
     }
     if(lost){process.stderr.write("AI job "+job.id+" lease lost; leaving it for expiry recovery.\n");return;}
-    try{const status=await finish(pool,workerId,key,job,false,error,usage,[]);process.stderr.write(JSON.stringify({event:"ai_authoring.failed",jobId:job.id,status,error:classifyAiError(error)})+"\n");}
+    try{const recordedError=usageReconciliationIssue??error;const status=await finish(pool,workerId,key,job,false,recordedError,usage,[]);process.stderr.write(JSON.stringify({event:"ai_authoring.failed",jobId:job.id,status,error:classifyAiError(recordedError)})+"\\n");}
     catch(finishError){process.stderr.write("AI failure could not be recorded: "+String(finishError)+"\n");}
   }finally{clearInterval(timer);await rm(dir,{recursive:true,force:true});}
 }
