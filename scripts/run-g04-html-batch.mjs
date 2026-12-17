@@ -21,6 +21,7 @@ const unknown = requested.filter((code) => !allChapters.includes(code));
 if (unknown.length) throw new Error("Unknown G04 chapter(s): " + unknown.join(", "));
 const chapters = requested.length ? allChapters.filter((code) => requested.includes(code)) : allChapters;
 const expectNoop = process.argv.includes("--expect-noop");
+const expectParallel = process.argv.includes("--expect-parallel");
 const retryFailed = process.argv.includes("--retry-failed");
 
 function digest(parts) {
@@ -223,6 +224,10 @@ const report = {
   note: "Filesystem state resumes on the same persistent workspace. This is the G04 HTML build-stage orchestrator, not yet the distributed PostgreSQL content-generation queue or the AI raw-material authoring pipeline."
 };
 process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+if (expectParallel && chapters.length > 1 && maxActive < 2) {
+  console.error("Parallelism assertion failed: expected at least two concurrent chapter builds.");
+  process.exitCode = 1;
+}
 if (expectNoop && built !== 0) {
   console.error("Idempotency assertion failed: expected zero rebuilt chapters, got " + built);
   process.exitCode = 1;
