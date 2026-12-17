@@ -19,7 +19,7 @@ Klasifikasi tidak bergantung pada apakah bangun berdiri tegak, miring, panjang, 
 Bangun gabungan dapat disusun dari beberapa bentuk dan satu bentuk dapat diurai dengan cara berbeda. Contoh: persegi panjang dapat diurai menjadi dua segitiga melalui diagonal; bentuk rumah sederhana dapat disusun dari persegi panjang dan segitiga. Satu bentuk dapat memiliki lebih dari satu uraian yang benar. Siswa harus menyebutkan bagian yang digunakan dan memastikan tidak ada celah/tumpang tindih yang tidak dimaksud.
 
 ### Pengenalan bangun ruang
-Bangun ruang ditampilkan sebagai retrieval visual dari pengalaman Fase A: cocokkan benda nyata dengan model kubus, balok, tabung, kerucut, dan bola. Fokus pada pengenalan bentuk keseluruhan dan perbedaan benda 3D dengan gambar 2D. Jangan mengajarkan klasifikasi formal sisi/rusuk/titik sudut, jaring-jaring, volume, atau rumus baru dalam M07. Daftar dan istilah harus sesuai sumber Fase A yang dipin; Q07 tentang enam bidang persegi tetap HOLD sampai bukti sumber langsung dan reviewer menyetujuinya.
+Bangun ruang ditampilkan sebagai retrieval visual dari pengalaman Fase A: cocokkan benda nyata dengan model kubus, balok, tabung, kerucut, dan bola. Fokus pada pengenalan bentuk keseluruhan dan perbedaan benda 3D dengan gambar 2D. Jangan mengajarkan klasifikasi formal sisi/rusuk/titik sudut, jaring-jaring, volume, atau rumus baru dalam M07. Gunakan nama bentuk sesuai pengalaman belajar sebelumnya; fokuskan pada kemiripan bentuk keseluruhan, bukan sifat formal baru.
 
 **Keamanan materi guru:** kunci dan rubrik hanya untuk area privat guru; tidak dimasukkan ke HTML/video publik siswa.
 
