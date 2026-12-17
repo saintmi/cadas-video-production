@@ -110,7 +110,7 @@ for (const code of chapterCodes) {
     ? "RELEASE APPROVAL RECORDED — FINAL MEDIA ASSET QA STILL REQUIRED"
     : "DRAFT PREVIEW — NOT FOR STUDENT RELEASE";
   const animatedExperience = code === "G04-M01" ? renderG04M01AnimatedExperience() : "";
-  const sessionCards = onlineRows.map((row) => {
+  const sessionCardEntries = onlineRows.map((row) => {
     const [sessionId, type, objective, videoPlan, htmlTask, , evidence] = row;
     const delivery = deliveryBySession.get(sessionId);
     if (!delivery || !videoPlan.includes(delivery.videoId) || !htmlTask.includes(delivery.guidedId)) {
@@ -128,7 +128,7 @@ for (const code of chapterCodes) {
     const hintParts = [...delivery.hints.matchAll(/H([123]):\s*(.*?)(?=\s*H[123]:|\s*Feedback:|$)/g)];
     const feedback = delivery.hints.split("Feedback:")[1]?.trim() ?? "Periksa kembali alasan dan satuan jawabanmu.";
     const hintMarkup = hintParts.map((match, index) => `<button type="button" class="hint-button" data-hint-index="${index}">Petunjuk ${index + 1}</button><p class="hint-text" data-hint-text="${index}" hidden>${escapeHtml(match[2].trim())}</p>`).join("");
-    return `<article class="session" data-session="${escapeHtml(sessionId)}">
+    return { sessionId, html: `<article class="session" data-session="${escapeHtml(sessionId)}">
       <div class="session-head"><span class="session-id">${escapeHtml(sessionId)}</span><span class="session-type">${escapeHtml(type)}</span></div>
       <p><strong>Tujuan belajar:</strong> ${escapeHtml(objective)}</p>
       <section class="stage video-stage"><h3>Video pembelajaran · ${escapeHtml(delivery.videoId)}</h3><p class="video-note">${escapeHtml(videoDescription)}</p>
@@ -150,8 +150,9 @@ for (const code of chapterCodes) {
         <p class="evidence"><strong>Bukti belajar:</strong> ${escapeHtml(evidence)}</p>
         <p class="meta">Estimasi belajar: ${escapeHtml(delivery.workload)}. Ini estimasi rencana, bukan hasil uji waktu siswa.</p>
       </section>
-    </article>`;
-  }).join("\n");
+    </article>` };
+  });
+  const sessionCards = sessionCardEntries.map((entry) => entry.html).join("\n");
   const htmlPath = path.join(chapterDir, "outputs/student-html/index.html");
   fs.mkdirSync(path.dirname(htmlPath), { recursive: true });
   const html = `<!doctype html>
@@ -315,5 +316,31 @@ ${sessionCards}
 </section>
 </main></div></body></html>`;
   fs.writeFileSync(htmlPath, html, "utf8");
-  console.log(`Built DRAFT preview ${htmlPath} (${rows.length} planned sessions)`);
+
+  // The chapter preview above remains useful for whole-chapter review. The
+  // delivery contract is one independently addressable HTML artifact per
+  // online session, so also emit one file for every canonical O1/O2/O3 row.
+  const sessionOutputDir = path.join(chapterDir, "outputs/student-html/sessions");
+  fs.mkdirSync(sessionOutputDir, { recursive: true });
+  const sessionIndex = [];
+  for (const entry of sessionCardEntries) {
+    let sessionHtml = html
+      .replace(sessionCards, entry.html)
+      .replace(`<title>${escapeHtml(studentTitle)} | CADAS Preview</title>`,
+        `<title>${escapeHtml(studentTitle)} — ${entry.sessionId} | CADAS</title>`)
+      .replace('<meta name="color-scheme" content="light">',
+        '<meta name="color-scheme" content="light"><meta name="cadas-session-id" content="' + escapeHtml(entry.sessionId) + '">')
+      .replace(`<p class="meta">${onlineRows.length} sesi online · ${manualRows.length} sesi manual</p>`,
+        `<p class="meta">Sesi online ${entry.sessionId} · satu pengalaman belajar terpadu.</p>`)
+      .replaceAll('src="./media/', 'src="../media/');
+    if (entry.sessionId !== onlineRows[0]?.[0] && animatedExperience) {
+      sessionHtml = sessionHtml.replace(animatedExperience, "");
+    }
+    const fileName = entry.sessionId + ".html";
+    fs.writeFileSync(path.join(sessionOutputDir, fileName), sessionHtml, "utf8");
+    sessionIndex.push({ chapterCode: code, sessionId: entry.sessionId, path: "sessions/" + fileName });
+  }
+  fs.writeFileSync(path.join(chapterDir, "outputs/student-html/session-index.json"),
+    JSON.stringify({ chapterCode: code, count: sessionIndex.length, sessions: sessionIndex }, null, 2) + String.fromCharCode(10));
+  console.log(`Built DRAFT chapter preview ${htmlPath} and ${sessionIndex.length} standalone session HTML files`);
 }
