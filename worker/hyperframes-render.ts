@@ -20,7 +20,7 @@ async function hashFile(filePath:string):Promise<string>{
 }
 function inside(root:string,candidate:string):boolean{
  const relative=path.relative(root,candidate);
- return relative!==""&&relative!==".."&&!relative.startsWith(".."+path.sep)&&!path.isAbsolute(relative);
+ return relative===""||(relative!==".."&&!relative.startsWith(".."+path.sep)&&!path.isAbsolute(relative));
 }
 async function checkedFile(root:string,filePath:string):Promise<string>{
  const absolute=path.resolve(filePath),info=await lstat(absolute);
