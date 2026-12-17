@@ -103,7 +103,7 @@ describe("G04 AI session draft contract", () => {
 
   it("rejects lesson duration above the 60-minute ceiling", () => {
     const draft = validDraft();
-    draft.studentLesson.segments[0].durationMinutes = 20;
+    draft.studentLesson.segments.forEach((segment) => { segment.durationMinutes = 10; });
     expect(() => validateSessionDraft(draft, { chapterCode: "G04-M01", sessionId: "M01-C1-O1" }))
       .toThrow(/must not exceed 60 minutes/);
   });
