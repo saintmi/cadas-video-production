@@ -187,6 +187,18 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
           assetFiles.push({ id:visualId, path:scenes[index].imagePath! });
           sceneInput.visualAssetId = visualId;
         }
+        if (scenes[index].audioPath && sourceScene.audioAssetId) {
+          const audioSource = assets.get(sourceScene.audioAssetId);
+          if (!audioSource?.sha256) throw new Error("Audio asset is missing a pinned SHA-256: " + sourceScene.audioAssetId);
+          const audioId = "audio-" + String(index + 1).padStart(4, "0");
+          const audioMetadata = inspectWav(new Uint8Array(await readFile(scenes[index].audioPath!)));
+          projectAssets.push({ id:audioId, kind:"audio", relativePath:"assets/" + audioId + ".wav", sha256:audioSource.sha256, mimeType:"audio/wav" });
+          assetFiles.push({ id:audioId, path:scenes[index].audioPath! });
+          sceneInput.audioAssetId = audioId;
+          sceneInput.audioDurationMs = audioMetadata.actualWavDurationMs;
+        }
+        projectScenes.push(sceneInput);
+      }
       const expectedProjectDurationMs = manifest.targetDurationMs ?? Math.max(...manifest.scenes.map(scene => scene.endMs));
       await renderHyperFramesVideo({
         project:{ title:"CADAS " + job.video_id, width:manifest.width, height:manifest.height, fps:30, durationMs:expectedProjectDurationMs, assets:projectAssets, scenes:projectScenes },
