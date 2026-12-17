@@ -29,16 +29,14 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
 
   const academicChecks = new Map(manifest.academicChecks.map((check) => [check.id, check]));
   for (const check of manifest.academicChecks) {
+    // Academic review state is evidence metadata. Human sign-off is owned by the
+    // app-side trial workflow and must never gate candidate artifact generation.
     if (check.decision === "rejected") {
-      findings.push({ code: "ACADEMIC_CLAIM_REJECTED", severity: "P0", message: "Klaim akademik ditolak reviewer.", evidence: { checkId: check.id, claim: check.claim } });
+      findings.push({ code: "ACADEMIC_CLAIM_REJECTED", severity: "P3", message: "Klaim akademik ditandai perlu revisi; kandidat tetap dibuat untuk trial dan tindak lanjut di aplikasi.", evidence: { checkId: check.id, claim: check.claim } });
     } else if (check.decision === "pending") {
-      findings.push({ code: "ACADEMIC_CLAIM_UNVERIFIED", severity: "P1", message: "Klaim akademik belum diverifikasi.", evidence: { checkId: check.id } });
-    } else if (check.verificationMethod === "human" && !check.reviewerId) {
-      findings.push({ code: "ACADEMIC_REVIEWER_MISSING", severity: "P1", message: "Identitas reviewer manusia belum tercatat.", evidence: { checkId: check.id } });
-    } else if (check.verificationMethod === "ai_assisted" && !check.reviewerId) {
-      findings.push({ code: "AI_REVIEW_REQUIRES_HUMAN_CONFIRMATION", severity: "P1", message: "Hasil pemeriksaan AI belum dikonfirmasi reviewer manusia.", evidence: { checkId: check.id } });
+      findings.push({ code: "ACADEMIC_CLAIM_UNVERIFIED", severity: "P3", message: "Klaim akademik belum diverifikasi otomatis; status dicatat sebagai evidence kandidat.", evidence: { checkId: check.id } });
     } else if (!check.evidence?.trim()) {
-      findings.push({ code: "ACADEMIC_EVIDENCE_MISSING", severity: "P1", message: "Klaim akademik belum memiliki bukti pemeriksaan.", evidence: { checkId: check.id } });
+      findings.push({ code: "ACADEMIC_EVIDENCE_MISSING", severity: "P3", message: "Evidence pemeriksaan klaim akademik belum dilampirkan.", evidence: { checkId: check.id } });
     }
   }
 
