@@ -123,3 +123,78 @@ Job payload contains only identifiers and immutable manifest hash, never mutable
 ## 10. Initial implementation choice
 
 The repository is initially empty. Start with a minimal TypeScript modular application, deterministic domain validation package, manifest schema, fixture tests, and a simple web dashboard. Choose deployment/runtime specifics after checking existing organizational platform constraints; do not introduce production cloud resources or databases without explicit authorization.
+
+
+## 11. Renderer adoption — HyperFrames primary, Chalkboard specialist
+
+### 11.1 Decision
+
+- **HyperFrames is the primary final-video composition and rendering engine.** It owns the final timeline/composition: Canva exports, animated overlays, captions, CADAS Voice Studio audio, transitions, branding, and MP4 output.
+- **Chalkboard is an optional mathematics-scene authoring/rendering specialist**, not the final master compositor and not a mandatory dependency for every video. It may produce a mathematical animation segment or scene package that is subsequently assembled by HyperFrames.
+- **Existing CADAS FFmpeg worker remains supported** for the current still-image + narration jobs, media normalization, encoding/probing, and post-render audit. Do not replace a working queue/worker until the new path passes parity tests.
+- Manim remains available for deterministic mathematics scenes and as the rendering technology underlying Chalkboard. Avoid a second independent Manim design system unless a specific gap is proven.
+
+HyperFrames repository: https://github.com/heygen-com/hyperframes (Apache-2.0). It provides CLI, Studio, composition/runtime packages, deterministic HTML/CSS/JS-to-MP4 rendering, reusable catalog blocks, and FFmpeg-based production. Pin a tested release; do not float to latest in production.
+
+Chalkboard repository: https://github.com/nicglazkov/Chalkboard (MIT). It provides a self-hosted Manim explainer pipeline, scene design system, templates, script/fact-check/layout/visual-QA stages, and checkpointed jobs. Its documented default authoring/review pipeline is coupled to Anthropic Claude and its own narrator choices. Therefore it is **not provider-neutral or Charon-ready by default**. Do not enable it as a production dependency until provider, cost, narrator, and timing compatibility are proven.
+
+### 11.2 Canva is the asset-authoring layer
+
+Canva remains the editable visual-authoring workspace. CADAS stores immutable exports, not Canva's transient thumbnails or editable source as the render input.
+
+Canva workflow:
+1. Create/maintain the CADAS visual identity kit and reusable character/environment/prop/diagram assets in Canva.
+2. Export approved pages/elements in suitable formats (SVG where vector fidelity is required; transparent PNG for raster overlays; MP4 only for intentionally pre-rendered motion). Record design ID, page ID, export format, dimensions, export timestamp/version, and SHA-256.
+3. Import exports into CADAS private object storage as immutable, content-addressed assets. The existing Canva metadata/thumbnail snapshot is evidence only and is not a production export.
+4. Reference those immutable asset IDs from the scene manifest. Do not make runtime rendering depend on a live Canva URL, expiring thumbnail, or interactive Canva session.
+5. Use Canva for thumbnails, title cards, character sheets, backgrounds, props, and scene illustration. Use HyperFrames for timing, movement, transitions, audio, captions, and final assembly. Use Chalkboard/Manim for mathematical transformations where exact equation layout and motion are required.
+
+Do not flatten a whole Canva slide deck into a video by default. Preserve editable source in Canva and export the component assets needed by each scene; import whole-page exports only for deliberately static/background scenes.
+
+### 11.3 Scene routing and master timeline
+
+The canonical production manifest remains engine-neutral. Each scene declares:
+- stable scene ID and pedagogical purpose;
+- scene type: math_visual, character_story, diagram, title_card, static_slide, or mixed;
+- source asset IDs and their immutable SHA-256 values;
+- narration/audio asset IDs, exact duration, and optional word/phrase cue timings;
+- start/end time, transition, captions, safe area, and aspect ratio;
+- preferred renderer and renderer version, with a deterministic fallback policy.
+
+Routing:
+- math_visual → Chalkboard/Manim specialist only when its runtime/provider/timing preflight passes; otherwise use the CADAS deterministic Manim or HyperFrames math template.
+- character_story, diagram, title_card, mixed → HyperFrames.
+- static_slide → HyperFrames for the standard master timeline; existing FFmpeg worker remains available for compatible legacy jobs.
+- All rendered scene segments are assembled on one HyperFrames master timeline where supported. If an external scene is delivered as MP4, verify its codec, frame rate, dimensions, duration, audio policy, and checksum before importing.
+
+### 11.4 Audio ownership and synchronization
+
+CADAS Voice Studio / Charon remains the canonical narration source. Do not silently replace it with Chalkboard's built-in Kokoro/ElevenLabs/OpenAI narrator.
+
+- Generate narration from the frozen script revision; retain exact audio hash and measured WAV duration.
+- Prefer phrase/word timing supplied by the audio service. If unavailable, use a tested forced-alignment stage; do not infer exact cue positions from character count for final render.
+- Export scene cue timing as a renderer-neutral sidecar. HyperFrames uses it for the master composition. Chalkboard's native narration-synchronized pipeline may be used only for controlled comparisons until external Charon timing can be injected and verified.
+- Audio duration is authoritative. No scene may stretch, truncate, or speed-adjust narration merely to fit a planned duration without an explicit approved policy.
+- Final audio mix, loudness, clipping, silence, subtitle timing, and video/audio duration are checked by CADAS post-render QA.
+
+### 11.5 Plug-and-play target and release gates
+
+"80% plug-and-play" means at least 80% of the recurring scene patterns can be produced from approved templates and versioned asset packs by selecting a scene type and supplying structured content—not that 80% of academic content can be generated without review.
+
+Initial template coverage:
+- math explanation / worked example / step reveal;
+- character dialogue / story setup;
+- diagram / comparison / process;
+- title / section transition / recap;
+- practice prompt / checkpoint / worked-solution reveal;
+- closing summary / call to action.
+
+Before production activation:
+1. Pin HyperFrames version and container/toolchain; build a reproducible worker image.
+2. Add renderer adapters behind the existing durable render queue; no new public queue or direct browser-to-render path.
+3. Build one G04-M01 pilot using the exact same frozen script and Charon audio across the legacy FFmpeg path, HyperFrames, and (where compatible) Chalkboard.
+4. Test at least 10 representative scenes across the template classes; compare visual consistency, typography, math correctness, cue drift, render time, failure/retry behavior, output size, and manual interventions.
+5. Run full media audit and human visual inspection on representative frames. A successful MP4/CI run alone is insufficient.
+6. Keep candidate status and existing academic/privacy gates unchanged. Renderer success does not approve academic content or release a learning package.
+
+No production queue activation, production credential changes, persistent DB migration, deployment, or paid provider execution is authorized by this architecture decision alone.
