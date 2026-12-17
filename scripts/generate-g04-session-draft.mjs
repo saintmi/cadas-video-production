@@ -6,7 +6,7 @@ import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 
 const chapterCode = (process.argv[2] ?? "").toUpperCase();
 const sessionId = (process.argv[3] ?? "").toUpperCase();
-if (!/^G04-M0[1-9]$/.test(chapterCode) || !/^M\d{2}-C\d-O[123]$/.test(sessionId)) {
+if (!/^G04-M0[1-9]$/.test(chapterCode) || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
   throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 O1 pilot only).");
 }
 const env = process.env;
