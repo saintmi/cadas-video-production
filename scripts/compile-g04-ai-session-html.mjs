@@ -30,7 +30,8 @@ function renderPracticeItem(item, group, index) {
     '<p class="feedback" hidden>' + escapeHtml(item.feedback) + '</p></article>';
 }
 
-export function compileStudentHtml({ studentLesson, chapterCode, sessionId, sourceFingerprint }) {
+export function compileStudentHtml({ studentLesson, privateAssessment, chapterCode, sessionId, sourceFingerprint }) {
+  const validation = validateSessionDraft({ schemaVersion:"1.0.0", studentLesson, privateAssessment }, { chapterCode, sessionId });
   const practiceCount = ["guided", "independent", "transfer"].reduce((sum, group) => sum + studentLesson.practice[group].length, 0);
   if (studentLesson.chapterCode !== chapterCode || studentLesson.sessionId !== sessionId) {
     throw new Error("Student lesson identity does not match compiler target.");
@@ -123,7 +124,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
   }));
 })();
 </script></body></html>`;
-  return { html, practiceCount, segmentCount: studentLesson.segments.length, durationMinutes: duration };
+  return { html, practiceCount, segmentCount: studentLesson.segments.length, durationMinutes: duration, validation };
 }
 
 async function main() {
@@ -153,8 +154,9 @@ async function main() {
   if (sha256(privateText) !== manifest.artifacts.privateAssessment.sha256) throw new Error("Private assessment hash mismatch; refusing compilation.");
   const outputFingerprint = sha256(studentText + "\0" + privateText);
   if (outputFingerprint !== manifest.outputFingerprint) throw new Error("Draft output fingerprint mismatch; refusing compilation.");
-  const validation = validateSessionDraft({ schemaVersion:"1.0.0", studentLesson, privateAssessment:JSON.parse(privateText) }, { chapterCode, sessionId:manifest.sessionId });
-  const compiled = compileStudentHtml({ studentLesson, chapterCode, sessionId:manifest.sessionId, sourceFingerprint:manifest.sourceFingerprint });
+  const privateAssessment = JSON.parse(privateText);
+  const compiled = compileStudentHtml({ studentLesson, privateAssessment, chapterCode, sessionId:manifest.sessionId, sourceFingerprint:manifest.sourceFingerprint });
+  const validation = compiled.validation;
   const outputDir = path.join(chapterRoot, "outputs/student-html/ai-candidates", manifest.sessionId);
   await fs.mkdir(outputDir, { recursive:true });
   const htmlPath = path.join(outputDir, manifest.outputFingerprint.slice(0,16) + ".html");
