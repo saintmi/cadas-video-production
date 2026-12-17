@@ -56,3 +56,7 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 - Canva design `DAHdPUEymow` is G07-M04 algebra and `DAHdfAIXTks` is multiplication/division. Neither is a G04-M01 visual source. No matching G04-M01 Canva deck was found. The current 10-page Canva-ready slide plan remains the design source; direct HTML/SVG templates may be used under the existing deterministic-render policy if Canva is unavailable.
 - **Source reconciliation hold:** thematic-concept section 5 lists 2.150 for the third video segment, while the current O1 narration and slide plan use 6.570, 1.025 and 8.070. Reconcile the approved dossier and regenerate source hashes before producing the final MP4. Do not promote candidate render status to academic PASS.
 - Charon audio is still pending real CADAS Voice Studio credentials. A synthetic renderer smoke is not a substitute for the real narration/timing test.
+
+
+## HyperFrames template candidate for O1
+The structured visual scene candidate is [hyperframes-scene-plan.json](outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json). It maps the existing O1 storyboard into 11 reusable template scenes (title, story, place-value, decomposition, comparison, checkpoint and recap). It is CANDIDATE_HOLD only: it is not a production manifest, has no real Charon audio, and does not override the academic/source-alignment gates above.
