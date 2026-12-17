@@ -167,7 +167,7 @@ try {
   const usageUnknownStatus = await finish(usageUnknownJob.id, usageUnknownWorker, false, {
     error:{ code:"GEMINI_USAGE_RECONCILIATION_REQUIRED", message:"provider response usage cannot be reconciled" }
   });
-  assert(usageUnknownStatus === "blocked_usage", "unreconciled provider usage was not quarantined");
+  assert(usageUnknownStatus === "blocked_usage", "unreconciled provider usage was not quarantined: " + usageUnknownStatus);
 
   const expiredAfterProviderStart = await enqueue({ key:"ai-queue-ci-expired-provider-start-001" });
   const expiredWorker = "ai-worker-ci-expired-after-start";
