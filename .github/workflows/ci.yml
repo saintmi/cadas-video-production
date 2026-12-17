@@ -232,6 +232,9 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_ai_authoring_budget_preflight.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0014_ai_usage_reconciliation_hold.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_ai_authoring_budget_preflight.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0014_ai_usage_reconciliation_hold.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -240,6 +243,9 @@ jobs:
             IF to_regclass('cadas_video.users') IS NULL OR to_regclass('cadas_video.project_members') IS NULL OR to_regclass('cadas_video.render_job_attempts') IS NULL OR to_regclass('cadas_video.worker_heartbeats') IS NULL OR to_regclass('cadas_video.outbox_events') IS NULL OR to_regclass('cadas_video.releases') IS NULL OR to_regclass('cadas_video.ai_authoring_jobs') IS NULL OR to_regclass('cadas_video.ai_authoring_job_attempts') IS NULL OR to_regclass('cadas_video.ai_authoring_artifacts') IS NULL OR to_regclass('cadas_video.ai_authoring_pricing_policies') IS NULL THEN
               RAISE EXCEPTION 'Required control-plane tables are missing';
             END IF;
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='ai_authoring_jobs' AND column_name='provider_request_started_at') THEN
+              RAISE EXCEPTION 'AI provider request-start column is missing';
+            END IF;
             IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
               RAISE EXCEPTION 'Render job heartbeat column is missing';
             END IF;
@@ -247,7 +253,8 @@ jobs:
                OR to_regprocedure('cadas_video.heartbeat_ai_authoring_job(uuid,text,integer)') IS NULL
                OR to_regprocedure('cadas_video.finish_ai_authoring_job(uuid,text,boolean,jsonb,integer,bigint,bigint,text,jsonb)') IS NULL
                OR to_regprocedure('cadas_video.enqueue_ai_authoring_job(uuid,text,text,text,text,text,text,text,text,jsonb,numeric,integer,integer,integer,integer)') IS NULL
-               OR to_regprocedure('cadas_video.register_ai_authoring_pricing_policy(text,text,text,numeric,numeric,timestamptz,timestamptz)') IS NULL THEN
+               OR to_regprocedure('cadas_video.register_ai_authoring_pricing_policy(text,text,text,numeric,numeric,timestamptz,timestamptz)') IS NULL
+               OR to_regprocedure('cadas_video.mark_ai_authoring_provider_request_started(uuid,text)') IS NULL THEN
               RAISE EXCEPTION 'AI authoring queue functions are missing';
             END IF;
             IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='cadas_video_ai_worker' AND NOT rolbypassrls AND NOT rolcanlogin)
