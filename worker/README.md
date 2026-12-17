@@ -72,3 +72,12 @@ GRANT cadas_video_worker TO cadas_video_worker_login;
 Do not grant `cadas_video_worker_fn` to any login or runtime identity. Do not grant the worker role to the API login.
 
 The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDER_QUEUE_ENABLED=true` after the worker, private bucket, DB role/secret, persistent migrations 0008–0011, and deployment health/recovery checks have been explicitly approved and verified. CI E2E uses disposable PostgreSQL and a disposable S3-compatible test server; it does not provision production infrastructure.
+
+
+## AI authoring worker (separate service)
+
+The AI authoring worker is a separate runtime and database login from the FFmpeg render worker. Build it with `npm run ai:worker:build` and the isolated image `docker build -f worker/Dockerfile.ai -t cadas-video-ai-authoring .`. Start only after the dedicated database has explicitly received migrations 0012–0013, a platform administrator has registered an effective immutable model-pricing policy, the producer enqueue API is available, the private bucket is configured, and the owner authorizes operation.
+
+The first runtime slice is deliberately limited to G04-M01 O1 sessions. It verifies the pinned prompt hash and source fingerprint before provider invocation, requires Gemini credentials mapped to known Google Cloud project IDs, enforces token ceilings, checks the pinned pricing policy/budget before uploading artifacts, compiles a candidate HTML package, and stores student lesson, private assessment, generation manifest and HTML candidate in private object storage. The database records token usage/cost and private artifact metadata. All outputs remain drafts; no academic approval or publication is inferred. This worker is not enabled by the current API and has no production queue producer until a separate authenticated enqueue endpoint is implemented.
+
+Configuration template: `.env.ai-worker.example`. Never reuse the API or render-worker DB login, and never use unknown/unmapped Gemini key pools to route around quota.
