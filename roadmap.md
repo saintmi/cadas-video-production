@@ -1,3 +1,30 @@
+## 24.14 Durable AI authoring queue + worker implementation (2026-12-17)
+
+**Implementation branch:** `feat/ai-authoring-worker-runtime-2026-12-17`; tracked in [PR #32](https://github.com/saintmi/cadas-video-production/pull/32), currently open pending repository branch protection's Vercel check. Exact head at this record: `7ff146a35ad9cf3e8ea47b828de0482b6215b24e`; base `main` includes durable queue PR #30 merged at `04755370697293baf199b087f5f70e17847801c5`. This section records verified branch/CI facts and must be refreshed if the PR head changes.
+
+**Verified exact-head GitHub Actions:** workflow run [#50033737574](https://github.com/saintmi/cadas-video-production/actions/runs/50033737574) — SUCCESS, all six jobs PASS:
+- `verify`: curriculum and dossier validation, G04 source preflight/fingerprint, deterministic narration/session/video checks, dependency audit, typecheck, unit tests, lint, build, worker compilation, resumable HTML batch/idempotency, and G04 session inventory/backtests.
+- `database-migration-smoke`: migrations 0001–0013 applied to disposable PostgreSQL; migration replay safety; AI queue lifecycle, token/cost and budget checks, private RLS, disposable S3 end-to-end artifact upload/registration, expired-lease recovery, API/RLS/outbox checks.
+- `ai-authoring-worker-container-smoke`: dedicated AI worker image builds and non-root entrypoint is verified.
+- `api-container-smoke`, `renderer-container-smoke`, and `player-browser-smoke`: PASS, including Chromium player and integrated G04 HTML tests.
+
+**Implementation now present on the PR branch:**
+1. Migration 0012 provides a distinct durable PostgreSQL AI authoring queue, immutable admin-approved pricing policy records, attempt/token/cost history, signed worker identity, lease/heartbeat/recovery, quota/budget/token blocking, dead-letter and private artifact RLS.
+2. Migration 0013 adds a signed-worker budget preflight so an over-budget output is withheld before private object upload/registration.
+3. A dedicated Gemini AI authoring consumer and Docker image are separate from the API and FFmpeg render worker. The runtime pins source/prompt hashes, verifies configured Google Cloud project mapping for Gemini credentials, enforces attempt/token ceilings, checks budget, compiles a draft HTML candidate, and writes separate student lesson, teacher-private assessment, manifest and HTML candidate artifacts to private object storage.
+4. The authenticated control-plane API provides platform-admin pricing policy registration, producer/admin enqueue and project-scoped job status. Enqueue is idempotent and pins source/prompt fingerprints, model, policy and approved per-job budget.
+5. A deterministic fingerprint command can run without provider access; it returns `SOURCE_PIN_ONLY_NO_PROVIDER_CALL`. The helper is restricted to G04-M01 O1, and no automatic batch expansion is implied.
+
+**Vercel/merge blocker:** exact-head combined status reports GitHub Actions success but the `Vercel` status is `failure`. The Vercel bot comment reports `api-deployments-free-per-day` / “more than 100” and asks to retry after 24 hours. This is a deployment-provider rate limit, not a failing source/test job. PR #32 remains open and unmerged; do not weaken branch protection or claim merge. Re-check Vercel using its normal provider workflow after the quota window resets, then require exact-head status to satisfy branch protection before merge.
+
+**Hard operational boundary — unchanged:** no persistent/production database migration, production pricing policy, actual credentials, private storage provisioning, AI worker deployment, queue enablement, enqueue, or real Gemini generation is evidenced by this CI run. `AI_AUTHORING_QUEUE_ENABLED=false` remains the default. Disposable CI is the only database/storage environment tested. No price or Google Cloud project mapping is invented. Do not activate production until the owner-approved database target, migrations 0012–0013, separate least-privilege AI worker login/HMAC secret, actual private bucket, verified Gemini project-to-key mapping, vendor-confirmed model pricing/effective dates, hard budget/token caps, quota policy, monitoring/recovery and explicit owner authorization are all recorded.
+
+**Academic and delivery status:** G04-M01 remains HOLD. A generated draft/HTML candidate is not academic PASS, media PASS, student release or YouTube publication. The pilot must still pass source/item-level academic review, answer-key privacy checks, equivalent-answer grading checks, independent evaluator review, teacher workload/learner pilot as required, voice/audio/video evidence, and exact-hash approvals in the CADAS app release process. Do not expand beyond G04-M01 O1 until this first slice is evidenced end-to-end and its findings are corrected.
+
+**Documentation correction:** the AI worker section in `worker/README.md` must describe the API enqueue endpoints as implemented on PR #32, not claim that no producer endpoint exists. The API feature flag and production-start conditions remain fail-closed. This PR's worker implementation does not replace the renderer queue or merge the two worker lifecycles.
+
+---
+
 # CADAS Automatic Material Generator — Master Execution Roadmap
 
 **Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
