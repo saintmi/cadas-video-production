@@ -10,3 +10,12 @@ describe("HyperFrames composition adapter",()=>{
  it("does not silently trim audio beyond the master timeline",()=>expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],audioDurationMs:9000}]})).toThrow("Audio for scene intro"));
  it("rejects duplicate caption identifiers",()=>expect(()=>buildHyperFramesProject({...fixture,scenes:[{...fixture.scenes[0],captions:[{id:"intro",startMs:0,durationMs:1000,text:"dup"}]}]})).toThrow("Duplicate scene or caption ID"));
 });
+
+describe("HyperFrames template-backed scenes",()=>{
+ it("builds a scene without Canva or image assets from a trusted learning template",()=>{
+  const result=buildHyperFramesProject({title:"CADAS Grade 4",width:1920,height:1080,fps:30,durationMs:6000,assets:[],scenes:[{id:"place-value",startMs:0,durationMs:6000,template:{kind:"place_value",title:"Nilai tempat",number:"10.000",positions:[{label:"Puluh ribuan",digit:"1",value:"10.000"},{label:"Ribuan",digit:"0",value:"0"},{label:"Ratusan",digit:"0",value:"0"},{label:"Puluhan",digit:"0",value:"0"},{label:"Satuan",digit:"0",value:"0"}]}}]});
+  expect(result.indexHtml).toContain('class="clip cadas-template"');expect(result.indexHtml).toContain("Puluh ribuan");expect(result.indexHtml).toContain("window.__timelines.root=tl");expect(result.manifestJson).toContain('"kind": "place_value"');
+ });
+ it("rejects a scene that has neither a template nor a visual asset",()=>expect(()=>buildHyperFramesProject({title:"bad",width:640,height:360,fps:30,durationMs:1000,assets:[],scenes:[{id:"empty",startMs:0,durationMs:1000}]})).toThrow("trusted template or registered visual asset"));
+ it("rejects mixing a template with an untrusted visual asset reference",()=>expect(()=>buildHyperFramesProject({title:"bad",width:640,height:360,fps:30,durationMs:1000,assets:[{id:"bg",kind:"image",relativePath:"assets/bg.png",sha256:"a".repeat(64),mimeType:"image/png"}],scenes:[{id:"mixed",startMs:0,durationMs:1000,visualAssetId:"bg",template:{kind:"title_card",title:"Hello"}}]})).toThrow("cannot combine a template and a visual asset"));
+});
