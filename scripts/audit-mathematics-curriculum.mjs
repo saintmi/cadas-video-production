@@ -56,7 +56,7 @@ function walk(dir, found = []) {
     if (!fs.existsSync(manifestPath)) { walk(full, found); continue; }
     try {
       const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-      if (manifest.subject === "mathematics" && String(manifest.program).toLowerCase() === "reguler") found.push({ directory: full, manifest });
+      if (["mathematics", "matematika"].includes(String(manifest.subject).toLowerCase()) && String(manifest.program).toLowerCase() === "reguler") found.push({ directory: full, manifest });
     } catch (error) { found.push({ directory: full, error: String(error) }); }
   }
   return found;
