@@ -31,7 +31,7 @@ async function checkedFile(root:string,filePath:string):Promise<string>{
 }
 function run(binary:string,args:string[],cwd:string,signal?:AbortSignal):Promise<void>{
  return new Promise((resolve,reject)=>{
-  const child=spawn(binary,args,{cwd,stdio:"inherit",shell:false,signal,env:{...process.env,HYPERFRAMES_NO_WARM_CHECK:"1",PRODUCER_LOW_MEMORY_MODE:"true"}});
+  const child=spawn(binary,args,{cwd,stdio:"inherit",shell:false,signal,env:{...process.env,HYPERFRAMES_NO_WARM_CHECK:"1",PRODUCER_LOW_MEMORY_MODE:process.env.CADAS_HYPERFRAMES_LOW_MEMORY_MODE??"false"}});
   child.once("error",reject);
   child.once("exit",code=>code===0?resolve():reject(new Error("HyperFrames "+args[0]+" exited with code "+code)));
  });
@@ -81,7 +81,7 @@ export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):P
   const timeout=AbortSignal.timeout(Number.isFinite(timeoutMs)&&timeoutMs>0?timeoutMs:900000);
   const signal=options.signal?AbortSignal.any([options.signal,timeout]):timeout;
   await run(cli,["check"],projectDir,signal);
-  await run(cli,["render","--output",outputPath,"--fps",String(options.project.fps),"--quality","delivery","--workers","1","--strict"],projectDir,signal);
+  await run(cli,["render","--output",outputPath,"--fps",String(options.project.fps),"--quality","delivery","--workers","1","--no-low-memory-mode","--strict"],projectDir,signal);
   const result=await lstat(outputPath);
   if(!result.isFile()||result.size<=0)throw new Error("HyperFrames completed without producing a non-empty MP4.");
   return{outputPath,durationMs:output.durationMs,assetCount:options.project.assets.length,compositionCount:output.compositionFiles.length};
