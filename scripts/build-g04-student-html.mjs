@@ -47,7 +47,7 @@ const extractStudentSubsection = (content, heading) => {
   const start = content.indexOf(heading);
   if (start < 0) throw new Error("Required student lesson subsection missing: " + heading);
   const bodyStart = content.indexOf("\n", start) + 1;
-  const nextHeading = content.indexOf("\\n### ", bodyStart);
+  const nextHeading = content.indexOf("\n### ", bodyStart);
   return content.slice(start, nextHeading < 0 ? content.length : nextHeading).trim();
 };
 const sessionLearningTextFor = (code, sessionId, learningText) => {
