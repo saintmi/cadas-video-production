@@ -171,6 +171,17 @@ jobs:
           chmod 777 /tmp/cadas-video-work
           docker run --rm -v /tmp/cadas-video-work:/work --entrypoint bash cadas-video-renderer /app/worker/smoke.sh
 
+  ai-authoring-worker-container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated Gemini AI authoring worker image
+        run: docker build -f worker/Dockerfile.ai -t cadas-video-ai-authoring .
+      - name: Verify isolated AI worker entrypoint
+        run: |
+          docker image inspect cadas-video-ai-authoring --format '{{json .Config.Cmd}}' | grep -F 'dist-worker/worker/ai-authoring-consumer.js'
+          docker image inspect cadas-video-ai-authoring --format '{{json .Config.User}}' | grep -F 'node'
+
   database-migration-smoke:
     runs-on: ubuntu-latest
     services:
