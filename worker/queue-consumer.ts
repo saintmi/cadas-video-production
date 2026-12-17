@@ -169,7 +169,6 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
       await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes:scenes.map(scene=>({id:scene.id,imagePath:scene.imagePath!,audioPath:scene.audioPath,durationMs:scene.durationMs})) }, controller.signal);
     } else if (renderEngine === "hyperframes") {
       const projectAssets: Array<{ id:string; kind:"image"|"audio"; relativePath:string; sha256:string; mimeType:string }> = [];
-      const assetFiles: Array<{ id:string; path:string }> = [];
       const brandLogoPath=path.resolve(process.cwd(),"assets/branding/cadas-logo.png");
       const brandLogoBytes=new Uint8Array(await readFile(brandLogoPath));
       const brandLogoId="cadas-brand-logo-v1";
