@@ -29,6 +29,8 @@ export function validateProductionManifest(manifest: ProductionManifest): Valida
 
   const academicChecks = new Map(manifest.academicChecks.map((check) => [check.id, check]));
   for (const check of manifest.academicChecks) {
+    // Keep academic severity intact. Candidate generation is decoupled from this
+    // report; the app-side trial workflow decides who may execute/review it.
     if (check.decision === "rejected") {
       findings.push({ code: "ACADEMIC_CLAIM_REJECTED", severity: "P0", message: "Klaim akademik ditolak reviewer.", evidence: { checkId: check.id, claim: check.claim } });
     } else if (check.decision === "pending") {
