@@ -6,7 +6,7 @@ import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
 
 const chapterCode = (process.argv[2] ?? "").toUpperCase();
 const sessionId = (process.argv[3] ?? "").toUpperCase();
-if (!/^G04-M0[1-9]$/.test(chapterCode) || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
+if (chapterCode !== "G04-M01" || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
   throw new Error("Usage: npm run ai:g04:session-draft -- G04-M01 M01-C1-O1 (G04 O1 pilot only).");
 }
 const env = process.env;
@@ -27,6 +27,16 @@ const files = {
 };
 const source = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([key, file]) => [key, await readFile(file, "utf8")])));
 const metadata = JSON.parse(source.metadata);
+const privateSourceMarkers = [
+  "**Item terbuka untuk Teacher Test",
+  "**Contoh kerja tambahan untuk latihan dan regresi aritmetika**",
+  "**Keamanan materi guru:**"
+];
+const privateMarkerOffsets = privateSourceMarkers.map((marker) => source.rawMaterials.indexOf(marker)).filter((index) => index >= 0);
+const studentRawMaterials = source.rawMaterials.slice(0, privateMarkerOffsets.length ? Math.min(...privateMarkerOffsets) : source.rawMaterials.length);
+if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !studentRawMaterials.includes("### E. Estimasi dan kewajaran")) {
+  throw new Error("Student-only raw-materials excerpt is incomplete; refusing to invoke the model.");
+}
 if (metadata.chapterCode !== chapterCode || metadata.program !== "Reguler") throw new Error("Chapter metadata does not identify the requested Regular Mathematics chapter.");
 const sessionRows = source.deliveryMap.split(/\r?\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
 if (sessionRows.length !== 1) throw new Error("Expected exactly one canonical delivery-map row for " + sessionId + ".");
@@ -72,7 +82,7 @@ const result = await generateGeminiJson({
 });
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
-  "raw-materials.md": source.rawMaterials,
+  "raw-materials.md": studentRawMaterials,
   "thematic-concept.md": source.thematicConcept,
   "references.md": source.references,
   "grade-4-9-session-planning.md": source.curriculum,
