@@ -34,6 +34,12 @@ const privateSourceMarkers = [
 ];
 const privateMarkerOffsets = privateSourceMarkers.map((marker) => source.rawMaterials.indexOf(marker)).filter((index) => index >= 0);
 const studentRawMaterials = source.rawMaterials.slice(0, privateMarkerOffsets.length ? Math.min(...privateMarkerOffsets) : source.rawMaterials.length);
+const deprecatedThemeMarker = "## 8. Peta sesi historis";
+const deprecatedThemeOffset = source.thematicConcept.indexOf(deprecatedThemeMarker);
+const studentThematicConcept = deprecatedThemeOffset >= 0 ? source.thematicConcept.slice(0, deprecatedThemeOffset) : source.thematicConcept;
+if (!studentThematicConcept.includes("## 7. Art direction")) {
+  throw new Error("Student thematic concept excerpt is incomplete; refusing to invoke the model.");
+}
 if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !studentRawMaterials.includes("### E. Estimasi dan kewajaran")) {
   throw new Error("Student-only raw-materials excerpt is incomplete; refusing to invoke the model.");
 }
@@ -83,7 +89,7 @@ const result = await generateGeminiJson({
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
   "raw-materials.md": studentRawMaterials,
-  "thematic-concept.md": source.thematicConcept,
+  "thematic-concept.md": studentThematicConcept,
   "references.md": source.references,
   "grade-4-9-session-planning.md": source.curriculum,
   "G04-SESSION-STUDENT-DELIVERY-MAP.md": source.deliveryMap
