@@ -3556,3 +3556,10 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 - This creates the first repeatable no-Canva path for mathematics visuals. Canva remains useful for approved characters, backgrounds, props and branded artwork, but it is not a hard dependency for every mathematical scene.
 
 **G04-M01 O1 candidate scene plan:** `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json` maps the 10-page storyboard to 11 timeline scenes and template payloads. It is explicitly CANDIDATE_HOLD: no Charon audio, no final production manifest, no academic approval, and the prompt/answer pause timing is unresolved. The source discrepancy between thematic concept and current O1 narration/slide plan remains open.
+
+
+### 24.24 — Chalkboard compatibility decision refresh (2026-12-17)
+
+Upstream README confirms Chalkboard is MIT licensed and provides a polished Manim CE 0.21 design system, but its full multi-agent pipeline requires Anthropic/Claude (current README: Claude Opus 5.5) and its documented narrator choices are ElevenLabs, local Kokoro or OpenAI. It needs Python 3.10–3.12, TeX/LaTeX, FFmpeg and a roughly 4 GB Docker image. Its self-hosted web server has no authentication.
+
+**Decision:** no full Chalkboard deployment or Claude/TTS dependency in CADAS production. Keep it as an optional specialist for mathematically complex equations/graphs only. If the specialist is later justified, it must be isolated, network-restricted, provider/cost-governed, accept CADAS-owned script and Charon audio/cue timing, and export immutable SHA-pinned scene video segments for HyperFrames final assembly. This is not a blocker for the HyperFrames template path or the 80% target.
