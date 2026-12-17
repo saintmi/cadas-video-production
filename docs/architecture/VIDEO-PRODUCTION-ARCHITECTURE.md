@@ -231,3 +231,14 @@ The renderer now supports trusted structured scene templates in addition to immu
 The production manifest now supports `visualTemplate` per scene. The deterministic validator accepts either an immutable Canva asset or a template, checks required visual terms against template text, rejects mixed source types, and checks checkpoint leakage against template content. The queue consumer routes template scenes only to HyperFrames; the legacy FFmpeg path remains fail-closed for template-only scenes. Audio assets remain SHA-pinned and their measured WAV duration is used on the HyperFrames timeline.
 
 A candidate 11-scene G04-M01 O1 plan has been added at `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json`. It maps the existing 10-page slide plan into reusable templates, splitting the final page into checkpoint and closing scenes. It is marked CANDIDATE_HOLD, contains no real audio, and is not a production manifest. The plan explicitly records the source discrepancy and leaves checkpoint pause/answer-reveal timing open.
+
+
+### 11.10 Chalkboard compatibility re-check (2026-12-17)
+
+The current upstream Chalkboard README confirms MIT licensing, Python 3.10–3.12, Manim CE 0.21, LaTeX/TeX toolchain, FFmpeg, and a self-hosted web UI/CLI/REST API. Its full authoring graph is Claude-based (current README advertises Claude Opus 5.5) and its documented narrator choices are ElevenLabs, local Kokoro, or OpenAI. The README's quick start requires an Anthropic API key; the Docker image is about 4 GB. The self-hosted web server has no authentication and must not be exposed on a public/untrusted network.
+
+Compatibility decision:
+- Do not use the full Chalkboard pipeline as CADAS's authoring/narration orchestrator. It would bypass the CADAS Gemini gateway/provider governance and does not document native Charon injection.
+- Keep Chalkboard/Manim as an optional specialist only for difficult equation/graph/geometry scenes. Any scene segment must be rendered in an isolated runner, uploaded as an immutable SHA-pinned video asset, and composed on the HyperFrames master timeline with CADAS narration.
+- Do not install the full Chalkboard stack in the default renderer image. Its 4 GB image, TeX dependencies, Claude requirement, separate TTS and unauthenticated web UI are unnecessary for the 80% template path.
+- A dedicated Manim/Chalkboard compatibility spike remains optional and must prove external Charon timing, provider/cost isolation, network isolation, and visual reproducibility before any production adapter is built.
