@@ -331,7 +331,8 @@ ${sessionCards}
       .replace('<meta name="color-scheme" content="light">',
         '<meta name="color-scheme" content="light"><meta name="cadas-session-id" content="' + escapeHtml(entry.sessionId) + '">')
       .replace(`<p class="meta">${onlineRows.length} sesi online · ${manualRows.length} sesi manual</p>`,
-        `<p class="meta">Sesi online ${entry.sessionId} · satu pengalaman belajar terpadu.</p>`);
+        `<p class="meta">Sesi online ${entry.sessionId} · satu pengalaman belajar terpadu.</p>`)
+      .replaceAll('src="./media/', 'src="../media/');
     if (entry.sessionId !== onlineRows[0]?.[0] && animatedExperience) {
       sessionHtml = sessionHtml.replace(animatedExperience, "");
     }
