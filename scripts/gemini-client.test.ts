@@ -67,6 +67,25 @@ describe("Gemini structured API client", () => {
     expect(signals[1].aborted).toBe(false);
   });
 
+  it("marks a network failure after dispatch as ambiguous provider usage", async () => {
+    const fetchImpl = vi.fn().mockRejectedValue(new TypeError("socket reset"));
+    let caught;
+    try {
+      await generateGeminiJson({
+        apiKey: "x".repeat(32),
+        systemInstruction: "Return JSON.",
+        prompt: "Audit.",
+        fetchImpl,
+        maxAttempts: 3
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught.code).toBe("GEMINI_TRANSPORT_UNKNOWN");
+    expect(caught.requestMayHaveBeenAccepted).toBe(true);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
   it("does not retry timeouts when retryTimeouts is disabled", async () => {
     const fetchImpl = vi.fn().mockImplementation((_url, init) =>
       new Promise((_resolve, reject) => {
@@ -85,7 +104,7 @@ describe("Gemini structured API client", () => {
       timeoutMs: 10,
       maxAttempts: 3,
       retryTimeouts: false
-    })).rejects.toThrow(/timed out after 10ms/);
+    })).rejects.toMatchObject({ code:"GEMINI_REQUEST_TIMEOUT", requestMayHaveBeenAccepted:true });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
