@@ -51,14 +51,63 @@ const extractStudentSubsection = (content, heading) => {
   return content.slice(start, nextHeading < 0 ? content.length : nextHeading).trim();
 };
 const sessionLearningTextFor = (code, sessionId, learningText) => {
-  if (code !== "G04-M01") return learningText;
   const focusBySession = {
-    "M01-C1-O1": ["### A. Membaca dan menulis bilangan"],
-    "M01-C1-O2": ["### B. Nilai tempat", "### D. Komposisi dan dekomposisi"],
-    "M01-C1-O3": ["### C. Membandingkan dan mengurutkan", "### E. Estimasi dan kewajaran"],
+    "G04-M01": {
+      "M01-C1-O1": ["### A. Membaca dan menulis bilangan"],
+      "M01-C1-O2": ["### B. Nilai tempat", "### D. Komposisi dan dekomposisi"],
+      "M01-C1-O3": ["### C. Membandingkan dan mengurutkan", "### E. Estimasi dan kewajaran"],
+    },
+    "G04-M02": {
+      "M02-C1-O1": ["### Makna operasi"],
+      "M02-C1-O2": ["### Strategi nilai tempat dan algoritma"],
+      "M02-C1-O3": ["### Strategi nilai tempat dan algoritma", "### Strategi mental dan estimasi"],
+      "M02-C2-O1": ["### Strategi mental dan estimasi"],
+      "M02-C2-O2": ["### Strategi mental dan estimasi"],
+      "M02-C2-O3": ["### Soal cerita"],
+    },
+    "G04-M03": {
+      "M03-C1-O1": ["### Perkalian sebagai kelompok dan array"],
+      "M03-C1-O2": ["### Perkalian sebagai kelompok dan array"],
+      "M03-C1-O3": ["### Perkalian sebagai kelompok dan array"],
+      "M03-C2-O1": ["### Pembagian partitif dan quotitif"],
+      "M03-C2-O2": ["### Hubungan kali-bagi", "### Sisa"],
+      "M03-C2-O3": ["### Sisa"],
+    },
+    "G04-M04": {
+      "M04-C1-O1": ["### Faktor sebagai pembagi tanpa sisa"],
+      "M04-C1-O2": ["### Kelipatan sebagai hasil kelompok berulang"],
+      "M04-C1-O3": ["### Pola gambar dan bilangan", "### Nilai yang belum diketahui dalam kalimat matematika"],
+    },
+    "G04-M05": {
+      "M05-C1-O1": ["### Pecahan sebagai bagian dari satu keseluruhan"],
+      "M05-C1-O2": ["### Membandingkan pecahan berpenyebut sama"],
+      "M05-C1-O3": ["### Pecahan senilai"],
+      "M05-C2-O1": ["### Hubungan pecahan, desimal, dan persen"],
+      "M05-C2-O2": ["### Hubungan pecahan, desimal, dan persen"],
+      "M05-C2-O3": ["### Hubungan pecahan, desimal, dan persen"],
+    },
+    "G04-M06": {
+      "M06-C1-O1": ["### Panjang"],
+      "M06-C1-O2": ["### Massa", "### Estimasi"],
+      "M06-C1-O3": ["### Luas dan volume melalui satuan"],
+    },
+    "G04-M07": {
+      "M07-C1-O1": ["### Bangun datar berdasarkan sifat"],
+      "M07-C1-O2": ["### Komposisi dan dekomposisi"],
+      "M07-C1-O3": ["### Pengenalan bangun ruang"],
+    },
+    "G04-M08": {
+      "M08-C1-O1": ["### Membaca tabel"],
+      "M08-C1-O2": ["### Diagram gambar dan piktogram"],
+      "M08-C1-O3": ["### Diagram batang skala satu satuan", "### Interpretasi yang bertanggung jawab"],
+    },
+    "G04-M09": {
+      "M09-C1-O1": ["__ALL__"], "M09-C1-O2": ["__ALL__"], "M09-C1-O3": ["__ALL__"],
+    },
   };
-  const headings = focusBySession[sessionId];
+  const headings = focusBySession[code]?.[sessionId];
   if (!headings) throw new Error(code + "/" + sessionId + ": no session-specific learning focus is defined");
+  if (headings.includes("__ALL__")) return learningText;
   return headings.map((heading) => extractStudentSubsection(learningText, heading)).join("\n\n");
 };
 
@@ -362,15 +411,13 @@ ${sessionCards}
     if (entry.sessionId !== onlineRows[0]?.[0] && animatedExperience) {
       sessionHtml = sessionHtml.replace(animatedExperience, "");
     }
-    if (code === "G04-M01") {
-      const focusedLearningText = sessionLearningTextFor(code, entry.sessionId, learningText);
-      const fullMaterial = '<pre class="material">' + escapeHtml(learningText || "Bagian materi inti belum ditemukan.") + '</pre>';
-      const focusedMaterial = '<pre class="material">' + escapeHtml(focusedLearningText) + '</pre>';
-      if (!sessionHtml.includes(fullMaterial)) {
-        throw new Error(code + "/" + entry.sessionId + ": complete material panel not found for safe session-specific replacement");
-      }
-      sessionHtml = sessionHtml.replace(fullMaterial, focusedMaterial);
+    const focusedLearningText = sessionLearningTextFor(code, entry.sessionId, learningText);
+    const fullMaterial = '<pre class="material">' + escapeHtml(learningText || "Bagian materi inti belum ditemukan.") + '</pre>';
+    const focusedMaterial = '<pre class="material">' + escapeHtml(focusedLearningText) + '</pre>';
+    if (!sessionHtml.includes(fullMaterial)) {
+      throw new Error(code + "/" + entry.sessionId + ": complete material panel not found for safe session-specific replacement");
     }
+    sessionHtml = sessionHtml.replace(fullMaterial, focusedMaterial);
     const fileName = entry.sessionId + ".html";
     fs.writeFileSync(path.join(sessionOutputDir, fileName), sessionHtml, "utf8");
     sessionIndex.push({ chapterCode: code, sessionId: entry.sessionId, path: "sessions/" + fileName });
