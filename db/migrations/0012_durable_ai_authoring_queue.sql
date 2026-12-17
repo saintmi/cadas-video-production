@@ -369,8 +369,8 @@ BEGIN
     AND attempt_number < v_job.attempt;
 
   INSERT INTO cadas_video.ai_authoring_job_attempts (
-    ai_authoring_job_id, attempt_number, worker_id, status, heartbeat_at
-  ) VALUES (v_job.id, v_job.attempt, p_worker_id, 'claimed', now());
+    ai_authoring_job_id, attempt_number, worker_id, pricing_policy_id, status, heartbeat_at
+  ) VALUES (v_job.id, v_job.attempt, p_worker_id, v_job.pricing_policy_id, 'claimed', now());
 
   RETURN NEXT v_job;
 END;
@@ -972,7 +972,6 @@ CREATE OR REPLACE FUNCTION cadas_video.finish_ai_authoring_job(
   p_retry_delay_seconds integer DEFAULT 30,
   p_prompt_tokens bigint DEFAULT 0,
   p_output_tokens bigint DEFAULT 0,
-  p_estimated_cost_usd numeric DEFAULT 0,
   p_provider_response_id text DEFAULT NULL,
   p_result_manifest jsonb DEFAULT NULL
 )
@@ -983,6 +982,8 @@ SET row_security = off
 AS $$
 DECLARE
   v_job cadas_video.ai_authoring_jobs%ROWTYPE;
+  v_policy cadas_video.ai_authoring_pricing_policies%ROWTYPE;
+  v_attempt_cost numeric(14,6);
   v_status text;
   v_attempt_status text;
   v_total_cost numeric(14,6);
@@ -992,9 +993,9 @@ BEGIN
     RAISE EXCEPTION 'authenticated AI worker identity required';
   END IF;
   IF p_retry_delay_seconds < 0 OR p_retry_delay_seconds > 86400
-     OR p_prompt_tokens < 0 OR p_output_tokens < 0
-     OR p_estimated_cost_usd < 0 THEN
-    RAISE EXCEPTION 'invalid retry delay, token usage, or cost';
+     OR p_prompt_tokens IS NULL OR p_output_tokens IS NULL
+     OR p_prompt_tokens < 0 OR p_output_tokens < 0 THEN
+    RAISE EXCEPTION 'invalid retry delay or token usage';
   END IF;
   IF p_succeeded AND (p_result_manifest IS NULL OR jsonb_typeof(p_result_manifest) <> 'object') THEN
     RAISE EXCEPTION 'successful AI authoring job requires a result manifest';
@@ -1006,7 +1007,10 @@ BEGIN
   FOR UPDATE;
   IF NOT FOUND THEN RETURN 'lease_lost'; END IF;
 
-  v_total_cost := v_job.estimated_cost_total_usd + p_estimated_cost_usd;
+  SELECT * INTO v_policy FROM cadas_video.ai_authoring_pricing_policies WHERE id = v_job.pricing_policy_id;
+  IF NOT FOUND THEN RAISE EXCEPTION 'pinned AI pricing policy is missing'; END IF;
+  v_attempt_cost := round((p_prompt_tokens::numeric * v_policy.input_usd_per_million_tokens + p_output_tokens::numeric * v_policy.output_usd_per_million_tokens) / 1000000, 6);
+  v_total_cost := v_job.estimated_cost_total_usd + v_attempt_cost;
   v_error := COALESCE(p_error, '{}'::jsonb);
   IF p_succeeded AND v_total_cost > v_job.budget_limit_usd THEN
     v_status := 'blocked_budget';
@@ -1048,7 +1052,8 @@ BEGIN
       provider_response_id = p_provider_response_id,
       prompt_tokens = p_prompt_tokens,
       output_tokens = p_output_tokens,
-      estimated_cost_usd = p_estimated_cost_usd,
+      pricing_policy_id = v_job.pricing_policy_id,
+      estimated_cost_usd = v_attempt_cost,
       finished_at = now(),
       error = CASE WHEN v_attempt_status IN ('succeeded') THEN NULL ELSE v_error END
   WHERE ai_authoring_job_id = p_job_id
