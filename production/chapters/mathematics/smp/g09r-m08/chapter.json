@@ -5,7 +5,7 @@
   "program": "Reguler",
   "level": "smp",
   "grade": "Kelas 9 SMP",
-  "canonicalTitle": "Bangun ruang dan pengukuran tiga dimensi",
+  "canonicalTitle": "Bangun ruang dan pengukuran 3D",
   "thematicTitleProposal": "Misi Bangun ruang dan pengukuran tiga dimensi",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
@@ -26,12 +26,23 @@
   },
   "designDecisions": {
     "videoCount": "PENDING_CHAPTER_DESIGN",
-    "onlineSessionCount": "PENDING_CHAPTER_DESIGN",
-    "manualSessionCount": "PENDING_CHAPTER_DESIGN"
+    "onlineSessionCount": "ALLOCATED_6",
+    "manualSessionCount": "ALLOCATED_2",
+    "sessionCycleCount": 2,
+    "sessionPlanSource": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "mathFastMethod": {
     "required": true,
     "status": "NEEDS_METHOD_DISCOVERY",
     "approvalRequired": true
+  },
+  "dossierTitleAlias": "Bangun ruang dan pengukuran tiga dimensi",
+  "sessionArchitecture": {
+    "cycles": 2,
+    "onlineSessions": 6,
+    "manualSessions": 2,
+    "totalSessions": 8,
+    "status": "CANONICAL_ALLOCATION_RECONCILED_PENDING_ACADEMIC_VALIDATION",
+    "source": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   }
 }
