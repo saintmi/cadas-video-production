@@ -60,7 +60,7 @@ describe("G04 AI student HTML candidate compiler", () => {
   });
 
   it("rejects a student lesson addressed to a different session", () => {
-    const {studentLesson}=fixture();
+    const {studentLesson,privateAssessment}=fixture();
     expect(() => compileStudentHtml({
       studentLesson,privateAssessment,chapterCode:"G04-M01",sessionId:"M01-C1-O2",sourceFingerprint:"b".repeat(64)
     })).toThrow("identity does not match");
