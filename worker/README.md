@@ -78,10 +78,23 @@ The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDE
 
 The AI authoring worker is a separate runtime and database login from the FFmpeg render worker. Build it with `npm run ai:worker:build` and the isolated image `docker build -f worker/Dockerfile.ai -t cadas-video-ai-authoring .`. Start only after the dedicated database has explicitly received migrations 0012–0013, a platform administrator has registered an effective immutable model-pricing policy, the producer enqueue API is available, the private bucket is configured, and the owner authorizes operation.
 
-The first runtime slice is deliberately limited to G04-M01 O1 sessions. It verifies the pinned prompt hash and source fingerprint before provider invocation, requires Gemini credentials mapped to known Google Cloud project IDs, enforces token ceilings, checks the pinned pricing policy/budget before uploading artifacts, compiles a candidate HTML package, and stores student lesson, private assessment, generation manifest and HTML candidate in private object storage. The database records token usage/cost and private artifact metadata. All outputs remain drafts; no academic approval or publication is inferred. This worker is not enabled by the current API and has no production queue producer until a separate authenticated enqueue endpoint is implemented.
+The first runtime slice is deliberately limited to G04-M01 O1 sessions. It verifies the pinned prompt hash and source fingerprint before provider invocation, requires Gemini credentials mapped to known Google Cloud project IDs, enforces token ceilings, checks the pinned pricing policy/budget before uploading artifacts, compiles a candidate HTML package, and stores student lesson, private assessment, generation manifest and HTML candidate in private object storage. The database records token usage/cost and private artifact metadata. All outputs remain drafts; no academic approval or publication is inferred. The code path is implemented on PR #32, including an authenticated producer enqueue endpoint and project-scoped queue-status endpoint. It remains disabled by default: the API returns `503 AI_AUTHORING_QUEUE_DISABLED` unless `AI_AUTHORING_QUEUE_ENABLED=true` is explicitly configured. Do not confuse source implementation with a production deployment or authorization to run the worker.
 
 Configuration template: `.env.ai-worker.example`. Never reuse the API or render-worker DB login, and never use unknown/unmapped Gemini key pools to route around quota.
 
+
+## AI worker runtime configuration
+
+The dedicated AI worker reads `.env.ai-worker.example`; do not reuse `DATABASE_URL`, `WORKER_DATABASE_URL`, or any render-worker credential. Required variables include:
+- `AI_WORKER_DATABASE_URL`: dedicated non-owner, `NOBYPASSRLS` AI worker database login.
+- `AI_WORKER_CONTEXT_SECRET`: worker HMAC/context secret provisioned out-of-band and matching the database's worker secret.
+- `AI_WORKER_ID`: stable instance identity.
+- `GEMINI_CREDENTIALS_JSON`: approved credential entries, each mapped to its verified Google Cloud `projectId` and approved alias; never infer project IDs or use unknown-project key pools for quota evasion.
+- `GEMINI_MODEL_ID`, request timeout, attempt ceiling and token ceilings.
+- Private S3-compatible `OBJECT_STORAGE_*` endpoint/bucket/credentials.
+- `DATABASE_SSL=require` where required.
+
+The worker has a separate Docker image and starts only when all required runtime gates are satisfied. Build/test commands do not contact Gemini. The deterministic source pin command is provider-free. The enqueue helper calls the API and creates a real job, so do not run it as a smoke test unless the owner has authorized a costed job and the target environment is isolated.
 
 ## AI authoring control-plane and first pilot
 
