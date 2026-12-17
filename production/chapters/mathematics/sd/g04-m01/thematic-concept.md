@@ -40,15 +40,25 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 8. Challenge/debrief: mengurai bilangan dengan lebih dari satu bentuk dan menjelaskan alasan.
 
 ## 5. Delivery video
-**Video 1 — “Kode yang Salah Rak”**
-- Tujuan: siswa membaca/menulis bilangan sampai 10.000 dan memahami nilai tempat.
-- Segmen 1: masalah kode paket; empat rak untuk bilangan sampai 9.999 dan posisi puluh ribuan khusus untuk 10.000.
-- Segmen 2: membaca 3.286 dan 7.003; nol sebagai penjaga posisi.
-- Segmen 3: nilai digit pada 2.150.
-- Segmen 4: jeda prediksi; soal checkpoint berbeda dari contoh.
-- Penutup: arahkan ke latihan HTML, bukan klaim sudah menguasai.
-- Target segmen mengikuti delivery map: O1 6 menit, O2 5 menit, O3 6 menit (17 menit total per siklus); durasi final mengikuti rekaman dan penyuntingan.
-- Video tertanam di Core Learning HTML. HTML harus tetap mengajarkan isi pokok bila video tidak diputar.
+Tiga video terpisah mengikuti satu siklus kanonis O1/O2/O3 pada session planning dan student delivery map. Setiap video tertanam pada HTML sesi yang sama; jangan mencampur worked example lintas sesi.
+
+**Video O1 — “Kode yang Salah Rak” (target 6 menit)**
+- Tujuan: membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi.
+- Segmen: masalah kode paket dan empat rak untuk 0–9.999; posisi puluh ribuan khusus untuk 10.000; membaca 3.286 dan 7.003; menulis bilangan dari nama dengan nol penjaga; jeda prediksi memakai 9.005.
+- Worked example kanonis O1: 3.286 dan 7.003. Contoh tambahan membaca/menulis hanya boleh berasal dari raw materials dan tidak boleh membocorkan item latihan mandiri/transfer.
+- Video O1 tidak mengajarkan nilai digit 2.150 sebagai worked example; materi itu ditempatkan pada O2.
+
+**Video O2 — Guided Practice (target 5 menit)**
+- Tujuan: menentukan nilai digit dan menyusun/mengurai bilangan berdasarkan nilai tempat, termasuk representasi batas 10.000.
+- Worked example: nilai digit pada 2.150; gunakan tabel lima posisi untuk menunjukkan 10.000.
+- Setelah video, HTML memberikan soal terbimbing berbeda sesuai delivery map.
+
+**Video O3 — Apply & Reason (target 6 menit)**
+- Tujuan: membandingkan/mengurutkan bilangan dan memberi alasan estimasi/kewajaran.
+- Worked example: bandingkan 4.582 dan 4.528; estimasi 4.860 ke ratusan sebagai aplikasi kontekstual CADAS, bukan mastery pembulatan formal.
+- Setelah video, HTML memberikan tantangan transfer berbeda sesuai delivery map.
+
+**Delivery invariant:** total rencana 17 menit per siklus (O1 6 + O2 5 + O3 6). Durasi aktual mengikuti hasil rekaman dan penyuntingan. Video tidak boleh menampilkan kunci item latihan mandiri/transfer. HTML tetap mengajarkan isi pokok bila video tidak diputar.
 
 ## 6. Mekanik latihan dan umpan balik
 | Kompetensi | Mekanik | Umpan balik yang diberikan |
