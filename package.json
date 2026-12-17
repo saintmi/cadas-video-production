@@ -20,6 +20,7 @@
     "chapter:youtube": "node scripts/youtube-package.mjs",
     "chapters:validate": "node scripts/validate-chapter-dossiers.mjs",
     "html:g04:build": "node scripts/build-g04-student-html.mjs",
+    "html:g04:session-backtest": "node scripts/backtest-g04-html-session-packages.mjs",
     "youtube:publish": "node scripts/youtube-publish.mjs",
     "youtube:html-backtest": "node scripts/backtest-g04-youtube-html.mjs",
     "voice:generate": "node scripts/generate-narration.mjs",
