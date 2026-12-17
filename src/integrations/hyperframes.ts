@@ -30,7 +30,7 @@ export function buildHyperFramesProject(input:HyperFramesProjectInput):HyperFram
   if(s.template&&s.visualAssetId)throw new Error("Scene "+s.id+" cannot combine a template and a visual asset.");
   if(s.template){
    const markup=renderHyperFramesTemplate(s.template);
-   const selector='[data-composition-id="'+s.id+'"]';
+   const selector="[data-composition-id='"+s.id+"']";
    const localTweens:string[]=[];
    localTweens.push('tl.fromTo("'+selector+' .cadas-template-heading",{opacity:0,y:28},{opacity:1,y:0,duration:0.45,ease:"power3.out"},0.15);');
    const hasCards=s.template.kind==="place_value"||s.template.kind==="decomposition"||s.template.kind==="comparison"||s.template.kind==="recap"||(s.template.kind==="checkpoint"&&Boolean(s.template.options?.length));
