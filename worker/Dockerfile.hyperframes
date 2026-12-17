@@ -26,7 +26,7 @@ ENV CADAS_VIDEO_WORK_ROOT=/work
 ENV CADAS_RENDER_ENGINE=hyperframes
 ENV HYPERFRAMES_CACHE_DIR=/home/node/.cache/hyperframes
 ENV HYPERFRAMES_NO_WARM_CHECK=1
-ENV PRODUCER_LOW_MEMORY_MODE=true
+ENV PRODUCER_LOW_MEMORY_MODE=false
 USER node
 RUN npx --no-install hyperframes telemetry disable && npx --no-install hyperframes browser ensure
 CMD ["node", "dist-worker/worker/queue-consumer.js"]
