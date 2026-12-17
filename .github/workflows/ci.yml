@@ -175,6 +175,18 @@ jobs:
           chmod 777 /tmp/cadas-video-work
           docker run --rm -v /tmp/cadas-video-work:/work --entrypoint bash cadas-video-renderer /app/worker/smoke.sh
 
+  hyperframes-container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned HyperFrames renderer image
+        run: docker build -f worker/Dockerfile.hyperframes -t cadas-video-hyperframes .
+      - name: Render and audit a real synthetic MP4 through HyperFrames
+        run: |
+          mkdir -p /tmp/cadas-hyperframes-work
+          chmod 777 /tmp/cadas-hyperframes-work
+          docker run --rm -v /tmp/cadas-hyperframes-work:/work --entrypoint node cadas-video-hyperframes /app/dist-worker/worker/hyperframes-smoke.js
+
   ai-authoring-worker-container-smoke:
     runs-on: ubuntu-latest
     steps:
