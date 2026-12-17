@@ -117,13 +117,16 @@ for (let number = 1; number <= 9; number += 1) {
       },
     };
     const expectedSections = expectedLessonSections[code]?.[sessionId];
-    const actualSections = [...html.matchAll(/### ([^\\r\\n<]+)/g)].map((match) => match[1].trim());
+    const actualSections = [...html.matchAll(/### ([^\r\n<]+)/g)].map((match) => match[1].trim());
     if (!expectedSections) {
       failures.push({ code, sessionId, issue: "session-specific lesson focus assertion missing" });
     } else if (expectedSections.length && JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
       failures.push({ code, sessionId, issue: "session HTML lesson sections differ from canonical focus map", expectedSections, actualSections });
     } else if (!expectedSections.length && !html.includes("Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan")) {
       failures.push({ code, sessionId, issue: "integrated problem-solving framework missing from M09 lesson HTML" });
+    }
+    if (code === "G04-M07" && /G04-M07-Q07|enam bidang persegi|HOLD-SOURCE-CHECK/i.test(html)) {
+      failures.push({ code, sessionId, issue: "M07 excluded teacher QA item leaked into student HTML" });
     }
     totalBuilt += 1;
   }
