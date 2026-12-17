@@ -91,7 +91,7 @@ describe("control-plane HTTP boundary", () => {
 
   it("enqueues only a validated G04-M01 O1 job when the dedicated feature flag is enabled", async () => {
     const jobId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
-    const clientQuery = vi.fn(async (sql: string) => {
+    const clientQuery = vi.fn(async (sql: string, _params?: unknown[]) => {
       if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
       if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
       if (sql.includes("enqueue_ai_authoring_job")) return { rows: [{ id: jobId, status: "queued" }], rowCount: 1 };
