@@ -36,7 +36,7 @@ function run(binary:string,args:string[],cwd:string,signal?:AbortSignal):Promise
   child.once("exit",code=>code===0?resolve():reject(new Error("HyperFrames "+args[0]+" exited with code "+code)));
  });
 }
-export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):Promise<{outputPath:string;durationMs:number;assetCount:number}>{
+export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):Promise<{outputPath:string;durationMs:number;assetCount:number;compositionCount:number}>{
  const root=await realpath(path.resolve(options.workRoot??process.env.CADAS_VIDEO_WORK_ROOT??"/work"));
  const outputPath=path.resolve(options.outputPath),outputParent=await realpath(path.dirname(outputPath));
  if(!inside(root,outputParent))throw new Error("HyperFrames output must remain inside the configured work root.");
@@ -45,6 +45,7 @@ export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):P
  try{
   await mkdir(path.join(projectDir,"assets"),{recursive:true});
   await mkdir(path.join(projectDir,"vendor"),{recursive:true});
+  await mkdir(path.join(projectDir,"compositions"),{recursive:true});
   const localFiles=new Map(options.assetFiles.map(asset=>[asset.id,asset.path]));
   if(localFiles.size!==options.assetFiles.length)throw new Error("Duplicate local HyperFrames asset mapping.");
   for(const asset of options.project.assets){
@@ -66,6 +67,14 @@ export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):P
   const output=buildHyperFramesProject(options.project);
   await writeFile(path.join(projectDir,"index.html"),output.indexHtml,{flag:"wx"});
   await writeFile(path.join(projectDir,"cadas-manifest.json"),output.manifestJson,{flag:"wx"});
+  for(const composition of output.compositionFiles){
+   const relative=composition.relativePath;
+   if(!relative.startsWith("compositions/")||relative.split("/").some(part=>!part||part==="."||part==="..")||relative.includes("\\"))throw new Error("Unsafe HyperFrames sub-composition path.");
+   const destination=path.resolve(projectDir,relative);
+   if(!inside(projectDir,destination))throw new Error("HyperFrames sub-composition escapes its project directory.");
+   await mkdir(path.dirname(destination),{recursive:true});
+   await writeFile(destination,composition.content,{flag:"wx"});
+  }
   const cli=process.env.CADAS_HYPERFRAMES_BIN??"/app/node_modules/.bin/hyperframes";
   await access(cli);
   const timeoutMs=Number(process.env.CADAS_HYPERFRAMES_TIMEOUT_MS??900000);
@@ -75,7 +84,7 @@ export async function renderHyperFramesVideo(options:HyperFramesRenderOptions):P
   await run(cli,["render","--output",outputPath,"--fps",String(options.project.fps),"--quality","delivery","--workers","1","--strict"],projectDir,signal);
   const result=await lstat(outputPath);
   if(!result.isFile()||result.size<=0)throw new Error("HyperFrames completed without producing a non-empty MP4.");
-  return{outputPath,durationMs:output.durationMs,assetCount:options.project.assets.length};
+  return{outputPath,durationMs:output.durationMs,assetCount:options.project.assets.length,compositionCount:output.compositionFiles.length};
  }finally{
   await rm(projectDir,{recursive:true,force:true});
  }
