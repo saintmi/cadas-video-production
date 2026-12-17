@@ -396,7 +396,7 @@ BEGIN
   IF NOT FOUND THEN RETURN 'lease_lost'; END IF;
   SELECT * INTO v_policy FROM cadas_video.ai_authoring_pricing_policies WHERE id=v_job.pricing_policy_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'pinned AI pricing policy is missing'; END IF;
-  v_attempt_cost := round((p_prompt_tokens::numeric*v_policy.input_usd_per_million_tokens+p_output_tokens::numeric*v_policy.output_usd_per_million_tokens)/1000000,10);
+  v_attempt_cost := round((p_prompt_tokens::numeric * v_policy.input_usd_per_million_tokens + p_output_tokens::numeric * v_policy.output_usd_per_million_tokens)/1000000,10);
   v_total_cost := v_job.estimated_cost_total_usd+v_attempt_cost;
   v_token_ceiling_exceeded := p_prompt_tokens>v_job.max_prompt_tokens OR p_output_tokens>v_job.max_output_tokens;
   v_error := COALESCE(p_error,'{}'::jsonb);
