@@ -110,6 +110,18 @@ const result = await generateGeminiJson({
   timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
   maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
 });
+const usageSidecarValue = env.CADAS_AI_USAGE_SIDECAR?.trim();
+if (usageSidecarValue) {
+  const usageSidecar = path.resolve(usageSidecarValue);
+  const usageRelative = path.relative(repoRoot, usageSidecar);
+  if (usageRelative === "" || (usageRelative !== ".." && !usageRelative.startsWith(".." + path.sep))) {
+    throw new Error("CADAS_AI_USAGE_SIDECAR must be outside the repository working tree.");
+  }
+  await writeFile(usageSidecar, JSON.stringify({
+    model: result.model, responseId: result.responseId, usage: result.usage,
+    attempts: result.attempts, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId
+  }) + "\\n", { flag: "wx", mode: 0o600 });
+}
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
   "raw-materials.md": studentRawMaterials,
