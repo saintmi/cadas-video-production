@@ -13,6 +13,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0009_worker_manifest_read.sql`: permits the worker to read only the immutable manifest bound to its currently active lease.
 - `0010_worker_artifact_read.sql`: permits narrowly scoped reads of artifacts attached to the worker's active lease, enabling idempotent artifact registration.
 - `0011_worker_validation_read.sql`: permits the worker to read only the pre-render validation record attached to its active lease.
+- `0012_durable_ai_authoring_queue.sql`: separate source-bound AI authoring jobs, per-attempt usage/cost records, private artifact registry, immutable platform-admin-approved pricing policies, signed AI worker identity, leases, retry/dead-letter, quota stop, token ceilings and per-job USD budgets. This queue is not a render queue.
 
 ## Required migration procedure
 
@@ -23,7 +24,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 5. Obtain explicit approval before applying to the dedicated persistent environment.
 6. Record migration checksum, actor, timestamp, and post-migration verification.
 
-Migrations 0001–0011 are applied and replayed by CI against disposable PostgreSQL only. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound manifest/validation/artifact visibility, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access. The worker E2E additionally renders against disposable S3-compatible storage, audits MP4, registers artifacts, verifies output SHA-256 by read-back and reclaims an expired lease.
+Migrations 0001–0011 are applied and replayed by CI against disposable PostgreSQL only. Migration 0012 is pending its first CI migration-smoke verification. None has been applied to a persistent database. CI verifies signed user RLS, cross-project isolation, worker identity HMAC validation, `NOBYPASSRLS` worker role, forged-worker denial, queue claim/heartbeat/retry/finish, lease-bound manifest/validation/artifact visibility, API CRUD, idempotent enqueue, platform-admin user provisioning, project-admin membership grant/revoke and denial of cross-project access. The worker E2E additionally renders against disposable S3-compatible storage, audits MP4, registers artifacts, verifies output SHA-256 by read-back and reclaims an expired lease.
 
 ## Runtime identity
 
@@ -39,9 +40,16 @@ Migration 0008 creates the non-login role `cadas_video_worker` with `NOBYPASSRLS
 
 Provision a separate random 32-byte-or-longer HMAC secret in `cadas_video.security_config.worker_context_secret`. The worker must sign a short-lived JSON claim containing `audience=cadas-video-worker`, its exact `workerId`, and an `expiresAt` no more than 120 seconds ahead; set the signed payload/signature transaction-locally as `app.worker_context_payload` and `app.worker_context_signature`. Never use the legacy `app.worker_identity='true'` setting. Rotate the API and worker context secrets independently. No worker credential or secret is committed to the repository.
 
+
+## AI authoring worker database identity
+
+Migration 0012 provisions a separate non-login `cadas_video_ai_worker` role with `NOBYPASSRLS` and a narrowly scoped non-login `cadas_video_ai_worker_fn` function owner with `BYPASSRLS`. Do not grant the function-owner role to any runtime identity. Provision a separate login for the AI authoring worker and grant only membership in `cadas_video_ai_worker`; never reuse the render worker login or API runtime. The worker claim audience is exactly `cadas-video-ai-worker`, signed with the worker context secret and a short expiry. The render worker audience remains `cadas-video-worker`.
+
+AI pricing policies are immutable versions registered only by a platform administrator through the signed application identity. A job pins one policy ID and model ID; the database calculates attempt cost from recorded provider token usage and the pinned input/output USD-per-million-token rates. No default rates are seeded or assumed. The queue cannot accept a job without an effective approved pricing policy, explicit per-job budget, and token ceilings. Quota exhaustion becomes `blocked_quota`; token or budget overrun becomes `blocked_budget`. Do not rotate credentials to bypass provider quota. Private assessment artifact URIs are visible only to producer, administrator, and academic-reviewer project roles, never student/consumer roles.
+
 ## Queue guarantees
 
-The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The SQL lease/attempt functions are protected by signed worker identity, and CI exercises the NOBYPASSRLS role including artifact insertion. The long-running queue consumer and S3-compatible adapter are implemented in source and exercised by a disposable end-to-end CI job. They are not deployed to a persistent environment. The API render enqueue endpoint is disabled by default; set `RENDER_QUEUE_ENABLED=true` only after a real worker and storage adapter are deployed and verified.
+The outbox row is inserted in the same database transaction as the state change that requests work. A publisher must claim and retry outbox rows. Workers claim render jobs with expiring leases and record every attempt in `render_job_attempts`. A lease expiry is recoverable; an idempotency key remains unique across retries. The SQL lease/attempt functions are protected by signed worker identity, and CI exercises the NOBYPASSRLS role including artifact insertion. The long-running queue consumer and S3-compatible adapter are implemented in source and exercised by a disposable end-to-end CI job. They are not deployed to a persistent environment. The API render enqueue endpoint is disabled by default; set `RENDER_QUEUE_ENABLED=true` only after a real worker and storage adapter are deployed and verified. AI authoring jobs use the separate `ai_authoring_jobs` lifecycle and signed AI worker; the AI worker, enqueue API and pricing policy are not yet deployed.
 
 ## Release guarantees
 
