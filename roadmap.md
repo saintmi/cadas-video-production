@@ -1,3 +1,31 @@
+## 24.20 PR #44 — session-focused HTML for all G04 chapters (2026-12-17)
+
+**PR #44:** [Focus all G04 student lessons by session objective](https://github.com/saintmi/cadas-video-production/pull/44), merged to `main` as `94149416047850b29ceba75d5ac1902251833b84`.
+
+**Defect corrected:** all nine G04 chapters previously repeated the chapter's complete student-material section in each standalone online-session HTML. Session tasks/objectives were different, but instructional content was not focused to the session. The builder now uses an explicit, fail-closed session-to-subsection map derived from each chapter's canonical raw materials and session delivery objectives.
+
+**Coverage:**
+- G04-M01: O1 reading/writing; O2 place value + composition/decomposition; O3 comparison/order + estimation.
+- G04-M02: operation meaning, place-value algorithm/regrouping, mental strategy/estimation and story problems distributed across six sessions.
+- G04-M03: multiplication/array, partitive/quotitive division, inverse relation and remainder distributed across six sessions.
+- G04-M04: factors, multiples, additive patterns and unknown values.
+- G04-M05: fraction meaning, equal-denominator comparison, equivalence, decimal and percent models.
+- G04-M06: length, mass/estimation, and area/volume through units.
+- G04-M07: plane-shape properties, composition/decomposition, and 3D shape retrieval.
+- G04-M08: tables, pictograms, bar charts and responsible interpretation.
+- G04-M09: shared Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan framework remains available across integrated transfer sessions.
+
+**Student/teacher boundary correction:** removed the M07-Q07 hold note from the student-facing section 2 while retaining the excluded item and its source-review hold in the teacher/QA item bank. The 36-session backtest now checks the expected section mapping for every online session and rejects M07-Q07 leakage.
+
+**Retained artifact:** [G04 student HTML candidate artifact 17127093610](https://github.com/saintmi/cadas-video-production/actions/runs/50078002046), SHA-256 `f881b3e9fc7ef0763120eed031fe5021518b8f81958834c8a02cb438e5a62dbc`. Independent inspection confirms 36 standalone HTML sessions across nine chapters, 54 files total, and no M07-Q07/“enam bidang persegi”/HOLD-SOURCE-CHECK text in student M07 HTML.
+
+**CI:** PR #44 workflow [#50077690433](https://github.com/saintmi/cadas-video-production/actions/runs/50077690433) completed **SUCCESS 6/6**. Post-merge main workflow [#50078002046](https://github.com/saintmi/cadas-video-production/actions/runs/50078002046) completed **SUCCESS 6/6**.
+
+**Status boundary:** this closes session-content routing and student HTML packaging defects at technical/CI level. It does not mean G04 is ready for student release. All nine dossiers remain academic HOLD/PENDING; final Charon audio, instructional MP4, verified YouTube processing/publication, timed student workload/trial and fresh academic/owner disposition remain outstanding. No real Gemini provider call, production migration, AI queue activation, worker deployment or spend occurred.
+
+
+---
+
 ## 24.19 PR #41 — session-specific G04-M01 student lesson content (2026-12-17)
 
 **PR #41:** [Render session-specific G04-M01 lesson content](https://github.com/saintmi/cadas-video-production/pull/41), merged to `main` as `333ea532f99e0eccd50b86d57c446602669b06ba`.
