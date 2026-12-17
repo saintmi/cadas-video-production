@@ -222,3 +222,12 @@ A pure TypeScript HyperFrames composition builder now exists at src/integrations
 - Canva account inspection found `DAHdPUEymow` (“Bentuk Aljabar”, 9 pages, 1920×1080) is G07-M04 algebra, not the G04-M01 Grade 4 lesson. `DAHdfAIXTks` (“Pabrik Paket Numeria”, 8 pages) covers multiplication/division, also not G04-M01. Neither is accepted as the G04 pilot source.
 - G04-M01 currently has a 10-page Canva-ready slide plan and session storyboard/narration, but no matching Canva deck was found. The source traceability issue is also recorded: thematic-concept section 5 names 2.150 for the third video segment while the current O1 narration/slide plan uses 6.570, 1.025 and 8.070. Resolve this discrepancy in the approved source dossier before any academic final render.
 - The G04 session plan permits deterministic HTML/SVG rendering when Canva is not available. Therefore the G04 pilot may use CADAS-owned scene templates directly in HyperFrames; Canva remains optional for reusable character/background/prop artwork, not a mandatory bottleneck.
+
+
+### 11.9 Template-backed scenes and G04 O1 candidate plan (2026-12-17)
+
+The renderer now supports trusted structured scene templates in addition to immutable Canva image/video assets. Seven reusable templates are available: `title_card`, `story`, `place_value`, `decomposition`, `comparison`, `checkpoint`, and `recap`. Text is escaped, payload lengths/shape are bounded, and the templates render through a local GSAP timeline. No model-authored executable JavaScript or arbitrary HTML is accepted.
+
+The production manifest now supports `visualTemplate` per scene. The deterministic validator accepts either an immutable Canva asset or a template, checks required visual terms against template text, rejects mixed source types, and checks checkpoint leakage against template content. The queue consumer routes template scenes only to HyperFrames; the legacy FFmpeg path remains fail-closed for template-only scenes. Audio assets remain SHA-pinned and their measured WAV duration is used on the HyperFrames timeline.
+
+A candidate 11-scene G04-M01 O1 plan has been added at `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json`. It maps the existing 10-page slide plan into reusable templates, splitting the final page into checkpoint and closing scenes. It is marked CANDIDATE_HOLD, contains no real audio, and is not a production manifest. The plan explicitly records the source discrepancy and leaves checkpoint pause/answer-reveal timing open.
