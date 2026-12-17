@@ -20,8 +20,8 @@ describe("control-plane HTTP boundary", () => {
     server = undefined;
   });
 
-  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false, aiAuthoringQueueEnabled = false) {
-    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled, aiAuthoringQueueEnabled });
+  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false, aiAuthoringQueueEnabled = false, bootstrapAdmins?: ReadonlySet<string>) {
+    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled, aiAuthoringQueueEnabled, bootstrapAdmins });
     await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
@@ -69,6 +69,41 @@ describe("control-plane HTTP boundary", () => {
     expect(await response.json()).toMatchObject({ error: { code: "RENDER_QUEUE_DISABLED" } });
     expect(clientQuery.mock.calls.some(([sql]) => sql.includes("INSERT INTO cadas_video.render_jobs"))).toBe(false);
     expect(client.release).toHaveBeenCalledTimes(1);
+  });
+
+  it("restricts Gemini pricing policy registration to configured platform administrators", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "ordinary-user" }), "ab".repeat(32));
+    const response = await fetch(base + "/api/ai/authoring-pricing-policies", {
+      method: "POST", headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ id:"gemini-pricing-v1",provider:"google_gemini",modelId:"gemini-3.8-flash",inputUsdPerMillionTokens:1,outputUsdPerMillionTokens:2,effectiveFrom:"2026-12-17T00:00:00Z" })
+    });
+    expect(response.status).toBe(403);
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("register_ai_authoring_pricing_policy"))).toBe(false);
+  });
+
+  it("registers immutable Gemini pricing only with a configured platform-admin identity", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.includes("register_ai_authoring_pricing_policy")) return { rows: [{ id:"gemini-pricing-v1",model_id:"gemini-3.8-flash",effective_from:"2026-12-17T00:00:00.000Z",effective_to:null }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const admins = new Set(["https://issuer.example|platform-admin"]);
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "platform-admin" }), "ab".repeat(32), false, false, admins);
+    const response = await fetch(base + "/api/ai/authoring-pricing-policies", {
+      method: "POST", headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ id:"gemini-pricing-v1",provider:"google_gemini",modelId:"gemini-3.8-flash",inputUsdPerMillionTokens:1,outputUsdPerMillionTokens:2,effectiveFrom:"2026-12-17T00:00:00Z" })
+    });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ policy:{id:"gemini-pricing-v1",model_id:"gemini-3.8-flash"} });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("register_ai_authoring_pricing_policy"))).toBe(true);
   });
 
   it("keeps AI authoring enqueue disabled by default", async () => {
