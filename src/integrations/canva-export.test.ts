@@ -14,6 +14,7 @@ describe("Canva export adapter",()=>{
   const result=await client.exportPngPages("DAHdPUEymow",[1,2]);
   expect(result.exportJobId).toBe("export-1");expect(result.pages.map(p=>p.pageNumber)).toEqual([1,2]);expect(result.pages[0].sha256).toMatch(/^[a-f0-9]{64}$/);expect(result.pages[0].byteSize).toBe(png.length);
   expect(fetcher.mock.calls[0][0]).toBe("https://api.canva.com/rest/v1/exports");
+  expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body)).format.pages).toEqual([1,2]);
  });
  it("rejects export URL hosts outside Canva",async()=>{
   const fetcher=vi.fn().mockResolvedValue(response({job:{id:"x",status:"success",urls:["https://evil.example/page.png"]}}));
