@@ -105,25 +105,74 @@ const prompt = [
 const promptTokenCeiling = Number(env.AI_MAX_PROMPT_TOKENS ?? 30000);
 const outputTokenCeiling = Number(env.AI_MAX_OUTPUT_TOKENS ?? 12000);
 if (prompt.length > promptTokenCeiling * 4) throw new Error("Prompt exceeds the conservative character ceiling; split/review source input before provider invocation.");
-const result = await generateGeminiJson({
-  model,
-  systemInstruction: source.prompt,
-  prompt,
-  timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
-  maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
-});
-const normalizedUsage = normalizeGeminiUsage(result.usage);
 const usageSidecarValue = env.CADAS_AI_USAGE_SIDECAR?.trim();
+let usageSidecar = null;
 if (usageSidecarValue) {
-  const usageSidecar = path.resolve(usageSidecarValue);
+  usageSidecar = path.resolve(usageSidecarValue);
   const usageRelative = path.relative(repoRoot, usageSidecar);
   if (usageRelative === "" || (usageRelative !== ".." && !usageRelative.startsWith(".." + path.sep))) {
     throw new Error("CADAS_AI_USAGE_SIDECAR must be outside the repository working tree.");
   }
-  await writeFile(usageSidecar, JSON.stringify({
-    model: result.model, responseId: result.responseId, usage: { ...result.usage, ...normalizedUsage },
-    attempts: result.attempts, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId
-  }) + "\n", { flag: "wx", mode: 0o600 });
+}
+async function persistProviderUsage(provider) {
+  let normalizedUsage = null;
+  let normalizationError = null;
+  try { normalizedUsage = normalizeGeminiUsage(provider.usage); }
+  catch (error) { normalizationError = String(error?.message ?? error).slice(0, 500); }
+  if (usageSidecar) {
+    const record = {
+      model: provider.model ?? model,
+      responseId: provider.responseId ?? null,
+      usage: provider.usage && normalizedUsage ? { ...provider.usage, ...normalizedUsage } : provider.usage ?? null,
+      normalizedUsage,
+      normalizationError,
+      attempts: provider.attempts ?? 0,
+      keySlot: provider.keySlot ?? null,
+      quotaProjectId: provider.quotaProjectId ?? null,
+      providerResponseReceived: provider.providerResponseReceived ?? true,
+      providerError: provider.error ? {
+        code: provider.error.code ?? "GEMINI_PROVIDER_RESPONSE_ERROR",
+        message: String(provider.error.message ?? provider.error).slice(0, 500)
+      } : null
+    };
+    await writeFile(usageSidecar, JSON.stringify(record) + "\n", { flag: "wx", mode: 0o600 });
+  }
+  return { normalizedUsage, normalizationError };
+}
+let result;
+try {
+  result = await generateGeminiJson({
+    model,
+    systemInstruction: source.prompt,
+    prompt,
+    timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
+    maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
+  });
+} catch (error) {
+  if (error?.providerResponseReceived) {
+    try {
+      const persisted = await persistProviderUsage({ ...error, error });
+      if (persisted.normalizationError) error.usageNormalizationError = persisted.normalizationError;
+    } catch (sidecarError) {
+      error.usageSidecarWriteError = String(sidecarError?.message ?? sidecarError).slice(0, 500);
+      process.stderr.write(JSON.stringify({
+        event: "ai_authoring.usage_sidecar_write_failed",
+        responseId: error.responseId ?? null,
+        usage: error.usage ?? null,
+        error: error.usageSidecarWriteError
+      }) + "\\n");
+    }
+  }
+  throw error;
+}
+const persistedUsage = await persistProviderUsage(result);
+const normalizedUsage = persistedUsage.normalizedUsage;
+if (!normalizedUsage) {
+  const error = new Error("Gemini usage could not be reconciled; refusing to publish an unmetered draft.");
+  error.code = "GEMINI_USAGE_RECONCILIATION_REQUIRED";
+  error.providerResponseReceived = true;
+  error.responseId = result.responseId;
+  throw error;
 }
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
