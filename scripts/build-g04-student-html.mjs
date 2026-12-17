@@ -340,6 +340,6 @@ ${sessionCards}
     sessionIndex.push({ chapterCode: code, sessionId: entry.sessionId, path: "sessions/" + fileName });
   }
   fs.writeFileSync(path.join(chapterDir, "outputs/student-html/session-index.json"),
-    JSON.stringify({ chapterCode: code, count: sessionIndex.length, sessions: sessionIndex }, null, 2) + "\\n");
+    JSON.stringify({ chapterCode: code, count: sessionIndex.length, sessions: sessionIndex }, null, 2) + String.fromCharCode(10));
   console.log(`Built DRAFT chapter preview ${htmlPath} and ${sessionIndex.length} standalone session HTML files`);
 }
