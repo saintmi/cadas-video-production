@@ -81,6 +81,10 @@ const sourceSnapshot = {
   academicStandard: source.academicStandard
 };
 const sourceFingerprint = sha256(JSON.stringify(sourceSnapshot));
+const expectedSourceFingerprint = process.argv[4];
+if (expectedSourceFingerprint && expectedSourceFingerprint !== sourceFingerprint) {
+  throw new Error("Pinned source fingerprint mismatch; refusing provider invocation.");
+}
 const prompt = [
   "DRAFT ONE ONLINE SESSION. Do not modify canonical source files.",
   "Requested chapter: " + chapterCode,
