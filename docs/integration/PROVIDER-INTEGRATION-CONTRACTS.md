@@ -13,11 +13,13 @@ Service-app access is subject to Canva account/app eligibility and team/design s
 
 The existing snapshot adapter still labels metadata-only evidence `metadata_and_thumbnails`. Exported bytes become candidate assets, not academic approval. Page mapping, design revision, export job ID, SHA-256, and OCR/visual audit must be bound into the immutable manifest before pre-render validation. The current render queue continues to accept only already-pinned private S3 assets; this CLI is an import/preparation step, not an implicit render-time Canva fetch.
 
-For the existing pilot deck `DAHdPUEymow`:
-- Canva reports title "Bentuk Aljabar";
-- 9 pages;
-- each page is 1920×1080;
-- design-level text is readable, but page-level content attribution and immutable export bytes are not established by metadata alone.
+For the existing Canva design `DAHdPUEymow`:
+- title: "Bentuk Aljabar";
+- 9 pages, each 1920×1080;
+- content is G07-M04 algebra, not the G04-M01 Grade 4 video pilot;
+- it is not accepted as a G04-M01 asset source. The separate `DAHdfAIXTks` design “Pabrik Paket Numeria” covers multiplication/division and is also not the G04-M01 source.
+
+G04-M01 currently has a 10-page Canva-ready slide plan and narration/storyboard, but no matching Canva design was found in the connected account search. The current O1 script/slide plan also needs source reconciliation against thematic-concept section 5 (2.150 vs 6.570 / 1.025 / 8.070) before academic final render.
 
 ## CADAS Audio
 
