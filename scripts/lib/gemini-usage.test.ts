@@ -37,7 +37,7 @@ describe("Gemini billable usage normalization", () => {
     expect(() => normalizeGeminiUsage({
       promptTokenCount: 1200,
       candidatesTokenCount: 800,
-      totalTokenCount: 2300
+      totalTokenCount: 1900
     })).toThrow(/does not reconcile/);
   });
 
