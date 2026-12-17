@@ -29,6 +29,20 @@ const base: ProductionManifest = {
 describe("pre-render deterministic validator", () => {
   it("passes a valid manifest", () => expect(validateManifest(base).status).toBe("PASS"));
 
+  it("preserves P0/P1 academic findings without making human sign-off a candidate-generation gate", () => {
+    const rejected = structuredClone(base);
+    rejected.academicChecks[0].decision = "rejected";
+    const rejectedReport = validateManifest(rejected);
+    expect(rejectedReport.status).toBe("FAIL");
+    expect(rejectedReport.findings.some((finding) => finding.code === "ACADEMIC_CLAIM_REJECTED" && finding.severity === "P0")).toBe(true);
+
+    const pending = structuredClone(base);
+    pending.academicChecks[0].decision = "pending";
+    const pendingReport = validateManifest(pending);
+    expect(pendingReport.status).toBe("FAIL");
+    expect(pendingReport.findings.some((finding) => finding.code === "ACADEMIC_CLAIM_UNVERIFIED" && finding.severity === "P1")).toBe(true);
+  });
+
 
   it("accepts a complete thematic learning experience attached to the production manifest", () => {
     const manifest = structuredClone(base);
