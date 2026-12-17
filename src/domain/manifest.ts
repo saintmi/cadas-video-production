@@ -80,6 +80,10 @@ export const productionManifestSchema = z.object({
   height: z.number().int().positive(),
   sourceRevision: z.string().min(1),
   scriptRevision: z.string().min(1),
+  // Production emits candidate artifacts unconditionally; the main app owns all human trial and release decisions.
+  candidateDelivery: z.literal("always").default("always"),
+  humanApprovalGate: z.literal(false).default(false),
+  releaseAuthority: z.literal("cadas-cara-cerdas").default("cadas-cara-cerdas"),
   scenes: z.array(sceneSchema.extend({ academicCheckIds: z.array(z.string().min(1)).min(1) })).min(1),
   academicChecks: z.array(academicCheckSchema).min(1),
   assets: z.array(assetSchema).default([]),
