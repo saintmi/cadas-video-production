@@ -326,6 +326,9 @@ ${sessionCards}
   // online session, so also emit one file for every canonical O1/O2/O3 row.
   const sessionOutputDir = path.join(chapterDir, "outputs/student-html/sessions");
   fs.mkdirSync(sessionOutputDir, { recursive: true });
+  for (const entry of fs.readdirSync(sessionOutputDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".html")) fs.unlinkSync(path.join(sessionOutputDir, entry.name));
+  }
   const sessionIndex = [];
   for (const entry of sessionCardEntries) {
     let sessionHtml = html
