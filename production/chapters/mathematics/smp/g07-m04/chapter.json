@@ -6,7 +6,7 @@
   "level": "SMP",
   "grade": 7,
   "semester": 1,
-  "canonicalTitle": "Bentuk Aljabar dan Persamaan Linear",
+  "canonicalTitle": "Bentuk aljabar dan persamaan linear",
   "thematicTitleProposal": "Laboratorium Kode Aljabar",
   "thematicTitleStatus": "PROPOSED_NOT_CURRICULUM_APPROVED",
   "reusableThemeId": "mission-lab-investigation",
@@ -66,5 +66,20 @@
     "required": true,
     "status": "CANDIDATE_METHODS_NOT_APPROVED",
     "approvalRequired": true
+  },
+  "dossierTitleAlias": "Bentuk Aljabar dan Persamaan Linear",
+  "designDecisions": {
+    "onlineSessionCount": "ALLOCATED_6",
+    "manualSessionCount": "ALLOCATED_2",
+    "sessionCycleCount": 2,
+    "sessionPlanSource": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
+  },
+  "sessionArchitecture": {
+    "cycles": 2,
+    "onlineSessions": 6,
+    "manualSessions": 2,
+    "totalSessions": 8,
+    "status": "CANONICAL_ALLOCATION_RECONCILED_PENDING_ACADEMIC_VALIDATION",
+    "source": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   }
 }
