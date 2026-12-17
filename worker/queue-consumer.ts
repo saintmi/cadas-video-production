@@ -21,7 +21,7 @@ type QueueJob = {
   max_attempts: number;
 };
 type ManifestAsset = { id: string; kind: string; uri: string; sha256?: string };
-type ManifestScene = { id: string; startMs: number; endMs: number; canvaAssetId?: string; audioAssetId?: string };
+type ManifestScene = { id: string; startMs: number; endMs: number; canvaAssetId?: string; audioAssetId?: string; visualTemplate?: HyperFramesSceneTemplate };
 type ProductionManifest = {
   width: number; height: number; scenes: ManifestScene[]; assets: ManifestAsset[]; targetDurationMs?: number;
 };
