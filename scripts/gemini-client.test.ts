@@ -104,7 +104,7 @@ describe("Gemini structured API client", () => {
       timeoutMs: 10,
       maxAttempts: 3,
       retryTimeouts: false
-    })).rejects.toThrow(/timed out after 10ms/);
+    })).rejects.toMatchObject({ code:"GEMINI_REQUEST_TIMEOUT", requestMayHaveBeenAccepted:true });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
