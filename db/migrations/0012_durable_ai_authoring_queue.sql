@@ -45,8 +45,8 @@ CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_pricing_policies (
   max_output_tokens integer NOT NULL DEFAULT 12000 CHECK (max_output_tokens BETWEEN 1 AND 100000),
   prompt_tokens_total bigint NOT NULL DEFAULT 0 CHECK (prompt_tokens_total >= 0),
   output_tokens_total bigint NOT NULL DEFAULT 0 CHECK (output_tokens_total >= 0),
-  estimated_cost_total_usd numeric(14,6) NOT NULL DEFAULT 0 CHECK (estimated_cost_total_usd >= 0),
-  budget_limit_usd numeric(14,6) NOT NULL CHECK (budget_limit_usd > 0),
+  estimated_cost_total_usd numeric(18,10) NOT NULL DEFAULT 0 CHECK (estimated_cost_total_usd >= 0),
+  budget_limit_usd numeric(18,10) NOT NULL CHECK (budget_limit_usd > 0),
   worker_id text,
   lease_expires_at timestamptz,
   heartbeat_at timestamptz,
@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_job_attempts (
   provider_response_id text,
   prompt_tokens bigint NOT NULL DEFAULT 0 CHECK (prompt_tokens >= 0),
   output_tokens bigint NOT NULL DEFAULT 0 CHECK (output_tokens >= 0),
-  estimated_cost_usd numeric(14,6) NOT NULL DEFAULT 0 CHECK (estimated_cost_usd >= 0),
+  estimated_cost_usd numeric(18,10) NOT NULL DEFAULT 0 CHECK (estimated_cost_usd >= 0),
   started_at timestamptz NOT NULL DEFAULT now(),
   heartbeat_at timestamptz,
   finished_at timestamptz,
@@ -428,16 +428,17 @@ AS $$
 DECLARE
   v_job cadas_video.ai_authoring_jobs%ROWTYPE;
   v_policy cadas_video.ai_authoring_pricing_policies%ROWTYPE;
-  v_attempt_cost numeric(14,6);
+  v_attempt_cost numeric(18,10);
+  v_token_ceiling_exceeded boolean;
   v_status text;
   v_attempt_status text;
-  v_total_cost numeric(14,6);
+  v_total_cost numeric(18,10);
   v_error jsonb;
 BEGIN
   IF cadas_video.current_ai_worker_id() IS DISTINCT FROM p_worker_id THEN
     RAISE EXCEPTION 'authenticated AI worker identity required';
   END IF;
-  IF p_retry_delay_seconds < 0 OR p_retry_delay_seconds > 86400
+  IF p_succeeded IS NULL OR p_retry_delay_seconds IS NULL OR p_retry_delay_seconds < 0 OR p_retry_delay_seconds > 86400
      OR p_prompt_tokens IS NULL OR p_output_tokens IS NULL
      OR p_prompt_tokens < 0 OR p_output_tokens < 0 THEN
     RAISE EXCEPTION 'invalid retry delay, token usage, or cost';
@@ -454,13 +455,20 @@ BEGIN
 
   SELECT * INTO v_policy FROM cadas_video.ai_authoring_pricing_policies WHERE id = v_job.pricing_policy_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'pinned AI pricing policy is missing'; END IF;
-  v_attempt_cost := round((p_prompt_tokens::numeric * v_policy.input_usd_per_million_tokens + p_output_tokens::numeric * v_policy.output_usd_per_million_tokens) / 1000000, 6);
+  v_attempt_cost := round((p_prompt_tokens::numeric * v_policy.input_usd_per_million_tokens + p_output_tokens::numeric * v_policy.output_usd_per_million_tokens) / 1000000, 10);
   v_total_cost := v_job.estimated_cost_total_usd + v_attempt_cost;
+  v_token_ceiling_exceeded := p_prompt_tokens > v_job.max_prompt_tokens OR p_output_tokens > v_job.max_output_tokens;
   v_error := COALESCE(p_error, '{}'::jsonb);
-  IF p_succeeded AND v_total_cost > v_job.budget_limit_usd THEN
+  IF p_succeeded AND v_token_ceiling_exceeded THEN
+    v_status := 'blocked_budget';
+    v_attempt_status := 'budget_blocked';
+    v_error := jsonb_build_object('code','AI_TOKEN_CEILING_EXCEEDED','message','Provider usage exceeded the job token ceiling; generated output is withheld.');
+  ELSIF p_succeeded AND v_total_cost > v_job.budget_limit_usd THEN
     v_status := 'blocked_budget';
     v_attempt_status := 'budget_blocked';
     v_error := jsonb_build_object('code','AI_BUDGET_EXCEEDED','message','Provider completed, but the recorded cost exceeded the approved job budget.');
+  ELSIF p_succeeded AND (p_prompt_tokens = 0 OR p_output_tokens = 0 OR COALESCE(trim(p_provider_response_id),'') = '') THEN
+    RAISE EXCEPTION 'successful AI authoring job requires nonzero provider usage and a response id';
   ELSIF p_succeeded THEN
     v_status := 'succeeded';
     v_attempt_status := 'succeeded';
@@ -607,8 +615,8 @@ CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_jobs (
   max_output_tokens integer NOT NULL DEFAULT 12000 CHECK (max_output_tokens BETWEEN 1 AND 100000),
   prompt_tokens_total bigint NOT NULL DEFAULT 0 CHECK (prompt_tokens_total >= 0),
   output_tokens_total bigint NOT NULL DEFAULT 0 CHECK (output_tokens_total >= 0),
-  estimated_cost_total_usd numeric(14,6) NOT NULL DEFAULT 0 CHECK (estimated_cost_total_usd >= 0),
-  budget_limit_usd numeric(14,6) NOT NULL CHECK (budget_limit_usd > 0),
+  estimated_cost_total_usd numeric(18,10) NOT NULL DEFAULT 0 CHECK (estimated_cost_total_usd >= 0),
+  budget_limit_usd numeric(18,10) NOT NULL CHECK (budget_limit_usd > 0),
   worker_id text,
   lease_expires_at timestamptz,
   heartbeat_at timestamptz,
@@ -639,7 +647,7 @@ CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_job_attempts (
   provider_response_id text,
   prompt_tokens bigint NOT NULL DEFAULT 0 CHECK (prompt_tokens >= 0),
   output_tokens bigint NOT NULL DEFAULT 0 CHECK (output_tokens >= 0),
-  estimated_cost_usd numeric(14,6) NOT NULL DEFAULT 0 CHECK (estimated_cost_usd >= 0),
+  estimated_cost_usd numeric(18,10) NOT NULL DEFAULT 0 CHECK (estimated_cost_usd >= 0),
   started_at timestamptz NOT NULL DEFAULT now(),
   heartbeat_at timestamptz,
   finished_at timestamptz,
@@ -983,10 +991,10 @@ AS $$
 DECLARE
   v_job cadas_video.ai_authoring_jobs%ROWTYPE;
   v_policy cadas_video.ai_authoring_pricing_policies%ROWTYPE;
-  v_attempt_cost numeric(14,6);
+  v_attempt_cost numeric(18,10);
   v_status text;
   v_attempt_status text;
-  v_total_cost numeric(14,6);
+  v_total_cost numeric(18,10);
   v_error jsonb;
 BEGIN
   IF cadas_video.current_ai_worker_id() IS DISTINCT FROM p_worker_id THEN
