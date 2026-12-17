@@ -1,4 +1,4 @@
--- Dedicated durable queue for AI lesson authoring; intentionally separate from render_jobs.
+-- Dedicated durable queue for AI lesson authoring. Never reuse render_jobs for model calls.
 -- Forward-only migration. Apply to disposable PostgreSQL first; never auto-apply to production.
 
 DO $roles$
