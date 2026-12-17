@@ -47,6 +47,11 @@ async function claim(pool:Pool,workerId:string,key:Buffer):Promise<AiJob|null>{
 async function checkBudget(pool:Pool,workerId:string,key:Buffer,job:AiJob,usage:{promptTokenCount:number;outputTokenCount:number}):Promise<boolean>{
   return asWorker(pool,workerId,key,async c=>(await c.query<{allowed:boolean}>("SELECT cadas_video.ai_authoring_cost_within_budget($1,$2,$3,$4) AS allowed",[job.id,workerId,usage.promptTokenCount,usage.outputTokenCount])).rows[0]?.allowed===true);
 }
+async function markProviderRequestStarted(pool:Pool,workerId:string,key:Buffer,id:string):Promise<boolean>{
+  return asWorker(pool,workerId,key,async c=>(await c.query<{started:boolean}>(
+    "SELECT cadas_video.mark_ai_authoring_provider_request_started($1,$2) AS started",[id,workerId]
+  )).rows[0]?.started===true);
+}
 async function heartbeat(pool:Pool,workerId:string,key:Buffer,id:string):Promise<boolean>{
   return asWorker(pool,workerId,key,async c=>(await c.query<{alive:boolean}>("SELECT cadas_video.heartbeat_ai_authoring_job($1,$2,120) AS alive",[id,workerId])).rows[0]?.alive===true);
 }
@@ -134,6 +139,8 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
   try{
     validateAiJobScope(job);
     const workspaceRoot=await prepareWorkspace(dir);
+    const providerStarted=await markProviderRequestStarted(pool,workerId,key,job.id);
+    if(!providerStarted)throw new Error("AI provider request could not start because the job lease was lost.");
     const draft=await runDraft(job,workspaceRoot,privateDir,controller.signal);usage=draft.usage;
     if(lost)throw new Error("AI lease lost before artifact upload.");
     if(!await checkBudget(pool,workerId,key,job,usage)){
@@ -176,12 +183,15 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
       process.stderr.write(JSON.stringify({event:"ai_authoring.orphan_cleanup_incomplete",jobId:job.id,failedDeletes:cleanupFailures.length})+"\\n");
     }
     let usageReconciliationIssue: {code:string;message:string}|null=null;
+    if((error as {code?:string})?.code==="GEMINI_REQUEST_TIMEOUT"){
+      usageReconciliationIssue={code:"GEMINI_USAGE_RECONCILIATION_REQUIRED",message:"Gemini request timed out after provider request start; provider may have accepted/billed it, but no usage response was received."};
+    }
     if(!usage){
       try{
         const sidecar=JSON.parse(await readFile(path.join(dir,"provider-usage.json"),"utf8"));
         if(Number.isFinite(sidecar.usage?.promptTokenCount)&&Number.isFinite(sidecar.usage?.billableOutputTokenCount)&&typeof sidecar.responseId==="string"){
           usage={promptTokenCount:sidecar.usage.promptTokenCount,outputTokenCount:sidecar.usage.billableOutputTokenCount,responseId:sidecar.responseId};
-        }else if(sidecar.providerResponseReceived===true){
+        }else if(sidecar.providerResponseReceived===true||sidecar.requestMayHaveBeenAccepted===true){
           usageReconciliationIssue={
             code:"GEMINI_USAGE_RECONCILIATION_REQUIRED",
             message:"Gemini returned a provider response but usage could not be reconciled. responseId="+String(sidecar.responseId??"unknown")+" normalizationError="+String(sidecar.normalizationError??"missing usage metadata")+" rawUsage="+JSON.stringify(sidecar.usage??null).slice(0,350)
