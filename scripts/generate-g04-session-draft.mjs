@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { link, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { link, mkdir, readFile, realpath, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateGeminiJson } from "./lib/gemini-client.mjs";
 import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
@@ -18,10 +18,20 @@ const privateRootValue = env.CADAS_PRIVATE_ASSESSMENT_DIR?.trim();
 if (!privateRootValue) {
   throw new Error("AI authoring is BLOCKED: CADAS_PRIVATE_ASSESSMENT_DIR must point to a protected directory outside the public repository.");
 }
-const privateRoot = path.resolve(privateRootValue);
+const privateRootCandidate = path.resolve(privateRootValue);
+const candidateRelative = path.relative(repoRoot, privateRootCandidate);
+if (candidateRelative === "" || (candidateRelative !== ".." && !candidateRelative.startsWith(".." + path.sep))) {
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must be outside the repository working tree.");
+}
+await mkdir(privateRootCandidate, { recursive: true, mode: 0o700 });
+const privateRoot = await realpath(privateRootCandidate);
 const privateRootRelative = path.relative(repoRoot, privateRoot);
 if (privateRootRelative === "" || (privateRootRelative !== ".." && !privateRootRelative.startsWith(".." + path.sep))) {
-  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must be outside the repository working tree.");
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR resolves inside the repository working tree.");
+}
+const privateRootMode = (await stat(privateRoot)).mode;
+if ((privateRootMode & 0o077) !== 0) {
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must not grant group/other access; create it with permissions 0700.");
 }
 const model = env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
 const root = path.resolve("production/chapters/mathematics/sd", chapterCode.toLowerCase());
@@ -156,7 +166,7 @@ const manifest = {
 async function writeImmutable(target, content) {
   await mkdir(path.dirname(target), { recursive: true });
   const temp = target + ".tmp-" + process.pid + "-" + randomUUID();
-  await writeFile(temp, content, { flag: "wx" });
+  await writeFile(temp, content, { flag: "wx", mode: 0o600 });
   try {
     await link(temp, target);
   } catch (error) {
