@@ -185,7 +185,7 @@ jobs:
         run: |
           mkdir -p /tmp/cadas-hyperframes-work
           chmod 777 /tmp/cadas-hyperframes-work
-          docker run --rm -v /tmp/cadas-hyperframes-work:/work --entrypoint node cadas-video-hyperframes /app/dist-worker/worker/hyperframes-smoke.js
+          docker run --rm --shm-size=1g -v /tmp/cadas-hyperframes-work:/work --entrypoint node cadas-video-hyperframes /app/dist-worker/worker/hyperframes-smoke.js
 
   ai-authoring-worker-container-smoke:
     runs-on: ubuntu-latest
