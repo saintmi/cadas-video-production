@@ -135,3 +135,14 @@ npm run ai:g04:enqueue -- M01-C1-O1
 Use an actual owner-approved pricing policy ID and a deliberately approved budget; the example budget is illustrative only, not a recommended spend or vendor price. The API feature flag must remain disabled until migrations 0012–0013 are applied to the intended dedicated database, a separate AI worker login/HMAC secret and private bucket are provisioned, and the owner authorizes the runtime.
 
 The first worker slice supports only G04-M01 online O1 sessions. It is not a batch run for all G04 sessions, and it does not yet establish readiness for G05–G09. The source fingerprint and prompt hash are verified before provider invocation; the generated HTML is a candidate only. All artifacts remain private in object storage until review/release workflows are separately implemented and approved.
+
+
+## Canva immutable page export import (candidate)
+
+The direct Canva Connect export adapter can turn selected one-based design pages into immutable private object-storage assets. Configure either `CANVA_ACCESS_TOKEN` or the Canva service-app client credentials plus the private S3 settings, then run:
+
+```bash
+npm run canva:export-import -- DAHdPUEymow 1,2,3 canva/G04-M01
+```
+
+The command exports PNG pages, downloads them immediately, verifies their PNG signatures and SHA-256 values, and uploads content-addressed objects. It prints JSON asset records including design ID, export job ID, page number, private S3 URI, SHA-256, MIME type and byte size. Output remains candidate material: the operator must bind these records into a versioned scene manifest and pass pre-render validation. Do not use Canva thumbnail URLs as render assets.
