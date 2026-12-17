@@ -45,7 +45,7 @@ describe("G04 AI student HTML candidate compiler", () => {
   it("renders student lesson and never embeds private assessment data", () => {
     const {studentLesson,privateAssessment}=fixture();
     const {html,practiceCount,segmentCount,durationMinutes}=compileStudentHtml({
-      studentLesson,chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64)
+      studentLesson,privateAssessment,chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64)
     });
     expect(practiceCount).toBe(3);
     expect(segmentCount).toBe(5);
@@ -62,7 +62,7 @@ describe("G04 AI student HTML candidate compiler", () => {
   it("rejects a student lesson addressed to a different session", () => {
     const {studentLesson}=fixture();
     expect(() => compileStudentHtml({
-      studentLesson,chapterCode:"G04-M01",sessionId:"M01-C1-O2",sourceFingerprint:"b".repeat(64)
+      studentLesson,privateAssessment,chapterCode:"G04-M01",sessionId:"M01-C1-O2",sourceFingerprint:"b".repeat(64)
     })).toThrow("identity does not match");
   });
 });
