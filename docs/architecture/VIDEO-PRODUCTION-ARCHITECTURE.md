@@ -198,3 +198,8 @@ Before production activation:
 6. Keep candidate status and existing academic/privacy gates unchanged. Renderer success does not approve academic content or release a learning package.
 
 No production queue activation, production credential changes, persistent DB migration, deployment, or paid provider execution is authorized by this architecture decision alone.
+
+
+### 11.6 Initial adapter implementation status
+
+A pure TypeScript HyperFrames composition builder now exists at src/integrations/hyperframes.ts with focused Vitest coverage. It emits a declarative root composition, local image/video/audio clips, caption overlays, and an asset manifest; it validates stable IDs, SHA-256 values, timing bounds, asset kinds, and safe relative asset paths, and escapes title/caption text. This is a composition-generation primitive only. It does not yet download Canva exports, write a complete project directory, invoke the HyperFrames CLI, run in the durable render worker, upload artifacts, or prove a real MP4 render. Those remain explicit acceptance gates.
