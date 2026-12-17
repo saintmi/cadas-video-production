@@ -3545,3 +3545,14 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 - Resolve the content traceability discrepancy between thematic-concept section 5 (third segment example 2.150) and current O1 narration/slide plan (examples 6.570, 1.025 and 8.070) before final academic render. This is a source-alignment hold, not a claim that the arithmetic is incorrect.
 
 **Current renderer evidence:** HyperFrames 0.10.46 candidate container built successfully; the synthetic 2-second MP4 rendered through Chromium/FFmpeg and passed CADAS post-render audit with SHA-256 retained in CI. HyperFrames check reported zero errors and one craft warning (closing caption hold); the smoke fixture is being adjusted to remove that warning and use a 1 GiB shared-memory allocation. This is technical engine evidence only, not a G04 lesson acceptance or production activation.
+
+
+### 24.23 — Structured scene templates and G04 O1 candidate plan (2026-12-17)
+
+**Reusable scene template library implemented:**
+- `title_card`, `story`, `place_value`, `decomposition`, `comparison`, `checkpoint`, and `recap` are now typed, bounded, HTML-escaped templates with a local GSAP timeline.
+- Production manifests support a `visualTemplate` source alternative to Canva page assets. Validator enforces one visual source per scene, required-visual-term coverage, and checkpoint leakage scanning across template content.
+- The durable render worker routes template scenes to HyperFrames and rejects them on the legacy FFmpeg engine rather than silently flattening or misrendering them. Canva asset scenes and template scenes can coexist in one HyperFrames project.
+- This creates the first repeatable no-Canva path for mathematics visuals. Canva remains useful for approved characters, backgrounds, props and branded artwork, but it is not a hard dependency for every mathematical scene.
+
+**G04-M01 O1 candidate scene plan:** `production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json` maps the 10-page storyboard to 11 timeline scenes and template payloads. It is explicitly CANDIDATE_HOLD: no Charon audio, no final production manifest, no academic approval, and the prompt/answer pause timing is unresolved. The source discrepancy between thematic concept and current O1 narration/slide plan remains open.
