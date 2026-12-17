@@ -29,7 +29,8 @@ export function buildHyperFramesProject(input:HyperFramesProjectInput):HyperFram
    const markup=renderHyperFramesTemplate(s.template);
    clips.push('<div id="'+esc(s.id)+'" class="clip cadas-template" data-start="'+start+'" data-duration="'+duration+'" data-track-index="0">'+markup+'</div>');
    tweens.push('tl.fromTo("#'+s.id+' .cadas-template-heading",{opacity:0,y:28},{opacity:1,y:0,duration:0.45,ease:"power3.out"},'+start+'+0.15);');
-   tweens.push('tl.fromTo("#'+s.id+' .cadas-template-card",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,stagger:0.12,ease:"power3.out"},'+start+'+0.25);');
+   const hasTemplateCards=s.template.kind==="place_value"||s.template.kind==="decomposition"||s.template.kind==="comparison"||s.template.kind==="recap"||(s.template.kind==="checkpoint"&&Boolean(s.template.options?.length));
+   if(hasTemplateCards)tweens.push('tl.fromTo("#'+s.id+' .cadas-template-card",{opacity:0,y:24},{opacity:1,y:0,duration:0.45,stagger:0.12,ease:"power3.out"},'+start+'+0.25);');
   }else{
    if(!s.visualAssetId)throw new Error("Scene "+s.id+" must provide a trusted template or registered visual asset.");
    const visual=assets.get(s.visualAssetId);if(!visual||(visual.kind!=="image"&&visual.kind!=="video"))throw new Error("Scene "+s.id+" must reference a registered image or video asset.");
