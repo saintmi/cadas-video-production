@@ -66,7 +66,8 @@ if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !stu
 if (metadata.chapterCode !== chapterCode || metadata.program !== "Reguler") throw new Error("Chapter metadata does not identify the requested Regular Mathematics chapter.");
 const sessionRows = source.deliveryMap.split(/\r?\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
 if (sessionRows.length !== 1) throw new Error("Expected exactly one canonical delivery-map row for " + sessionId + ".");
-const planningSection = source.curriculum.split(/\r?\n/).filter((line) => line.includes(chapterCode + " |"));
+const regularPlanningSection = source.curriculum.split("## 2. Chapter Session Planning")[1]?.split(/\r?\n## /)[0] ?? "";
+const planningSection = regularPlanningSection.split(/\r?\n/).filter((line) => line.startsWith("| " + chapterCode + " |"));
 if (planningSection.length !== 1) throw new Error("Expected exactly one canonical curriculum planning row for " + chapterCode + ".");
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const sourceSnapshot = {
