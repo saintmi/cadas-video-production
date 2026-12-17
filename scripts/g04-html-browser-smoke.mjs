@@ -84,11 +84,16 @@ try {
   assert.match(await first.locator(".feedback").textContent(), /6\.004 dibaca enam ribu empat/);
   await first.locator(".hint-button").nth(0).click();
   assert.equal(await first.locator(".hint-text").nth(0).isVisible(), true, "first staged hint must reveal");
+  await first.locator('[data-field="independent"]').fill("Jawaban mandiri");
+  await first.locator('[data-field="transfer"]').fill("Jawaban transfer");
+  await first.locator(".submit-response").click();
+  assert.equal(await first.locator(".feedback").isVisible(), false, "guided feedback must stay hidden until the learner attempts the guided task");
+  assert.match(await page.locator("#learner-status").innerText(), /Isi jawaban latihan terbimbing/);
   await first.locator('[data-field="guided"]').fill("Jawaban latihan terbimbing");
   await first.locator('[data-field="independent"]').fill("Jawaban mandiri");
   await first.locator('[data-field="transfer"]').fill("Jawaban transfer");
   await first.locator(".submit-response").click();
-  assert.equal(await first.locator(".feedback").isVisible(), true, "explanatory feedback must appear after submission");
+  assert.equal(await first.locator(".feedback").isVisible(), true, "explanatory feedback must appear after a non-empty guided attempt");
 
   const second = page.locator('.session[data-session="M01-C1-O2"]');
   await second.locator(".preview-unlock").click();
