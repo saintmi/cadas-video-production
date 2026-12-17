@@ -216,6 +216,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_ai_authoring_budget_preflight.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
