@@ -4,7 +4,7 @@ import path from "node:path";
 const PLAN = "production/curriculum/mathematics/regular/grade-4-9-session-planning.md";
 const ROOT = "production/chapters/mathematics";
 const HEADING = /^##\s+\d+\.\s+Chapter Session Planning\s+—\s+Reguler Kelas (\d+)\b/m;
-const CODE = /^G(04|05|06R|07|08|09)-M\d{2}$/;
+const CODE = /^G(04|05|06R|07|08|09R?)-M\d{2}$/;
 
 export function parsePlan(markdown) {
   const chapters = [];
