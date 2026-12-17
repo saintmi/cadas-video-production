@@ -197,22 +197,37 @@ export async function generateGeminiJson({
           throw error;
         }
         lease.release();
+        const responseId = response.headers.get("x-goog-request-id") ?? response.headers.get("x-request-id") ?? null;
+        const responseUsage = payload?.usageMetadata ?? null;
+        const attachUsage = (message, code) => {
+          const error = new Error(message);
+          error.code = code;
+          error.providerResponseReceived = true;
+          error.usage = responseUsage;
+          error.responseId = responseId;
+          error.model = model;
+          error.attempts = attempts;
+          error.keySlot = lease.index + 1;
+          error.quotaProjectId = lease.projectId;
+          error.accountAlias = lease.accountAlias;
+          throw error;
+        };
         const candidate = payload?.candidates?.[0];
         const finishReason = candidate?.finishReason ?? "UNKNOWN";
         if (!candidate || !["STOP", "MAX_TOKENS"].includes(finishReason)) {
-          throw new Error("Gemini returned no usable candidate (finish reason: " + finishReason + ").");
+          attachUsage("Gemini returned no usable candidate (finish reason: " + finishReason + ").", "GEMINI_RESPONSE_NO_USABLE_CANDIDATE");
         }
         const responseText = (candidate.content?.parts ?? []).map((part) => part.text ?? "").join("").trim();
-        if (!responseText) throw new Error("Gemini returned an empty structured response.");
+        if (!responseText) attachUsage("Gemini returned an empty structured response.", "GEMINI_RESPONSE_EMPTY");
         let data;
         try { data = JSON.parse(responseText); }
-        catch { throw new Error("Gemini response was not valid JSON; no output was saved."); }
+        catch { attachUsage("Gemini response was not valid JSON; no output was saved.", "GEMINI_RESPONSE_INVALID_JSON"); }
         return {
           data,
           model,
           finishReason,
-          usage: payload.usageMetadata ?? null,
-          responseId: response.headers.get("x-goog-request-id") ?? response.headers.get("x-request-id") ?? null,
+          usage: responseUsage,
+          responseId,
           attempts,
           keySlot: lease.index + 1,
           quotaProjectId: lease.projectId,

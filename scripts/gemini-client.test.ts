@@ -89,6 +89,37 @@ describe("Gemini structured API client", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
+  it("preserves billable usage and request identity when a 200 response cannot be parsed", async () => {
+    const usageMetadata = {
+      promptTokenCount: 100,
+      candidatesTokenCount: 20,
+      thoughtsTokenCount: 30,
+      totalTokenCount: 150
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      candidates: [{ finishReason: "STOP", content: { parts: [{ text: "not json" }] } }],
+      usageMetadata
+    }), { status: 200, headers: { "x-goog-request-id": "req-malformed-1" } }));
+    let caught;
+    try {
+      await generateGeminiJson({
+        apiKey: "x".repeat(32),
+        systemInstruction: "Return JSON.",
+        prompt: "Audit.",
+        fetchImpl
+      });
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBeInstanceOf(Error);
+    expect(caught.code).toBe("GEMINI_RESPONSE_INVALID_JSON");
+    expect(caught.providerResponseReceived).toBe(true);
+    expect(caught.usage).toEqual(usageMetadata);
+    expect(caught.responseId).toBe("req-malformed-1");
+    expect(caught.model).toBe("gemini-3.8-flash");
+    expect(caught.attempts).toBe(1);
+  });
+
   it("fails closed on invalid JSON, safety stops, and quota errors", async () => {
     const base = { apiKey: "x".repeat(32), systemInstruction: "Return JSON.", prompt: "Audit." };
     await expect(generateGeminiJson({ ...base, fetchImpl: vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "not json" }] } }] }), { status: 200 })) })).rejects.toThrow(/not valid JSON/);
