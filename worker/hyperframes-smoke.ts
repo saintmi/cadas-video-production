@@ -1,0 +1,27 @@
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { renderHyperFramesVideo } from "./hyperframes-render.js";
+import { auditMediaFile } from "./audit.js";
+import { auditRenderedMedia } from "../src/domain/post-render-audit.js";
+
+function run(binary:string,args:string[]):Promise<void>{return new Promise((resolve,reject)=>{const child=spawn(binary,args,{stdio:"inherit",shell:false});child.once("error",reject);child.once("exit",code=>code===0?resolve():reject(new Error(binary+" exited with "+code)));});}
+async function hash(filePath:string):Promise<string>{const {createReadStream}=await import("node:fs");const digest=createHash("sha256");await new Promise<void>((resolve,reject)=>{const stream=createReadStream(filePath);stream.on("data",chunk=>digest.update(chunk));stream.once("error",reject);stream.once("end",resolve);});return digest.digest("hex");}
+async function main():Promise<void>{
+ const root=await import("node:fs/promises").then(fs=>fs.realpath(process.env.CADAS_VIDEO_WORK_ROOT??"/work"));
+ await mkdir(root,{recursive:true});
+ const dir=await mkdtemp(path.join(root,"hyperframes-smoke-"));
+ try{
+  const image=path.join(dir,"slide.png"),audio=path.join(dir,"voice.wav"),output=path.join(dir,"hyperframes-smoke.mp4");
+  await run("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=0x18324a:s=640x360:r=30","-frames:v","1",image]);
+  await run("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","lavfi","-i","sine=frequency=440:sample_rate=48000:duration=2","-ac","2","-c:a","pcm_s16le",audio]);
+  const project={title:"CADAS HyperFrames Container Smoke",width:640,height:360,fps:30,durationMs:2000,assets:[{id:"visual-1",kind:"image" as const,relativePath:"assets/visual-1.png",sha256:await hash(image),mimeType:"image/png"},{id:"voice-1",kind:"audio" as const,relativePath:"assets/voice-1.wav",sha256:await hash(audio),mimeType:"audio/wav"}],scenes:[{id:"scene-1",startMs:0,durationMs:2000,visualAssetId:"visual-1",audioAssetId:"voice-1",audioDurationMs:2000,captions:[{id:"caption-1",startMs:250,durationMs:1400,text:"CADAS — Belajar dengan visual"}]}]};
+  await renderHyperFramesVideo({project,assetFiles:[{id:"visual-1",path:image},{id:"voice-1",path:audio}],outputPath:output,workRoot:root});
+  const evidence=await auditMediaFile(output);
+  const report=auditRenderedMedia({expectedWidth:640,expectedHeight:360,expectedDurationMs:2000,probe:evidence.probe,fullDecodeSucceeded:evidence.fullDecodeSucceeded,blackFrameCount:evidence.blackFrameCount,frozenFrameCount:evidence.frozenFrameCount,audioPeakDbfs:evidence.audioPeakDbfs,audioSilenceRatio:evidence.audioSilenceRatio});
+  if(!evidence.sha256||report.status!=="PASS")throw new Error("HyperFrames smoke MP4 failed CADAS post-render QA: "+JSON.stringify(report.findings));
+  process.stdout.write(JSON.stringify({status:"PASS",engine:"hyperframes",sha256:evidence.sha256,durationMs:Math.round(Number(evidence.probe.format?.duration)*1000),report})+"\n");
+ }finally{await rm(dir,{recursive:true,force:true});}
+}
+main().catch(error=>{process.stderr.write((error instanceof Error?error.stack:error)+"\n");process.exitCode=1;});
