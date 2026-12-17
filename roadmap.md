@@ -1,3 +1,30 @@
+## 24.20 PR #44 — session-focused HTML for all G04 chapters (2026-12-17)
+
+**PR #44:** [Focus all G04 student lessons by session objective](https://github.com/saintmi/cadas-video-production/pull/44), merged to `main` as `94149416047850b29ceba75d5ac1902251833b84`.
+
+**Defect corrected:** all nine G04 chapters previously repeated the chapter's complete student-material section in each standalone online-session HTML. Session tasks/objectives were different, but instructional content was not focused to the session. The builder now uses an explicit, fail-closed session-to-subsection map derived from each chapter's canonical raw materials and session delivery objectives.
+
+**Coverage:**
+- G04-M01: O1 reading/writing; O2 place value + composition/decomposition; O3 comparison/order + estimation.
+- G04-M02: operation meaning, place-value algorithm/regrouping, mental strategy/estimation and story problems distributed across six sessions.
+- G04-M03: multiplication/array, partitive/quotitive division, inverse relation and remainder distributed across six sessions.
+- G04-M04: factors, multiples, additive patterns and unknown values.
+- G04-M05: fraction meaning, equal-denominator comparison, equivalence, decimal and percent models.
+- G04-M06: length, mass/estimation, and area/volume through units.
+- G04-M07: plane-shape properties, composition/decomposition, and 3D shape retrieval.
+- G04-M08: tables, pictograms, bar charts and responsible interpretation.
+- G04-M09: shared Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan framework remains available across integrated transfer sessions.
+
+**Student/teacher boundary correction:** removed the M07-Q07 hold note from the student-facing section 2 while retaining the excluded item and its source-review hold in the teacher/QA item bank. The 36-session backtest now checks the expected section mapping for every online session and rejects M07-Q07 leakage.
+
+**Retained artifact:** [G04 student HTML candidate artifact 17127093610](https://github.com/saintmi/cadas-video-production/actions/runs/50078002046), SHA-256 `f881b3e9fc7ef0763120eed031fe5021518b8f81958834c8a02cb438e5a62dbc`. Independent inspection confirms 36 standalone HTML sessions across nine chapters, 54 files total, and no M07-Q07/“enam bidang persegi”/HOLD-SOURCE-CHECK text in student M07 HTML.
+
+**CI:** PR #44 workflow [#50077690433](https://github.com/saintmi/cadas-video-production/actions/runs/50077690433) completed **SUCCESS 6/6**. Post-merge main workflow [#50078002046](https://github.com/saintmi/cadas-video-production/actions/runs/50078002046) completed **SUCCESS 6/6**.
+
+**Status boundary:** this closes session-content routing and student HTML packaging defects at technical/CI level. It does not mean G04 is ready for student release. All nine dossiers remain academic HOLD/PENDING; final Charon audio, instructional MP4, verified YouTube processing/publication, timed student workload/trial and fresh academic/owner disposition remain outstanding. No real Gemini provider call, production migration, AI queue activation, worker deployment or spend occurred.
+
+---
+
 ## 24.19 PR #41 — session-specific G04-M01 student lesson content (2026-12-17)
 
 **PR #41:** [Render session-specific G04-M01 lesson content](https://github.com/saintmi/cadas-video-production/pull/41), merged to `main` as `333ea532f99e0eccd50b86d57c446602669b06ba`.
@@ -108,10 +135,10 @@ PR #33 merged to `main` as `f1d0a935ef8344f7ee782000ea8ef7665a635dcc`; exact-hea
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 session-specific HTML routing fixed and CI-verified (PR #41); academic/media/release HOLD remains. G04 has 36 draft HTML session packages; not approved for student release.  
-**Audit snapshot:** 2026-12-17 (independent full audit dated 2026-12-14 retained as historical baseline; implementation evidence refreshed through PR #41).  
-**Current `main` baseline:** `333ea532f99e0eccd50b86d57c446602669b06ba`.  
-**Latest verified full CI for `main`:** Run #50075672185 — SUCCESS, 6/6 jobs PASS at `333ea532f99e0eccd50b86d57c446602669b06ba`. G04-M01 session-specific HTML routing is merged; academic, real-media and release gates remain open.  
+**Status:** REFINEMENT BASELINE — all 36 G04 online-session HTML packages are session-focused and CI-verified (PR #44); all nine chapter dossiers remain academic/media/release HOLD. Not approved for student release.  
+**Audit snapshot:** 2026-12-17 (independent full audit dated 2026-12-14 retained as historical baseline; implementation evidence refreshed through PR #44).  
+**Current `main` baseline:** `94149416047850b29ceba75d5ac1902251833b84`.  
+**Latest verified full CI for `main`:** Run #50078002046 — SUCCESS, 6/6 jobs PASS at `94149416047850b29ceba75d5ac1902251833b84`. All 36 G04 online HTML pages now render session-focused content; academic, real-media and release gates remain open.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
