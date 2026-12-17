@@ -4,9 +4,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const [scriptArgument, wavArgument, manifestArgument] = process.argv.slice(2);
-const baseUrl = process.env.CADAS_AUDIO_BASE_URL;
-const token = process.env.CADAS_AUDIO_TOKEN;
-if (!baseUrl || !token || token.length < 32) throw new Error("CADAS_AUDIO_BASE_URL and a 32+ character CADAS_AUDIO_TOKEN are required.");
+// Prefer the pipeline-specific names, while remaining compatible with the already-configured CADAS app-to-Voice-Studio names.
+const baseUrl = process.env.CADAS_AUDIO_BASE_URL ?? process.env.CADAS_VOICE_STUDIO_URL;
+const token = process.env.CADAS_AUDIO_TOKEN ?? process.env.CADAS_VOICE_STUDIO_TOKEN;
+// Voice Studio deployments protected by Vercel Deployment Protection also require its bypass secret.
+const deploymentBypass = process.env.CADAS_AUDIO_VERCEL_BYPASS ?? process.env.CADAS_VOICE_STUDIO_BYPASS;
+if (!baseUrl || !token || token.length < 32) throw new Error("Set CADAS_AUDIO_BASE_URL/CADAS_AUDIO_TOKEN or the existing CADAS_VOICE_STUDIO_URL/CADAS_VOICE_STUDIO_TOKEN pair (token must be 32+ characters).");
 if (!scriptArgument || !wavArgument) throw new Error("Usage: node scripts/generate-narration.mjs <narration.txt> <output.wav> [asset-manifest.json]");
 const narrationPath = path.resolve(scriptArgument);
 const wavPath = path.resolve(wavArgument);
@@ -17,7 +20,7 @@ if (credentialSlot !== undefined && (!Number.isInteger(credentialSlot) || creden
 if (narration.length < 80) throw new Error("Narration is too short; provide the reviewed full lesson script.");
 const response = await fetch(new URL("/api/tts", baseUrl), {
   method: "POST",
-  headers: { "content-type": "application/json", "x-cadas-automation-token": token },
+  headers: { "content-type": "application/json", "x-cadas-automation-token": token, ...(deploymentBypass ? { "x-vercel-protection-bypass": deploymentBypass } : {}) },
   body: JSON.stringify({ text: narration, voice: process.env.CADAS_TTS_VOICE ?? "Charon", model: process.env.CADAS_TTS_MODEL ?? "gemini-3.8-flash-lite-tts", ...(credentialSlot === undefined ? {} : { credentialSlot }) })
 });
 if (!response.ok) {
