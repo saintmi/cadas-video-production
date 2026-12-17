@@ -122,6 +122,7 @@ export function validateSessionDraft(data, { chapterCode, sessionId } = {}) {
     item.acceptedAlternatives.forEach((answer, answerIndex) => nonEmpty(answer, "acceptedAlternatives[" + answerIndex + "]", 1000));
     nonEmpty(item.rubric, "privateAssessment.rubric", 2000);
   }
+  if (privateIds.size !== publicItemIds.size) fail("Every student practice item must have a matching private assessment record.");
   return {
     chapterCode,
     sessionId,
