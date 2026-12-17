@@ -19,6 +19,7 @@ export function renderHyperFramesTemplate(template:HyperFramesSceneTemplate):str
    return '<section class="cadas-template-content cadas-template-story"><div class="cadas-template-avatar">'+text(template.speaker.trim().slice(0,1).toUpperCase(),"speaker initial",1)+'</div><div class="cadas-template-story-copy"><div class="cadas-template-eyebrow">PANDUAN MISI · '+text(template.speaker,"speaker",60)+'</div><p class="cadas-template-heading">'+text(template.dialogue,"dialogue",320)+'</p>'+(template.context?'<p class="cadas-template-subtitle">'+text(template.context,"context",180)+'</p>':"")+'</div></section>';
   case"place_value":
    if(!Array.isArray(template.positions)||![4,5].includes(template.positions.length))throw new Error("Place-value template must have four or five place columns.");
+   if(template.positions.some(cell=>!/^[0-9]$/.test(cell.digit)))throw new Error("Place-value template digits must be single decimal digits.");
    return '<section class="cadas-template-content"><div class="cadas-template-topline">'+heading(template.title,"NILAI TEMPAT")+'<div class="cadas-template-number">'+text(template.number,"number",24)+'</div></div><div class="cadas-template-grid">'+template.positions.map((cell,index)=>'<div class="cadas-template-card cadas-place-cell" data-place-index="'+index+'"><span class="cadas-place-label">'+text(cell.label,"place label",40)+'</span><strong class="cadas-place-digit">'+text(cell.digit,"digit",1)+'</strong><span class="cadas-place-value">'+text(cell.value,"place value",40)+'</span></div>').join("")+'</div>'+(template.note?'<p class="cadas-template-note">'+text(template.note,"note",180)+'</p>':"")+'</section>';
   case"decomposition":
    if(!Array.isArray(template.terms)||template.terms.length<2||template.terms.length>6)throw new Error("Decomposition template requires two to six value terms.");
@@ -33,4 +34,5 @@ export function renderHyperFramesTemplate(template:HyperFramesSceneTemplate):str
    if(!Array.isArray(template.steps)||template.steps.length<2||template.steps.length>5)throw new Error("Recap template requires two to five steps.");
    return '<section class="cadas-template-content"><div class="cadas-template-topline">'+heading(template.title,"RINGKASAN MISI")+'</div><div class="cadas-template-grid cadas-recap-grid">'+template.steps.map((step,index)=>'<div class="cadas-template-card cadas-recap-card"><span class="cadas-recap-number">'+(index+1)+'</span><strong>'+text(step.label,"recap label",70)+'</strong><p>'+text(step.description,"recap description",140)+'</p></div>').join("")+'</div></section>';
  }
+ throw new Error("Unsupported HyperFrames scene template.");
 }
