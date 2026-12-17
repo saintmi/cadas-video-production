@@ -1,3 +1,25 @@
+## 24.18 PR #37 — block duplicate paid calls when provider usage is ambiguous (2026-12-17)
+
+**PR #37:** [Quarantine AI jobs when provider spend is ambiguous](https://github.com/saintmi/cadas-video-production/pull/37), merged to `main` as `a61d00789937ee513f1a7c517fe7e35ef3a0278d`.
+
+**Exact-head CI:** run [#50058393018](https://github.com/saintmi/cadas-video-production/actions/runs/50058393018) completed **SUCCESS 6/6**. Disposable PostgreSQL specifically verified:
+- Migration 0014 applies and replays after 0012–0013.
+- `mark_ai_authoring_provider_request_started` is present and callable by the signed worker.
+- A completed provider response with unreconciled usage returns terminal `blocked_usage`.
+- A worker lease expiring after provider-request start is quarantined and cannot be claimed by another worker; the smoke test verifies no duplicate claim and attempt history is closed.
+- Expired leases before provider-request start remain reclaimable.
+- Existing queue, budget, private-RLS, S3 artifact and API/outbox smoke tests continue to pass.
+
+**Post-merge CI:** run [#50058671039](https://github.com/saintmi/cadas-video-production/actions/runs/50058671039) completed **SUCCESS 6/6** (verify, API container, renderer container, AI worker container, PostgreSQL migration/queue smoke, Chromium player). Vercel preview status on this documentation/runtime merge is rate-limited by the current free plan; GitHub CI is green and no production deployment occurred.
+
+**Runtime safety now enforced:** worker records `provider_request_started_at` immediately before invoking Gemini. Automatic client timeout retries are disabled. A timeout or transport failure after dispatch writes an explicit unknown-usage sidecar; the worker records `GEMINI_USAGE_RECONCILIATION_REQUIRED`. If the worker process crashes after provider-request start and loses its lease before finalizing usage, claim recovery moves the job to terminal `blocked_usage` rather than issuing a second paid call. Only expired leases with no provider-request start are automatically reclaimed.
+
+**Operational consequence:** `blocked_usage` is intentionally not auto-retried. An operator must reconcile the provider request/usage and create a new job only after resolving the prior attempt. This may quarantine a job that crashed just before the provider actually received it; that conservative false positive is preferable to silently duplicating paid work. Do not bypass this hold.
+
+**Production boundary unchanged:** migration 0014 is only applied in disposable CI. No production database migration, Gemini API call, price-policy insertion, enqueue, worker deployment or spend occurred. `AI_AUTHORING_QUEUE_ENABLED=false`; G04-M01 O1 remains draft-only and academic HOLD.
+
+---
+
 ## 24.17 PR #35 — preserve provider usage on malformed/blocked responses (2026-12-17)
 
 **PR #35:** [Preserve Gemini usage when structured output parsing fails](https://github.com/saintmi/cadas-video-production/pull/35), merged to `main` as `acad36f9a42ded0fb6edeb7d1c3be50dc30212ca`.
