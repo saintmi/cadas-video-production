@@ -95,6 +95,8 @@ async function runDraft(job:AiJob,root:string,privateDir:string,signal:AbortSign
   const htmlManifestPath=htmlPath.replace(/\.html$/,".manifest.json");
   const htmlManifest=JSON.parse(await readFile(htmlManifestPath,"utf8"));
   if(htmlManifest.status!=="HTML_CANDIDATE_NOT_ACADEMICALLY_APPROVED"||htmlManifest.privateAssessmentEmbedded!==false)throw new Error("HTML candidate is not safely separated from private assessment.");
+  const htmlText=await readFile(htmlPath,"utf8");
+  if(/expectedAnswer|acceptedAlternatives|privateAssessment/i.test(htmlText))throw new Error("Private assessment fields were found in student HTML candidate.");
   return{
     outputDir,htmlPath,htmlManifestPath,privatePath,manifest,
     usage:{promptTokenCount:manifest.usage.promptTokenCount,outputTokenCount:manifest.usage.candidatesTokenCount,responseId:manifest.model.responseId},
@@ -137,7 +139,15 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     }
     const prefix=["ai-authoring",job.chapter_code,job.session_id,job.source_fingerprint,job.id].join("/");
     const uploaded:Uploaded[]=[];
-    for(const f of draft.files){const u=await storage.uploadFile(f.path,prefix+"/"+f.type+"-"+path.basename(f.path),f.mime);uploaded.push({type:f.type,uri:u.uri,sha256:u.sha256,mime:f.mime,size:u.byteSize,metadata:f.metadata});}
+    for(const f of draft.files){
+      const u=await storage.uploadFile(f.path,prefix+"/"+f.type+"-"+path.basename(f.path),f.mime);
+      const verifyPath=path.join(dir,"readback-"+f.type);
+      const readback=await storage.download(u.uri,verifyPath,u.sha256);
+      const verifiedStat=await stat(verifyPath);
+      await unlink(verifyPath);
+      if(readback.byteSize!==u.byteSize||verifiedStat.size!==u.byteSize)throw new Error("Private object storage read-back size mismatch for "+f.type+".");
+      uploaded.push({type:f.type,uri:u.uri,sha256:u.sha256,mime:f.mime,size:u.byteSize,metadata:f.metadata});
+    }
     if(lost)throw new Error("AI lease lost before artifact registration.");
     const status=await finish(pool,workerId,key,job,true,null,usage,uploaded);
     if(status==="blocked_budget"||status==="blocked_quota"){process.stderr.write(JSON.stringify({event:"ai_authoring.blocked",jobId:job.id,status})+"\\n");return;}
