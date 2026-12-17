@@ -7,6 +7,7 @@ const root = path.resolve("production/chapters/mathematics/sd");
 const builder = path.resolve("scripts/build-g04-student-html.mjs");
 const backtest = path.resolve("scripts/backtest-g04-html-session-packages.mjs");
 const deliveryMap = path.resolve("production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md");
+const canonicalPlanning = path.resolve("production/curriculum/mathematics/regular/grade-4-9-session-planning.md");
 const allChapters = Array.from({ length: 9 }, (_, index) => "G04-M" + String(index + 1).padStart(2, "0"));
 
 function option(name, fallback) {
@@ -45,6 +46,7 @@ function sourceFingerprint(code) {
     ["raw-materials.md", path.join(dir, "raw-materials.md")],
     ["thematic-concept.md", path.join(dir, "thematic-concept.md")],
     ["delivery-map.md", deliveryMap],
+    ["canonical-planning.md", canonicalPlanning],
     ["builder.mjs", builder],
     ["animated-experience.mjs", path.resolve("scripts/g04-m01-animated-experience.mjs")],
   ];
