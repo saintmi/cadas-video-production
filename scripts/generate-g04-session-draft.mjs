@@ -146,7 +146,8 @@ try {
     systemInstruction: source.prompt,
     prompt,
     timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
-    maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
+    maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3))),
+    retryTimeouts: false
   });
 } catch (error) {
   if (error?.providerResponseReceived) {
@@ -162,6 +163,19 @@ try {
         error: error.usageSidecarWriteError
       }) + "\\n");
     }
+  } else if (error?.code === "GEMINI_REQUEST_TIMEOUT" && usageSidecar) {
+    // The provider may have accepted and billed the request before the client
+    // timed out. Persist an explicit unknown-usage marker and never auto-retry.
+    await writeFile(usageSidecar, JSON.stringify({
+      model,
+      responseId: null,
+      usage: null,
+      normalizedUsage: null,
+      normalizationError: "Gemini request timed out after dispatch; provider usage was not received.",
+      providerResponseReceived: false,
+      requestMayHaveBeenAccepted: true,
+      providerError: { code: "GEMINI_REQUEST_TIMEOUT", message: String(error.message ?? error).slice(0, 500) }
+    }) + "\\n", { flag: "wx", mode: 0o600 });
   }
   throw error;
 }
