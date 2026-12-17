@@ -38,7 +38,7 @@ describe("Gemini billable usage normalization", () => {
       promptTokenCount: 1200,
       candidatesTokenCount: 800,
       totalTokenCount: 1900
-    })).toThrow(/does not reconcile/);
+    })).toThrow(/cannot be reconciled/);
   });
 
   it("rejects usage categories without an approved price mapping", () => {
