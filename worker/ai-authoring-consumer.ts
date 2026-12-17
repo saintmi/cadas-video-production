@@ -183,8 +183,9 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
       process.stderr.write(JSON.stringify({event:"ai_authoring.orphan_cleanup_incomplete",jobId:job.id,failedDeletes:cleanupFailures.length})+"\\n");
     }
     let usageReconciliationIssue: {code:string;message:string}|null=null;
-    if((error as {code?:string})?.code==="GEMINI_REQUEST_TIMEOUT"){
-      usageReconciliationIssue={code:"GEMINI_USAGE_RECONCILIATION_REQUIRED",message:"Gemini request timed out after provider request start; provider may have accepted/billed it, but no usage response was received."};
+    const providerFailureText=[(error as {message?:string;stderr?:string})?.message,(error as {stderr?:string})?.stderr].filter(Boolean).join(" ");
+    if((error as {code?:string})?.code==="GEMINI_REQUEST_TIMEOUT"||/GEMINI_REQUEST_TIMEOUT|GEMINI_TRANSPORT_UNKNOWN|Gemini request timed out|Gemini request transport failed after dispatch/.test(providerFailureText)){
+      usageReconciliationIssue={code:"GEMINI_USAGE_RECONCILIATION_REQUIRED",message:"Gemini request timed out or lost transport after dispatch; provider may have accepted/billed it, but no usage response was received."};
     }
     if(!usage){
       try{
