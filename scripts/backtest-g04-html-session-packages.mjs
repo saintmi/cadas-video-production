@@ -81,16 +81,52 @@ for (let number = 1; number <= 9; number += 1) {
     if (!html.includes('data-field="guided"') || !html.includes('data-field="independent"') || !html.includes('data-field="transfer"')) {
       failures.push({ code, sessionId, issue: "required guided/independent/transfer fields missing" });
     }
-    if (code === "G04-M01") {
-      const expectedSections = {
-        "M01-C1-O1": ["A"],
-        "M01-C1-O2": ["B", "D"],
-        "M01-C1-O3": ["C", "E"],
-      }[sessionId];
-      const actualSections = [...html.matchAll(/### ([A-E])\./g)].map((match) => match[1]);
-      if (!expectedSections || JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
-        failures.push({ code, sessionId, issue: "M01 session HTML must contain only its assigned student lesson sections", expectedSections, actualSections });
-      }
+    const expectedLessonSections = {
+      "G04-M01": {
+        "M01-C1-O1": ["A. Membaca dan menulis bilangan"], "M01-C1-O2": ["B. Nilai tempat", "D. Komposisi dan dekomposisi"], "M01-C1-O3": ["C. Membandingkan dan mengurutkan", "E. Estimasi dan kewajaran"],
+      },
+      "G04-M02": {
+        "M02-C1-O1": ["Makna operasi"], "M02-C1-O2": ["Strategi nilai tempat dan algoritma"],
+        "M02-C1-O3": ["Strategi nilai tempat dan algoritma", "Strategi mental dan estimasi"],
+        "M02-C2-O1": ["Strategi mental dan estimasi"], "M02-C2-O2": ["Strategi mental dan estimasi"], "M02-C2-O3": ["Soal cerita"],
+      },
+      "G04-M03": {
+        "M03-C1-O1": ["Perkalian sebagai kelompok dan array"], "M03-C1-O2": ["Perkalian sebagai kelompok dan array"], "M03-C1-O3": ["Perkalian sebagai kelompok dan array"],
+        "M03-C2-O1": ["Pembagian partitif dan quotitif"], "M03-C2-O2": ["Hubungan kali-bagi", "Sisa"], "M03-C2-O3": ["Sisa"],
+      },
+      "G04-M04": {
+        "M04-C1-O1": ["Faktor sebagai pembagi tanpa sisa"], "M04-C1-O2": ["Kelipatan sebagai hasil kelompok berulang"],
+        "M04-C1-O3": ["Pola gambar dan bilangan", "Nilai yang belum diketahui dalam kalimat matematika"],
+      },
+      "G04-M05": {
+        "M05-C1-O1": ["Pecahan sebagai bagian dari satu keseluruhan"], "M05-C1-O2": ["Membandingkan pecahan berpenyebut sama"], "M05-C1-O3": ["Pecahan senilai"],
+        "M05-C2-O1": ["Hubungan pecahan, desimal, dan persen"], "M05-C2-O2": ["Hubungan pecahan, desimal, dan persen"], "M05-C2-O3": ["Hubungan pecahan, desimal, dan persen"],
+      },
+      "G04-M06": {
+        "M06-C1-O1": ["Panjang"], "M06-C1-O2": ["Massa", "Estimasi"], "M06-C1-O3": ["Luas dan volume melalui satuan"],
+      },
+      "G04-M07": {
+        "M07-C1-O1": ["Bangun datar berdasarkan sifat"], "M07-C1-O2": ["Komposisi dan dekomposisi"], "M07-C1-O3": ["Pengenalan bangun ruang"],
+      },
+      "G04-M08": {
+        "M08-C1-O1": ["Membaca tabel"], "M08-C1-O2": ["Diagram gambar dan piktogram"],
+        "M08-C1-O3": ["Diagram batang skala satu satuan", "Interpretasi yang bertanggung jawab"],
+      },
+      "G04-M09": {
+        "M09-C1-O1": [], "M09-C1-O2": [], "M09-C1-O3": [],
+      },
+    };
+    const expectedSections = expectedLessonSections[code]?.[sessionId];
+    const actualSections = [...html.matchAll(/### ([^\r\n<]+)/g)].map((match) => match[1].trim());
+    if (!expectedSections) {
+      failures.push({ code, sessionId, issue: "session-specific lesson focus assertion missing" });
+    } else if (expectedSections.length && JSON.stringify(actualSections) !== JSON.stringify(expectedSections)) {
+      failures.push({ code, sessionId, issue: "session HTML lesson sections differ from canonical focus map", expectedSections, actualSections });
+    } else if (!expectedSections.length && !html.includes("Baca → Pilah → Rencanakan → Kerjakan → Periksa → Jelaskan")) {
+      failures.push({ code, sessionId, issue: "integrated problem-solving framework missing from M09 lesson HTML" });
+    }
+    if (code === "G04-M07" && /G04-M07-Q07|enam bidang persegi|HOLD-SOURCE-CHECK/i.test(html)) {
+      failures.push({ code, sessionId, issue: "M07 excluded teacher QA item leaked into student HTML" });
     }
     totalBuilt += 1;
   }
