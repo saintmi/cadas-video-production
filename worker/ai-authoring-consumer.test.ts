@@ -3,8 +3,8 @@ import { classifyAiError, validateAiJobScope } from "./ai-authoring-consumer.js"
 
 const base={
   chapter_code:"G04-M01",session_id:"M01-C1-O1",provider:"google_gemini",
-  model_id:"gemini-3.8-flash",
-  request_manifest:{chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64)}
+  model_id:"gemini-3.8-flash",source_fingerprint:"a".repeat(64),prompt_sha256:"b".repeat(64),
+  request_manifest:{chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64),promptSha256:"b".repeat(64)}
 };
 
 describe("AI authoring worker guardrails",()=>{
@@ -16,7 +16,10 @@ describe("AI authoring worker guardrails",()=>{
     expect(()=>validateAiJobScope({...base,session_id:"M01-C1-O2"})).toThrow(/restricted to G04-M01/);
   });
   it("requires queue manifest identity to match its row",()=>{
-    expect(()=>validateAiJobScope({...base,request_manifest:{chapterCode:"G04-M02",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64)}})).toThrow(/does not match/);
+    expect(()=>validateAiJobScope({...base,request_manifest:{chapterCode:"G04-M02",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64),promptSha256:"b".repeat(64)}})).toThrow(/does not match/);
+  });
+  it("rejects a request manifest whose source hash differs from the queue row",()=>{
+    expect(()=>validateAiJobScope({...base,request_manifest:{...base.request_manifest,sourceFingerprint:"c".repeat(64)}})).toThrow(/fingerprints do not match/);
   });
   it("classifies provider quota exhaustion without rotating around it",()=>{
     expect(classifyAiError(new Error("RESOURCE_EXHAUSTED quota exceeded")).code).toBe("RESOURCE_EXHAUSTED");
