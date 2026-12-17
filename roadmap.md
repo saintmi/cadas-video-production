@@ -3492,3 +3492,29 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 **Next implementation gate (P0):** connect the durable queue to a dedicated AI worker service that (1) claims only signed leases, (2) resolves immutable canonical source snapshots, (3) invokes Gemini with explicit model/token ceilings and provider usage, (4) stores student drafts and teacher assessments in separate private/public storage boundaries, (5) records actual token/cost data under an approved pricing policy, (6) runs the existing session contract and academic/source-alignment validators, and (7) registers immutable artifacts before finishing the job. Add worker integration tests for crash recovery, duplicate delivery, quota cooldown, budget exhaustion, source change invalidation and no private artifact leakage. Only then implement the authenticated producer enqueue API. Do not turn on production generation or apply migration 0012 to persistent DB without explicit owner authorization and a separate operational readiness review.
 
 **G04–G09 scope:** initial production slice remains Mathematics Regular G04, one session at a time, before widening to all 320 allocated Regular online/manual sessions. A green CI or successful draft compile never implies academic approval or student release. G04-M01 remains HOLD under Section 24.13 and its open academic/pilot gates.
+
+
+### 24.20 — HyperFrames / Chalkboard / Canva renderer adoption (2026-12-17)
+
+**Decision and technical ownership**
+- HyperFrames is the primary final-video compositor and renderer. It is Apache-2.0 and exposes CLI/Studio plus core, engine, producer and reusable component catalog. It renders HTML/CSS/JS/media compositions to deterministic MP4.
+- Chalkboard is a specialized optional Manim mathematics explainer pipeline under MIT. It provides design tokens, scene components/templates, script/fact-check/layout/visual-QA stages and checkpointing. It is not the final CADAS master compositor.
+- Canva is the editable design workspace and source of reusable visual assets. CADAS must render immutable exported assets, never temporary thumbnail URLs.
+- CADAS Voice Studio / Charon remains the canonical audio provider. Chalkboard's built-in narrator is not allowed to silently replace it.
+- Existing FFmpeg worker and render queue remain operational until the new adapters pass controlled parity tests.
+
+**Compatibility and integration caveats**
+- The existing Canva adapter is currently metadata/page-thumbnail normalization only. It does not prove production export acquisition. Add export/download, immutable object storage, page mapping, checksum and manifest registration before claiming Canva-to-renderer E2E.
+- Chalkboard's documented pipeline currently uses Anthropic Claude for authoring/review and supports its own narrator backends. Do not assume Gemini compatibility or external Charon timing support. It remains opt-in for controlled mathematics pilots.
+- HyperFrames is the default for story/character, diagram, title, mixed scenes and master composition. Chalkboard/Manim may generate a math segment only after provider, audio, timing and security preflight passes.
+
+**Implementation work packages**
+1. VR-01 Canva export: add production export acquisition and content-addressed object storage; capture design/page IDs, format, dimensions, export revision/time and SHA-256.
+2. VR-02 scene contract: version the engine-neutral scene manifest with scene type, asset IDs/hashes, audio IDs/hash/duration, cues, timing, renderer preference and fallback.
+3. VR-03 HyperFrames worker: pinned container + adapter behind existing render queue; safe project generation, lint/preview/render, artifact registration and audit.
+4. VR-04 Chalkboard adapter: isolated optional runner; provider allowlist, budget/usage reporting, no credential rotation, and no built-in TTS for CADAS production unless explicitly approved.
+5. VR-05 Charon timing: phrase/word alignment sidecar and final master-timeline cue checks.
+6. VR-06 vertical slice: G04-M01 with frozen source and at least 10 representative scenes; compare old FFmpeg, HyperFrames and Chalkboard/Manim where eligible.
+7. VR-07 hardening: render reproducibility, media QA, timeout/cancel, lease-loss behavior, retry/dead-letter, concurrency and resource caps.
+
+**Status at this entry:** architecture decision and acceptance gates recorded; no HyperFrames/Chalkboard production adapter, Canva production-export path, real render parity benchmark, provider integration or production activation is yet claimed. Existing FFmpeg and AI-authoring worker remain the verified paths. All new work is candidate-only until CI and real render evidence are retained.
