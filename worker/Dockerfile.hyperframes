@@ -28,5 +28,5 @@ ENV HYPERFRAMES_CACHE_DIR=/home/node/.cache/hyperframes
 ENV HYPERFRAMES_NO_WARM_CHECK=1
 ENV PRODUCER_LOW_MEMORY_MODE=true
 USER node
-RUN npx --no-install hyperframes browser ensure
+RUN npx --no-install hyperframes telemetry disable && npx --no-install hyperframes browser ensure
 CMD ["node", "dist-worker/worker/queue-consumer.js"]
