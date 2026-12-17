@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { renderHyperFramesVideo } from "./hyperframes-render.js";
@@ -13,7 +13,7 @@ async function main():Promise<void>{
  await mkdir(root,{recursive:true});
  const dir=await mkdtemp(path.join(root,"hyperframes-smoke-"));
  try{
-  const image=path.join(dir,"slide.png"),audio=path.join(dir,"voice.wav"),output=path.join(dir,"hyperframes-smoke.mp4");
+  const image=path.join(dir,"slide.png"),audio=path.join(dir,"voice.wav"),output=path.join(root,"hyperframes-smoke.mp4");
   await run("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","lavfi","-i","color=c=0x18324a:s=1920x1080:r=30","-frames:v","1",image]);
   await run("ffmpeg",["-hide_banner","-loglevel","error","-y","-f","lavfi","-i","sine=frequency=440:sample_rate=48000:duration=4","-ac","2","-c:a","pcm_s16le",audio]);
   const project={title:"CADAS HyperFrames Container Smoke",width:1920,height:1080,fps:30,durationMs:4000,assets:[{id:"visual-1",kind:"image" as const,relativePath:"assets/visual-1.png",sha256:await hash(image),mimeType:"image/png"},{id:"voice-1",kind:"audio" as const,relativePath:"assets/voice-1.wav",sha256:await hash(audio),mimeType:"audio/wav"}],scenes:[{id:"scene-title",startMs:0,durationMs:3000,template:{kind:"title_card" as const,title:"CADAS",subtitle:"Belajar dengan visual"},audioAssetId:"voice-1",audioDurationMs:4000},{id:"scene-slide",startMs:3000,durationMs:1000,visualAssetId:"visual-1"}]};
