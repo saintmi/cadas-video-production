@@ -84,7 +84,6 @@ try {
   assert.match(await first.locator(".feedback").textContent(), /6\.004 dibaca enam ribu empat/);
   await first.locator(".hint-button").nth(0).click();
   assert.equal(await first.locator(".hint-text").nth(0).isVisible(), true, "first staged hint must reveal");
-  await first.locator('[data-field="guided"]').fill("Jawaban latihan terbimbing");
   await first.locator('[data-field="independent"]').fill("Jawaban mandiri");
   await first.locator('[data-field="transfer"]').fill("Jawaban transfer");
   await first.locator(".submit-response").click();
