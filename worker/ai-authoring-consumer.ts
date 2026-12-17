@@ -26,11 +26,12 @@ function signed(workerId:string,key:Buffer){const payload=JSON.stringify({audien
 async function asWorker<T>(pool:Pool,workerId:string,key:Buffer,fn:(client:PoolClient)=>Promise<T>):Promise<T>{
   const c=await pool.connect();try{await c.query("BEGIN");await c.query("SET LOCAL ROLE cadas_video_ai_worker");const ctx=signed(workerId,key);await c.query("SELECT set_config('app.worker_context_payload',$1,true),set_config('app.worker_context_signature',$2,true)",[ctx.payload,ctx.signature]);const out=await fn(c);await c.query("COMMIT");return out;}catch(e){await c.query("ROLLBACK");throw e;}finally{c.release();}
 }
-export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"provider"|"model_id"|"request_manifest">):void{
+export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"provider"|"model_id"|"request_manifest"|"source_fingerprint"|"prompt_sha256">):void{
   if(job.chapter_code!=="G04-M01"||!/^M01-C[1-9]-O1$/.test(job.session_id))throw new Error("AI worker pilot is restricted to G04-M01 online O1 sessions.");
   if(job.provider!=="google_gemini")throw new Error("Unsupported AI authoring provider.");
-  if(typeof job.request_manifest.sourceFingerprint!=="string")throw new Error("Request manifest source fingerprint is incomplete.");
+  if(typeof job.request_manifest.sourceFingerprint!=="string"||typeof job.request_manifest.promptSha256!=="string")throw new Error("Request manifest source/prompt fingerprints are incomplete.");
   if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id)throw new Error("Request manifest chapter/session identity does not match the queue row.");
+  if(job.request_manifest.sourceFingerprint!==job.source_fingerprint||job.request_manifest.promptSha256!==job.prompt_sha256)throw new Error("Request manifest source/prompt fingerprints do not match the queue row.");
 }
 export function classifyAiError(error:unknown):{code:string;message:string}{
   const e=error as {message?:string;stderr?:string;code?:string};
