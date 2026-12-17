@@ -51,8 +51,25 @@ function parseOutput(stdout:string):Record<string,unknown>{
   const lines=stdout.trim().split(/\r?\n/);for(let i=lines.length-1;i>=0;i--){try{const v=JSON.parse(lines[i]);if(v&&typeof v==="object"&&!Array.isArray(v))return v;}catch{}}
   throw new Error("AI generation command returned no JSON manifest.");
 }
-async function runDraft(job:AiJob,privateDir:string,signal:AbortSignal){
-  const root=process.cwd(),prompt=await readFile(path.join(root,"prompts/ai/session-draft-g04-v1.md"),"utf8");
+async function prepareWorkspace(workDir:string):Promise<string>{
+  const root=path.join(workDir,"repo");
+  const files=[
+    "scripts/generate-g04-session-draft.mjs","scripts/compile-g04-ai-session-html.mjs",
+    "scripts/lib/gemini-client.mjs","scripts/lib/session-draft-contract.mjs",
+    "prompts/ai/session-draft-g04-v1.md",
+    "production/chapters/mathematics/sd/g04-m01/chapter.json",
+    "production/chapters/mathematics/sd/g04-m01/references.md",
+    "production/chapters/mathematics/sd/g04-m01/raw-materials.md",
+    "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
+    "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
+    "production/curriculum/mathematics/regular/grade-4-9-session-planning.md",
+    "production/standards/ACADEMIC-CONTENT-STANDARD.md"
+  ];
+  for(const relative of files){const destination=path.join(root,relative);await mkdir(path.dirname(destination),{recursive:true});await copyFile(path.join(process.cwd(),relative),destination);}
+  return root;
+}
+async function runDraft(job:AiJob,root:string,privateDir:string,signal:AbortSignal){
+  const prompt=await readFile(path.join(root,"prompts/ai/session-draft-g04-v1.md"),"utf8");
   if(sha(prompt)!==job.prompt_sha256)throw new Error("Prompt SHA-256 differs from the pinned queue job; provider was not called.");
   const model=process.env.GEMINI_MODEL_ID??"gemini-3.8-flash";
   if(job.model_id!==model)throw new Error("Queued model ID differs from the worker's configured Gemini model.");
@@ -109,7 +126,8 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
   timer.unref();
   try{
     validateAiJobScope(job);
-    const draft=await runDraft(job,privateDir,controller.signal);usage=draft.usage;
+    const workspaceRoot=await prepareWorkspace(dir);
+    const draft=await runDraft(job,workspaceRoot,privateDir,controller.signal);usage=draft.usage;
     if(lost)throw new Error("AI lease lost before artifact upload.");
     if(!await checkBudget(pool,workerId,key,job,usage)){
       const blocked=await finish(pool,workerId,key,job,true,null,usage,[]);
