@@ -85,6 +85,15 @@ Configuration template: `.env.ai-worker.example`. Never reuse the API or render-
 
 ## AI worker runtime configuration
 
+### Provider usage and budget accounting
+
+For Gemini 3.8 Flash, billable output tokens are the sum of `candidatesTokenCount` and `thoughtsTokenCount`. The worker must pass this combined value to the database budget/cost functions; visible JSON response tokens alone understate output cost when the model uses internal reasoning. The generation manifest and private usage sidecar preserve both component counts and the reconciled billable output count.
+
+The authoring request currently uses no tools or context caching. If provider usage reports `toolUsePromptTokenCount` or `cachedContentTokenCount`, the normalizer fails closed until a separately approved pricing policy and calculation are implemented. Missing or inconsistent usage metadata also blocks artifact publication; a usage sidecar is written before academic validation so a later validation failure does not erase provider cost.
+
+Google's published Gemini 3.8 Flash Standard paid-tier rates are date-sensitive: $0.75 input / $3.75 output per million tokens through 2026-12-31, then $1.50 / $7.50 from 2027-01-01. Do not register either policy until the owner approves the model, service tier, effective dates and per-job budget. The current worker is synchronous; do not apply Batch API pricing to it.
+
+
 The dedicated AI worker reads `.env.ai-worker.example`; do not reuse `DATABASE_URL`, `WORKER_DATABASE_URL`, or any render-worker credential. Required variables include:
 - `AI_WORKER_DATABASE_URL`: dedicated non-owner, `NOBYPASSRLS` AI worker database login.
 - `AI_WORKER_CONTEXT_SECRET`: worker HMAC/context secret provisioned out-of-band and matching the database's worker secret.
