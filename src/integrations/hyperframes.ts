@@ -18,7 +18,7 @@ export function buildHyperFramesProject(input:HyperFramesProjectInput):HyperFram
  if(!Number.isSafeInteger(input.fps)||input.fps<24||input.fps>60)throw new Error("FPS must be an integer between 24 and 60.");
  if(!Number.isSafeInteger(input.durationMs)||input.durationMs<=0)throw new Error("Composition duration must be a positive integer.");
  if(!input.scenes.length)throw new Error("At least one scene is required.");
- if(!input.assets.length&&input.scenes.some(scene=>!scene.template))throw new Error("Asset-backed scenes require a non-empty asset registry.");
+ if(!input.assets.length&&input.scenes.some(scene=>!scene.template))throw new Error("Each scene must provide a trusted template or registered visual asset; asset-backed scenes require a non-empty asset registry.");
  const assets=new Map<string,HyperFramesAsset>();
  for(const a of input.assets){id(a.id,"Asset ID");assetPath(a.relativePath);if(!HASH.test(a.sha256))throw new Error("Asset "+a.id+" has an invalid SHA-256.");if(!a.mimeType.trim())throw new Error("Asset "+a.id+" is missing its MIME type.");if(assets.has(a.id))throw new Error("Duplicate asset ID: "+a.id);assets.set(a.id,a);}
  const seen=new Set<string>(),clips:string[]=[],tweens:string[]=[];
