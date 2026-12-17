@@ -20,6 +20,13 @@ const videoInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-
 const manifestInput = z.object({ manifest: z.record(z.string(), z.unknown()), revision: z.string().trim().min(1).max(80) });
 const validationInput = z.object({ phase: z.literal("pre_render") });
 const renderJobInput = z.object({ jobType: z.enum(["scene_preview","sequence_preview","full_render"]), validationRunId: z.string().uuid(), idempotencyKey: z.string().trim().min(8).max(128) });
+const aiPricingPolicyInput = z.object({
+  id: z.string().trim().min(3).max(120), provider: z.literal("google_gemini"),
+  modelId: z.string().regex(/^[A-Za-z0-9._-]{2,120}$/),
+  inputUsdPerMillionTokens: z.number().nonnegative().max(1000000),
+  outputUsdPerMillionTokens: z.number().nonnegative().max(1000000),
+  effectiveFrom: z.string().datetime({ offset: true }), effectiveTo: z.string().datetime({ offset: true }).nullable().optional()
+});
 const aiAuthoringJobInput = z.object({
   chapterCode: z.literal("G04-M01"),
   sessionId: z.string().regex(/^M01-C[1-9]-O1$/),
@@ -187,6 +194,19 @@ export function createApiServer(deps: ApiDependencies): Server {
           if (!deleted.rowCount) return { status: 404, body: { error: { code: "MEMBERSHIP_NOT_FOUND", message: "Project membership not found." } } };
           await client.query("INSERT INTO cadas_video.audit_events(actor_id,event_type,entity_type,entity_id,details) VALUES($1,'project.member_removed','project_member',$2,$3::jsonb)", [actor.id, userId + ":" + role, JSON.stringify({ projectId, userId, role })]);
           return { status: 200, body: { userId, role, removed: true } };
+        }
+
+        if (method === "POST" && url.pathname === "/api/ai/authoring-pricing-policies") {
+          const identityKey = actor.identity.issuer + "|" + actor.identity.subject;
+          if (!deps.bootstrapAdmins?.has(identityKey)) return { status: 403, body: { error: { code: "FORBIDDEN", message: "AI model pricing policies can only be registered by a configured platform administrator." } } };
+          const parsed = aiPricingPolicyInput.safeParse(await readJson(request));
+          if (!parsed.success) return { status: 400, body: { error: { code: "VALIDATION_ERROR", details: parsed.error.flatten() } } };
+          const input = parsed.data;
+          const saved = await client.query<{ id: string; model_id: string; effective_from: string; effective_to: string | null }>(
+            "SELECT id,model_id,effective_from,effective_to FROM cadas_video.register_ai_authoring_pricing_policy($1,$2,$3,$4,$5,$6,$7)",
+            [input.id,input.provider,input.modelId,input.inputUsdPerMillionTokens,input.outputUsdPerMillionTokens,input.effectiveFrom,input.effectiveTo??null]
+          );
+          return { status: 201, body: { policy: saved.rows[0] } };
         }
 
         const aiAuthoringJobsRoute = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/ai-authoring-jobs$/i);
