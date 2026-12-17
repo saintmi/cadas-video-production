@@ -110,7 +110,6 @@
     }
   },
   "openGates": [
-    "Refresh all M01-C1-O1/O2/O3 manifests after thematic-concept source update; rerun deterministic narration, source-map, HTML and visual-plan backtests.",
     "Charon audio generation (credentials CADAS_AUDIO_BASE_URL / CADAS_AUDIO_TOKEN required)",
     "Measured audio duration + subtitle/timing alignment (PROV-003)",
     "Final MP4 render + post-render media QA (MEDIA-002/003)",
