@@ -22,7 +22,8 @@ const source=Object.fromEntries(await Promise.all(Object.entries(files).map(asyn
 const metadata=JSON.parse(source.metadata);
 if(metadata.chapterCode!==chapterCode||metadata.program!=="Reguler")throw new Error("Requested chapter is not the canonical Regular Mathematics dossier.");
 const deliveryRows=source.deliveryMap.split(/\r?\n/).filter(line=>line.startsWith("| "+sessionId+" |"));
-const curriculumRows=source.curriculum.split(/\r?\n/).filter(line=>line.includes(chapterCode+" |"));
+const regularPlanningSection=source.curriculum.split("## 2. Chapter Session Planning")[1]?.split(/\r?\n## /)[0]??"";
+const curriculumRows=regularPlanningSection.split(/\r?\n/).filter(line=>line.startsWith("| "+chapterCode+" |"));
 if(deliveryRows.length!==1||curriculumRows.length!==1)throw new Error("Canonical delivery/curriculum mapping is missing or ambiguous.");
 const snapshot={
   chapterCode,sessionId,chapterMetadata:source.metadata,references:source.references,
