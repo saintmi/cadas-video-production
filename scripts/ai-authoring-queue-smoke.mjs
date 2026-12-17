@@ -46,6 +46,13 @@ async function claim(jobId, workerId) {
   assert(result.rows[0]?.id === jobId, "worker failed to claim expected AI job");
   return result.rows[0];
 }
+async function markProviderStarted(jobId, workerId) {
+  const result = await client.query(
+    "SELECT cadas_video.mark_ai_authoring_provider_request_started($1,$2) AS started",
+    [jobId, workerId]
+  );
+  assert(result.rows[0]?.started === true, "provider request start was not recorded under the active lease");
+}
 async function finish(jobId, workerId, succeeded, options = {}) {
   const result = await client.query(
     "SELECT cadas_video.finish_ai_authoring_job($1,$2,$3,$4::jsonb,$5,$6,$7,$8,$9::jsonb) AS status",
@@ -154,6 +161,31 @@ try {
   });
   assert(recoveryStatus === "succeeded", "recovered AI job did not complete");
 
+  const usageUnknownJob = await enqueue({ key:"ai-queue-ci-usage-unknown-001" });
+  const usageUnknownWorker = "ai-worker-ci-usage-unknown";
+  await claim(usageUnknownJob.id, usageUnknownWorker);
+  const usageUnknownStatus = await finish(usageUnknownJob.id, usageUnknownWorker, false, {
+    error:{ code:"GEMINI_USAGE_RECONCILIATION_REQUIRED", message:"provider response usage cannot be reconciled" }
+  });
+  assert(usageUnknownStatus === "blocked_usage", "unreconciled provider usage was not quarantined");
+
+  const expiredAfterProviderStart = await enqueue({ key:"ai-queue-ci-expired-provider-start-001" });
+  const expiredWorker = "ai-worker-ci-expired-after-start";
+  await claim(expiredAfterProviderStart.id, expiredWorker);
+  await markProviderStarted(expiredAfterProviderStart.id, expiredWorker);
+  await client.query("RESET ROLE");
+  await client.query("UPDATE cadas_video.ai_authoring_jobs SET lease_expires_at=now()-interval '1 second' WHERE id=$1", [expiredAfterProviderStart.id]);
+  await workerContext("ai-worker-ci-no-duplicate-retry");
+  await client.query("SET ROLE cadas_video_ai_worker");
+  const duplicateClaim = await client.query("SELECT * FROM cadas_video.claim_ai_authoring_job($1,30)", ["ai-worker-ci-no-duplicate-retry"]);
+  assert(duplicateClaim.rows.length === 0, "expired job with provider request started was automatically retried");
+  await client.query("RESET ROLE");
+  const quarantined = await client.query("SELECT status,error->>'code' AS code FROM cadas_video.ai_authoring_jobs WHERE id=$1", [expiredAfterProviderStart.id]);
+  const quarantinedAttempt = await client.query("SELECT status FROM cadas_video.ai_authoring_job_attempts WHERE ai_authoring_job_id=$1 ORDER BY attempt_number DESC LIMIT 1", [expiredAfterProviderStart.id]);
+  assert(quarantined.rows[0]?.status === "blocked_usage" && quarantined.rows[0]?.code === "AI_PROVIDER_USAGE_UNKNOWN",
+    "expired provider-started job was not quarantined with unknown-usage reason");
+  assert(quarantinedAttempt.rows[0]?.status === "failed", "ambiguous provider attempt was not closed");
+
   await client.query("RESET ROLE");
   await appContext(userId, "user-a", false);
   await client.query("SET ROLE cadas_video_runtime");
@@ -172,6 +204,8 @@ try {
       "consumer denied private assessment URI read",
       "token-usage-derived pricing and success",
       "quota exhaustion blocked without automatic key rotation",
+      "unreconciled provider usage blocks automatic retry",
+      "expired lease after provider request start is quarantined without duplicate paid request",
       "per-job budget overrun blocked",
       "prompt token ceiling enforced",
       "expired lease recovery and attempt history",
