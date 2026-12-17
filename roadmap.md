@@ -3518,3 +3518,15 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 7. VR-07 hardening: render reproducibility, media QA, timeout/cancel, lease-loss behavior, retry/dead-letter, concurrency and resource caps.
 
 **Status at this entry:** architecture decision and acceptance gates are recorded. Initial deterministic HyperFrames composition builder and unit tests have been added under src/integrations/hyperframes.ts; it is not yet wired to CLI/container/queue and no real MP4 render is claimed. Canva production-export acquisition, Chalkboard runner/provider/audio adapter, HyperFrames worker integration, parity benchmark and production activation remain open. Existing FFmpeg and AI-authoring workers remain the verified runtime paths. All new work is candidate-only until CI and real render evidence are retained.
+
+
+### 24.21 — HyperFrames candidate worker vertical slice (2026-12-17)
+
+**Implementation progress (candidate-only):**
+- Corrected the composition generator to follow HyperFrames' real HTML contract: root timeline registration, local GSAP, clip timing, caption overlays, finite duration, and separately measured audio duration.
+- Added `worker/hyperframes-render.ts`: isolated project staging, SHA-256 verification of every copied asset, local-only paths, HyperFrames lint/check, render invocation, cancellation/timeout, and output path containment.
+- Added `worker/Dockerfile.hyperframes`, pinned HyperFrames CLI 0.10.46 and GSAP 3.14.2. The existing FFmpeg image remains intact and remains the default runtime.
+- Added queue routing behind `CADAS_RENDER_ENGINE`; candidate output still uses the existing signed lease, private S3-compatible storage, artifact registration and post-render QA. No new queue or DB migration.
+- Added a real synthetic MP4 smoke harness and dedicated container CI job. Merge/activation is still blocked until CI passes and external Vercel status is reconciled.
+
+**Still open:** production Canva export/download and immutable asset registration; Charon phrase-level timing sidecar; G04-M01 parity pilot; 10-scene visual review; Chalkboard compatibility test; operational cost/throughput and release approval. Do not set the production worker to HyperFrames yet.
