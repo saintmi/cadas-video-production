@@ -20,8 +20,8 @@ describe("control-plane HTTP boundary", () => {
     server = undefined;
   });
 
-  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false) {
-    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled });
+  async function listen(pool: Pool, authenticate: (token: string) => Promise<{ issuer: string; subject: string }>, contextSecret?: string, queueEnabled = false, aiAuthoringQueueEnabled = false) {
+    server = createApiServer({ pool, authenticate, contextSecret, queueEnabled, aiAuthoringQueueEnabled });
     await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
@@ -69,6 +69,63 @@ describe("control-plane HTTP boundary", () => {
     expect(await response.json()).toMatchObject({ error: { code: "RENDER_QUEUE_DISABLED" } });
     expect(clientQuery.mock.calls.some(([sql]) => sql.includes("INSERT INTO cadas_video.render_jobs"))).toBe(false);
     expect(client.release).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps AI authoring enqueue disabled by default", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "producer" }), "ab".repeat(32));
+    const response = await fetch(base + "/api/projects/cccccccc-cccc-4ccc-8ccc-cccccccccccc/ai-authoring-jobs", {
+      method: "POST", headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64),promptSha256:"b".repeat(64),provider:"google_gemini",modelId:"gemini-3.8-flash",pricingPolicyId:"approved-gemini-v1",idempotencyKey:"ai-authoring-disabled-001",budgetLimitUsd:0.25 })
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({ error: { code: "AI_AUTHORING_QUEUE_DISABLED" } });
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("enqueue_ai_authoring_job"))).toBe(false);
+  });
+
+  it("enqueues only a validated G04-M01 O1 job when the dedicated feature flag is enabled", async () => {
+    const jobId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
+      if (sql.includes("enqueue_ai_authoring_job")) return { rows: [{ id: jobId, status: "queued" }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "producer" }), "ab".repeat(32), false, true);
+    const response = await fetch(base + "/api/projects/cccccccc-cccc-4ccc-8ccc-cccccccccccc/ai-authoring-jobs", {
+      method: "POST", headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ chapterCode:"G04-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64),promptSha256:"b".repeat(64),provider:"google_gemini",modelId:"gemini-3.8-flash",pricingPolicyId:"approved-gemini-v1",idempotencyKey:"ai-authoring-enabled-001",budgetLimitUsd:0.25 })
+    });
+    expect(response.status).toBe(202);
+    expect(await response.json()).toMatchObject({ id: jobId, status: "queued" });
+    const enqueueCall = clientQuery.mock.calls.find(([sql]) => sql.includes("enqueue_ai_authoring_job"));
+    expect(enqueueCall?.[1]?.[1]).toBe("G04-M01");
+    expect(enqueueCall?.[1]?.[2]).toBe("M01-C1-O1");
+  });
+
+  it("rejects non-pilot AI sessions before calling the database enqueue function", async () => {
+    const clientQuery = vi.fn(async (sql: string) => {
+      if (sql.startsWith("SELECT id FROM cadas_video.users")) return { rows: [{ id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa" }], rowCount: 1 };
+      if (sql.startsWith("SELECT 1 FROM cadas_video.project_members")) return { rows: [{ ok: 1 }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    const client = { query: clientQuery, release: vi.fn() };
+    const pool = { query: vi.fn(), connect: vi.fn().mockResolvedValue(client) } as unknown as Pool;
+    const base = await listen(pool, async () => ({ issuer: "https://issuer.example", subject: "producer" }), "ab".repeat(32), false, true);
+    const response = await fetch(base + "/api/projects/cccccccc-cccc-4ccc-8ccc-cccccccccccc/ai-authoring-jobs", {
+      method: "POST", headers: { authorization: "Bearer valid", "content-type": "application/json" },
+      body: JSON.stringify({ chapterCode:"G05-M01",sessionId:"M01-C1-O1",sourceFingerprint:"a".repeat(64),promptSha256:"b".repeat(64),provider:"google_gemini",modelId:"gemini-3.8-flash",pricingPolicyId:"approved-gemini-v1",idempotencyKey:"ai-authoring-invalid-001",budgetLimitUsd:0.25 })
+    });
+    expect(response.status).toBe(400);
+    expect(clientQuery.mock.calls.some(([sql]) => sql.includes("enqueue_ai_authoring_job"))).toBe(false);
   });
 
   it("does not disclose a release to an authenticated user outside its project", async () => {
