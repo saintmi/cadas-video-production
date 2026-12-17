@@ -7,7 +7,7 @@
 
 Jumlah paket HTML per bab dihitung dari jumlah sesi online pada dokumen tersebut (jumlah siklus × 3). One online session equals one integrated student HTML package unless an explicitly recorded academic decision approves an exception. The dossier must record the relevant planning row and allocation before the HTML build. Do not infer HTML counts from a generator, prior chapter, or template.
 
-Required sequence: session-planning read → dossier source/crosswalk lock → raw materials → academic review → thematic concept/session breakdown → HTML/video/audio production → Video Factory QA and backtests → approval/release. A mismatch requires updating the canonical session planning first, then affected chapter sources and outputs.
+Required sequence: session-planning read → source/crosswalk lock → raw materials → learning design → batch HTML/video/audio generation → automated QA/backtests → candidate package + manifest + hash → app handoff. Source mismatches are recorded and corrected at the canonical mapping; they do not create a human approval gate for other ready jobs.
 
 **Version:** 1.0.0  
 **Status:** CONSOLIDATED WORKING WORKFLOW — pending owner review
@@ -20,29 +20,32 @@ Satu bab menggunakan tiga sumber: `references.md`, `raw-materials.md`, dan `them
 
 Jumlah sesi dan HTML Matematika harus diturunkan dari [single canonical session-planning document](../curriculum/mathematics/regular/grade-4-9-session-planning.md), yang wajib dibaca sebelum produksi. Dokumen tersebut memuat mapping lengkap Reguler 4–9 dan TKA 6/9, prasyarat, kalender dan allocation cycles. Satu sesi online menjadi satu paket HTML terpadu kecuali pengecualian akademik terdokumentasi. Regular dan TKA tetap terpisah.
 
-## 2. Alur kerja
+## 2. Required production pipeline
 
-1. **Source lock** — pin sumber resmi, identitas bab, mapping, batas, prasyarat, dan keputusan yang sudah disetujui.
-2. **Academic authoring** — susun raw materials; validasi konsep, metode, contoh, item, kunci, rubrik, feedback, dan Cara Cepat/NO_VALID_SHORTCUT.
-3. **Academic review** — reviewer manusia mencatat temuan, revisi, versi, dan keputusan. Status belum approved tidak boleh diperlakukan sebagai release-ready.
-4. **Learning design** — susun thematic concept dari raw materials yang telah direview; tetapkan sesi, video, visual, latihan, transfer, dan feedback.
-5. **Production** — hasilkan storyboard, script, audio, video, subtitle, HTML, dan aset turunan dengan versi sumber yang tercatat.
-6. **Technical QA** — uji HTML/player, browser/mobile, aksesibilitas, save/resume, event, submission, keamanan, serta integritas aset.
-7. **Academic acceptance** — cocokkan output dengan sumber akademik yang disetujui; periksa angka, simbol, diagram, narasi, soal, dan kunci.
-8. **Release** — pin versi dokumen dan output, catat reviewer/owner, bukti tes, blocker, dan status rilis.
+1. **Source/mapping lock** — pin official sources, chapter identity, scope, prerequisites, program and allocation.
+2. **Academic authoring** — create raw materials with concepts, methods, worked examples, question items, keys, rubrics, misconceptions and feedback.
+3. **Learning design** — derive theme, session breakdown, O1 explanation, guided practice, transfer, checkpoints and feedback.
+4. **Batch generation** — generate all assigned online sessions from versioned inputs; avoid manual per-session copy/paste.
+5. **Automated QA/backtests** — validate schema, source references, item/answer correctness, student/teacher separation, HTML/browser/accessibility, progress and asset integrity.
+6. **Candidate packaging/handoff** — always produce candidate HTML + manifest + hash + QA findings/evidence, including QA HOLD/FAIL when safe to store.
+7. **Application trial/Full Release** — only in cadas-cara-cerdas after ingestion and safe player execution.
 
-## 3. Gerbang dan status
+## 3. Automation and status contract
 
-| Gate | Syarat minimum | Status bila belum lengkap |
+The reusable orchestrator accepts a queue of chapter-session jobs with deterministic IDs, idempotent reruns, bounded concurrency, resumable stages, capped retries/backoff, and a revision/dead-letter queue. AI stages use schema-validated structured outputs, provider/model routing, key-pool preflight, rate-limit handling and cost/token telemetry. QA evidence is immutable and hash-bound. Automated repair is limited to bounded, testable defects; conceptual/source conflicts go to a revision queue.
+
+| Status | Meaning | Candidate effect |
 |---|---|---|
-| G0 Source | Sumber, pin, mapping, scope, prasyarat, pengecualian | `SOURCE_PENDING` |
-| G1 Academic | Konsep, metode, contoh, kunci, validator, feedback direview | `ACADEMIC_REVIEW_PENDING` |
-| G2 Learning design | Tema, sesi, video, latihan, transfer selaras | `DESIGN_PENDING` |
-| G3 Production | Aset diproduksi dari versi sumber yang benar | `PRODUCTION_PENDING` |
-| G4 Technical | Player, browser, mobile, progress, submit, security lulus | `TECHNICAL_QA_PENDING` |
-| G5 Release | Academic dan technical acceptance; artefak/version dipin | `RELEASE_BLOCKED` |
+| `SOURCE_PENDING` | Source/mapping missing | Do not invent; other ready jobs continue |
+| `AUTHORING_PENDING` / `DESIGN_PENDING` | Content/design incomplete | Continue job |
+| `GENERATING` | HTML/assets building | Resume job |
+| `QA_PASS` | Checks passed | Candidate delivered |
+| `QA_HOLD` / `QA_FAIL` | Findings need review | Candidate + evidence delivered if safe to store; app may block execution |
+| `INTEGRITY_BLOCKED` | Corrupt/malicious/hash mismatch | Quarantine unsafe artifact; preserve safe evidence |
+| `HANDOFF_READY` | HTML + manifest + hash + evidence packaged | Production complete |
+| `TRIAL_PENDING` / `FULL_RELEASE` | App-owned states | Never production gates |
 
-PASS hanya berlaku untuk gate yang benar-benar diuji. Contoh: `BACKTEST_PASS; SOURCE_REVIEW_PENDING` bukan PASS keseluruhan. CI hijau tidak membuktikan validitas akademik.
+A QA PASS is not human approval or Full Release. HOLD/FAIL does not suppress safe candidate creation. Safety/integrity can quarantine unsafe artifacts.
 
 ## 4. Versioning dan dampak perubahan
 
