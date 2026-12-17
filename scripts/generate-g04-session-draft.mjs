@@ -163,7 +163,7 @@ try {
         error: error.usageSidecarWriteError
       }) + "\\n");
     }
-  } else if (error?.code === "GEMINI_REQUEST_TIMEOUT" && usageSidecar) {
+  } else if (error?.requestMayHaveBeenAccepted === true && usageSidecar) {
     // The provider may have accepted and billed the request before the client
     // timed out. Persist an explicit unknown-usage marker and never auto-retry.
     await writeFile(usageSidecar, JSON.stringify({
@@ -174,7 +174,7 @@ try {
       normalizationError: "Gemini request timed out after dispatch; provider usage was not received.",
       providerResponseReceived: false,
       requestMayHaveBeenAccepted: true,
-      providerError: { code: "GEMINI_REQUEST_TIMEOUT", message: String(error.message ?? error).slice(0, 500) }
+      providerError: { code: String(error.code ?? "GEMINI_TRANSPORT_UNKNOWN"), message: String(error.message ?? error).slice(0, 500) }
     }) + "\\n", { flag: "wx", mode: 0o600 });
   }
   throw error;
