@@ -72,3 +72,50 @@ GRANT cadas_video_worker TO cadas_video_worker_login;
 Do not grant `cadas_video_worker_fn` to any login or runtime identity. Do not grant the worker role to the API login.
 
 The API still returns `503 RENDER_QUEUE_DISABLED` by default. Only enable `RENDER_QUEUE_ENABLED=true` after the worker, private bucket, DB role/secret, persistent migrations 0008–0011, and deployment health/recovery checks have been explicitly approved and verified. CI E2E uses disposable PostgreSQL and a disposable S3-compatible test server; it does not provision production infrastructure.
+
+
+## AI authoring worker (separate service)
+
+The AI authoring worker is a separate runtime and database login from the FFmpeg render worker. Build it with `npm run ai:worker:build` and the isolated image `docker build -f worker/Dockerfile.ai -t cadas-video-ai-authoring .`. Start only after the dedicated database has explicitly received migrations 0012–0013, a platform administrator has registered an effective immutable model-pricing policy, the producer enqueue API is available, the private bucket is configured, and the owner authorizes operation.
+
+The first runtime slice is deliberately limited to G04-M01 O1 sessions. It verifies the pinned prompt hash and source fingerprint before provider invocation, requires Gemini credentials mapped to known Google Cloud project IDs, enforces token ceilings, checks the pinned pricing policy/budget before uploading artifacts, compiles a candidate HTML package, and stores student lesson, private assessment, generation manifest and HTML candidate in private object storage. The database records token usage/cost and private artifact metadata. All outputs remain drafts; no academic approval or publication is inferred. The code path is implemented on PR #32, including an authenticated producer enqueue endpoint and project-scoped queue-status endpoint. It remains disabled by default: the API returns `503 AI_AUTHORING_QUEUE_DISABLED` unless `AI_AUTHORING_QUEUE_ENABLED=true` is explicitly configured. Do not confuse source implementation with a production deployment or authorization to run the worker.
+
+Configuration template: `.env.ai-worker.example`. Never reuse the API or render-worker DB login, and never use unknown/unmapped Gemini key pools to route around quota.
+
+
+## AI worker runtime configuration
+
+The dedicated AI worker reads `.env.ai-worker.example`; do not reuse `DATABASE_URL`, `WORKER_DATABASE_URL`, or any render-worker credential. Required variables include:
+- `AI_WORKER_DATABASE_URL`: dedicated non-owner, `NOBYPASSRLS` AI worker database login.
+- `AI_WORKER_CONTEXT_SECRET`: worker HMAC/context secret provisioned out-of-band and matching the database's worker secret.
+- `AI_WORKER_ID`: stable instance identity.
+- `GEMINI_CREDENTIALS_JSON`: approved credential entries, each mapped to its verified Google Cloud `projectId` and approved alias; never infer project IDs or use unknown-project key pools for quota evasion.
+- `GEMINI_MODEL_ID`, request timeout, attempt ceiling and token ceilings.
+- Private S3-compatible `OBJECT_STORAGE_*` endpoint/bucket/credentials.
+- `DATABASE_SSL=require` where required.
+
+The worker has a separate Docker image and starts only when all required runtime gates are satisfied. Build/test commands do not contact Gemini. The deterministic source pin command is provider-free. The enqueue helper calls the API and creates a real job, so do not run it as a smoke test unless the owner has authorized a costed job and the target environment is isolated.
+
+## AI authoring control-plane and first pilot
+
+The control-plane API supports:
+- `POST /api/ai/authoring-pricing-policies`: platform-admin-only registration of immutable Gemini pricing versions. Operators must enter verified vendor rates and effective dates; no default pricing is supplied.
+- `POST /api/projects/:projectId/ai-authoring-jobs`: producer/administrator enqueue, with idempotency key, pinned source/prompt hashes, model, approved pricing policy, budget and token ceilings. This endpoint returns `503 AI_AUTHORING_QUEUE_DISABLED` unless the API environment explicitly sets `AI_AUTHORING_QUEUE_ENABLED=true`.
+- `GET /api/projects/:projectId/ai-authoring-jobs`: project-scoped queue status for producers/administrators.
+
+Before enqueueing, calculate the exact canonical G04-M01 source fingerprint without calling Gemini:
+```bash
+node scripts/g04-ai-source-fingerprint.mjs G04-M01 M01-C1-O1
+```
+The output is `SOURCE_PIN_ONLY_NO_PROVIDER_CALL`. The authenticated enqueue helper recalculates that fingerprint and pins it to the request:
+```bash
+CADAS_API_URL=https://YOUR_API_ORIGIN \
+CADAS_API_BEARER_TOKEN=... \
+CADAS_PROJECT_ID=... \
+AI_PRICING_POLICY_ID=... \
+AI_JOB_BUDGET_USD=0.25 \
+npm run ai:g04:enqueue -- M01-C1-O1
+```
+Use an actual owner-approved pricing policy ID and a deliberately approved budget; the example budget is illustrative only, not a recommended spend or vendor price. The API feature flag must remain disabled until migrations 0012–0013 are applied to the intended dedicated database, a separate AI worker login/HMAC secret and private bucket are provisioned, and the owner authorizes the runtime.
+
+The first worker slice supports only G04-M01 online O1 sessions. It is not a batch run for all G04 sessions, and it does not yet establish readiness for G05–G09. The source fingerprint and prompt hash are verified before provider invocation; the generated HTML is a candidate only. All artifacts remain private in object storage until review/release workflows are separately implemented and approved.

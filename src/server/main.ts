@@ -29,7 +29,7 @@ if (missing.length > 0) {
     jwksUrl: process.env.OIDC_JWKS_URL!
   });
   const bootstrapAdmins = new Set((process.env.PLATFORM_ADMIN_IDENTITIES ?? "").split(",").map((value) => value.trim()).filter(Boolean));
-  const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET, queueEnabled: process.env.RENDER_QUEUE_ENABLED === "true" });
+  const server = createApiServer({ pool, authenticate, bootstrapAdmins, contextSecret: process.env.API_CONTEXT_SECRET, queueEnabled: process.env.RENDER_QUEUE_ENABLED === "true", aiAuthoringQueueEnabled: process.env.AI_AUTHORING_QUEUE_ENABLED === "true" });
   server.listen(port, "0.0.0.0", () => process.stdout.write("CADAS Video API listening on " + port + "\n"));
   const shutdown = () => { server.close(() => { void pool.end().then(() => process.exit(0)); }); };
   process.on("SIGTERM", shutdown);

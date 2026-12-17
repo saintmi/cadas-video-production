@@ -14,6 +14,7 @@ Migrations are versioned SQL files under `db/migrations`. CI must not apply them
 - `0010_worker_artifact_read.sql`: permits narrowly scoped reads of artifacts attached to the worker's active lease, enabling idempotent artifact registration.
 - `0011_worker_validation_read.sql`: permits the worker to read only the pre-render validation record attached to its active lease.
 - `0012_durable_ai_authoring_queue.sql`: separate source-bound AI authoring jobs, per-attempt usage/cost records, private artifact registry, immutable platform-admin-approved pricing policies, signed AI worker identity, leases, retry/dead-letter, quota stop, token ceilings and per-job USD budgets. This queue is not a render queue.
+- `0013_ai_authoring_budget_preflight.sql`: signed AI-worker budget preflight that checks the lease-bound job's remaining budget and approved policy before artifact upload/registration; it is part of the AI authoring queue, not the render queue.
 
 ## Required migration procedure
 

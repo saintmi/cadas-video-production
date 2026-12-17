@@ -66,7 +66,8 @@ if (!studentRawMaterials.includes("### A. Membaca dan menulis bilangan") || !stu
 if (metadata.chapterCode !== chapterCode || metadata.program !== "Reguler") throw new Error("Chapter metadata does not identify the requested Regular Mathematics chapter.");
 const sessionRows = source.deliveryMap.split(/\r?\n/).filter((line) => line.startsWith("| " + sessionId + " |"));
 if (sessionRows.length !== 1) throw new Error("Expected exactly one canonical delivery-map row for " + sessionId + ".");
-const planningSection = source.curriculum.split(/\r?\n/).filter((line) => line.includes(chapterCode + " |"));
+const regularPlanningSection = source.curriculum.split("## 2. Chapter Session Planning")[1]?.split(/\r?\n## /)[0] ?? "";
+const planningSection = regularPlanningSection.split(/\r?\n/).filter((line) => line.startsWith("| " + chapterCode + " |"));
 if (planningSection.length !== 1) throw new Error("Expected exactly one canonical curriculum planning row for " + chapterCode + ".");
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const sourceSnapshot = {
@@ -81,6 +82,10 @@ const sourceSnapshot = {
   academicStandard: source.academicStandard
 };
 const sourceFingerprint = sha256(JSON.stringify(sourceSnapshot));
+const expectedSourceFingerprint = process.argv[4];
+if (expectedSourceFingerprint && expectedSourceFingerprint !== sourceFingerprint) {
+  throw new Error("Pinned source fingerprint mismatch; refusing provider invocation.");
+}
 const prompt = [
   "DRAFT ONE ONLINE SESSION. Do not modify canonical source files.",
   "Requested chapter: " + chapterCode,
@@ -106,6 +111,18 @@ const result = await generateGeminiJson({
   timeoutMs: Number(env.GEMINI_TIMEOUT_MS ?? 120000),
   maxAttempts: Math.min(5, Math.max(1, Number(env.GEMINI_MAX_ATTEMPTS ?? 3)))
 });
+const usageSidecarValue = env.CADAS_AI_USAGE_SIDECAR?.trim();
+if (usageSidecarValue) {
+  const usageSidecar = path.resolve(usageSidecarValue);
+  const usageRelative = path.relative(repoRoot, usageSidecar);
+  if (usageRelative === "" || (usageRelative !== ".." && !usageRelative.startsWith(".." + path.sep))) {
+    throw new Error("CADAS_AI_USAGE_SIDECAR must be outside the repository working tree.");
+  }
+  await writeFile(usageSidecar, JSON.stringify({
+    model: result.model, responseId: result.responseId, usage: result.usage,
+    attempts: result.attempts, keySlot: result.keySlot, quotaProjectId: result.quotaProjectId
+  }) + "\n", { flag: "wx", mode: 0o600 });
+}
 const validation = validateSessionDraft(result.data, { chapterCode, sessionId });
 const sourceFileText = {
   "raw-materials.md": studentRawMaterials,

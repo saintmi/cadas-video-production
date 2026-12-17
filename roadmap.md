@@ -1,3 +1,19 @@
+## 24.15 AI authoring worker integration — implementation and verification (2026-12-17)
+
+**Implementation:** PR [#32](https://github.com/saintmi/cadas-video-production/pull/32), dedicated Gemini AI authoring worker, authenticated enqueue/status/pricing API, deterministic G04-M01 O1 source pin, dedicated worker container, and migration 0013 budget preflight. This section supersedes the earlier PR-head snapshots in the feature branch's development history.
+
+**Exact-head verification before base synchronization:** commit `5c5bf99740607962eb8c824a528828b4429f6540`; workflow run [#50045541539](https://github.com/saintmi/cadas-video-production/actions/runs/50045541539) completed **SUCCESS, 6/6** (`verify`, `database-migration-smoke`, `api-container-smoke`, `renderer-container-smoke`, `player-browser-smoke`, `ai-authoring-worker-container-smoke`). Vercel preview check for the same commit was SUCCESS/READY. No production deployment is implied.
+
+**Merge-base synchronization:** main had advanced one commit beyond PR #32's original base because PR #31 merged the canonical roadmap and migration documentation. The PR branch is being synchronized with that exact main commit using a two-parent merge commit; do not squash or merge until the synchronized head receives a fresh full CI and Vercel pass. The repository ruleset `protect-main` requires five exact check contexts: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, and `player-browser-smoke`. The separate AI worker container smoke is additionally required by the workflow, even though it is not one of the five ruleset contexts. Do not bypass the ruleset.
+
+**Implementation facts:** migration 0013 adds signed-worker budget preflight; the dedicated worker verifies pinned source/prompt hashes and Google Cloud project mapping, enforces attempt/token/budget limits, invokes Gemini only when actually run, compiles a draft HTML candidate, and stores student/teacher-private/manifest/HTML artifacts separately. API enqueue is disabled by default. The deterministic fingerprint command does not call Gemini.
+
+**Remaining integration-test gap:** the current CI demonstrates disposable PostgreSQL lifecycle/migration, S3-compatible artifact registration/read-back, worker image build, API/container and Chromium checks. It does not yet establish full crash/failure injection for partial multi-artifact upload, lease loss during provider generation, duplicate delivery across worker restarts, or an end-to-end live Gemini response with usage reconciliation. Add isolated mocked-provider and disposable-storage tests for these cases before treating worker failure recovery as fully proven.
+
+**Operational and academic boundary:** no persistent database migration, production worker deployment, production queue enablement, real Gemini call, price policy registration, or spend occurred. No prices or Google Cloud project IDs are guessed. G04-M01 O1 remains a draft-only pilot and academic `HOLD`; source-level academic review, teacher/student answer boundary, equivalent-answer grading, human approval and final media evidence remain required. Do not expand to other sessions until the pilot is accepted.
+
+---
+
 # CADAS Automatic Material Generator — Master Execution Roadmap
 
 **Document role:** Single source of truth for the CADAS-wide Automatic Material Generator across all subjects, grades, curricula and future material domains, including academic source refinement, AI backtesting, video, integrated HTML, release operations and change control.  
