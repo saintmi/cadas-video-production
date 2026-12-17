@@ -1,5 +1,48 @@
 # CADAS Video — Blocker Register and Release Audit
 
+**Last reviewed:** 2026-12-17 22:00 +08:00  
+**Repository:** `saintmi/cadas-video-production`  
+**Latest main:** `15f43991f864c64f5af0a6acc6c031bdf25586ea`  
+**Latest post-merge CI:** [#50070667688 — SUCCESS, 6/6](https://github.com/saintmi/cadas-video-production/actions/runs/50070667688). All six jobs passed: verify, API container, renderer container, AI authoring worker container, PostgreSQL migration/queue smoke, and Chromium player (including integrated G04 HTML and animated-scene visual QA).  
+**Branch policy:** `main` is the only long-lived branch; routine changes use short-lived branches and PRs.
+
+## Current AI authoring runtime status — 2026-12-17
+
+**Implemented and merged:**
+- PR #30: dedicated PostgreSQL AI-authoring queue, separate from render jobs.
+- PR #31: roadmap and operations documentation.
+- PR #32: Gemini authoring worker, authenticated enqueue/status API, token and cost accounting, private artifact flow, and Docker worker image.
+- PR #35: preserve usage metadata on malformed/empty provider responses.
+- PR #37: migration 0014 and terminal `blocked_usage` quarantine when provider spend is ambiguous; no automatic retry after provider-request start.
+- PR #38: documentation update recording PR #37 evidence.
+
+**Disposable-CI evidence:** migrations 0012–0014 apply and replay on temporary PostgreSQL. Tests cover queue idempotency, signed worker identity/lease, lease recovery, token/budget controls, private assessment RLS, S3-compatible private artifact storage, API/outbox and worker-container execution. PR #37 exact-head and post-merge CI each passed 6/6; latest main CI #50070667688 passed 6/6.
+
+**Not deployed / not authorized:** no production DB migration (0012–0014), production pricing-policy insertion, real Gemini generation, production enqueue, private bucket setup, worker deployment or spend. `AI_AUTHORING_QUEUE_ENABLED=false`; worker replicas remain zero. Do not infer production readiness from CI.
+
+**First slice only:** G04-M01 O1. Source fingerprinting is available without provider calls. All generated outputs remain private drafts until the main CADAS app's trial/reviewer workflow and qualified academic approval accept them.
+
+## AI runtime owner blockers
+
+| ID | Priority | Blocker | Evidence / action required |
+|---|---|---|---|
+| AI-01 | P0 | Dedicated persistent database | No approved target connection or owner authorization to apply migrations 0012–0014. Reuse the existing approved Neon project; do not create a replacement DB. |
+| AI-02 | P0 | Gemini credential and project mapping | Supply/authorize server-side Gemini credentials mapped to known Google Cloud project IDs. Do not reuse unverified key pools or rotate keys to evade quota. |
+| AI-03 | P0 | Approved model pricing policy | Owner must approve model, Standard paid tier, effective dates, token rates, per-job USD cap and aggregate budget. Register immutable policy only after approval; never infer/guess rates from examples. |
+| AI-04 | P0 | Private object storage | Approve existing private S3-compatible bucket/endpoint, access scope, retention and encryption. No public artifact URLs. |
+| AI-05 | P0 | Runtime identity/secrets | Configure distinct non-owner/NOBYPASSRLS AI-worker DB login, worker HMAC secret, API producer/admin identity and secrets manager values. Never expose secrets to browser/VITE variables. |
+| AI-06 | P0 | Runtime authorization | Owner must explicitly authorize the isolated G04-M01 O1 paid pilot and the maximum total spend. Keep feature flag false and worker replicas zero until then. |
+| AI-07 | P0 | Usage reconciliation operations | Operator procedure required for terminal `blocked_usage`; reconcile provider request/usage before creating any replacement job. Never auto-retry ambiguous spend. |
+| AI-08 | P0 | Academic acceptance | G04-M01 O1 remains a draft. Must pass current source/academic validation and qualified review; CI and generation success are not teaching approval. |
+
+## Existing G04 delivery blockers remain
+
+The AI worker only creates a draft candidate. It does not close the wider G04 programme. The prior G04 blockers remain open unless separately evidenced: official source traceability for M02–M09, academic review, Charon narration, accepted instructional MP4, real YouTube processing/publication records, and student-device trial. The current CI proves technical regressions only, not these external or academic outcomes.
+
+---
+
+# CADAS Video — Blocker Register and Release Audit
+
 **Last reviewed:** 2026-12-14  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** `main` only; no feature branches  
