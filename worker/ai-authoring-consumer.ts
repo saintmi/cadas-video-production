@@ -41,6 +41,9 @@ export function classifyAiError(error:unknown):{code:string;message:string}{
 async function claim(pool:Pool,workerId:string,key:Buffer):Promise<AiJob|null>{
   return asWorker(pool,workerId,key,async c=>(await c.query<AiJob>("SELECT * FROM cadas_video.claim_ai_authoring_job($1,120)",[workerId])).rows[0]??null);
 }
+async function checkBudget(pool:Pool,workerId:string,key:Buffer,job:AiJob,usage:{promptTokenCount:number;outputTokenCount:number}):Promise<boolean>{
+  return asWorker(pool,workerId,key,async c=>(await c.query<{allowed:boolean}>("SELECT cadas_video.ai_authoring_cost_within_budget($1,$2,$3,$4) AS allowed",[job.id,workerId,usage.promptTokenCount,usage.outputTokenCount])).rows[0]?.allowed===true);
+}
 async function heartbeat(pool:Pool,workerId:string,key:Buffer,id:string):Promise<boolean>{
   return asWorker(pool,workerId,key,async c=>(await c.query<{alive:boolean}>("SELECT cadas_video.heartbeat_ai_authoring_job($1,$2,120) AS alive",[id,workerId])).rows[0]?.alive===true);
 }
@@ -108,11 +111,18 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     validateAiJobScope(job);
     const draft=await runDraft(job,privateDir,controller.signal);usage=draft.usage;
     if(lost)throw new Error("AI lease lost before artifact upload.");
+    if(!await checkBudget(pool,workerId,key,job,usage)){
+      const blocked=await finish(pool,workerId,key,job,true,null,usage,[]);
+      if(blocked!=="blocked_budget")throw new Error("Budget preflight expected blocked_budget but returned "+blocked);
+      process.stderr.write(JSON.stringify({event:"ai_authoring.blocked_budget",jobId:job.id,usage})+"\\n");
+      return;
+    }
     const prefix=["ai-authoring",job.chapter_code,job.session_id,job.source_fingerprint,job.id].join("/");
     const uploaded:Uploaded[]=[];
     for(const f of draft.files){const u=await storage.uploadFile(f.path,prefix+"/"+f.type+"-"+path.basename(f.path),f.mime);uploaded.push({type:f.type,uri:u.uri,sha256:u.sha256,mime:f.mime,size:u.byteSize,metadata:f.metadata});}
     if(lost)throw new Error("AI lease lost before artifact registration.");
     const status=await finish(pool,workerId,key,job,true,null,usage,uploaded);
+    if(status==="blocked_budget"||status==="blocked_quota"){process.stderr.write(JSON.stringify({event:"ai_authoring.blocked",jobId:job.id,status})+"\\n");return;}
     if(status!=="succeeded")throw new Error("AI queue completion returned "+status);
     process.stdout.write(JSON.stringify({event:"ai_authoring.succeeded",jobId:job.id,chapterCode:job.chapter_code,sessionId:job.session_id,artifactCount:uploaded.length,usage,status:"DRAFT_NOT_APPROVED"})+"\n");
   }catch(error){
