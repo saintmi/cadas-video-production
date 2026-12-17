@@ -3544,7 +3544,7 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 - G04-M01 has a 10-page Canva-ready slide plan but no matching Canva design was found. The roadmap allows deterministic HTML/SVG scene generation where Canva is unavailable; do not block G04 video automation waiting for Canva.
 - Resolve the content traceability discrepancy between thematic-concept section 5 (third segment example 2.150) and current O1 narration/slide plan (examples 6.570, 1.025 and 8.070) before final academic render. This is a source-alignment hold, not a claim that the arithmetic is incorrect.
 
-**Current renderer evidence:** HyperFrames 0.10.46 candidate container built successfully; the synthetic 2-second MP4 rendered through Chromium/FFmpeg and passed CADAS post-render audit with SHA-256 retained in CI. HyperFrames check reported zero errors and one craft warning (closing caption hold); the smoke fixture is being adjusted to remove that warning and use a 1 GiB shared-memory allocation. This is technical engine evidence only, not a G04 lesson acceptance or production activation.
+**Current renderer evidence:** HyperFrames 0.10.46 candidate container now renders a real 1920×1080, 30 FPS, 4-second MP4. HyperFrames check completed 10/10 samples, 8/8 WCAG AA text checks, 0 errors and 0 warnings. CADAS post-render QA returned PASS with zero findings; artifact SHA-256 and MP4/report are retained in CI. After disabling forced low-memory mode, the renderer used BeginFrame capture with software GPU and rendered 4 seconds in 4.8 seconds (capture 3.5 seconds, encode concurrent); this is the verified baseline, not a production throughput guarantee. The current smoke is being expanded to render a 5-column place-value template as well as title, image, and audio.
 
 
 ### 24.23 — Structured scene templates and G04 O1 candidate plan (2026-12-17)
@@ -3563,3 +3563,11 @@ Added `production/chapters/mathematics/sd/g04-m01/qa/ITEM-TRACEABILITY-LEDGER.md
 Upstream README confirms Chalkboard is MIT licensed and provides a polished Manim CE 0.21 design system, but its full multi-agent pipeline requires Anthropic/Claude (current README: Claude Opus 5.5) and its documented narrator choices are ElevenLabs, local Kokoro or OpenAI. It needs Python 3.10–3.12, TeX/LaTeX, FFmpeg and a roughly 4 GB Docker image. Its self-hosted web server has no authentication.
 
 **Decision:** no full Chalkboard deployment or Claude/TTS dependency in CADAS production. Keep it as an optional specialist for mathematically complex equations/graphs only. If the specialist is later justified, it must be isolated, network-restricted, provider/cost-governed, accept CADAS-owned script and Charon audio/cue timing, and export immutable SHA-pinned scene video segments for HyperFrames final assembly. This is not a blocker for the HyperFrames template path or the 80% target.
+
+
+### 24.25 — HyperFrames BeginFrame and 1080p render evidence (2026-12-17)
+
+- HyperFrames 0.10.46 container is pinned; CLI telemetry is disabled in the candidate image.
+- A real 1920×1080 / 30 FPS / 4-second MP4 rendered with 120 frames. HyperFrames static/craft checks: 10/10 samples, 8/8 WCAG AA text checks, 0 errors and 0 warnings. CADAS post-render QA: PASS, 0 findings. MP4 and JSON evidence retained as a 3-day GitHub Actions artifact.
+- Forced low-memory mode was disabled and the CLI was run with `--no-low-memory-mode`. The renderer used BeginFrame capture on software GPU and completed in 4.8 seconds (4-second output); the earlier screenshot-capture run took 7.9 seconds. This is a CI baseline, not a production throughput promise. A 6-second smoke including a five-column place-value template is now running to prove a real mathematical scene, not just a title card.
+- The Docker worker keeps one render worker and 1 GiB shared memory in CI. Production memory/CPU sizing must be benchmarked against Railway's actual worker limits before activation.
