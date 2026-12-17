@@ -216,9 +216,6 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
-          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -230,6 +227,27 @@ jobs:
             IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='cadas_video' AND table_name='render_jobs' AND column_name='heartbeat_at') THEN
               RAISE EXCEPTION 'Render job heartbeat column is missing';
             END IF;
+            IF to_regprocedure('cadas_video.claim_ai_authoring_job(text,integer)') IS NULL
+               OR to_regprocedure('cadas_video.heartbeat_ai_authoring_job(uuid,text,integer)') IS NULL
+               OR to_regprocedure('cadas_video.finish_ai_authoring_job(uuid,text,boolean,jsonb,integer,bigint,bigint,text,jsonb)') IS NULL
+               OR to_regprocedure('cadas_video.enqueue_ai_authoring_job(uuid,text,text,text,text,text,text,text,text,jsonb,numeric,integer,integer,integer,integer)') IS NULL
+               OR to_regprocedure('cadas_video.register_ai_authoring_pricing_policy(text,text,text,numeric,numeric,timestamptz,timestamptz)') IS NULL THEN
+              RAISE EXCEPTION 'AI authoring queue functions are missing';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='cadas_video_ai_worker' AND NOT rolbypassrls AND NOT rolcanlogin)
+               OR NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='cadas_video_ai_worker_fn' AND rolbypassrls AND NOT rolcanlogin) THEN
+              RAISE EXCEPTION 'AI worker roles do not enforce the expected privilege boundary';
+            END IF;
+            IF EXISTS (
+              SELECT 1 FROM (VALUES
+                ('ai_authoring_jobs'),('ai_authoring_job_attempts'),
+                ('ai_authoring_artifacts'),('ai_authoring_pricing_policies')
+              ) AS required(table_name)
+              LEFT JOIN pg_class c ON c.oid=to_regclass('cadas_video.'||required.table_name)
+              WHERE c.oid IS NULL OR NOT c.relrowsecurity OR NOT c.relforcerowsecurity
+            ) THEN
+              RAISE EXCEPTION 'AI authoring tables must all force row-level security';
+            END IF;
           END \$do\$;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0001_initial_schema.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0002_control_plane_runtime.sql
@@ -240,6 +258,9 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0007_membership_management.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0008_signed_worker_context.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0009_worker_manifest_read.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0010_worker_artifact_read.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0011_worker_validation_read.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT DELETE ON cadas_video.project_members TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret,worker_context_secret) VALUES(true,decode(repeat('ab',32),'hex'),decode(repeat('cd',32),'hex'));"
