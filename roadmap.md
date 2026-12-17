@@ -1,3 +1,25 @@
+## 24.19 PR #41 — session-specific G04-M01 student lesson content (2026-12-17)
+
+**PR #41:** [Render session-specific G04-M01 lesson content](https://github.com/saintmi/cadas-video-production/pull/41), merged to `main` as `333ea532f99e0eccd50b86d57c446602669b06ba`.
+
+**Defect corrected:** standalone M01 O1/O2/O3 HTML pages previously repeated the complete chapter-level material panel. The guided task and objective differed, but the instructional explanation was not scoped to the session. This weakened the intended progression and repeated unrelated content on every session page.
+
+**Implementation:**
+- O1 contains section A: reading/writing whole numbers and zero as a place holder.
+- O2 contains sections B and D: place value plus composition/decomposition.
+- O3 contains sections C and E: comparison/ordering plus estimation/reasonableness.
+- The chapter-level preview retains the complete material; only standalone M01 session pages are focused.
+- Missing/unknown session focus or missing source subsection fails the build rather than silently emitting incomplete content.
+- Teacher-only answer material remains excluded from the student HTML.
+
+**Regression evidence:** the G04 HTML package backtest now checks the exact section-to-session mapping for all three M01 sessions. The complete build still produces exactly **36 standalone G04 online-session HTML files** across 9 chapters (36 online + 12 manual canonical allocation). The M01 session pages were independently inspected from the retained artifact: O1=[A], O2=[B,D], O3=[C,E]; no teacher-only answer boundary text appeared in the student pages.
+
+**CI:** PR workflow [#50075202244](https://github.com/saintmi/cadas-video-production/actions/runs/50075202244) completed **SUCCESS 6/6**. Post-merge main workflow [#50075672185](https://github.com/saintmi/cadas-video-production/actions/runs/50075672185) completed **SUCCESS 6/6**. The retained student HTML artifact is [artifact 17125504915](https://github.com/saintmi/cadas-video-production/actions/runs/50075202244), SHA-256 `14a306ad8ee1a7cbb12e88b662a11718c6e26a2259d876a5cb8f0a1cc5cf9723`.
+
+**Status boundary:** this closes the session-content routing defect and proves the HTML build/browser pipeline. It does **not** make G04-M01 academically approved or release-ready. The output remains a draft preview. Real Charon audio, final instructional MP4, verified YouTube processing/publication, workload/student trial and renewed academic/owner decisions remain outstanding. No Gemini provider call, production DB migration, worker deployment, queue activation or spend occurred.
+
+---
+
 ## 24.18 PR #37 — block duplicate paid calls when provider usage is ambiguous (2026-12-17)
 
 **PR #37:** [Quarantine AI jobs when provider spend is ambiguous](https://github.com/saintmi/cadas-video-production/pull/37), merged to `main` as `a61d00789937ee513f1a7c517fe7e35ef3a0278d`.
@@ -86,10 +108,10 @@ PR #33 merged to `main` as `f1d0a935ef8344f7ee782000ea8ef7665a635dcc`; exact-hea
 **Repository:** saintmi/cadas-video-production  
 **Product owner:** CADAS owner  
 **Execution owner:** CADAS production lead  
-**Status:** REFINEMENT BASELINE — G04-M01 HOLD; Batch 1 technical-prep PASS on PR #4 (academic and media gates remain open); owner review required before freeze  
-**Audit snapshot:** 2026-12-14 (independent full audit; roadmap reconciliation updated at main HEAD `107e1295223167595439209934a605e763256d32`).  
-**Current `main` baseline:** `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`.  
-**Latest verified full CI for `main`:** Run #1256 / 49438686593 — SUCCESS, 5/5 jobs PASS at `a1ac37b6e8ea533c31cc36d11a5b359c085edefb`. The unmerged G04-M01 Batch 1 changes are tracked separately in PR #4; see Section 22.  
+**Status:** REFINEMENT BASELINE — G04-M01 session-specific HTML routing fixed and CI-verified (PR #41); academic/media/release HOLD remains. G04 has 36 draft HTML session packages; not approved for student release.  
+**Audit snapshot:** 2026-12-17 (independent full audit dated 2026-12-14 retained as historical baseline; implementation evidence refreshed through PR #41).  
+**Current `main` baseline:** `333ea532f99e0eccd50b86d57c446602669b06ba`.  
+**Latest verified full CI for `main`:** Run #50075672185 — SUCCESS, 6/6 jobs PASS at `333ea532f99e0eccd50b86d57c446602669b06ba`. G04-M01 session-specific HTML routing is merged; academic, real-media and release gates remain open.  
 **Independent audit:** `CADAS-Independent-Audit-Report` dated 2026-12-14; audit inspected `c6b527b0` and executed the local test battery in a scratch copy. Its findings are reconciled in Section 0.0.2 below.  
 **Historical CI:** Run 1033 / 49129267208 at `6309d64b89dbd28ba008765a98d817da7f8bec72`; Run #1113 / 49235070162 at `faf5090ce67eb98541dd51a151692fde32b22c3b`; both 5/5 PASS at their respective commits. Run #1111 root cause is recorded in Section 0.0.1; runs #1147–#1151 were later failed privacy-backtest/delivery-map iterations and were superseded by passing runs from #1152 onward through #1166.  
 **Branch policy:** main only, as currently declared by repository governance  
