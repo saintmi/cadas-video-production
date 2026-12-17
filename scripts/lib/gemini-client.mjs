@@ -239,11 +239,19 @@ export async function generateGeminiJson({
           lastError = new Error("Gemini request timed out after " + timeoutMs + "ms.");
           lastError.code = "GEMINI_REQUEST_TIMEOUT";
           lastError.attempts = attempts;
+          lastError.requestMayHaveBeenAccepted = true;
           if (retryTimeouts && attempt < maxAttempts - 1) {
             await sleep(Math.min(30_000, 1000 * (2 ** Math.min(attempt, 5))));
             continue;
           }
           throw lastError;
+        }
+        if (!error?.status && !error?.providerResponseReceived) {
+          const transportError = new Error("Gemini request transport failed after dispatch; provider may have accepted or billed it: " + String(error?.message ?? error).slice(0, 250));
+          transportError.code = "GEMINI_TRANSPORT_UNKNOWN";
+          transportError.attempts = attempts;
+          transportError.requestMayHaveBeenAccepted = true;
+          throw transportError;
         }
         throw error;
       } finally {
