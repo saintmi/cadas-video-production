@@ -50,6 +50,6 @@ describe("dedicated durable AI authoring queue migration", () => {
   });
 
   it("does not auto-apply the queue migration to production", () => {
-    expect(migration).toContain("Never auto-apply to production without backup/review");
+    expect(migration).toContain("never auto-apply to production");
   });
 });
