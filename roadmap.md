@@ -19,7 +19,7 @@ Official references: [Gemini models](https://ai.google.dev/gemini-api/docs/model
 4. Reject non-zero tool-use or cached-content token categories until separately priced; reject missing/inconsistent usage rather than silently recording an understated amount.
 5. Add deterministic unit tests for explicit thinking usage, reconciliation fallback, zero thinking, invalid metadata and unsupported billing categories.
 
-PR #33 remains unmerged pending its exact-head six-job CI. No Gemini provider call, pricing-policy registration, production enqueue, production migration or worker deployment is performed. `AI_AUTHORING_QUEUE_ENABLED` remains false; G04-M01 O1 remains draft-only and academic HOLD.
+PR #33 merged to `main` as `f1d0a935ef8344f7ee782000ea8ef7665a635dcc`; exact-head CI and post-merge main CI both completed SUCCESS 6/6 (post-merge run [#50054956295](https://github.com/saintmi/cadas-video-production/actions/runs/50054956295)). Vercel preview remains rate-limited by the free plan; no production deployment was attempted. No Gemini provider call, pricing-policy registration, production enqueue, production migration or worker deployment is performed. `AI_AUTHORING_QUEUE_ENABLED` remains false; G04-M01 O1 remains draft-only and academic HOLD.
 
 ---
 
