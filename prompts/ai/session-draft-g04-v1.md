@@ -47,7 +47,7 @@ Return exactly this top-level structure and no additional fields:
         {
           "itemId": "stable unique ID",
           "prompt": "string",
-          "responseType": "numeric | short_text | ordered_steps | multiple_choice | constructed_response",
+          "responseType": "numeric | short_text | ordered_steps | constructed_response",
           "hintLadder": ["hint 1", "hint 2", "hint 3"],
           "feedback": "string"
         }
@@ -56,7 +56,7 @@ Return exactly this top-level structure and no additional fields:
         {
           "itemId": "stable unique ID",
           "prompt": "string",
-          "responseType": "numeric | short_text | ordered_steps | multiple_choice | constructed_response",
+          "responseType": "numeric | short_text | ordered_steps | constructed_response",
           "hintLadder": ["hint 1", "hint 2", "hint 3"],
           "feedback": "string"
         }
@@ -65,7 +65,7 @@ Return exactly this top-level structure and no additional fields:
         {
           "itemId": "stable unique ID",
           "prompt": "string",
-          "responseType": "numeric | short_text | ordered_steps | multiple_choice | constructed_response",
+          "responseType": "numeric | short_text | ordered_steps | constructed_response",
           "hintLadder": ["hint 1", "hint 2", "hint 3"],
           "feedback": "string"
         }
