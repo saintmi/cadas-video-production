@@ -29,7 +29,9 @@
     "g04:preflight": "node scripts/g04-pilot-preflight.mjs",
     "g04:ai-audit": "node scripts/g04-gemini-source-audit.mjs",
     "ai:g04:session-draft": "node scripts/generate-g04-session-draft.mjs",
-    "ai:g04:compile-html": "node scripts/compile-g04-ai-session-html.mjs"
+    "ai:g04:compile-html": "node scripts/compile-g04-ai-session-html.mjs",
+    "ai:worker:build": "tsc -p tsconfig.worker.json",
+    "ai:worker": "node dist-worker/worker/ai-authoring-consumer.js"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
