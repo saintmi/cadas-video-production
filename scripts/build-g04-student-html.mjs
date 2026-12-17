@@ -43,6 +43,25 @@ const loadYoutubePublication = (chapterDir, sessionId) => {
 const studentTitleFrom = (theme, fallback) =>
   theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
 
+const extractStudentSubsection = (content, heading) => {
+  const start = content.indexOf(heading);
+  if (start < 0) throw new Error("Required student lesson subsection missing: " + heading);
+  const bodyStart = content.indexOf("\n", start) + 1;
+  const nextHeading = content.indexOf("\n### ", bodyStart);
+  return content.slice(start, nextHeading < 0 ? content.length : nextHeading).trim();
+};
+const sessionLearningTextFor = (code, sessionId, learningText) => {
+  if (code !== "G04-M01") return learningText;
+  const focusBySession = {
+    "M01-C1-O1": ["### A. Membaca dan menulis bilangan"],
+    "M01-C1-O2": ["### B. Nilai tempat", "### D. Komposisi dan dekomposisi"],
+    "M01-C1-O3": ["### C. Membandingkan dan mengurutkan", "### E. Estimasi dan kewajaran"],
+  };
+  const headings = focusBySession[sessionId];
+  if (!headings) throw new Error(code + "/" + sessionId + ": no session-specific learning focus is defined");
+  return headings.map((heading) => extractStudentSubsection(learningText, heading)).join("\n\n");
+};
+
 for (const code of chaptersToBuild) {
   const slug = code.toLowerCase();
   const chapterDir = path.join(root, slug);
@@ -342,6 +361,15 @@ ${sessionCards}
       .replaceAll('src="./media/', 'src="../media/');
     if (entry.sessionId !== onlineRows[0]?.[0] && animatedExperience) {
       sessionHtml = sessionHtml.replace(animatedExperience, "");
+    }
+    if (code === "G04-M01") {
+      const focusedLearningText = sessionLearningTextFor(code, entry.sessionId, learningText);
+      const fullMaterial = '<pre class="material">' + escapeHtml(learningText || "Bagian materi inti belum ditemukan.") + '</pre>';
+      const focusedMaterial = '<pre class="material">' + escapeHtml(focusedLearningText) + '</pre>';
+      if (!sessionHtml.includes(fullMaterial)) {
+        throw new Error(code + "/" + entry.sessionId + ": complete material panel not found for safe session-specific replacement");
+      }
+      sessionHtml = sessionHtml.replace(fullMaterial, focusedMaterial);
     }
     const fileName = entry.sessionId + ".html";
     fs.writeFileSync(path.join(sessionOutputDir, fileName), sessionHtml, "utf8");
