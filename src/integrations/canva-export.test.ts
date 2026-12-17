@@ -2,7 +2,7 @@ import{afterEach,describe,expect,it,vi}from"vitest";
 import{CanvaExportClient,createCanvaAccessTokenProvider}from"./canva-export";
 afterEach(()=>vi.unstubAllGlobals());
 const png=Uint8Array.from([137,80,78,71,13,10,26,10,1,2,3]);
-function response(body:unknown,status=200,url=""){return Object.assign(new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json"}}),{url});}
+function response(body:unknown,status=200,url=""){const result=new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json"}});Object.defineProperty(result,"url",{value:url});return result;}
 describe("Canva export adapter",()=>{
  it("creates an export, polls to completion, downloads and hashes each page",async()=>{
   const fetcher=vi.fn()
