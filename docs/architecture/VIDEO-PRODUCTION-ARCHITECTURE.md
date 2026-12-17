@@ -212,3 +212,13 @@ A pure TypeScript HyperFrames composition builder now exists at src/integrations
 - Added `worker/Dockerfile.hyperframes`, pinned to HyperFrames CLI 0.10.46 / GSAP 3.14.2, and a real synthetic MP4 container smoke test. The existing FFmpeg image and default engine remain unchanged.
 - The durable queue consumer can select `CADAS_RENDER_ENGINE=hyperframes` for candidate execution; default remains `ffmpeg`. Both paths still pass through the same manifest hash, lease, artifact storage, and CADAS post-render audit gates.
 - This code is not production activation. The candidate image still needs CI build/render evidence, and no production worker environment has been changed.
+
+
+### 11.8 Canva export and G04 pilot source discovery (2026-12-17)
+
+- Direct Canva Connect export is now implemented as a candidate import step: PNG page export job, status polling, immediate download, PNG signature/size checks, SHA-256, and content-addressed private S3 upload. The API export download URLs are temporary and are never stored as canonical asset URIs.
+- The connected Canva app tools still expose metadata/thumbnails rather than export bytes; the repository CLI uses Canva REST API credentials. Unattended production should use a Canva service app with the required service scope and access to the target team/design. A static user access token is a short-lived/manual fallback only.
+- Live Canva API export and S3 upload have not yet been executed because production credentials are not configured in this candidate environment. No real Canva asset is claimed as imported.
+- Canva account inspection found `DAHdPUEymow` (“Bentuk Aljabar”, 9 pages, 1920×1080) is G07-M04 algebra, not the G04-M01 Grade 4 lesson. `DAHdfAIXTks` (“Pabrik Paket Numeria”, 8 pages) covers multiplication/division, also not G04-M01. Neither is accepted as the G04 pilot source.
+- G04-M01 currently has a 10-page Canva-ready slide plan and session storyboard/narration, but no matching Canva deck was found. The source traceability issue is also recorded: thematic-concept section 5 names 2.150 for the third video segment while the current O1 narration/slide plan uses 6.570, 1.025 and 8.070. Resolve this discrepancy in the approved source dossier before any academic final render.
+- The G04 session plan permits deterministic HTML/SVG rendering when Canva is not available. Therefore the G04 pilot may use CADAS-owned scene templates directly in HyperFrames; Canva remains optional for reusable character/background/prop artwork, not a mandatory bottleneck.
