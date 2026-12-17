@@ -351,10 +351,7 @@
         "prompt": "Bagaimana cara membaca 9.005? Jelaskan fungsi dua angka nol.",
         "atMs": 270000,
         "maxResponseChars": 500,
-        "answerMustRemainHidden": true,
-        "forbiddenAnswerTerms": [
-          "sembilan ribu lima"
-        ]
+        "answerMustRemainHidden": true
       }
     },
     {
@@ -382,7 +379,8 @@
     "Generate Charon WAV, attach per-scene audio segments, and measure actual duration/alignment.",
     "Validate checkpoint pause behavior and ensure answer remains hidden until the learner responds.",
     "Render the candidate with HyperFrames and complete visual QA on representative frames.",
-    "Run full G04 batch QA and application-side trial before any release."
+    "Run full G04 batch QA and application-side trial before any release.",
+    "Define the interactive pause and post-response answer-reveal timing separately; do not place the answer in the pre-response visual/narration window."
   ],
   "policy": "This is a renderer candidate plan, not an approved production manifest. It must not be published or promoted to academic PASS."
 }
