@@ -20,7 +20,17 @@ ALTER ROLE cadas_video_ai_worker_fn NOLOGIN BYPASSRLS;
 CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_pricing_policies (
   id text PRIMARY KEY CHECK (length(trim(id)) BETWEEN 3 AND 120),
   provider text NOT NULL CHECK (provider IN ('google_gemini')),
-  model_id text NOT NULL CHECK (model_id ~ '^[A-Za-z0-9._-]{2,120}
+  model_id text NOT NULL CHECK (model_id ~ '^[A-Za-z0-9._-]{2,120}$'),
+  input_usd_per_million_tokens numeric(14,8) NOT NULL CHECK (input_usd_per_million_tokens >= 0),
+  output_usd_per_million_tokens numeric(14,8) NOT NULL CHECK (output_usd_per_million_tokens >= 0),
+  effective_from timestamptz NOT NULL,
+  effective_to timestamptz,
+  approved_by uuid NOT NULL REFERENCES cadas_video.users(id),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (effective_to IS NULL OR effective_to > effective_from)
+);
+
+CREATE TABLE IF NOT EXISTS cadas_video.ai_authoring_jobs (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   project_id uuid NOT NULL REFERENCES cadas_video.projects(id) ON DELETE CASCADE,
   chapter_code text NOT NULL CHECK (chapter_code ~ '^G(04|05|06R|07|08|09R)-M[0-9]{2}$'),
@@ -589,15 +599,6 @@ COMMENT ON FUNCTION cadas_video.claim_ai_authoring_job(text, integer) IS
   'Atomically claims one AI authoring job using FOR UPDATE SKIP LOCKED and a bounded signed-worker lease.';
 COMMENT ON FUNCTION cadas_video.finish_ai_authoring_job(uuid,text,boolean,jsonb,integer,bigint,bigint,text,jsonb) IS
   'Finishes, retries, dead-letters, or blocks an AI job for quota/budget while recording provider usage.';
-),
-  input_usd_per_million_tokens numeric(14,8) NOT NULL CHECK (input_usd_per_million_tokens >= 0),
-  output_usd_per_million_tokens numeric(14,8) NOT NULL CHECK (output_usd_per_million_tokens >= 0),
-  effective_from timestamptz NOT NULL,
-  effective_to timestamptz,
-  approved_by uuid NOT NULL REFERENCES cadas_video.users(id),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  CHECK (effective_to IS NULL OR effective_to > effective_from)
-);
 ALTER TABLE cadas_video.ai_authoring_pricing_policies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cadas_video.ai_authoring_pricing_policies FORCE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT ON cadas_video.ai_authoring_pricing_policies TO cadas_video_ai_worker_fn;
