@@ -242,3 +242,11 @@ Compatibility decision:
 - Keep Chalkboard/Manim as an optional specialist only for difficult equation/graph/geometry scenes. Any scene segment must be rendered in an isolated runner, uploaded as an immutable SHA-pinned video asset, and composed on the HyperFrames master timeline with CADAS narration.
 - Do not install the full Chalkboard stack in the default renderer image. Its 4 GB image, TeX dependencies, Claude requirement, separate TTS and unauthenticated web UI are unnecessary for the 80% template path.
 - A dedicated Manim/Chalkboard compatibility spike remains optional and must prove external Charon timing, provider/cost isolation, network isolation, and visual reproducibility before any production adapter is built.
+
+
+### 11.11 HyperFrames sub-composition contract and 1080p evidence (2026-12-17)
+
+- Template scenes are emitted as separate HyperFrames sub-composition files under `compositions/`; the root timeline references them through `data-composition-src`. Each sub-composition has its own `data-composition-id`, dimensions and registered GSAP timeline. This follows the pinned 0.10.46 producer contract and avoids nested DOM structures inside root timeline clips.
+- Root composition declares its ID, dimensions and duration. Direct media/caption clips use the clip lifecycle; audio tracks remain separate from the visual clip layer.
+- The 1080p CI smoke passed HyperFrames checks (10/10 samples; 8/8 WCAG AA; zero errors/warnings) and CADAS post-render QA (zero findings). BeginFrame capture on software GPU rendered a 4-second, 1080p output in 4.8 seconds. A place-value scene is included in the next smoke iteration.
+- Candidate renderer image disables HyperFrames telemetry and disables low-memory capture mode by default; `CADAS_HYPERFRAMES_LOW_MEMORY_MODE=true` remains an explicit fallback if the target host has insufficient memory. Do not expose the renderer's browser/UI endpoints publicly.
