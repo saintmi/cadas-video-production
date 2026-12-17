@@ -29,7 +29,7 @@ async function asWorker<T>(pool:Pool,workerId:string,key:Buffer,fn:(client:PoolC
 export function validateAiJobScope(job:Pick<AiJob,"chapter_code"|"session_id"|"provider"|"model_id"|"request_manifest">):void{
   if(job.chapter_code!=="G04-M01"||!/^M01-C[1-4]-O1$/.test(job.session_id))throw new Error("AI worker pilot is restricted to G04-M01 online O1 sessions.");
   if(job.provider!=="google_gemini")throw new Error("Unsupported AI authoring provider.");
-  if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id)throw new Error("Request manifest chapter/session does not match the queue row.");
+  if(job.request_manifest.chapterCode!==job.chapter_code||job.request_manifest.sessionId!==job.session_id||typeof job.request_manifest.sourceFingerprint!=="string")throw new Error("Request manifest chapter/session/source fingerprint is incomplete.");
 }
 export function classifyAiError(error:unknown):{code:string;message:string}{
   const e=error as {message?:string;stderr?:string;code?:string};
@@ -53,12 +53,13 @@ async function runDraft(job:AiJob,privateDir:string,signal:AbortSignal){
   if(sha(prompt)!==job.prompt_sha256)throw new Error("Prompt SHA-256 differs from the pinned queue job; provider was not called.");
   const model=process.env.GEMINI_MODEL_ID??"gemini-3.8-flash";
   if(job.model_id!==model)throw new Error("Queued model ID differs from the worker's configured Gemini model.");
+  if(!process.env.GEMINI_CREDENTIALS_JSON?.trim())throw new Error("AI worker requires GEMINI_CREDENTIALS_JSON with verified Google Cloud project IDs; legacy unprojected key pools are not accepted.");
   const env={...process.env,CADAS_PRIVATE_ASSESSMENT_DIR:privateDir,AI_MAX_PROMPT_TOKENS:String(job.max_prompt_tokens),AI_MAX_OUTPUT_TOKENS:String(job.max_output_tokens)};
   const generated=await execFileAsync(process.execPath,["scripts/generate-g04-session-draft.mjs",job.chapter_code,job.session_id,job.source_fingerprint],{cwd:root,env,signal,timeout:15*60_000,maxBuffer:8*1024*1024});
   const summary=parseOutput(generated.stdout),outputDir=path.resolve(root,String(summary.outputDir));
   const allowed=path.resolve(root,"production/chapters/mathematics/sd/g04-m01/outputs/ai-drafts")+path.sep;
   if(!outputDir.startsWith(allowed))throw new Error("Draft output path escaped the G04-M01 approved directory.");
-  if(summary.sourceFingerprint!==job.source_fingerprint)throw new Error("Draft source fingerprint differs from queued source.");
+  if(summary.sourceFingerprint!==job.source_fingerprint||job.request_manifest.sourceFingerprint!==job.source_fingerprint)throw new Error("Draft source fingerprint differs from queued source.");
   const manifest=JSON.parse(await readFile(path.join(outputDir,"generation-manifest.json"),"utf8")) as DraftManifest;
   if(manifest.sourceFingerprint!==job.source_fingerprint||manifest.model.id!==job.model_id)throw new Error("Draft manifest source/model mismatch.");
   if(manifest.usage.promptTokenCount>job.max_prompt_tokens||manifest.usage.candidatesTokenCount>job.max_output_tokens)throw new Error("Provider token usage exceeded the queue ceilings.");
