@@ -1,3 +1,28 @@
+## 24.16 PR #32 merged; post-merge CI and Gemini pricing/cost audit (2026-12-17)
+
+**PR #32:** merged to `main` as `cc07f7d6085b9809616b12d7dab85b469b57ff78`. The squash-merge tree exactly matched the tested PR head tree at `84c76afedf033dc558383549cc19f413f5dada73`; no code differences were introduced by the merge. Post-merge workflow run [#50053937262](https://github.com/saintmi/cadas-video-production/actions/runs/50053937262) completed **SUCCESS, 6/6**: verify, database migration smoke, API container, renderer container, AI authoring worker container and Chromium player. Vercel preview returned the free-plan build-rate-limit failure; this is not a production deployment and does not invalidate GitHub CI.
+
+**Provider model and pricing source checked:** Google's official Gemini model catalog lists stable model ID `gemini-3.8-flash`. The official Gemini Developer API pricing page currently lists Standard paid-tier rates per 1M tokens:
+- Through 2026-12-31: input **$0.75**, output **$3.75** (output price includes thinking tokens).
+- From 2027-01-01: input **$1.50**, output **$7.50**.
+- Batch has a separate 50%-lower rate, but CADAS's current worker calls synchronous `generateContent`; Batch rates must not be applied to this runtime.
+- Free tier is not selected for private student/teacher material because Google's pricing page says free-tier content may be used to improve products; paid tier says content is not used to improve products.
+
+Official references: [Gemini models](https://ai.google.dev/gemini-api/docs/models), [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing). Pricing is a dated source snapshot, not an approved database policy. The immutable pricing table should receive two separately approved records with non-overlapping effective windows only after the owner approves model, service tier and spending limits. No rates have been inserted into production.
+
+**P0 billing defect discovered after PR #32:** the worker previously passed `candidatesTokenCount` alone as billable output. Gemini 3.8 Flash output price includes `thoughtsTokenCount`; ignoring it can understate actual cost and budget consumption. Google documents `maxOutputTokens` as a combined cap for candidate plus thinking tokens on Gemini 3.8 Flash. The worker's database cost function already calculates whatever output count it receives, so the missing piece is accurate normalization and propagation from provider metadata.
+
+**Remediation:** PR [#33 — include Gemini thinking tokens in AI authoring cost accounting](https://github.com/saintmi/cadas-video-production/pull/33) adds strict usage normalization:
+1. Billable output = `candidatesTokenCount + thoughtsTokenCount`; preserve both raw counts and reconciled total in the generation manifest/private sidecar.
+2. Enforce output-token ceilings against the combined billable output, not only visible candidate text.
+3. Charge the combined value in normal completion and failure-sidecar recovery, so academic validation failure does not lose the thinking-token cost.
+4. Reject non-zero tool-use or cached-content token categories until separately priced; reject missing/inconsistent usage rather than silently recording an understated amount.
+5. Add deterministic unit tests for explicit thinking usage, reconciliation fallback, zero thinking, invalid metadata and unsupported billing categories.
+
+PR #33 remains unmerged pending its exact-head six-job CI. No Gemini provider call, pricing-policy registration, production enqueue, production migration or worker deployment is performed. `AI_AUTHORING_QUEUE_ENABLED` remains false; G04-M01 O1 remains draft-only and academic HOLD.
+
+---
+
 ## 24.15 AI authoring worker integration — implementation and verification (2026-12-17)
 
 **Implementation:** PR [#32](https://github.com/saintmi/cadas-video-production/pull/32), dedicated Gemini AI authoring worker, authenticated enqueue/status/pricing API, deterministic G04-M01 O1 source pin, dedicated worker container, and migration 0013 budget preflight. This section supersedes the earlier PR-head snapshots in the feature branch's development history.
