@@ -5,6 +5,9 @@ import { Pool, type PoolClient } from "pg";
 import { auditMediaFile } from "./audit.js";
 import { auditRenderedMedia } from "../src/domain/post-render-audit.js";
 import { renderVideo } from "./render.js";
+import { renderHyperFramesVideo } from "./hyperframes-render.js";
+import { inspectWav } from "../src/integrations/cadas-audio.js";
+import { readFile } from "node:fs/promises";
 import { S3ObjectStorage } from "./object-storage.js";
 
 type QueueJob = {
@@ -154,7 +157,48 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
     }
     if (leaseLost) throw new Error("Render lease lost before FFmpeg start.");
     const outputPath = path.join(jobDir, "render.mp4");
-    await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes }, controller.signal);
+    const renderEngine = process.env.CADAS_RENDER_ENGINE || "ffmpeg";
+    if (renderEngine === "ffmpeg") {
+      await renderVideo({ outputPath, width: manifest.width, height: manifest.height, fps: 30, scenes }, controller.signal);
+    } else if (renderEngine === "hyperframes") {
+      const projectAssets: Array<{ id:string; kind:"image"|"audio"; relativePath:string; sha256:string; mimeType:string }> = [];
+      const assetFiles: Array<{ id:string; path:string }> = [];
+      const projectScenes: Array<{ id:string; startMs:number; durationMs:number; visualAssetId:string; audioAssetId?:string; audioDurationMs?:number }> = [];
+      for (let index = 0; index < scenes.length; index += 1) {
+        const sourceScene = manifest.scenes[index];
+        const visualSource = assets.get(sourceScene.canvaAssetId!)!;
+        const visualId = "visual-" + String(index + 1).padStart(4, "0");
+        projectAssets.push({ id:visualId, kind:"image", relativePath:"assets/" + visualId + ".png", sha256:visualSource.sha256!, mimeType:"image/png" });
+        assetFiles.push({ id:visualId, path:scenes[index].imagePath });
+        const sceneInput: { id:string; startMs:number; durationMs:number; visualAssetId:string; audioAssetId?:string; audioDurationMs?:number } = {
+          id:"scene-" + String(index + 1).padStart(4, "0"),
+          startMs:sourceScene.startMs,
+          durationMs:sourceScene.endMs - sourceScene.startMs,
+          visualAssetId:visualId
+        };
+        if (scenes[index].audioPath && sourceScene.audioAssetId) {
+          const audioSource = assets.get(sourceScene.audioAssetId);
+          if (!audioSource?.sha256) throw new Error("Audio asset is missing a pinned SHA-256: " + sourceScene.audioAssetId);
+          const audioId = "audio-" + String(index + 1).padStart(4, "0");
+          const audioMetadata = inspectWav(new Uint8Array(await readFile(scenes[index].audioPath!)));
+          projectAssets.push({ id:audioId, kind:"audio", relativePath:"assets/" + audioId + ".wav", sha256:audioSource.sha256, mimeType:"audio/wav" });
+          assetFiles.push({ id:audioId, path:scenes[index].audioPath! });
+          sceneInput.audioAssetId = audioId;
+          sceneInput.audioDurationMs = audioMetadata.actualWavDurationMs;
+        }
+        projectScenes.push(sceneInput);
+      }
+      const expectedProjectDurationMs = manifest.targetDurationMs ?? Math.max(...manifest.scenes.map(scene => scene.endMs));
+      await renderHyperFramesVideo({
+        project:{ title:"CADAS " + job.video_id, width:manifest.width, height:manifest.height, fps:30, durationMs:expectedProjectDurationMs, assets:projectAssets, scenes:projectScenes },
+        assetFiles,
+        outputPath,
+        workRoot,
+        signal:controller.signal
+      });
+    } else {
+      throw new Error("Unsupported CADAS_RENDER_ENGINE: " + renderEngine);
+    }
     if (leaseLost || controller.signal.aborted) throw new Error("Render lease lost before artifact audit.");
     const evidence = await auditMediaFile(outputPath);
     const durationMs = Math.round(Number(evidence.probe.format?.duration) * 1000);
@@ -182,7 +226,7 @@ async function processJob(pool: Pool, storage: S3ObjectStorage, workerId: string
     const audit = await storage.uploadFile(auditPath, artifactKey(job, "audit.json"), "application/json");
     if (leaseLost) throw new Error("Render lease lost before artifact registration.");
     const artifacts: Artifact[] = [
-      { kind: outputKind, uri: output.uri, sha256: output.sha256, mimeType: "video/mp4", byteSize: output.byteSize, durationMs, metadata: { sceneCount: scenes.length, width: manifest.width, height: manifest.height, fps: 30, auditStatus: "PASS" } },
+      { kind: outputKind, uri: output.uri, sha256: output.sha256, mimeType: "video/mp4", byteSize: output.byteSize, durationMs, metadata: { sceneCount: scenes.length, width: manifest.width, height: manifest.height, fps: 30, renderer: renderEngine, auditStatus: "PASS" } },
       { kind: "audit_report", uri: audit.uri, sha256: audit.sha256, mimeType: "application/json", byteSize: audit.byteSize, metadata: { auditStatus: report.status, fullDecodeSucceeded: true, blackFrameCount: evidence.blackFrameCount, frozenFrameCount: evidence.frozenFrameCount, findings: report.findings.length } }
     ];
     const status = await finish(pool, workerId, secret, job, true, null, artifacts);
