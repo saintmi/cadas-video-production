@@ -10,3 +10,6 @@ coverage/
 *.log
 
 .cadas-runtime/
+
+# Runtime AI drafts are reviewed before they are promoted into versioned source material.
+production/chapters/**/outputs/ai-drafts/

@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
+import { link, mkdir, readFile, realpath, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateGeminiJson } from "./lib/gemini-client.mjs";
 import { validateSessionDraft } from "./lib/session-draft-contract.mjs";
@@ -12,6 +12,26 @@ if (chapterCode !== "G04-M01" || !/^M\d{2}-C\d-O1$/.test(sessionId)) {
 const env = process.env;
 if (!env.GEMINI_CREDENTIALS_JSON && !env.GEMINI_API_KEYS_JSON && !env.GEMINI_API_KEYS && !env.GEMINI_API_KEY) {
   throw new Error("AI authoring is BLOCKED: configure an owner-authorized server-side Gemini credential. No draft was written.");
+}
+const repoRoot = process.cwd();
+const privateRootValue = env.CADAS_PRIVATE_ASSESSMENT_DIR?.trim();
+if (!privateRootValue) {
+  throw new Error("AI authoring is BLOCKED: CADAS_PRIVATE_ASSESSMENT_DIR must point to a protected directory outside the public repository.");
+}
+const privateRootCandidate = path.resolve(privateRootValue);
+const candidateRelative = path.relative(repoRoot, privateRootCandidate);
+if (candidateRelative === "" || (candidateRelative !== ".." && !candidateRelative.startsWith(".." + path.sep))) {
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must be outside the repository working tree.");
+}
+await mkdir(privateRootCandidate, { recursive: true, mode: 0o700 });
+const privateRoot = await realpath(privateRootCandidate);
+const privateRootRelative = path.relative(repoRoot, privateRoot);
+if (privateRootRelative === "" || (privateRootRelative !== ".." && !privateRootRelative.startsWith(".." + path.sep))) {
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR resolves inside the repository working tree.");
+}
+const privateRootMode = (await stat(privateRoot)).mode;
+if ((privateRootMode & 0o077) !== 0) {
+  throw new Error("CADAS_PRIVATE_ASSESSMENT_DIR must not grant group/other access; create it with permissions 0700.");
 }
 const model = env.GEMINI_MODEL_ID ?? "gemini-3.8-flash";
 const root = path.resolve("production/chapters/mathematics/sd", chapterCode.toLowerCase());
@@ -108,8 +128,20 @@ if (usage.promptTokenCount > promptTokenCeiling || usage.candidatesTokenCount > 
 }
 const studentText = JSON.stringify(result.data.studentLesson, null, 2) + "\n";
 const privateText = JSON.stringify(result.data.privateAssessment, null, 2) + "\n";
+const privateAssessmentSha256 = sha256(privateText);
 const outputFingerprint = sha256(studentText + "\0" + privateText);
 const outputDir = path.resolve(root, "outputs/ai-drafts", sessionId, sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16));
+const privateFileName = sourceFingerprint.slice(0, 16) + "-" + outputFingerprint.slice(0, 16) + ".json";
+let generatedAt = new Date().toISOString();
+try {
+  const priorManifest = JSON.parse(await readFile(path.join(outputDir, "generation-manifest.json"), "utf8"));
+  if (priorManifest.sourceFingerprint !== sourceFingerprint || priorManifest.outputFingerprint !== outputFingerprint) {
+    throw new Error("Existing content-addressed draft directory has mismatched fingerprints; refusing overwrite.");
+  }
+  generatedAt = priorManifest.generatedAt;
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+}
 const manifest = {
   schemaVersion: "1.0.0",
   status: "DRAFT_TECHNICAL_VALIDATION_ONLY_NOT_ACADEMIC_APPROVED",
@@ -123,50 +155,41 @@ const manifest = {
   usage: { promptTokenCount: usage.promptTokenCount, candidatesTokenCount: usage.candidatesTokenCount, totalTokenCount: usage.totalTokenCount ?? null, estimatedCostUsd: null, costPolicy: "NOT_CONFIGURED_FOR_PRODUCTION" },
   attempts: result.attempts,
   validation,
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   artifacts: {
     studentLesson: "student-lesson.json",
-    privateAssessment: "private-assessment.json"
+    privateAssessment: { storage: "EXTERNAL_PRIVATE_DIRECTORY", fileName: privateFileName, sha256: privateAssessmentSha256 }
   },
   approval: { academic: "PENDING", owner: "PENDING", externalAudit: "NOT_RUN" }
 };
-await mkdir(path.dirname(outputDir), { recursive: true });
-try {
-  await mkdir(outputDir);
-} catch (error) {
-  if (error?.code !== "EEXIST") throw error;
-  const priorManifest = JSON.parse(await readFile(path.join(outputDir, "generation-manifest.json"), "utf8"));
-  if (priorManifest.sourceFingerprint !== sourceFingerprint || priorManifest.outputFingerprint !== outputFingerprint) {
-    throw new Error("Existing content-addressed draft directory has mismatched fingerprints; refusing overwrite.");
+
+async function writeImmutable(target, content) {
+  await mkdir(path.dirname(target), { recursive: true });
+  const temp = target + ".tmp-" + process.pid + "-" + randomUUID();
+  await writeFile(temp, content, { flag: "wx", mode: 0o600 });
+  try {
+    await link(temp, target);
+  } catch (error) {
+    if (error?.code !== "EEXIST") throw error;
+    const existing = await readFile(target, "utf8");
+    if (existing !== content) throw new Error("Immutable AI draft artifact already exists with different content; refusing overwrite: " + path.basename(target));
+  } finally {
+    await unlink(temp).catch(() => {});
   }
-  process.stdout.write(JSON.stringify({
-    status: "IDEMPOTENT_SKIP_EXISTING_DRAFT",
-    chapterCode,
-    sessionId,
-    outputDir: path.relative(process.cwd(), outputDir),
-    sourceFingerprint,
-    outputFingerprint
-  }, null, 2) + "\\n");
-  process.exit(0);
 }
-async function writeAtomic(fileName, content) {
-  const target = path.join(outputDir, fileName);
-  const temp = target + ".tmp-" + process.pid;
-  await writeFile(temp, content, { flag: "wx" });
-  await rename(temp, target);
-}
-await writeAtomic("student-lesson.json", studentText);
-await writeAtomic("private-assessment.json", privateText);
-await writeAtomic("generation-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+await writeImmutable(path.join(privateRoot, chapterCode, sessionId, privateFileName), privateText);
+await writeImmutable(path.join(outputDir, "student-lesson.json"), studentText);
+await writeImmutable(path.join(outputDir, "generation-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 process.stdout.write(JSON.stringify({
   status: manifest.status,
   chapterCode,
   sessionId,
-  outputDir: path.relative(process.cwd(), outputDir),
+  outputDir: path.relative(repoRoot, outputDir),
   sourceFingerprint,
   outputFingerprint,
   validation,
   model: result.model,
   usage: manifest.usage,
-  attempts: result.attempts
+  attempts: result.attempts,
+  privateAssessmentStorage: "EXTERNAL_PRIVATE_DIRECTORY"
 }, null, 2) + "\n");
