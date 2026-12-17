@@ -65,7 +65,7 @@ const prompt = [
   "CANONICAL CURRICULUM ROW:\n" + planningSection[0],
   "DELIVERY MAP ROW:\n" + sessionRows[0],
   "REFERENCES:\n" + source.references,
-  "RAW MATERIALS:\n" + source.rawMaterials,
+  "STUDENT-ONLY RAW MATERIALS EXCERPT (teacher-only sections excluded):\n" + studentRawMaterials,
   "THEMATIC CONCEPT:\n" + source.thematicConcept,
   "ACADEMIC CONTENT STANDARD:\n" + source.academicStandard,
   "Return exactly the JSON contract in the system instruction. Do not omit any required field."
