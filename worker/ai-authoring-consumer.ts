@@ -16,7 +16,7 @@ type ArtifactType="student_lesson"|"private_assessment"|"generation_manifest"|"h
 type Uploaded={type:ArtifactType;uri:string;sha256:string;mime:string;size:number;metadata:Record<string,unknown>};
 type DraftManifest={
   sourceFingerprint:string; outputFingerprint:string; generatedAt:string;
-  model:{id:string;responseId:string}; usage:{promptTokenCount:number;candidatesTokenCount:number};
+  model:{id:string;responseId:string}; usage:{promptTokenCount:number;candidatesTokenCount:number;thoughtsTokenCount:number;billableOutputTokenCount:number;totalTokenCount:number};
   artifacts:{privateAssessment:{fileName:string;sha256:string}};
 };
 const sha=(v:string|Buffer)=>createHash("sha256").update(v).digest("hex");
@@ -57,7 +57,7 @@ async function prepareWorkspace(workDir:string):Promise<string>{
   const root=path.join(workDir,"repo");
   const files=[
     "scripts/generate-g04-session-draft.mjs","scripts/compile-g04-ai-session-html.mjs",
-    "scripts/lib/gemini-client.mjs","scripts/lib/session-draft-contract.mjs",
+    "scripts/lib/gemini-client.mjs","scripts/lib/gemini-usage.mjs","scripts/lib/session-draft-contract.mjs",
     "prompts/ai/session-draft-g04-v1.md",
     "production/chapters/mathematics/sd/g04-m01/chapter.json",
     "production/chapters/mathematics/sd/g04-m01/references.md",
@@ -101,7 +101,7 @@ async function runDraft(job:AiJob,root:string,privateDir:string,signal:AbortSign
   if(/expectedAnswer|acceptedAlternatives|privateAssessment/i.test(htmlText))throw new Error("Private assessment fields were found in student HTML candidate.");
   return{
     outputDir,htmlPath,htmlManifestPath,privatePath,manifest,
-    usage:{promptTokenCount:manifest.usage.promptTokenCount,outputTokenCount:manifest.usage.candidatesTokenCount,responseId:manifest.model.responseId},
+    usage:{promptTokenCount:manifest.usage.promptTokenCount,outputTokenCount:manifest.usage.billableOutputTokenCount,responseId:manifest.model.responseId},
     files:[
       {path:path.join(outputDir,"student-lesson.json"),type:"student_lesson" as const,mime:"application/json",metadata:{visibility:"candidate",sourceFingerprint:job.source_fingerprint,outputFingerprint:manifest.outputFingerprint}},
       {path:privatePath,type:"private_assessment" as const,mime:"application/json",metadata:{visibility:"reviewer_only",sourceFingerprint:job.source_fingerprint,outputFingerprint:manifest.outputFingerprint}},
@@ -177,8 +177,8 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     if(!usage){
       try{
         const sidecar=JSON.parse(await readFile(path.join(dir,"provider-usage.json"),"utf8"));
-        if(Number.isFinite(sidecar.usage?.promptTokenCount)&&Number.isFinite(sidecar.usage?.candidatesTokenCount)&&typeof sidecar.responseId==="string"){
-          usage={promptTokenCount:sidecar.usage.promptTokenCount,outputTokenCount:sidecar.usage.candidatesTokenCount,responseId:sidecar.responseId};
+        if(Number.isFinite(sidecar.usage?.promptTokenCount)&&Number.isFinite(sidecar.usage?.billableOutputTokenCount)&&typeof sidecar.responseId==="string"){
+          usage={promptTokenCount:sidecar.usage.promptTokenCount,outputTokenCount:sidecar.usage.billableOutputTokenCount,responseId:sidecar.responseId};
         }
       }catch(sidecarError){if(!(sidecarError&&typeof sidecarError==="object"&&"code" in sidecarError&&(sidecarError as {code?:string}).code==="ENOENT"))process.stderr.write("AI usage sidecar could not be read: "+String(sidecarError)+"\\n");}
     }
