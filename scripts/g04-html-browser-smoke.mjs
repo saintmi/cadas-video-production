@@ -8,9 +8,12 @@ const root = path.resolve("production/chapters/mathematics/sd");
 const pageErrors = [];
 const server = createServer((request, response) => {
   const pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+  const sessionMatch = pathname.match(/^\/(g04-m\d{2})\/sessions\/(M\d{2}-C\d-O[123])\.html$/);
   const match = pathname.match(/^\/(g04-m\d{2})\/index\.html$/);
-  if (!match) { response.writeHead(404); response.end("Not found"); return; }
-  const file = path.join(root, match[1], "outputs/student-html/index.html");
+  if (!match && !sessionMatch) { response.writeHead(404); response.end("Not found"); return; }
+  const file = sessionMatch
+    ? path.join(root, sessionMatch[1], "outputs/student-html/sessions", sessionMatch[2] + ".html")
+    : path.join(root, match[1], "outputs/student-html/index.html");
   if (!fs.existsSync(file)) { response.writeHead(404); response.end("HTML package not found"); return; }
   response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   response.end(fs.readFileSync(file));
@@ -135,8 +138,37 @@ try {
   await openChapter("g04-m05", "Siswa Uji B", "4B");
   assert.equal(await page.locator(".session[data-session]").count(), 6, "M05 must expose six online sessions across two cycles");
   assert.equal(await page.locator("body").innerText().then((text) => text.includes("Studio Rasa Numeria")), true, "thematic title must appear in the student HTML");
+  let standalonePagesChecked = 0;
+  for (let chapterNumber = 1; chapterNumber <= 9; chapterNumber += 1) {
+    const slug = "g04-m" + String(chapterNumber).padStart(2, "0");
+    const indexPath = path.join(root, slug, "outputs/student-html/session-index.json");
+    const sessionIndex = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+    for (const item of sessionIndex.sessions) {
+      await page.goto("http://127.0.0.1:" + address.port + "/" + slug + "/sessions/" + item.sessionId + ".html?preview=1");
+      const cards = page.locator(".session[data-session]");
+      assert.equal(await cards.count(), 1, slug + "/" + item.sessionId + " must contain exactly one session card");
+      const card = cards.first();
+      assert.equal(await card.getAttribute("data-session"), item.sessionId);
+      assert.equal(await page.locator('meta[name="cadas-session-id"]').getAttribute("content"), item.sessionId);
+      await page.locator("#student-name").fill("Siswa Session Smoke");
+      await page.locator("#student-class").fill("4A");
+      await page.locator("#start-learning").click();
+      await page.locator("#lesson-content").waitFor({ state: "visible" });
+      await card.locator(".preview-unlock").waitFor({ state: "visible" });
+      await card.locator(".preview-unlock").click();
+      await card.locator(".activities").waitFor({ state: "visible" });
+      assert.equal(await card.locator(".feedback").isVisible(), false, "feedback starts hidden for " + item.sessionId);
+      await card.locator(".submit-response").click();
+      assert.equal(await card.locator(".feedback").isVisible(), false, "empty guided attempt must not unlock feedback for " + item.sessionId);
+      await card.locator('[data-field="guided"]').fill("Langkah percobaan siswa");
+      await card.locator(".submit-response").click();
+      assert.equal(await card.locator(".feedback").isVisible(), true, "feedback unlocks after a guided attempt for " + item.sessionId);
+      standalonePagesChecked += 1;
+    }
+  }
+  assert.equal(standalonePagesChecked, 36, "all 36 canonical G04 online session pages must be browser-tested");
   assert.deepEqual(pageErrors, [], "G04 integrated HTML must not raise browser runtime errors");
-  process.stdout.write("G04 integrated HTML browser smoke PASS: video slots, preview QA handoff, staged hints, response save/resume, learner/session-scoped reset, and M01/M05 session counts.\n");
+  process.stdout.write("G04 integrated HTML browser smoke PASS: chapter preview, all 36 standalone session pages, guided feedback gate, staged hints, response save/resume, and learner/session-scoped reset.\n");
 } finally {
   await browser.close();
   await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
