@@ -21,7 +21,9 @@ async function main():Promise<void>{
   const evidence=await auditMediaFile(output);
   const report=auditRenderedMedia({expectedWidth:1920,expectedHeight:1080,expectedDurationMs:4000,probe:evidence.probe,fullDecodeSucceeded:evidence.fullDecodeSucceeded,blackFrameCount:evidence.blackFrameCount,frozenFrameCount:evidence.frozenFrameCount,audioPeakDbfs:evidence.audioPeakDbfs,audioSilenceRatio:evidence.audioSilenceRatio});
   if(!evidence.sha256||report.status!=="PASS")throw new Error("HyperFrames smoke MP4 failed CADAS post-render QA: "+JSON.stringify(report.findings));
-  process.stdout.write(JSON.stringify({status:"PASS",engine:"hyperframes",sha256:evidence.sha256,durationMs:Math.round(Number(evidence.probe.format?.duration)*1000),report})+"\n");
+  const smokeEvidence={status:"PASS",engine:"hyperframes",sha256:evidence.sha256,durationMs:Math.round(Number(evidence.probe.format?.duration)*1000),report};
+  await writeFile(path.join(root,"hyperframes-smoke-report.json"),JSON.stringify(smokeEvidence,null,2)+"\n");
+  process.stdout.write(JSON.stringify(smokeEvidence)+"\n");
  }finally{await rm(dir,{recursive:true,force:true});}
 }
 main().catch(error=>{process.stderr.write((error instanceof Error?error.stack:error)+"\n");process.exitCode=1;});
