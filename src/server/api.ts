@@ -189,7 +189,7 @@ export function createApiServer(deps: ApiDependencies): Server {
           return { status: 200, body: { userId, role, removed: true } };
         }
 
-        const aiAuthoringJobsRoute = routeMatch(url.pathname, /^\\/api\\/projects\\/([0-9a-f-]{36})\\/ai-authoring-jobs$/i);
+        const aiAuthoringJobsRoute = routeMatch(url.pathname, /^\/api\/projects\/([0-9a-f-]{36})\/ai-authoring-jobs$/i);
         if (aiAuthoringJobsRoute && (method === "GET" || method === "POST")) {
           const projectId = aiAuthoringJobsRoute[1];
           if (!await requireRole(client, projectId, actor.id, ["producer","administrator"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Project not found." } } };
