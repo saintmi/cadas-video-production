@@ -32,7 +32,7 @@ Setiap bab memiliki satu dossier. Tiga dokumen sumber yang dipelihara adalah:
 
 ## 3. Alur kerja wajib
 
-### 3.1 Gate wajib sebelum produksi HTML Matematika
+### 3.1 Prasyarat sumber dan mapping
 
 **Setiap produser, penulis materi, instructional designer, dan reviewer WAJIB membaca seluruh dokumen [Chapter Session Planning — Matematika CADAS Kelas 4–9](curriculum/mathematics/regular/grade-4-9-session-planning.md) sebelum memulai atau merevisi produksi HTML.** Dokumen tersebut adalah satu-satunya sumber mapping lintas kelas untuk Matematika Reguler kelas 4–9 dan TKA kelas 6/9.
 
@@ -40,11 +40,24 @@ Session planning menentukan baseline kode bab/domain, urutan materi, jumlah sikl
 
 Sebelum produksi dimulai, dossier bab wajib mencatat rujukan session planning, program (Reguler/TKA), kelas, kode bab/domain, jumlah siklus, sesi online dan manual, hasil hitung jumlah HTML, kalender target, prasyarat, batas cakupan, serta fokus O1. Perubahan jumlah sesi atau urutannya harus terlebih dahulu mengubah dokumen session planning kanonis, kemudian thematic concept, baru output HTML terkait diregenerasi dan diuji ulang.
 
-Gate ini berlaku untuk produksi HTML baru maupun revisi besar. Produksi tidak boleh dimulai bila mapping/sesi belum dapat ditelusuri ke dokumen kanonis atau jalur Reguler dan TKA tercampur.
+Prasyarat ini menjaga keterlacakan sumber, bukan human approval gate. Jika mapping belum lengkap, catat gap dan jangan mengarang; pekerjaan lain yang sudah memiliki mapping tetap berjalan.
 
-`REFERENCES` → `RAW MATERIALS` → `THEMATIC CONCEPT` → `VIDEO / HTML / AUDIO` → `QA / BACKTEST` → `APPROVAL` → `RELEASE`.
+### 3.2 Pipeline produksi kandidat — tanpa human approval gate
 
-Jika sumber atau raw materials berubah, seluruh output turunan yang terdampak harus ditandai perlu validasi ulang. CI PASS tidak sama dengan persetujuan akademik.
+`SOURCE/MAPPING` → `RAW MATERIALS` → `LEARNING DESIGN` → `BATCH GENERATION` → `HTML + ASSETS` → `AUTOMATED QA/BACKTEST` → `PACKAGE + MANIFEST + HASH` → `HANDOFF CANDIDATE`.
+
+- Produksi harus memproses daftar bab/sesi sebagai batch, bukan hanya satu bab lewat langkah manual.
+- Setiap sesi online menghasilkan satu HTML student-safe dan artefak pendukung sesuai kontrak.
+- QA menyimpan PASS/HOLD/FAIL, severity, findings, evidence, source revision, tool version, artifact hash, dan log.
+- HOLD/FAIL tetap menghasilkan kandidat HTML dan evidence bila aman disimpan; status tersebut bukan persetujuan manusia.
+- Hanya integritas/keamanan otomatis yang boleh mengarantina artefak berbahaya, rusak, atau hash-mismatch.
+- Tidak ada reviewer assignment, manual/preview approval, academic sign-off, quorum, atau Full Release di repo produksi.
+
+### 3.3 Tahap aplikasi setelah HTML tersedia
+
+Aplikasi utama `cadas-cara-cerdas` meng-ingest kandidat dan mengendalikan safety gate eksekusi, player, dashboard trial, keputusan guru/siswa, revisi, quorum, dan Full Release. Semua ini bukan prasyarat pembuatan atau handoff HTML.
+
+Jika sumber berubah, output turunan ditandai perlu validasi ulang dan dibuat sebagai versi/hash baru.
 
 ## 4. Penempatan dokumen
 
