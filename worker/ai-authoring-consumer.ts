@@ -125,6 +125,7 @@ async function finish(pool:Pool,workerId:string,key:Buffer,job:AiJob,succeeded:b
 async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:Buffer,job:AiJob,workRoot:string){
   let lost=false,busy=false,usage:null|{promptTokenCount:number;outputTokenCount:number;responseId:string}=null;
   const attemptedObjectUris:string[]=[];
+  let registrationAttempted=false;
   const controller=new AbortController(),dir=await mkdtemp(path.join(workRoot,"ai-"+job.id+"-")),privateDir=path.join(dir,"private");
   await mkdir(privateDir,{recursive:true,mode:0o700});
   const timer=setInterval(()=>{if(busy||lost)return;busy=true;void heartbeat(pool,workerId,key,job.id).then(alive=>{if(!alive){lost=true;controller.abort();}}).catch(()=>{lost=true;controller.abort();}).finally(()=>{busy=false;});},30_000);
@@ -157,6 +158,7 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
       uploaded.push({type:f.type,uri:u.uri,sha256:u.sha256,mime:f.mime,size:u.byteSize,metadata:f.metadata});
     }
     if(lost)throw new Error("AI lease lost before artifact registration.");
+    registrationAttempted=true;
     const status=await finish(pool,workerId,key,job,true,null,usage,uploaded);
     if(status==="blocked_budget"||status==="blocked_quota"){process.stderr.write(JSON.stringify({event:"ai_authoring.blocked",jobId:job.id,status})+"\\n");return;}
     if(status!=="succeeded")throw new Error("AI queue completion returned "+status);
@@ -165,7 +167,9 @@ async function processJob(pool:Pool,storage:S3ObjectStorage,workerId:string,key:
     // A partial upload must not leave unregistered private objects behind.
     // Delete all deterministic keys attempted by this lease, including the
     // object whose PUT may have succeeded before a network timeout.
-    const cleanup=await Promise.allSettled(attemptedObjectUris.map(uri=>storage.deleteObject(uri)));
+    const cleanup=registrationAttempted
+      ? []
+      : await Promise.allSettled(attemptedObjectUris.map(uri=>storage.deleteObject(uri)));
     const cleanupFailures=cleanup.filter(result=>result.status==="rejected");
     if(cleanupFailures.length){
       process.stderr.write(JSON.stringify({event:"ai_authoring.orphan_cleanup_incomplete",jobId:job.id,failedDeletes:cleanupFailures.length})+"\\n");
