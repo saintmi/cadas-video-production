@@ -1,15 +1,3 @@
-# T6M-03 — Faktor, kelipatan, KPK dan FPB bilangan asli
+# T6M-03 — Faktor, kelipatan, KPK dan FPB
 
-**Matematika · TKA · TKA SD Kelas 6**
-
-Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim materi, metode, soal, video atau HTML telah selesai.
-
-## Tiga dokumen kerja
-- [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
-- [raw-materials.md](raw-materials.md) — isi akademik, metode inti, soal/kunci dan feedback.
-- [thematic-concept.md](thematic-concept.md) — tema, jumlah media/sesi, delivery, visual dan teknik latihan.
-
-## Status awal
-Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
-
-Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+Draft akademik untuk review: faktor/kelipatan, bilangan prima/komposit, faktorisasi prima, KPK/FPB; 16 item latihan orisinal dengan kunci/validator, miskonsepsi/hint dan 1 siklus (3 online + 1 manual). Metode inti masih kandidat.
