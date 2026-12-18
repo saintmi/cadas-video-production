@@ -66,8 +66,8 @@ function auditChapter(item) {
   const theme = readOptional(path.join(directory, "thematic-concept.md"));
   const refs = readOptional(path.join(directory, "references.md"));
   const expected = expectedSessions(manifest);
-  const rawPlaceholders = countPlaceholders(raw);
-  const themePlaceholders = countPlaceholders(theme);
+  const rawPlaceholders = countAuthoringPlaceholders(raw);
+  const themePlaceholders = countAuthoringPlaceholders(theme);
   const rawRows = sessionRows(raw);
   const themeRows = sessionRows(theme);
   const htmlFiles = countFiles(path.join(directory, "outputs"), ".html");
