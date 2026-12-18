@@ -3811,3 +3811,25 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - In addition to `commandForIgnoringBuildStep=exit 0`, Vercel accepted `previewDeploymentsDisabled=true` for the CADAS Video Production project.
 - This explicitly disables Preview deployments; the Ignored Build Step skips Git-triggered builds. GitHub Actions remains the CI source of truth.
 - A CANCELED preview record `dpl_GGBDoemrBaAHyQAmDL5rcMTrmZct` was created before the Preview-disable setting was applied. No new deployment has been observed after the setting update. The project remains Git-linked; do not interpret the old canceled record as a successful build or release.
+
+
+---
+
+## 24.39 — Mathematics TKA session allocation metadata reconciliation (2026-12-18)
+
+**Scope:** TKA Matematika SD Kelas 6 (T6M-01–06) and SMP Kelas 9 (T9M-01–10). This is metadata/mapping reconciliation only; it does not mean content approval or release.
+
+**Finding:** all 16 TKA dossiers had source mapping and the required dossier documents, but their machine-readable session allocation was still pending/absent. The canonical session planning already specifies the allocations; leaving the metadata pending made automated batch planning incomplete.
+
+**Correction:** added sessionArchitecture and matching designDecisions to all 16 TKA chapter.json files using the canonical 3-online + 1-manual per-cycle contract.
+- T6M: 9 cycles / 36 sessions (27 online, 9 manual).
+- T9M: 13 cycles / 52 sessions (39 online, 13 manual).
+- **TKA total: 22 cycles / 88 sessions (66 online, 22 manual).**
+
+**Combined Mathematics allocation baseline:** 54 Regular chapters = 80 cycles / 320 sessions; 16 TKA domains = 22 cycles / 88 sessions; **70 Mathematics dossiers = 102 cycles / 408 sessions (306 online + 102 manual)**, subject to the canonical planning version and subsequent exact-head validation. The G05 Regular corrections are being carried in PR #76; other Regular metadata was checked against the planning tables.
+
+
+
+**Automation gap discovered during P0 audit:** `scripts/audit-mathematics-curriculum.mjs` reconciles Regular G04–G09 only; `scripts/audit-mathematics-content-readiness.mjs` scans Regular SD/SMP roots and explicitly excludes TKA; `scripts/run-g04-html-batch.mjs` and the G04 HTML builder remain G04-specific. Therefore, complete dossier inventory and session metadata do **not** mean TKA readiness audit or end-to-end Math K4–9/TKA HTML generation is automated. Add a dedicated follow-up to extend deterministic audit coverage to TKA and build a provider-neutral, resumable batch workflow for all Mathematics tracks after their content dossiers are ready. Keep AI provider calls and production queue activation separately gated.
+
+**Release boundary:** TKA productionStatus remains unchanged (source-mapped dossier, not falsely promoted to academic draft/approval). This change only fills the missing canonical allocation metadata. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
