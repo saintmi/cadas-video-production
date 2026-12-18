@@ -41,7 +41,6 @@ const response = await fetch(endpoint, {
   headers: {
     authorization: `Bearer ${token}`,
     "content-type": "video/mp4",
-    "content-length": String(bytes.byteLength),
     "x-cadas-package-code": packageCode,
     "x-cadas-package-version": version,
     "x-cadas-content-sha256": sha256,
