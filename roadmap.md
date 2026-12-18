@@ -3642,3 +3642,14 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - **Runtime is not yet ready to generate real lesson audio.** The repository's verified deployment topology keeps the render daemon at zero instances, and its operational runbook records the persistent database, worker identity/context secret, private object storage, and deployment/health gates as incomplete. The AI authoring worker is also separately gated. Do not scale either worker or activate production queues as a side effect of this voice-integration change.
 - Next safe execution path: establish an explicitly approved server-side secret handoff to the actual narration runtime (or route narration through an already-authorized server runtime), verify that the Voice Studio automation token matches the configured Voice Studio secret without exposing either value, then run a short approved Charon test and verify provider/model/voice headers, WAV duration and SHA-256. Only after that should the full G04-M01 O1 narration be generated. Until a real WAV exists, O1 remains `CANDIDATE_HOLD`; no completed lesson audio or final lesson MP4 is claimed.
 - No production environment variables, secrets, database migrations, queue flags, worker replica counts, or deployments were changed in this handoff.
+
+## 24.31 Voice runtime preflight hardening — 18 December 2026
+
+- PR #51 merged to `main` as `f4ff4f0a70da43465c4a54e154e7bce6995edc31`.
+- PR-head CI run `50227461779` completed SUCCESS with all seven required jobs.
+- Added `scripts/lib/voice-runtime-config.mjs` as the shared resolver for pipeline-specific `CADAS_AUDIO_*` variables and legacy `CADAS_VOICE_STUDIO_*` aliases. Empty strings no longer mask a valid legacy fallback.
+- Added `npm run voice:preflight` / `scripts/voice-runtime-preflight.mjs`. It checks the selected narration file, URL protocol, credential length and configuration presence; it performs no provider request and never prints secret values.
+- Added unit coverage for alias fallback, missing/short credentials, HTTPS enforcement, URL-embedded credential rejection, secret redaction, and Charon/model defaults.
+- No production secrets or environment variables were created, copied, decrypted, or changed. A fresh Vercel Production inventory for `cadas-video-production` still reports zero environment variables.
+- Merge-triggered main CI run: `50229282595`, pending at the time of this roadmap update.
+- Remaining blocker: provide the approved server-side Voice Studio credential/bypass configuration to the video runtime, then run preflight and one owner-approved short Charon request. Only after Gemini provider metadata, valid WAV duration and SHA-256 are verified may G04-M01 O1 narration move from HOLD to generated; final MP4 remains gated on actual WAV and full render QA.
