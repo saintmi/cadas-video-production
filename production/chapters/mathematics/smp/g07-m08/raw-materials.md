@@ -1,80 +1,58 @@
 # RAW MATERIALS — G07-M08
+**Judul:** Data, statistik awal dan peluang. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 1 siklus, 3 online + 1 manual.
 
-**Judul:** Data, statistik awal dan peluang  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Merumuskan pertanyaan statistik sederhana, mengumpulkan/menyajikan data, menghitung mean/median/modus/rentang, serta menjelaskan peluang intuitif dan frekuensi percobaan. Prasyarat: tabel/diagram dan pecahan sederhana. Tidak mencakup inferensi formal atau probabilitas majemuk lanjutan.
 
-## 1. Kompetensi dan batas
-Pertanyaan statistik sederhana, pengumpulan/penyajian data, mean/median/modus/range pengantar; peluang intuitif dan frekuensi percobaan.
+## Konsep inti
+Pertanyaan statistik mengantisipasi variasi jawaban. Data perlu sumber, populasi/sampel dan cara pengumpulan yang jelas. Mean = jumlah data/banyak data; median = nilai tengah setelah diurutkan (untuk n genap, rata-rata dua nilai tengah); modus = nilai paling sering; rentang = maksimum−minimum. Diagram harus punya judul, label, satuan dan skala. Peluang teoretis untuk hasil sama mungkin = banyak hasil yang mendukung/banyak hasil total. Frekuensi relatif = kemunculan/jumlah percobaan dan dapat berbeda dari peluang teoritis pada sampel kecil.
 
-**Prasyarat/titik sulit:** Tabel/diagram; membedakan peluang teoretis dan hasil eksperimen.
+## Cara Cepat CADAS — urutkan sebelum memilih statistik
+Urutkan data untuk median/rentang; buat tally untuk modus; jumlahkan lalu bagi untuk mean. Cek total frekuensi terhadap ukuran sampel. Pilih ukuran yang menjawab pertanyaan: mean peka terhadap nilai ekstrem, median lebih tahan terhadap nilai ekstrem. Batas: data kategori nominal tidak memiliki mean; modus bisa lebih dari satu/tidak ada. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Data 4,6,6,8,11: mean 7, median 6, modus 6, rentang 7. Dadu seimbang: peluang angka genap 3/6=1/2. Jika hasil gambar 7 kali dari 12 lemparan, frekuensi relatif 7/12, bukan jaminan peluang koin berubah.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Mean 4,6,6,8,11 | 7 | 35÷5 |
+| Q002 | Median 4,6,6,8,11 | 6 | Nilai tengah |
+| Q003 | Modus 4,6,6,8,11 | 6 | Paling sering |
+| Q004 | Rentang 4,6,6,8,11 | 7 | 11−4 |
+| Q005 | Median 2,3,7,9 | 5 | (3+7)/2 |
+| Q006 | Mean 5,5,8 | 6 | 18÷3 |
+| Q007 | Modus 1,2,2,3,3 | 2 dan 3 | Dua frekuensi tertinggi |
+| Q008 | Frekuensi relatif 7 dari 12 | 7/12 | 7÷12 |
+| Q009 | Peluang genap pada dadu | 1/2 | 3 dari 6 |
+| Q010 | Peluang angka 6 pada dadu | 1/6 | 1 hasil dari 6 |
+| Q011 | Peluang bukan merah jika 2 merah,3 biru sama mungkin | 3/5 | 3 hasil mendukung dari 5 |
+| Q012 | Diagram batang wajib punya apa? | Judul, label, skala/satuan | Elemen grafik |
+| Q013 | Apakah mean data kategori warna bermakna? | Tidak | Kategori nominal |
+| Q014 | Nilai ekstrem paling memengaruhi mean atau median? | Mean | Mean memakai seluruh nilai |
+| Q015 | Data 3,3,4,8; median | 3,5 | (3+4)/2 |
+| Q016 | Data 3,3,4,8; rentang | 5 | 8−3 |
+| Q017 | Jika total frekuensi 18 untuk 20 responden, apa perlu? | Periksa data hilang | Total harus 20 |
+| Q018 | 9 keberhasilan dari 30 percobaan; frekuensi relatif | 0,3 atau 30% | 9÷30 |
+| Q019 | Apakah hasil 5 gambar dari 10 lemparan membuktikan peluang 1/2 tepat? | Tidak | Sampel terbatas |
+| Q020 | Pertanyaan "berapa tinggi tiap siswa?" statistik? | Ya, jawabannya bervariasi | Variabilitas |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Median tanpa mengurutkan | Susun data | Median ditentukan oleh posisi urut |
+| Mean disamakan modus | Hitung tiap ukuran terpisah | Mean rata-rata; modus frekuensi terbesar |
+| Peluang dianggap hasil pasti | Pisahkan teori dan percobaan | Hasil sampel bisa bervariasi |
+| Grafik tanpa skala | Baca label sumbu | Nilai harus dapat direkonstruksi |
+| Menghitung mean kategori | Periksa apakah angka bermakna | Kategori nominal tidak dirata-ratakan |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M08-C1-O1 | Explain pertanyaan statistik, data dan diagram | Tabel/diagram |
+| M08-C1-O2 | Mean, median, modus dan rentang | Perhitungan dan interpretasi |
+| M08-C1-O3 | Peluang teoretis dan frekuensi percobaan | Alasan |
+| M08-C1-MANUAL | Klinik survei/eksperimen kelas | Data dan laporan |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G07-M08-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G07-M08-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G07-M08-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G07-M08-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Hitung statistik independen, pastikan sampel/konteks dijelaskan, diagram berskala, ruang sampel setara dan frekuensi empiris tidak diklaim sebagai kepastian.
