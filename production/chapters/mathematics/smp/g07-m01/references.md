@@ -1,35 +1,19 @@
 # REFERENCES — G07-M01
 
 ## Identitas
-- Kode: G07-M01
-- Mata pelajaran: Matematika
-- Jalur: Reguler
-- Jenjang: Kelas 7 SMP
-- Judul akademik: Bilangan bulat dan rasional
-- Tema/judul siswa usulan: Misi Bilangan bulat dan rasional (PROPOSED)
-- Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
+- G07-M01 · Matematika Reguler · Kelas 7 SMP
+- Judul: Bilangan bulat dan rasional
+- Status: draft akademik untuk review; fondasi transisi SD–SMP.
 
-## Sumber akademik kanonis
-- Repository: saintmi/cadas-cara-cerdas
-- Ref/commit: `cfd5aedd94476c491748a7e391342fe54757540e`
-- Mapping: `docs/materi/reguler/matematika/SMP/Kelas 7/MATERIAL-MAPPING-KELAS-7.md`
-- [Sumber pada commit yang dipin](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/MATERIAL-MAPPING-KELAS-7.md)
+## Sumber pengendali
+1. Material Mapping Matematika Reguler Kelas 7 SMP, `saintmi/cadas-cara-cerdas`, commit `cfd5aedd94476c491748a7e391342fe54757540e`.
+   - Path: `docs/materi/reguler/matematika/SMP/Kelas 7/MATERIAL-MAPPING-KELAS-7.md`
+   - URL: https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/MATERIAL-MAPPING-KELAS-7.md
+2. Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, BSKAP 2025.
+   - https://repositori.kemendikdasmen.go.id/33608/
+   - https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+   - Acuan Fase D (umumnya kelas VII–IX); pembagian ke kelas 7 adalah progresi CADAS, bukan daftar resmi pemerintah.
 
-## Baris mapping pengendali
-| Field | Isi |
-|---|---|
-| Kode dan judul | G07-M01 — Bilangan bulat dan rasional |
-| Cakupan | Garis bilangan, urutan, nilai mutlak secara intuitif, operasi bilangan bulat/pecahan/desimal, sifat operasi dan estimasi. |
-| Prasyarat/titik sulit | Operasi bilangan cacah dan pecahan SD; makna negatif dan aturan tanda. |
-
-Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
-
-## Guardrail dan keputusan
-- Jangan menambah kompetensi di luar mapping.
-- Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
-- Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
-- Jumlah video, sesi online dan manual belum ditetapkan pada mapping. Tentukan setelah analisis materi dan beban latihan; jangan menebak.
-- Setiap bab Matematika wajib menjalani analisis Cara Cepat CADAS. Pilih shortcut yang sahih dan benar-benar mengurangi langkah/waktu. Jika tidak ada shortcut valid, catat NO_VALID_SHORTCUT beserta alasannya; jangan membuat trik semu. Metode harus diuji dan disetujui sebelum APPROVED.
-
-## Sinkronisasi
-Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan cakupan/prasyarat, catat commit baru, dan tandai output terdampak NEEDS_REVALIDATION.
+## Cakupan
+Garis bilangan, urutan, nilai mutlak secara intuitif, operasi bilangan bulat/pecahan/desimal, sifat operasi dan estimasi.
+Prasyarat: operasi bilangan cacah dan pecahan SD; makna negatif dan aturan tanda.
