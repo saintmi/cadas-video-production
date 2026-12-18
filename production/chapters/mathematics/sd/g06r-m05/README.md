@@ -1,15 +1,3 @@
 # G06R-M05 — Pengukuran dan geometri datar
 
-**Matematika · Reguler · Kelas 6 SD**
-
-Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim materi, metode, soal, video atau HTML telah selesai.
-
-## Tiga dokumen kerja
-- [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
-- [raw-materials.md](raw-materials.md) — isi akademik, metode inti, soal/kunci dan feedback.
-- [thematic-concept.md](thematic-concept.md) — tema, jumlah media/sesi, delivery, visual dan teknik latihan.
-
-## Status awal
-Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
-
-Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+Draft akademik siap review untuk 2 siklus (6 online +2 manual): keliling/luas, bangun gabungan, waktu, sudut, konversi panjang/massa/luas/volume, 20 item/validator. Belum ada HTML/MP4.
