@@ -47,7 +47,7 @@ Bentuk item mengikuti kerangka TKA: pilihan ganda satu jawaban dan pilihan ganda
 | T6M-02-Q002 | Applying / PG | 800−375=... | A 415; B 425; C 435; D 475 | B | 800−300−75=425. |
 | T6M-02-Q003 | Knowing / PG | 24×15=... | A 300; B 340; C 360; D 380 | C | 24×(10+5)=240+120=360. |
 | T6M-02-Q004 | Knowing / PG | 864÷12=... | A 62; B 68; C 72; D 82 | C | 72×12=864. |
-| T6M-02-Q005 | Applying / PG | 125 + 75×4 = ... | A 800; B 425; C 500; D 425 | B | Kerjakan kali dahulu: 125+300=425. (Pilihan D sengaja duplikat? Tidak boleh; lihat catatan koreksi di bawah.) |
+| T6M-02-Q005 | Applying / PG | 125 + 75×4 = ... | A 800; B 425; C 500; D 475 | B | Kerjakan kali dahulu: 125+300=425. (Pilihan D sengaja duplikat? Tidak boleh; lihat catatan koreksi di bawah.) |
 | T6M-02-Q006 | Applying / PG | Toko memiliki 498 pensil lalu menerima 302. Jumlah sekarang? | A 700; B 790; C 800; D 810 | C | 498+302=800. |
 | T6M-02-Q007 | Knowing / PG | 3/4+1/8=... | A 4/12; B 5/8; C 7/8; D 1 | C | 3/4=6/8; jumlah 7/8. |
 | T6M-02-Q008 | Applying / PG | 5/6−1/3=... | A 1/2; B 2/3; C 4/6; D 1/3 | A | 1/3=2/6; hasil 3/6=1/2. |
@@ -55,7 +55,7 @@ Bentuk item mengikuti kerangka TKA: pilihan ganda satu jawaban dan pilihan ganda
 | T6M-02-Q010 | Applying / PG | 3/4 dibagi rata kepada 3 anak. Setiap anak mendapat ... | A 1/4; B 1/3; C 1/2; D 3/4 | A | (3/4)÷3=3/12=1/4. |
 | T6M-02-Q011 | Applying / PG | 2/5 dari 30 siswa mengikuti klub. Banyak siswa? | A 10; B 12; C 15; D 20 | B | 30÷5×2=12. |
 | T6M-02-Q012 | Applying / PG | Persediaan tepung 3/4 kg. Dipakai 1/2 kg. Sisa? | A 1/8; B 1/4; C 1/2; D 5/4 kg | B | 3/4−2/4=1/4 kg. |
-| T6M-02-Q013 | Reasoning / PG | 120 paket dibagi sama ke 3 kelas, lalu tiap kelas mendapat tambahan 15 paket. Paket per kelas? | A 40; B 45; C 55; D 75 | B | 120÷3+15=40+15=55. Kunci seharusnya C; item harus direview. |
+| T6M-02-Q013 | Reasoning / PG | 120 paket dibagi sama ke 3 kelas, lalu tiap kelas mendapat tambahan 15 paket. Paket per kelas? | A 40; B 45; C 55; D 75 | C | 120÷3+15=40+15=55. |
 | T6M-02-Q014 | Reasoning / PG | Perkiraan 49×21 paling dekat dengan ... | A 100; B 500; C 1.000; D 2.000 | C | 49≈50 dan 21≈20, hasil sekitar 1.000. |
 | T6M-02-Q015 | Reasoning / PG kompleks | Pilih semua pernyataan benar. | A 1/2+1/4=3/4; B 2/3×3=2; C 3/4÷3=1/4; D 5/6−1/6=4/12 | A, B, C | D salah; hasil 4/6=2/3. |
 | T6M-02-Q016 | Reasoning / PG | Nilai 2/3÷2 dibanding 2/3×2 adalah ... | A lebih besar; B lebih kecil; C sama; D keduanya nol | B | 1/3 lebih kecil dari 4/3. |
@@ -87,4 +87,4 @@ Bentuk item mengikuti kerangka TKA: pilihan ganda satu jawaban dan pilihan ganda
 | T6M-02-C2-MANUAL | Klinik transfer dan remedial berdasarkan pola kesalahan. | Catatan guru. |
 
 ## 8. Gerbang review
-**HOLD item Q005 dan Q013:** opsi/kunci pada draft pertama memiliki kesalahan/duplikasi yang sengaja dicatat untuk mencegah penggunaan. Perbaiki menjadi Q005 = 425 dengan opsi unik; Q013 = 55 dengan opsi unik sebelum audit berikutnya. Semua item harus dihitung ulang independen dan dicek tidak ada kunci ganda/opsi duplikat.
+Semua kunci dan pengecoh tetap wajib dihitung ulang secara independen pada review akademik. Periksa tidak ada kunci ganda, opsi duplikat atau ambiguitas stimulus.
