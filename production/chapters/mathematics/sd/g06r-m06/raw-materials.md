@@ -1,76 +1,90 @@
 # RAW MATERIALS — G06R-M06
-**Judul kanonis:** Bangun ruang, visualisasi dan peta
-**Status:** CONTENT DRAFT untuk review akademik; belum approved/released.
-**Mapping:** 2 siklus · 6 online + 2 manual.
+**Judul:** Bangun ruang, visualisasi dan peta  
+**Status:** DRAFT AKADEMIK — SIAP REVIEW
 
-## Tujuan dan batas
-Siswa membangun/mengurai kubus dan balok dari kubus satuan, membaca tampak depan/atas/samping, serta menentukan lokasi dan rute pada peta berpetak. Prasyarat: orientasi ruang, persegi/persegi panjang, perkalian dan koordinat petak. Tidak mencakup rumus luas permukaan/volume kompleks atau koordinat Kartesius formal.
+## 1. Kompetensi dan tujuan
+Siswa mengonstruksi/mengurai kubus, balok dan gabungannya; mengenali karakteristik; menafsirkan tampak depan, atas dan samping; serta menentukan lokasi pada peta berpetak.
 
-## Konsep inti
-- Kubus: 6 sisi persegi kongruen, 12 rusuk sama panjang, 8 titik sudut.
-- Balok: 6 sisi (3 pasang sisi berhadapan kongruen), 12 rusuk, 8 titik sudut.
-- Kubus satuan dihitung tepat satu kali; bangun bertingkat dapat dihitung per lapisan.
-- Tampak atas menunjukkan jejak kolom; tampak depan/samping membantu membaca tinggi. Satu tampak saja tidak selalu cukup untuk mengetahui kubus tersembunyi.
-- Peta berpetak harus memiliki legenda/orientasi; rute dicatat per segmen arah.
+Tujuan:
+- Mengidentifikasi sisi, rusuk dan titik sudut kubus/balok.
+- Menjelaskan jaring-jaring sebagai susunan sisi yang dapat dilipat menjadi bangun ruang.
+- Membuat/dekomposisi susunan kubus satuan.
+- Menentukan tampak dari arah yang ditetapkan dan menggabungkan informasi beberapa tampak.
+- Membaca peta berpetak dengan urutan baris/kolom yang konsisten.
 
-## Metode kandidat CADAS — hitung per lapisan dan cek tiga tampak
-Pisahkan susunan menjadi lapisan yang tidak tumpang tindih, hitung kubus setiap lapisan, jumlahkan, lalu periksa konsistensi dengan tampak depan dan samping. Untuk peta, tetapkan orientasi dahulu lalu catat perubahan koordinat per segmen.
-**Dasar:** setiap kubus masuk tepat satu lapisan; tampak berbeda memberi pemeriksaan silang.
-**Batas:** jangan menyimpulkan tinggi hanya dari tampak atas; gunakan semua tampak. Metode ini kandidat dan belum disahkan.
+## 2. Karakteristik dan jaring-jaring
+Kubus memiliki 6 sisi persegi sama ukuran, 12 rusuk sama panjang dan 8 titik sudut. Balok memiliki 6 sisi persegi panjang, 12 rusuk dan 8 titik sudut; sisi berhadapan sama ukuran. Kubus adalah balok khusus.
+Jaring-jaring adalah susunan sisi yang dapat dilipat menjadi bangun ruang tanpa tumpang tindih. Tidak semua susunan enam persegi adalah jaring-jaring kubus; sisi harus dapat menutup enam arah tanpa bertabrakan.
 
-## Contoh
-1. Lapisan bawah 3×4=12 kubus; lapisan atas 2×2=4; total 16 kubus.
-2. Balok 5×3×2 kubus satuan memuat 30 kubus (5×3×2).
-3. Dari B2 bergerak 3 petak timur dan 2 selatan berakhir di E4 jika huruf bertambah ke timur dan angka bertambah ke selatan.
+## 3. Susunan dan tampak
+Tetapkan arah depan sebelum membuat gambar.
+- Tampak depan: lebar dan tinggi yang terlihat dari arah depan.
+- Tampak atas: jejak petak dan susunan dari atas; tidak selalu menunjukkan tinggi.
+- Tampak samping: kedalaman dan tinggi dari sisi yang ditetapkan.
+Kubus tersembunyi tetap bagian dari bangun. Dua bangun berbeda dapat memiliki satu tampak yang sama; cocokkan dua atau tiga tampak untuk mengurangi ambiguitas.
 
-## Bank soal dan validator
-| ID | Soal | Kunci | Validator |
+Contoh: alas 2×2 terdiri dari empat kubus; satu kubus tambahan diletakkan di atas petak depan-kiri. Tampak atas tetap empat petak. Dari depan (baris depan menghadap pengamat), kolom kiri setinggi dua dan kolom kanan setinggi satu.
+
+## 4. Peta berpetak
+Peta memiliki label baris dan kolom. Jika baris huruf dan kolom angka, B-4 berarti baris B kolom 4. Nyatakan orientasi utara/selatan atau arah depan jika relevan. Jangan menukar urutan baris dan kolom.
+
+## 5. Cara Cepat CADAS — prosedur tiga tampak yang konsisten
+Tidak ada shortcut universal untuk visualisasi ruang. Gunakan prosedur:
+1. tetapkan arah depan dan orientasi;
+2. baca lapisan bawah ke atas;
+3. buat tampak atas sebagai jejak petak;
+4. buat tampak depan dan samping dari arah yang ditetapkan;
+5. cocokkan semua tampak dan periksa kubus tersembunyi.
+Prosedur ini adalah cara pemeriksaan, bukan trik untuk menebak. Status: NO_VALID_SHORTCUT_CANDIDATE.
+
+## 6. Contoh kerja
+1. Balok panjang 5, lebar 2, tinggi 3: tampak depan 5×3, atas 5×2, samping 2×3.
+2. Susunan alas 2×2 dan satu kubus di atas petak kiri depan: jejak tampak atas tetap 4 petak; tinggi kolom kiri 2, kanan 1 dari arah depan yang ditentukan.
+3. Pada peta baris A–D dan kolom 1–5, lokasi C-4 adalah perpotongan baris C dan kolom 4.
+
+## 7. Bank soal dan validator
+| ID | Soal | Jawaban | Validator |
 |---|---|---|---|
-| Q001 | Kubus memiliki berapa sisi? | 6 | Definisi kubus. |
-| Q002 | Kubus memiliki berapa rusuk? | 12 | Empat rusuk tiap arah. |
-| Q003 | Kubus memiliki berapa titik sudut? | 8 | Definisi kubus. |
-| Q004 | Balok memiliki berapa sisi? | 6 | Tiga pasang sisi. |
-| Q005 | Balok 4×3×2 kubus satuan berisi? | 24 | 4×3×2. |
-| Q006 | Lapisan 3×4 dan 2×2 berjumlah? | 16 | 12+4. |
-| Q007 | Lapisan berisi 8, 6, 4 kubus. Total? | 18 | 8+6+4. |
-| Q008 | Tampak atas 9 posisi kolom; apa yang belum diketahui? | Tinggi setiap kolom | Tampak atas hanya jejak. |
-| Q009 | Tampak depan menunjukkan tinggi kolom 2,1,3. Tinggi kolom kedua? | 1 | Baca urutan kolom. |
-| Q010 | Lima kolom masing-masing tinggi 2. Total kubus? | 10 | 5×2. |
-| Q011 | Balok 5×2×3 memuat? | 30 | 5×2×3. |
-| Q012 | Kubus dan balok sama-sama memiliki 8 titik sudut? | Ya | Bandingkan unsur. |
-| Q013 | Sisi kubus berbentuk? | Persegi | Definisi. |
-| Q014 | Sisi balok berbentuk? | Persegi panjang; dapat persegi pada kasus khusus | Definisi balok. |
-| Q015 | Dari C3 bergerak 2 petak timur. Posisi? | E3 | Huruf bertambah dua. |
-| Q016 | Dari D4 bergerak 1 utara lalu 3 barat. Posisi? | A3 | Dengan angka naik ke selatan. |
-| Q017 | Mengapa legenda arah perlu dibaca? | Agar arah koordinat tidak terbalik | Orientasi peta. |
-| Q018 | Kubus tertutup dari tampak depan otomatis tidak ada? | Tidak | Gunakan tampak lain. |
-| Q019 | Lapisan 10 dan 7 kubus. Total? | 17 | 10+7. |
-| Q020 | Rute 4 petak timur lalu 1 utara. Langkah ortogonal? | 5 | 4+1. |
+| G06R-M06-Q001 | Sisi kubus? | 6 | Hitung sisi unik. |
+| G06R-M06-Q002 | Rusuk kubus? | 12 | Rusuk unik. |
+| G06R-M06-Q003 | Titik sudut balok? | 8 | Pertemuan rusuk. |
+| G06R-M06-Q004 | Kubus termasuk balok khusus? | Ya | Tiga dimensi sama. |
+| G06R-M06-Q005 | Berapa sisi jaring-jaring kubus? | 6 persegi | Satu sisi untuk tiap arah. |
+| G06R-M06-Q006 | Apakah enam persegi yang tersusun 3×2 selalu menjadi jaring-jaring kubus? | Tidak | Saat dilipat sisi dapat bertabrakan/tidak menutup. |
+| G06R-M06-Q007 | Tampak depan balok 5×2×3 (panjang×lebar×tinggi)? | 5×3 | Panjang dan tinggi. |
+| G06R-M06-Q008 | Tampak atas balok 5×2×3? | 5×2 | Panjang dan lebar. |
+| G06R-M06-Q009 | Tampak samping balok 5×2×3? | 2×3 | Lebar dan tinggi. |
+| G06R-M06-Q010 | Tampak atas alas 2×2 memiliki berapa petak? | 4 | 2×2. |
+| G06R-M06-Q011 | Satu kubus ditambah di atas salah satu petak mengubah jejak tampak atas? | Tidak | Jejak tetap 4 petak. |
+| G06R-M06-Q012 | Kubus tertutup tetap bagian susunan? | Ya | Bangun 3D tetap ada meski tidak terlihat dari satu arah. |
+| G06R-M06-Q013 | B-4 pada peta berarti? | Baris B kolom 4 | Urutan label. |
+| G06R-M06-Q014 | Mengapa arah depan perlu ditetapkan? | Agar tampak tidak ambigu | Orientasi harus konsisten. |
+| G06R-M06-Q015 | Apakah satu tampak selalu cukup menentukan bangun? | Tidak | Bangun berbeda bisa punya satu tampak sama. |
+| G06R-M06-Q016 | Balok 4×3×2, tampak depan jika panjang 4 dan tinggi 2? | 4×2 | Gunakan dimensi sesuai arah. |
 
-## Miskonsepsi dan feedback
-| Error | Hint | Feedback |
-|---|---|---|
-| Menghitung hanya kubus terlihat | Periksa semua tampak | Kubus tersembunyi tetap dihitung. |
-| Menganggap tampak atas menunjukkan tinggi | Bedakan jejak dan tinggi | Tampak atas menunjukkan posisi kolom. |
-| Menghitung kubus dua kali | Tandai setiap kubus | Setiap kubus satuan dihitung tepat sekali. |
-| Menukar arah peta | Periksa legenda | Orientasi menentukan perubahan koordinat. |
-| Menganggap rute ortogonal sebagai diagonal | Pisahkan segmen | Jumlah langkah bukan jarak diagonal. |
+## 8. Miskonsepsi dan feedback
+| Error | Gejala | Hint | Feedback |
+|---|---|---|---|
+| E01 | Menganggap kubus bukan balok. | Apakah panjang, lebar dan tinggi boleh sama? | Kubus adalah balok khusus. |
+| E02 | Menganggap semua susunan enam persegi adalah jaring-jaring. | Coba lipat sisi ke enam arah. | Sisi tidak boleh bertabrakan dan harus menutup bangun. |
+| E03 | Menghapus kubus tersembunyi. | Periksa susunan dari arah lain. | Kubus yang tertutup tetap ada. |
+| E04 | Menukar tampak depan dan samping. | Arah mana yang ditetapkan sebagai depan? | Tetapkan orientasi sebelum menggambar. |
+| E05 | Menukar baris dan kolom. | Label huruf mewakili apa? | Gunakan urutan baris-kolom yang dinyatakan. |
 
-## Peta sesi
-| Sesi | Fokus | Bukti |
-|---|---|---|
-| M06-C1-O1 | Explain unsur kubus/balok dan kubus satuan | Label unsur |
-| M06-C1-O2 | Susun/urai bangun dan hitung per lapisan | Diagram lapisan |
-| M06-C1-O3 | Baca tiga tampak dan rekonstruksi | Rekonstruksi beralasan |
-| M06-C1-MANUAL | Klinik manipulatif dan kubus tersembunyi | Observasi guru |
-| M06-C2-O1 | Explain peta berpetak, koordinat dan legenda | Baca lokasi |
-| M06-C2-O2 | Rute multi-langkah | Jejak segmen |
-| M06-C2-O3 | Integrasi bangun dan peta | Model dan perhitungan |
-| M06-C2-MANUAL | Klinik transfer visualisasi | Lembar kerja |
+## 9. Peta sesi
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M06-C1-O1 | Online | Karakteristik kubus/balok dan jaring-jaring. | 10 item sifat dan net. |
+| M06-C1-O2 | Online | Konstruksi/dekomposisi susunan dan tiga tampak. | 10 visualisasi. |
+| M06-C1-O3 | Online | Peta berpetak dan lokasi. | 8 item baris/kolom. |
+| M06-C1-MANUAL | Manual | Klinik model ruang dan peta. | Model fisik dan observasi. |
+| M06-C2-O1 | Online | Rekonstruksi dari dua/tiga tampak. | Susunan beralasan. |
+| M06-C2-O2 | Online | Kubus tersembunyi dan hitung per lapisan. | Jumlah kubus tanpa hitung ganda. |
+| M06-C2-O3 | Online | Peta berpetak dan rute multi-langkah. | Lokasi/rute tepat. |
+| M06-C2-MANUAL | Manual | Klinik integrasi bangun dan peta. | Rubrik observasi. |
 
-## QA
-Verifikasi jumlah kubus dengan dua cara bila memungkinkan, konsistensi tiga tampak, label arah dan koordinat. Semua soal/metode masih kandidat sampai review akademik.
+## 10. Gerbang review
+Validasi semua jaring-jaring dengan model lipat, orientasi kamera, tampak dan peta. Ilustrasi harus memiliki teks alternatif dan tidak menyembunyikan informasi penting.
 
-
-## Cara Cepat CADAS — hitung per lapisan dan cek tiga tampak
-**Status: CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.** Pisahkan susunan menjadi lapisan yang tidak tumpang tindih, hitung isi tiap lapisan, jumlahkan, lalu cocokkan dengan tampak depan dan samping. Setiap kubus dihitung tepat sekali. Metode tidak boleh dipakai untuk menebak tinggi hanya dari tampak atas; gunakan semua tampak dan tandai kubus tersembunyi. Untuk peta, tetapkan orientasi lebih dahulu lalu catat perpindahan per segmen. Efisiensi harus diuji terhadap hitung satu per satu pada bangun setara; tidak boleh mengorbankan akurasi.
+## Alokasi kanonik dan bukti siklus kedua
+Mapping kanonik menetapkan 2 siklus (6 online + 2 manual). Siklus kedua memperkuat rekonstruksi multi-tampak, kubus tersembunyi, perhitungan per lapisan dan rute peta. Tidak boleh dikurangi menjadi 1 siklus tanpa revisi mapping oleh otoritas kurikulum.

@@ -1,16 +1,18 @@
 # THEMATIC CONCEPT — G06R-M07
-## Tema
-**Reporter Data Sekolah** — siswa mengumpulkan pilihan kegiatan/transportasi, menyajikan data dan menguji permainan peluang.
-## Alokasi
-1 siklus: 3 online + 1 klinik manual. Video singkat explain data dan animasi percobaan peluang dapat dipakai setelah review.
-## Peta delivery
-| Sesi | Hook/tujuan | Aktivitas | Bukti |
-|---|---|---|---|
-| M07-C1-O1 | Apa yang paling dipilih teman? | Tally, tabel frekuensi, piktogram | Frekuensi dan total |
-| M07-C1-O2 | Tunjukkan data dengan jujur | Diagram berskala, urutkan data | Grafik dan statistik |
-| M07-C1-O3 | Peluang berarti pasti? | Spinner/dadu virtual, bandingkan hasil | Penjelasan peluang vs hasil |
-| M07-C1-MANUAL | Klinik survei kelas | Kumpulkan data dan presentasikan | Rubrik komunikasi data |
-## Art direction
-Tampilkan sumber data, responden, label sumbu, satuan, skala dan legenda. Simulasi menandai hasil acak sebagai tidak deterministik. Hindari grafik yang mendistorsi skala.
-## Gerbang
-Rekonsiliasi data mentah/frekuensi; verifikasi ukuran statistik; pisahkan peluang teoritis dan empiris; review akademik dan QA teknis terpisah.
+
+## 1. Tema
+**Misi Analis Festival** — siswa mengumpulkan data pilihan kegiatan, membuat grafik, lalu menguji permainan spinner untuk membandingkan kemungkinan.
+
+## 2. Alokasi
+Satu siklus: tiga online + satu manual. Video tidak wajib; tabel, grafik dan spinner lebih tepat sebagai HTML interaktif.
+
+## 3. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
+|---|---|---|---|---|
+| M07-C1-O1 | “Kegiatan apa paling diminati?” Tabel frekuensi. | Tally interaktif. | Kelompokkan data dan hitung frekuensi. | Tabel benar. |
+| M07-C1-O2 | “Grafik mana yang sesuai?” Piktogram/diagram batang. | Builder grafik. | Gunakan kunci dan skala. | Grafik dan interpretasi. |
+| M07-C1-O3 | “Warna mana lebih mungkin?” Peluang. | Spinner. | Identifikasi sektor, lakukan percobaan, bandingkan kemungkinan. | Kesimpulan tidak absolut. |
+| M07-C1-MANUAL | “Kumpulkan data nyata.” Transfer. | Form kelas dan spinner fisik. | Siswa membuat grafik dan menjelaskan. | Observasi guru. |
+
+## 4. QA
+Dataset, tabel dan grafik harus sama. Skala terlihat, piktogram memiliki kunci, spinner memakai sektor sesuai ukuran yang dinyatakan. Feedback tidak boleh menyamakan frekuensi dengan kepastian.

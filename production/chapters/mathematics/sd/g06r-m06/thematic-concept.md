@@ -1,20 +1,29 @@
 # THEMATIC CONCEPT — G06R-M06
-## Tema
-**Arsitek Kota Mini** — siswa merancang bangunan mini dan membaca peta kawasan. Tema membantu orientasi ruang, bukan mengubah aturan geometri.
-## Alokasi kanonis
-2 siklus: 6 online + 2 manual. Video explain utama untuk model bangun ruang dan orientasi peta; finalisasi setelah review.
-## Peta pengalaman
-| Sesi | Hook/tujuan | Visual/aktivitas | Bukti |
-|---|---|---|---|
-| M06-C1-O1 | Bangun menara kubus; mengenali kubus/balok dan unsur | Model 3D berlabel sisi, rusuk, titik sudut | Label dan klasifikasi |
-| M06-C1-O2 | Hitung bahan; susun bangun per lapisan | Layer toggle, tandai kubus | Jumlah dan jejak hitung |
-| M06-C1-O3 | Tebak bangun dari tiga arah | Tampak atas/depan/samping sinkron | Rekonstruksi dan alasan |
-| M06-C1-MANUAL | Klinik model fisik dan kubus tersembunyi | Kubus satuan/kertas grid | Observasi guru |
-| M06-C2-O1 | Temukan lokasi proyek | Peta dengan legenda dan kompas | Koordinat |
-| M06-C2-O2 | Rute kendaraan bahan | Animasi rute per segmen | Jejak rute |
-| M06-C2-O3 | Rancang kawasan | Tantangan desain mini | Model, jumlah kubus, lokasi |
-| M06-C2-MANUAL | Klinik transfer dan presentasi | Siswa menjelaskan model/rute | Rubrik komunikasi |
-## Arahan media
-Model 3D dapat diputar/dipecah lapisan. Tampak ortogonal diberi label; peta selalu menampilkan arah dan legenda. Jangan gunakan perspektif artistik sebagai pengganti tampak teknis.
-## Gerbang
-Model diverifikasi; semua soal punya validator; narasi sesuai raw materials; review akademik, QA teknis dan persetujuan owner dicatat terpisah.
+
+## 1. Tema
+**Misi Perancang Rak dan Denah** — siswa membangun rak dari kubus/balok, membaca tiga tampak, dan memberi koordinat lokasi barang.
+
+## 2. Alokasi
+Dua siklus: enam online + dua manual, sesuai mapping kanonik. Model 3D interaktif dan peta berpetak menjadi media utama; video opsional setelah review akademik.
+
+## 3. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
+|---|---|---|---|---|
+| M06-C1-O1 | “Bentuk apa yang bisa dilipat?” Karakteristik dan jaring-jaring. | Model lipat 3D. | Uji susunan sisi dan identifikasi. | Jaring-jaring valid. |
+| M06-C1-O2 | “Apa yang terlihat dari tiga arah?” Konstruksi dan tampak. | Viewer 3D. | Putar orientasi, buat tampak atas/depan/samping. | Tiga tampak konsisten. |
+| M06-C1-O3 | “Di petak mana rak berada?” Peta. | Grid interaktif. | Baca koordinat dan arah. | Lokasi tepat. |
+| M06-C1-MANUAL | “Bangun dan jelaskan.” Klinik model ruang. | Kubus fisik dan denah. | Siswa membuat model dan instruksi lokasi. | Observasi guru. |
+| M06-C2-O1 | Explain retrieval: dari tampak ke rekonstruksi susunan. | Viewer 3D. | Bandingkan dua susunan dengan satu tampak sama. | Alasan/diagram. |
+| M06-C2-O2 | Kubus tersembunyi dan hitung per lapisan. | Lapisan transparan. | Hitung tanpa hitung ganda. | Jumlah kubus. |
+| M06-C2-O3 | Peta dan rute multi-langkah. | Grid interaktif. | Baca legenda/orientasi/baris-kolom. | Rute dan lokasi. |
+| M06-C2-MANUAL | Klinik rekonstruksi dan navigasi. | Kubus fisik/peta kelas. | Bangun dari beberapa tampak dan jelaskan rute. | Rubrik guru. |
+| M06-C2-O1 | Explain retrieval: dari tampak ke rekonstruksi susunan. | Viewer 3D. | Bandingkan dua susunan dengan satu tampak sama. | Alasan/diagram. |
+| M06-C2-O2 | “Berapa kubus tersembunyi?” Lapisan dan volume kubus satuan. | Lapisan transparan. | Hitung per lapisan tanpa hitung ganda. | Jumlah kubus. |
+| M06-C2-O3 | “Rute mana paling tepat?” Peta dan rute multi-langkah. | Grid interaktif. | Baca legenda, orientasi dan urutan baris-kolom. | Rute dan lokasi. |
+| M06-C2-MANUAL | Klinik rekonstruksi dan navigasi. | Kubus fisik/peta kelas. | Bangun dari beberapa tampak dan jelaskan rute. | Rubrik guru. |
+
+## 4. QA visual
+Kamera dan arah depan harus eksplisit; jaring-jaring harus dapat dilipat tanpa overlap; grid peta harus konsisten. Sediakan akses keyboard dan deskripsi teks.
+
+## 5. Siklus kedua dan pengayaan
+Siklus kedua memperdalam rekonstruksi dari beberapa tampak, kubus tersembunyi, hitung per lapisan, dan navigasi peta berpetak. Tidak memperkenalkan rumus volume/luas permukaan kompleks yang berada di luar mapping bab.
