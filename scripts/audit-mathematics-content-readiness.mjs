@@ -4,10 +4,12 @@ import path from "node:path";
 const ROOTS = [
   "production/chapters/mathematics/sd",
   "production/chapters/mathematics/smp",
+  "production/chapters/mathematics/tka-sd",
+  "production/chapters/mathematics/tka-smp",
 ];
 const PLAN = "production/curriculum/mathematics/regular/grade-4-9-session-planning.md";
 const PLACEHOLDER = /\b(?:PENDING(?:_[A-Z0-9_]+)?|TODO|TBD|PLACEHOLDER)\b|\[ISI[^\]]*\]/i;
-const SESSION_ROW = /^\|\s*(?:M\d{2}-C\d-(?:O[123]|MANUAL)|H\d{2}|O\d+(?:\s*\/\s*H\d{2})?)\s*\|/;
+const SESSION_ROW = /^\|\s*(?:(?:M\d{2}|T[69]M-\d{2})-C\d-(?:O[123]|MANUAL)|H\d{2}|O\d+(?:\s*\/\s*H\d{2})?)\s*\|/;
 
 function walkChapters(dir, result = []) {
   if (!fs.existsSync(dir)) return result;
@@ -54,7 +56,7 @@ function countSessionHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) count += countSessionHtml(full);
-    else if (entry.name.toLowerCase().endsWith(".html") && /M\d{2}-C\d+-O[123]/i.test(entry.name)) count += 1;
+    else if (entry.name.toLowerCase().endsWith(".html") && /(?:M\d{2}|T[69]M-\d{2})-C\d+-O[123]/i.test(entry.name)) count += 1;
   }
   return count;
 }
@@ -146,7 +148,7 @@ const summary = {
 };
 const byGrade = {};
 for (const item of chapters) {
-  const grade = (item.code.match(/^G\d{2}/)?.[0] ?? item.code.match(/^G\d{2}R/)?.[0] ?? "OTHER");
+  const grade = (item.code.match(/^G\d{2}R?/)?.[0] ?? item.code.match(/^T[69]M/)?.[0] ?? "OTHER");
   byGrade[grade] ??= { chapters: 0, ready: 0, gaps: 0 };
   byGrade[grade].chapters += 1;
   if (item.status === "READY_FOR_ACADEMIC_REVIEW") byGrade[grade].ready += 1;
@@ -158,7 +160,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   canonicalPlan: PLAN,
   status: summary.invalid ? "INVALID" : summary.contentGaps ? "GAPS_FOUND" : "READY_FOR_ACADEMIC_REVIEW_WITH_APPROVAL_GATES",
-  scope: "Matematika Reguler G04-G09; TKA terpisah",
+  scope: "Matematika Reguler G04-G09 dan TKA Matematika SD Kelas 6 / SMP Kelas 9",
   summary,
   byGrade,
   chapters,
