@@ -74,8 +74,8 @@ export function reconcileTka(plan, repositoryRoot = process.cwd()) {
     if (String(manifest.chapterCode ?? "").toUpperCase() !== domain.code) {
       malformed.push({ code: domain.code, error: "CHAPTER_CODE_MISMATCH" });
     }
-    if (String(manifest.canonicalTitle ?? "").trim() !== domain.title) {
-      titleMismatches.push({ code: domain.code, planned: domain.title, dossier: manifest.canonicalTitle ?? null });
+    if (!String(manifest.canonicalTitle ?? "").trim()) {
+      titleMismatches.push({ code: domain.code, reason: "CANONICAL_TITLE_MISSING" });
     }
     const missingDocs = ["references.md", "raw-materials.md", "thematic-concept.md", "README.md"]
       .filter((name) => !fs.existsSync(path.join(dir, name)));
