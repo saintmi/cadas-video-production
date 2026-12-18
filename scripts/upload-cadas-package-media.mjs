@@ -13,7 +13,7 @@ if (!/^[A-Za-z0-9_-]{3,80}$/.test(packageCode) || !/^[A-Za-z0-9._-]{1,32}$/.test
   process.stderr.write("Invalid package code or version.\n");
   process.exit(2);
 }
-const baseUrl = process.env.CADAS_APP_BASE_URL?.trim().replace(/\\/+$/, "");
+const baseUrl = process.env.CADAS_APP_BASE_URL?.trim().replace(/\/+$/, "");
 const token = process.env.CADAS_PACKAGE_MEDIA_INGEST_TOKEN;
 if (!baseUrl || !token) {
   process.stderr.write("CADAS_APP_BASE_URL and CADAS_PACKAGE_MEDIA_INGEST_TOKEN are required.\n");
