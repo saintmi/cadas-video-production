@@ -78,6 +78,24 @@ Untuk seluruh kompetensi bab ini tidak ada satu shortcut yang selalu lebih cepat
 | G05-M04-Q015 | Benar/salah: 1/4 + 2/4 = 3/8. | Salah; 3/4 | Penyebut tidak dijumlahkan. |
 | G05-M04-Q016 | Gambarkan 5/4 pada garis bilangan. | 1 1/4 | Satu keseluruhan dan seperempat lagi. |
 
+
+| G05-M04-Q017 | Model 2/5 diperbesar menjadi 4/10. Apakah nilainya berubah? | Tidak | Pembilang dan penyebut dikali 2. |
+| G05-M04-Q018 | Bandingkan 5/6 dan 5/8. | 5/6 > 5/8 | Pembilang sama; per enam lebih besar. |
+| G05-M04-Q019 | Hitung 1/4 + 2/8. | 1/2 | 1/4=2/8; total 4/8=1/2. |
+| G05-M04-Q020 | Hitung 5/6 − 1/3. | 1/2 | 1/3=2/6; 3/6=1/2. |
+| G05-M04-Q021 | Hitung 2 1/4 + 1 2/4. | 3 3/4 | Jumlahkan bagian bulat dan pecahan; tidak perlu regroup. |
+| G05-M04-Q022 | Hitung 3 1/5 − 1 3/5. | 1 3/5 | Regroup 3 1/5 menjadi 2 6/5; kurangi 1 3/5. |
+| G05-M04-Q023 | Ibu memakai 3/8 kg tepung lalu 1/4 kg. Total? | 5/8 kg | 1/4=2/8; 3/8+2/8=5/8. |
+| G05-M04-Q024 | Pita 7/10 m dipotong 2/5 m. Sisa? | 3/10 m | 2/5=4/10; 7/10−4/10=3/10. |
+| G05-M04-Q025 | Mengapa 1/3 + 1/4 bukan 2/7? | Penyebut menyatakan ukuran bagian | Samakan ukuran bagian sebelum menjumlahkan. |
+| G05-M04-Q026 | Pilih cara memeriksa 5/6−1/3=1/2. | 1/2+1/3=5/6 | Operasi penjumlahan balik. |
+| G05-M04-Q027 | Hitung 2/3 + 3/9. | 1 | 2/3=6/9; total 9/9. |
+| G05-M04-Q028 | Hitung 1 3/4 − 3/4. | 1 | 7/4−3/4=4/4. |
+| G05-M04-Q029 | Mana lebih dekat ke 1: 7/8 atau 5/6? | 7/8 | Jaraknya 1/8 dibanding 1/6; 1/8 lebih kecil. |
+| G05-M04-Q030 | Satu resep perlu 2/3 cangkir susu, resep lain 1/6. Total? | 5/6 cangkir | 2/3=4/6; total 5/6. |
+| G05-M04-Q031 | Siswa menghitung 2/5+1/5=3/10. Apa koreksinya? | 3/5 | Penyebut tetap karena ukuran bagian sama. |
+| G05-M04-Q032 | Apakah 4/6 dan 2/3 berada pada titik sama di garis bilangan? | Ya | Pecahan senilai menunjukkan nilai sama. |
+
 ## 8. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -86,13 +104,23 @@ Untuk seluruh kompetensi bab ini tidak ada satu shortcut yang selalu lebih cepat
 | E03 | Membuat pecahan senilai dengan mengubah hanya pembilang. | Apa yang harus tetap sama pada ukuran bagian? | Kalikan pembilang dan penyebut dengan bilangan sama. |
 | E04 | Membandingkan pecahan campuran hanya dari pembilang. | Bandingkan bagian bilangan bulat lebih dulu. | Setelah bagian bulat sama, bandingkan bagian pecahan. |
 
-## 9. Peta sesi
-| Sesi | Jenis | Fokus | Bukti |
+## 9. Peta sesi kanonis — 2 siklus / 8 sesi
+**Siklus 1 — makna, representasi, kesetaraan dan perbandingan**
+| Sesi | Jenis | Fokus penjelasan/aktivitas | Bukti |
 |---|---|---|---|
-| M04-C1-O1 | Online | Makna pecahan, model area/garis bilangan dan pecahan senilai. | 10 representasi dan identifikasi. |
-| M04-C1-O2 | Online | Membandingkan/mengurutkan pecahan dan pecahan campuran. | 10 item dengan alasan representasi. |
-| M04-C1-O3 | Online | Tambah-kurang pecahan dengan penyebut sama/kelipatan sederhana. | 8 item dan model penyebut sama. |
-| M04-C1-MANUAL | Manual | Klinik model visual, strategi penyebut sama dan penjelasan. | Lembar kerja dan observasi guru. |
+| M04-C1-O1 | Online Explain | Pecahan sebagai bagian sama besar; pembilang/penyebut; model area dan garis bilangan. | Siswa membuat model dan menempatkan pecahan. |
+| M04-C1-O2 | Online Guided Practice | Pecahan senilai; mengalikan/membagi pembilang dan penyebut dengan bilangan sama. | Menemukan dan memeriksa pecahan senilai. |
+| M04-C1-O3 | Online Apply & Reason | Membandingkan/mengurutkan pecahan dan pecahan campuran dengan model/benchmark. | Urutan dan alasan, bukan tebakan simbol. |
+| M04-C1-MANUAL | Manual Clinic | Klinik representasi, ukuran keseluruhan, dan miskonsepsi penyebut. | Lembar kerja individual dan observasi. |
+
+**Siklus 2 — operasi pecahan**
+| Sesi | Jenis | Fokus penjelasan/aktivitas | Bukti |
+|---|---|---|---|
+| M04-C2-O1 | Online Explain mikro | Retrieval pecahan senilai; model penjumlahan/pengurangan saat penyebut sama dan berbeda (kelipatan sederhana). | Diagram bagian dan langkah menyamakan penyebut. |
+| M04-C2-O2 | Online Guided Practice | Penjumlahan/pengurangan pecahan dan pecahan campuran; regrouping jika diperlukan. | Langkah hitung dan cek dengan operasi balik. |
+| M04-C2-O3 | Online Apply & Reason | Soal konteks beberapa porsi; memilih representasi, memperkirakan dan memeriksa kewajaran. | Penyelesaian kontekstual dengan alasan. |
+| M04-C2-MANUAL | Manual Clinic | Diagnosis kesulitan operasi, regrouping, dan transfer ke soal baru. | Catatan guru dan lembar remedial/pengayaan. |
 
 ## 10. Gerbang review
-Periksa kesesuaian representasi, batas operasi, kunci dan validator. Keputusan NO_VALID_SHORTCUT_CANDIDATE harus direview; jangan mengganti dengan trik yang tidak menjaga makna pecahan.
+Periksa representasi, batas operasi, kunci dan validator. Pastikan C2-O1 tetap memberi penjelasan mikro untuk subtopik operasi (bukan mengulang bab dari nol). Keputusan NO_VALID_SHORTCUT_CANDIDATE harus direview; jangan mengganti dengan trik yang tidak menjaga makna pecahan.
+
