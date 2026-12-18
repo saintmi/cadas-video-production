@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "check": "g04-pilot-preflight-summary",
+  "generatedAt": "2026-12-18T06:57:02.583Z",
+  "result": "PASS_WITH_RELEASE_GATES_OPEN",
+  "scope": {
+    "chapters": 9,
+    "sessions": 48,
+    "online": 36,
+    "manual": 12
+  },
+  "structuralFailureCount": 0,
+  "approvalWarningCount": 36,
+  "chapterCodes": [
+    "G04-M01",
+    "G04-M02",
+    "G04-M03",
+    "G04-M04",
+    "G04-M05",
+    "G04-M06",
+    "G04-M07",
+    "G04-M08",
+    "G04-M09"
+  ],
+  "allAcademicReviews": "PENDING",
+  "allExternalAudits": "NOT_RUN",
+  "allOwnerReviews": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
+  "verifiedPublicationRecords": 0
+}
