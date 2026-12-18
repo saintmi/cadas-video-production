@@ -35,7 +35,8 @@
     "ai:g04:source-fingerprint": "node scripts/g04-ai-source-fingerprint.mjs",
     "ai:g04:enqueue": "node scripts/enqueue-g04-ai-session.mjs",
     "canva:export-import": "npm run worker:build && node dist-worker/worker/canva-export-import.js",
-    "voice:preflight": "node scripts/voice-runtime-preflight.mjs"
+    "voice:preflight": "node scripts/voice-runtime-preflight.mjs",
+    "media:upload:cadas": "node scripts/upload-cadas-package-media.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
