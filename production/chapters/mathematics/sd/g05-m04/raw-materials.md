@@ -56,7 +56,7 @@ Untuk seluruh kompetensi bab ini tidak ada satu shortcut yang selalu lebih cepat
 1. 4/6 disederhanakan menjadi 2/3 dengan membagi pembilang dan penyebut oleh 2.
 2. Urutkan 1/2, 3/4, 2/3: 1/2=6/12; 2/3=8/12; 3/4=9/12; urutan naik 1/2, 2/3, 3/4.
 3. 1 1/4 + 1/2 = 1 1/4 + 2/4 = 1 3/4.
-4. 2 1/3 − 1 2/3: ubah 2 1/3 menjadi 1 4/3; kurangi 1 2/3 = 1 2/3. Hasil 2/3. Cek: 1 2/3 + 2/3 = 2 1/3.
+4. 2 1/3 − 1 2/3: ubah 2 1/3 menjadi 1 4/3; kurangi 1 2/3 sehingga bagian bulat habis dan tersisa 2/3. Cek: 1 2/3 + 2/3 = 2 1/3.
 
 ## 7. Bank soal dan validator
 | ID | Soal | Jawaban | Validator |
