@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Bilangan sampai 1.000.000 dan uang",
-  "thematicTitleProposal": "Misi Bilangan cacah sampai 1.000.000 dan uang",
+  "thematicTitleProposal": "Misi Kasir Super",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Nilai tempat, komposisi/dekomposisi, operasi cacah sampai 100.000, estimasi, masalah uang dan konteks multi-langkah.",
     "prerequisites": "Nilai tempat sampai 10.000; pemilihan operasi dan pemeriksaan kewajaran."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,10 +33,12 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Kompensasi ke bilangan bulat mudah",
+    "domain": "Penjumlahan/pengurangan ketika salah satu bilangan dekat dengan kelipatan 10, 100, 1.000 atau 10.000",
     "approvalRequired": true
   },
-  "dossierTitleAlias": "Bilangan cacah sampai 1.000.000 dan uang",
+  "dossierTitleAlias": "Bilangan sampai 1.000.000 dan uang",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
