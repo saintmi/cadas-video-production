@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Pengukuran, keliling, luas dan sudut",
-  "thematicTitleProposal": "Misi Pengukuran, keliling, luas dan sudut",
+  "thematicTitleProposal": "Misi Desainer Ruang",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -15,32 +15,34 @@
     "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md"
   },
   "scope": {
-    "mappingStatement": "Keliling/luas segitiga, segiempat, segi banyak dan gabungan; durasi waktu; mengukur sudut pada bangun atau dua garis berpotongan.",
-    "prerequisites": "Satuan persegi; membedakan keliling/luas; sudut sebagai besar putaran."
+    "mappingStatement": "Keliling/luas segitiga, segiempat, segi banyak dan gabungan; durasi waktu; sudut pada bangun atau dua garis berpotongan.",
+    "prerequisites": "Satuan panjang dan persegi, perkalian, membaca jam, sudut siku-siku."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
-    "onlineSessionCount": "ALLOCATED_6",
-    "manualSessionCount": "ALLOCATED_2",
-    "sessionCycleCount": 2,
+    "videoCount": "2 candidate videos; confirm after academic review",
+    "onlineSessionCount": "ALLOCATED_3",
+    "manualSessionCount": "ALLOCATED_1",
+    "sessionCycleCount": 1,
     "sessionPlanSource": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Uraikan bangun gabungan, hitung bagian, cek batas luar",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Pengukuran, keliling, luas dan sudut",
   "sessionArchitecture": {
-    "cycles": 2,
-    "onlineSessions": 6,
-    "manualSessions": 2,
-    "totalSessions": 8,
+    "cycles": 1,
+    "onlineSessions": 3,
+    "manualSessions": 1,
+    "totalSessions": 4,
     "status": "CANONICAL_ALLOCATION_RECONCILED_PENDING_ACADEMIC_VALIDATION",
     "source": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   }
