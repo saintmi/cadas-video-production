@@ -19,3 +19,8 @@ Dua siklus (6 HTML online + 2 manual). TKA SD memakai pilihan ganda dan pilihan 
 
 ## 3. Desain visual dan QA
 Keseluruhan harus sama ukuran; garis bilangan harus berskala sama; desimal memakai koma Indonesia; persen selalu jelas berarti per seratus. Distraktor harus mewakili miskonsepsi yang masuk akal, bukan permainan kata.
+
+
+## Video dan delivery sesi
+- Video: HTML interaktif menjadi media utama pada draft pertama; video tidak wajib dan hanya dibuat bila review akademik menunjukkan kebutuhan demonstrasi visual yang tidak cukup dijelaskan lewat HTML.
+- Sesi: 2 siklus, masing-masing tiga sesi online (Explain, Guided Practice, Apply & Reason) dan satu klinik manual.
