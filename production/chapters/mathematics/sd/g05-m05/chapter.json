@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Desimal dan persen",
-  "thematicTitleProposal": "Misi Desimal dan persen",
+  "thematicTitleProposal": "Misi Label Harga",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -15,17 +15,17 @@
     "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md"
   },
   "scope": {
-    "mappingStatement": "Mengubah pecahan ke bentuk lain; membandingkan/mengurutkan desimal satu angka di belakang koma; persen sebagai representasi bagian dari seratus dan konteks uang sederhana.",
-    "prerequisites": "Nilai tempat desimal; jangan mengajarkan konversi sebagai trik tanpa makna."
+    "mappingStatement": "Mengubah pecahan ke bentuk lain; membandingkan/mengurutkan desimal satu angka di belakang koma; persen sebagai bagian dari seratus dan konteks uang sederhana.",
+    "prerequisites": "Nilai tempat bilangan cacah, pecahan sederhana, makna bagian dari keseluruhan."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "1 candidate video or HTML-only demonstration; confirm after review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "NO_VALID_SHORTCUT_CANDIDATE",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Desimal dan persen",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
