@@ -19,3 +19,8 @@ Dua siklus (6 HTML online + 2 manual). Siklus pertama fokus bilangan cacah; sikl
 
 ## 3. Desain visual dan QA
 Pisahkan informasi yang diketahui, operasi dan pertanyaan. Animasi kelompok harus mempertahankan jumlah keseluruhan. Uji urutan operasi dan satuan; jangan memberi petunjuk jawaban lewat warna/posisi opsi.
+
+
+## Video dan delivery sesi
+- Video: HTML interaktif menjadi media utama pada draft pertama; video tidak wajib dan hanya dibuat bila review akademik menunjukkan kebutuhan demonstrasi visual yang tidak cukup dijelaskan lewat HTML.
+- Sesi: 2 siklus, masing-masing tiga sesi online (Explain, Guided Practice, Apply & Reason) dan satu klinik manual.
