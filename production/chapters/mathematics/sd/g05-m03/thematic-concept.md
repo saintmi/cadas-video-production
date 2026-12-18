@@ -1,63 +1,27 @@
 # THEMATIC CONCEPT — G05-M03
 
-## 1. Tema dan identitas
-- Judul akademik: Faktor, kelipatan, KPK dan FPB
-- Tema/judul pemikat usulan: **Misi Faktor, kelipatan, KPK dan FPB** (PROPOSED)
-- Jalur: Reguler · Kelas 5 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu faktor/kelipatan, faktorisasi, kpk/fpb, masalah periodik dan pengelompokan.
+## 1. Tema
+**Festival Jadwal dan Paket** — siswa membantu panitia festival menyusun jadwal kegiatan berulang dan membuat paket perlengkapan yang sama banyak tanpa sisa. Tema masih usulan owner.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Alokasi
+Satu siklus: tiga HTML online dan satu klinik manual. Dua video kandidat: faktorisasi prima/KPK-FPB dan pemilihan KPK atau FPB dalam konteks. Durasi ditetapkan dari naskah final.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Alur siswa
+- O1: meja sortir kartu faktor dan kelipatan; siswa mengelompokkan prima/komposit.
+- O2: pohon faktor/diagram pembagian prima; siswa menghitung KPK dan FPB.
+- O3: kalender festival dan paket perlengkapan; siswa menentukan apakah masalah membutuhkan KPK atau FPB.
+- Manual: guru memberi dua konteks yang mirip; siswa menjelaskan alasan memilih operasi berbeda.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+## 4. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| M03-C1-O1 | “Apa saja ukuran paket yang mungkin?” Memahami faktor, kelipatan dan prima. | Kartu bilangan interaktif. | Pasangan faktor, daftar kelipatan, klasifikasi. | Daftar dan alasan. |
+| M03-C1-O2 | “Dua jadwal harus bertemu.” Menentukan KPK/FPB melalui faktorisasi prima. | Video demonstrasi + pohon faktor. | Uraikan, pilih pangkat, cek hasil. | Faktorisasi dan jawaban. |
+| M03-C1-O3 | “Jadwal atau paket?” Memetakan cerita ke KPK/FPB. | Kalender dan simulator paket. | Pilih operasi, hitung, jelaskan konteks. | Alasan dan hasil. |
+| M03-C1-MANUAL | “Jelaskan pilihanmu.” Transfer ke konteks baru. | Lembar kerja. | Diskusi terarah dan pemecahan masalah. | Observasi guru. |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 5. Art direction dan interaksi
+Tampilkan pohon faktor dengan cabang yang jelas dan penanda pangkat. Pada konteks KPK gunakan garis waktu; pada FPB gunakan kelompok/paket. Jangan memakai ikon yang membuat siswa memilih berdasarkan tampilan tanpa membaca struktur masalah.
+
+## 6. QA dan approval
+Uji semua faktorisasi, KPK/FPB dengan validator independen, dan cek balik ke konteks. Judul, metode dan video menunggu persetujuan akademik/owner; HTML siswa tidak memuat kunci privat.

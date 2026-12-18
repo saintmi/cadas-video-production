@@ -1,15 +1,3 @@
 # G05-M03 — Faktor, kelipatan, KPK dan FPB
 
-**Matematika · Reguler · Kelas 5 SD**
-
-Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim materi, metode, soal, video atau HTML telah selesai.
-
-## Tiga dokumen kerja
-- [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
-- [raw-materials.md](raw-materials.md) — isi akademik, metode inti, soal/kunci dan feedback.
-- [thematic-concept.md](thematic-concept.md) — tema, jumlah media/sesi, delivery, visual dan teknik latihan.
-
-## Status awal
-Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
-
-Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+Draft materi lengkap untuk review akademik: faktor, kelipatan, bilangan prima, faktorisasi prima, KPK/FPB, 16 item dan validator, miskonsepsi/hint, tiga sesi online dan satu klinik manual. Metode masih kandidat; belum ada HTML/video rilis.
