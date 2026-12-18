@@ -3720,3 +3720,13 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - Main app integration remains open: the existing package upload route stores a single HTML file in Vercel Blob and does not yet ingest referenced MP4 assets. Implement and test an approved server-to-server media ingestion path before uploading the package into the CADAS app. Do not set a temporary `vercel.run` URL as the package `contentUri`.
 - G04 preflight remains `PASS_WITH_RELEASE_GATES_OPEN`: 9 chapters / 48 sessions, 0 structural failures, 36 approval/publication warnings. Academic review, external audit, owner approval, two teacher trials, two student trials, durable media storage and Full Release remain open.
 - No production app deployment, database migration, production queue activation, worker scaling or YouTube publication occurred.
+
+
+## 24.37 — Dedicated CADAS App MP4 ingest credential and uploader (2026-12-18)
+
+**Implementation PR:** [#63](https://github.com/saintmi/cadas-video-production/pull/63) — open, CI pending.
+
+- Created the dedicated Production-only sensitive variable `CADAS_PACKAGE_MEDIA_INGEST_TOKEN`; its value is shared only with CADAS App through Vercel environment configuration and is never logged or printed.
+- Added `CADAS_APP_BASE_URL=https://lescadas.site` for the canonical app origin.
+- Added `scripts/upload-cadas-package-media.mjs` and `npm run media:upload:cadas`. The helper requires HTTPS, package code/version, a non-empty MP4 <=250 MiB, computes SHA-256, authenticates with the dedicated Bearer token, and verifies the returned receipt.
+- Upload remains explicit/manual; no automatic publish, DB registration, deployment or YouTube action is triggered. After both PRs pass CI, the first controlled ingest must validate Blob availability, exact SHA-256 and URL reachability before the generated HTML is rewritten to the durable media URL.
