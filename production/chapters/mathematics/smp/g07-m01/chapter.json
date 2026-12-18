@@ -6,7 +6,7 @@
   "level": "smp",
   "grade": "Kelas 7 SMP",
   "canonicalTitle": "Bilangan bulat dan rasional",
-  "thematicTitleProposal": "Misi Bilangan bulat dan rasional",
+  "thematicTitleProposal": "Misi Suhu dan Ketinggian",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Garis bilangan, urutan, nilai mutlak secara intuitif, operasi bilangan bulat/pecahan/desimal, sifat operasi dan estimasi.",
     "prerequisites": "Operasi bilangan cacah dan pecahan SD; makna negatif dan aturan tanda."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Garis bilangan untuk tambah/kurang; aturan tanda untuk kali/bagi",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Bilangan bulat dan rasional",
   "sessionArchitecture": {
     "cycles": 2,
     "onlineSessions": 6,

@@ -1,15 +1,3 @@
 # G07-M01 — Bilangan bulat dan rasional
 
-**Matematika · Reguler · Kelas 7 SMP**
-
-Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim materi, metode, soal, video atau HTML telah selesai.
-
-## Tiga dokumen kerja
-- [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
-- [raw-materials.md](raw-materials.md) — isi akademik, metode inti, soal/kunci dan feedback.
-- [thematic-concept.md](thematic-concept.md) — tema, jumlah media/sesi, delivery, visual dan teknik latihan.
-
-## Status awal
-Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
-
-Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+Draft akademik siap review untuk 2 siklus (6 online +2 manual). Mencakup garis bilangan, nilai mutlak, operasi bilangan bulat/rasional, sifat operasi, estimasi, 24 item/validator dan miskonsepsi/hint. Belum ada HTML/MP4 atau persetujuan akademik.
