@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD_NOT_RELEASED",
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4C",
+  "sourceCommit": "7325539064da8657dd3e0a6dabd83cfe280a74ca",
+  "renderer": "HyperFrames 0.10.46",
+  "audio": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "durationSeconds": 415.47,
+    "bytes": 19942604,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb"
+  },
+  "video": {
+    "file": "exports/M01-C1-O1-hyperframes-candidate-v4c.mp4",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "durationSeconds": 415.5,
+    "bytes": 25166131,
+    "sha256": "83aa111efb4ac86b7539a95294f46015a7284b88a5f5c39ba42f7f0d8a8d5859",
+    "preRender": "PASS",
+    "postRender": "PASS",
+    "blackFrames": 0,
+    "frozenFrames": 0,
+    "audioPeakDbfs": -1
+  },
+  "scenePlan": {
+    "file": "hyperframes-scene-plan-candidate-v4c.json",
+    "sha256": "2f02ae7dc59b07d12d7db4dd33c12b2cf58507dd260d1f3bdc9a4c29f0fd23e7",
+    "canonicalPlanSha256": "12b23c77dbc4cb15e92b88f7342694a9be80bcf9114889c72705f30e02229fae",
+    "scenes": 11,
+    "targetDurationMs": 360000,
+    "actualDurationMs": 415470,
+    "varianceMs": 55470
+  },
+  "releaseGates": {
+    "status": "OPEN",
+    "durationDecision": "PENDING",
+    "htmlCheckpointIntegration": "PENDING",
+    "teacherTrial": "PENDING",
+    "studentTrial": "PENDING",
+    "academicAndOwnerApproval": "PENDING",
+    "g04BatchQa": "PENDING",
+    "durableArtifactRetention": "PENDING"
+  }
+}
