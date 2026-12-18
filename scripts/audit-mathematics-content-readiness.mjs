@@ -71,6 +71,7 @@ function auditChapter(item) {
   const rawRows = sessionRows(raw);
   const themeRows = sessionRows(theme);
   const htmlFiles = countFiles(path.join(directory, "outputs"), ".html");
+  const studentHtmlFiles = countFiles(path.join(directory, "outputs", "student-html"), ".html");
   const mp4Files = countFiles(path.join(directory, "outputs"), ".mp4");
   const missingDocs = ["raw-materials.md", "thematic-concept.md", "references.md", "README.md"]
     .filter((name) => !fs.existsSync(path.join(directory, name)));
@@ -105,6 +106,7 @@ function auditChapter(item) {
       rawSessionRows: rawRows,
       themeSessionRows: themeRows,
       htmlFiles,
+      studentHtmlFiles,
       mp4Files,
       academicReview: manifest.academicReview?.status ?? "PENDING",
       externalAudit: manifest.externalAudit?.status ?? "PENDING",
@@ -125,6 +127,7 @@ const summary = {
   approvalGatesOpen: chapters.filter((item) => item.reviewGates?.length).length,
   invalid: chapters.filter((item) => item.status === "INVALID").length,
   htmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.htmlFiles ?? 0), 0),
+  studentHtmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.studentHtmlFiles ?? 0), 0),
   mp4Files: chapters.reduce((sum, item) => sum + (item.evidence?.mp4Files ?? 0), 0),
 };
 const byGrade = {};
