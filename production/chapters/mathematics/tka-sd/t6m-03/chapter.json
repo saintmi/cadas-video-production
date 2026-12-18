@@ -6,7 +6,7 @@
   "level": "tka-sd",
   "grade": "TKA SD Kelas 6",
   "canonicalTitle": "Faktor, kelipatan, KPK dan FPB bilangan asli",
-  "thematicTitleProposal": "Misi Faktor, kelipatan, KPK dan FPB bilangan asli",
+  "thematicTitleProposal": "Misi Jadwal dan Paket",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Faktorisasi sederhana dan pemilihan KPK/FPB dalam konteks periodik/pengelompokan.",
     "prerequisites": "Memilih model KPK atau FPB dari cerita; bukan sekadar hafalan algoritma."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video candidate only after academic review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Prime factorization: KPK uses highest exponents; FPB uses common lowest exponents",
     "approvalRequired": true
   },
   "sessionArchitecture": {
