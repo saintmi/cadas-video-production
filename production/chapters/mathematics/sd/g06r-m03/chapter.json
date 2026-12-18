@@ -5,8 +5,8 @@
   "program": "Reguler",
   "level": "sd",
   "grade": "Kelas 6 SD",
-  "canonicalTitle": "Rasio satuan, proporsi dan persen",
-  "thematicTitleProposal": "Misi Rasio satuan, proporsi dan persen kontekstual",
+  "canonicalTitle": "Rasio satuan, proporsi dan persen kontekstual",
+  "thematicTitleProposal": "Misi Peta, Resep dan Promo",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -16,16 +16,16 @@
   },
   "scope": {
     "mappingStatement": "Rasio satuan, proporsi, skala sederhana, persen dan hubungan multiplikatif dalam masalah sehari-hari.",
-    "prerequisites": "Perkalian/pembagian, pecahan-desimal, tabel rasio; bedakan senilai dan bukan senilai."
+    "prerequisites": "Perkalian/pembagian, pecahan-desimal, tabel rasio; membedakan senilai dan bukan senilai."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Rasio satuan dan tabel skala; persen sebagai per seratus",
     "approvalRequired": true
   },
   "dossierTitleAlias": "Rasio satuan, proporsi dan persen kontekstual",
