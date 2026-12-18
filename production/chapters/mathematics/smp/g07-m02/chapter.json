@@ -6,7 +6,7 @@
   "level": "smp",
   "grade": "Kelas 7 SMP",
   "canonicalTitle": "Rasio, persen dan proporsi",
-  "thematicTitleProposal": "Misi Rasio, persen dan proporsi",
+  "thematicTitleProposal": "Misi Peta, Resep dan Promo",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Rasio, laju satuan, skala, persen, perbandingan senilai/berbalik nilai pada konteks sederhana.",
     "prerequisites": "Pecahan dan perkalian-pembagian; bedakan perbandingan aditif dan multiplikatif."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Unit rate dan tabel rasio; persen per seratus; uji senilai/berbalik nilai",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Rasio, persen dan proporsi",
   "sessionArchitecture": {
     "cycles": 2,
     "onlineSessions": 6,
