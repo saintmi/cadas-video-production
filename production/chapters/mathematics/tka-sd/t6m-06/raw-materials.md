@@ -44,7 +44,7 @@ Jika skala diagram 0,2,4,6,8, batang mencapai garis 6 berarti frekuensi 6.
 | T6M-06-Q011 | Reasoning / PG | Jika diagram batang memakai interval 2, batang pada garis keempat di atas nol menunjukkan ... | A 4; B 6; C 8; D 10 | C | Garis 1=2, 2=4, 3=6, 4=8. |
 | T6M-06-Q012 | Applying / PG | Data peminjaman buku: Senin 6, Selasa 8, Rabu 5. Total ... | A 17; B 18; C 19; D 20 | C | 6+8+5=19. |
 | T6M-06-Q013 | Reasoning / PG | Kesimpulan yang didukung data Q012 adalah ... | A Selasa paling banyak; B Rabu paling banyak; C semua sama; D Senin tidak ada peminjaman | A | 8 adalah frekuensi terbesar. |
-| T6M-06-Q014 | Reasoning / PG | Jika satu piktogram mewakili 5 siswa, 2 simbol dan setengah simbol mewakili ... | A 7,5; B 10; C 12,5; D 15 siswa | C | 2,5×5=12,5; konteks ini hanya tepat jika simbol pecahan menyatakan bagian data/estimasi, bukan jumlah siswa individual. |
+| T6M-06-Q014 | Reasoning / PG | Jika satu simbol mewakili 5 liter, 2 simbol dan setengah simbol mewakili ... | A 7,5; B 10; C 12,5; D 15 liter | C | 2,5×5=12,5 liter; besaran kontinu memungkinkan setengah simbol. |
 | T6M-06-Q015 | Reasoning / PG kompleks | Pilih semua pernyataan benar untuk tabel apel 8, pisang 5, jeruk 7. | A total 20; B apel lebih banyak 3 dari pisang; C jeruk paling sedikit; D pisang paling sedikit | A, B, D | Jeruk bukan paling sedikit; pisang=5. |
 | T6M-06-Q016 | Reasoning / PG | Mengapa judul dan satuan perlu dibaca sebelum menyimpulkan grafik? | A untuk menghias grafik; B agar tahu apa yang diukur dan satuannya; C agar batang berubah; D agar jumlah data bertambah | B | Judul/satuan memberi konteks interpretasi. |
 
@@ -66,4 +66,4 @@ Jika skala diagram 0,2,4,6,8, batang mencapai garis 6 berarti frekuensi 6.
 | T6M-06-C1-MANUAL | Klinik membuat dan membaca representasi data. | Tabel/grafik buatan siswa. |
 
 ## 8. Gerbang review
-Q014 perlu diputuskan: untuk data jumlah siswa individual, hasil setengah siswa tidak masuk akal; ubah konteks menjadi besaran kontinu (misalnya liter) atau ganti item sebelum rilis. Validasi semua skala dan kunci.
+Validasi semua skala, kunci, satuan dan kecocokan simbol dengan jenis data sebelum rilis.
