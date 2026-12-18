@@ -13,3 +13,8 @@
 
 ## Art direction dan QA
 Gunakan dataset yang sama pada tabel dan grafik. Tampilkan judul, kategori, kunci dan skala secara eksplisit. Hindari grafik yang memotong sumbu tanpa penanda.
+
+
+## Video dan delivery sesi
+- Video: HTML interaktif menjadi media utama pada draft pertama; video tidak wajib dan hanya dibuat bila review akademik menunjukkan kebutuhan demonstrasi visual yang tidak cukup dijelaskan lewat HTML.
+- Sesi: 1 siklus, masing-masing tiga sesi online (Explain, Guided Practice, Apply & Reason) dan satu klinik manual.
