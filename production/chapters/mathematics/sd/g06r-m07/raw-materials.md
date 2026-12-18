@@ -56,3 +56,7 @@ Kantong 3 merah dan 1 biru: merah lebih mungkin bila semua bola sama peluangnya;
 | M07-C1-MANUAL | Survei kelas dan laporan | Observasi, diagram, interpretasi |
 ## QA
 Hitung ulang statistik, frekuensi, skala dan ruang sampel. Peluang teoritis harus dipisah dari frekuensi empiris. Semua isi tetap kandidat sampai review.
+
+
+## Cara Cepat CADAS — urutkan, tally, cek total
+**Status: CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.** Kelompokkan kategori yang saling lepas dan lengkap → tally → ubah menjadi frekuensi → pastikan jumlah frekuensi sama dengan jumlah data → pilih piktogram/diagram yang sesuai. Dasarnya: setiap data harus masuk tepat satu kategori. Jangan gunakan tanpa memeriksa kategori tumpang tindih, data hilang, skala legenda dan urutan kategori. Metode ini mengurangi risiko pencatatan terlewat; klaim lebih cepat harus dibuktikan lewat perbandingan dengan pencatatan langsung.
