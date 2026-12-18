@@ -29,7 +29,7 @@ Persegi panjang 8×5 cm: K=26 cm, L=40 cm². Segitiga alas 10 cm tinggi 6 cm: L=
 | Q011 | Bangun L = 8×6 dikurangi 3×2 | 42 | 48−6 |
 | Q012 | Keliling persegi panjang 10×4 | 28 | 2(10+4) |
 | Q013 | Segitiga alas 12 tinggi 5; luas | 30 | 1/2×12×5 |
-| Q014 | Jika luas persegi 64 cm², sisi | 8 cm | √64 |
+| Q014 | Keliling persegi dengan sisi 8 cm | 32 cm | 4×8 |
 | Q015 | 2,5 m dalam cm | 250 cm | ×100 |
 | Q016 | Luas butuh satuan panjang atau persegi? | Persegi | Dimensi dua arah |
 | Q017 | Tinggi segitiga harus bagaimana terhadap alas? | Tegak lurus | Definisi tinggi |
