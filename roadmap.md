@@ -3861,3 +3861,19 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Delivery status:** M01–M09 dossiers exist. M03/M04/M07 corrections and M08/M09 authoring are in PR #76; exact-head CI is running. M04/M05 and M06/M07 prior content PRs #69 and #70 are merged; their allocation correction is carried in PR #76.
 
 **Release boundary:** all changed dossiers remain CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW. The current work does not claim claim-level source verification, independent academic approval, final lesson HTML, narration/audio, MP4, student trial or release readiness. No production DB migration, AI queue activation, worker scaling, Vercel deployment or YouTube publication was performed.
+
+---
+
+## 24.40 — Extend Mathematics readiness audits to TKA (2026-12-18)
+
+**Finding:** the previous readiness audit scanned only Regular SD/SMP folders, while the curriculum reconciler covered Regular G04–G09 only. TKA dossiers were therefore outside automated Mathematics content-readiness reporting even after their session allocations were populated.
+
+**Implementation in this change:**
+- Extend `scripts/audit-mathematics-content-readiness.mjs` to scan Regular SD/SMP and TKA SD/SMP roots, recognize T6M/T9M session IDs and report T6M/T9M grade groups separately.
+- Add `scripts/audit-mathematics-tka.mjs` to parse the two canonical TKA planning sections, validate all 16 domain allocations, compare dossier metadata and check required dossier files.
+- Add deterministic Vitest coverage for TKA plan parsing, invalid allocation rejection, metadata reconciliation and the 70-dossier readiness inventory.
+- Add `npm run math:tka:audit`.
+
+**Expected evidence:** TKA allocation reconciliation should report 16/16 domains, 22 cycles, 88 sessions (66 online + 22 manual). The all-Mathematics readiness audit should report 70 dossiers and deliberately mark the TKA dossiers with content gaps until their placeholders are replaced by complete academic content.
+
+**Release boundary:** this makes gaps visible; it does not close them. TKA raw materials/thematic concepts remain drafts with placeholders, no independent academic review, and no release. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
