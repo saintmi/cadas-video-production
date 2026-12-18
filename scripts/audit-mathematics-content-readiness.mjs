@@ -6,8 +6,8 @@ const ROOTS = [
   "production/chapters/mathematics/smp",
 ];
 const PLAN = "production/curriculum/mathematics/regular/grade-4-9-session-planning.md";
-const PLACEHOLDER = /\\b(?:PENDING(?:_[A-Z0-9_]+)?|TODO|TBD|PLACEHOLDER)\\b|\\[ISI[^\\]]*\\]/gi;
-const SESSION_ROW = /^\\|\\s*(?:M\\d{2}-C\\d-(?:O[123]|MANUAL)|H\\d{2}|O\\d+)\\s*\\|/;
+const PLACEHOLDER = /\b(?:PENDING(?:_[A-Z0-9_]+)?|TODO|TBD|PLACEHOLDER)\b|\[ISI[^\]]*\]/gi;
+const SESSION_ROW = /^\|\s*(?:M\d{2}-C\d-(?:O[123]|MANUAL)|H\d{2}|O\d+)\s*\|/;
 
 function walkChapters(dir, result = []) {
   if (!fs.existsSync(dir)) return result;
@@ -33,7 +33,7 @@ function countPlaceholders(markdown) {
   return [...markdown.matchAll(PLACEHOLDER)].length;
 }
 function sessionRows(markdown) {
-  return markdown.split(/\\r?\\n/).filter((line) => SESSION_ROW.test(line)).length;
+  return markdown.split(/\r?\n/).filter((line) => SESSION_ROW.test(line)).length;
 }
 function countFiles(dir, extension) {
   if (!fs.existsSync(dir)) return 0;
@@ -51,8 +51,8 @@ function readOptional(file) {
 function expectedSessions(manifest) {
   const architecture = manifest.sessionArchitecture ?? {};
   return {
-    online: Number(architecture.onlineSessions ?? manifest.designDecisions?.onlineSessionCount?.match?.(/\\d+/)?.[0] ?? 0),
-    manual: Number(architecture.manualSessions ?? manifest.designDecisions?.manualSessionCount?.match?.(/\\d+/)?.[0] ?? 0),
+    online: Number(architecture.onlineSessions ?? manifest.designDecisions?.onlineSessionCount?.match?.(/\d+/)?.[0] ?? 0),
+    manual: Number(architecture.manualSessions ?? manifest.designDecisions?.manualSessionCount?.match?.(/\d+/)?.[0] ?? 0),
     total: Number(architecture.totalSessions ?? 0),
   };
 }
@@ -80,7 +80,7 @@ function auditChapter(item) {
   if (themePlaceholders) issues.push("THEMATIC_CONCEPT_PLACEHOLDERS");
   if (expected.total > 0 && rawRows < expected.total) issues.push("RAW_SESSION_MAP_INCOMPLETE");
   if (expected.total > 0 && themeRows < expected.total) issues.push("THEME_SESSION_MAP_INCOMPLETE");
-  if (!/https?:\\/\\//i.test(refs) && !/sourceOfTruth/i.test(JSON.stringify(manifest.sourceOfTruth ?? {}))) issues.push("SOURCE_TRACEABILITY_INCOMPLETE");
+  if (!/https?:\/\//i.test(refs) && !/sourceOfTruth/i.test(JSON.stringify(manifest.sourceOfTruth ?? {}))) issues.push("SOURCE_TRACEABILITY_INCOMPLETE");
   const status = issues.length ? "CONTENT_GAP" : "READY_FOR_ACADEMIC_REVIEW";
   return {
     code,
@@ -118,7 +118,7 @@ const summary = {
 };
 const byGrade = {};
 for (const item of chapters) {
-  const grade = (item.code.match(/^G\\d{2}/)?.[0] ?? item.code.match(/^G\\d{2}R/)?.[0] ?? "OTHER");
+  const grade = (item.code.match(/^G\d{2}/)?.[0] ?? item.code.match(/^G\d{2}R/)?.[0] ?? "OTHER");
   byGrade[grade] ??= { chapters: 0, ready: 0, gaps: 0 };
   byGrade[grade].chapters += 1;
   if (item.status === "READY_FOR_ACADEMIC_REVIEW") byGrade[grade].ready += 1;
@@ -140,7 +140,7 @@ const outputIndex = process.argv.indexOf("--output");
 if (outputIndex >= 0 && process.argv[outputIndex + 1]) {
   const output = path.resolve(process.argv[outputIndex + 1]);
   fs.mkdirSync(path.dirname(output), { recursive: true });
-  fs.writeFileSync(output, json + "\\n");
+  fs.writeFileSync(output, json + "\n");
 }
-process.stdout.write(json + "\\n");
+process.stdout.write(json + "\n");
 if (process.argv.includes("--strict") && summary.contentGaps + summary.invalid > 0) process.exit(1);
