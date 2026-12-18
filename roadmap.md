@@ -3730,3 +3730,29 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - Added `CADAS_APP_BASE_URL=https://lescadas.site` for the canonical app origin.
 - Added `scripts/upload-cadas-package-media.mjs` and `npm run media:upload:cadas`. The helper requires HTTPS, package code/version, a non-empty MP4 <=250 MiB, computes SHA-256, authenticates with the dedicated Bearer token, and verifies the returned receipt.
 - Upload remains explicit/manual; no automatic publish, DB registration, deployment or YouTube action is triggered. After both PRs pass CI, the first controlled ingest must validate Blob availability, exact SHA-256 and URL reachability before the generated HTML is rewritten to the durable media URL.
+
+
+## 24.38 — Full production audit, deployment guard and cross-repository gap report (2026-12-18)
+
+**Audit report:** [docs/audits/FULL-PRODUCTION-GAP-AUDIT-2026-12-18.md](docs/audits/FULL-PRODUCTION-GAP-AUDIT-2026-12-18.md)
+
+**Audited baseline:** main commit `c7e7df7031f888c9873fe820aa353d849f24fdf8`; latest main CI run `50259066476`, **SUCCESS 7/7**. PR #63 is merged; the previous section 24.37 statement that PR #63 was open/CI pending is historical and superseded by this entry.
+
+**Vercel Git auto-deploy guard:** on 18 December Vercel accepted `commandForIgnoringBuildStep=exit 0` for the CADAS Video Production project. Exit 0 skips/cancels Git-triggered builds; GitHub Actions remains active. The project is still Git-linked, so canceled deployment records may still appear. The current Vercel project-read response does not echo this field; a real skipped-push verification remains open. Deployment Policies were rejected because the team is on Hobby (`pro_plan_required`). No production deployment, DB migration, queue activation, worker scaling or publication was triggered by this setting change.
+
+**Cross-repository media-ingest correction:** CADAS App PR #16 and Video Production PR #63 are merged; App Production deployment `dpl_AXkVeaSK7HawVrRwJW5DKHD3wyFF` is READY and its unauthenticated ingest probe returned 401, confirming the route/auth guard only. The authenticated upload has not been verified. The implementation's 250 MiB request cap is not achievable through the current Vercel Function proxy on the Hobby plan: the documented default request-body cap is 4.5 MB, and the 20 MiB beta requires Fluid Compute/Performance 4 GB. The current O1 MP4 is approximately 25.2 MB. Treat G-01 as P0; replace the function-proxy upload with authorized direct-to-Blob or private S3 upload and server-side finalization before claiming media ingest complete. See the audit report for official Vercel references and acceptance criteria.
+
+**Current factual release state:**
+- G04: 9 chapters / 48 sessions (36 online + 12 manual), zero structural failures, 36 approval/publication warnings.
+- HTML: 36/36 candidate HTML session backtest PASS; O1 checkpoint/pause/resume Chromium smoke PASS against actual v4c candidate.
+- Media: only M01-C1-O1 has a verified MP4 candidate; other 35 online sessions have no verified MP4.
+- O1: `CANDIDATE_HOLD`; 415.470 s narration vs 360.000 s canonical plan (+55.470 s). Technical media QA PASS does not resolve academic/timing/owner gates.
+- Retention: current WAV/MP4 binaries remain in temporary snapshot `snap_285f7a36c15f9961d238c96445c4`, due to expire 25 December 2026; durable object-storage read-back is not proven.
+- AI authoring: dedicated worker/queue and billing safeguards pass disposable CI, but production migrations 0012–0014, pricing policy, private storage/credentials and worker activation are not complete; queue remains disabled.
+- YouTube: zero verified G04 publication records.
+- Application trial/Full Release: no teacher/student trial evidence; application requires two distinct teacher PASS and two distinct student PASS records on the same artifact hash.
+- Latest CI: 7/7 PASS; this does not imply production runtime, academic approval, publication, trial or release.
+
+**Execution order from the audit:** (1) fix media upload size/architecture; (2) establish durable media retention; (3) resolve O1 timing/source/academic disposition; (4) generate and QA remaining G04 videos; (5) complete exact-hash package ingestion and binding; (6) verify YouTube processing/publication; (7) run app teacher/student trials; (8) only then consider separately authorized production DB/queue/worker activation; (9) scale Mathematics grades 4–9; (10) expand to other subjects with their own source/validator adapters.
+
+**Status:** PARTIALLY APPLIED — NOT PRODUCTION-COMPLETE. Preserve candidate-first HTML generation: academic HOLD, trial, app readiness and Full Release must not block safe candidate generation/handoff, but remain release gates in the application.
