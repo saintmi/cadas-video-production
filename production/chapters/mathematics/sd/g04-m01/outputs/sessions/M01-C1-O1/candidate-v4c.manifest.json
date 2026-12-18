@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD_NOT_RELEASED",
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4C",
+  "sourceCommit": "7325539064da8657dd3e0a6dabd83cfe280a74ca",
+  "createdAt": "2026-12-18T06:57:38.449Z",
+  "audio": {
+    "status": "generated_verified",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "segments": 2,
+    "durationSeconds": 415.47,
+    "bytes": 19942604,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+    "narrationSha256": "a0696ecca6c906bd007e7bfbaf6118b6044ad53b09e0f32dcd2ad6768e006a74",
+    "manifestHashVerified": true
+  },
+  "video": {
+    "status": "rendered_candidate",
+    "renderer": "HyperFrames 0.10.46",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "durationSeconds": 415.5,
+    "bytes": 25166131,
+    "sha256": "83aa111efb4ac86b7539a95294f46015a7284b88a5f5c39ba42f7f0d8a8d5859",
+    "fullDecodeSucceeded": true,
+    "blackFrameCount": 0,
+    "frozenFrameCount": 0,
+    "audioPeakDbfs": -1,
+    "audioSilenceRatio": 0.17166037063778583,
+    "postRenderAudit": "PASS"
+  },
+  "scenePlan": {
+    "file": "hyperframes-scene-plan-candidate-v4c.json",
+    "sha256": "2f02ae7dc59b07d12d7db4dd33c12b2cf58507dd260d1f3bdc9a4c29f0fd23e7",
+    "canonicalPlanSha256": "12b23c77dbc4cb15e92b88f7342694a9be80bcf9114889c72705f30e02229fae",
+    "targetDurationMs": 360000,
+    "actualNarrationDurationMs": 415470,
+    "varianceMs": 55470
+  },
+  "hyperframesPreRender": {
+    "status": "PASS",
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "runtimeErrors": 0,
+    "runtimeWarnings": 0,
+    "layoutIssues": 0,
+    "contrastPass": "44/44 WCAG AA",
+    "craftErrors": 0,
+    "craftWarnings": 0,
+    "audioErrors": 0,
+    "audioWarnings": 0
+  },
+  "g04Preflight": {
+    "status": "PASS_WITH_RELEASE_GATES_OPEN",
+    "chapters": 9,
+    "sessions": 48,
+    "online": 36,
+    "manual": 12,
+    "structuralFailures": 0,
+    "approvalWarnings": 36
+  },
+  "releaseGates": {
+    "status": "OPE...[truncated]
