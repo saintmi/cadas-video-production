@@ -3833,3 +3833,31 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Automation gap discovered during P0 audit:** `scripts/audit-mathematics-curriculum.mjs` reconciles Regular G04–G09 only; `scripts/audit-mathematics-content-readiness.mjs` scans Regular SD/SMP roots and explicitly excludes TKA; `scripts/run-g04-html-batch.mjs` and the G04 HTML builder remain G04-specific. Therefore, complete dossier inventory and session metadata do **not** mean TKA readiness audit or end-to-end Math K4–9/TKA HTML generation is automated. Add a dedicated follow-up to extend deterministic audit coverage to TKA and build a provider-neutral, resumable batch workflow for all Mathematics tracks after their content dossiers are ready. Keep AI provider calls and production queue activation separately gated.
 
 **Release boundary:** TKA productionStatus remains unchanged (source-mapped dossier, not falsely promoted to academic draft/approval). This change only fills the missing canonical allocation metadata. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
+
+---
+
+## 24.38 — G05 Mathematics content batch and canonical allocation reconciliation (2026-12-18)
+
+**Scope:** Matematika Reguler Kelas 5 SD only. This entry records content authoring and mapping reconciliation; it is not an academic approval or release record.
+
+**Canonical allocation audit:** compared all nine G05 dossier chapter.json files against production/curriculum/mathematics/regular/grade-4-9-session-planning.md.
+- G05-M01: 1 cycle / 4 sessions.
+- G05-M02: 1 cycle / 4 sessions.
+- G05-M03: 2 cycles / 8 sessions.
+- G05-M04: 2 cycles / 8 sessions.
+- G05-M05: 1 cycle / 4 sessions.
+- G05-M06: 1 cycle / 4 sessions.
+- G05-M07: 2 cycles / 8 sessions.
+- G05-M08: 1 cycle / 4 sessions.
+- G05-M09: 1 cycle / 4 sessions.
+- **Reconciled total: 12 cycles, 48 sessions, 36 online and 12 manual.** Deterministic audit of all nine metadata files: PASS.
+
+**Corrections made in the current content PR:**
+- M03 expanded from one to two cycles: cycle 1 covers factors, multiples, primes/composites; cycle 2 covers prime factorization, KPK/FPB and context selection. Question/validator bank expanded to 32 items.
+- M04 expanded from one to two cycles: cycle 1 covers fraction meaning/equivalence/comparison; cycle 2 explicitly teaches addition/subtraction and contextual transfer. Bank expanded to 32 items.
+- M07 expanded from one to two cycles: cycle 1 covers perimeter/area fundamentals; cycle 2 covers composite shapes, duration and angles. Bank expanded to 32 items.
+- M08 and M09 dossiers authored with raw materials, thematic concepts, source references, metadata, session plans and 16 items/validators each. M09 pictogram example corrected to keep whole-item counts.
+
+**Delivery status:** M01–M09 dossiers exist. M03/M04/M07 corrections and M08/M09 authoring are in PR #76; exact-head CI is running. M04/M05 and M06/M07 prior content PRs #69 and #70 are merged; their allocation correction is carried in PR #76.
+
+**Release boundary:** all changed dossiers remain CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW. The current work does not claim claim-level source verification, independent academic approval, final lesson HTML, narration/audio, MP4, student trial or release readiness. No production DB migration, AI queue activation, worker scaling, Vercel deployment or YouTube publication was performed.

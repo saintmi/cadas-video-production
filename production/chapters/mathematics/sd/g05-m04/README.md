@@ -1,3 +1,3 @@
 # G05-M04 — Pecahan dan pecahan campuran
 
-Draft akademik siap review: konsep, representasi, contoh, 16 soal/validator, miskonsepsi, hint dan tiga sesi online + satu manual. Keputusan no-shortcut masih perlu direview.
+Draft akademik untuk review: konsep, representasi, contoh, 32 soal/validator, miskonsepsi, hint dan **2 siklus (6 sesi online + 2 manual)** sesuai session planning kanonis. Keputusan no-shortcut masih perlu direview.
