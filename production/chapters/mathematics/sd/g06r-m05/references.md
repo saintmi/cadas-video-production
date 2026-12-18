@@ -1,35 +1,18 @@
 # REFERENCES — G06R-M05
 
 ## Identitas
-- Kode: G06R-M05
-- Mata pelajaran: Matematika
-- Jalur: Reguler
-- Jenjang: Kelas 6 SD
-- Judul akademik: Pengukuran dan geometri datar
-- Tema/judul siswa usulan: Misi Pengukuran dan geometri datar (PROPOSED)
-- Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
+- G06R-M05 · Matematika Reguler · Kelas 6 SD
+- Judul: Pengukuran dan geometri datar
+- Status: draft akademik untuk review.
 
-## Sumber akademik kanonis
-- Repository: saintmi/cadas-cara-cerdas
-- Ref/commit: `cfd5aedd94476c491748a7e391342fe54757540e`
-- Mapping: `docs/materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md`
-- [Sumber pada commit yang dipin](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%206/MATERIAL-MAPPING-KELAS-6-REGULER.md)
+## Sumber pengendali
+1. Material Mapping Matematika Reguler Kelas 6 SD, `saintmi/cadas-cara-cerdas`, commit `cfd5aedd94476c491748a7e391342fe54757540e`.
+   - https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%206/MATERIAL-MAPPING-KELAS-6-REGULER.md
+2. Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, BSKAP 2025.
+   - https://repositori.kemendikdasmen.go.id/33608/
+   - https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
 
-## Baris mapping pengendali
-| Field | Isi |
-|---|---|
-| Kode dan judul | G06R-M05 — Pengukuran dan geometri datar |
-| Cakupan | Keliling/luas poligon dan gabungannya; durasi waktu; besar sudut pada bangun dan dua garis berpotongan; satuan panjang, berat, luas, volume dan konversi. |
-| Prasyarat/titik sulit | Satuan kuadrat/kubik; sudut; komposisi bangun. |
-
-Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
-
-## Guardrail dan keputusan
-- Jangan menambah kompetensi di luar mapping.
-- Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
-- Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
-- Jumlah video, sesi online dan manual belum ditetapkan pada mapping. Tentukan setelah analisis materi dan beban latihan; jangan menebak.
-- Setiap bab Matematika wajib menjalani analisis Cara Cepat CADAS. Pilih shortcut yang sahih dan benar-benar mengurangi langkah/waktu. Jika tidak ada shortcut valid, catat NO_VALID_SHORTCUT beserta alasannya; jangan membuat trik semu. Metode harus diuji dan disetujui sebelum APPROVED.
-
-## Sinkronisasi
-Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan cakupan/prasyarat, catat commit baru, dan tandai output terdampak NEEDS_REVALIDATION.
+## Cakupan
+Keliling/luas poligon dan gabungan; durasi waktu; sudut pada bangun/garis berpotongan; konversi panjang, berat, luas dan volume.
+Prasyarat: Satuan kuadrat/kubik, sudut dan komposisi bangun.
+Pembagian kompetensi kelas 6 adalah progresi CADAS dalam Fase C. Semua rumus, satuan dan metode harus diperiksa reviewer sebelum rilis.
