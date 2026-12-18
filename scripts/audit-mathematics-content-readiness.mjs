@@ -6,8 +6,8 @@ const ROOTS = [
   "production/chapters/mathematics/smp",
 ];
 const PLAN = "production/curriculum/mathematics/regular/grade-4-9-session-planning.md";
-const PLACEHOLDER = /\b(?:PENDING(?:_[A-Z0-9_]+)?|TODO|TBD|PLACEHOLDER)\b|\[ISI[^\]]*\]/gi;
-const SESSION_ROW = /^\|\s*(?:M\d{2}-C\d-(?:O[123]|MANUAL)|H\d{2}|O\d+)\s*\|/;
+const PLACEHOLDER = /\b(?:PENDING(?:_[A-Z0-9_]+)?|TODO|TBD|PLACEHOLDER)\b|\[ISI[^\]]*\]/i;
+const SESSION_ROW = /^\|\s*(?:M\d{2}-C\d-(?:O[123]|MANUAL)|H\d{2}|O\d+(?:\s*\/\s*H\d{2})?)\s*\|/;
 
 function walkChapters(dir, result = []) {
   if (!fs.existsSync(dir)) return result;
@@ -30,7 +30,7 @@ function walkChapters(dir, result = []) {
 }
 
 function countAuthoringPlaceholders(markdown) {
-  return markdown.split(/\\r?\\n/).filter((line) =>
+  return markdown.split(/\r?\n/).filter((line) =>
     PLACEHOLDER.test(line) && !/(?:academic|owner|review|persetujuan|approval|workload|beban|assessment_policy)/i.test(line)
   ).length;
 }
