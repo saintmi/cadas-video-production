@@ -72,7 +72,7 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE; reviewer menilai ketepatan batas peluang
 | G05-M09-Q010 | Pada spinner yang sama, biru dan kuning bagaimana? | Sama mungkin | Satu sektor masing-masing. |
 | G05-M09-Q011 | Apakah hasil merah pasti muncul pada putaran berikutnya? | Tidak | Acak, bukan kepastian. |
 | G05-M09-Q012 | Dalam 10 lempar koin, gambar muncul 7 kali. Apakah lemparan berikutnya pasti gambar? | Tidak | Percobaan sebelumnya tidak memastikan berikutnya. |
-| G05-M09-Q013 | Piktogram 1 simbol=5 buku. 2 simbol dan setengah simbol mewakili? | 12,5 buku | Perlu dinyatakan apakah setengah simbol diizinkan; untuk data benda utuh, model ini tidak tepat. |
+| G05-M09-Q013 | Piktogram 1 simbol=5 buku. 2 simbol dan setengah simbol mewakili? | 10 buku | Setengah simbol mewakili 2 buku; hasil tetap bilangan bulat. |
 | G05-M09-Q014 | Mengapa kunci piktogram harus ditulis? | Agar nilai tiap simbol diketahui | Interpretasi konsisten. |
 | G05-M09-Q015 | Kategori A=12, B=9. Selisih? | 3 | 12−9. |
 | G05-M09-Q016 | Jika sumbu diagram bertambah 2 tiap garis, tinggi 5 garis dari nol berarti? | 10 | Skala 2 per interval. |
