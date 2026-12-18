@@ -1,80 +1,62 @@
 # RAW MATERIALS — G09R-M03
+**Judul:** Relasi, fungsi, pola, barisan dan deret. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Relasi, fungsi, pola, barisan dan deret  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Menganalisis domain/range dan representasi fungsi linear/nonlinear; menggeneralisasi pola; menentukan suku barisan dan jumlah deret berhingga sederhana. Prasyarat: koordinat, aljabar dan pola. Fokus deret aritmetika/struktur pola yang ditentukan mapping; tidak mencakup kalkulus atau deret tak hingga.
 
-## 1. Kompetensi dan batas
-Domain/range, diagram/tabel/grafik, fungsi linear/non-linear; generalisasi pola; barisan berhingga dan deret berhingga.
+## Konsep inti
+Fungsi memasangkan tiap input dengan tepat satu output. Fungsi dapat direpresentasikan dengan diagram, tabel, pasangan berurutan dan grafik. Fungsi linear y=mx+c memiliki laju perubahan tetap; non-linear tidak. Barisan adalah urutan suku; pola aritmetika memiliki beda tetap d dan U_n=a+(n−1)d. Deret adalah jumlah suku; jumlah n suku aritmetika S_n=n/2(a+U_n). Selalu tetapkan indeks suku pertama.
 
-**Prasyarat/titik sulit:** Koordinat, operasi aljabar dan pola.
+## Cara Cepat CADAS — tabel beda, rumus suku, lalu jumlah
+Tulis beberapa suku → hitung beda → tentukan rumus U_n → uji n=1 dan n=2 → gunakan S_n hanya saat diminta jumlah. Batas: beda tetap hanya untuk barisan aritmetika; rumus tidak boleh digunakan pada pola lain tanpa pembuktian. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Barisan 3,7,11,15: a=3,d=4; U_n=4n−1; U_10=39. S_10=10/2(3+39)=210.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Domain {(1,2),(2,4),(3,6)} | {1,2,3} | Input |
+| Q002 | Range pasangan Q001 | {2,4,6} | Output |
+| Q003 | {(1,2),(1,3)} fungsi? | Tidak | Satu input dua output |
+| Q004 | y=3x+2; x=4 | 14 | Substitusi |
+| Q005 | Gradien dari (1,3),(3,7) | 2 | Δy/Δx |
+| Q006 | y=x² linear? | Tidak | Grafik non-linear |
+| Q007 | Barisan 5,8,11; beda | 3 | Selisih |
+| Q008 | Barisan 5,8,11; suku ke-10 | 32 | 5+9×3 |
+| Q009 | U_n untuk 2,5,8,... | 3n−1 | Uji n=1,2 |
+| Q010 | Barisan 3,7,11,...; U_10 | 39 | 3+9×4 |
+| Q011 | Suku pertama 4, beda 2; U_8 | 18 | 4+7×2 |
+| Q012 | Jumlah 5 suku pertama 2,4,6,8,10 | 30 | Jumlah |
+| Q013 | S_10 barisan a=3,d=4 | 210 | n/2(2a+9d) |
+| Q014 | Deret 1+2+...+10 | 55 | n(n+1)/2 |
+| Q015 | Jika d=0, barisan | Konstan | Semua suku sama |
+| Q016 | Beda 4, suku pertama 6; U_5 | 22 | 6+4×4 |
+| Q017 | Apakah deret 2,4,6,8 sama dengan barisan? | Tidak | Deret adalah jumlah suku |
+| Q018 | Jika domain {0,1,2}, y=2x+1; range | {1,3,5} | Evaluasi |
+| Q019 | S_4 untuk 3,6,9,12 | 30 | Jumlah |
+| Q020 | Mengapa indeks n harus jelas? | Menentukan suku yang dihitung | Definisi U_n |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Barisan dan deret tertukar | Apakah urutan atau jumlah? | Barisan urutan, deret penjumlahan |
+| Rumus aritmetika untuk beda tidak tetap | Hitung beberapa beda | Rumus hanya saat beda tetap |
+| U_n salah indeks | Uji n=1 | Rumus harus menghasilkan suku pertama |
+| S_n dianggap suku ke-n | Bedakan simbol | S_n adalah jumlah n suku |
+| Domain/range tertukar | Input lalu output | Domain input; range output |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M03-C1-O1 | Explain fungsi, domain/range dan representasi | Tabel/grafik |
+| M03-C1-O2 | Pola dan generalisasi suku | Rumus U_n |
+| M03-C1-O3 | Barisan dan deret aritmetika berhingga | U_n/S_n |
+| M03-C1-MANUAL | Klinik pola dan fungsi | Observasi |
+| M03-C2-O1 | Explain laju perubahan dan fungsi linear/nonlinear | Grafik |
+| M03-C2-O2 | Suku ke-n dan jumlah suku | Perhitungan |
+| M03-C2-O3 | Transfer dan konteks | Model |
+| M03-C2-MANUAL | Klinik transisi | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G09R-M03-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G09R-M03-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G09R-M03-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G09R-M03-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa beda tetap, indeks, rumus U_n/S_n, domain/range dan representasi fungsi.
