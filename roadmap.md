@@ -3805,3 +3805,9 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 - Therefore the P0 code fix is merged in both repositories, but not yet live and not yet exercised by an authenticated O1 upload. The previous 250 MiB Function-body route has been replaced in source with a scoped direct-to-Blob upload/finalize protocol.
 - The current Blob store access mode remains public. Treat media URLs as public; do not claim private student/member access until a private store and authenticated read-delivery path are separately configured.
 - PR #66 contains the Mathematics content-readiness audit and P0–P2 roadmap. Its latest CI is being rerun after correcting the distinction between authored-content gaps and academic/owner approval gates.
+
+
+**Vercel preview suppression update (18 December 2026):**
+- In addition to `commandForIgnoringBuildStep=exit 0`, Vercel accepted `previewDeploymentsDisabled=true` for the CADAS Video Production project.
+- This explicitly disables Preview deployments; the Ignored Build Step skips Git-triggered builds. GitHub Actions remains the CI source of truth.
+- A CANCELED preview record `dpl_GGBDoemrBaAHyQAmDL5rcMTrmZct` was created before the Preview-disable setting was applied. No new deployment has been observed after the setting update. The project remains Git-linked; do not interpret the old canceled record as a successful build or release.
