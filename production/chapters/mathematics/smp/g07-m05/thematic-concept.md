@@ -1,63 +1,16 @@
 # THEMATIC CONCEPT — G07-M05
-
-## 1. Tema dan identitas
-- Judul akademik: Pertidaksamaan dan relasi/fungsi awal
-- Tema/judul pemikat usulan: **Misi Pertidaksamaan dan relasi/fungsi awal** (PROPOSED)
-- Jalur: Reguler · Kelas 7 SMP · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu pertidaksamaan linear satu variabel; relasi/fungsi, domain-kodomain-range, pasangan berurutan, tabel dan diagram.
-
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
-
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## Tema
+**Peta Aturan dan Mesin Pemetaan** — siswa membaca batas aturan dan memeriksa apakah setiap input menghasilkan tepat satu output.
+## Alokasi dan video
+1 siklus: 3 HTML online + 1 manual. Satu video explain membandingkan persamaan/pertidaksamaan dan relasi/fungsi; kandidat untuk review.
+## Peta sesi
+| Sesi | Hook/tujuan | Video/aktivitas | Bukti |
+|---|---|---|---|
+| M05-C1-O1 | Batas minimum/lebih dari | Video, garis bilangan interaktif | Himpunan solusi |
+| M05-C1-O2 | Mesin input-output | Diagram panah/pasangan berurutan | Fungsi/domain/range |
+| M05-C1-O3 | Uji kasus dan representasi | Tabel/diagram/garis bilangan | Alasan |
+| M05-C1-MANUAL | Klinik tanda dan fungsi | Kartu input-output | Observasi |
+## Arahan media
+Titik kosong/penuh wajib konsisten dengan tanda ketaksamaan. Mesin fungsi harus menampilkan kasus satu input dengan dua output sebagai nonfungsi.
+## Gerbang
+Review pembalikan tanda, batas solusi, domain/kodomain/range dan keunikan output; QA HTML/video; approval terpisah.
