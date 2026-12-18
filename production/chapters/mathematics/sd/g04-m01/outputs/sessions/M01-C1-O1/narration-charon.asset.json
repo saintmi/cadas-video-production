@@ -1,6 +1,6 @@
 {
   "status": "generated_verified",
-  "assetId": null,
+  "assetId": "2b7ccccd-1fa5-48a4-a9e5-87948c506ab1",
   "provider": "gemini",
   "model": "gemini-3.8-flash-lite-tts",
   "voice": "Charon",
