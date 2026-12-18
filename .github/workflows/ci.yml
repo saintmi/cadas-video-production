@@ -89,6 +89,15 @@ jobs:
         run: npm run html:g04:batch -- --concurrency=3 --max-attempts=2 --state-file=/tmp/cadas-g04-html-batch-state.json --expect-noop
       - name: Verify one standalone HTML per canonical G04 online session
         run: npm run html:g04:session-backtest
+      - name: Audit Mathematics G04-G09 content readiness and production evidence
+        run: npm run math:content-audit -- --output /tmp/cadas-mathematics-content-readiness.json
+      - name: Retain Mathematics content readiness evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-mathematics-content-readiness
+          path: /tmp/cadas-mathematics-content-readiness.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Backtest G04 HTML preview synchronization and release hold
         run: node scripts/backtest-g04-html-preview.mjs
       - name: Backtest verified YouTube publication links in G04 HTML
