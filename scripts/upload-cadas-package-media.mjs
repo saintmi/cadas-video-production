@@ -6,32 +6,32 @@ import { basename } from "node:path";
 
 const [filePath, packageCode, version] = process.argv.slice(2);
 if (!filePath || !packageCode || !version) {
-  process.stderr.write("Usage: node scripts/upload-cadas-package-media.mjs <mp4-file> <package-code> <version>\\n");
+  process.stderr.write("Usage: node scripts/upload-cadas-package-media.mjs <mp4-file> <package-code> <version>\n");
   process.exit(2);
 }
 if (!/^[A-Za-z0-9_-]{3,80}$/.test(packageCode) || !/^[A-Za-z0-9._-]{1,32}$/.test(version)) {
-  process.stderr.write("Invalid package code or version.\\n");
+  process.stderr.write("Invalid package code or version.\n");
   process.exit(2);
 }
 const baseUrl = process.env.CADAS_APP_BASE_URL?.trim().replace(/\\/+$/, "");
 const token = process.env.CADAS_PACKAGE_MEDIA_INGEST_TOKEN;
 if (!baseUrl || !token) {
-  process.stderr.write("CADAS_APP_BASE_URL and CADAS_PACKAGE_MEDIA_INGEST_TOKEN are required.\\n");
+  process.stderr.write("CADAS_APP_BASE_URL and CADAS_PACKAGE_MEDIA_INGEST_TOKEN are required.\n");
   process.exit(2);
 }
 const appUrl = new URL(baseUrl);
 if (appUrl.protocol !== "https:") {
-  process.stderr.write("CADAS_APP_BASE_URL must use HTTPS.\\n");
+  process.stderr.write("CADAS_APP_BASE_URL must use HTTPS.\n");
   process.exit(2);
 }
 const fileInfo = await stat(filePath);
 const maxBytes = 250 * 1024 * 1024;
 if (!fileInfo.isFile() || fileInfo.size < 12 || fileInfo.size > maxBytes) {
-  process.stderr.write("MP4 file must be non-empty and no larger than 250 MiB.\\n");
+  process.stderr.write("MP4 file must be non-empty and no larger than 250 MiB.\n");
   process.exit(2);
 }
 if (!basename(filePath).toLowerCase().endsWith(".mp4")) {
-  process.stderr.write("Only .mp4 files are accepted.\\n");
+  process.stderr.write("Only .mp4 files are accepted.\n");
   process.exit(2);
 }
 
@@ -59,7 +59,7 @@ if (typeof authorization.uploadUrl !== "string" || typeof authorization.pathname
   throw new Error("CADAS media authorization returned an invalid upload grant.");
 }
 const uploadUrl = new URL(authorization.uploadUrl);
-if (uploadUrl.protocol !== "https:" || !uploadUrl.hostname.endsWith(".blob.vercel-storage.com")) {
+if (uploadUrl.protocol !== "https:" || !(uploadUrl.hostname === "blob.vercel-storage.com" || uploadUrl.hostname.endsWith(".blob.vercel-storage.com"))) {
   throw new Error("CADAS media authorization returned an unexpected upload host.");
 }
 const uploadResponse = await fetch(uploadUrl, {
@@ -86,4 +86,4 @@ process.stdout.write(JSON.stringify({
   sizeBytes: receipt.sizeBytes,
   contentType: receipt.contentType,
   storagePath: receipt.pathname,
-}, null, 2) + "\\n");
+}, null, 2) + "\n");
