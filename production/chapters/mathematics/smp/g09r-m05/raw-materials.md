@@ -60,3 +60,49 @@ Dua sudut segitiga 45° dan 65°, ketiga 70°. Titik (1,2) dan (4,6) berjarak �
 
 ## QA
 Periksa syarat garis sejajar/siku-siku, perhitungan jarak, sudut dan korespondensi. Semua item/metode kandidat sampai review.
+
+
+## Pembahasan dan validator rinci
+| ID | Pembahasan/kalkulasi | Pemeriksaan |
+|---|---|---|
+| Q001 | Sudut pelurus 180°−72°=108°. | Jumlah 180°. |
+| Q002 | Sudut bertolak belakang sama besar, 115°. | Perpotongan dua garis. |
+| Q003 | Sudut dalam sepihak 180°−125°=55°. | Garis harus sejajar. |
+| Q004 | 180°−50°−60°=70°. | Jumlah sudut segitiga. |
+| Q005 | Sudut luar = jumlah dua sudut dalam tak berdekatan =105°. | 40°+65°. |
+| Q006 | c=√(3²+4²)=5. | Hipotenusa sisi terpanjang. |
+| Q007 | c=√(25+144)=13. | 5-12-13. |
+| Q008 | kaki=√(10²−6²)=√64=8. | Kurangi kuadrat kaki dari hipotenusa². |
+| Q009 | √(3²+4²)=5. | Jarak Euclidean. |
+| Q010 | Δx=3, Δy=4; √(9+16)=5. | Selisih koordinat. |
+| Q011 | Δx=3, Δy=4; jarak 5. | Tanda negatif tidak mengubah kuadrat selisih. |
+| Q012 | 6/3=8/4=10/5=2. | Sisi korespondensi. |
+| Q013 | SSS: ketiga sisi bersesuaian sama, maka kongruen. | Kriteria kongruensi. |
+| Q014 | Tidak; sebangun mempertahankan bentuk, faktor skala dapat ≠1. | Bedakan ukuran. |
+| Q015 | Faktor 10/4=2,5; sisi baru 6×2,5=15. | Pasangan sisi bersesuaian. |
+| Q016 | Sudut sehadap sama: 3x=90°, x=30°. | Garis sejajar diperlukan. |
+| Q017 | √(8²+15²)=√289=17. | Tripel 8-15-17. |
+| Q018 | Tidak; teorema Pythagoras mensyaratkan segitiga siku-siku. | Periksa tanda 90°. |
+| Q019 | 2x+3x+4x=180°, 9x=180°, x=20°. | Jumlah sudut. |
+| Q020 | Agar rasio memakai sisi dengan posisi/urutan yang sama. | Label korespondensi wajib. |
+
+## Materi pengajaran O1
+- Bedakan sudut berpelurus, bertolak belakang, sehadap, dalam berseberangan dan dalam sepihak; tandai syarat garis sejajar.
+- Jumlah sudut segitiga 180° dan sudut luar sama dengan jumlah dua sudut dalam tak berdekatan.
+- Pythagoras hanya pada segitiga siku-siku; hipotenusa selalu berhadapan dengan sudut 90°.
+- Jarak koordinat diperoleh dari Δx dan Δy sebagai kaki segitiga siku-siku.
+- Kongruen mempertahankan bentuk dan ukuran; sebangun mempertahankan bentuk, bukan harus ukuran.
+- Gunakan label korespondensi sebelum menyusun proporsi.
+
+## Variasi dan non-contoh
+- Variasi: diagram dengan orientasi berbeda, sudut variabel, koordinat negatif/desimal, sisi yang dicari berupa kaki/hipotenusa, skala pecahan.
+- Non-contoh: garis yang tampak sejajar tetapi tidak diberi informasi sejajar; segitiga sembarang untuk Pythagoras; memasangkan sisi yang tidak bersesuaian.
+
+## Hint dan feedback bertahap
+1. Tandai informasi eksplisit: sejajar, siku-siku, sisi sama atau rasio.
+2. Pilih relasi yang memenuhi syarat tersebut.
+3. Substitusikan angka dan cek apakah besar sudut/panjang masuk akal.
+Feedback korektif harus menyebut syarat teorema yang belum terpenuhi; jangan sekadar menampilkan kunci.
+
+## Batas metode inti CADAS
+Shortcut “tandai relasi dahulu” mengurangi salah pilih aturan, bukan mengganti pembuktian. Validasi pada diagram diputar, label berbeda, koordinat negatif, data tidak cukup dan gambar tidak berskala. Jangan klaim teorema dari penampilan gambar.
