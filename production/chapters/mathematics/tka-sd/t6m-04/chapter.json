@@ -6,7 +6,7 @@
   "level": "tka-sd",
   "grade": "TKA SD Kelas 6",
   "canonicalTitle": "Objek geometri",
-  "thematicTitleProposal": "Misi Objek geometri",
+  "thematicTitleProposal": "Misi Pembangun Kota Mini",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Bangun datar segitiga, segiempat, segi banyak; konstruksi kubus, balok dan gabungannya; visualisasi tampak depan, atas, samping.",
     "prerequisites": "Klasifikasi berdasarkan sifat, jaring-jaring/komposisi, visualisasi 2D–3D."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video candidate only after academic review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "No numeric shortcut; classify by properties and reconstruct views from a fixed orientation",
     "approvalRequired": true
   },
   "sessionArchitecture": {
