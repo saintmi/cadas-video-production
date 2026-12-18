@@ -27,7 +27,7 @@ Strategi operasi:
 - Pembagian: bagi sama banyak atau cari banyak kelompok.
 - Pemeriksaan: gunakan operasi invers, estimasi atau keduanya.
 
-## 3. Penguatan teknik, bukan shortcut baru
+## 3. Cara Cepat CADAS — penguatan teknik, bukan shortcut baru
 ### Retrieval kompensasi
 Untuk bilangan dekat nilai bulat:
 - 5.999 + 2.997 = 5.999 + 3.000 − 3 = **8.996**.
