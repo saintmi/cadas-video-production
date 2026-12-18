@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { renderG04M01AnimatedExperience } from "./g04-m01-animated-experience.mjs";
@@ -39,6 +40,32 @@ const loadYoutubePublication = (chapterDir, sessionId) => {
   const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
   if (record.status !== "published_verified" || record.sessionId !== sessionId || typeof record.videoId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(record.videoId) || record.watchUrl !== "https://www.youtube.com/watch?v=" + record.videoId || record.embedUrl !== "https://www.youtube-nocookie.com/embed/" + record.videoId || record.processingStatus !== "succeeded" || record.uploadStatus !== "processed" || !(Number(record.durationSeconds) > 0) || !/^[a-f0-9]{64}$/i.test(record.sourceVideoSha256 ?? "")) throw new Error(sessionId + ": invalid or unverified YouTube publication record");
   return record;
+};
+const loadVideoCheckpoints = (chapterDir, sessionId, videoId) => {
+  const configPath = path.join(chapterDir, "outputs/sessions", sessionId, "video-checkpoints-v4c.json");
+  const mediaPath = path.join(chapterDir, "outputs/student-html/media", videoId + ".mp4");
+  if (!fs.existsSync(mediaPath)) return [];
+  if (!fs.existsSync(configPath) && sessionId === "M01-C1-O1") {
+    throw new Error(sessionId + ": local O1 MP4 requires its source-bound checkpoint map");
+  }
+  if (!fs.existsSync(configPath)) return [];
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  const mediaSha256 = createHash("sha256").update(fs.readFileSync(mediaPath)).digest("hex");
+  if (config.schemaVersion !== 1 || config.sessionId !== sessionId || config.videoId !== videoId ||
+      config.videoSha256 !== mediaSha256 || !Array.isArray(config.checkpoints) || !config.checkpoints.length) {
+    throw new Error(sessionId + ": checkpoint map identity or video checksum mismatch");
+  }
+  return config.checkpoints.map((checkpoint) => {
+    if (!/^[A-Za-z0-9._-]{3,100}$/.test(checkpoint.id) ||
+        !Number.isFinite(checkpoint.timeMs) || checkpoint.timeMs < 0 ||
+        typeof checkpoint.title !== "string" || !checkpoint.title.trim() ||
+        typeof checkpoint.prompt !== "string" || !checkpoint.prompt.trim() ||
+        typeof checkpoint.instruction !== "string" || !checkpoint.instruction.trim() ||
+        !Number.isInteger(checkpoint.minimumAnswerLength) || checkpoint.minimumAnswerLength < 5 || checkpoint.minimumAnswerLength > 500) {
+      throw new Error(sessionId + ": invalid checkpoint definition");
+    }
+    return checkpoint;
+  });
 };
 const studentTitleFrom = (theme, fallback) =>
   theme.match(/^\s*-\s*\*\*Judul siswa:\*\*\s+\*\*(.+?)\*\*/m)?.[1]?.trim() ?? fallback;
@@ -190,9 +217,20 @@ for (const code of chaptersToBuild) {
     }
     const videoDescription = videoPlan.replace(/^V-[^:]+:\s*/, "");
     const publication = loadYoutubePublication(chapterDir, sessionId);
+    const videoCheckpoints = publication ? [] : loadVideoCheckpoints(chapterDir, sessionId, delivery.videoId);
+    const checkpointMarkup = videoCheckpoints.map((checkpoint) =>
+      '<div class="video-checkpoint" data-checkpoint-id="' + escapeHtml(checkpoint.id) +
+      '" data-checkpoint-time="' + (checkpoint.timeMs / 1000).toFixed(3) +
+      '" data-min-answer-length="' + checkpoint.minimumAnswerLength + '" role="dialog" aria-modal="true" aria-label="Checkpoint video" hidden>' +
+      '<div class="video-checkpoint-card"><div class="checkpoint-kicker">JEDA WAJIB · CHECKPOINT</div><h4>' + escapeHtml(checkpoint.title) +
+      '</h4><p>' + escapeHtml(checkpoint.prompt) + '</p><p>' + escapeHtml(checkpoint.instruction) +
+      '</p><label>Jawaban dan alasanmu<textarea class="checkpoint-answer" data-field="checkpoint-' + escapeHtml(checkpoint.id) +
+      '" rows="3" maxlength="1200"></textarea></label><button type="button" class="checkpoint-submit">Kirim jawaban & lanjutkan video</button>' +
+      '<p class="video-checkpoint-status" role="status"></p></div></div>'
+    ).join("");
     const videoMarkup = publication
       ? '<iframe class="lesson-youtube" src="' + escapeHtml(publication.embedUrl) + '" title="Video pembelajaran ' + escapeHtml(sessionId) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="youtube-direct-link"><a href="' + escapeHtml(publication.watchUrl) + '" target="_blank" rel="noopener noreferrer">Tonton video ' + escapeHtml(sessionId) + ' langsung di YouTube</a></p><p class="video-status" role="status">Video YouTube tersedia.</p>'
-      : '<video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ' + escapeHtml(sessionId) + '"><source src="./media/' + escapeHtml(delivery.videoId) + '.mp4" type="video/mp4">Browser tidak mendukung video.</video><p class="video-status" role="status">Aset video final belum tersedia. Video YouTube final belum terbit/terverifikasi. Gunakan scene animasi dan materi interaktif di halaman ini; slot video lokal aktif setelah aset final tersedia.</p>';
+      : '<div class="video-player-shell"><video class="lesson-video" controls playsinline preload="metadata" aria-label="Video pembelajaran ' + escapeHtml(sessionId) + '"><source src="./media/' + escapeHtml(delivery.videoId) + '.mp4" type="video/mp4">Browser tidak mendukung video.</video>' + checkpointMarkup + '</div><p class="video-status" role="status">Aset video final belum tersedia. Video YouTube final belum terbit/terverifikasi. Gunakan scene animasi dan materi interaktif di halaman ini; slot video lokal aktif setelah aset final tersedia.</p>';
     const studentTaskPrompt = htmlTask.replace(/^H-G04-M\d{2}-C\d-O[123]:\s*/, "").trim();
     if (!studentTaskPrompt || /^(?:H-G04-M\d{2}-C\d-O[123]:|G04-M01-(?:D\d{2}|T\d{2}))/i.test(studentTaskPrompt)) {
       throw new Error(`${code}/${sessionId}: guided task prompt contains an internal authoring ID or is empty`);
@@ -246,7 +284,7 @@ h2{font-size:21px;margin-top:0}.panel{background:white;border:1px solid #dce4eb;
 .session-id{font-weight:800;color:#17547c}.session-type{color:#526577}
 .stage{background:#f5f8fa;border-radius:10px;padding:12px;margin:10px 0}
 .evidence{font-size:14px;color:#43576a}.meta{font-size:14px;color:#526577}
-.identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video,.lesson-youtube{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;background:#101820;border:0;border-radius:12px;margin:12px 0}.youtube-direct-link{font-weight:750;margin:8px 0}.youtube-direct-link a{color:#145b8d;text-decoration:underline;text-underline-offset:3px}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
+.identity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.identity-grid label{margin:0}.identity-grid input{width:100%}.lesson-video,.lesson-youtube{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;background:#101820;border:0;border-radius:12px;margin:12px 0}.video-player-shell{position:relative}.video-checkpoint{position:absolute;inset:12px;z-index:5;display:grid;place-items:center;padding:clamp(10px,3vw,24px);background:rgba(7,20,34,.92);border-radius:12px}.video-checkpoint[hidden]{display:none!important}.video-checkpoint-card{width:min(100%,680px);max-height:100%;overflow:auto;background:#fff;color:#172b40;border-radius:14px;padding:clamp(14px,3vw,22px);box-shadow:0 20px 48px #0008}.checkpoint-kicker{font-size:12px;font-weight:900;letter-spacing:.1em;color:#9b5a00}.video-checkpoint-card h4{font-size:clamp(18px,3vw,24px);margin:8px 0}.video-checkpoint-card p{line-height:1.55}.video-checkpoint-card label{display:block;font-weight:750}.video-checkpoint-card textarea{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #aebdca;border-radius:9px;font:inherit;min-height:84px}.video-checkpoint-card button{background:#175b91;color:#fff;border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:800}.video-checkpoint-status{min-height:20px;color:#7a4b00;font-size:13px}.youtube-direct-link{font-weight:750;margin:8px 0}.youtube-direct-link a{color:#145b8d;text-decoration:underline;text-underline-offset:3px}.video-stage{background:#eef4f8}.video-status{font-size:14px;color:#7a4b00}.activities{border-top:2px solid #dce5ed;margin-top:16px;padding-top:10px}.activities[hidden],.session[hidden]{display:none!important}.response{width:100%;min-height:84px;padding:11px;border:1px solid #aebdca;border-radius:9px;font:inherit;resize:vertical}.stage h3{font-size:17px;margin:0 0 8px}.hint-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hint-button,.preview-unlock{background:#e4edf5;color:#193c59;border:1px solid #c7d7e5}.hint-text{padding:10px;background:#fff8e8;border-left:3px solid #d5a447;border-radius:6px}.feedback{padding:12px;background:#eaf5ef;border-left:3px solid #32845c;border-radius:6px}.session-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.session-actions .secondary{background:#e8edf2;color:#243446}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #e3a52d;outline-offset:2px}
 </style>
 <style>
 body{background:radial-gradient(ellipse at 12% 0%,#e2effa 0,transparent 34%),linear-gradient(180deg,#f5f8fc 0%,#edf3f8 100%);color:#172b40;padding:clamp(14px,3vw,34px)}
@@ -313,7 +351,7 @@ ${sessionCards}
   const save = (card, extra = {}) => {
     if (!learner) return;
     const video = card.querySelector(".lesson-video");
-    const state = { answers: {}, hints: Number(card.dataset.hints || 0), videoTime: video?.currentTime || 0, videoCompleted: card.dataset.videoCompleted === "true", updatedAt: new Date().toISOString(), ...extra };
+    const state = { answers: {}, hints: Number(card.dataset.hints || 0), videoTime: video?.currentTime || 0, videoCompleted: card.dataset.videoCompleted === "true", completedCheckpoints: JSON.parse(card.dataset.completedCheckpoints || "[]"), updatedAt: new Date().toISOString(), ...extra };
     card.querySelectorAll("textarea[data-field]").forEach((field) => { state.answers[field.dataset.field] = field.value; });
     try { localStorage.setItem(keyFor(card), JSON.stringify(state)); } catch { status.textContent = "Penyimpanan lokal tidak tersedia pada perangkat ini."; }
     notify("CADAS_VIDEO_PROGRESS", { chapter, sessionId: card.dataset.session, videoCompleted: state.videoCompleted, answeredFields: Object.keys(state.answers).filter((field) => state.answers[field].trim()).length });
@@ -322,7 +360,8 @@ ${sessionCards}
   const restore = (card) => {
     const state = read(card);
     card.querySelectorAll("textarea[data-field]").forEach((field) => { field.value = state.answers?.[field.dataset.field] || ""; });
-    card.dataset.hints = String(state.hints || 0); card.dataset.videoCompleted = String(Boolean(state.videoCompleted));
+    card.dataset.hints = String(state.hints || 0); card.dataset.videoCompleted = String(Boolean(state.videoCompleted)); card.dataset.completedCheckpoints = JSON.stringify(Array.isArray(state.completedCheckpoints) ? state.completedCheckpoints : []);
+    card.querySelectorAll(".video-checkpoint").forEach((overlay) => { if (JSON.parse(card.dataset.completedCheckpoints).includes(overlay.dataset.checkpointId)) overlay.hidden = true; });
     card.querySelectorAll(".hint-text").forEach((hint, index) => { hint.hidden = index >= Number(card.dataset.hints); });
     card.querySelectorAll(".hint-button").forEach((button, index) => { button.disabled = index < Number(card.dataset.hints); });
     if (state.videoCompleted) unlock(card, false);
@@ -348,6 +387,49 @@ ${sessionCards}
       window.setTimeout(() => { if (video.readyState === 0) showMissingMedia(); }, 1500);
       video.addEventListener("ended", () => { unlock(card, true); videoStatus.textContent = "Video selesai. Lanjutkan latihan dan tantangan transfer."; notify("CADAS_VIDEO_COMPLETED", { chapter, sessionId: card.dataset.session, videoCompleted: true }); });
       video.addEventListener("timeupdate", () => { if (learner && Math.floor(video.currentTime) > 0 && Math.floor(video.currentTime) % 5 === 0 && card.dataset.lastSavedSecond !== String(Math.floor(video.currentTime))) { card.dataset.lastSavedSecond = String(Math.floor(video.currentTime)); save(card); } });
+      const checkpointOverlays = [...card.querySelectorAll(".video-checkpoint")];
+      const completedCheckpointIds = () => { try { return JSON.parse(card.dataset.completedCheckpoints || "[]"); } catch { return []; } };
+      const checkVideoCheckpoint = () => {
+        for (const overlay of checkpointOverlays) {
+          const checkpointId = overlay.dataset.checkpointId;
+          if (completedCheckpointIds().includes(checkpointId)) continue;
+          const checkpointTime = Number(overlay.dataset.checkpointTime);
+          if (!Number.isFinite(checkpointTime) || video.currentTime + 0.05 < checkpointTime) continue;
+          if (card.dataset.activeCheckpointId === checkpointId) return;
+          card.dataset.activeCheckpointId = checkpointId;
+          video.pause();
+          overlay.hidden = false;
+          videoStatus.textContent = "Video dijeda pada checkpoint. Jawab pertanyaan untuk melanjutkan.";
+          notify("CADAS_VIDEO_CHECKPOINT_REQUIRED", { chapter, sessionId: card.dataset.session, checkpointId, videoTimeMs: Math.round(video.currentTime * 1000) });
+          overlay.querySelector(".checkpoint-answer")?.focus();
+          return;
+        }
+      };
+      video.addEventListener("timeupdate", checkVideoCheckpoint);
+      video.addEventListener("seeked", checkVideoCheckpoint);
+      checkpointOverlays.forEach((overlay) => {
+        overlay.querySelector(".checkpoint-submit")?.addEventListener("click", () => {
+          const answerField = overlay.querySelector(".checkpoint-answer");
+          const answer = answerField?.value.trim() ?? "";
+          const minimum = Number(overlay.dataset.minAnswerLength || 10);
+          const checkpointStatus = overlay.querySelector(".video-checkpoint-status");
+          if (answer.length < minimum) {
+            checkpointStatus.textContent = "Jawaban perlu lebih lengkap. Jelaskan cara membaca bilangan dan fungsi angka nol.";
+            answerField?.focus();
+            return;
+          }
+          const checkpointId = overlay.dataset.checkpointId;
+          const completed = completedCheckpointIds();
+          if (!completed.includes(checkpointId)) completed.push(checkpointId);
+          card.dataset.completedCheckpoints = JSON.stringify(completed);
+          card.dataset.activeCheckpointId = "";
+          overlay.hidden = true;
+          save(card, { completedCheckpoints: completed });
+          notify("CADAS_VIDEO_CHECKPOINT_ANSWER", { chapter, sessionId: card.dataset.session, checkpointId, answer, videoTimeMs: Math.round(video.currentTime * 1000) });
+          videoStatus.textContent = "Jawaban checkpoint tersimpan. Video dilanjutkan.";
+          video.play().catch(() => { videoStatus.textContent = "Checkpoint selesai. Tekan putar untuk melanjutkan video."; });
+        });
+      });
     } else {
       preview.hidden = false;
       preview.textContent = "Saya sudah menonton video, mulai latihan";
@@ -378,7 +460,7 @@ ${sessionCards}
       card.querySelectorAll(".hint-text").forEach((hint) => { hint.hidden = true; });
       card.querySelectorAll(".hint-button").forEach((button) => { button.disabled = false; });
       card.querySelector(".feedback").hidden = true; card.querySelector(".activities").hidden = true;
-      card.dataset.hints = "0"; card.dataset.videoCompleted = "false"; if (video) { video.pause(); video.currentTime = 0; }
+      card.dataset.hints = "0"; card.dataset.videoCompleted = "false"; card.dataset.completedCheckpoints = "[]"; card.dataset.activeCheckpointId = ""; card.querySelectorAll(".video-checkpoint").forEach((overlay) => { overlay.hidden = true; overlay.querySelector(".video-checkpoint-status").textContent = ""; }); if (video) { video.pause(); video.currentTime = 0; }
       if (videoStatus) videoStatus.textContent = "Progres sesi ini telah direset untuk siswa aktif.";
     });
     card.querySelectorAll("textarea[data-field]").forEach((field) => field.addEventListener("input", () => save(card)));

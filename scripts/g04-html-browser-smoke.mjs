@@ -9,19 +9,41 @@ const pageErrors = [];
 const server = createServer((request, response) => {
   const pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
   const sessionMatch = pathname.match(/^\/(g04-m\d{2})\/sessions\/(M\d{2}-C\d-O[123])\.html$/);
+  const mediaMatch = pathname.match(/^\/(g04-m\d{2})\/media\/([A-Za-z0-9._-]+\.mp4)$/);
   const match = pathname.match(/^\/(g04-m\d{2})\/index\.html$/);
-  if (!match && !sessionMatch) { response.writeHead(404); response.end("Not found"); return; }
-  const file = sessionMatch
-    ? path.join(root, sessionMatch[1], "outputs/student-html/sessions", sessionMatch[2] + ".html")
-    : path.join(root, match[1], "outputs/student-html/index.html");
-  if (!fs.existsSync(file)) { response.writeHead(404); response.end("HTML package not found"); return; }
+  if (!match && !sessionMatch && !mediaMatch) { response.writeHead(404); response.end("Not found"); return; }
+  const file = mediaMatch
+    ? path.join(root, mediaMatch[1], "outputs/student-html/media", mediaMatch[2])
+    : sessionMatch
+      ? path.join(root, sessionMatch[1], "outputs/student-html/sessions", sessionMatch[2] + ".html")
+      : path.join(root, match[1], "outputs/student-html/index.html");
+  if (!fs.existsSync(file)) { response.writeHead(404); response.end("Artifact not found"); return; }
+  if (mediaMatch) {
+    const stat = fs.statSync(file);
+    const range = request.headers.range;
+    response.setHeader("Accept-Ranges", "bytes");
+    response.setHeader("Content-Type", "video/mp4");
+    if (range) {
+      const parts = /^bytes=(\d+)-(\d*)$/.exec(range);
+      if (!parts) { response.writeHead(416); response.end(); return; }
+      const start = Number(parts[1]);
+      const end = Math.min(parts[2] ? Number(parts[2]) : stat.size - 1, stat.size - 1);
+      if (start > end || start >= stat.size) { response.writeHead(416); response.end(); return; }
+      response.writeHead(206, { "Content-Range": "bytes " + start + "-" + end + "/" + stat.size, "Content-Length": end - start + 1 });
+      fs.createReadStream(file, { start, end }).pipe(response);
+      return;
+    }
+    response.writeHead(200, { "Content-Length": stat.size });
+    fs.createReadStream(file).pipe(response);
+    return;
+  }
   response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   response.end(fs.readFileSync(file));
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const address = server.address();
 if (!address || typeof address === "string") throw new Error("Could not start G04 HTML test server");
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}) });
 
 try {
   const page = await browser.newPage();
@@ -64,12 +86,41 @@ try {
   assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "returning to a four-digit number must hide the fifth place");
   assert.equal(await numeria.locator('[data-place-position="ten-thousands"]').isVisible(), false);
   const first = page.locator('.session[data-session="M01-C1-O1"]');
-  await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
-  assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);
-  assert.equal(await first.locator(".preview-unlock").isVisible(), true, "missing MP4 must expose a student continuation control");
-  assert.match(await first.locator(".preview-unlock").innerText(), /Video belum tersedia/);
-  for (const video of await page.locator(".lesson-video").all()) {
-    await video.waitFor({ state: "hidden", timeout: 5000 });
+  const o1MediaFile = path.join(root, "g04-m01", "outputs/student-html/media/V-G04-M01-C1-O1.mp4");
+  if (fs.existsSync(o1MediaFile)) {
+    const video = first.locator(".lesson-video");
+    await video.waitFor({ state: "visible", timeout: 10000 });
+    await page.waitForFunction(() => {
+      const element = document.querySelector('.session[data-session="M01-C1-O1"] .lesson-video');
+      return element && element.readyState >= 1 && Number.isFinite(element.duration);
+    }, null, { timeout: 15000 });
+    const duration = await video.evaluate((element) => element.duration);
+    assert.ok(duration > 400 && duration < 430, "O1 candidate video duration must match its verified media manifest");
+    await video.evaluate((element) => { element.currentTime = 312; });
+    await first.locator(".video-checkpoint").waitFor({ state: "visible", timeout: 15000 });
+    assert.equal(await video.evaluate((element) => element.paused), true, "video must pause at its mandatory checkpoint");
+    await first.locator(".checkpoint-answer").fill("Sembilan ribu lima; dua nol menjaga posisi ratusan dan puluhan.");
+    await first.locator(".checkpoint-submit").click();
+    await first.locator(".video-checkpoint").waitFor({ state: "hidden" });
+    await page.waitForFunction(() => {
+      const element = document.querySelector('.session[data-session="M01-C1-O1"] .lesson-video');
+      return element && !element.paused;
+    }, null, { timeout: 5000 });
+    const savedCheckpoint = await page.evaluate(() => {
+      const key = Object.keys(localStorage).find((item) => item.includes(":M01-C1-O1:"));
+      return key ? JSON.parse(localStorage.getItem(key)) : null;
+    });
+    assert.ok(savedCheckpoint?.completedCheckpoints?.includes("o1-10-checkpoint"), "checkpoint completion must persist locally");
+    assert.match(savedCheckpoint?.answers?.["checkpoint-o1-10-checkpoint"] ?? "", /Sembilan ribu lima/);
+    await video.evaluate((element) => { element.pause(); element.dispatchEvent(new Event("ended")); });
+  } else {
+    await first.locator(".lesson-video").waitFor({ state: "hidden", timeout: 5000 });
+    assert.match(await first.locator(".video-status").innerText(), /Siswa dapat mempelajari materi interaktif sebagai fallback/);
+    assert.equal(await first.locator(".preview-unlock").isVisible(), true, "missing MP4 must expose a student continuation control");
+    assert.match(await first.locator(".preview-unlock").innerText(), /Video belum tersedia/);
+    for (const video of await page.locator(".lesson-video").all()) {
+      await video.waitFor({ state: "hidden", timeout: 5000 });
+    }
   }
   const visualQaDir = path.join(root, "g04-m01", "outputs", "qa");
   fs.mkdirSync(visualQaDir, { recursive: true });
@@ -79,8 +130,8 @@ try {
   assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.width + 1, "M01 HTML must not overflow horizontally on a mobile viewport");
   assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "mobile scanner must show four places for a four-digit number");
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene-mobile.png"), fullPage: true });
-  await first.locator(".preview-unlock").click();
-  await first.locator(".activities").waitFor({ state: "visible" });
+  if (fs.existsSync(o1MediaFile)) await first.locator(".activities").waitFor({ state: "visible" });
+  else { await first.locator(".preview-unlock").waitFor({ state: "visible" }); await first.locator(".preview-unlock").click(); }
   const firstGuidedPrompt = await first.locator(".activities .stage").first().locator("p").first().innerText();
   assert.match(firstGuidedPrompt, /Tuliskan cara membaca 6\.004/);
   assert.doesNotMatch(firstGuidedPrompt, /H-G04-M01|G04-M01-D01/);
@@ -120,7 +171,8 @@ try {
   await page.locator("#student-class").fill("4A");
   await page.locator("#start-learning").click();
   const resumedFirst = page.locator('.session[data-session="M01-C1-O1"]');
-  await resumedFirst.locator(".preview-unlock").click();
+  if (fs.existsSync(o1MediaFile)) await resumedFirst.locator(".activities").waitFor({ state: "visible" });
+  else { await resumedFirst.locator(".preview-unlock").waitFor({ state: "visible" }); await resumedFirst.locator(".preview-unlock").click(); }
   assert.equal(await resumedFirst.locator('[data-field="guided"]').inputValue(), "Jawaban latihan terbimbing", "answers must resume from local storage");
   assert.equal(await resumedFirst.locator(".hint-text").nth(0).isVisible(), true, "revealed hints must resume");
   page.once("dialog", (dialog) => dialog.accept());
