@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Geometri ruang dan peta berpetak",
-  "thematicTitleProposal": "Misi Geometri ruang dan peta berpetak",
+  "thematicTitleProposal": "Misi Arsitek Mini",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -16,16 +16,16 @@
   },
   "scope": {
     "mappingStatement": "Mengonstruksi/mengurai kubus, balok dan gabungannya; tampak depan/atas/samping; karakteristik bangun; lokasi pada peta berpetak.",
-    "prerequisites": "Visualisasi 2D–3D; orientasi dan koordinat sederhana."
+    "prerequisites": "Visualisasi 2D–3D, orientasi dan koordinat sederhana."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video only if review confirms need",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "NO_VALID_SHORTCUT_CANDIDATE",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Geometri ruang dan peta berpetak",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
