@@ -2,14 +2,15 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { resolveVoiceRuntimeConfig } from "./lib/voice-runtime-config.mjs";
 
 const [scriptArgument, wavArgument, manifestArgument] = process.argv.slice(2);
-// Prefer the pipeline-specific names, while remaining compatible with the already-configured CADAS app-to-Voice-Studio names.
-const baseUrl = process.env.CADAS_AUDIO_BASE_URL ?? process.env.CADAS_VOICE_STUDIO_URL;
-const token = process.env.CADAS_AUDIO_TOKEN ?? process.env.CADAS_VOICE_STUDIO_TOKEN;
-// Voice Studio deployments protected by Vercel Deployment Protection also require its bypass secret.
-const deploymentBypass = process.env.CADAS_AUDIO_VERCEL_BYPASS ?? process.env.CADAS_VOICE_STUDIO_BYPASS;
-if (!baseUrl || !token || token.length < 32) throw new Error("Set CADAS_AUDIO_BASE_URL/CADAS_AUDIO_TOKEN or the existing CADAS_VOICE_STUDIO_URL/CADAS_VOICE_STUDIO_TOKEN pair (token must be 32+ characters).");
+// Resolve non-empty pipeline variables first, then legacy CADAS App aliases.
+const runtimeConfig = resolveVoiceRuntimeConfig(process.env);
+if (!runtimeConfig.ready) throw new Error("Voice Studio runtime configuration is invalid: " + runtimeConfig.issues.join(", "));
+const baseUrl = runtimeConfig.selectedBaseUrl;
+const token = process.env.CADAS_AUDIO_TOKEN?.trim() || process.env.CADAS_VOICE_STUDIO_TOKEN?.trim();
+const deploymentBypass = process.env.CADAS_AUDIO_VERCEL_BYPASS?.trim() || process.env.CADAS_VOICE_STUDIO_BYPASS?.trim();
 if (!scriptArgument || !wavArgument) throw new Error("Usage: node scripts/generate-narration.mjs <narration.txt> <output.wav> [asset-manifest.json]");
 const narrationPath = path.resolve(scriptArgument);
 const wavPath = path.resolve(wavArgument);
