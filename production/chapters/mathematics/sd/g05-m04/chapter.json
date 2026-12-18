@@ -26,9 +26,9 @@
   },
   "designDecisions": {
     "videoCount": "1 candidate video or HTML-only demonstration; confirm after review",
-    "onlineSessionCount": "ALLOCATED_3",
-    "manualSessionCount": "ALLOCATED_1",
-    "sessionCycleCount": 1,
+    "onlineSessionCount": "ALLOCATED_6",
+    "manualSessionCount": "ALLOCATED_2",
+    "sessionCycleCount": 2,
     "sessionPlanSource": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "mathFastMethod": {
@@ -39,10 +39,10 @@
   },
   "dossierTitleAlias": "Pecahan dan pecahan campuran",
   "sessionArchitecture": {
-    "cycles": 1,
-    "onlineSessions": 3,
-    "manualSessions": 1,
-    "totalSessions": 4,
+    "cycles": 2,
+    "onlineSessions": 6,
+    "manualSessions": 2,
+    "totalSessions": 8,
     "status": "CANONICAL_ALLOCATION_RECONCILED_PENDING_ACADEMIC_VALIDATION",
     "source": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   }

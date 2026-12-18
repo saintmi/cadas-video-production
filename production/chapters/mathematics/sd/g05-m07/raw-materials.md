@@ -79,6 +79,24 @@ Contoh: satu sudut pada garis lurus 65°, sudut yang bersebelahan =180°−65°=
 | G05-M07-Q015 | Dua sudut bersebelahan pada garis lurus: 35° dan x. Nilai x? | 145° | 180−35. |
 | G05-M07-Q016 | Durasi 13.35 sampai 14.10. | 35 menit | 25 menit ke 14.00 +10. |
 
+
+| G05-M07-Q017 | Luas persegi panjang 9 cm × 4 cm. | 36 cm² | 9×4. |
+| G05-M07-Q018 | Keliling persegi panjang 9 cm × 4 cm. | 26 cm | 2×(9+4). |
+| G05-M07-Q019 | Luas segitiga alas 12 cm tinggi 5 cm. | 30 cm² | 1/2×12×5. |
+| G05-M07-Q020 | Bangun L tersusun dari dua persegi panjang tak tumpang tindih, luas 24 cm² dan 15 cm². Luas total? | 39 cm² | Jumlah luas bagian. |
+| G05-M07-Q021 | Mengapa sisi pertemuan dua persegi panjang tidak masuk keliling gabungan? | Sisi internal bukan batas luar | Telusuri tepi luar saja. |
+| G05-M07-Q022 | Durasi 09.25 sampai 11.05. | 1 jam 40 menit | 35+60+5=100 menit. |
+| G05-M07-Q023 | Sudut 38° dan x membentuk garis lurus. x? | 142° | 180−38. |
+| G05-M07-Q024 | Sudut bertolak belakang dengan 118°. | 118° | Sudut bertolak belakang sama besar. |
+| G05-M07-Q025 | Sebuah lantai 6 m × 4 m dipasang ubin 1 m². Berapa ubin? | 24 ubin | Luas 24 m², tiap ubin 1 m². |
+| G05-M07-Q026 | Pagar mengelilingi persegi panjang 6 m × 4 m. Panjang pagar? | 20 m | 2×(6+4). |
+| G05-M07-Q027 | Bangun gabungan punya luas bagian 18 cm² dan 22 cm² tanpa tumpang tindih. Total? | 40 cm² | 18+22. |
+| G05-M07-Q028 | Apakah tinggi segitiga selalu salah satu sisi miring? | Tidak | Tinggi adalah jarak tegak lurus ke alas. |
+| G05-M07-Q029 | Sudut 89° termasuk? | Lancip | Kurang dari 90°. |
+| G05-M07-Q030 | Sudut 90° termasuk? | Siku-siku | Tepat 90°. |
+| G05-M07-Q031 | Durasi 15.50 sampai 16.35. | 45 menit | 10 menit ke 16.00 +35 menit. |
+| G05-M07-Q032 | Untuk menghitung kebutuhan karpet ruangan, gunakan keliling atau luas? | Luas | Karpet menutup daerah. |
+
 ## 7. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -88,13 +106,22 @@ Contoh: satu sudut pada garis lurus 65°, sudut yang bersebelahan =180°−65°=
 | E04 | Durasi 08.45–10.20 dihitung 1 jam 75 menit. | Pecah perjalanan waktu pada jam bulat. | 95 menit ditulis 1 jam 35 menit. |
 | E05 | Sudut bersebelahan pada garis lurus dianggap sama. | Jumlah keduanya berapa? | Sudut bersebelahan pada garis lurus berjumlah 180°. |
 
-## 8. Peta sesi
-| Sesi | Jenis | Fokus | Bukti |
+## 8. Peta sesi kanonis — 2 siklus / 8 sesi
+**Siklus 1 — pengukuran, keliling dan luas bangun dasar**
+| Sesi | Jenis | Fokus penjelasan/aktivitas | Bukti |
 |---|---|---|---|
-| M07-C1-O1 | Online | Keliling dan luas persegi, persegi panjang, segitiga. | 10 soal dengan satuan benar. |
-| M07-C1-O2 | Online | Bangun gabungan dan batas luar. | 8 soal dekomposisi dan keliling. |
-| M07-C1-O3 | Online | Durasi waktu dan sudut. | 10 item ukur/hitung. |
-| M07-C1-MANUAL | Manual | Klinik pengukuran nyata dan penalaran bangun gabungan. | Lembar ukur dan observasi guru. |
+| M07-C1-O1 | Online Explain | Bedakan panjang batas (keliling) dan satuan persegi (luas); model persegi/persegi panjang. | Gambar batas dan petak satuan. |
+| M07-C1-O2 | Online Guided Practice | Keliling/luas persegi, persegi panjang dan segitiga; tinggi tegak lurus. | Perhitungan dan satuan benar. |
+| M07-C1-O3 | Online Apply & Reason | Soal konteks pagar/lantai; pilih apakah perlu keliling atau luas dan jelaskan. | Model, operasi dan alasan. |
+| M07-C1-MANUAL | Manual Clinic | Pengukuran benda/ruang nyata dan estimasi. | Lembar ukur dan observasi guru. |
+
+**Siklus 2 — bangun gabungan, waktu dan sudut**
+| Sesi | Jenis | Fokus penjelasan/aktivitas | Bukti |
+|---|---|---|---|
+| M07-C2-O1 | Online Explain mikro | Urai bangun gabungan; jumlah/kurangi luas bagian; telusuri batas luar. | Diagram dekomposisi dan sisi luar. |
+| M07-C2-O2 | Online Guided Practice | Hitung luas/keliling gabungan, durasi lintas jam, dan sudut pada garis berpotongan. | Langkah dan satuan/derajat benar. |
+| M07-C2-O3 | Online Apply & Reason | Rancang ruang sederhana: gabungkan kebutuhan luas, pagar, durasi dan sudut. | Solusi terpadu dan cek kewajaran. |
+| M07-C2-MANUAL | Manual Clinic | Klinik bangun gabungan, alat ukur dan transfer sudut/waktu. | Hasil pengukuran dan observasi guru. |
 
 ## 9. Gerbang review
-Validasi satuan, rumus, dekomposisi tanpa tumpang tindih, batas luar, dan semua hasil sudut/durasi. Review gambar harus memastikan tinggi segitiga tegak lurus alas.
+Validasi satuan, rumus, dekomposisi tanpa tumpang tindih, batas luar, dan semua hasil sudut/durasi. C2-O1 harus menjadi penjelasan mikro untuk subtopik bangun gabungan, bukan sekadar drill. Review gambar harus memastikan tinggi segitiga tegak lurus alas.
