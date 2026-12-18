@@ -6,7 +6,7 @@
   "level": "tka-sd",
   "grade": "TKA SD Kelas 6",
   "canonicalTitle": "Operasi bilangan: tambah/kurang/kali/bagi bilangan cacah; tambah/kurang pecahan; kali/bagi pecahan dengan bilangan asli",
-  "thematicTitleProposal": "Misi Operasi bilangan: tambah/kurang/kali/bagi bilangan cacah; tambah/kurang pecahan; kali/bagi pecahan dengan bilangan asli",
+  "thematicTitleProposal": "Komando Operasi Angka",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Hitung prosedural, estimasi, interpretasi operasi dan soal cerita bertahap.",
     "prerequisites": "Makna operasi, penyebut, operasi pecahan dengan bilangan asli, operasi campuran."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video candidate only after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Estimate, choose the operation, calculate and inverse-check",
     "approvalRequired": true
   },
   "sessionArchitecture": {
