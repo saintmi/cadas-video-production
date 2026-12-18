@@ -11,7 +11,7 @@
 2. Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, BSKAP 2025.
    - https://repositori.kemendikdasmen.go.id/33608/
    - https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
-   - CP Fase C (umumnya kelas V–VI), halaman cetak 14 dan uraian pembelajaran halaman 94–96.
+   - CP Fase C (umumnya kelas V–VI), halaman cetak 14; uraian esensial Geometri Fase C pada halaman cetak 119 (mengonstruksi/mengurai kubus, balok dan gabungannya, visualisasi spasial depan/atas/samping, karakteristik bangun, serta lokasi pada peta berpetak).
 
 ## Cakupan mapping
 Mengonstruksi/mengurai kubus, balok dan gabungannya; tampak depan/atas/samping; karakteristik bangun; lokasi pada peta berpetak.
