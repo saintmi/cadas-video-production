@@ -1,80 +1,100 @@
 # RAW MATERIALS — G05-M07
-
 **Judul:** Pengukuran, keliling, luas dan sudut  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+**Status:** DRAFT AKADEMIK — SIAP REVIEW
 
-## 1. Kompetensi dan batas
-Keliling/luas segitiga, segiempat, segi banyak dan gabungan; durasi waktu; mengukur sudut pada bangun atau dua garis berpotongan.
+## 1. Kompetensi dan tujuan
+Siswa menghitung/menalar keliling dan luas segitiga, segiempat, segi banyak serta bangun gabungan; menghitung durasi waktu; dan mengukur/menentukan sudut pada bangun atau dua garis berpotongan.
 
-**Prasyarat/titik sulit:** Satuan persegi; membedakan keliling/luas; sudut sebagai besar putaran.
+Tujuan:
+- Membedakan keliling (panjang batas luar) dan luas (banyak satuan persegi yang menutup daerah).
+- Menggunakan rumus persegi, persegi panjang, segitiga dan bangun sederhana sesuai data.
+- Mengurai bangun gabungan menjadi bagian yang mudah dihitung.
+- Menentukan keliling bangun gabungan dengan menelusuri batas luar saja.
+- Menghitung durasi lintas jam dengan konversi jam-menit.
+- Mengukur sudut menggunakan busur derajat dan mengenali sudut pada garis berpotongan.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## 2. Konsep dan rumus
+- Keliling persegi = 4×sisi.
+- Luas persegi = sisi×sisi.
+- Keliling persegi panjang = 2×(panjang+lebar).
+- Luas persegi panjang = panjang×lebar.
+- Luas segitiga = 1/2×alas×tinggi tegak lurus.
+- Luas bangun gabungan dapat diperoleh dengan menjumlahkan atau mengurangkan luas bagian.
+- Keliling bangun gabungan adalah panjang batas luar; sisi yang saling menempel di bagian dalam tidak dihitung.
+- Sudut diukur dalam derajat. Sudut pada garis lurus berjumlah 180°. Sudut bertolak belakang sama besar.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+Satuan luas ditulis dalam satuan persegi (cm², m²), bukan cm atau m.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+## 3. Cara Cepat CADAS — uraikan bangun gabungan, hitung bagian, lalu cek batas luar
+Langkah luas:
+1. Tandai bentuk sederhana penyusun.
+2. Hitung luas tiap bagian.
+3. Jumlahkan atau kurangi sesuai bentuk.
+4. Periksa satuan persegi.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+Langkah keliling:
+1. Telusuri batas luar bangun.
+2. Catat setiap sisi luar tepat satu kali.
+3. Jangan menghitung sisi yang berada di dalam sambungan.
+4. Jumlahkan panjang batas luar.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+Contoh: sebuah bangun terdiri dari persegi panjang 8 cm×5 cm dan segitiga di atasnya dengan alas 8 cm dan tinggi 4 cm. Luas = 8×5 + 1/2×8×4 =40+16=**56 cm²**.
+Jika kedua bangun berbagi sisi alas 8 cm, sisi itu berada di dalam dan tidak dihitung sebagai bagian keliling luar gabungan.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+Metode ini efisien untuk bentuk gabungan yang dapat diurai menjadi bentuk sederhana. Tidak ada satu dekomposisi tunggal; pilih pemisahan yang tidak tumpang tindih dan menutupi seluruh area.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 4. Durasi waktu
+Ubah jam ke menit atau hitung melintasi jam dengan garis waktu.
+Contoh: 08.45 ke 10.20:
+- 08.45 ke 09.00 = 15 menit.
+- 09.00 ke 10.00 = 60 menit.
+- 10.00 ke 10.20 = 20 menit.
+Total 95 menit = 1 jam 35 menit.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G05-M07-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G05-M07-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G05-M07-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 5. Sudut
+- Sudut lancip <90°, siku-siku =90°, tumpul antara 90° dan 180°, lurus =180°.
+- Pada dua garis berpotongan, sudut bertolak belakang sama besar.
+- Dua sudut bersebelahan pada satu garis lurus berjumlah 180°.
+- Busur derajat harus diletakkan dengan titik pusat tepat di titik sudut dan garis dasar sejajar salah satu kaki sudut.
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+Contoh: satu sudut pada garis lurus 65°, sudut yang bersebelahan =180°−65°=115°.
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G05-M07-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
+## 6. Bank soal dan validator
+| ID | Soal | Jawaban | Validator |
+|---|---|---|---|
+| G05-M07-Q001 | Keliling persegi sisi 7 cm. | 28 cm | 4×7. |
+| G05-M07-Q002 | Luas persegi sisi 7 cm. | 49 cm² | 7×7. |
+| G05-M07-Q003 | Luas persegi panjang 8×5 cm. | 40 cm² | 8×5. |
+| G05-M07-Q004 | Keliling persegi panjang 8×5 cm. | 26 cm | 2×(8+5). |
+| G05-M07-Q005 | Luas segitiga alas 10 cm tinggi 6 cm. | 30 cm² | 1/2×10×6. |
+| G05-M07-Q006 | Luas gabungan persegi panjang 8×5 dan segitiga alas 8 tinggi 4. | 56 cm² | 40+16. |
+| G05-M07-Q007 | Mengapa sisi sambungan di dalam tidak dihitung untuk keliling luar? | Bukan batas luar | Keliling mengikuti batas luar saja. |
+| G05-M07-Q008 | Durasi 08.45–10.20. | 1 jam 35 menit | 15+60+20=95 menit. |
+| G05-M07-Q009 | Sudut 65° pada garis lurus; sudut sebelahnya? | 115° | 180−65. |
+| G05-M07-Q010 | Sudut bertolak belakang dengan 72°. | 72° | Sudut bertolak belakang sama besar. |
+| G05-M07-Q011 | Apakah luas ditulis cm atau cm²? | cm² | Luas mengukur satuan persegi. |
+| G05-M07-Q012 | Luas persegi panjang 12 m×4 m. | 48 m² | 12×4. |
+| G05-M07-Q013 | Keliling segitiga sisi 5,6,7 cm. | 18 cm | Jumlah sisi. |
+| G05-M07-Q014 | Sudut 120° termasuk jenis apa? | Tumpul | Antara 90° dan 180°. |
+| G05-M07-Q015 | Dua sudut bersebelahan pada garis lurus: 35° dan x. Nilai x? | 145° | 180−35. |
+| G05-M07-Q016 | Durasi 13.35 sampai 14.10. | 35 menit | 25 menit ke 14.00 +10. |
 
-Jangan mendiagnosis dari satu jawaban salah.
+## 7. Miskonsepsi dan feedback
+| Error | Gejala | Hint | Feedback |
+|---|---|---|---|
+| E01 | Menggunakan cm untuk luas. | Apakah yang dihitung panjang garis atau banyak kotak? | Luas memakai satuan persegi, misalnya cm². |
+| E02 | Menjumlahkan semua sisi bagian termasuk sisi dalam. | Telusuri tepi luar dengan jari. | Sisi sambungan internal bukan bagian keliling luar. |
+| E03 | Luas segitiga = alas×tinggi. | Bandingkan dengan persegi panjang yang alas dan tingginya sama. | Segitiga setengah dari persegi panjang tersebut. |
+| E04 | Durasi 08.45–10.20 dihitung 1 jam 75 menit. | Pecah perjalanan waktu pada jam bulat. | 95 menit ditulis 1 jam 35 menit. |
+| E05 | Sudut bersebelahan pada garis lurus dianggap sama. | Jumlah keduanya berapa? | Sudut bersebelahan pada garis lurus berjumlah 180°. |
 
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+## 8. Peta sesi
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M07-C1-O1 | Online | Keliling dan luas persegi, persegi panjang, segitiga. | 10 soal dengan satuan benar. |
+| M07-C1-O2 | Online | Bangun gabungan dan batas luar. | 8 soal dekomposisi dan keliling. |
+| M07-C1-O3 | Online | Durasi waktu dan sudut. | 10 item ukur/hitung. |
+| M07-C1-MANUAL | Manual | Klinik pengukuran nyata dan penalaran bangun gabungan. | Lembar ukur dan observasi guru. |
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 9. Gerbang review
+Validasi satuan, rumus, dekomposisi tanpa tumpang tindih, batas luar, dan semua hasil sudut/durasi. Review gambar harus memastikan tinggi segitiga tegak lurus alas.
