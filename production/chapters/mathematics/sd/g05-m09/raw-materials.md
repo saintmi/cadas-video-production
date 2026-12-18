@@ -1,80 +1,98 @@
 # RAW MATERIALS — G05-M09
-
 **Judul:** Data dan peluang awal  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+**Status:** DRAFT AKADEMIK — SIAP REVIEW
 
-## 1. Kompetensi dan batas
-Menyajikan/menganalisis data gambar, piktogram, diagram batang, tabel frekuensi; membandingkan kemungkinan kejadian dalam percobaan acak.
+## 1. Kompetensi dan tujuan
+Siswa menyajikan dan menganalisis data melalui gambar, piktogram, diagram batang dan tabel frekuensi; membandingkan kemungkinan kejadian dalam percobaan acak sederhana.
 
-**Prasyarat/titik sulit:** Skala dan tabel; peluang lebih besar/kecil bukan frekuensi harapan formal.
+Tujuan:
+- Membaca tabel frekuensi dan menentukan jumlah data.
+- Membuat piktogram dengan kunci yang dinyatakan jelas.
+- Membaca diagram batang dan skala sumbu.
+- Membandingkan kategori terbanyak/tersedikit dan selisih frekuensi.
+- Menentukan kejadian yang lebih mungkin, kurang mungkin atau sama mungkin berdasarkan ruang hasil sederhana/percobaan berulang.
+- Membedakan frekuensi hasil percobaan dari kepastian hasil berikutnya.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+Batas: peluang dibahas secara kualitatif (lebih mungkin, kurang mungkin, sama mungkin) dan melalui hasil percobaan sederhana. Tidak mengajarkan nilai harapan atau teori probabilitas formal.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## 2. Tabel frekuensi
+Frekuensi adalah banyaknya kemunculan suatu kategori. Jumlah frekuensi semua kategori sama dengan jumlah data.
+Contoh:
+| Buah | Banyak siswa |
+|---|---:|
+| Apel | 8 |
+| Pisang | 5 |
+| Jeruk | 7 |
+Jumlah data =8+5+7=20 siswa.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+## 3. Piktogram
+Piktogram menggunakan gambar sebagai simbol jumlah. Kunci harus dinyatakan.
+Jika 1 gambar = 2 siswa, maka 4 gambar apel berarti 8 siswa. Jika jumlah tidak habis dibagi kunci, simbol setengah gambar atau kunci lain harus dijelaskan.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+## 4. Diagram batang
+- Setiap batang mewakili kategori.
+- Tinggi batang menunjukkan frekuensi.
+- Skala sumbu harus dibaca dengan benar; jarak garis tidak selalu bernilai 1.
+- Bandingkan tinggi batang untuk menentukan selisih.
+Contoh: 8 siswa memilih apel dan 5 memilih pisang; selisih 3 siswa.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+## 5. Peluang awal dan percobaan acak
+Percobaan acak memiliki hasil yang belum dapat dipastikan pada satu percobaan. Jika spinner memiliki 4 sektor sama besar: 2 merah, 1 biru, 1 kuning, merah lebih mungkin muncul daripada biru; biru dan kuning sama mungkin.
+- Lebih mungkin tidak berarti pasti.
+- Hasil percobaan kecil dapat berbeda dari proporsi sektor; ulangi percobaan untuk melihat kecenderungan.
+- Jangan menyimpulkan hasil berikutnya pasti sama dengan hasil sebelumnya.
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## 6. Cara Cepat CADAS — tidak ada shortcut universal
+Tidak ada shortcut hitung yang menggantikan pembacaan data dan ruang hasil. Strategi aman:
+1. baca judul, kategori, kunci piktogram dan skala;
+2. hitung frekuensi secara konsisten;
+3. bandingkan jumlah atau selisih;
+4. untuk peluang, hitung/identifikasi hasil yang mungkin dan periksa apakah sektor/hasil setara.
+Keputusan: NO_VALID_SHORTCUT_CANDIDATE; reviewer menilai ketepatan batas peluang kualitatif.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 7. Contoh kerja
+1. Data buah: apel 8, pisang 5, jeruk 7. Jumlah 20; apel terbanyak; selisih apel-pisang 3.
+2. Piktogram 1 gambar=2 siswa. 3 gambar mangga=6 siswa.
+3. Diagram batang berskala 0,2,4,6,8,10; batang pada 8 menunjukkan frekuensi 8, bukan 4.
+4. Spinner 4 sektor sama besar: 2 merah, 1 biru, 1 kuning. Merah lebih mungkin; biru dan kuning sama mungkin.
+5. Dalam 10 kali lempar koin, muncul gambar 7 kali. Ini tidak menjamin lemparan berikutnya pasti angka.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G05-M09-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G05-M09-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G05-M09-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+## 8. Bank soal dan validator
+| ID | Soal | Jawaban | Validator |
+|---|---|---|---|
+| G05-M09-Q001 | Frekuensi apel 8, pisang 5, jeruk 7. Jumlah data? | 20 | Jumlah frekuensi. |
+| G05-M09-Q002 | Kategori terbanyak? | Apel | Frekuensi maksimum. |
+| G05-M09-Q003 | Selisih apel dan pisang? | 3 | 8−5. |
+| G05-M09-Q004 | Jika 1 gambar=2 siswa, 4 gambar mewakili? | 8 siswa | 4×2. |
+| G05-M09-Q005 | Jika 3 gambar mewakili 6 siswa, kuncinya? | 1 gambar=2 siswa | 6÷3. |
+| G05-M09-Q006 | Diagram batang pada skala 0,2,4,6,8 mencapai 6. Frekuensi? | 6 | Baca skala. |
+| G05-M09-Q007 | Data 4,6,6,8,8,8. Frekuensi nilai 8? | 3 | Hitung kemunculan. |
+| G05-M09-Q008 | Dari data Q007, nilai terbanyak? | 8 | Frekuensi 3. |
+| G05-M09-Q009 | Spinner 4 sektor sama: 2 merah,1 biru,1 kuning. Warna lebih mungkin? | Merah | Dua sektor merah. |
+| G05-M09-Q010 | Pada spinner yang sama, biru dan kuning bagaimana? | Sama mungkin | Satu sektor masing-masing. |
+| G05-M09-Q011 | Apakah hasil merah pasti muncul pada putaran berikutnya? | Tidak | Acak, bukan kepastian. |
+| G05-M09-Q012 | Dalam 10 lempar koin, gambar muncul 7 kali. Apakah lemparan berikutnya pasti gambar? | Tidak | Percobaan sebelumnya tidak memastikan berikutnya. |
+| G05-M09-Q013 | Piktogram 1 simbol=5 buku. 2 simbol dan setengah simbol mewakili? | 12,5 buku | Perlu dinyatakan apakah setengah simbol diizinkan; untuk data benda utuh, model ini tidak tepat. |
+| G05-M09-Q014 | Mengapa kunci piktogram harus ditulis? | Agar nilai tiap simbol diketahui | Interpretasi konsisten. |
+| G05-M09-Q015 | Kategori A=12, B=9. Selisih? | 3 | 12−9. |
+| G05-M09-Q016 | Jika sumbu diagram bertambah 2 tiap garis, tinggi 5 garis dari nol berarti? | 10 | Skala 2 per interval. |
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+## 9. Miskonsepsi dan feedback
+| Error | Gejala | Hint | Feedback |
+|---|---|---|---|
+| E01 | Menganggap 1 gambar selalu 1 data. | Baca kunci piktogram. | Simbol dapat mewakili lebih dari satu data. |
+| E02 | Membaca garis sumbu sebagai satuan 1 padahal skala 2. | Hitung nilai tiap interval. | Skala harus dibaca sebelum frekuensi. |
+| E03 | Menganggap kategori paling sering pasti muncul lagi. | Apakah data masa lalu menjamin hasil acak berikutnya? | Frekuensi tidak menjamin hasil percobaan berikutnya. |
+| E04 | Menganggap lebih mungkin berarti pasti. | Apakah masih ada sektor warna lain? | Lebih mungkin tetap bukan kepastian. |
+| E05 | Menjumlahkan jumlah gambar tanpa mengalikan kunci. | Berapa nilai satu simbol? | Kalikan simbol dengan nilai kunci. |
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G05-M09-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
+## 10. Peta sesi
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M09-C1-O1 | Online | Tabel frekuensi dan piktogram. | 10 item baca kunci dan jumlah data. |
+| M09-C1-O2 | Online | Diagram batang, skala dan selisih. | 10 item interpretasi. |
+| M09-C1-O3 | Online | Peluang kualitatif dan percobaan acak. | 8 item lebih/kurang/sama mungkin. |
+| M09-C1-MANUAL | Manual | Klinik pengumpulan data dan percobaan acak. | Tabel hasil, diskusi dan observasi guru. |
 
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 11. Gerbang review
+Uji setiap tabel/grafik dengan data sumber yang sama, pastikan skala benar, kunci piktogram dinyatakan, dan pertanyaan peluang tidak mengklaim kepastian. Soal Q013 harus diputuskan sebagai item diskusi tentang ketidakcocokan data benda utuh atau diganti sebelum rilis.
