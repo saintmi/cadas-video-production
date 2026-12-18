@@ -6,26 +6,26 @@
   "level": "sd",
   "grade": "Kelas 6 SD",
   "canonicalTitle": "Bangun ruang, visualisasi dan peta",
-  "thematicTitleProposal": "Misi Bangun ruang, visualisasi dan peta",
+  "thematicTitleProposal": "Misi Perancang Rak dan Denah",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
-    "repository": "saintmi/cadas-cara-cerdas",
-    "ref": "cfd5aedd94476c491748a7e391342fe54757540e",
-    "commit": "cfd5aedd94476c491748a7e391342fe54757540e",
-    "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md"
+    "repository": "saintmi/cadas-video-production",
+    "ref": "4bb64c0720d4c7d23197606d7cd2a71c80be4da5",
+    "commit": "4bb64c0720d4c7d23197606d7cd2a71c80be4da5",
+    "mappingPath": "production/curriculum/mathematics/regular/grade-4-9-session-planning.md"
   },
   "scope": {
-    "mappingStatement": "Konstruksi/dekomposisi kubus, balok dan gabungannya; tampak depan/atas/samping; karakteristik bangun; lokasi pada peta berpetak.",
-    "prerequisites": "Visualisasi spasial, jaring-jaring dan orientasi."
+    "mappingStatement": "Konstruksi/dekomposisi kubus, balok dan gabungan; tampak depan/atas/samping; karakteristik; lokasi pada peta berpetak.",
+    "prerequisites": "Perkalian, pengukuran, orientasi ruang, jaring-jaring dan koordinat/peta berpetak."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "0–2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "NO_VALID_SHORTCUT_CANDIDATE",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Bangun ruang, visualisasi dan peta",
   "sessionArchitecture": {
     "cycles": 2,
     "onlineSessions": 6,

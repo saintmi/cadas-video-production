@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 6 SD",
   "canonicalTitle": "Data dan peluang",
-  "thematicTitleProposal": "Misi Data dan peluang",
+  "thematicTitleProposal": "Misi Analis Festival",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -15,17 +15,17 @@
     "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md"
   },
   "scope": {
-    "mappingStatement": "Tabel frekuensi, gambar, piktogram, diagram batang; membandingkan dan menganalisis data; menentukan kejadian lebih/kurang mungkin dalam percobaan acak.",
-    "prerequisites": "Membaca skala, membedakan kemungkinan dan hasil eksperimen."
+    "mappingStatement": "Tabel frekuensi, gambar, piktogram, diagram batang; analisis data; membandingkan kejadian lebih/kurang mungkin dalam percobaan acak.",
+    "prerequisites": "Membaca skala dan membedakan kemungkinan dari hasil eksperimen."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "0–2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "NO_VALID_SHORTCUT_CANDIDATE",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Data dan peluang",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
