@@ -1,15 +1,15 @@
-# G05-M01 — Bilangan cacah sampai 1.000.000 dan uang
+# G05-M01 — Bilangan sampai 1.000.000 dan uang
 
 **Matematika · Reguler · Kelas 5 SD**
 
-Dossier ini dibuat dari mapping sumber yang dipin. Kerangka ini bukan klaim materi, metode, soal, video atau HTML telah selesai.
+Dossier ini sudah memiliki draft materi, metode inti kandidat, bank soal, peta sesi dan konsep tematik. Statusnya **siap untuk review akademik**, bukan persetujuan rilis.
 
-## Tiga dokumen kerja
-- [references.md](references.md) — sumber, cakupan, prasyarat, keputusan.
-- [raw-materials.md](raw-materials.md) — isi akademik, metode inti, soal/kunci dan feedback.
-- [thematic-concept.md](thematic-concept.md) — tema, jumlah media/sesi, delivery, visual dan teknik latihan.
+- [references.md](references.md) — mapping CADAS dan rujukan resmi BSKAP 2025.
+- [raw-materials.md](raw-materials.md) — konsep, metode kompensasi, contoh, 20 soal, kunci, validator, miskonsepsi dan sesi.
+- [thematic-concept.md](thematic-concept.md) — tema Misi Kasir Super, dua video kandidat, tiga sesi HTML dan satu klinik manual.
 
-## Status awal
-Mapping: SOURCE_PINNED · Materi: NEEDS_SOURCE_AUDIT · Metode: NEEDS_DISCOVERY · Tema: PROPOSED · Video/sesi: NEEDS_CHAPTER_DESIGN · HTML/media: NOT_STARTED
-
-Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien sebelum rilis. Jangan mengarang trik; bila tidak ada shortcut valid, dokumentasikan keputusan dan alasannya.
+## Gerbang yang belum ditutup
+- Validasi akademik metode kompensasi dan seluruh item/validator.
+- Persetujuan tema dan alokasi media.
+- External audit, owner review, HTML QA dan media QA.
+- Jangan menghasilkan paket rilis atau mengubah status menjadi APPROVED sebelum bukti tersebut tercatat.
