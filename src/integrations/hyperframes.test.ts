@@ -34,3 +34,10 @@ describe("CADAS branding overlay",()=>{
   expect(()=>buildHyperFramesProject({...base,branding:{logoAssetId:"missing",website:"lescadas.net"}})).toThrow("registered image logo asset");
  });
 });
+
+describe("HyperFrames recap readability",()=>{
+ it("keeps ordered recap numerals above the mobile text floor",()=>{
+  const result=buildHyperFramesProject({title:"Recap",width:1920,height:1080,fps:30,durationMs:8000,assets:[],scenes:[{id:"recap",startMs:0,durationMs:8000,template:{kind:"recap",title:"Ringkasan",steps:[{label:"Baca",description:"Kenali informasi penting."},{label:"Periksa",description:"Pastikan jawaban masuk akal."}]}}]});
+  expect(result.indexHtml).toMatch(/\.cadas-recap-number\{[^}]*font-size:28px\}/);
+ });
+});
