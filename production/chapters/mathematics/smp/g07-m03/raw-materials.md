@@ -1,80 +1,58 @@
 # RAW MATERIALS — G07-M03
+**Judul:** Pola dan pengantar aljabar. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 1 siklus, 3 online + 1 manual.
 
-**Judul:** Pola dan pengantar aljabar  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Mengenali pola gambar/bilangan, menjelaskan aturan, menggeneralisasi pola sederhana, memahami variabel/koefisien/konstanta/suku, melakukan substitusi dan menggabungkan suku sejenis. Tidak mencakup PLSV, SPLDV atau fungsi; PLSV berada di G07-M04.
 
-## 1. Kompetensi dan batas
-Pola gambar/bilangan, generalisasi, variabel sebagai bilangan umum, koefisien/konstanta/suku, substitusi, suku sejenis.
+## Konsep inti
+Pola memiliki aturan yang harus cocok pada semua suku. Variabel mewakili bilangan yang berubah/umum; koefisien mengalikan variabel; konstanta tidak memiliki variabel. Substitusi mengganti variabel dengan nilai, termasuk tandanya. Suku sejenis memiliki bagian variabel dan pangkat sama; koefisiennya dapat digabungkan.
 
-**Prasyarat/titik sulit:** Operasi hitung dan pola Fase C; simbol bukan label benda.
+## Cara Cepat CADAS — tabel beda dan generalisasi
+Tuliskan beberapa suku dan hitung beda berurutan. Bila beda tetap, suku ke-n = suku pertama +(n−1)×beda. Uji pada n=1 dan n=2. Jangan memaksakan rumus linear bila beda tidak tetap. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+4,7,10,13 memiliki beda 3 dan suku ke-n 3n+1. Pola 2,4,8,16 mengikuti ×2. "5 lebih banyak dari n" = n+5. 4a+3a=7a; 4a+3b tidak dapat digabung. Jika x=4, 3x+2=14.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | 4,7,10,13; berikutnya | 16 | Tambah 3 |
+| Q002 | 2,4,8,16; berikutnya | 32 | Kali 2 |
+| Q003 | Beda 5, awal 3; suku ke-4 | 18 | 3+3×5 |
+| Q004 | Rumus 4,7,10,... | 3n+1 | Uji n=1,2 |
+| Q005 | 5 lebih banyak dari n | n+5 | Terjemahan |
+| Q006 | Tiga kali x dikurangi 2 | 3x−2 | Urutan operasi |
+| Q007 | Koefisien pada 7a+4 | 7 | Faktor variabel |
+| Q008 | Konstanta pada 5x+9 | 9 | Tanpa variabel |
+| Q009 | Suku pada 3p+2q−5 | 3p,2q,−5 | Pisah suku |
+| Q010 | 4a+3a | 7a | Suku sejenis |
+| Q011 | 5x+2−3x | 2x+2 | Gabung x |
+| Q012 | 4a+3b menjadi 7ab? | Tidak | Variabel beda |
+| Q013 | 3x+2 saat x=4 | 14 | 12+2 |
+| Q014 | 2a−5 saat a=6 | 7 | 12−5 |
+| Q015 | 2(x+3) saat x=4 | 14 | 2×7 |
+| Q016 | 1,4,9,16; berikutnya | 25 | Kuadrat |
+| Q017 | 3,6,9,12; suku ke-10 | 30 | 3n |
+| Q018 | 4,7,10; rumus pola | 3n+1 | Beda 3 |
+| Q019 | y=−2; y+7 | 5 | Substitusi |
+| Q020 | Mengapa 2x+3x=5x? | Suku sejenis | Koefisien dijumlah |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Menebak pola dari dua suku | Periksa beberapa beda | Aturan cocok pada semua suku |
+| Variabel hanya berarti unknown | Coba nilai berbeda | Variabel mewakili bilangan umum/berubah |
+| Menggabungkan suku tak sejenis | Bandingkan bagian variabel | Hanya suku sejenis digabung |
+| Salah substitusi negatif | Gunakan tanda kurung | Ganti variabel dengan nilai utuh |
+| 2x dianggap 2+x | Tulis perkalian | Koefisien mengalikan variabel |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M03-C1-O1 | Explain pola dan beda | Aturan/prediksi |
+| M03-C1-O2 | Variabel, koefisien, konstanta dan substitusi | Identifikasi/nilai |
+| M03-C1-O3 | Suku sejenis dan konteks | Penyederhanaan |
+| M03-C1-MANUAL | Klinik generalisasi | Penjelasan siswa |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G07-M03-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G07-M03-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G07-M03-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G07-M03-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Uji aturan pola pada beberapa suku, substitusi positif/negatif, dan jangan menyisipkan PLSV/fungsi. Semua item/metode kandidat sampai review.
