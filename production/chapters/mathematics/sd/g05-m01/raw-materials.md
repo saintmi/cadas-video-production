@@ -90,7 +90,7 @@ Contoh estimasi:
 49.800 + 19.980 mendekati 50.000 + 20.000 = 70.000.
 Hasil eksaknya 69.780, sehingga estimasi 70.000 masuk akal.
 
-## 3. Metode inti CADAS: kompensasi ke bilangan bulat yang mudah
+## 3. Cara Cepat CADAS — kompensasi ke bilangan bulat yang mudah
 
 ### 3.1 Tujuan dan domain
 Kompensasi adalah strategi mengubah salah satu bilangan ke bilangan bulat yang lebih mudah dihitung, kemudian mengoreksi perubahan itu agar nilai akhir tetap sama. Strategi ini berguna terutama ketika salah satu bilangan dekat dengan puluhan ribu, ribuan atau ratusan bulat.
