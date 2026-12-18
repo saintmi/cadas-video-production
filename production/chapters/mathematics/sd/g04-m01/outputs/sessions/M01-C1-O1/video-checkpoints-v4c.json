@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4C",
+  "sessionId": "M01-C1-O1",
+  "videoId": "V-G04-M01-C1-O1",
+  "videoFile": "V-G04-M01-C1-O1.mp4",
+  "videoSha256": "83aa111efb4ac86b7539a95294f46015a7284b88a5f5c39ba42f7f0d8a8d5859",
+  "durationMs": 415500,
+  "sourceScenePlanSha256": "2f02ae7dc59b07d12d7db4dd33c12b2cf58507dd260d1f3bdc9a4c29f0fd23e7",
+  "checkpoints": [
+    {
+      "id": "o1-10-checkpoint",
+      "timeMs": 311603,
+      "title": "Baca kode rahasia",
+      "prompt": "Bagaimana cara membaca 9.005?",
+      "instruction": "Jeda video. Tulis jawaban dan jelaskan fungsi dua angka nol.",
+      "minimumAnswerLength": 10
+    }
+  ]
+}
