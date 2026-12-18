@@ -1,63 +1,20 @@
 # THEMATIC CONCEPT — G08-M07
-
-## 1. Tema dan identitas
-- Judul akademik: Pythagoras dan geometri segitiga
-- Tema/judul pemikat usulan: **Misi Pythagoras dan geometri segitiga** (PROPOSED)
-- Jalur: Reguler · Kelas 8 SMP · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu menjelaskan/membuktikan teorema pythagoras, aplikasi jarak dan pengenalan panjang irasional; relasi sudut.
-
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
-
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## Tema
+**Insinyur Jembatan** — siswa memeriksa panjang penyangga dan jarak pada denah dengan segitiga siku-siku.
+## Alokasi dan video
+2 siklus: 6 online + 2 manual. Video 1 visualisasi luas persegi pada sisi segitiga; Video 2 aplikasi jarak dan akar. Kandidat untuk review.
+## Peta sesi
+| Sesi | Hook/tujuan | Video/aktivitas | Bukti |
+|---|---|---|---|
+| M07-C1-O1 | Rangka jembatan membentuk sudut siku-siku | Video 1, model area | Bukti visual |
+| M07-C1-O2 | Cari panjang penyangga | Pythagoras bertahap | Langkah |
+| M07-C1-O3 | Uji tripel dan kebalikan | Kartu sisi | Keputusan |
+| M07-C1-MANUAL | Klinik model segitiga | Grid/kertas luas | Observasi |
+| M07-C2-O1 | Ukur jarak dua titik | Video 2, grid koordinat | Model |
+| M07-C2-O2 | Akar dan panjang irasional | Estimasi akar | Nilai/estimasi |
+| M07-C2-O3 | Transfer geometri | Tantangan rute | Alasan |
+| M07-C2-MANUAL | Klinik aplikasi | Lembar kerja | Rubrik |
+## Arahan media
+Tandai sudut 90° dan hipotenusa; tampilkan luas persegi dengan satuan. Jangan menggunakan Pythagoras tanpa syarat siku-siku.
+## Gerbang
+Review bukti visual, rumus, akar dan konteks; QA HTML/video; approval akademik/owner terpisah.

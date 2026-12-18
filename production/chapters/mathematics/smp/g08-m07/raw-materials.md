@@ -1,80 +1,62 @@
 # RAW MATERIALS — G08-M07
+**Judul:** Pythagoras dan geometri segitiga. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Pythagoras dan geometri segitiga  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Menjelaskan/membuktikan visual teorema Pythagoras, menggunakannya pada segitiga siku-siku/jarak, mengenali panjang irasional sederhana dan menghubungkan relasi sudut. Prasyarat: kuadrat/akar, luas persegi/segitiga dan sudut. Tidak mencakup trigonometri.
 
-## 1. Kompetensi dan batas
-Menjelaskan/membuktikan teorema Pythagoras, aplikasi jarak dan pengenalan panjang irasional; relasi sudut.
+## Konsep inti
+Pada segitiga siku-siku dengan kaki a,b dan hipotenusa c, a²+b²=c². Hipotenusa adalah sisi di hadapan sudut siku-siku dan sisi terpanjang. Kebalikan teorema: jika sisi memenuhi a²+b²=c², segitiga siku-siku. Jarak horizontal/vertikal pada grid dapat menjadi kaki segitiga siku-siku. Akar yang tidak kuadrat sempurna dapat menghasilkan panjang irasional. Bukti visual dapat memakai luas persegi pada sisi-sisi segitiga; gambar harus menunjukkan kesetaraan luas, bukan sekadar pola.
 
-**Prasyarat/titik sulit:** Kuadrat/akar, luas segitiga, sudut.
+## Cara Cepat CADAS — identifikasi hipotenusa dahulu
+Tandai sudut 90° → tentukan sisi di hadapannya sebagai c → tulis a²+b²=c² → substitusi dua sisi yang diketahui → ambil akar positif untuk panjang. Untuk jarak grid, gunakan selisih horizontal dan vertikal sebagai kaki. Batas: teorema hanya untuk segitiga siku-siku; jangan menjadikan sisi terpanjang sebagai hipotenusa tanpa memeriksa sudut siku-siku. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Kaki 3 dan 4 menghasilkan c=5. Kaki 5 dan 12 menghasilkan c=13. Jika hipotenusa 13 dan satu kaki 5, kaki lain √(169−25)=12. Jarak titik dengan selisih x=6 dan y=8 adalah 10 satuan.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Kaki 3 dan 4; hipotenusa | 5 | √(9+16) |
+| Q002 | Kaki 5 dan 12; hipotenusa | 13 | √169 |
+| Q003 | Hipotenusa 13, kaki 5; kaki lain | 12 | √(169−25) |
+| Q004 | Kaki 6 dan 8; hipotenusa | 10 | √100 |
+| Q005 | Sisi 7,24,25 membentuk siku-siku? | Ya | 49+576=625 |
+| Q006 | Sisi 6,7,10 siku-siku? | Tidak | 36+49≠100 |
+| Q007 | Hipotenusa berada di hadapan sudut? | 90° | Definisi |
+| Q008 | Segitiga kaki 9 dan 12; hipotenusa | 15 | √225 |
+| Q009 | Hipotenusa 10, kaki 6; kaki lain | 8 | √64 |
+| Q010 | Jarak grid Δx=3, Δy=4 | 5 | √(9+16) |
+| Q011 | Jarak grid Δx=5, Δy=12 | 13 | √169 |
+| Q012 | Persegi sisi 5; diagonal | 5√2 | √(25+25) |
+| Q013 | Apakah √2 rasional? | Tidak | Irrasional |
+| Q014 | Jika a=8,b=15; c | 17 | √289 |
+| Q015 | Jika c=25,a=7; b | 24 | √(625−49) |
+| Q016 | Apakah 8,15,17 tripel Pythagoras? | Ya | 64+225=289 |
+| Q017 | Dua kaki 1 dan 1; hipotenusa | √2 | √2 |
+| Q018 | Luas persegi sisi 6 | 36 | 6² |
+| Q019 | Jumlah kuadrat kaki sama dengan apa? | Kuadrat hipotenusa | Teorema |
+| Q020 | Mengapa harus tandai sudut siku-siku? | Menentukan sisi hipotenusa dan syarat teorema | Syarat berlaku |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Hipotenusa dipilih sembarang | Cari sudut 90° | Hipotenusa berhadapan dengan 90° |
+| Menjumlahkan sisi bukan kuadrat | Tulis a²+b² | Teorema bekerja pada kuadrat panjang |
+| Menggunakan pada segitiga sembarang | Periksa sudut | Berlaku untuk segitiga siku-siku |
+| Mengambil akar negatif untuk panjang | Panjang tidak negatif | Gunakan akar utama |
+| Menganggap akar selalu bulat | Cek kuadrat sempurna | Panjang dapat irasional |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M07-C1-O1 | Explain segitiga siku-siku dan visual bukti Pythagoras | Label/model |
+| M07-C1-O2 | Hitung sisi tak diketahui | Langkah |
+| M07-C1-O3 | Kebalikan teorema dan aplikasi jarak | Keputusan/hasil |
+| M07-C1-MANUAL | Klinik model luas dan tripel | Observasi |
+| M07-C2-O1 | Explain jarak grid dan akar irasional | Model |
+| M07-C2-O2 | Aplikasi geometri segitiga | Perhitungan |
+| M07-C2-O3 | Transfer dan estimasi | Alasan |
+| M07-C2-MANUAL | Klinik Pythagoras | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G08-M07-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G08-M07-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G08-M07-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G08-M07-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa sudut siku-siku, penamaan hipotenusa, akar utama, kuadrat panjang dan unit. Semua item/metode kandidat sampai review.
