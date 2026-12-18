@@ -56,3 +56,49 @@ Skala panjang 1:200, 4 cm mewakili 8 m. Jika panjang diperbesar 3 kali, luas men
 
 ## QA
 Verifikasi dimensi, satuan, asumsi proporsi dan laju. Metode kandidat sampai review akademik.
+
+
+## Pembahasan dan validator rinci
+| ID | Pembahasan/kalkulasi | Pemeriksaan |
+|---|---|---|
+| Q001 | 5 cm × 100 = 500 cm = 5 m. | Konversi cm ke m ÷100. |
+| Q002 | 4 cm × 200 = 800 cm = 8 m. | Konversi satuan eksplisit. |
+| Q003 | Luas dua dimensi: 3² = 9 kali. | Bukan 3 kali. |
+| Q004 | Volume tiga dimensi: 3³ = 27 kali. | Bukan 9 kali. |
+| Q005 | (1/2)² = 1/4. | Faktor luas positif. |
+| Q006 | (1/2)³ = 1/8. | Faktor volume positif. |
+| Q007 | 180 ÷ 3 = 60 km/jam. | Jarak/waktu. |
+| Q008 | 15 ÷ 5 = 3 unit output per unit input. | Cantumkan satuan bila tersedia. |
+| Q009 | 4×6 = 24 pekerja-hari; 24÷8 = 3 hari. | Asumsi produktivitas sama dan pekerjaan tetap. |
+| Q010 | 20÷2 = 10 m²/L; 10×5 = 50 m². | Asumsi jenis cat/permukaan sama. |
+| Q011 | 10.000 + 2.000×4 = Rp18.000. | Komponen tetap dan variabel dipisah. |
+| Q012 | Tidak, karena biaya pada jarak nol tetap Rp10.000. | Model y=10.000+2.000x bukan y=kx. |
+| Q013 | FPB(12,20)=4; hasil 3:5. | Rasio ekuivalen. |
+| Q014 | Harga satuan 75.000÷5=15.000; 8×15.000=120.000. | Tarif/unit tetap. |
+| Q015 | 25/100×480 = 120. | Basis persentase 480. |
+| Q016 | 3×50.000=150.000 cm=1.500 m=1,5 km. | Konversi cm→km. |
+| Q017 | Luas = πr²; radius 2r memberi 4πr². | Faktor 4. |
+| Q018 | Volume kubus = s³; sisi 4s memberi 64s³. | Faktor 64. |
+| Q019 | 72÷1,5 = 48 km/jam. | Bagi dengan 1,5, bukan 72×1,5. |
+| Q020 | Luas melibatkan dua ukuran panjang; volume tiga. Setiap dimensi memberi faktor k. | Jelaskan k² dan k³. |
+
+## Materi pengajaran yang harus tampil di O1
+1. Rasio sebagai perbandingan dua besaran sejenis atau yang satuannya dinyatakan jelas; sederhanakan dengan membagi kedua suku oleh FPB.
+2. Skala adalah rasio panjang gambar terhadap panjang sebenarnya setelah satuan disamakan.
+3. Unit rate diperoleh dengan membagi besaran pertama oleh satu unit besaran kedua.
+4. Senilai: y/x konstan dan model y=kx. Berbalik nilai: xy konstan, dengan asumsi total kerja/produk tetap.
+5. Skala dimensi: panjang k, luas k², volume k³; syarat bentuk tetap serupa.
+6. Model dengan biaya tetap berbentuk y=a+bx dan tidak proporsional langsung jika a≠0.
+
+## Variasi dan non-contoh
+- Variasi: faktor skala pecahan, skala peta km↔cm, laju desimal, tabel senilai, produktivitas berbalik nilai, biaya tetap.
+- Non-contoh: biaya taksi dengan tarif awal bukan proporsi langsung; pekerja dengan keahlian/produktivitas berbeda bukan model berbalik nilai sederhana; bangun tidak sebangun tidak dapat memakai k²/k³.
+
+## Hint bertahap dan feedback
+- Hint 1: tulis besaran dan satuan yang dibandingkan.
+- Hint 2: samakan satuan atau pisahkan komponen tetap/variabel.
+- Hint 3: pilih model kx, xy=k, atau a+bx berdasarkan hubungan.
+- Feedback: siswa diminta menyebut asumsi, bukan hanya memilih rumus. Jangan menyimpulkan miskonsepsi dari satu respons.
+
+## Batas metode inti CADAS
+Metode faktor dimensi adalah shortcut yang sah hanya untuk bangun sebangun dan perubahan seragam pada seluruh dimensi. Uji negatif, nol, pecahan, skala balik, satuan, bentuk tidak sebangun dan kasus dengan biaya tetap. Bandingkan dengan perhitungan eksplisit pada soal ekuivalen; klaim efisiensi belum disetujui sampai uji waktu/langkah terdokumentasi.
