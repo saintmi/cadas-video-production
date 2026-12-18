@@ -47,6 +47,17 @@ function countFiles(dir, extension) {
   }
   return count;
 }
+
+function countSessionHtml(dir) {
+  if (!fs.existsSync(dir)) return 0;
+  let count = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) count += countSessionHtml(full);
+    else if (entry.name.toLowerCase().endsWith(".html") && /M\\d{2}-C\\d+-O[123]/i.test(entry.name)) count += 1;
+  }
+  return count;
+}
 function readOptional(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 }
@@ -72,6 +83,7 @@ function auditChapter(item) {
   const themeRows = sessionRows(theme);
   const htmlFiles = countFiles(path.join(directory, "outputs"), ".html");
   const studentHtmlFiles = countFiles(path.join(directory, "outputs", "student-html"), ".html");
+  const studentSessionHtmlFiles = countSessionHtml(path.join(directory, "outputs", "student-html"));
   const mp4Files = countFiles(path.join(directory, "outputs"), ".mp4");
   const missingDocs = ["raw-materials.md", "thematic-concept.md", "references.md", "README.md"]
     .filter((name) => !fs.existsSync(path.join(directory, name)));
@@ -107,6 +119,7 @@ function auditChapter(item) {
       themeSessionRows: themeRows,
       htmlFiles,
       studentHtmlFiles,
+      studentSessionHtmlFiles,
       mp4Files,
       academicReview: manifest.academicReview?.status ?? "PENDING",
       externalAudit: manifest.externalAudit?.status ?? "PENDING",
@@ -128,6 +141,7 @@ const summary = {
   invalid: chapters.filter((item) => item.status === "INVALID").length,
   htmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.htmlFiles ?? 0), 0),
   studentHtmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.studentHtmlFiles ?? 0), 0),
+  studentSessionHtmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.studentSessionHtmlFiles ?? 0), 0),
   mp4Files: chapters.reduce((sum, item) => sum + (item.evidence?.mp4Files ?? 0), 0),
 };
 const byGrade = {};
