@@ -1,63 +1,25 @@
 # THEMATIC CONCEPT — G06R-M03
 
-## 1. Tema dan identitas
-- Judul akademik: Rasio satuan, proporsi dan persen kontekstual
-- Tema/judul pemikat usulan: **Misi Rasio satuan, proporsi dan persen kontekstual** (PROPOSED)
-- Jalur: Reguler · Kelas 6 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu rasio satuan, proporsi, skala sederhana, persen dan hubungan multiplikatif dalam masalah sehari-hari.
+## 1. Tema
+**Misi Peta, Resep dan Promo** — siswa membaca skala denah, menghitung kebutuhan bahan, dan memeriksa promo harga dengan rasio serta persen.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Arsitektur
+Dua siklus, masing-masing tiga online + satu manual: total 6 online dan 2 manual.
+- Siklus 1: rasio satuan, proporsi langsung dan skala sederhana.
+- Siklus 2: persen sebagai per seratus, persen dari jumlah, diskon dan hubungan nonproporsional.
+Dua video kandidat: rasio satuan/tabel proporsi; persen dan diskon. Finalisasi setelah review.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+## 3. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| M03-C1-O1 | “Berapa harga satu meter?” Rasio satuan. | Tabel nilai. | Cari unit rate dan skala. | Tabel rasio. |
+| M03-C1-O2 | “Perbanyak bahan dengan rasio tetap.” Proporsi langsung. | Tabel proporsi. | Isi pasangan nilai dan cek rasio. | Jawaban dan alasan. |
+| M03-C1-O3 | “Ukur jarak dari denah.” Skala sederhana. | Peta berpetak. | Samakan satuan dan hitung jarak. | Konversi. |
+| M03-C1-MANUAL | Klinik siklus 1. | Denah dan daftar harga. | Siswa menerapkan unit rate dan skala. | Observasi. |
+| M03-C2-O1 | “Apa arti 25%?” Persen per seratus. | Grid 100 bagian. | Hubungkan persen/pecahan/desimal. | Representasi. |
+| M03-C2-O2 | “Promo mana yang benar?” Persen dari harga awal. | Label harga dan struk. | Hitung diskon dan harga akhir. | Perhitungan. |
+| M03-C2-O3 | “Apakah ongkir ikut proporsi?” Integrasi senilai/tidak senilai. | Simulator biaya. | Pisahkan biaya tetap/variabel. | Alasan model. |
+| M03-C2-MANUAL | Klinik siklus 2. | Lembar kerja. | Transfer rasio, skala dan persen. | Observasi guru. |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 4. Art direction dan QA
+Tabel rasio selalu menyertakan satuan. Grid persen harus tepat 100 bagian. Harga awal, nilai diskon dan harga akhir ditampilkan terpisah. Uji skala dengan konversi satuan independen.
