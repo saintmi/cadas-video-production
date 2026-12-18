@@ -1,63 +1,28 @@
 # THEMATIC CONCEPT — G09R-M04
+## Tema
+**Perencana Kota Berskala** — siswa membaca denah, menghitung kebutuhan bahan dan membandingkan perubahan ukuran.
+## Alokasi dan video
+1 siklus: 3 online + 1 manual. Satu video explain skala dan faktor k/k²/k³; kandidat untuk review.
+## Peta sesi
+| Sesi | Hook/tujuan | Video/aktivitas | Bukti |
+|---|---|---|---|
+| M04-C1-O1 | Ukur jarak di denah | Video, skala | Konversi |
+| M04-C1-O2 | Perbesar model bangunan | Faktor panjang/luas/volume | k/k²/k³ |
+| M04-C1-O3 | Bandingkan laju dan biaya | Tabel rasio | Model |
+| M04-C1-MANUAL | Klinik perubahan ukuran | Model fisik/denah | Observasi |
+## Arahan media
+Visual tiga dimensi menandai panjang, luas dan volume berbeda. Biaya tetap tampil terpisah.
+## Gerbang
+Review satuan, faktor skala dan asumsi proporsi; QA; approval akademik/owner terpisah.
 
-## 1. Tema dan identitas
-- Judul akademik: Rasio, proporsi dan perubahan ukuran
-- Tema/judul pemikat usulan: **Misi Rasio, proporsi dan perubahan ukuran** (PROPOSED)
-- Jalur: Reguler · Kelas 9 SMP · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu skala, laju perubahan, senilai/berbalik nilai, perubahan panjang/luas/volume secara proporsional.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
-
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## Storyboard dan checkpoint
+1. Pembuka menampilkan denah mini dan model gedung dengan tiga ukuran.
+2. Video menunjukkan konversi skala dengan satuan sama sebelum membandingkan panjang.
+3. Animasi model bangun memperbesar panjang; panel terpisah memperlihatkan area dan volume berubah dengan kuadrat/kubik faktor.
+4. Studi kasus laju memisahkan jarak, waktu, biaya tetap dan biaya per unit.
+5. Checkpoint meminta siswa menjelaskan mengapa luas tidak dikali faktor panjang saja.
+## Pacing dan bukti
+Explain skala dan rasio 8 menit; guided practice faktor k/k²/k³ 10 menit; transfer laju/biaya 8 menit; refleksi 4 menit. Klinik manual meminta siswa menuliskan asumsi proporsi dan satuan. Evidence: konversi, tabel faktor dimensi, perhitungan laju dan alasan model.
+## QA
+Video dan HTML harus memakai angka/satuan konsisten. Visual luas memperlihatkan dua dimensi; volume tiga dimensi. Contoh biaya tetap tidak boleh diberi label senilai langsung. Semua konten candidate hingga review akademik.
