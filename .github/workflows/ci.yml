@@ -22,6 +22,15 @@ jobs:
         run: node scripts/validate-chapter-dossiers.mjs
       - name: Reconcile canonical Mathematics G04-G09 curriculum and dossier inventory
         run: npm run curriculum:math:audit -- --output /tmp/cadas-mathematics-curriculum-audit.json
+      - name: Audit Mathematics G04-G09 content readiness and production evidence
+        run: npm run math:content-audit -- --output /tmp/cadas-mathematics-content-readiness.json
+      - name: Retain Mathematics content readiness evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-mathematics-content-readiness
+          path: /tmp/cadas-mathematics-content-readiness.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Retain Mathematics G04-G09 reconciliation evidence
         uses: actions/upload-artifact@v4
         with:
