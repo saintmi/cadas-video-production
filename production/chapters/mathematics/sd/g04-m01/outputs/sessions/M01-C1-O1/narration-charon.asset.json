@@ -1,0 +1,15 @@
+{
+  "status": "generated_verified",
+  "assetId": "2b7ccccd-1fa5-48a4-a9e5-87948c506ab1",
+  "provider": "gemini",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voice": "Charon",
+  "credentialSlot": null,
+  "segments": 2,
+  "durationSeconds": 415.47,
+  "bytes": 19942604,
+  "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+  "narrationSha256": "a0696ecca6c906bd007e7bfbaf6118b6044ad53b09e0f32dcd2ad6768e006a74",
+  "sourceScript": "narration-tts.txt",
+  "generatedAt": "2026-12-18T05:13:05.354Z"
+}
