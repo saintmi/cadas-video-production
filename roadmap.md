@@ -3894,3 +3894,22 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Status:** CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW. Fast methods remain candidates; no independent academic review, external audit, owner approval, workload approval or release has occurred. T6M-03–06 and all T9M domains remain content gaps until authored and audited.
 
 **Release boundary:** no HTML generation, narration/audio, MP4, production DB migration, AI provider calls, queue activation, worker scaling, Vercel deployment or publication occurred.
+
+
+---
+
+## 24.42 — Complete first TKA Mathematics SD content batch (T6M-01–06) (2026-12-18)
+
+**Scope:** all six TKA SD Mathematics domains are now authored as review drafts across the stacked TKA content branches.
+
+- T6M-01 and T6M-02: 16 original practice items each; two cycles/eight sessions each.
+- T6M-03 and T6M-04: 16 original practice items each; one cycle/four sessions each.
+- T6M-05: 16 original practice items; two cycles/eight sessions.
+- T6M-06: 16 original practice items; one cycle/four sessions.
+- Each dossier has references, raw materials, thematic concept, chapter metadata and README. Official TKA SD framework and the pinned CADAS mapping are cited.
+- Deterministic content check on T6M-03–06: 16 unique item IDs per dossier, zero authoring placeholders in raw/thematic documents, and all canonical session rows present. T6M-01/02 were checked in batch 1 with the same counts.
+- T6M-02 Q005/Q013 keys and distractors were corrected; T6M-06 Q014 now uses a continuous quantity (liters) for a fractional pictogram symbol.
+
+**Status:** all six T6M dossiers are CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW. This is not independent academic approval, external audit, owner approval or release. T9M-01–10 remain content gaps.
+
+**Release boundary:** no HTML, narration/audio, MP4, production DB migration, provider calls, queue activation, worker scaling, deployment or publication occurred.
