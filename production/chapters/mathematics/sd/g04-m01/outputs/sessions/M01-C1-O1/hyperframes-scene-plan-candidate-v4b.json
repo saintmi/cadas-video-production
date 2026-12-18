@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4B",
+  "sourcePlan": "hyperframes-scene-plan.json",
+  "sourcePlanSha256": "12b23c77dbc4cb15e92b88f7342694a9be80bcf9114889c72705f30e02229fae",
+  "sourceCommit": "756dcee3c0186a2e4e651d05c4c25673e01b4631",
+  "targetDurationMs": 360000,
+  "actualNarrationDurationMs": 415470,
+  "durationVarianceMs": 55470,
+  "sceneTimingMethod": "proportional_scale_to_measured_audio_for_candidate_only",
+  "audio": {
+    "file": "narration-charon.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "segments": 2,
+    "durationSeconds": 415.47,
+    "bytes": 19942604,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+    "narrationSha256": "a0696ecca6c906bd007e7bfbaf6118b6044ad53b09e0f32dcd2ad6768e006a74"
+  },
+  "scenes": [
+    {
+      "id": "o1-01-title",
+      "startMs": 0,
+      "durationMs": 28852,
+      "template": {
+        "kind": "title_card",
+        "eyebrow": "OPERASI ARSIP RAHASIA · MISI 01",
+        "title": "Kode yang Salah Rak",
+        "subtitle": "Matematika · Kelas 4"
+      }
+    },
+    {
+      "id": "o1-02-briefing",
+      "startMs": 28852,
+      "durationMs": 28852,
+      "template": {
+        "kind": "story",
+        "speaker": "Nara",
+        "dialogue": "Satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?",
+        "context": "Misi: baca kode · kenali posisi digit · jaga nol."
+      }
+    },
+    {
+      "id": "o1-03-boundary-10000",
+      "startMs": 57704,
+      "durationMs": 23082,
+      "template": {
+        "kind": "place_value",
+        "title": "Sepuluh ribu membuka satu rak tambahan",
+        "number": "10.000",
+        "positions": [
+          {
+            "label": "Puluh ribuan",
+            "digit": "1",
+            "value": "10.000"
+          },
+          {
+            "label": "Ribuan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Satuan",
+            "digit": "0",
+            "value": "0"
+          }
+        ],
+        "note": "Bilangan sampai 9.999 memakai empat posisi kanan; 10.000 memakai posisi Puluh Ribuan."
+      }
+    },
+    {
+      "id": "o1-04-read-3286",
+      "startMs": 80786,
+      "durationMs": 34622,
+      "template": {
+        "kind": "place_value",
+        "title": "Susun digit pada rak yang benar",
+        "number": "3.286",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "3",
+            "value": "3.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "2",
+            "value": "200"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "8",
+            "value": "80"
+          },
+          {
+            "label": "Satuan",
+            "digit": "6",
+            "value": "6"
+          }
+        ],
+        "note": "Baca dari nilai tempat terbesar: tiga ribu dua ratus delapan puluh enam."
+      }
+    },
+    {
+      "id": "o1-05-decompose-3286",
+      "startMs": 115408,
+      "durationMs": 23082,
+      "template": {
+        "kind": "decomposition",
+        "title": "Gabungkan nilai setiap digit",
+        "number": "3.286",
+        "terms": [
+          "3.000",
+          "200",
+          "80",
+          "6"
+        ],
+        "explanation": "Tiga ribu dua ratus delapan puluh enam."
+      }
+    },
+    {
+      "id": "o1-06-zero-guard",
+      "startMs": 138490,
+      "durationMs": 51934,
+      "template": {
+        "kind": "place_value",
+        "title": "Nol menjaga posisi yang kosong",
+        "number": "7.003",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "7",
+            "value": "7.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Satuan",
+            "digit": "3",
+            "value": "3"
+          }
+        ],
+        "note": "Dibaca tujuh ribu tiga. Dua nol tetap wajib ditulis."
+      }
+    },
+    {
+      "id": "o1-07-three-codes",
+      "startMs": 190424,
+      "durationMs": 40393,
+      "template": {
+        "kind": "comparison",
+        "title": "Angka mirip, nilai berbeda",
+        "numbers": [
+          "703",
+          "7.300",
+          "7.003"
+        ],
+        "explanation": "Perhatikan jumlah digit dan posisi nol. Tujuh ratus tiga, tujuh ribu tiga ratus, dan tujuh ribu tiga bukan bilangan yang sama."
+      }
+    },
+    {
+      "id": "o1-08-write-1025",
+      "startMs": 230817,
+      "durationMs": 46163,
+      "template": {
+        "kind": "place_value",
+        "title": "Tulis dari nama bilangan",
+        "number": "1.025",
+        "positions": [
+          {
+            "label": "Ribuan",
+            "digit": "1",
+            "value": "1.000"
+          },
+          {
+            "label": "Ratusan",
+            "digit": "0",
+            "value": "0"
+          },
+          {
+            "label": "Puluhan",
+            "digit": "2",
+            "value": "20"
+          },
+          {
+            "label": "Satuan",
+            "digit": "5",
+            "value": "5"
+          }
+        ],
+        "note": "Seribu dua puluh lima. Nol menjaga posisi ratusan."
+      }
+    },
+    {
+      "id": "o1-09-zero-positions",
+      "startMs": 276980,
+      "durationMs": 34623,
+      "template": {
+        "kind": "recap",
+        "title": "Nol menjaga posisi yang berbeda",
+        "steps": [
+          {
+            "label": "1.025",
+            "description": "Nol pada posisi ratusan."
+          },
+          {
+            "label": "8.070",
+            "description": "Nol pada ratusan dan satuan."
+          },
+          {
+            "label": "6.570",
+            "description": "Nol pada posisi satuan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "o1-10-checkpoint",
+      "startMs": 311603,
+      "durationMs": 63474,
+      "template": {
+        "kind": "checkpoint",
+        "title": "Baca kode rahasia",
+        "prompt": "Bagaimana cara membaca 9.005?",
+        "instruction": "Jeda video. Tulis jawaban dan jelaskan fungsi dua angka nol."
+      }
+    },
+    {
+      "id": "o1-11-badge",
+      "startMs": 375077,
+      "durationMs": 40393,
+      "template": {
+        "kind": "title_card",
+        "eyebrow": "MISI SELESAI",
+        "title": "Lencana Pembaca Kode",
+        "subtitle": "Lanjutkan ke sesi latihan HTML CADAS."
+      }
+    }
+  ]
+}
