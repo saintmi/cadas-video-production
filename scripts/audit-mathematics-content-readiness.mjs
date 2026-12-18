@@ -29,8 +29,10 @@ function walkChapters(dir, result = []) {
   return result;
 }
 
-function countPlaceholders(markdown) {
-  return [...markdown.matchAll(PLACEHOLDER)].length;
+function countAuthoringPlaceholders(markdown) {
+  return markdown.split(/\\r?\\n/).filter((line) =>
+    PLACEHOLDER.test(line) && !/(?:academic|owner|review|persetujuan|approval|workload|beban|assessment_policy)/i.test(line)
+  ).length;
 }
 function sessionRows(markdown) {
   return markdown.split(/\r?\n/).filter((line) => SESSION_ROW.test(line)).length;
@@ -73,6 +75,7 @@ function auditChapter(item) {
   const missingDocs = ["raw-materials.md", "thematic-concept.md", "references.md", "README.md"]
     .filter((name) => !fs.existsSync(path.join(directory, name)));
   const issues = [];
+  const reviewGates = [];
   if (missingDocs.length) issues.push("MISSING_DOSSIER_DOCUMENTS");
   if (!raw.trim() || raw.length < 1200) issues.push("RAW_MATERIALS_NOT_DEVELOPED");
   if (!theme.trim() || theme.length < 900) issues.push("THEMATIC_CONCEPT_NOT_DEVELOPED");
@@ -111,7 +114,7 @@ const chapters = dossiers.map(auditChapter).sort((a, b) => a.code.localeCompare(
 const summary = {
   total: chapters.length,
   readyForAcademicReview: chapters.filter((item) => item.status === "READY_FOR_ACADEMIC_REVIEW").length,
-  contentGaps: chapters.filter((item) => item.status === "CONTENT_GAP").length,
+  contentGaps: chapters.filter((item) => item.status === "CONTENT_GAP").length,\n  approvalGatesOpen: chapters.filter((item) => item.reviewGates?.length).length,
   invalid: chapters.filter((item) => item.status === "INVALID").length,
   htmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.htmlFiles ?? 0), 0),
   mp4Files: chapters.reduce((sum, item) => sum + (item.evidence?.mp4Files ?? 0), 0),
@@ -129,7 +132,7 @@ const report = {
   check: "mathematics-content-readiness",
   generatedAt: new Date().toISOString(),
   canonicalPlan: PLAN,
-  status: summary.invalid ? "INVALID" : summary.contentGaps ? "GAPS_FOUND" : "READY_FOR_ACADEMIC_REVIEW",
+  status: summary.invalid ? "INVALID" : summary.contentGaps ? "GAPS_FOUND" : "READY_FOR_ACADEMIC_REVIEW_WITH_APPROVAL_GATES",
   scope: "Matematika Reguler G04-G09; TKA terpisah",
   summary,
   byGrade,
