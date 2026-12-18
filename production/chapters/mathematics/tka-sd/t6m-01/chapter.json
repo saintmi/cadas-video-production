@@ -6,7 +6,7 @@
   "level": "tka-sd",
   "grade": "TKA SD Kelas 6",
   "canonicalTitle": "Bilangan rasional: pecahan senilai, membandingkan/mengurutkan pecahan, hubungan pecahan-desimal-persen",
-  "thematicTitleProposal": "Misi Bilangan rasional: pecahan senilai, membandingkan/mengurutkan pecahan, hubungan pecahan-desimal-persen",
+  "thematicTitleProposal": "Misi Peta Pecahan",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Model gambar, garis bilangan, simbol, konteks bagian-keseluruhan dan perbandingan.",
     "prerequisites": "Keseluruhan sama, pecahan campuran, berpindah representasi."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video candidate only after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Benchmark 0, 1/2 and 1; use equivalent fractions when needed",
     "approvalRequired": true
   },
   "sessionArchitecture": {
