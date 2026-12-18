@@ -3877,3 +3877,20 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Expected evidence:** TKA allocation reconciliation should report 16/16 domains, 22 cycles, 88 sessions (66 online + 22 manual). The all-Mathematics readiness audit should report 70 dossiers and deliberately mark the TKA dossiers with content gaps until their placeholders are replaced by complete academic content.
 
 **Release boundary:** this makes gaps visible; it does not close them. TKA raw materials/thematic concepts remain drafts with placeholders, no independent academic review, and no release. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
+
+
+---
+
+## 24.41 — TKA Mathematics SD content batch 1 (T6M-01 and T6M-02) (2026-12-18)
+
+**Scope:** author the first two TKA SD Mathematics dossiers from the pinned CADAS mapping, with official TKA framework references.
+
+**Delivered as review drafts:**
+- T6M-01: rational numbers, equivalent fractions, comparison/order, and fraction-decimal-percent relationships. Sixteen original practice items, answer keys, validators, misconceptions, hints and 2-cycle/8-session map.
+- T6M-02: whole-number operations and the mapped fraction operations. Sixteen original practice items, answer keys, validators, misconceptions, hints and 2-cycle/8-session map.
+- Both dossiers cite the pinned CADAS mapping and official Pusmendik TKA SD framework, Perkaban 47/2025 and BSKAP/official assessment references. The items are original simulations, not represented as official released TKA questions.
+- T6M-02 arithmetic QA corrected the distractor duplication and key for Q005/Q013 before submission.
+
+**Status:** CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW. Fast methods remain candidates; no independent academic review, external audit, owner approval, workload approval or release has occurred. T6M-03–06 and all T9M domains remain content gaps until authored and audited.
+
+**Release boundary:** no HTML generation, narration/audio, MP4, production DB migration, AI provider calls, queue activation, worker scaling, Vercel deployment or publication occurred.
