@@ -17,3 +17,8 @@
 
 ## Art direction dan QA
 Setiap konversi menampilkan unit awal/akhir. Grid luas harus persegi; kubus satuan harus transparan dan tidak menghitung ruang ganda. Periksa sudut dan tinggi tegak lurus.
+
+
+## Video dan delivery sesi
+- Video: HTML interaktif menjadi media utama pada draft pertama; video tidak wajib dan hanya dibuat bila review akademik menunjukkan kebutuhan demonstrasi visual yang tidak cukup dijelaskan lewat HTML.
+- Sesi: 2 siklus, masing-masing tiga sesi online (Explain, Guided Practice, Apply & Reason) dan satu klinik manual.
