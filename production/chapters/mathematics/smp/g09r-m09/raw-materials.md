@@ -1,80 +1,62 @@
 # RAW MATERIALS — G09R-M09
+**Judul:** Statistik, peluang dan integrasi transisi SMA. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Statistik, peluang dan integrasi transisi SMA  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Merumuskan pertanyaan statistik; memilih populasi/sampel representatif; membaca diagram batang/lingkaran; menghitung mean/median/modus/rentang; membandingkan dua kelompok dan dampak perubahan data; serta menghitung peluang, frekuensi relatif dan frekuensi harapan kejadian tunggal. Tidak mencakup inferensi formal atau peluang majemuk kompleks.
 
-## 1. Kompetensi dan batas
-Pertanyaan statistik, populasi/sampel representatif, diagram batang/lingkaran, mean/median/modus/range, perbandingan dua kelompok, dampak perubahan data; peluang, frekuensi relatif dan frekuensi harapan kejadian tunggal.
+## Konsep inti
+Sampel harus mewakili populasi dan cara pemilihan perlu dijelaskan. Diagram lingkaran menunjukkan bagian dari 100%/360°; sudut sektor = proporsi×360°. Mean peka terhadap nilai ekstrem; median lebih tahan; modus frekuensi tertinggi; rentang maksimum−minimum. Membandingkan kelompok perlu ukuran pusat, sebaran dan konteks. Peluang teoretis = hasil mendukung/hasil sama mungkin. Frekuensi relatif = keberhasilan/percobaan. Frekuensi harapan = n×p untuk n percobaan dengan peluang p tetap dan kondisi independen/konstan.
 
-**Prasyarat/titik sulit:** Representasi data, pecahan/desimal, interpretasi konteks dan penalaran.
+## Cara Cepat CADAS — audit sampel, distribusi, lalu peluang
+Periksa populasi/cara sampling → baca skala/legenda → hitung statistik → bandingkan ukuran pusat dan sebaran → hitung peluang teoretis/frekuensi relatif → frekuensi harapan n×p. Batas: jangan generalisasi dari sampel bias; frekuensi harapan bukan hasil pasti; asumsi peluang tetap harus dinyatakan. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Data 2,3,3,4,18: mean 6, median 3, rentang 16. Peluang angka genap pada dadu 1/2; dalam 60 lemparan frekuensi harapan 30, bukan jaminan hasil aktual 30. Diagram lingkaran 25% berarti sektor 90°.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | 25% pada diagram lingkaran; sudut sektor | 90° | 0,25×360 |
+| Q002 | 10% pada diagram lingkaran | 36° | 0,1×360 |
+| Q003 | Mean 2,3,3,4,18 | 6 | 30÷5 |
+| Q004 | Median 2,3,3,4,18 | 3 | Nilai tengah |
+| Q005 | Modus 2,3,3,4,18 | 3 | Frekuensi |
+| Q006 | Rentang 2,3,3,4,18 | 16 | 18−2 |
+| Q007 | Peluang genap pada dadu | 1/2 | 3/6 |
+| Q008 | Frekuensi relatif 18 sukses dari 60 | 0,3 | 18÷60 |
+| Q009 | Frekuensi harapan p=1/2,n=60 | 30 | n×p |
+| Q010 | Frekuensi harapan p=1/6,n=120 | 20 | 120÷6 |
+| Q011 | Populasi 1.000, sampel 100 acak | 1.000;100 | Definisi |
+| Q012 | Sampel sukarela dari klub untuk seluruh sekolah; bias? | Ya | Self-selection |
+| Q013 | Dua kelompok mean sama tetapi rentang berbeda; sama distribusi? | Tidak | Sebaran beda |
+| Q014 | Semua data ditambah 5; mean berubah | Naik 5 | Sifat mean |
+| Q015 | Semua data ditambah 5; rentang berubah | Tetap | Max/min sama-sama naik |
+| Q016 | 40% dari 250 siswa | 100 | 0,4×250 |
+| Q017 | Peluang 0,2; frekuensi harapan 100 percobaan | 20 | n×p |
+| Q018 | Apakah frekuensi harapan menjamin hasil tepat? | Tidak | Nilai rata-rata model |
+| Q019 | Diagram lingkaran total sektor | 360° | Satu putaran |
+| Q020 | Mengapa bandingkan mean dan rentang bersama? | Pusat dan sebaran berbeda | Interpretasi kelompok |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Sampel bias dianggap mewakili | Tinjau cara pemilihan | Generalisasi perlu sampel representatif |
+| Diagram lingkaran persen dibaca sebagai derajat | Kalikan proporsi×360 | Total sektor 360° |
+| Mean saja dipakai membandingkan kelompok | Periksa rentang/sebaran | Pusat tidak menggambarkan seluruh distribusi |
+| Frekuensi harapan dianggap pasti | Bedakan ekspektasi dan hasil | Hasil aktual bervariasi |
+| Peluang empiris dianggap teori | Bedakan model dan percobaan | Frekuensi relatif bergantung sampel |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M09-C1-O1 | Explain pertanyaan statistik, populasi/sampel dan bias | Audit sampel |
+| M09-C1-O2 | Diagram batang/lingkaran dan statistik | Interpretasi |
+| M09-C1-O3 | Bandingkan dua kelompok dan perubahan data | Analisis |
+| M09-C1-MANUAL | Klinik survei dan komparasi | Laporan |
+| M09-C2-O1 | Explain peluang teoretis/empiris | Ruang sampel |
+| M09-C2-O2 | Frekuensi relatif dan harapan | Perhitungan |
+| M09-C2-O3 | Integrasi dan transfer | Alasan |
+| M09-C2-MANUAL | Klinik transisi SMA | Profil kompetensi |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G09R-M09-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G09R-M09-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G09R-M09-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G09R-M09-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa representativitas, statistik, diagram, peluang, asumsi n×p dan batas interpretasi.

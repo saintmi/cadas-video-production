@@ -1,80 +1,62 @@
 # RAW MATERIALS — G09R-M08
+**Judul:** Bangun ruang dan pengukuran 3D. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Bangun ruang dan pengukuran tiga dimensi  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Membaca jaring-jaring dan menghitung luas permukaan/volume prisma, tabung, bola, limas dan kerucut; menyelesaikan bangun gabungan serta perubahan ukuran proporsional. Prasyarat: luas datar, visualisasi ruang dan satuan kubik. Tidak mencakup integral.
 
-## 1. Kompetensi dan batas
-Jaring-jaring dan luas permukaan/volume prisma, tabung, bola, limas, kerucut; perubahan ukuran proporsional dan bangun gabungan.
+## Konsep inti
+Prisma: V=L_alas×t. Tabung: V=πr²t; LP=2πr²+2πrt. Bola: V=4/3πr³; LP=4πr². Limas: V=1/3L_alas×t. Kerucut: V=1/3πr²t; LP=πr²+πrs (s garis pelukis). Jaring-jaring harus membentuk seluruh sisi tanpa tumpang tindih/gap. Jika panjang dikali k, luas permukaan dikali k² dan volume k³. Bangun gabungan dihitung dengan memisah atau mengurangi bagian.
 
-**Prasyarat/titik sulit:** Luas datar, visualisasi ruang, satuan kubik.
+## Cara Cepat CADAS — pilih rumus dari struktur bangun
+Identifikasi bangun dan alas → tandai tinggi tegak → tentukan apakah diminta volume atau luas permukaan → hitung tiap komponen → jumlah/kurangi sesuai bentuk gabungan. Batas: tinggi kerucut bukan garis pelukis; LP bola berbeda dari volumenya; satuan harus tepat. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Bola r=3: V=36π; LP=36π. Tabung r=3,t=5: V=45π. Limas L_alas=30,t=9: V=90. Kerucut r=3,t=4,s=5: V=12π; LP=24π.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Volume prisma L_alas=20,t=5 | 100 | 20×5 |
+| Q002 | Volume tabung r=3,t=5 | 45π | πr²t |
+| Q003 | LP tabung r=3,t=5 | 48π | 2πr²+2πrt |
+| Q004 | Volume bola r=3 | 36π | 4/3πr³ |
+| Q005 | LP bola r=3 | 36π | 4πr² |
+| Q006 | Volume limas L_alas=30,t=9 | 90 | 1/3×30×9 |
+| Q007 | Volume kerucut r=3,t=4 | 12π | 1/3πr²t |
+| Q008 | LP kerucut r=3,s=5 | 24π | πr²+πrs |
+| Q009 | Volume balok 4×3×2 | 24 | p×l×t |
+| Q010 | Jika panjang ×2, volume ×? | 8 | k³ |
+| Q011 | Jika panjang ×2, LP ×? | 4 | k² |
+| Q012 | Satuan volume | Kubik | 3 dimensi |
+| Q013 | Satuan LP | Persegi | 2 dimensi |
+| Q014 | Jaring-jaring kubus terdiri dari berapa persegi? | 6 | Enam sisi |
+| Q015 | Tabung r=7,t=10, π=22/7; volume | 1.540 | π×49×10 |
+| Q016 | Limas dan prisma alas/tinggi sama; volume limas | 1/3 volume prisma | Formula |
+| Q017 | Tinggi kerucut 4, garis pelukis 5; radius | 3 | Segitiga 3-4-5 |
+| Q018 | Bangun gabungan: volume 100+40 | 140 | Jumlah komponen |
+| Q019 | Mengapa LP kerucut memakai garis pelukis? | Untuk selimut kerucut | Geometri selimut |
+| Q020 | Bagaimana hitung bangun gabungan berlubang? | Volume luar dikurangi rongga | Dekomposisi |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Volume tabung tanpa πr² | Alas lingkaran | V=luas alas×tinggi |
+| Tinggi kerucut disamakan garis pelukis | Tandai tegak lurus | Keduanya berbeda |
+| LP bola dianggap volume | Periksa satuan | LP persegi, volume kubik |
+| Limas tanpa 1/3 | Bandingkan prisma | Volume limas sepertiga prisma |
+| Skala volume k² | Ada tiga dimensi | Gunakan k³ |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M08-C1-O1 | Explain prisma/tabung/jaring | Rekonstruksi |
+| M08-C1-O2 | Luas permukaan | Perhitungan |
+| M08-C1-O3 | Volume prisma/tabung | Perhitungan |
+| M08-C1-MANUAL | Klinik jaring dan ukuran | Observasi |
+| M08-C2-O1 | Explain bola/limas/kerucut | Diagram |
+| M08-C2-O2 | Volume/LP dan bangun gabungan | Model |
+| M08-C2-O3 | Skala dan transfer | k²/k³ |
+| M08-C2-MANUAL | Klinik 3D | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G09R-M08-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G09R-M08-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G09R-M08-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G09R-M08-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Verifikasi rumus, tinggi/garis pelukis, satuan, jaring dan dekomposisi bangun gabungan.
