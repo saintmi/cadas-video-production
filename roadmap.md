@@ -3833,3 +3833,20 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Automation gap discovered during P0 audit:** `scripts/audit-mathematics-curriculum.mjs` reconciles Regular G04–G09 only; `scripts/audit-mathematics-content-readiness.mjs` scans Regular SD/SMP roots and explicitly excludes TKA; `scripts/run-g04-html-batch.mjs` and the G04 HTML builder remain G04-specific. Therefore, complete dossier inventory and session metadata do **not** mean TKA readiness audit or end-to-end Math K4–9/TKA HTML generation is automated. Add a dedicated follow-up to extend deterministic audit coverage to TKA and build a provider-neutral, resumable batch workflow for all Mathematics tracks after their content dossiers are ready. Keep AI provider calls and production queue activation separately gated.
 
 **Release boundary:** TKA productionStatus remains unchanged (source-mapped dossier, not falsely promoted to academic draft/approval). This change only fills the missing canonical allocation metadata. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
+
+
+---
+
+## 24.40 — Extend Mathematics readiness audits to TKA (2026-12-18)
+
+**Finding:** the previous readiness audit scanned only Regular SD/SMP folders, while the curriculum reconciler covered Regular G04–G09 only. TKA dossiers were therefore outside automated Mathematics content-readiness reporting even after their session allocations were populated.
+
+**Implementation in this change:**
+- Extend `scripts/audit-mathematics-content-readiness.mjs` to scan Regular SD/SMP and TKA SD/SMP roots, recognize T6M/T9M session IDs and report T6M/T9M grade groups separately.
+- Add `scripts/audit-mathematics-tka.mjs` to parse the two canonical TKA planning sections, validate all 16 domain allocations, compare dossier metadata and check required dossier files.
+- Add deterministic Vitest coverage for TKA plan parsing, invalid allocation rejection, metadata reconciliation and the 70-dossier readiness inventory.
+- Add `npm run math:tka:audit`.
+
+**Expected evidence:** TKA allocation reconciliation should report 16/16 domains, 22 cycles, 88 sessions (66 online + 22 manual). The all-Mathematics readiness audit should report 70 dossiers and deliberately mark the TKA dossiers with content gaps until their placeholders are replaced by complete academic content.
+
+**Release boundary:** this makes gaps visible; it does not close them. TKA raw materials/thematic concepts remain drafts with placeholders, no independent academic review, and no release. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
