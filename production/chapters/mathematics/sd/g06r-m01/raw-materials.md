@@ -93,10 +93,10 @@ Jika 72.000 dibagi 18 menghasilkan 4.000, periksa 4.000×18=72.000. Pemeriksaan 
 ## 7. Peta sesi
 | Sesi | Jenis | Fokus | Bukti |
 |---|---|---|---|
-| G06R-M01-C1-O1 | Online | Retrieval bilangan sampai 1.000.000 dan nilai tempat. | 10 item representasi/perbandingan. |
-| G06R-M01-C1-O2 | Online | Operasi sampai 100.000, pemilihan strategi dan estimasi. | 12 item operasi/cek kewajaran. |
-| G06R-M01-C1-O3 | Online | Masalah uang dan operasi multi-langkah. | 10 item total, sisa, pembayaran/kembalian. |
-| G06R-M01-C1-MANUAL | Manual | Klinik transfer metode dan pemeriksaan tertulis. | Lembar kerja, alasan strategi dan observasi guru. |
+| M01-C1-O1 | Online | Retrieval bilangan sampai 1.000.000 dan nilai tempat. | 10 item representasi/perbandingan. |
+| M01-C1-O2 | Online | Operasi sampai 100.000, pemilihan strategi dan estimasi. | 12 item operasi/cek kewajaran. |
+| M01-C1-O3 | Online | Masalah uang dan operasi multi-langkah. | 10 item total, sisa, pembayaran/kembalian. |
+| M01-C1-MANUAL | Manual | Klinik transfer metode dan pemeriksaan tertulis. | Lembar kerja, alasan strategi dan observasi guru. |
 
 ## 8. Gerbang review
 Pastikan soal multi-langkah konsisten satuan, operasi tidak melampaui batas mapping, teknik kompensasi dipakai pada domain yang sesuai, dan estimasi tidak menggantikan jawaban eksak. Draft memerlukan review akademik.
