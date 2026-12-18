@@ -11,62 +11,19 @@
   },
   "structuralFailureCount": 0,
   "approvalWarningCount": 36,
-  "chapters": [
-    {
-      "chapterCode": "G04-M01",
-      "expectedSessions": 4,
-      "onlineSessions": 3,
-      "manualSessions": 1,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-      "publicationRecords": 0
-    },
-    {
-      "chapterCode": "G04-M02",
-      "expectedSessions": 8,
-      "onlineSessions": 6,
-      "manualSessions": 2,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-      "publicationRecords": 0
-    },
-    {
-      "chapterCode": "G04-M03",
-      "expectedSessions": 8,
-      "onlineSessions": 6,
-      "manualSessions": 2,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-      "publicationRecords": 0
-    },
-    {
-      "chapterCode": "G04-M04",
-      "expectedSessions": 4,
-      "onlineSessions": 3,
-      "manualSessions": 1,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-      "publicationRecords": 0
-    },
-    {
-      "chapterCode": "G04-M05",
-      "expectedSessions": 8,
-      "onlineSessions": 6,
-      "manualSessions": 2,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
-      "publicationRecords": 0
-    },
-    {
-      "chapterCode": "G04-M06",
-      "expectedSessions": 4,
-      "onlineSessions": 3,
-      "manualSessions": 1,
-      "academicReview": "PENDING",
-      "externalAudit": "NOT_RUN",
-      "ownerRev...[truncated]
+  "chapterCodes": [
+    "G04-M01",
+    "G04-M02",
+    "G04-M03",
+    "G04-M04",
+    "G04-M05",
+    "G04-M06",
+    "G04-M07",
+    "G04-M08",
+    "G04-M09"
+  ],
+  "allAcademicReviews": "PENDING",
+  "allExternalAudits": "NOT_RUN",
+  "allOwnerReviews": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
+  "verifiedPublicationRecords": 0
+}
