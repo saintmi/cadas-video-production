@@ -3797,3 +3797,11 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 6. Acceptance: 54/54 dossiers content-ready for review; 240/240 online HTML candidates built and backtested; every session's manual-clinic guide mapped; all failures resumable; candidate/review/release status reconciled; no unsupported production claim.
 
 **Execution status at entry:** PARTIALLY APPLIED. The curriculum allocation is reconciled; G04 has 36 HTML candidates and one held MP4 candidate. The direct-upload implementation is in PR #17/#65; content readiness audit is in PR #66. No live upload, private storage provisioning, provider spend, production DB migration, queue activation, worker scaling, YouTube publication or teacher/student trial is claimed.
+
+
+**Progress update (18 December 2026, after the audit baseline):**
+- Video Production PR #65 (direct Blob uploader) merged to main as `ec848a16`; exact-head CI passed 7/7. The project's `Ignored Build Step=exit 0` guard skipped Git auto-deploy after the merge: no new deployment record exists for `ec848a16`; latest READY Production remains the older `dd2912d` deployment.
+- CADAS App PR #17 (direct upload grant + read-back finalizer) merged to main as `dac5b014`; exact-head CI passed 4/4. Its Production deployment was not created: Vercel rejected the deployment request with HTTP 402 `api-deployments-free-per-day` and a 24-hour retry window. Latest App Production remains commit `666fb4a8`. Do not bypass the quota or change billing.
+- Therefore the P0 code fix is merged in both repositories, but not yet live and not yet exercised by an authenticated O1 upload. The previous 250 MiB Function-body route has been replaced in source with a scoped direct-to-Blob upload/finalize protocol.
+- The current Blob store access mode remains public. Treat media URLs as public; do not claim private student/member access until a private store and authenticated read-delivery path are separately configured.
+- PR #66 contains the Mathematics content-readiness audit and P0–P2 roadmap. Its latest CI is being rerun after correcting the distinction between authored-content gaps and academic/owner approval gates.
