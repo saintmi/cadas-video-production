@@ -1,63 +1,20 @@
 # THEMATIC CONCEPT — G08-M04
-
-## 1. Tema dan identitas
-- Judul akademik: SPLDV
-- Tema/judul pemikat usulan: **Misi SPLDV** (PROPOSED)
-- Jalur: Reguler · Kelas 8 SMP · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu model dua variabel, metode grafik/substitusi/eliminasi, interpretasi solusi dalam konteks.
-
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
-
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## Tema
+**Koordinator Festival** — siswa menentukan kombinasi tiket dewasa/anak dan paket yang memenuhi dua kondisi.
+## Alokasi dan video
+2 siklus: 6 online + 2 manual. Video 1 model dua variabel dan grafik; Video 2 substitusi/eliminasi. Kandidat untuk review.
+## Peta sesi
+| Sesi | Hook/tujuan | Video/aktivitas | Bukti |
+|---|---|---|---|
+| M04-C1-O1 | Dua jenis tiket, dua kondisi | Video 1, tabel variabel | Model |
+| M04-C1-O2 | Temukan titik temu dua garis | Grafik Kartesius | Pasangan |
+| M04-C1-O3 | Selesaikan dengan substitusi | Guided practice | Langkah/cek |
+| M04-C1-MANUAL | Klinik model dan grafik | Kartu persamaan | Observasi |
+| M04-C2-O1 | Hilangkan satu variabel | Video 2, eliminasi | Langkah |
+| M04-C2-O2 | Pilih metode efisien | Substitusi/eliminasi | Solusi |
+| M04-C2-O3 | Tafsirkan solusi dalam konteks | Kasus paket | Unit/interpretasi |
+| M04-C2-MANUAL | Klinik diagnosis SPLDV | Lembar kerja | Rubrik |
+## Arahan media
+Grafik menampilkan skala sama, label sumbu dan titik potong. Eliminasi menunjukkan operasi seluruh ruas.
+## Gerbang
+Review model, metode, pasangan solusi dan interpretasi; QA HTML/video; approval terpisah.

@@ -1,80 +1,63 @@
 # RAW MATERIALS — G08-M04
+**Judul:** SPLDV. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** SPLDV  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Membentuk model dua variabel dari konteks, menyelesaikan SPLDV dengan grafik/substitusi/eliminasi, dan menafsirkan pasangan solusi. Prasyarat: PLSV, koordinat Kartesius dan operasi aljabar. Tidak mencakup sistem tiga variabel atau matriks.
 
-## 1. Kompetensi dan batas
-Model dua variabel, metode grafik/substitusi/eliminasi, interpretasi solusi dalam konteks.
+## Konsep inti
+SPLDV terdiri dari dua persamaan linear dengan dua variabel. Solusi adalah pasangan (x,y) yang memenuhi kedua persamaan sekaligus. Secara grafik, solusi tunggal adalah titik potong dua garis; garis sejajar berbeda tidak punya solusi; garis berimpit memiliki tak hingga solusi. Substitusi mengganti satu variabel dari persamaan lain. Eliminasi menjumlah/mengurangkan persamaan untuk menghilangkan satu variabel; koefisien harus disetarakan dahulu. Solusi harus dicek pada kedua persamaan dan ditafsirkan dalam konteks.
 
-**Prasyarat/titik sulit:** PLSV, koordinat Kartesius, operasi aljabar.
+## Cara Cepat CADAS — pilih eliminasi atau substitusi berdasarkan koefisien
+Jika koefisien salah satu variabel mudah dibuat sama/berlawanan, gunakan eliminasi. Jika satu persamaan mudah diubah menjadi x=... atau y=..., gunakan substitusi. Grafik berguna untuk visualisasi/cek, bukan selalu paling presisi untuk nilai eksak. Batas: operasi pada persamaan harus menjaga kesetaraan; jangan hanya mengubah satu suku. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+x+y=7 dan x−y=1. Jumlahkan: 2x=8, x=4; y=3. Cek: 4+3=7 dan 4−3=1.
+3x+2y=16 dan x+y=6. Kalikan persamaan kedua dengan 2: 2x+2y=12; kurangkan dari persamaan pertama: x=4; y=2.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | x+y=7, x−y=1 | (4,3) | Substitusi kedua persamaan |
+| Q002 | 2x+y=11, x+y=7 | (4,3) | Kurangi persamaan |
+| Q003 | 3x+2y=16, x+y=6 | (4,2) | Eliminasi y |
+| Q004 | x+2y=8, x=2 | (2,3) | Substitusi |
+| Q005 | 2x+y=9, y=3 | (3,3) | Substitusi |
+| Q006 | 2x+2y=10, x+y=5 | Tak hingga solusi | Persamaan sama |
+| Q007 | x+y=4, x+y=7 | Tidak ada solusi | Garis sejajar |
+| Q008 | x=3, y=2; nilai x+y | 5 | Pasangan solusi |
+| Q009 | 2x+y=10 dan x=4; y | 2 | Substitusi |
+| Q010 | x+y=12, x−y=4 | (8,4) | Jumlah/selisih |
+| Q011 | 2x+3y=13, x+y=5 | (2,3) | Eliminasi |
+| Q012 | 3x+y=14, x+y=6 | (4,2) | Kurangi persamaan |
+| Q013 | Tiket dewasa x dan anak y: x+y=10; x=6. y? | 4 | Substitusi konteks |
+| Q014 | 2 buku + 1 pensil Rp11.000; 1 buku + 1 pensil Rp7.000. Harga buku? | Rp4.000 | Selisih persamaan |
+| Q015 | Apakah (2,3) memenuhi x+y=5 dan 2x+y=7? | Ya | Cek dua ruas |
+| Q016 | Apakah (1,2) memenuhi x+y=5? | Tidak | 1+2≠5 |
+| Q017 | Grafik dua garis berpotongan di (3,−1); solusi SPLDV | (3,−1) | Titik potong |
+| Q018 | Dua garis sejajar berbeda; jumlah solusi | 0 | Tidak berpotongan |
+| Q019 | Dua garis berimpit; jumlah solusi | Tak hingga | Semua titik sama |
+| Q020 | Mengapa solusi harus dicek ke kedua persamaan? | Karena harus memenuhi keduanya | Definisi solusi SPLDV |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Solusi hanya memenuhi satu persamaan | Uji pada keduanya | Pasangan solusi harus benar di dua persamaan |
+| Mengeliminasi tanpa menyetarakan koefisien | Samakan koefisien dahulu | Operasi harus menghapus variabel secara sah |
+| Mengalikan hanya satu suku | Kalikan seluruh ruas | Kesetaraan dijaga pada semua suku |
+| Salah membaca titik grafik | Periksa urutan x lalu y | Koordinat ditulis (x,y) |
+| Tidak menafsirkan satuan | Kembalikan ke konteks | Solusi harus bermakna di masalah |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M04-C1-O1 | Explain model dua variabel dan grafik | Model/pasangan |
+| M04-C1-O2 | Substitusi | Langkah/cek |
+| M04-C1-O3 | Eliminasi dan pemilihan metode | Solusi eksak |
+| M04-C1-MANUAL | Klinik model dan eliminasi | Observasi |
+| M04-C2-O1 | Explain titik potong dan kasus solusi | Grafik |
+| M04-C2-O2 | Masalah kontekstual SPLDV | Model/solusi |
+| M04-C2-O3 | Transfer dan verifikasi | Interpretasi |
+| M04-C2-MANUAL | Klinik diagnosis SPLDV | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G08-M04-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G08-M04-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G08-M04-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G08-M04-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa semua pasangan pada kedua persamaan, operasi eliminasi, titik grafik dan satuan konteks. Metode kandidat sampai review.
