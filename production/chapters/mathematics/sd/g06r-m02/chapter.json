@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 6 SD",
   "canonicalTitle": "Pecahan campuran dan operasi pecahan",
-  "thematicTitleProposal": "Misi Pecahan campuran dan operasi pecahan",
+  "thematicTitleProposal": "Misi Dapur dan Pembagian Porsi",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Membandingkan/mengurutkan pecahan termasuk campuran; tambah-kurang pecahan; kali/bagi pecahan dengan bilangan asli; konversi berbagai bentuk pecahan dan desimal satu angka di belakang koma.",
     "prerequisites": "Pecahan senilai, KPK untuk penyebut, makna operasi dan interpretasi hasil."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "3 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_9",
     "manualSessionCount": "ALLOCATED_3",
     "sessionCycleCount": 3,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Penyebut bersama minimum menggunakan KPK untuk tambah-kurang pecahan",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Pecahan campuran dan operasi pecahan",
   "sessionArchitecture": {
     "cycles": 3,
     "onlineSessions": 9,
