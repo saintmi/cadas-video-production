@@ -1,80 +1,62 @@
 # RAW MATERIALS — G07-M02
+**Judul:** Rasio, persen dan proporsi. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Rasio, persen dan proporsi  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Membedakan perbandingan aditif/multiplikatif; menyederhanakan rasio; menentukan laju satuan; memakai skala/persen; mengenali hubungan senilai/berbalik nilai. Prasyarat: pecahan dan operasi kali/bagi. Tidak mencakup fungsi rasional atau variasi kompleks.
 
-## 1. Kompetensi dan batas
-Rasio, laju satuan, skala, persen, perbandingan senilai/berbalik nilai pada konteks sederhana.
+## Konsep inti
+Rasio membandingkan dua besaran dengan urutan/satuan jelas. Rasio setara menjaga faktor kedua bagian sama. Laju satuan menyatakan per satu unit. Proporsi langsung menjaga rasio tetap; berbalik nilai berlaku bila hasil kali dua besaran tetap pada asumsi kondisi tetap. p% = p/100; persen perubahan memakai nilai awal. Skala 1:n hanya sah jika satuan disamakan. Biaya tetap/tarif bertingkat dapat membuat total tidak proporsional.
 
-**Prasyarat/titik sulit:** Pecahan dan perkalian-pembagian; bedakan perbandingan aditif dan multiplikatif.
+## Cara Cepat CADAS — unit rate dan tabel rasio
+Cari nilai satu unit → buat tabel kelipatan → uji apakah rasio tetap → hitung target. Untuk persen, gunakan pecahan mudah bila sesuai. Untuk skala, samakan satuan. Jangan gunakan proporsi saat ada biaya tetap, minimum order atau tarif bertingkat. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+12:18=2:3; 180 km/3 jam=60 km/jam; 25%×240.000=60.000; skala 1:500, 4 cm=20 m; 4 pekerja×6 hari=8 pekerja×3 hari bila produktivitas sama.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Sederhanakan 12:18 | 2:3 | Bagi 6 |
+| Q002 | Sederhanakan 15:25 | 3:5 | Bagi 5 |
+| Q003 | 180 km dalam 3 jam; laju | 60 km/jam | 180÷3 |
+| Q004 | 4 kg Rp56.000; harga/kg | Rp14.000 | 56.000÷4 |
+| Q005 | 6 buku Rp48.000; harga 10 buku | Rp80.000 | Unit rate |
+| Q006 | 25% dari 240 | 60 | 1/4×240 |
+| Q007 | 15% dari 200 | 30 | 10%+5% |
+| Q008 | Rp150.000 diskon 20%; akhir | Rp120.000 | Kurangi 30.000 |
+| Q009 | Rp80.000 naik 10% | Rp88.000 | Tambah 8.000 |
+| Q010 | Skala 1:500, 4 cm | 20 m | 2.000 cm |
+| Q011 | 5 barang Rp35.000; 8 barang | Rp56.000 | 7.000/unit |
+| Q012 | 4 pekerja 6 hari; 8 pekerja | 3 hari | 4×6=8×d |
+| Q013 | Ongkir tetap + biaya/item proporsional? | Tidak | Ada komponen tetap |
+| Q014 | 3:5; bagian pertama 12; kedua? | 20 | Faktor 4 |
+| Q015 | 40% dari 350 | 140 | 0,4×350 |
+| Q016 | Rp200.000 turun 15%; akhir | Rp170.000 | Kurangi 30.000 |
+| Q017 | 2 L cat 18 m²; 5 L | 45 m² | 18÷2×5 |
+| Q018 | 4:6 dan 6:8 setara? | Tidak | 2:3 vs 3:4 |
+| Q019 | 72 km dalam 1,5 jam | 48 km/jam | 72÷1,5 |
+| Q020 | 30% dari 90 siswa | 27 | 0,3×90 |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Membandingkan selisih bukan rasio | Bagi kedua nilai | Rasio multiplikatif |
+| Mengubah satu bagian saja | Gunakan faktor sama | Rasio setara menjaga kedua bagian |
+| Proporsi dipakai saat biaya tetap | Pisahkan biaya | Total bukan proporsi langsung |
+| Persen basis salah | Tandai nilai awal | Persen perubahan dari nilai awal |
+| Satuan skala beda | Samakan satuan | Rasio panjang perlu satuan sama |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M02-C1-O1 | Explain rasio dan perbandingan | Rasio setara |
+| M02-C1-O2 | Laju satuan dan tabel proporsi | Tabel nilai |
+| M02-C1-O3 | Skala dan senilai/berbalik nilai | Konversi/model |
+| M02-C1-MANUAL | Klinik rasio/laju | Observasi |
+| M02-C2-O1 | Explain persen per seratus | Representasi |
+| M02-C2-O2 | Persen, diskon, kenaikan | Hitung harga |
+| M02-C2-O3 | Integrasi dan noncontoh proporsi | Alasan |
+| M02-C2-MANUAL | Klinik transfer | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G07-M02-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G07-M02-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G07-M02-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G07-M02-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa satuan, basis persen, rasio tetap, asumsi produktivitas dan biaya tetap. Semua item/metode kandidat sampai review.

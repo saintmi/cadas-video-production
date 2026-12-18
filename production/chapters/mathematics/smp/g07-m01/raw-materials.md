@@ -1,80 +1,68 @@
 # RAW MATERIALS — G07-M01
+**Judul:** Bilangan bulat dan rasional. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Bilangan bulat dan rasional  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Membandingkan/mengurutkan bilangan bulat dan rasional, memahami nilai mutlak, melakukan operasi bilangan bertanda/pecahan/desimal, memakai sifat operasi dan estimasi. Prasyarat: operasi cacah/pecahan SD dan makna negatif. Tidak mencakup pangkat/akar real tingkat lanjut.
 
-## 1. Kompetensi dan batas
-Garis bilangan, urutan, nilai mutlak secara intuitif, operasi bilangan bulat/pecahan/desimal, sifat operasi dan estimasi.
+## Konsep inti
+- Garis bilangan: ke kanan nilainya makin besar; bilangan negatif dekat nol lebih besar daripada yang jauh dari nol.
+- Nilai mutlak adalah jarak dari nol.
+- Pengurangan menjadi penjumlahan lawan bilangan.
+- Hasil kali/bagi bilangan bukan nol: tanda sama positif, tanda berbeda negatif.
+- Pecahan/desimal adalah representasi rasional; samakan penyebut/representasi sebelum membandingkan.
+- Urutan operasi: kurung, pangkat, kali/bagi kiri-ke-kanan, tambah/kurang kiri-ke-kanan.
+- Estimasi memeriksa kewajaran, bukan menggantikan hasil eksak.
 
-**Prasyarat/titik sulit:** Operasi bilangan cacah dan pecahan SD; makna negatif dan aturan tanda.
+## Cara Cepat CADAS — garis bilangan, lawan bilangan dan tanda operasi
+Ubah pengurangan menjadi penjumlahan lawan; modelkan gerak berarah. Untuk kali/bagi, tentukan tanda dahulu lalu hitung nilai mutlak. Untuk pecahan, gunakan pecahan senilai. Dasar: definisi operasi dan sifat distributif. Batas: pembagian nol tidak terdefinisi; aturan tanda tidak mengubah urutan operasi. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+−3+8=5; −5−6=−11; (−4)(−3)=12; 3/4+1/2=5/4; 4+3(−2)=−2.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | −3+5 | 2 | Garis bilangan |
+| Q002 | −7+(−4) | −11 | Gabung negatif |
+| Q003 | 8−(−3) | 11 | Tambah lawan |
+| Q004 | −5−6 | −11 | −5+(−6) |
+| Q005 | (−4)×3 | −12 | Tanda beda |
+| Q006 | (−24)÷(−6) | 4 | Tanda sama |
+| Q007 | 3/4+1/2 | 5/4 | Penyebut 4 |
+| Q008 | 2/3−1/6 | 1/2 | 4/6−1/6 |
+| Q009 | 0,4+(−1,2) | −0,8 | Selisih bertanda |
+| Q010 | (−1,5)×2 | −3 | Tanda beda |
+| Q011 | −18÷3 | −6 | Tanda beda |
+| Q012 | 4+3×(−2) | −2 | Kali dahulu |
+| Q013 | Nilai mutlak −7 | 7 | Jarak nol |
+| Q014 | Lebih besar −3/4 atau −2/3? | −2/3 | −0,75<−0,666… |
+| Q015 | 1/2 sebagai desimal | 0,5 | 1÷2 |
+| Q016 | −2,5 sebagai pecahan | −5/2 | 25/10 |
+| Q017 | Urutkan −2,0,−5,3 | −5,−2,0,3 | Garis bilangan |
+| Q018 | Suhu −4 naik 9 | 5 | −4+9 |
+| Q019 | 2/5 dari 30 | 12 | 30÷5×2 |
+| Q020 | Estimasi −19,8+9,6 | sekitar −10 | −20+10 |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| −8 dianggap lebih besar dari −3 | Tandai pada garis | −3 di kanan −8 |
+| −(−a) menjadi −a | Ubah ke tambah lawan | Mengurangi negatif sama dengan menambah positif |
+| Salah tanda kali/bagi | Tentukan tanda dahulu | Sama positif, beda negatif |
+| Penyebut dijumlahkan | Buat pecahan senilai | Penyebut adalah ukuran bagian |
+| Urutan operasi terbalik | Tandai kali/bagi | Kali/bagi sebelum tambah/kurang |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M01-C1-O1 | Explain garis bilangan, urutan, nilai mutlak | Posisi/perbandingan |
+| M01-C1-O2 | Tambah-kurang bilangan bertanda | Model perpindahan |
+| M01-C1-O3 | Kali-bagi dan urutan operasi | Langkah/tanda |
+| M01-C1-MANUAL | Klinik garis bilangan dan saldo | Observasi |
+| M01-C2-O1 | Explain pecahan/desimal rasional | Representasi |
+| M01-C2-O2 | Operasi pecahan/desimal | Langkah |
+| M01-C2-O3 | Konteks, estimasi, transfer | Cek kewajaran |
+| M01-C2-MANUAL | Klinik miskonsepsi | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G07-M01-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G07-M01-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G07-M01-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G07-M01-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa operasi dengan model/operasi invers, tanda kurung, urutan operasi dan pecahan. Semua item/metode kandidat sampai review akademik.
