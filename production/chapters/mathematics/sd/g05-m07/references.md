@@ -1,35 +1,21 @@
 # REFERENCES — G05-M07
 
 ## Identitas
-- Kode: G05-M07
-- Mata pelajaran: Matematika
-- Jalur: Reguler
-- Jenjang: Kelas 5 SD
-- Judul akademik: Pengukuran, keliling, luas dan sudut
-- Tema/judul siswa usulan: Misi Pengukuran, keliling, luas dan sudut (PROPOSED)
-- Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
+- G05-M07 · Matematika Reguler · Kelas 5 SD
+- Judul: Pengukuran, keliling, luas dan sudut
+- Status: draft akademik untuk review; belum disetujui rilis.
 
-## Sumber akademik kanonis
-- Repository: saintmi/cadas-cara-cerdas
-- Ref/commit: `cfd5aedd94476c491748a7e391342fe54757540e`
-- Mapping: `docs/materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md`
-- [Sumber pada commit yang dipin](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%205/MATERIAL-MAPPING-KELAS-5.md)
+## Sumber pengendali
+1. Material Mapping Matematika Reguler Kelas 5, `saintmi/cadas-cara-cerdas`, commit `cfd5aedd94476c491748a7e391342fe54757540e`.
+   - https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SD/Kelas%205/MATERIAL-MAPPING-KELAS-5.md
+2. Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, BSKAP 2025.
+   - https://repositori.kemendikdasmen.go.id/33608/
+   - https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+   - Fase C (umumnya kelas V–VI), CP dan uraian pembelajaran pada halaman cetak 14 dan 94–96.
 
-## Baris mapping pengendali
-| Field | Isi |
-|---|---|
-| Kode dan judul | G05-M07 — Pengukuran, keliling, luas dan sudut |
-| Cakupan | Keliling/luas segitiga, segiempat, segi banyak dan gabungan; durasi waktu; mengukur sudut pada bangun atau dua garis berpotongan. |
-| Prasyarat/titik sulit | Satuan persegi; membedakan keliling/luas; sudut sebagai besar putaran. |
+## Cakupan mapping
+Keliling/luas segitiga, segiempat, segi banyak dan gabungan; durasi waktu; sudut pada bangun atau dua garis berpotongan.
 
-Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
+Prasyarat: Satuan panjang dan persegi, perkalian, membaca jam, sudut siku-siku.
 
-## Guardrail dan keputusan
-- Jangan menambah kompetensi di luar mapping.
-- Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
-- Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
-- Jumlah video, sesi online dan manual belum ditetapkan pada mapping. Tentukan setelah analisis materi dan beban latihan; jangan menebak.
-- Setiap bab Matematika wajib menjalani analisis Cara Cepat CADAS. Pilih shortcut yang sahih dan benar-benar mengurangi langkah/waktu. Jika tidak ada shortcut valid, catat NO_VALID_SHORTCUT beserta alasannya; jangan membuat trik semu. Metode harus diuji dan disetujui sebelum APPROVED.
-
-## Sinkronisasi
-Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan cakupan/prasyarat, catat commit baru, dan tandai output terdampak NEEDS_REVALIDATION.
+Pembagian kelas 5 adalah progresi CADAS dalam Fase C. Metode inti adalah kandidat sampai bukti, domain, non-contoh dan efisiensinya direview. Metode standar yang benar tetap diterima.
