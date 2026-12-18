@@ -1,80 +1,62 @@
 # RAW MATERIALS — G08-M08
+**Judul:** Kekongruenan, kesebangunan dan transformasi. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
 
-**Judul:** Kekongruenan, kesebangunan dan transformasi  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+## Tujuan dan batas
+Mengenali segitiga/segiempat kongruen dan sebangun; menggunakan kriteria kongruensi; menghitung faktor skala; menerapkan refleksi, translasi, rotasi dan dilatasi tunggal pada koordinat. Prasyarat: rasio, sudut, koordinat dan faktor skala. Tidak mencakup transformasi matriks.
 
-## 1. Kompetensi dan batas
-Sifat kongruen/sebangun segitiga dan segiempat; refleksi, translasi, rotasi, dilatasi tunggal pada koordinat.
+## Konsep inti
+Kongruen berarti bentuk dan ukuran sama; sisi bersesuaian sama panjang dan sudut bersesuaian sama besar. Kesebangunan berarti sudut bersesuaian sama besar dan sisi bersesuaian memiliki rasio tetap. Kriteria segitiga kongruen yang digunakan: SSS, SAS dan ASA/AAS dengan korespondensi benar. Faktor skala k mengalikan semua panjang; luas berubah k². Translasi (x,y)→(x+a,y+b); refleksi sumbu-x (x,−y), sumbu-y (−x,y); rotasi 180° pusat O (−x,−y); dilatasi pusat O faktor k (kx,ky).
 
-**Prasyarat/titik sulit:** Rasio, sudut, koordinat dan faktor skala.
+## Cara Cepat CADAS — kunci korespondensi sebelum menghitung
+Tandai titik/sisi/sudut yang bersesuaian → tentukan kongruen atau sebangun → hitung faktor skala dari pasangan sisi → terapkan ke sisi lain. Untuk transformasi, tulis aturan koordinat sebelum memindahkan titik. Batas: urutan korespondensi tidak boleh ditukar; faktor skala panjang tidak sama dengan faktor luas. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+## Contoh
+Segitiga sisi 3,4,5 dan 6,8,10 sebangun dengan k=2, bukan kongruen. Jika panjang 4 diperbesar k=3 menjadi 12. Titik (2,−3) direfleksikan terhadap sumbu-x menjadi (2,3); ditranslasi (−1,4) menjadi (1,1); dilatasi k=2 menjadi (4,−6).
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## Bank soal kandidat
+| ID | Soal | Kunci | Validator |
+|---|---|---|---|
+| Q001 | Dua segitiga semua sisi bersesuaian sama; relasi | Kongruen (SSS) | Kriteria |
+| Q002 | Sudut bersesuaian sama dan sisi sebanding; relasi | Sebangun | Definisi |
+| Q003 | Sisi 3,4,5 dan 6,8,10; faktor skala | 2 | Perbandingan |
+| Q004 | Panjang 7 diperbesar k=3 | 21 | 7×3 |
+| Q005 | Luas berubah dengan k=2 | 4 kali | k² |
+| Q006 | Refleksi (3,−2) pada sumbu-x | (3,2) | (x,−y) |
+| Q007 | Refleksi (3,−2) pada sumbu-y | (−3,−2) | (−x,y) |
+| Q008 | Translasi (2,1) oleh (3,−4) | (5,−3) | Tambah vektor |
+| Q009 | Rotasi 180° (4,−1) pusat O | (−4,1) | (−x,−y) |
+| Q010 | Dilatasi k=2 pada (−2,3) pusat O | (−4,6) | Kali koordinat |
+| Q011 | Jika k=1/2, panjang 12 menjadi | 6 | 12×1/2 |
+| Q012 | Jika k=3, luas 5 menjadi | 45 | 5×9 |
+| Q013 | SSS menyatakan apa? | Tiga sisi bersesuaian sama | Kriteria |
+| Q014 | SAS menyatakan apa? | Dua sisi dan sudut apit bersesuaian sama | Kriteria |
+| Q015 | ASA menyatakan apa? | Dua sudut dan sisi apit bersesuaian sama | Kriteria |
+| Q016 | Apakah dua segitiga sebangun selalu kongruen? | Tidak | Ukuran dapat berbeda |
+| Q017 | Translasi (x,y) oleh (−2,5) | (x−2,y+5) | Aturan |
+| Q018 | Refleksi (−4,7) pada sumbu-y | (4,7) | (−x,y) |
+| Q019 | Faktor skala dari sisi 5 ke 15 | 3 | 15÷5 |
+| Q020 | Mengapa korespondensi harus ditandai? | Agar rasio/sisi/sudut dibandingkan tepat | Urutan pasangan |
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
-
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
-
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
+## Miskonsepsi
+| Error | Hint | Feedback |
 |---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+| Sebangun dianggap kongruen | Bandingkan ukuran | Sebangun boleh berbeda skala |
+| Korespondensi sisi tertukar | Tandai titik bersesuaian | Rasio harus memakai pasangan benar |
+| Luas dikali k, bukan k² | Hitung dua dimensi | Luas berubah dengan kuadrat faktor |
+| Refleksi mengubah koordinat salah | Terapkan aturan tanda | Refleksi sumbu-x mengubah y; sumbu-y mengubah x |
+| Dilatasi menggeser titik | Kalikan dari pusat | Dilatasi pusat O mengalikan koordinat |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+## Peta sesi
+| Sesi | Fokus | Bukti |
+|---|---|---|
+| M08-C1-O1 | Explain kongruen/sebangun dan korespondensi | Klasifikasi |
+| M08-C1-O2 | Kriteria kongruensi dan faktor skala | Rasio |
+| M08-C1-O3 | Aplikasi kesebangunan | Perhitungan |
+| M08-C1-MANUAL | Klinik korespondensi | Observasi |
+| M08-C2-O1 | Explain refleksi/translasi pada koordinat | Aturan |
+| M08-C2-O2 | Rotasi dan dilatasi tunggal | Koordinat |
+| M08-C2-O3 | Integrasi transformasi dan skala | Plot/cek |
+| M08-C2-MANUAL | Klinik transformasi | Lembar kerja |
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
-
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G08-M08-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G08-M08-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G08-M08-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
-
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
-
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G08-M08-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
-
-Jangan mendiagnosis dari satu jawaban salah.
-
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
-
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## QA
+Periksa korespondensi, kriteria, faktor skala panjang/luas dan aturan koordinat. Semua item/metode kandidat sampai review.
