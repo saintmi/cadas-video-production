@@ -84,6 +84,12 @@ function auditChapter(item) {
   if (expected.total > 0 && rawRows < expected.total) issues.push("RAW_SESSION_MAP_INCOMPLETE");
   if (expected.total > 0 && themeRows < expected.total) issues.push("THEME_SESSION_MAP_INCOMPLETE");
   if (!/https?:\/\//i.test(refs) && !/sourceOfTruth/i.test(JSON.stringify(manifest.sourceOfTruth ?? {}))) issues.push("SOURCE_TRACEABILITY_INCOMPLETE");
+  if (manifest.mathFastMethod?.required && !["APPROVED", "NO_VALID_SHORTCUT_APPROVED"].includes(manifest.mathFastMethod?.status)) reviewGates.push("MATH_FAST_METHOD_APPROVAL_PENDING");
+  if (manifest.academicReview?.status !== "APPROVED") reviewGates.push("ACADEMIC_REVIEW_PENDING");
+  if (manifest.externalAudit?.status !== "PASS") reviewGates.push("EXTERNAL_AUDIT_PENDING");
+  if (manifest.ownerReview?.status !== "APPROVED") reviewGates.push("OWNER_REVIEW_PENDING");
+  if (/PENDING_WORKLOAD_VALIDATION/.test(raw + theme)) reviewGates.push("WORKLOAD_VALIDATION_PENDING");
+  if (/PENDING_ASSESSMENT_POLICY_REVIEW/.test(raw + theme)) reviewGates.push("ASSESSMENT_POLICY_REVIEW_PENDING");
   const status = issues.length ? "CONTENT_GAP" : "READY_FOR_ACADEMIC_REVIEW";
   return {
     code,
@@ -106,6 +112,7 @@ function auditChapter(item) {
       productionStatus: manifest.productionStatus ?? "MISSING",
     },
     issues,
+    reviewGates,
   };
 }
 
@@ -114,7 +121,8 @@ const chapters = dossiers.map(auditChapter).sort((a, b) => a.code.localeCompare(
 const summary = {
   total: chapters.length,
   readyForAcademicReview: chapters.filter((item) => item.status === "READY_FOR_ACADEMIC_REVIEW").length,
-  contentGaps: chapters.filter((item) => item.status === "CONTENT_GAP").length,\n  approvalGatesOpen: chapters.filter((item) => item.reviewGates?.length).length,
+  contentGaps: chapters.filter((item) => item.status === "CONTENT_GAP").length,
+  approvalGatesOpen: chapters.filter((item) => item.reviewGates?.length).length,
   invalid: chapters.filter((item) => item.status === "INVALID").length,
   htmlFiles: chapters.reduce((sum, item) => sum + (item.evidence?.htmlFiles ?? 0), 0),
   mp4Files: chapters.reduce((sum, item) => sum + (item.evidence?.mp4Files ?? 0), 0),
