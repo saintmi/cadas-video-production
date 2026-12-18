@@ -10,9 +10,9 @@ describe("Mathematics content readiness inventory", () => {
     expect(report.summary.total).toBe(70);
     expect(report.byGrade.T6M.chapters).toBe(6);
     expect(report.byGrade.T9M.chapters).toBe(10);
-    const t6 = report.chapters.find((chapter) => chapter.code === "T6M-01");
-    expect(t6.status).toBe("CONTENT_GAP");
-    expect(t6.issues).toContain("RAW_MATERIALS_PLACEHOLDERS");
-    expect(t6.reviewGates).toContain("ACADEMIC_REVIEW_PENDING");
+    const t9 = report.chapters.find((chapter) => chapter.code === "T9M-01");
+    expect(t9.status).toBe("CONTENT_GAP");
+    expect(t9.issues).toContain("RAW_MATERIALS_PLACEHOLDERS");
+    expect(t9.reviewGates).toContain("ACADEMIC_REVIEW_PENDING");
   });
 });
