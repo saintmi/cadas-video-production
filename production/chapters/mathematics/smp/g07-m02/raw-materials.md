@@ -1,62 +1,107 @@
 # RAW MATERIALS — G07-M02
-**Judul:** Rasio, persen dan proporsi. **Status:** CONTENT DRAFT untuk review akademik; belum approved/released. **Alokasi:** 2 siklus, 6 online + 2 manual.
+**Judul:** Rasio, persen dan proporsi  
+**Status:** DRAFT AKADEMIK — SIAP REVIEW
 
-## Tujuan dan batas
-Membedakan perbandingan aditif/multiplikatif; menyederhanakan rasio; menentukan laju satuan; memakai skala/persen; mengenali hubungan senilai/berbalik nilai. Prasyarat: pecahan dan operasi kali/bagi. Tidak mencakup fungsi rasional atau variasi kompleks.
+## 1. Kompetensi dan tujuan
+Siswa menggunakan rasio dan laju satuan, skala, persen, serta perbandingan senilai dan berbalik nilai pada konteks sederhana.
 
-## Konsep inti
-Rasio membandingkan dua besaran dengan urutan/satuan jelas. Rasio setara menjaga faktor kedua bagian sama. Laju satuan menyatakan per satu unit. Proporsi langsung menjaga rasio tetap; berbalik nilai berlaku bila hasil kali dua besaran tetap pada asumsi kondisi tetap. p% = p/100; persen perubahan memakai nilai awal. Skala 1:n hanya sah jika satuan disamakan. Biaya tetap/tarif bertingkat dapat membuat total tidak proporsional.
+Tujuan:
+- Menyatakan rasio dua kuantitas dengan satuan yang sesuai.
+- Menentukan laju satuan dan menggunakan tabel rasio.
+- Menafsirkan skala gambar/peta dengan menyamakan satuan.
+- Menghitung persen dari suatu jumlah dan harga setelah diskon sederhana.
+- Mengenali hubungan senilai ketika rasio tetap.
+- Mengenali hubungan berbalik nilai pada situasi hasil kali dua besaran tetap.
+- Membedakan perbandingan aditif dan multiplikatif.
 
-## Cara Cepat CADAS — unit rate dan tabel rasio
-Cari nilai satu unit → buat tabel kelipatan → uji apakah rasio tetap → hitung target. Untuk persen, gunakan pecahan mudah bila sesuai. Untuk skala, samakan satuan. Jangan gunakan proporsi saat ada biaya tetap, minimum order atau tarif bertingkat. Status CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.
+## 2. Rasio dan laju satuan
+Rasio membandingkan dua kuantitas. Rasio 2:3 menyatakan 2 bagian untuk setiap 3 bagian pasangannya; konteks dan urutan harus disebutkan.
+Laju satuan menyatakan banyaknya satu kuantitas untuk satu unit kuantitas lain.
+Contoh: 4 kg apel seharga Rp60.000 → harga per kg Rp15.000. Untuk 7 kg pada tarif sama → Rp105.000.
+Jangan menukar urutan rasio. Rasio 2:3 tidak sama dengan 3:2.
 
-## Contoh
-12:18=2:3; 180 km/3 jam=60 km/jam; 25%×240.000=60.000; skala 1:500, 4 cm=20 m; 4 pekerja×6 hari=8 pekerja×3 hari bila produktivitas sama.
+## 3. Cara Cepat CADAS — unit rate dan tabel rasio
+1. Pastikan hubungan bersifat senilai dan tidak ada biaya tetap/tingkat harga.
+2. Cari nilai untuk satu unit.
+3. Gunakan nilai satu unit untuk menghitung kuantitas baru.
+4. Periksa dengan tabel rasio dan satuan.
+Contoh: 3 liter cat menutup 24 m². Daya tutup per liter 8 m². Untuk 5 liter: 40 m².
+Metode ini tidak berlaku pada hubungan berbalik nilai atau biaya tetap.
 
-## Bank soal kandidat
-| ID | Soal | Kunci | Validator |
+## 4. Perbandingan senilai dan berbalik nilai
+### Senilai
+Jika satu besaran dikali faktor k, besaran pasangannya juga dikali k; rasio tetap.
+Contoh: 4 buku Rp20.000; 8 buku Rp40.000 pada harga satuan tetap.
+
+### Berbalik nilai
+Untuk pekerjaan tetap dengan produktivitas sama, jika jumlah pekerja dikali k, waktu yang diperlukan dibagi k; hasil kali pekerja×waktu tetap.
+Contoh: 4 pekerja menyelesaikan tugas dalam 6 hari. Dengan 8 pekerja yang produktivitasnya sama, waktu menjadi 3 hari.
+Batas: asumsi kemampuan kerja setara, tugas dapat dibagi, dan tidak ada hambatan koordinasi. Jangan menerapkan model ini pada semua situasi "lebih banyak berarti lebih cepat".
+
+## 5. Skala
+Skala 1:n berarti 1 satuan pada gambar mewakili n satuan yang sama pada kenyataan.
+Contoh skala 1:50.000; 2 cm pada peta =100.000 cm=1 km. Samakan satuan sebelum mengubah.
+Skala bukan rasio jumlah barang atau harga.
+
+## 6. Persen
+p% berarti p per 100.
+- 25%=1/4; 50%=1/2; 10%=1/10.
+- 15% dari Rp200.000 =0,15×200.000=Rp30.000.
+- Harga setelah diskon 15%=200.000−30.000=Rp170.000.
+Persen diskon dihitung dari harga awal. Persen tidak sama dengan jumlah tetap.
+
+## 7. Contoh kerja
+1. Rasio sirup:air 2:3; jika sirup 8 gelas, air 12 gelas.
+2. 4 kg apel Rp60.000; harga 1 kg Rp15.000.
+3. 7 kg apel pada tarif sama Rp105.000.
+4. 4 pekerja 6 hari; 8 pekerja 3 hari pada pekerjaan tetap dan produktivitas sama.
+5. Skala 1:50.000; 2 cm=1 km.
+6. 15% dari Rp200.000=Rp30.000; harga setelah diskon Rp170.000.
+
+## 8. Bank soal dan validator
+| ID | Soal | Jawaban | Validator |
+|---|---|---:|---|
+| G07-M02-Q001 | Rasio sirup:air 2:3. Jika sirup 8 gelas, air? | 12 gelas | Faktor skala 4. |
+| G07-M02-Q002 | 4 kg apel Rp60.000. Harga per kg? | Rp15.000 | 60.000÷4. |
+| G07-M02-Q003 | Harga 7 kg pada tarif sama? | Rp105.000 | 7×15.000. |
+| G07-M02-Q004 | 3 liter cat menutup24m². Cakupan 1 liter? | 8m² | 24÷3. |
+| G07-M02-Q005 | Cakupan 5 liter pada laju sama? | 40m² | 5×8. |
+| G07-M02-Q006 | Skala 1:50.000, jarak peta2cm. Jarak nyata? | 1km | 100.000cm=1km. |
+| G07-M02-Q007 | 15% dari Rp200.000? | Rp30.000 | 15/100×200.000. |
+| G07-M02-Q008 | Harga setelah diskon15% dari Rp200.000? | Rp170.000 | 200.000−30.000. |
+| G07-M02-Q009 | 25% dari 80 siswa? | 20 siswa | 1/4×80. |
+| G07-M02-Q010 | 50% dari Rp76.000? | Rp38.000 | Setengah. |
+| G07-M02-Q011 | 4 pekerja selesai6 hari. 8 pekerja dengan produktivitas sama? | 3 hari | Pekerja×hari tetap24. |
+| G07-M02-Q012 | 3 pekerja selesai8 hari. 6 pekerja dengan asumsi sama? | 4 hari | 3×8=6×4. |
+| G07-M02-Q013 | 4 buku Rp20.000. Harga 8 buku pada tarif sama? | Rp40.000 | Hubungan senilai. |
+| G07-M02-Q014 | Apakah 4 pekerja dan 8 pekerja pada tugas tetap berbanding senilai dengan waktu? | Tidak; berbalik nilai | Hasil kali pekerja×waktu tetap. |
+| G07-M02-Q015 | Rasio 3:5 jika bagian pertama 12, bagian kedua? | 20 | Faktor 4. |
+| G07-M02-Q016 | 10% dari Rp85.000? | Rp8.500 | 1/10×85.000. |
+| G07-M02-Q017 | Harga Rp85.000 setelah diskon10%? | Rp76.500 | 85.000−8.500. |
+| G07-M02-Q018 | Jika 2 cm pada peta mewakili 1 km, 5 cm mewakili? | 2,5 km | 5/2×1. |
+| G07-M02-Q019 | Perbandingan 2:3 dan 4:6 setara? | Ya | Kalikan kedua suku dengan2. |
+| G07-M02-Q020 | Mengapa biaya tetap membuat rasio total/unit berubah? | Total terdiri dari komponen tetap dan variabel | Tidak senilai langsung. |
+
+## 9. Miskonsepsi dan feedback
+| Error | Gejala | Hint | Feedback |
 |---|---|---|---|
-| Q001 | Sederhanakan 12:18 | 2:3 | Bagi 6 |
-| Q002 | Sederhanakan 15:25 | 3:5 | Bagi 5 |
-| Q003 | 180 km dalam 3 jam; laju | 60 km/jam | 180÷3 |
-| Q004 | 4 kg Rp56.000; harga/kg | Rp14.000 | 56.000÷4 |
-| Q005 | 6 buku Rp48.000; harga 10 buku | Rp80.000 | Unit rate |
-| Q006 | 25% dari 240 | 60 | 1/4×240 |
-| Q007 | 15% dari 200 | 30 | 10%+5% |
-| Q008 | Rp150.000 diskon 20%; akhir | Rp120.000 | Kurangi 30.000 |
-| Q009 | Rp80.000 naik 10% | Rp88.000 | Tambah 8.000 |
-| Q010 | Skala 1:500, 4 cm | 20 m | 2.000 cm |
-| Q011 | 5 barang Rp35.000; 8 barang | Rp56.000 | 7.000/unit |
-| Q012 | 4 pekerja 6 hari; 8 pekerja | 3 hari | 4×6=8×d |
-| Q013 | Ongkir tetap + biaya/item proporsional? | Tidak | Ada komponen tetap |
-| Q014 | 3:5; bagian pertama 12; kedua? | 20 | Faktor 4 |
-| Q015 | 40% dari 350 | 140 | 0,4×350 |
-| Q016 | Rp200.000 turun 15%; akhir | Rp170.000 | Kurangi 30.000 |
-| Q017 | 2 L cat 18 m²; 5 L | 45 m² | 18÷2×5 |
-| Q018 | 4:6 dan 6:8 setara? | Tidak | 2:3 vs 3:4 |
-| Q019 | 72 km dalam 1,5 jam | 48 km/jam | 72÷1,5 |
-| Q020 | 30% dari 90 siswa | 27 | 0,3×90 |
+| E01 | Menukar urutan rasio. | Apa yang disebut pertama? | Rasio harus mempertahankan urutan kuantitas. |
+| E02 | Menggunakan proporsi senilai untuk pekerja/waktu. | Jika pekerja bertambah, waktu bagaimana untuk tugas tetap? | Dengan asumsi produktivitas sama, hubungan berbalik nilai. |
+| E03 | Mengabaikan satuan skala. | Ubah semua ke cm atau m. | Satuan harus sama sebelum menghitung. |
+| E04 | Menghitung diskon dari harga setelah diskon. | Persen diterapkan pada harga awal. | Kurangi nilai diskon dari harga awal. |
+| E05 | Menggunakan unit rate pada biaya tetap. | Pisahkan komponen tetap dan per unit. | Hubungan total tidak proporsional langsung jika ada biaya tetap. |
 
-## Miskonsepsi
-| Error | Hint | Feedback |
-|---|---|---|
-| Membandingkan selisih bukan rasio | Bagi kedua nilai | Rasio multiplikatif |
-| Mengubah satu bagian saja | Gunakan faktor sama | Rasio setara menjaga kedua bagian |
-| Proporsi dipakai saat biaya tetap | Pisahkan biaya | Total bukan proporsi langsung |
-| Persen basis salah | Tandai nilai awal | Persen perubahan dari nilai awal |
-| Satuan skala beda | Samakan satuan | Rasio panjang perlu satuan sama |
+## 10. Peta siklus dan sesi
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M02-C1-O1 | Online | Rasio dan urutan kuantitas. | 10 item. |
+| M02-C1-O2 | Online | Laju satuan dan tabel rasio. | 10 item. |
+| M02-C1-O3 | Online | Skala dan penyamaan satuan. | 8 item. |
+| M02-C1-MANUAL | Manual | Klinik rasio/laju/skala. | Lembar kerja. |
+| M02-C2-O1 | Online | Persen sebagai per seratus. | 10 item. |
+| M02-C2-O2 | Online | Persen dari jumlah dan diskon. | 10 item. |
+| M02-C2-O3 | Online | Senilai vs berbalik nilai. | 8 item konteks. |
+| M02-C2-MANUAL | Manual | Klinik pemilihan model proporsi. | Observasi guru. |
 
-## Peta sesi
-| Sesi | Fokus | Bukti |
-|---|---|---|
-| M02-C1-O1 | Explain rasio dan perbandingan | Rasio setara |
-| M02-C1-O2 | Laju satuan dan tabel proporsi | Tabel nilai |
-| M02-C1-O3 | Skala dan senilai/berbalik nilai | Konversi/model |
-| M02-C1-MANUAL | Klinik rasio/laju | Observasi |
-| M02-C2-O1 | Explain persen per seratus | Representasi |
-| M02-C2-O2 | Persen, diskon, kenaikan | Hitung harga |
-| M02-C2-O3 | Integrasi dan noncontoh proporsi | Alasan |
-| M02-C2-MANUAL | Klinik transfer | Lembar kerja |
-
-## QA
-Periksa satuan, basis persen, rasio tetap, asumsi produktivitas dan biaya tetap. Semua item/metode kandidat sampai review.
+## 11. Gerbang review
+Periksa asumsi hubungan senilai/berbalik nilai, produktivitas tetap, skala dan konversi satuan, serta harga awal/diskon. Semua contoh dan kunci memerlukan review akademik.

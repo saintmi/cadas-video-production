@@ -1,35 +1,18 @@
 # REFERENCES — G07-M02
 
 ## Identitas
-- Kode: G07-M02
-- Mata pelajaran: Matematika
-- Jalur: Reguler
-- Jenjang: Kelas 7 SMP
-- Judul akademik: Rasio, persen dan proporsi
-- Tema/judul siswa usulan: Misi Rasio, persen dan proporsi (PROPOSED)
-- Status: SOURCE_MAPPED; spesifikasi rinci bab masih perlu diaudit.
+- G07-M02 · Matematika Reguler · Kelas 7 SMP
+- Judul: Rasio, persen dan proporsi
+- Status: draft akademik untuk review.
 
-## Sumber akademik kanonis
-- Repository: saintmi/cadas-cara-cerdas
-- Ref/commit: `cfd5aedd94476c491748a7e391342fe54757540e`
-- Mapping: `docs/materi/reguler/matematika/SMP/Kelas 7/MATERIAL-MAPPING-KELAS-7.md`
-- [Sumber pada commit yang dipin](https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/MATERIAL-MAPPING-KELAS-7.md)
+## Sumber pengendali
+1. Material Mapping Matematika Reguler Kelas 7 SMP, `saintmi/cadas-cara-cerdas`, commit `cfd5aedd94476c491748a7e391342fe54757540e`.
+   - https://github.com/saintmi/cadas-cara-cerdas/blob/cfd5aedd94476c491748a7e391342fe54757540e/docs/materi/reguler/matematika/SMP/Kelas%207/MATERIAL-MAPPING-KELAS-7.md
+2. Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, BSKAP 2025.
+   - https://repositori.kemendikdasmen.go.id/33608/
+   - https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+   - Acuan Fase D; progresi per kelas adalah desain CADAS.
 
-## Baris mapping pengendali
-| Field | Isi |
-|---|---|
-| Kode dan judul | G07-M02 — Rasio, persen dan proporsi |
-| Cakupan | Rasio, laju satuan, skala, persen, perbandingan senilai/berbalik nilai pada konteks sederhana. |
-| Prasyarat/titik sulit | Pecahan dan perkalian-pembagian; bedakan perbandingan aditif dan multiplikatif. |
-
-Mapping menentukan cakupan awal, bukan pengganti spesifikasi akademik rinci, bank soal, atau naskah. Jika dokumen rinci ditemukan, tambahkan path dan commit-nya sebelum produksi.
-
-## Guardrail dan keputusan
-- Jangan menambah kompetensi di luar mapping.
-- Prasyarat diperiksa diagnostik; Bridge hanya mengisi kesenjangan yang diperlukan.
-- Reguler bukan paket TKA dan tidak boleh kehilangan keluasan kompetensi mapping.
-- Jumlah video, sesi online dan manual belum ditetapkan pada mapping. Tentukan setelah analisis materi dan beban latihan; jangan menebak.
-- Setiap bab Matematika wajib menjalani analisis Cara Cepat CADAS. Pilih shortcut yang sahih dan benar-benar mengurangi langkah/waktu. Jika tidak ada shortcut valid, catat NO_VALID_SHORTCUT beserta alasannya; jangan membuat trik semu. Metode harus diuji dan disetujui sebelum APPROVED.
-
-## Sinkronisasi
-Dossier dibuat dari mapping pada commit di atas. Jika sumber berubah, bandingkan cakupan/prasyarat, catat commit baru, dan tandai output terdampak NEEDS_REVALIDATION.
+## Cakupan
+Rasio, laju satuan, skala, persen, perbandingan senilai/berbalik nilai pada konteks sederhana.
+Prasyarat: pecahan dan perkalian-pembagian; bedakan perbandingan aditif dan multiplikatif.
