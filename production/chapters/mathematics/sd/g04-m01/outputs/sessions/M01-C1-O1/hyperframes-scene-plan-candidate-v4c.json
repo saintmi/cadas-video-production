@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "status": "CANDIDATE_HOLD",
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4C",
+  "sourcePlan": "hyperframes-scene-plan.json",
+  "sourcePlanSha256": "12b23c77dbc4cb15e92b88f7342694a9be80bcf9114889c72705f30e02229fae",
+  "sourceCommit": "7325539064da8657dd3e0a6dabd83cfe280a74ca",
+  "targetDurationMs": 360000,
+  "actualNarrationDurationMs": 415470,
+  "durationVarianceMs": 55470,
+  "sceneTimingMethod": "proportional_scale_to_measured_audio_for_candidate_only",
+  "audio": {
+    "file": "narration-charon.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "segments": 2,
+    "durationSeconds": 415.47,
+    "bytes": 19942604,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+    "narrationSha256": "a0696ecca6c906bd007e7bfbaf6118b6044ad53b09e0f32dcd2ad6768e006a74"
+  },
+  "scenes": [
+    {
+      "id": "o1-01-title",
+      "startMs": 0,
+      "durationMs": 28852,
+      "template": {
+        "kind": "title_card",
+        "eyebrow": "OPERASI ARSIP RAHASIA · MISI 01",
+        "title": "Kode yang Salah Rak",
+        "subtitle": "Matematika · Kelas 4"
+      }
+    },
+    {
+      "id": "o1-02-briefing",
+      "startMs": 28852,
+      "durationMs": 28852,
+      "template": {
+        "kind": "story",
+        "speaker": "Nara",
+        "dialogue": "Satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?",
+        "context": "Misi: baca kode · kenali posisi digit · jaga nol."
+      }
+    },
+    {
+      "id": "o1-03-boundary-10000",
+      "startMs": 57704,
+      "durationMs": 23082,
+      "template": {
+        "kind": "place_value",
+        "title": "Sepuluh ribu membuka satu rak tambahan",
+        "number": "10.000",
+        "positions": [
+          {
+            "label": "Puluh ribuan",
+            "digit": "1",
+            "value": "10.000"
+          },
+          {
+            "label": "Ribuan",
+            "digit": "0",
+    ...[truncated]
