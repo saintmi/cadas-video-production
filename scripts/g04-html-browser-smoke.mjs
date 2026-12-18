@@ -130,8 +130,8 @@ try {
   assert.ok(mobileMetrics.scrollWidth <= mobileMetrics.width + 1, "M01 HTML must not overflow horizontally on a mobile viewport");
   assert.equal(await numeria.locator(".numeria-rack:visible").count(), 4, "mobile scanner must show four places for a four-digit number");
   await page.screenshot({ path: path.join(visualQaDir, "animated-numeria-scene-mobile.png"), fullPage: true });
-  if (await first.locator(".preview-unlock").isVisible()) await first.locator(".preview-unlock").click();
-  await first.locator(".activities").waitFor({ state: "visible" });
+  if (fs.existsSync(o1MediaFile)) await first.locator(".activities").waitFor({ state: "visible" });
+  else { await first.locator(".preview-unlock").waitFor({ state: "visible" }); await first.locator(".preview-unlock").click(); }
   const firstGuidedPrompt = await first.locator(".activities .stage").first().locator("p").first().innerText();
   assert.match(firstGuidedPrompt, /Tuliskan cara membaca 6\.004/);
   assert.doesNotMatch(firstGuidedPrompt, /H-G04-M01|G04-M01-D01/);
@@ -171,8 +171,8 @@ try {
   await page.locator("#student-class").fill("4A");
   await page.locator("#start-learning").click();
   const resumedFirst = page.locator('.session[data-session="M01-C1-O1"]');
-  if (await resumedFirst.locator(".preview-unlock").isVisible()) await resumedFirst.locator(".preview-unlock").click();
-  else await resumedFirst.locator(".activities").waitFor({ state: "visible" });
+  if (fs.existsSync(o1MediaFile)) await resumedFirst.locator(".activities").waitFor({ state: "visible" });
+  else { await resumedFirst.locator(".preview-unlock").waitFor({ state: "visible" }); await resumedFirst.locator(".preview-unlock").click(); }
   assert.equal(await resumedFirst.locator('[data-field="guided"]').inputValue(), "Jawaban latihan terbimbing", "answers must resume from local storage");
   assert.equal(await resumedFirst.locator(".hint-text").nth(0).isVisible(), true, "revealed hints must resume");
   page.once("dialog", (dialog) => dialog.accept());
