@@ -169,3 +169,20 @@ This report distinguishes implemented code, CI evidence, live service configurat
 ## 7. Cross-repository documentation drift
 
 The CADAS App roadmap section 10.36 still describes PR #16 as open/CI pending and says the endpoint has not been deployed, while the live repository/service state shows PR #16 merged and App Production deployment `dpl_AXkVeaSK7HawVrRwJW5DKHD3wyFF` READY on commit `666fb4a8`. The App roadmap section 10.35 also predates that deployment. This is a documentation freshness gap, not proof that the route or media upload is fully operational. The App roadmap should be reconciled by the application owner in a separate documentation-only change; it was not edited in this audit to avoid triggering an unrequested CADAS App Production deployment.
+
+
+## 8. Mathematics G04–G09 content-readiness baseline (CI run 50266140003)
+
+The structural curriculum audit is **RECONCILED**: 54 chapter dossiers, 80 cycles, 320 sessions, 240 online sessions and 80 manual clinics; no missing dossiers, allocation gaps or malformed manifests. This proves the allocation inventory only.
+
+The separate content-readiness audit, run after the G04 HTML build, reports:
+- 54 chapter dossiers inspected.
+- 9/54 (all G04) are **READY_FOR_ACADEMIC_REVIEW** at the content-document/session-map level; this is not academic approval.
+- 45/54 (all G05–G09) have **CONTENT_GAP** due to unfinished raw materials/thematic concepts and incomplete authoritative session maps.
+- 54/54 still have one or more approval/review gates open.
+- Generated G04 HTML outputs exist in CI workspace; the audit counts repository build outputs, not durable package registration. The O1 MP4 remains a held candidate in a temporary snapshot, not a committed/released media artifact.
+- The AI authoring worker is still hard-scoped to G04-M01 O1. The Video Production Vercel Production environment inventory does not include `GEMINI_CREDENTIALS_JSON`, `AI_WORKER_DATABASE_URL`, `OBJECT_STORAGE_ENDPOINT`, `OBJECT_STORAGE_BUCKET`, or the worker access credentials required by its current runtime. No production worker can be claimed as configured.
+
+This changes the P2 interpretation materially: G05–G09 are not waiting merely for HTML rendering. Their chapter folders and curriculum allocation exist, but the authored instructional source, complete session map, method/shortcut disposition, examples, problem banks, answer validation, misconceptions and hints still need to be created and audited before a batch runner may produce student HTML.
+
+**Next authoring gate:** complete and independently review one chapter at a time, starting G05-M01, then run the content-readiness audit and the chapter-specific mathematics/answer validators. Only when the chapter passes may the HTML candidate batch runner enqueue its online sessions. Never generate 240 empty/template HTML files and call them materials.
