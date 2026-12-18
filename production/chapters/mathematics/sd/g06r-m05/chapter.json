@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 6 SD",
   "canonicalTitle": "Pengukuran dan geometri datar",
-  "thematicTitleProposal": "Misi Pengukuran dan geometri datar",
+  "thematicTitleProposal": "Misi Renovasi dan Pengukuran",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -15,17 +15,17 @@
     "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 6/MATERIAL-MAPPING-KELAS-6-REGULER.md"
   },
   "scope": {
-    "mappingStatement": "Keliling/luas poligon dan gabungannya; durasi waktu; besar sudut pada bangun dan dua garis berpotongan; satuan panjang, berat, luas, volume dan konversi.",
-    "prerequisites": "Satuan kuadrat/kubik; sudut; komposisi bangun."
+    "mappingStatement": "Keliling/luas poligon dan gabungan; durasi waktu; sudut pada bangun/garis berpotongan; konversi panjang, berat, luas dan volume.",
+    "prerequisites": "Satuan kuadrat/kubik, sudut dan komposisi bangun."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Tabel faktor konversi dengan pangkat satuan",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Pengukuran dan geometri datar",
   "sessionArchitecture": {
     "cycles": 2,
     "onlineSessions": 6,
