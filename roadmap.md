@@ -3828,4 +3828,8 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 
 **Combined Mathematics allocation baseline:** 54 Regular chapters = 80 cycles / 320 sessions; 16 TKA domains = 22 cycles / 88 sessions; **70 Mathematics dossiers = 102 cycles / 408 sessions (306 online + 102 manual)**, subject to the canonical planning version and subsequent exact-head validation. The G05 Regular corrections are being carried in PR #76; other Regular metadata was checked against the planning tables.
 
+
+
+**Automation gap discovered during P0 audit:** `scripts/audit-mathematics-curriculum.mjs` reconciles Regular G04–G09 only; `scripts/audit-mathematics-content-readiness.mjs` scans Regular SD/SMP roots and explicitly excludes TKA; `scripts/run-g04-html-batch.mjs` and the G04 HTML builder remain G04-specific. Therefore, complete dossier inventory and session metadata do **not** mean TKA readiness audit or end-to-end Math K4–9/TKA HTML generation is automated. Add a dedicated follow-up to extend deterministic audit coverage to TKA and build a provider-neutral, resumable batch workflow for all Mathematics tracks after their content dossiers are ready. Keep AI provider calls and production queue activation separately gated.
+
 **Release boundary:** TKA productionStatus remains unchanged (source-mapped dossier, not falsely promoted to academic draft/approval). This change only fills the missing canonical allocation metadata. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
