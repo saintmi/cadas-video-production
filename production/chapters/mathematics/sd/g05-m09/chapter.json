@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Data dan peluang awal",
-  "thematicTitleProposal": "Misi Data dan peluang awal",
+  "thematicTitleProposal": "Misi Detektif Data",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -15,17 +15,17 @@
     "mappingPath": "docs/materi/reguler/matematika/SD/Kelas 5/MATERIAL-MAPPING-KELAS-5.md"
   },
   "scope": {
-    "mappingStatement": "Menyajikan/menganalisis data gambar, piktogram, diagram batang, tabel frekuensi; membandingkan kemungkinan kejadian dalam percobaan acak.",
-    "prerequisites": "Skala dan tabel; peluang lebih besar/kecil bukan frekuensi harapan formal."
+    "mappingStatement": "Menyajikan/menganalisis data gambar, piktogram, diagram batang dan tabel frekuensi; membandingkan kemungkinan kejadian dalam percobaan acak.",
+    "prerequisites": "Membaca tabel, menghitung frekuensi, memahami hasil percobaan."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video only if review confirms need",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "NO_VALID_SHORTCUT_CANDIDATE",
+    "name": "NO_VALID_SHORTCUT_CANDIDATE",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Data dan peluang awal",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
