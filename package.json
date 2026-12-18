@@ -37,7 +37,8 @@
     "canva:export-import": "npm run worker:build && node dist-worker/worker/canva-export-import.js",
     "voice:preflight": "node scripts/voice-runtime-preflight.mjs",
     "media:upload:cadas": "node scripts/upload-cadas-package-media.mjs",
-    "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs"
+    "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs",
+    "math:tka:audit": "node scripts/audit-mathematics-tka.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
