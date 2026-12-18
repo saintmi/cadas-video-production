@@ -164,3 +164,8 @@ The team's Hobby plan rejected Deployment Policies with `pro_plan_required`. The
 - Production queues/database/workers: intentionally inactive.
 
 This report distinguishes implemented code, CI evidence, live service configuration, candidate artifacts, academic approval, trial evidence and Full Release. No one category is treated as proof of another.
+
+
+## 7. Cross-repository documentation drift
+
+The CADAS App roadmap section 10.36 still describes PR #16 as open/CI pending and says the endpoint has not been deployed, while the live repository/service state shows PR #16 merged and App Production deployment `dpl_AXkVeaSK7HawVrRwJW5DKHD3wyFF` READY on commit `666fb4a8`. The App roadmap section 10.35 also predates that deployment. This is a documentation freshness gap, not proof that the route or media upload is fully operational. The App roadmap should be reconciled by the application owner in a separate documentation-only change; it was not edited in this audit to avoid triggering an unrequested CADAS App Production deployment.
