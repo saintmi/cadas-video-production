@@ -1,80 +1,91 @@
 # RAW MATERIALS — G05-M06
-
 **Judul:** Pola, rasio satuan dan proporsi awal  
-**Status:** DRAFT — mapping tersedia; materi rinci belum diaudit.  
-**Sumber pengendali:** `references.md`
+**Status:** DRAFT AKADEMIK — SIAP REVIEW
 
-## 1. Kompetensi dan batas
-Pola membesar/mengecil berbasis kali-bagi; rasio satuan; masalah proporsi sehari-hari menggunakan perkalian/pembagian.
+## 1. Kompetensi dan tujuan
+Siswa mengenali pola membesar/mengecil berbasis perkalian/pembagian, menjelaskan aturan pola, menentukan rasio satuan, dan menyelesaikan masalah proporsi sehari-hari melalui perkalian/pembagian.
 
-**Prasyarat/titik sulit:** Penalaran multiplikatif, bukan membandingkan selisih.
+Tujuan:
+- Menentukan aturan pola multiplikatif dan melanjutkan suku.
+- Membedakan pola bertambah tetap dengan pola dikali/dibagi tetap.
+- Menemukan nilai untuk satu unit dari pasangan kuantitas.
+- Menggunakan rasio satuan untuk menghitung kuantitas lain ketika hubungan langsung dan laju tetap.
+- Memeriksa apakah konteks benar-benar proporsional.
 
-Jangan memperluas cakupan tanpa sumber akademik dan keputusan eksplisit.
+Batas: proporsi langsung sederhana; belum menggunakan rasio formal kompleks, skala peta atau persentase perubahan.
 
-## 2. Metode inti CADAS
-### Cara Cepat CADAS — WAJIB DIANALISIS DAN DIISI
+## 2. Pola multiplikatif
+Pola adalah urutan yang mengikuti aturan konsisten. Pada pola 3, 6, 12, 24, setiap suku dikali 2. Pada 160, 80, 40, 20, setiap suku dibagi 2.
+Jangan menyimpulkan aturan hanya dari dua suku jika beberapa aturan masih mungkin. Minta siswa menjelaskan aturan dan memeriksa suku berikutnya.
 
-Fokus utama CADAS adalah penguasaan cara cepat/teknik efisien yang sahih. Bagian ini wajib terisi sebelum rilis.
+Contoh:
+- 5, 10, 20, 40, ... aturan ×2, suku berikutnya 80.
+- 96, 48, 24, 12, ... aturan ÷2, suku berikutnya 6.
+- 4, 7, 10, 13, ... aturan +3; ini pola aditif, bukan multiplikatif.
 
-- Nama metode/shortcut: PENDING_METHOD_DISCOVERY
-- Tipe soal yang dipercepat: PENDING
-- Langkah standar pembanding: PENDING
-- Langkah shortcut siswa: PENDING
-- Mengapa lebih cepat (langkah/waktu): PENDING
-- Dasar kebenaran matematis: PENDING
-- Syarat penggunaan dan batas: PENDING
-- Kasus batas relevan (negatif, nol, pecahan, koefisien, satuan, bentuk khusus): PENDING
-- Contoh mudah, sedang, transfer: PENDING
-- Non-contoh/kapan tidak boleh dipakai: PENDING
-- Alternatif benar yang tetap diterima: PENDING
-- Status: NEEDS_METHOD_DISCOVERY → VALIDATION → ACADEMIC_APPROVAL → APPROVED
+## 3. Rasio satuan dan proporsi
+Rasio satuan menyatakan banyaknya satu kuantitas untuk satu unit kuantitas lain.
+Contoh: 4 buku tulis berharga Rp20.000. Harga per buku = Rp20.000 ÷ 4 = Rp5.000. Untuk 6 buku dengan harga satuan sama: 6 × Rp5.000 = Rp30.000.
 
-#### Matriks validasi shortcut
-| Uji | Bukti wajib | Status |
-|---|---|---|
-| Bukti matematis | Alasan umum kebenaran pada domain yang diklaim | PENDING |
-| Cakupan | Variasi representatif seluruh subkompetensi | PENDING |
-| Kasus batas | Kasus khusus sesuai topik | PENDING |
-| Pembanding | Shortcut dibanding metode standar pada soal setara | PENDING |
-| Efisiensi | Penghematan langkah/waktu tanpa kehilangan akurasi | PENDING |
-| Miskonsepsi | Risiko salah pakai dan pencegahannya | PENDING |
-| Persetujuan | Reviewer/owner, tanggal, versi dan keputusan | PENDING |
+Tabel:
+| Buku | 1 | 2 | 4 | 6 |
+|---|---:|---:|---:|---:|
+| Harga (Rp) | 5.000 | 10.000 | 20.000 | 30.000 |
 
-Satu metode inti paling relevan per bab. Jangan menumpuk trik. Jawaban benar dengan metode lain tetap benar, tetapi penguasaan metode inti dicatat terpisah.
+Hubungan proporsional langsung memiliki rasio satuan tetap. Jika ada biaya tetap, diskon bertingkat, atau batas pembelian, hubungan mungkin tidak proporsional dan metode ini tidak boleh dipakai tanpa memodelkan aturan tambahan.
 
-## 3. Materi, contoh dan representasi
-Mapping tidak memuat seluruh bahan pengajaran. Lengkapi setelah membaca spesifikasi akademik bab atau canonical data yang relevan.
-- Penjelasan konsep siswa: PENDING
-- Contoh kerja lengkap dan alasan langkah: PENDING
-- Representasi/diagram/teks stimulus: PENDING
-- Variasi dan non-contoh: PENDING
+## 4. Cara Cepat CADAS — cari nilai satu unit, lalu skala
+Langkah:
+1. Identifikasi dua kuantitas yang berubah sebanding.
+2. Bagi total kuantitas kedua dengan banyak unit untuk memperoleh nilai satu unit.
+3. Kalikan nilai satu unit dengan jumlah unit baru.
+4. Periksa dengan tabel atau perkalian balik.
 
-## 4. Bank soal, kunci dan validator
-| Item ID | Kompetensi | Stimulus/soal | Kunci | Pembahasan/metode | Validator/alternatif | Kesulitan | Status |
-|---|---|---|---|---|---|---|---|
-| G05-M06-Q001 | PENDING | PENDING | PENDING | PENDING | PENDING | Dasar | DRAFT |
-| G05-M06-Q002 | PENDING | PENDING | PENDING | PENDING | PENDING | Menengah | DRAFT |
-| G05-M06-Q003 | PENDING | PENDING | PENDING | PENDING | PENDING | Transfer | DRAFT |
+Contoh: 5 kg beras seharga Rp70.000. Harga per kg = Rp70.000÷5=Rp14.000. Harga 3 kg =3×Rp14.000=**Rp42.000**.
+Efisien ketika rasio satuan tetap. Tidak berlaku untuk tarif dengan biaya tetap, harga grosir bertingkat, atau hubungan yang tidak linear. Untuk angka kecil, tabel kelipatan juga sah dan mungkin lebih mudah.
 
-Jumlah dan variasi soal ditentukan per bab berdasarkan kompetensi dan bukti mastery; bukan kuota seragam. Placeholder bukan soal yang boleh dirilis.
+## 5. Contoh kerja
+1. Pola 7, 14, 28, 56: aturan ×2, suku berikutnya 112.
+2. Pola 243, 81, 27, 9: aturan ÷3, suku berikutnya 3.
+3. 3 botol berisi total 4,5 liter. Isi per botol 1,5 liter. Untuk 8 botol pada ukuran sama: 12 liter.
+4. 6 tiket berharga Rp90.000. Harga satu tiket Rp15.000. 4 tiket seharga Rp60.000.
+5. Jika ongkir tetap Rp10.000 ditambah Rp5.000 per barang, harga total bukan proporsi langsung dari jumlah barang; pisahkan biaya tetap dan biaya per barang.
 
-## 5. Miskonsepsi, hint dan feedback
-| Error ID | Bukti salah | Penyebab yang diuji | Hint bertahap | Feedback korektif | Item |
-|---|---|---|---|---|---|
-| G05-M06-E01 | PENDING | PENDING | PENDING | PENDING | PENDING |
+## 6. Bank soal dan validator
+| ID | Soal | Jawaban | Validator |
+|---|---|---:|---|
+| G05-M06-Q001 | Lanjutkan 3,6,12,24,... | 48 | Setiap suku ×2. |
+| G05-M06-Q002 | Lanjutkan 160,80,40,20,... | 10 | Setiap suku ÷2. |
+| G05-M06-Q003 | Lanjutkan 4,7,10,13,... | 16 | Pola +3; identifikasi sebagai aditif. |
+| G05-M06-Q004 | 4 buku Rp20.000. Harga satu buku? | Rp5.000 | 20.000÷4. |
+| G05-M06-Q005 | 6 buku pada harga satuan yang sama? | Rp30.000 | 6×5.000. |
+| G05-M06-Q006 | 5 kg beras Rp70.000. Harga per kg? | Rp14.000 | 70.000÷5. |
+| G05-M06-Q007 | Harga 3 kg pada harga satuan sama? | Rp42.000 | 3×14.000. |
+| G05-M06-Q008 | 6 tiket Rp90.000. Harga 4 tiket? | Rp60.000 | 90.000÷6×4. |
+| G05-M06-Q009 | 3 botol =4,5 liter. Isi 8 botol? | 12 liter | 1,5×8. |
+| G05-M06-Q010 | 2 pensil Rp4.000. Harga 5 pensil pada tarif sama? | Rp10.000 | Rp2.000 per pensil. |
+| G05-M06-Q011 | Ongkir Rp10.000 tetap + Rp5.000/barang. Untuk 3 barang total? | Rp25.000 | 10.000+3×5.000. |
+| G05-M06-Q012 | Apakah contoh Q011 proporsi langsung dari jumlah barang? | Tidak | Ada biaya tetap; rasio total/unit berubah. |
+| G05-M06-Q013 | Pola 2,6,18,54: aturan? | ×3 | Perbandingan setiap suku. |
+| G05-M06-Q014 | 8 meter kain Rp120.000. Harga 1 meter? | Rp15.000 | 120.000÷8. |
+| G05-M06-Q015 | Harga 5 meter pada tarif sama? | Rp75.000 | 5×15.000. |
+| G05-M06-Q016 | Mengapa rasio satuan harus diperiksa tetap? | Agar skala proporsi sah | Biaya tetap/tingkat harga dapat mengubah hubungan. |
 
-Jangan mendiagnosis dari satu jawaban salah.
+## 7. Miskonsepsi dan feedback
+| Error | Gejala | Hint | Feedback |
+|---|---|---|---|
+| E01 | Mengira pola 4,7,10,13 adalah ×3. | Bandingkan selisih dan hasil bagi. | Pola ini bertambah 3; aturan harus cocok untuk semua suku. |
+| E02 | Mengalikan total dengan unit baru tanpa mencari per unit. | Berapa harga untuk satu unit? | Temukan rasio satuan dahulu, lalu skala. |
+| E03 | Menggunakan proporsi pada tarif dengan biaya tetap. | Apakah biaya per unit benar-benar tetap? | Pisahkan biaya tetap dari biaya variabel. |
+| E04 | Menentukan aturan dari dua suku saja. | Uji aturan pada semua suku yang diketahui. | Aturan harus menjelaskan seluruh urutan. |
 
-## 6. Paket belajar dan asesmen
-- Core Learning: penjelasan, demonstrasi teknik inti, worked example, guided practice, checkpoint.
-- Game Practice: latihan tematik berlevel; bukan bukti tunggal mastery.
-- Teacher Test: bukti penguasaan bersama guru.
-- Mastery: tantangan transfer untuk siswa yang siap.
-- Reinforcement/Bridge: dukungan terbatas sesuai kesenjangan.
-- Package type dan hasilnya dicatat terpisah.
+## 8. Peta sesi
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M06-C1-O1 | Online | Pola multiplikatif dan perbedaannya dari pola aditif. | 10 pola dengan penjelasan aturan. |
+| M06-C1-O2 | Online | Rasio satuan dan tabel nilai. | 10 konteks unit-rate. |
+| M06-C1-O3 | Online | Proporsi langsung dan konteks nonproporsional. | 8 soal transfer dan alasan. |
+| M06-C1-MANUAL | Manual | Klinik pola dan proporsi sehari-hari. | Lembar kerja dan observasi guru. |
 
-## 7. Peta sesi
-Jumlah/alokasi sesi: PENDING_SESSION_DESIGN. Setiap sesi wajib memiliki tujuan, kompetensi, bahan, demonstrasi teknik, latihan bertingkat, bukti belajar dan transisi.
-
-## 8. Persetujuan
-Konsep: PENDING · Metode inti/Cara Cepat: PENDING · Soal/kunci: PENDING · Validator/feedback: PENDING · Approval reviewer/owner: PENDING
+## 9. Gerbang review
+Review batas proporsi langsung, semua harga/satuan, dan item nonproporsional. Jangan menyajikan rumus lintas-multiplikasi sebagai trik tanpa makna rasio.
