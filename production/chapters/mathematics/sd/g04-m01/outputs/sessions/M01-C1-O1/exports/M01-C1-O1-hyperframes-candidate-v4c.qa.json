@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "sha256": "83aa111efb4ac86b7539a95294f46015a7284b88a5f5c39ba42f7f0d8a8d5859",
+  "bytes": 25166131,
+  "fullDecodeSucceeded": true,
+  "blackFrameCount": 0,
+  "frozenFrameCount": 0,
+  "audioPeakDbfs": -1,
+  "audioSilenceRatio": 0.17166037063778583,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "415.500000"
+    }
+  },
+  "report": {
+    "status": "PASS",
+    "findings": [],
+    "summary": {
+      "p0": 0,
+      "p1": 0,
+      "p2": 0,
+      "p3": 0
+    }
+  }
+}
