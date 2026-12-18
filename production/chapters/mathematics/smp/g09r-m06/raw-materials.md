@@ -56,3 +56,49 @@ Refleksi sumbu-x (2,−3)→(2,3). Translasi (2,−3) oleh (−1,4)→(1,1). Rot
 
 ## QA
 Periksa pusat, arah rotasi, tanda koordinat, faktor skala dan invariants. Semua item/metode kandidat sampai review.
+
+
+## Pembahasan dan validator rinci
+| ID | Pembahasan/kalkulasi | Pemeriksaan |
+|---|---|---|
+| Q001 | Refleksi sumbu-x: (x,y)→(x,−y), jadi (3,2). | x tetap. |
+| Q002 | Refleksi sumbu-y: (x,y)→(−x,y), jadi (−3,−2). | y tetap. |
+| Q003 | Refleksi y=x menukar koordinat, (5,−4). | Tukar x/y. |
+| Q004 | (2,1)+(3,−4)=(5,−3). | Tambah komponen. |
+| Q005 | (−1,3)+(−2,5)=(−3,8). | Tanda bilangan. |
+| Q006 | Rotasi 180° pusat O: (x,y)→(−x,−y). | Pusat O. |
+| Q007 | 90° CCW: (x,y)→(−y,x), hasil (−3,2). | Arah CCW. |
+| Q008 | 90° CW: (x,y)→(y,−x), hasil (3,−2). | Arah CW. |
+| Q009 | Kalikan kedua koordinat 2: (−4,6). | Dilatasi pusat O. |
+| Q010 | Kalikan kedua koordinat 1/2: (3,−2). | Faktor pecahan. |
+| Q011 | Panjang berubah 5×3=15. | Faktor panjang k. |
+| Q012 | Luas berubah k²=2²=4 kali. | Faktor dimensi. |
+| Q013 | Translasi adalah isometri; panjang sisi tetap. | Jarak antartitik tetap. |
+| Q014 | Refleksi membalik orientasi, tetapi mempertahankan panjang/sudut. | Bedakan orientasi dan ukuran. |
+| Q015 | Rotasi isometri; ukuran tidak berubah. | Pusat/sudut mengubah posisi. |
+| Q016 | (x,y)→(−x,−y), sama dengan rotasi 180° pusat O. | k=−1 berpusat O. |
+| Q017 | Tambahkan vektor (a,b): (x+a,y+b). | Aturan umum. |
+| Q018 | Refleksi sumbu-y: (−5,2)→(5,2). | x berubah tanda. |
+| Q019 | Luas dikali 3²=9. | Bukan 3. |
+| Q020 | Pusat menentukan titik acuan; pusat berbeda menghasilkan bayangan berbeda. | Pusat harus eksplisit. |
+
+## Materi pengajaran O1
+- Translasi menambahkan vektor yang sama ke setiap titik.
+- Refleksi memakai garis/sumbu cermin; koordinat yang tegak lurus cermin berubah tanda/berubah jarak sesuai posisi.
+- Rotasi wajib menyebut pusat, besar sudut dan arah; aturan sederhana pada pusat O untuk 90°, 180° dan 270°.
+- Dilatasi wajib menyebut pusat dan faktor; faktor negatif membalik arah dari pusat.
+- Translasi, refleksi dan rotasi adalah isometri; dilatasi mempertahankan sudut dan bentuk tetapi mengubah ukuran bila |k|≠1.
+- Komposisi transformasi harus dilakukan sesuai urutan yang diberikan.
+
+## Variasi dan non-contoh
+- Variasi: titik di empat kuadran, koordinat nol, faktor 1/2, faktor negatif, pusat bukan O (ditangani dengan menggeser relatif ke pusat), komposisi dua transformasi.
+- Non-contoh: menyebut rotasi tanpa arah; menerapkan rumus pusat O pada pusat lain tanpa translasi koordinat; menyebut dilatasi sebagai translasi.
+
+## Hint dan feedback bertahap
+1. Identifikasi jenis transformasi dan semua parameter (garis/pusat/vektor/sudut/faktor).
+2. Tulis aturan koordinat sebelum menggambar.
+3. Hitung bayangan, plot, lalu periksa jarak/sudut/ukuran yang harus tetap.
+Feedback harus menunjuk parameter yang hilang atau tanda koordinat yang keliru.
+
+## Batas metode inti CADAS
+Shortcut “aturan koordinat sebelum menggambar” mempercepat transformasi titik, tetapi rumus pusat O tidak boleh dipakai untuk pusat sembarang. Uji kuadran, titik pada sumbu, faktor nol/negatif/pecahan, pusat bukan O dan urutan komposisi. Semua tetap kandidat sampai validasi matematis independen.
