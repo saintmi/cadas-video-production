@@ -70,3 +70,7 @@ Pisahkan susunan menjadi lapisan yang tidak tumpang tindih, hitung kubus setiap 
 
 ## QA
 Verifikasi jumlah kubus dengan dua cara bila memungkinkan, konsistensi tiga tampak, label arah dan koordinat. Semua soal/metode masih kandidat sampai review akademik.
+
+
+## Cara Cepat CADAS — hitung per lapisan dan cek tiga tampak
+**Status: CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.** Pisahkan susunan menjadi lapisan yang tidak tumpang tindih, hitung isi tiap lapisan, jumlahkan, lalu cocokkan dengan tampak depan dan samping. Setiap kubus dihitung tepat sekali. Metode tidak boleh dipakai untuk menebak tinggi hanya dari tampak atas; gunakan semua tampak dan tandai kubus tersembunyi. Untuk peta, tetapkan orientasi lebih dahulu lalu catat perpindahan per segmen. Efisiensi harus diuji terhadap hitung satu per satu pada bangun setara; tidak boleh mengorbankan akurasi.
