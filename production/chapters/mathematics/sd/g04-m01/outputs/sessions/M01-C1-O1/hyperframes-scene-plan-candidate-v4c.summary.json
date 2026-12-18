@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "candidateId": "G04-M01-C1-O1-HYPERFRAMES-V4C",
+  "sourcePlan": "hyperframes-scene-plan.json",
+  "sourcePlanSha256": "12b23c77dbc4cb15e92b88f7342694a9be80bcf9114889c72705f30e02229fae",
+  "candidatePlanSha256": "2f02ae7dc59b07d12d7db4dd33c12b2cf58507dd260d1f3bdc9a4c29f0fd23e7",
+  "sceneCount": 11,
+  "targetDurationMs": 360000,
+  "actualNarrationDurationMs": 415470,
+  "varianceMs": 55470,
+  "sceneTimingMethod": "proportional_scale_to_measured_audio_for_candidate_only",
+  "fullPlanRetainedInVercelSnapshot": true
+}
