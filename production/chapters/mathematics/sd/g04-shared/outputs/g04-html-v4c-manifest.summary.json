@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "HTML_CANDIDATE_NOT_RELEASED",
+  "generatedAt": "2026-12-18T07:15:06Z",
+  "build": {
+    "sourceCommit": "60d56a7a10c39158d35899e99b9d7beb3887fb97",
+    "builder": "scripts/build-g04-student-html.mjs",
+    "backtest": "PASS",
+    "expectedOnlineHtml": 36,
+    "totalStandaloneHtmlFiles": 36,
+    "totalManualSessions": 12
+  },
+  "checkpointBrowserSmoke": {
+    "sourceCommit": "80cc0338cdf301d0f97806496c4b4b185672cfdd",
+    "result": "PASS",
+    "actualCandidateMediaUsed": true,
+    "videoPausedAtCheckpoint": true,
+    "studentAnswerCaptured": true,
+    "videoResumed": true,
+    "completionAndAnswerPersistedLocally": true
+  },
+  "media": {
+    "sessionId": "M01-C1-O1",
+    "videoId": "V-G04-M01-C1-O1",
+    "file": "M01-C1-O1-hyperframes-candidate-v4c.mp4",
+    "bytes": 25166131,
+    "sha256": "83aa111efb4ac86b7539a95294f46015a7284b88a5f5c39ba42f7f0d8a8d5859",
+    "durationMs": 415500,
+    "checkpointMap": "production/chapters/mathematics/sd/g04-m01/outputs/sessions/M01-C1-O1/video-checkpoints-v4c.json",
+    "checkpointCount": 1,
+    "checkpointTimeMs": 311603
+  },
+  "audio": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "durationMs": 415470,
+    "bytes": 19942604,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+    "reusedAndRevalidated": true,
+    "regeneratedDuringThisRerun": false
+  },
+  "scope": {
+    "chapters": 9,
+    "onlineHtml": 36,
+    "manualSessions": 12,
+    "videoAssetsGenerated": 1,
+    "videoAssetsPending": 35
+  },
+  "releaseGates": {
+    "academicApproval": "PENDING",
+    "teacherTrials": "PENDING",
+    "studentTrials": "PENDING",
+    "applicationIngestion": "PENDING",
+    "durableMediaStorage": "PENDING",
+    "fullRelease": "NOT_AUTHORIZED"
+  }
+}
