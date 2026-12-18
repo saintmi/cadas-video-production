@@ -6,7 +6,7 @@
   "level": "tka-sd",
   "grade": "TKA SD Kelas 6",
   "canonicalTitle": "Pengukuran lengkap",
-  "thematicTitleProposal": "Misi Pengukuran lengkap",
+  "thematicTitleProposal": "Misi Pengukur Kota",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -18,14 +18,14 @@
     "mappingStatement": "Panjang dan satuannya (mm, dm, cm, m, dam, hm, km); volume/kapasitas dan satuannya (ml sampai kl); berat dan satuannya (mg sampai kg); waktu (detik sampai tahun); kecepatan; keliling/luas segitiga, segiempat, segi banyak; volume kubus, balok dan gabungan; sudut; penaksiran ukuran.",
     "prerequisites": "Konversi lintas satuan, durasi, kecepatan, luas vs keliling, volume vs kapasitas, bangun gabungan, estimasi."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "HTML-first; video candidate only after academic review",
     "onlineSessionCount": "ALLOCATED_6",
     "manualSessionCount": "ALLOCATED_2",
     "sessionCycleCount": 2,
@@ -33,7 +33,8 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Convert with unit ladder; select the measured quantity; estimate and check the unit",
     "approvalRequired": true
   },
   "sessionArchitecture": {
