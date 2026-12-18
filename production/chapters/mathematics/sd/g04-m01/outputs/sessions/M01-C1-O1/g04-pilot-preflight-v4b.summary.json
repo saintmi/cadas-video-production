@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "check": "g04-pilot-preflight",
+  "generatedAt": "2026-12-18T06:12:01.226Z",
+  "result": "PASS_WITH_RELEASE_GATES_OPEN",
+  "scope": {
+    "chapters": 9,
+    "sessions": 48,
+    "online": 36,
+    "manual": 12
+  },
+  "structuralFailures": 0,
+  "approvalAndPublicationWarnings": 36,
+  "allChaptersAcademicReview": "PENDING",
+  "allChaptersExternalAudit": "NOT_RUN",
+  "allChaptersOwnerReview": "INVALIDATED_BY_RAW_THEME_SESSION_REVISION",
+  "verifiedYouTubePublicationRecords": 0,
+  "releaseInterpretation": "Source/session structure is consistent; no chapter is approved for production release."
+}
