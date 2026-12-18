@@ -3756,3 +3756,52 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Execution order from the audit:** (1) fix media upload size/architecture; (2) establish durable media retention; (3) resolve O1 timing/source/academic disposition; (4) generate and QA remaining G04 videos; (5) complete exact-hash package ingestion and binding; (6) verify YouTube processing/publication; (7) run app teacher/student trials; (8) only then consider separately authorized production DB/queue/worker activation; (9) scale Mathematics grades 4–9; (10) expand to other subjects with their own source/validator adapters.
 
 **Status:** PARTIALLY APPLIED — NOT PRODUCTION-COMPLETE. Preserve candidate-first HTML generation: academic HOLD, trial, app readiness and Full Release must not block safe candidate generation/handoff, but remain release gates in the application.
+
+
+## 24.39 — Marathon P0–P2: Mathematics-only production completion (2026-12-18)
+
+**Scope:** Mathematics Reguler G04–G09 only. Bahasa Indonesia, IPA and English are explicitly out of scope for this execution track.
+
+**Canonical baseline (CI main run 50263831587):**
+- 54 chapter dossiers structurally reconciled against `grade-4-9-session-planning.md`.
+- 80 cycles / 320 sessions: 240 online HTML baseline + 80 manual clinics.
+- Grade allocation: G04 9 chapters/36 online; G05 9/36; G06 8/39; G07 9/36; G08 10/48; G09 9/45.
+- This is a planning baseline, **not** proof that 240 HTML outputs, approved content, videos or trials already exist.
+- Existing `curriculum:math:audit` reports RECONCILED for structure only. The new `math:content-audit` in PR #66 adds placeholder, session-map, HTML/MP4 and approval evidence by chapter; it is initially non-blocking so the first baseline can be captured without hiding the actual gaps.
+
+### P0 — unblock reliable media handoff and retention
+
+1. Replace MP4 bytes through the CADAS App Function with a single-path, ten-minute Vercel Blob presigned PUT grant; constrain the grant to package/version/hash pathname, exact maximum byte size and `video/mp4`.
+2. Finalize server-side by reading the uploaded object back and verifying byte size, content type, MP4 `ftyp` signature and SHA-256 before returning a receipt.
+3. Video Production uploader streams the local file directly to Blob and requires an exact receipt match. App implementation is PR #17; uploader implementation is PR #65 (CI SUCCESS 7/7 on commit `e19fff9`). PR #17 must pass all application CI before merge.
+4. The existing App Blob store is currently configured as **public** by the previous implementation. Direct upload removes the Function payload limit but does not change the store's access class. Before binding media into paid/student-restricted packages, choose and provision a private Blob store or private S3-compatible destination plus authenticated read delivery. Do not imply a public Blob URL is access-controlled.
+5. Acceptance: deploy both approved changes, perform one real O1 upload, verify Blob read-back size/hash/MP4 signature and URL behavior, then retain the MP4 plus WAV, transcript, scene plan, thumbnail, QA and manifest in durable storage. No package DB binding until this is proven.
+
+### P1 — complete G04 candidate production and application handoff
+
+1. Keep G04's 36/36 HTML candidate backtest green.
+2. Resolve O1's measured narration duration 415.470 s against the canonical 360.000 s plan (+55.470 s); update source/scene plan only after a documented pedagogical decision, then regenerate and re-audit the exact hash.
+3. Produce and audit the remaining 35 online-session MP4s in resumable bounded batches. Each session requires source-bound narration, visual mapping, checkpoint timing, thumbnail/metadata, decode/media QA and SHA-256 manifest.
+4. Preserve candidate-first behavior: academic/owner HOLD does not stop safe candidate generation, but no HOLD candidate may be bound as released or published.
+5. Complete app package binding, exact-version manifest, student-safe access policy and player verification. Then complete YouTube processing/re-fetch verification only after release approval.
+6. Run the application trial workflow on the exact same package hash: two distinct teacher PASS and two distinct student PASS trials; revisions require new hashes and fresh trials.
+7. Do not activate production AI/render queues, apply production migrations, scale workers or publish to YouTube without the separate owner authorization required for each action.
+
+### P2 — complete the Mathematics factory for G05–G09
+
+1. Audit all 54 dossiers for actual authored content, not just file presence. Fill raw materials, thematic concepts, validated Cara Cepat/NO_VALID_SHORTCUT decisions, worked examples, problem banks, answer validators, misconceptions, hints/feedback and complete online/manual session maps.
+2. Generate the 240 online HTML sessions using a generalized, resumable batch runner. Retain per-chapter source fingerprints, output hashes, attempts, failures, retry/resume state and QA evidence; never mark a placeholder or mapping-only dossier as generated material.
+3. Build a generic Mathematics authoring job contract across G04–G09; do not keep the current G04-M01/O1-only worker restriction as the production boundary. Each AI job must pin canonical sources, grade/chapter/session, prompt/model, budget and usage sidecar; private assessment remains outside student HTML.
+4. Complete a bounded, cost-capped pilot only after provider credentials, approved price policy, production DB/storage and worker identities are verified. The current worker/queue CI is not proof of production activation. No live Gemini spend is initiated by this roadmap update.
+5. Add grade-level academic/technical QA, exact source traceability, HTML player/browser checks, accessibility/visual checks, answer-key leakage checks and cross-chapter prerequisite/coherence audits. Require independent/owner approval before release.
+6. Acceptance: 54/54 dossiers content-ready for review; 240/240 online HTML candidates built and backtested; every session's manual-clinic guide mapped; all failures resumable; candidate/review/release status reconciled; no unsupported production claim.
+
+**Execution status at entry:** PARTIALLY APPLIED. The curriculum allocation is reconciled; G04 has 36 HTML candidates and one held MP4 candidate. The direct-upload implementation is in PR #17/#65; content readiness audit is in PR #66. No live upload, private storage provisioning, provider spend, production DB migration, queue activation, worker scaling, YouTube publication or teacher/student trial is claimed.
+
+
+**Progress update (18 December 2026, after the audit baseline):**
+- Video Production PR #65 (direct Blob uploader) merged to main as `ec848a16`; exact-head CI passed 7/7. The project's `Ignored Build Step=exit 0` guard skipped Git auto-deploy after the merge: no new deployment record exists for `ec848a16`; latest READY Production remains the older `dd2912d` deployment.
+- CADAS App PR #17 (direct upload grant + read-back finalizer) merged to main as `dac5b014`; exact-head CI passed 4/4. Its Production deployment was not created: Vercel rejected the deployment request with HTTP 402 `api-deployments-free-per-day` and a 24-hour retry window. Latest App Production remains commit `666fb4a8`. Do not bypass the quota or change billing.
+- Therefore the P0 code fix is merged in both repositories, but not yet live and not yet exercised by an authenticated O1 upload. The previous 250 MiB Function-body route has been replaced in source with a scoped direct-to-Blob upload/finalize protocol.
+- The current Blob store access mode remains public. Treat media URLs as public; do not claim private student/member access until a private store and authenticated read-delivery path are separately configured.
+- PR #66 contains the Mathematics content-readiness audit and P0–P2 roadmap. Its latest CI is being rerun after correcting the distinction between authored-content gaps and academic/owner approval gates.
