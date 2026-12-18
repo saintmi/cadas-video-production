@@ -1,63 +1,26 @@
 # THEMATIC CONCEPT — T6M-01
 
-## 1. Tema dan identitas
-- Judul akademik: Bilangan rasional: pecahan senilai, membandingkan/mengurutkan pecahan, hubungan pecahan-desimal-persen
-- Tema/judul pemikat usulan: **Misi Bilangan rasional: pecahan senilai, membandingkan/mengurutkan pecahan, hubungan pecahan-desimal-persen** (PROPOSED)
-- Jalur: TKA · TKA SD Kelas 6 · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu model gambar, garis bilangan, simbol, konteks bagian-keseluruhan dan perbandingan.
+## 1. Tema
+**Misi Peta Pecahan** — siswa membaca peta petak dan kode nilai yang ditulis sebagai gambar pecahan, desimal dan persen.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Delivery
+Dua siklus (6 HTML online + 2 manual). TKA SD memakai pilihan ganda dan pilihan ganda kompleks; latihan harus mencampur stimulus gambar, garis bilangan dan konteks sederhana.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+| Sesi | Hook dan tujuan | Media/aktivitas | Bukti |
+|---|---|---|---|
+| T6M-01-C1-O1 | “Bagian peta mana yang ditandai?” Memahami pecahan. | Model area dan strip pecahan. | Model berlabel. |
+| T6M-01-C1-O2 | “Kode berbeda, nilai sama.” Pecahan senilai. | Strip dan garis bilangan interaktif. | Pasangan ekuivalen. |
+| T6M-01-C1-O3 | “Baca peta dari gambar.” Representasi. | Stimulus visual dengan label. | Interpretasi tepat. |
+| T6M-01-C1-MANUAL | Klinik pecahan senilai dan keseluruhan. | Kertas lipat/strip. | Observasi. |
+| T6M-01-C2-O1 | “Urutkan penanda peta.” Bandingkan pecahan. | Benchmark 1/2 dan penyebut sama. | Alasan perbandingan. |
+| T6M-01-C2-O2 | “Ubah format kode.” Konversi pecahan-desimal-persen. | Kartu konversi. | Konversi konsisten. |
+| T6M-01-C2-O3 | “Pecahkan kasus gabungan.” Aplikasi/penalaran. | Stimulus beberapa representasi. | Solusi dan alasan. |
+| T6M-01-C2-MANUAL | Klinik transfer dan strategi cek. | Lembar TKA simulasi. | Catatan guru. |
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
+## 3. Desain visual dan QA
+Keseluruhan harus sama ukuran; garis bilangan harus berskala sama; desimal memakai koma Indonesia; persen selalu jelas berarti per seratus. Distraktor harus mewakili miskonsepsi yang masuk akal, bukan permainan kata.
 
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
 
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
-|---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
-
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## Video dan delivery sesi
+- Video: HTML interaktif menjadi media utama pada draft pertama; video tidak wajib dan hanya dibuat bila review akademik menunjukkan kebutuhan demonstrasi visual yang tidak cukup dijelaskan lewat HTML.
+- Sesi: dua siklus, masing-masing tiga sesi online (Explain, Guided Practice, Apply & Reason) dan satu klinik manual.
