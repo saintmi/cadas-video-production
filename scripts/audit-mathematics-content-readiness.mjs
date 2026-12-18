@@ -54,7 +54,7 @@ function countSessionHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) count += countSessionHtml(full);
-    else if (entry.name.toLowerCase().endsWith(".html") && /M\\d{2}-C\\d+-O[123]/i.test(entry.name)) count += 1;
+    else if (entry.name.toLowerCase().endsWith(".html") && /M\d{2}-C\d+-O[123]/i.test(entry.name)) count += 1;
   }
   return count;
 }
