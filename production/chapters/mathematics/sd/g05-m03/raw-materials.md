@@ -74,6 +74,24 @@ Contoh FPB: 24 pita merah dan 36 pita biru dibuat menjadi paket identik terbanya
 | G05-M03-Q015 | Seseorang memakai pangkat terkecil untuk KPK. Benar? | Tidak | KPK memakai pangkat terbesar. |
 | G05-M03-Q016 | Seseorang memakai pangkat terbesar untuk FPB. Benar? | Tidak | FPB memakai pangkat terkecil dari faktor yang sama. |
 
+
+| G05-M03-Q017 | Faktor persekutuan 12 dan 18 yang terbesar? | 6 | 6 membagi keduanya dan merupakan faktor bersama terbesar. |
+| G05-M03-Q018 | Kelipatan persekutuan positif terkecil 9 dan 12? | 36 | 36 kelipatan keduanya dan terkecil. |
+| G05-M03-Q019 | Faktorisasi prima 72? | 2³×3² | 8×9=72. |
+| G05-M03-Q020 | Faktorisasi prima 90? | 2×3²×5 | 2×9×5=90. |
+| G05-M03-Q021 | KPK(15,20)? | 60 | 15=3×5; 20=2²×5; KPK=2²×3×5. |
+| G05-M03-Q022 | FPB(42,56)? | 14 | 42=2×3×7; 56=2³×7. |
+| G05-M03-Q023 | Dua bus tiba tiap 15 dan 20 menit. Kapan bersama lagi? | 60 menit | KPK(15,20). |
+| G05-M03-Q024 | 36 pensil dan 48 penghapus dibuat paket identik terbanyak. Berapa paket? | 12 paket | FPB(36,48). |
+| G05-M03-Q025 | Untuk KPK(12,20), faktor prima 2 dipilih dengan pangkat berapa? | 2² | KPK memakai pangkat terbesar. |
+| G05-M03-Q026 | Untuk FPB(24,36), faktor prima 2 dipilih dengan pangkat berapa? | 2² | FPB memakai pangkat terkecil dari faktor yang sama. |
+| G05-M03-Q027 | Apakah 1 prima? Jelaskan singkat. | Tidak | Hanya memiliki satu faktor positif. |
+| G05-M03-Q028 | KPK(6,8,9)? | 72 | 6=2×3; 8=2³; 9=3²; hasil 2³×3². |
+| G05-M03-Q029 | FPB(36,60,84)? | 12 | 12 membagi ketiganya dan terbesar. |
+| G05-M03-Q030 | 18 merah dan 24 biru dibuat paket identik maksimal tanpa sisa. Isi merah per paket? | 3 | FPB=6 paket; 18÷6=3. |
+| G05-M03-Q031 | Dua alarm berbunyi tiap 8 dan 12 menit. Keduanya mulai bersama. Kapan bersama lagi? | 24 menit | KPK(8,12). |
+| G05-M03-Q032 | Siswa menyebut FPB sebagai kelipatan bersama terkecil. Apa koreksinya? | FPB adalah faktor persekutuan terbesar | Definisi membedakan faktor dan kelipatan. |
+
 ## 6. Miskonsepsi, hint dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -83,13 +101,22 @@ Contoh FPB: 24 pita merah dan 36 pita biru dibuat menjadi paket identik terbanya
 | E04 | Mengambil pangkat terbesar untuk FPB. | Faktor mana yang pasti membagi semua bilangan? | FPB memakai faktor bersama dengan pangkat terkecil. |
 | E05 | Mengalikan semua angka pada faktorisasi tanpa memeriksa. | Uraikan satu bilangan dahulu, lalu kalikan kembali. | Faktorisasi harus menghasilkan bilangan asal. |
 
-## 7. Peta sesi
+## 7. Peta sesi kanonis — 2 siklus / 8 sesi
+**Siklus 1 — faktor, kelipatan, prima dan komposit**
 | Sesi | Jenis | Fokus | Bukti |
 |---|---|---|---|
-| M03-C1-O1 | Online | Faktor, kelipatan, prima/komposit dan pasangan faktor. | 10 item identifikasi dan faktorisasi awal. |
-| M03-C1-O2 | Online | Faktorisasi prima, KPK dan FPB. | 10 item hitung dan pemeriksaan hasil. |
-| M03-C1-O3 | Online | Memilih KPK/FPB dari konteks periodik dan pengelompokan. | 8 soal cerita dengan alasan pemilihan operasi. |
-| M03-C1-MANUAL | Manual | Klinik membedakan struktur KPK vs FPB dan menjelaskan metode. | Lembar kerja dan observasi guru. |
+| M03-C1-O1 | Online Explain | Makna faktor/kelipatan melalui array dan lompatan; bilangan prima/komposit. | Pasangan faktor dan daftar kelipatan. |
+| M03-C1-O2 | Online Guided Practice | Menentukan faktor dan kelipatan, menguji prima/komposit. | Klasifikasi dan alasan. |
+| M03-C1-O3 | Online Apply & Reason | Masalah pengelompokan awal dan pola kelipatan tanpa rumus KPK/FPB formal. | Model kelompok/garis bilangan. |
+| M03-C1-MANUAL | Manual Clinic | Klinik pasangan faktor, prima dan komposit. | Lembar kerja individual. |
+
+**Siklus 2 — faktorisasi prima, KPK/FPB dan pemodelan konteks**
+| Sesi | Jenis | Fokus | Bukti |
+|---|---|---|---|
+| M03-C2-O1 | Online Explain mikro | Pohon faktor dan faktorisasi prima; mengapa KPK memakai pangkat terbesar dan FPB pangkat terkecil pada faktor bersama. | Faktorisasi dua bilangan dan penjelasan pangkat. |
+| M03-C2-O2 | Online Guided Practice | Hitung KPK/FPB beberapa bilangan; verifikasi dengan uji kelipatan dan pembagian. | Hasil serta pemeriksaan. |
+| M03-C2-O3 | Online Apply & Reason | Pilih KPK untuk kejadian periodik atau FPB untuk kelompok identik; soal konteks campuran. | Pemilihan operasi dengan alasan kontekstual. |
+| M03-C2-MANUAL | Manual Clinic | Klinik membedakan konteks yang mirip, mengoreksi pilihan operasi dan transfer. | Lembar kerja dan observasi guru. |
 
 ## 8. Rubrik dan gerbang review
 Nilai ketepatan faktorisasi, pemilihan pangkat, pemeriksaan hasil, dan kemampuan memetakan konteks ke KPK/FPB. Draft memerlukan review akademik dan uji item sebelum rilis.
