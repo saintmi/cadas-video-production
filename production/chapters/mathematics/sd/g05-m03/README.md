@@ -1,3 +1,3 @@
 # G05-M03 — Faktor, kelipatan, KPK dan FPB
 
-Draft materi lengkap untuk review akademik: faktor, kelipatan, bilangan prima, faktorisasi prima, KPK/FPB, 16 item dan validator, miskonsepsi/hint, tiga sesi online dan satu klinik manual. Metode masih kandidat; belum ada HTML/video rilis.
+Draft akademik untuk review: faktor, kelipatan, prima/komposit, faktorisasi prima, KPK/FPB, 32 item dan validator, miskonsepsi/hint, serta **2 siklus (6 sesi online + 2 manual)** sesuai session planning kanonis. Metode masih kandidat.
