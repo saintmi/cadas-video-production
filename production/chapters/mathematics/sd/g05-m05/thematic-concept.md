@@ -1,63 +1,24 @@
 # THEMATIC CONCEPT — G05-M05
 
-## 1. Tema dan identitas
-- Judul akademik: Desimal dan persen
-- Tema/judul pemikat usulan: **Misi Desimal dan persen** (PROPOSED)
-- Jalur: Reguler · Kelas 5 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu mengubah pecahan ke bentuk lain; membandingkan/mengurutkan desimal satu angka di belakang koma; persen sebagai representasi bagian dari seratus dan konteks uang sederhana.
+## 1. Tema
+**Misi Label Harga** — siswa membantu toko membaca label diskon dan membandingkan nilai dalam bentuk desimal, pecahan dan persen. Tema masih usulan owner.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Alokasi
+Satu siklus: tiga HTML online dan satu klinik manual. Satu video konsep dapat dipakai untuk menjelaskan 100 bagian; latihan lain memakai model interaktif. Jangan menambah video jika visual HTML lebih efektif.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
+## 3. Alur siswa
+- O1: pita 10 bagian dan model 100 bagian menghubungkan pecahan dengan desimal.
+- O2: papan persen menampilkan 25%, 50%, 75% sebagai bagian dari keseluruhan.
+- O3: label harga dan kartu desimal untuk membandingkan nilai serta menghitung diskon sederhana.
+- Manual: siswa menjelaskan mengapa 25% dari Rp40.000 adalah Rp10.000.
 
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+## 4. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| M05-C1-O1 | “Apa arti 0,5 pada label?” Memahami nilai tempat dan pecahan setara. | Pita pecahan dan model desimal. | Representasi dan konversi. | Model dan simbol. |
+| M05-C1-O2 | “Label menunjukkan 25%.” Memahami per seratus. | Grid 100 kotak. | Warnai, baca dan hubungkan ke pecahan. | 25/100, 1/4, 25%. |
+| M05-C1-O3 | “Diskon mana yang lebih besar?” Membandingkan desimal dan uang. | Kartu harga. | Urutkan desimal dan hitung bagian sederhana. | Urutan dan total diskon. |
+| M05-C1-MANUAL | “Jelaskan nilai di balik simbol.” Transfer. | Lembar kerja. | Siswa memodelkan diskon dan menjelaskan. | Observasi guru. |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 5. Art direction dan QA
+Gunakan grid 100 bagian dengan label teks dan alternatif nonwarna. Angka desimal harus menampilkan koma sesuai notasi Indonesia. Harga menggunakan Rp dan pemisah ribuan. Uji aksesibilitas, keyboard, validator, serta tidak ada jawaban guru di HTML siswa.
