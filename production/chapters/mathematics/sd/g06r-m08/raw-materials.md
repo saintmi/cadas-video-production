@@ -50,3 +50,7 @@ Pilih pertanyaan/operasi → Modelkan relasi dengan tabel/gambar/diagram/kalimat
 | M08-C1-MANUAL | Diagnosis transisi SMP per domain | Profil penguasaan per domain |
 ## Guardrail
 Laporan menyajikan hasil per domain, bukan hanya skor total. Kegagalan satu kompetensi mendapat Bridge spesifik. Semua item dan metode tetap kandidat sampai review akademik.
+
+
+## Cara Cepat CADAS — Pilih, Modelkan, Estimasi, Hitung, Cek (PMEHC)
+**Status: CANDIDATE_REQUIRES_ACADEMIC_VALIDATION.** Pilih apa yang ditanya dan relasi yang relevan → modelkan dengan gambar/tabel/diagram/kalimat matematika → estimasi rentang hasil → hitung dengan strategi yang sesuai → cek melalui satuan, konteks, operasi invers atau representasi lain. Dasarnya adalah pemodelan yang tepat, estimasi kewajaran dan verifikasi independen. Batas: estimasi bukan jawaban eksak dan tidak ada satu trik yang cocok untuk semua domain. Bandingkan dengan penyelesaian standar pada soal setara dan nilai akurasi serta keterjelasan alasan.
