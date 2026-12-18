@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "findings": [],
+  "summary": {
+    "p0": 0,
+    "p1": 0,
+    "p2": 0,
+    "p3": 0
+  },
+  "output": {
+    "file": "M01-C1-O1-hyperframes-candidate-v4b.mp4",
+    "sha256": "fbc63d9ce4de14b299a6f55fdebc516b0e30d1f71f5dbe698318bf567a175fde",
+    "bytes": 25171626,
+    "durationSeconds": 415.5,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "compositions": 11
+  },
+  "decode": {
+    "fullDecodeSucceeded": true,
+    "blackFrameCount": 0,
+    "frozenFrameCount": 0
+  },
+  "audio": {
+    "peakDbfs": -1,
+    "silenceRatio": 0.17166037063778583
+  },
+  "hyperframesCraft": {
+    "status": "PASS",
+    "lintErrors": 0,
+    "lintWarnings": 0,
+    "layoutIssues": 0,
+    "layoutSamples": 10,
+    "motionErrors": 0,
+    "motionWarnings": 0,
+    "craftErrors": 0,
+    "craftWarnings": 0,
+    "audioErrors": 0,
+    "audioWarnings": 0,
+    "contrastPassed": 44,
+    "contrastTotal": 44,
+    "contrastStandard": "WCAG AA"
+  },
+  "sourceCommit": "756dcee3c0186a2e4e651d05c4c25673e01b4631",
+  "releaseStatus": "CANDIDATE_HOLD"
+}
