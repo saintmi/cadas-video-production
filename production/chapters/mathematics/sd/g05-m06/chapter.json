@@ -6,7 +6,7 @@
   "level": "sd",
   "grade": "Kelas 5 SD",
   "canonicalTitle": "Pola, rasio satuan dan proporsi awal",
-  "thematicTitleProposal": "Misi Pola, rasio satuan dan proporsi awal",
+  "thematicTitleProposal": "Misi Peracik dan Pemasok",
   "thematicTitleStatus": "PROPOSED",
   "sourceOfTruth": {
     "repository": "saintmi/cadas-cara-cerdas",
@@ -16,16 +16,16 @@
   },
   "scope": {
     "mappingStatement": "Pola membesar/mengecil berbasis kali-bagi; rasio satuan; masalah proporsi sehari-hari menggunakan perkalian/pembagian.",
-    "prerequisites": "Penalaran multiplikatif, bukan membandingkan selisih."
+    "prerequisites": "Penalaran multiplikatif, fakta perkalian/pembagian."
   },
-  "productionStatus": "SOURCE_MAPPED_DOSSIER_CREATED",
+  "productionStatus": "CONTENT_DRAFT_READY_FOR_ACADEMIC_REVIEW",
   "workingDocuments": {
     "references": "references.md",
     "rawMaterials": "raw-materials.md",
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PENDING_CHAPTER_DESIGN",
+    "videoCount": "2 candidate videos; confirm after academic review",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
@@ -33,9 +33,11 @@
   },
   "mathFastMethod": {
     "required": true,
-    "status": "NEEDS_METHOD_DISCOVERY",
+    "status": "CANDIDATE_REQUIRES_ACADEMIC_VALIDATION",
+    "name": "Rasio satuan: cari satu unit lalu skala",
     "approvalRequired": true
   },
+  "dossierTitleAlias": "Pola, rasio satuan dan proporsi awal",
   "sessionArchitecture": {
     "cycles": 1,
     "onlineSessions": 3,
