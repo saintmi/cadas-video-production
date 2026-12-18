@@ -1,63 +1,25 @@
 # THEMATIC CONCEPT — G06R-M05
 
-## 1. Tema dan identitas
-- Judul akademik: Pengukuran dan geometri datar
-- Tema/judul pemikat usulan: **Misi Pengukuran dan geometri datar** (PROPOSED)
-- Jalur: Reguler · Kelas 6 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu keliling/luas poligon dan gabungannya; durasi waktu; besar sudut pada bangun dan dua garis berpotongan; satuan panjang, berat, luas, volume dan konversi.
+## 1. Tema
+**Misi Renovasi dan Pengukuran** — siswa membantu merancang ruang, menghitung bahan, mengukur sudut, mengatur waktu kerja dan mengonversi satuan.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Arsitektur
+Dua siklus, masing-masing tiga online + satu manual: total 6 online dan 2 manual.
+- Siklus 1: keliling/luas, bangun gabungan, sudut.
+- Siklus 2: durasi, panjang/massa, luas/volume dan integrasi.
+Dua video kandidat: bangun gabungan; konversi satuan kuadrat/kubik. Finalisasi setelah review.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+## 3. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| M05-C1-O1 | “Berapa bahan untuk lantai dan pagar?” Keliling vs luas. | Grid dan bangun. | Hitung area/batas. | Jawaban dengan satuan. |
+| M05-C1-O2 | “Ruangan berbentuk gabungan.” Dekomposisi. | Papan bentuk. | Jumlah luas dan telusuri batas luar. | Diagram. |
+| M05-C1-O3 | “Sudut rancangan harus tepat.” Sudut. | Busur derajat virtual. | Sudut segitiga/garis. | Nilai dan alasan. |
+| M05-C1-MANUAL | Klinik siklus 1. | Penggaris/busur. | Ukur model nyata. | Observasi. |
+| M05-C2-O1 | “Jadwal dan bahan datang.” Durasi, panjang dan massa. | Timeline/tabel satuan. | Konversi dan hitung waktu. | Hasil. |
+| M05-C2-O2 | “Ubah luas dan volume.” Faktor kuadrat/kubik. | Kubus satuan dan grid. | Konversi m²/cm² dan m³/cm³. | Faktor benar. |
+| M05-C2-O3 | “Selesaikan laporan renovasi.” Integrasi. | HTML kasus. | Gabungkan satuan, luas, waktu. | Penjelasan. |
+| M05-C2-MANUAL | Klinik siklus 2. | Lembar kerja. | Transfer masalah pengukuran. | Observasi guru. |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 4. Art direction dan QA
+Tampilkan satuan pada setiap langkah. Visual area harus memakai grid persegi; volume harus memakai model kubus. Faktor konversi panjang, luas dan volume diberi label berbeda. Uji perhitungan dengan validator independen.

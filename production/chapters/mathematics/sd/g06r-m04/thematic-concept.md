@@ -1,63 +1,18 @@
 # THEMATIC CONCEPT — G06R-M04
 
-## 1. Tema dan identitas
-- Judul akademik: Pola dan generalisasi awal
-- Tema/judul pemikat usulan: **Misi Pola dan generalisasi awal** (PROPOSED)
-- Jalur: Reguler · Kelas 6 SD · Matematika
-- Premis cerita dan peran siswa: PENDING — harus relevan dengan kompetensi, bukan dekorasi.
-- Janji belajar: siswa mampu pola bilangan membesar/mengecil berbasis perkalian/pembagian; nilai belum diketahui pada kalimat matematika empat operasi; penjelasan aturan pola.
+## 1. Tema
+**Misi Pola dan Mesin Kode** — siswa memecahkan pola produksi dan panel mesin yang memiliki angka hilang. Fokusnya menjelaskan aturan dan menjaga kesetaraan.
 
-## 2. Jumlah video dan sesi
-| Komponen | Status/keputusan |
-|---|---|
-| Video utama | PENDING_VIDEO_COUNT — tetapkan dari kebutuhan demonstrasi konsep/teknik baru |
-| Core Learning HTML online | PENDING_SESSION_COUNT — hitung dari beban materi dan gradasi latihan |
-| Pertemuan manual/Teacher Clinic | PENDING — mengikuti kalender dan kebutuhan observasi guru |
-| Game Practice | Paket terpadu dengan beberapa level/assignment sesuai kompetensi |
-| Teacher Test | Paket terpisah |
-| Mastery | Paket terpisah untuk siswa yang siap |
-| Reinforcement/Bridge | Paket terpisah sesuai diagnosis |
+## 2. Alokasi
+Satu siklus: tiga online dan satu manual. Dua video kandidat: pola multiplikatif; operasi invers untuk menemukan nilai hilang. Durasi ditentukan dari naskah final.
 
-Jangan menyalin jumlah video/sesi dari bab lain. G07-M04 memiliki 2 video, 6 HTML, 2 Teacher Clinic karena rancangan sumber bab tersebut; jumlah bab ini harus ditentukan dari analisisnya.
-
-## 3. Alur pengalaman siswa
-Hook → tujuan/prasyarat → explain → demonstrasi teknik inti → checkpoint soal baru → guided practice → independent practice → challenge/debrief.
-
-## 4. Delivery video
-Setiap video wajib memiliki tujuan, segmen, narasi, visual, contoh teknik, checkpoint HTML, durasi target, dan transisi ke latihan.
-- Video 1: PENDING — isi mengikuti metode/konsep yang telah disetujui.
-- Video berikutnya: PENDING — tambah hanya bila kebutuhan belajar membenarkan.
-- Video ditanamkan di Core Learning HTML, bukan tugas terpisah.
-- Jika pause/resume tidak stabil, gunakan segmen video dan checkpoint HTML di antaranya.
-
-## 5. Teknik latihan
-- Pengenalan struktur/konsep.
-- Demonstrasi dan latihan teknik inti dengan bantuan.
-- Variasi bentuk/angka/konteks/representasi.
-- Tantangan transfer/nonrutin.
-- Hint bertahap; feedback menjelaskan alasan.
-- Timer hanya setelah akurasi/prosedur stabil.
-- Latihan wajib menguji Cara Cepat CADAS pada kondisi yang tepat; metode lain yang benar tetap diterima dan dicatat terpisah.
-
-## 6. Visual, bahasa dan motivasi
-- Art direction: PENDING_THEME_ART_DIRECTION.
-- Judul layar harus memikat dan memberi orientasi.
-- Instruksi singkat, aktif, sesuai usia.
-- Visual membantu penalaran dan tidak menggantikan bukti.
-- Mekanisme game berbeda bila keterampilan yang diuji berbeda.
-
-## 7. Peta sesi
-| Sesi | Tujuan/hook | Video/segmen | Aktivitas dan latihan | Bukti belajar |
+## 3. Peta delivery
+| Sesi | Hook/tujuan | Media | Aktivitas | Bukti |
 |---|---|---|---|---|
-| H01 | PENDING | PENDING | PENDING | PENDING |
-| H02 | PENDING | PENDING | PENDING | PENDING |
-| H03 | PENDING | PENDING | PENDING | PENDING |
-| Sesi selanjutnya | Tambahkan sesuai alokasi yang disetujui | PENDING | PENDING | PENDING |
+| M04-C1-O1 | “Mesin menggandakan produksi.” Menemukan aturan pola. | Deret animasi. | Uji rasio antarsuku dan bedakan pola aditif. | Aturan tertulis. |
+| M04-C1-O2 | “Panel angka belum lengkap.” Nilai tak diketahui empat operasi. | Panel dua ruas. | Balik operasi dan substitusi. | Nilai dan cek. |
+| M04-C1-O3 | “Kode mesin punya dua langkah.” Menyelesaikan kalimat terbuka dan domain. | HTML interaktif. | Urutkan invers dan cek solusi. | Alasan dan hasil. |
+| M04-C1-MANUAL | “Jelaskan aturan tanpa menebak.” Transfer. | Lembar kerja. | Siswa membuat pola dan persamaan terbuka. | Observasi guru. |
 
-## 8. Gerbang persetujuan
-- [ ] Tema disetujui.
-- [ ] Jumlah video/sesi dibuktikan analisis bab.
-- [ ] Teknik baru dijelaskan sebelum latihan.
-- [ ] Metode inti/Cara Cepat lolos validasi akademik.
-- [ ] Video, checkpoint, soal dan feedback konsisten dengan raw materials.
-- [ ] HTML/media lulus QA dan kontrak Learning Player.
+## 4. Art direction dan QA
+Setiap animasi harus menampilkan aturan yang sama pada seluruh suku. Panel kesetaraan selalu menunjukkan kedua ruas. Uji kasus tidak memiliki solusi dan solusi tidak tunggal; jangan memberi feedback seolah semua persamaan punya satu jawaban.
