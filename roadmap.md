@@ -3877,3 +3877,39 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 **Expected evidence:** TKA allocation reconciliation should report 16/16 domains, 22 cycles, 88 sessions (66 online + 22 manual). The all-Mathematics readiness audit should report 70 dossiers and deliberately mark the TKA dossiers with content gaps until their placeholders are replaced by complete academic content.
 
 **Release boundary:** this makes gaps visible; it does not close them. TKA raw materials/thematic concepts remain drafts with placeholders, no independent academic review, and no release. No AI provider calls, production DB migration, queue activation, worker scaling, Vercel deployment or publication occurred.
+
+
+---
+
+## 24.41 — G04 resumable batch proof, full Mathematics inventory, and G06R content continuation (2026-12-18)
+
+### Exact-head main CI
+- Main `93f57368073cf76c80ba903b9a13ac71be9353bb`, CI run `50275814309` (#2011): **7/7 jobs PASS**.
+- Verify passed deterministic source fingerprint without provider access, raw/theme/session synchronization, narration pronunciation/TTS sync fixtures, arithmetic worked-example fixtures, G04-M09 integration, session delivery map, video segment mapping, local YouTube metadata/thumbnail package, HTML player compile, bounded parallel HTML batch with retry/resume, idempotency/resume backtest, 36 online-session HTML count, content readiness audit, preview/release hold and publication-link verification.
+- Disposable DB job passed migration replay, queue lifecycle, AI authoring queue budget/private RLS, S3-compatible private object storage, expired-lease recovery and transactional outbox. Container smoke passed API, FFmpeg renderer, HyperFrames 1080p synthetic render and isolated AI worker. This is CI evidence only; no production queue/worker activation or paid provider invocation.
+
+### G04 current delivery evidence
+- 9 chapters / 48 sessions / 36 online + 12 manual.
+- Build artifact contains 36 standalone student HTML sessions; builder batch is idempotent and resumable in CI.
+- Preflight: `PASS_WITH_RELEASE_GATES_OPEN`. Source hashes are recorded, but academic review is pending, external audit has not run, owner review was invalidated by source revision, and verified YouTube publication records = 0.
+- Readiness evidence reports 0 final G04 lesson MP4 files. HyperFrames 1080p artifact is a synthetic smoke MP4, not a G04 lesson. Local YouTube thumbnail/metadata package is not publication.
+- Teacher private answer key exposure is held for separate access-control review.
+
+### Current Regular Mathematics audit
+- Canonical Regular inventory: 54 dossiers, 80 cycles, 320 sessions (240 online + 80 manual). Curriculum audit found no missing dossiers or allocation gaps, but title mismatches on G06R-M01 and G06R-M03 caused `RECONCILIATION_REQUIRED`.
+- Expanded readiness inventory includes Regular + TKA: 70 total; 23 `READY_FOR_ACADEMIC_REVIEW`, 47 `CONTENT_GAP`, 70 approval gates open.
+- Regular-only: G04 9/9, G05 9/9, G06R 5/8, G07 0/9, G08 0/10, G09R 0/9. TKA separately: T6M 0/6 and T9M 0/10; do not fold TKA into Regular acceptance.
+
+### G06R-M06–M08 content PR
+- PR #83: [Complete Grade 6 Regular content M06–M08](https://github.com/saintmi/cadas-video-production/pull/83).
+- Candidate raw materials and thematic concepts added for spatial solids/views/grid maps, data/introductory probability, and integration/transition to SMP. Each has 20 candidate items with answer validators, misconception feedback and canonical session mapping. M06 = 6 online + 2 manual; M07/M08 = 3 online + 1 manual each.
+- Corrected G06R-M01 and M03 manifest canonical titles to match the plan. PR head `c53a29897830c36ad5090ab1d99f40f7fbd52c1b`; exact-head CI #2014 is pending. Do not merge until all required jobs pass and readiness confirms G06R 8/8 without placeholders.
+
+### Remaining acceptance order
+1. **P0 upload:** App PR #17 is merged but not live because Vercel App production deployment was blocked by HTTP 402 daily quota. Verify authorize → direct Blob PUT → finalize/read-back SHA-256 only after a permitted deployment; no quota bypass/billing change. Existing Blob store is public, not suitable for restricted membership media.
+2. **P1 G04:** CI proves deterministic 36-file HTML batch and resumability, not final lesson video. Complete source-locked narrative, storyboard, CADAS Voice audio, HyperFrames lesson render, transcript/subtitle, duration/audio sync, page mapping, checkpoint correctness, MP4 integrity and HTML binding. Candidate/HOLD until academic/external/owner gates and teacher/student trial evidence are separately recorded.
+3. **P2 Regular G06R:** merge PR #83 only after CI; then author G07 (9 chapters), G08 (10), G09 Regular (9) with source mapping, complete raw materials/thematic concept, examples, candidate item bank/validator, misconception feedback and session maps. Parallelize only with pinned mapping and stable validators.
+4. TKA remains visible in the 70-dossier audit but out of Regular G04–G09 acceptance unless scope is expanded.
+5. Production DB migration, production queue/worker activation, paid AI generation, Vercel production deployment, membership access changes and YouTube publication remain separately gated.
+
+**Status:** Main CI 7/7 PASS; G04 resumable HTML batch CI PASS; G04 36 HTML produced; final lesson MP4 = 0; no verified YouTube publications; P0 live upload proof blocked; PR #83 awaiting exact-head CI; Regular P2 readiness before PR #83 merge = 23/54. No chapter is promoted to academic approval or release by this entry.
