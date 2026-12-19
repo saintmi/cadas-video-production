@@ -151,6 +151,80 @@ Baseline formula: `integrated HTML count = online sessions = cycles × 3`. Sessi
 - Visual motifs: archive code/scanner; warehouse stock-board; packaging array/factory; festival pattern systems; fraction studio/equal portions; field measuring expedition; architecture studio; newsroom/evidence board; festival command board.
 - Numeria map, logo and district colors must use approved CADAS visual identity. Avoid redesigning brand assets independently; use the existing official logo asset/source.
 
+
+## 3.3 Canonical visual opener — user-supplied Kota Numeria teaser
+
+**Asset decision:** the owner-supplied file `CADAS Kota Numeria Wordless Teaser.mp4` is the canonical *world-opening teaser* for G04. It establishes the shared world before the first learning mission; it is not a replacement for chapter/session teaching videos.
+
+### 3.3.1 Source asset record
+
+| Field | Recorded value |
+|---|---|
+| Original filename | `CADAS Kota Numeria Wordless Teaser.mp4` |
+| Container | MP4 |
+| Video | H.264, 1344 × 768 |
+| Audio | AAC |
+| Duration | 15.083 seconds |
+| SHA-256 of uploaded source | `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d` |
+| Intended role | G04 world opener / introductory brand-story asset |
+| Repository destination | `production/chapters/mathematics/sd/g04-shared/assets/kota-numeria-opening.mp4` |
+| Repository status | `PENDING_BINARY_UPLOAD` — source is present in this conversation, not yet verified in Git |
+| Derivative transcode/caption | Not required for this wordless teaser unless playback/accessibility tests identify a need |
+
+Do not mark the asset as stored in the repository until the exact path exists on the target branch and its repository SHA-256 matches the source record. Keep the original file unchanged; any optimized derivative must have a separate filename, hash and provenance entry. Do not commit a fake placeholder or a text file with an .mp4 extension.
+
+### 3.3.2 Observed visual grammar — preserve, do not casually redesign
+
+The uploaded teaser depicts a warm, colorful pixel-art platform-adventure world: a river and stepping/bridge platforms in the foreground; lush trees and flowers; a sunset-lit city skyline; towers carrying visible number motifs; a glowing gate marked **KOTA NUMERIA**; and two recurring companions, an orange fox-like character and a small blue robot. The characters traverse the bridge/platforms and approach the city gate.
+
+This is now the G04 visual reference. All future visual production must preserve:
+- **World:** one welcoming city beyond the river and bridge, with the illuminated Kota Numeria gate as its recognizable threshold.
+- **Style:** polished pixel-art / 2D game-world illustration, warm sunset lighting, saturated but readable colors, friendly and non-threatening atmosphere.
+- **Character continuity:** the orange fox-like companion and blue robot remain recognizable recurring companions. Do not rename them or assign academic roles until the canonical character register explicitly does so.
+- **Motifs:** bridge/river crossing, glowing gate, skyline/towers and number motifs. Use motifs as environmental storytelling, not as unverified mathematical facts or hidden answer cues.
+- **Composition:** preserve a clear focal point and readable foreground/background; keep instructional text, numbers and answer controls separate from decorative art.
+- **Tone:** curious, collaborative, adventurous and safe for Grade 4. Avoid combat, threat, frightening stakes or pressure-based failure.
+
+The teaser itself does not establish the characters' canonical names, personalities, dialogue, academic responsibilities, exact district geography, or the meaning of each tower number. Those details must not be invented from a few frames; use the chapter thematic concepts and owner-approved character bible.
+
+### 3.3.3 Story function and placement
+
+1. **First G04 entry:** play the 15-second teaser once as the world introduction, with a visible skip/replay control and a clear transition into M01. Do not make replay mandatory.
+2. **Returning learner:** show a short static/animated Numeria identity card or concise welcome; do not force the full teaser on every session entry.
+3. **Chapter entry:** transition from the city hub to the chapter's established district/mission and local specialist. Use a short chapter-specific hook that is consistent with that chapter's `thematic-concept.md`.
+4. **Session video:** teach the actual objective and mathematics for that O1/O2/O3 session. The 15-second teaser is not a lesson, worked example, assessment or evidence of mastery.
+5. **HTML practice:** use the same visual language in navigation, progress, checkpoints, hints, feedback and completion states. Decorative art must never obscure the question, change quantities/conditions, or reveal answers.
+6. **Chapter exit:** return the learner to the Numeria hub with a brief report/transition to the next district. M09 may culminate in the city festival, but may only assess previously taught mathematics.
+
+### 3.3.4 End-to-end production chain
+
+`Owner teaser → visual/storyboard reference → chapter mission scene → session teaching media → integrated HTML → item/interaction QA → 36-session package`
+
+For each of the 36 online sessions, maintain the following traceability in the existing canonical delivery map / production manifest (do not create a competing session map):
+- chapter, cycle and O1/O2/O3 session ID;
+- district, local specialist and story purpose;
+- exact learning objective and prerequisite;
+- source item IDs and academic source references;
+- storyboard/slide/page IDs and asset references;
+- narration/audio/video IDs and hashes where applicable;
+- HTML output path and hash;
+- QA evidence for mathematical correctness, answer/hint/feedback, playback/checkpoints, accessibility, privacy and browser behavior.
+
+**Required visual sequence for each HTML:** Numeria identity cue → chapter mission cue → student objective → teaching/explanation or guided prompt appropriate to session role → learner response/checkpoint → feedback/hint → independent/transfer task as specified → completion/report → next mission transition. O1 must teach; O2 must guide; O3 must apply and reason. Never force an identical full video sequence into all 36 files.
+
+### 3.3.5 Asset and implementation gates
+
+- [ ] Original MP4 is present at the canonical repository destination and SHA-256 matches.
+- [ ] Asset is referenced from the G04 master plan and asset manifest using a repository-relative path.
+- [ ] Browser playback tested in the actual student HTML player; no autoplay with sound, and skip/replay works.
+- [ ] Fallback state is usable when video cannot load; the student can still enter the learning task.
+- [ ] Visual style and both companion designs are consistent across chapter and session assets.
+- [ ] All instructional text, charts, diagrams and assessment items remain legible and mathematically unambiguous.
+- [ ] No decorative number motif is treated as an assessment clue or source-backed mathematical statement.
+- [ ] Asset rights/provenance and any derivative/transcode hashes are recorded.
+- [ ] The opening teaser is not counted as one of the 36 session-specific teaching videos.
+
+
 ## 3.3 Story and academic boundaries per chapter
 
 - **M01:** bilangan 0–9.999 uses up to four place positions; exactly 10.000 must explicitly show the fifth ten-thousands position. Do not import addition/subtraction/multiplication/division/factors/multiples as core chapter competencies. Rounding to tens/hundreds in CADAS examples is contextual estimation application, not an asserted formal textbook subchapter/mastery requirement; midpoint conventions require approval before scored use.
