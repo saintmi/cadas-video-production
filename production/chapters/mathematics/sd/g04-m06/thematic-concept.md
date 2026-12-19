@@ -3,12 +3,12 @@
 ## 1. Identitas tema
 - **Judul akademik:** Pengukuran baku dan estimasi.
 - **Judul siswa:** **Ekspedisi Kota Presisi: Ukur, Timbang, Bangun!**
-- **Premis:** Tim ekspedisi harus menyiapkan jalur, logistik, dan ruang penyimpanan. Siswa menjadi *Field Measurer* yang memilih alat/satuan, membuat perkiraan masuk akal, lalu menguji perkiraan dengan pengukuran nyata.
+- **Premis:** Kota Numeria menugaskan tim ekspedisi untuk menyiapkan jalur, logistik, dan ruang penyimpanan. Siswa menjadi *Field Measurer* yang memilih alat/satuan, membuat perkiraan masuk akal, lalu menguji perkiraan dengan pengukuran nyata.
 - **Janji belajar:** “Pilih satuan yang tepat, ubah satuan tanpa mengubah ukuran, dan buktikan estimasimu.”
 - **Pembeda:** fokus pada kuantitas terukur dan satuan, bukan bentuk geometri (M07).
 
 ## 2. Progres dan karakter
-Pemandu: Raka, ketua ekspedisi. Tantangan: mengukur jalur, menimbang persediaan, menutup denah dengan ubin satuan, dan mengisi ruang dengan kubus. Lencana: Penentu Satuan, Ahli Meter, Penjaga Timbangan, Insinyur Ruang. Skor game bukan bukti pengukuran nyata.
+Pemandu: Raka, ketua ekspedisi Numeria. Tantangan: mengukur jalur, menimbang persediaan, menutup denah dengan ubin satuan, dan mengisi ruang dengan kubus. Lencana: Penentu Satuan, Ahli Meter, Penjaga Timbangan, Insinyur Ruang. Skor game bukan bukti pengukuran nyata.
 
 ## 3. Rencana media dan sesi
 Baseline 3 online + 1 klinik manual mengikuti ritme CADAS. Gunakan 3 segmen video sesi O1/O2/O3 (target 6+5+6 = 17 menit per siklus). Konten panjang, massa, luas dan volume dibagi ke segmen sesuai objective sesi pada delivery map. Master/playlist bab boleh menggabungkan segmen; setiap HTML sesi tetap memanggil video ID-nya sendiri.
@@ -35,7 +35,7 @@ Baseline 3 online + 1 klinik manual mengikuti ritme CADAS. Gunakan 3 segmen vide
 Tugas ukur nyata dapat meminta siswa mengukur benda di rumah/kelas, tetapi harus ada opsi alternatif dan instruksi keselamatan.
 
 ## 6. Art direction
-Peta ekspedisi cerah, alat ukur jelas, satuan tertulis besar. Animasi harus menjaga skala visual; jangan menggambarkan 1 m sebagai panjang acak. Semua benda punya label satuan, kontras tinggi, dan opsi tanpa drag.
+Peta distrik ekspedisi Kota Numeria yang cerah, alat ukur jelas, satuan tertulis besar. Animasi harus menjaga skala visual; jangan menggambarkan 1 m sebagai panjang acak. Semua benda punya label satuan, kontras tinggi, dan opsi tanpa drag.
 
 ## 7. Peta sesi
 | Sesi | Hook/tujuan | Video | Aktivitas | Evidence |
