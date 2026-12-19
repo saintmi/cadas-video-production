@@ -348,3 +348,114 @@ Video bukan final hanya karena MP4 berhasil dibuat. Academic, theme, interactive
 - Canva deck tidak diganti/regenerate.
 
 **Keputusan produksi:** revisi in-place sembilan deck lama, produksi video sesi yang sudah didefinisikan, integrasikan cue turunan ke HTML dan tutup semua gate. Jangan mengubah ritme les atau menambah sesi baru.
+
+
+---
+
+# 3B. Prosedur teknis edit Canva, preview draft, dan penyimpanan terverifikasi
+
+Bagian ini wajib digunakan bersama kontrak pada `G04-MASTER-PLAN-AND-CONTROL.md` §0.6. Tujuannya menutup celah antara instruksi “revisi in-place / pixel-level QA” dan langkah teknis yang benar-benar dapat dijalankan. Bagian ini tidak menyatakan bahwa deck sudah direvisi.
+
+## 3B.1 Inventaris deck yang dipertahankan
+
+Gunakan ID desain Canva yang sudah ada. Jangan membuat desain pengganti:
+
+| Bab | Deck | Canva design ID |
+|---|---|---|
+| M01 | Operasi Arsip Rahasia | `DAHdfNU7f6M` |
+| M02 | Misi Gudang Numeria | `DAHdfNKXouM` |
+| M03 | Pabrik Paket Numeria | `DAHdfAIXTks` |
+| M04 | Festival Pola Numeria | `DAHdfDguT1s` |
+| M05 | Studio Rasa Numeria | `DAHdfAimB3w` |
+| M06 | Ekspedisi Numeria: Kota Presisi | `DAHdfMkpIWY` |
+| M07 | Studio Desain Numeria | `DAHdfOyPzQ0` |
+| M08 | Detektif Data Numeria | `DAHdfFRtgB8` |
+| M09 | Misi Besar Numeria | `DAHdfDENvDY` |
+
+ID adalah locator operasional; sebelum edit, pastikan judul, pemilik/akses, jumlah halaman dan metadata sesuai. Jangan mengedit desain tambahan/duplikat yang bukan bagian dari inventaris tanpa keputusan eksplisit.
+
+## 3B.2 Cara kerja transaksi
+
+1. Baca desain tersimpan dengan `read_design` untuk metadata, page metadata, design content, presenter notes dan thumbnail halaman yang ditarget.
+2. Buka satu transaksi edit aktif untuk desain. Catat transaction ID. Semua perubahan pada desain itu harus berada dalam transaksi yang sama sampai commit/cancel.
+3. Gunakan `edit_design` dengan `keep_open` untuk menerapkan operasi. Dahulukan `replace_text`, `format_text`, `position_element`, `resize_element`, `update_fill`, `recolor_element`, dan operasi lokal lain. Hindari menghapus seluruh komposisi halaman dan menggantinya dengan kotak teks default.
+4. Sesudah setiap batch kecil, panggil `read_design` dengan transaction ID untuk mendapatkan draft element structure. Cocokkan perubahan terhadap baseline.
+5. Periksa nilai matematika, label, satuan, posisi, dimensi, font size, line height, warna, media, urutan/layer, page bounds dan elemen yang tidak boleh berubah.
+6. Jangan mengedit halaman berikutnya sampai halaman yang sedang dikerjakan lulus verifikasi yang diwajibkan.
+
+## 3B.3 Jalur preview yang sah
+
+Ada perbedaan antara tiga hasil berikut:
+
+- **Saved-page thumbnail:** `get_design_pages` mengembalikan metadata dan URL thumbnail untuk versi tersimpan. Ini berguna untuk baseline/before-state, bukan untuk membuktikan draft.
+- **Draft structure:** `read_design` dengan transaction ID mengembalikan elemen draft beserta teks, posisi, ukuran dan formatting. Ini berguna untuk structural QA, tetapi bukan pemeriksaan visual piksel.
+- **Draft visual review:** `request_edit_review` dapat menampilkan draft dengan kontrol simpan/buang kepada pengguna, tetapi hanya setelah konteks “Selected in the Canva editor” tersedia. Jangan panggil tanpa konteks tersebut.
+
+Urutan yang diwajibkan:
+1. Coba jalur review draft melalui Canva editor jika konteks terpilih tersedia.
+2. Jika konteks belum ada, minta pengguna membuka/menyeleksi halaman target pada Canva editor agar review handoff dapat dibentuk. Jangan mengasumsikan konteks sudah aktif.
+3. Jalur ekspor/thumbnail alternatif hanya dianggap sah jika tool yang tersedia mengembalikan image bytes atau objek gambar yang benar-benar dapat ditampilkan dan diperiksa. URL dalam teks saja bukan bukti.
+4. Jangan menggunakan thumbnail versi tersimpan sebagai after-preview, jangan menyamakan draft structure dengan visual preview, dan jangan menyimpan hanya karena operasi edit berhasil.
+5. Jika tidak ada after-preview yang dapat diperiksa, tandai `BLOCKED_VISUAL_PREVIEW`, jangan commit, dan batalkan draft jika tidak ada sesi review yang sedang berlangsung.
+
+## 3B.4 Structural QA otomatis/semi-otomatis
+
+Pada draft readback, buat pemeriksaan berikut untuk setiap halaman:
+
+- Semua elemen terlihat berada di dalam batas halaman; tidak ada ukuran nol/negatif.
+- Teks wajib, nilai, label, unit, dan cue yang diharapkan hadir persis.
+- Tidak ada konten terlarang/di luar scope.
+- Elemen yang tidak menjadi target revisi tetap ada dan tidak berubah tanpa alasan.
+- Ukuran teks dan bounding box masuk akal; teks tidak dipaksa ke kotak sempit. Periksa kemungkinan clipping dari tinggi/ukuran dan line-height.
+- Tandai pasangan bounding box yang bertumpang tindih. Overlap tidak otomatis gagal karena layer dekoratif bisa disengaja, tetapi wajib diperiksa pada visual preview.
+- Pastikan background, ilustrasi, media, dan urutan layer yang menjadi identitas desain tidak hilang.
+- Cocokkan isi akademik terhadap raw materials, references dan student delivery map yang berwenang.
+
+Structural QA PASS tidak sama dengan visual QA PASS. Tidak ada perhitungan bounding box yang dapat membuktikan sendiri bahwa desain enak dibaca atau ilustrasi matematis benar.
+
+## 3B.5 Visual QA dan keputusan simpan
+
+Preview yang ditampilkan harus memperlihatkan halaman aktual dalam draft, bukan mockup terpisah. Periksa:
+- kebenaran matematika dan kecocokan visual dengan label;
+- keterbacaan pada ukuran presentasi, hierarki judul/isi, kontras, whitespace;
+- clipping, crop, overlap, alignment dan urutan layer;
+- konsistensi tema/karakter/warna/ikon dengan deck lama;
+- informasi tidak bergantung pada warna saja;
+- kesesuaian dengan tujuan scene, narasi dan cue HTML.
+
+Setelah preview:
+- Jika ditolak: discard/cancel dan perbaiki.
+- Jika disetujui eksplisit: commit melalui mekanisme review Canva atau transaksi yang diizinkan.
+- Setelah commit: baca ulang desain tersimpan tanpa transaction ID, cocokkan teks dan properti elemen dengan draft yang disetujui, lalu ambil saved-page preview baru. Catat bukti.
+- Status `SAVED_VERIFIED` hanya boleh diberikan setelah ketiga bukti ada: approval, commit, dan saved readback.
+
+## 3B.6 Status dan ledger halaman
+
+Gunakan status master plan §0.6: `NOT_STARTED`, `DRAFT_EDITED`, `STRUCTURE_PASS`, `BLOCKED_VISUAL_PREVIEW`, `VISUAL_REVIEW_PENDING`, `REJECTED_NEEDS_REVISION`, `SAVED_VERIFIED`, `FAILED_ROLLED_BACK`.
+
+Catatan setiap halaman minimal memuat: deck ID, page number/page ID, defect ID, baseline version, transaction ID, operasi yang dilakukan, draft readback, structural QA, before/after preview refs, hasil visual review/approval, commit result, saved readback dan tanggal. Satu baris per halaman; jangan menandai satu deck selesai jika masih ada halaman wajib yang belum diverifikasi.
+
+## 3B.7 Uji pilot dan hasil uji aktual 2026-12-19
+
+Pilot dipilih pada M05 halaman 7 karena guide sudah menandai risiko pecahan dan operasi penyebut berbeda.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Baca metadata dan struktur halaman tersimpan | PASS |
+| Identifikasi defect isi: “Ketika Penyebut Berbeda” mengajarkan penyamaan penyebut untuk penjumlahan/pengurangan | PASS |
+| Draft edit dapat diterapkan | PASS pada percobaan sebelumnya, kemudian dibatalkan |
+| Draft structure dapat dibaca ulang | PASS pada percobaan sebelumnya |
+| Saved-page browser mengembalikan thumbnail URL | PASS |
+| Draft after-preview dapat ditampilkan/diperiksa secara visual pada runtime ini | BLOCKED |
+| Canva editor-selected review context tersedia | BLOCKED / tidak ada konteks |
+| User visual approval | NOT RUN |
+| Commit dan saved readback | NOT RUN |
+| Status pilot | `BLOCKED_VISUAL_PREVIEW` |
+
+Percobaan draft sebelumnya mengganti komposisi halaman secara terlalu agresif dan sempat memakai teks default kecil. Draft tersebut telah dibatalkan. Tidak ada perubahan permanen dari percobaan itu. Jangan mengulang pendekatan hapus-seluruh-komposisi; revisi berikutnya harus mempertahankan elemen desain yang tidak bermasalah.
+
+**Keputusan:** prosedur dan kontrol sudah ditetapkan, tetapi kemampuan menampilkan draft visual belum terbukti di runtime ini. Sembilan deck belum boleh masuk batch edit. Langkah berikutnya adalah membentuk konteks Canva editor-selected untuk pilot M05 halaman 7 atau menemukan tool ekspor yang mengembalikan image bytes/preview aktual. Jika salah satu berhasil, jalankan ulang pilot end-to-end sebelum batch.
+
+## 3B.8 Prioritas setelah pilot lulus
+
+Urutan revisi tetap: M05 → M04 → M07 → M01 → M02 → M03 → M06 → M08 → M09. Untuk setiap deck, gunakan defect register dan cue map di atas; hanya ubah halaman yang mempunyai defect. Setelah setiap halaman `SAVED_VERIFIED`, update ledger dan bukti pada PR yang sama. Jangan generate ulang seluruh deck atau video sebelum halaman dan naskah yang terdampak lulus QA.
