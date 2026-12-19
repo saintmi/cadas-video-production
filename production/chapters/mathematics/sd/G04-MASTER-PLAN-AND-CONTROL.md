@@ -1261,3 +1261,14 @@ Acuan instruksional video–HTML pilot ditetapkan pada [G04-CANVA-VIDEO-REVISION
 MP4 harus tetap menjadi video pembelajaran biasa dan utuh ketika ditonton linear. Interaksi tersimpan/terukur hanya terjadi di HTML; jeda visual pada MP4 sendiri bukan bukti siswa menjawab. Dua latihan menggunakan contoh berbeda dari contoh utama, sesuai raw materials M05, dan tidak menambah jumlah sesi/siklus.
 
 **Gate replikasi:** pola A/B baru menjadi acuan bab M01–M09 setelah pilot M05 memiliki video linear, HTML checkpoint, manifest cue, feedback/hint/remediasi, resume, dan QA akademik/instruksional yang lulus. Setelah itu adaptasikan pola ke domain bab masing-masing; jangan menyalin soal pecahan ke bab lain.
+
+
+
+## 0.8 Renderer decision — Remotion candidate, HyperFrames master compositor retained (2026-12-19)
+
+- Decision and acceptance gates are defined in [VIDEO-PRODUCTION-ARCHITECTURE.md §12](../../../../../docs/architecture/VIDEO-PRODUCTION-ARCHITECTURE.md).
+- Remotion may be evaluated as a deterministic React/SVG renderer for numeric mathematics scenes only. It is not yet the production renderer and does not replace HyperFrames, FFmpeg, Chalkboard/Manim specialist routing, the durable queue, or CADAS Audio/Charon.
+- The initial scope is the existing M05 sessions only; no session, cycle, HTML deliverable, or clinic is added.
+- Student numeric diagrams must be generated from schema-validated data and SVG geometry assertions. Do not use an AI-generated raster image as the source of exact fractions, labels, or partition counts.
+- No switch to Remotion production until the M05 parity report and every P0/P1 acceptance gate in architecture §12 pass. Preserve Canva for editable character/story/environment assets and preserve existing source designs.
+- This entry records an evaluation decision, not implementation or production completion.
