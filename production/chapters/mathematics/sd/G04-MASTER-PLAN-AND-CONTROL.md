@@ -1179,3 +1179,74 @@ A detailed chapter-by-chapter audit and in-place Canva revision instruction has 
 **Evidence:** guide commit `6e3350d5cd288593320b7813d10842cd3bdf424a` on branch `docs/g04-master-plan-numeria-html-roadmap`.
 
 **Status:** `TEXT_CONTENT_AUDIT_COMPLETE / CANVA_SAVED_EDITS_NOT_DONE / VISUAL_QA_BLOCKED`. The guide is an instruction document, not proof that Canva designs have been revised or approved. No Canva changes were saved in this work. Visual review remains blocked until the existing page previews can be rendered. Apply the guide to the existing designs only; do not regenerate the nine decks.
+
+
+---
+
+## 0.6 Canva revision execution contract — required before any deck edit
+
+This section closes the execution gap identified in the Canva/video revision audit on 2026-12-19. It is a control contract, not evidence that any Canva page has been revised.
+
+### A. Supported edit and verification surfaces
+
+- Canva `read_design`: read saved design metadata/content and, with an active transaction, read draft element structure and request thumbnails.
+- Canva `edit_design`: apply reversible draft operations to an existing design transaction. Use `keep_open` during work; `commit` is irreversible and is permitted only after the preview has been reviewed and explicitly approved. `cancel` discards the draft.
+- Canva `get_design_pages`: retrieve saved-page metadata and thumbnail URLs. It does **not** return a draft thumbnail and must not be used as proof of uncommitted changes.
+- Canva `request_edit_review`: can present a draft page for user save/discard review only when a valid “Selected in the Canva editor” context is supplied by the editor. Do not call it without that context.
+- A thumbnail URL returned as text is not itself a visual inspection. Do not claim the image was viewed merely because a URL exists. A successful image retrieval/render or an actual editor review is required for visual PASS.
+
+### B. Per-page transaction protocol
+
+1. Pin the target deck ID, page number/page ID, current saved version, and before-state evidence. Confirm the design is the existing canonical deck; do not create a replacement.
+2. Read the page with metadata, design content and thumbnail. Record all existing element IDs, text, positions, dimensions, styles, media references and background. Identify the precise defects from the revision guide.
+3. Open one edit transaction for the design. Do not have overlapping transactions for the same design. Keep edits limited to the affected page and preserve all unaffected elements and page order.
+4. Apply small, deterministic edits. Never delete a whole page composition merely to replace wording unless the visual design specification explicitly requires a rebuild and the user has approved that scope. Prefer updating existing elements; add or remove only the elements necessary.
+5. Read the same page through the active transaction. Compare element IDs and properties with the baseline. Check text accuracy, bounding boxes, page bounds (1920×1080 where applicable), font sizes, line heights, media fills, z-order, and whether any untouched elements disappeared.
+6. Run structural geometry checks: all visible text/media bounds must remain within the page; no zero/negative dimensions; no unintended duplicate/overlapping text boxes; expected key labels/values present; forbidden content absent. Bounding-box overlap is a warning, not automatic failure, because intentional layering is possible; inspect it against the design.
+7. Obtain a genuine visual after-state preview. Preferred route: use the Canva editor-selected context and `request_edit_review` so the user sees the draft and can save/discard. If that context is unavailable, do not pretend that `read_design` text or a thumbnail URL is a preview. Attempt a supported image retrieval/export route only if an available tool explicitly returns image bytes or a renderable image object. The currently available `get_design_pages` surface returns a URL only; it is not a proven draft-export route.
+8. If no genuine draft preview can be displayed, stop before commit. Leave the transaction open only if a user/editor review is imminent; otherwise cancel it. Record `BLOCKED_VISUAL_PREVIEW` and the exact missing capability. Never substitute a saved-before thumbnail for an after-state preview.
+9. After visual review, require explicit user approval. Then commit the transaction. If the user rejects it, cancel and revise.
+10. Re-open the saved design without a transaction and read the page again. Verify saved content and element properties against the approved draft. Retrieve the saved-page preview again and confirm it represents the committed version. Only then record `SAVED_VERIFIED`.
+11. Record deck ID, page number/page ID, before and after evidence, transaction outcome, reviewer approval, saved design readback, and commit/date in the page ledger. Do not infer completion from a successful edit API response alone.
+
+### C. Required statuses
+
+- `NOT_STARTED`: no edit attempted.
+- `DRAFT_EDITED`: draft operations returned successfully; no visual approval or save yet.
+- `STRUCTURE_PASS`: draft structure and geometry passed; visual review still outstanding.
+- `BLOCKED_VISUAL_PREVIEW`: no genuine after-state preview can be shown/retrieved.
+- `VISUAL_REVIEW_PENDING`: preview displayed, awaiting user review.
+- `REJECTED_NEEDS_REVISION`: user rejected the draft or visual QA failed.
+- `SAVED_VERIFIED`: user approved, commit succeeded, and a fresh saved-design readback confirms the changes.
+- `FAILED_ROLLED_BACK`: edit failed or was cancelled; saved design remains unchanged.
+
+Only `SAVED_VERIFIED` closes a Canva page. A page can never be called complete from `DRAFT_EDITED` or `STRUCTURE_PASS`.
+
+### D. Evidence and visual QA checklist
+
+For every changed page, preserve:
+- Before and after preview evidence, with the exact page ID and page number.
+- A text/content diff and an element-property diff (IDs, positions, dimensions, font sizes, colors, media).
+- Page-bound and overlap-check results, including warnings reviewed manually.
+- Academic scope check against the owning raw-materials and delivery-map sources.
+- Explicit user review/approval record, commit result and post-commit readback.
+- A statement of any remaining defect or limitation.
+
+Visual review must cover mathematical correctness, labels/values, contrast, typography hierarchy, text clipping, image/diagram cropping, alignment, whitespace, layering, color-independent meaning, and consistency with the existing deck. For M05 specifically, compare the equal-whole strip lengths, equal partitions, shaded amounts and fraction labels. Do not accept a structurally valid page as visually correct.
+
+### E. Recovery and fallback rules
+
+- If a draft preview URL is returned but the runtime cannot retrieve/render it, record the failed retrieval and do not call it visual QA.
+- `get_design_pages` is a saved-state browser only. It may establish the before-state but cannot verify active draft edits.
+- If Canva editor review context is missing, request the user to select/open the target page in the Canva editor so the supported review handoff can be established; do not fabricate the context.
+- If image bytes/export are not exposed by any available tool, no automated image fallback is proven. Continue structural QA where useful, but leave the page blocked before commit.
+- If a draft is malformed, cancel it and reopen a clean transaction from the saved version. Do not layer a second speculative draft on top.
+- Do not use image generation, a recreated mockup, or a separately generated deck as a substitute for the original Canva page preview.
+
+### F. Batch execution gate
+
+Do not start the nine-deck batch until one pilot page completes the full sequence:
+`baseline → draft edit → structural QA → genuine visual preview → user approval → commit → saved readback`.
+After the pilot passes, process the deck/page inventory in the priority order in the revision guide. Keep a per-page ledger; update this master plan and the revision guide in the same PR/change. If the pilot cannot pass because visual preview cannot be surfaced, report the blocker and the precise editor handoff required rather than claiming batch readiness.
+
+**Initial execution audit 2026-12-19:** Canva read/edit operations and draft structural readback are available. The saved-page browser returns thumbnail URLs, but the active draft thumbnail could not be rendered in this execution environment. No valid Canva-editor-selected review context was present. The earlier M05 page-7 experiment was cancelled; it is not a saved revision. Therefore the pilot is `BLOCKED_VISUAL_PREVIEW`, zero pages are `SAVED_VERIFIED`, and the nine-deck batch is not authorized to proceed yet.
