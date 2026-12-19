@@ -13,11 +13,13 @@ npm run html:g04:build
 node scripts/backtest-g04-html-preview.mjs
 ```
 
-The builder creates one chapter-level HTML player per G04 chapter:
+The canonical physical output is **9 chapter-level HTML player containers**, one for each chapter M01–M09:
 
 `production/chapters/mathematics/sd/g04-mXX/outputs/student-html/index.html`
 
-Each player contains only that chapter's online O1/O2/O3 sessions. Manual teacher clinics are intentionally excluded from student-facing HTML.
+Each chapter container must expose its three online O1/O2/O3 sessions as separately addressable learning experiences. Therefore the curriculum has **36 addressable online sessions but 9 physical HTML container files**. Do not describe this as 36 standalone HTML files. The 12 manual teacher clinics are intentionally excluded from student-facing HTML.
+
+**Implementation verification remains required:** this document defines the output contract, but does not certify the current builder. Before candidate-ready, tests must prove all 9 chapter containers are generated and each of the 36 canonical session IDs can be opened, resumed, and completed independently without state leakage across sessions. The build manifest schema, session-to-container mapping, shared-asset inventory, output hashes, and CADAS app-ingest unit must be explicitly recorded and tested. Until that evidence exists, status remains `DRAFT PREVIEW / NOT FOR STUDENT RELEASE` and the implementation/app-ingest gate is P1 / HOLD.
 
 ## 2. Source hierarchy and synchronization
 
