@@ -459,3 +459,65 @@ Percobaan draft sebelumnya mengganti komposisi halaman secara terlalu agresif da
 ## 3B.8 Prioritas setelah pilot lulus
 
 Urutan revisi tetap: M05 → M04 → M07 → M01 → M02 → M03 → M06 → M08 → M09. Untuk setiap deck, gunakan defect register dan cue map di atas; hanya ubah halaman yang mempunyai defect. Setelah setiap halaman `SAVED_VERIFIED`, update ledger dan bukti pada PR yang sama. Jangan generate ulang seluruh deck atau video sebelum halaman dan naskah yang terdampak lulus QA.
+
+---
+# 3C. Kontrak video–HTML untuk latihan terpandu M05 (pilot standar lintas bab)
+
+**Status:** standar pilot yang wajib diuji pada M05 sebelum direplikasi ke M01–M09. Bagian ini tidak mengubah alokasi 12 siklus/36 sesi online/12 klinik manual. Gunakan Video ID dan slot O1/O2/O3 yang sudah ada; jangan membuat sesi baru.
+
+## Tujuan desain
+Video harus tampak seperti video pembelajaran biasa: guru/karakter mengajukan pertanyaan, memberi jeda alami 2–5 detik, lalu memperlihatkan penjelasan dan penyelesaian. Pada versi HTML, jeda yang sama menjadi checkpoint interaktif: player berhenti, siswa mengirim jawaban, HTML memberi feedback, lalu video melanjutkan. MP4 tetap dapat ditonton linear dan tidak bergantung pada input HTML agar penjelasan tetap utuh.
+
+## Dua pola wajib latihan terpandu
+
+### Pola A — pertanyaan, jawaban singkat, lalu penjelasan
+- Narator/karakter menyampaikan satu pertanyaan spesifik dan meminta jawaban singkat (angka, simbol, pilihan, atau satu frasa).
+- Tampilkan prompt selama jeda **2–5 detik**. Instruksi lisan harus jelas; jangan mengandalkan timer saja.
+- Sesudah jeda, video memberi jawaban dan alasan langkah demi langkah.
+- Di HTML, pada timestamp yang sama player **pause sebelum jawaban diungkap**, tampilkan input, validasi respons, beri feedback singkat, kemudian resume video.
+- Jika siswa tidak menjawab, HTML menawarkan hint atau lanjut; timeout tidak boleh menghukum siswa.
+
+### Pola B — full guidance (bimbingan penuh)
+- Video menyelesaikan satu contoh utuh dengan scaffolding: identifikasi keseluruhan → representasi visual → tentukan langkah → hitung/tulis simbol → cek kewajaran → jelaskan alasan.
+- Sedikitnya dua checkpoint HTML pada contoh yang sama menguji keputusan langkah yang berbeda.
+- HTML dapat meminta siswa memilih/menyusun langkah, mengisi nilai yang hilang, atau menunjukkan bagian yang diarsir; berikan hint bertingkat dan remediasi.
+- Video linear tetap memperlihatkan pertanyaan, jeda 2–5 detik, lalu guru memodelkan jawaban. Tidak boleh ada ketergantungan pada input HTML.
+
+## Minimum pilot M05
+Untuk setiap pengalaman belajar M05 yang memuat latihan video, sediakan **minimal dua latihan terpandu berbasis video**:
+1. **Latihan A (short-response):** minimal satu prompt dengan respons singkat siswa, jeda 2–5 detik, kemudian penjelasan dan alasan.
+2. **Latihan B (full guidance):** satu contoh lain dituntun dari model konkret/visual ke simbol, minimal dua checkpoint HTML.
+
+Kedua latihan memakai angka/konteks berbeda dari contoh pengajaran utama dan tidak boleh mengajarkan operasi pecahan berpenyebut berbeda. Batas akademik pilot:
+- pecahan sebagai bagian dari satu keseluruhan yang dibagi sama besar;
+- identifikasi pembilang dan penyebut;
+- pecahan senilai melalui strip/grid dengan keseluruhan dan panjang unit sama;
+- perbandingan pecahan berpenyebut sama dengan membandingkan pembilang.
+
+Contoh aman:
+- **Short-response:** strip dibagi 8 bagian sama, 5 diarsir. “Berapa bagian yang diarsir? Tuliskan pecahannya.” Jawaban 5/8; jelaskan pembilang 5 dan penyebut 8.
+- **Full guidance:** dua strip sama panjang, masing-masing dibagi 4 dan 8 bagian sama; tunjukkan 2/4 dan 4/8 menempati panjang arsiran yang sama. Checkpoint 1: pilih keseluruhan yang sama. Checkpoint 2: pilih pasangan pecahan setara dan jelaskan bukti visual.
+- **Perbandingan:** 3/8 < 5/8; minta siswa memilih alasan, bukan menebak angka.
+
+Dilarang menggunakan 1/2 + 1/3, penyamaan penyebut, atau algoritma operasi pecahan berbeda penyebut. Jangan mengajarkan penyederhanaan formal kecuali raw materials resmi mengizinkannya.
+
+## Pemetaan cue dan perilaku player
+Setiap checkpoint wajib memiliki manifest: chapter_id, cycle_id, session_id, video_id, scene_id, cue_id, timestamp_ms, checkpoint_id, prompt, response_type, accepted_answers, feedback_correct, feedback_incorrect, hint_ids, remediation_id, resume_policy, source_hash.
+
+Player behavior:
+1. Pada timestamp cue, pause sebelum narasi/visual mengungkap jawaban.
+2. Simpan posisi resume dan identitas cue; tampilkan checkpoint HTML.
+3. Terima respons siswa dan normalisasi format tanpa menerima jawaban matematis yang berbeda.
+4. Beri feedback yang menjelaskan alasan. Untuk salah, berikan hint/remediasi; jangan hanya menampilkan kunci.
+5. Setelah respons atau pilihan lanjut tanpa menjawab, resume dari titik setelah prompt dan sebelum penjelasan.
+6. Hindari double pause, melewati penjelasan, atau mengulang cue tanpa tindakan siswa.
+7. Jika bridge HTML gagal, video tetap dapat diputar linear dan narasi tetap memuat penjelasan lengkap.
+
+## QA wajib untuk pilot
+- **Video linear:** prompt terlihat/terdengar, jeda 2–5 detik terukur, penjelasan muncul sesudahnya, tanpa ketergantungan HTML.
+- **HTML interaktif:** pause tepat; jawaban tersimpan; feedback benar/salah; hint/remediasi; resume tepat; akses keyboard/mobile.
+- **Akademik:** keseluruhan sama; partisi sama besar; label cocok dengan arsiran; perbandingan penyebut sama benar.
+- **Instruksional:** latihan A dan B berbeda tujuan respons; latihan B memiliki scaffolding visual-ke-simbol dan minimal dua checkpoint.
+- **Keterlacakan:** cue merujuk sumber akademik M05 dan sesi yang sudah dialokasikan; HTML tidak sekadar menyalin contoh video.
+- **Fail-safe:** tanpa player bridge, MP4 tetap utuh sebagai video pembelajaran biasa.
+- **Replikasi:** setelah M05 lulus QA dan uji penggunaan, pola A/B menjadi standar bab lain dengan prompt dan scaffolding sesuai domain. Jangan salin contoh pecahan ke bab lain.
