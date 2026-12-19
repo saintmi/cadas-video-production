@@ -79,103 +79,81 @@ A chapter-level HTML container or an individual session view is not complete mer
 
 
 
-## 0.4 Kebijakan resmi Cara Cepat CADAS untuk G04 — hasil audit, status, metode, dan pengajaran
+## 0.4 Kebijakan metode G04 dan integrasi pendekatan GASING
 
-Bagian ini mengikat semua klaim Cara Cepat CADAS di G04. Cara Cepat CADAS hanya boleh disebut **APPROVED** jika benar secara matematis, domain dan syaratnya eksplisit, lebih efisien daripada prosedur standar pada pembanding yang adil, diuji pada variasi serta kasus batas, tidak menurunkan akurasi/pemahaman/transfer, dan disetujui reviewer akademik/owner. Backtest komputer hanya memverifikasi fixture yang diuji; bukan bukti siswa lebih cepat atau lebih paham.
+Bagian ini mengikat semua klaim Cara Cepat CADAS dan teknik GASING pada G04. Teknik GASING hanya diadopsi bila memperkuat konsep dalam raw materials G04, sesuai usia, dapat dijelaskan, dan tidak menambah beban sesi. Teknik yang diadaptasi disebut **teknik fondasional terinspirasi GASING**, bukan klaim bahwa CADAS mengajarkan metode resmi/tersertifikasi GASING atau teknik tersebut terbukti lebih cepat untuk semua siswa.
 
-**Temuan audit per 19 Desember 2026: belum ada Cara Cepat CADAS berstatus APPROVED untuk siswa G04.** Dua strategi masih kandidat. Strategi lain adalah metode konsep/prosedur standar, bukan shortcut. Protokol evaluasi pada `production/chapters/README.md` sendiri berstatus PROPOSED, belum disahkan owner dan belum ada bukti efektivitas empiris; protokol itu harus disahkan sebelum pilot efisiensi formal.
+**Keputusan:** terapkan konkret → visual → simbolik → latihan mental; ikatan bilangan 10; uraian nilai tempat; serta model kelompok/array untuk perkalian. Teknik disisipkan dalam video pada sesi yang mengajarkan konsep terkait, dijelaskan rinci, lalu langsung diterapkan dalam latihan terpandu di video yang sama. HTML melanjutkan latihan interaktif, feedback, hint, remediasi, latihan mandiri dan transfer. Tidak ada sesi, siklus, klinik, atau alokasi waktu baru.
+
+**Batas klaim:** belum ada Cara Cepat CADAS berstatus APPROVED untuk G04. Kompensasi M02 dan pemindaian pasangan faktor M04 tetap `CANDIDATE_NOT_APPROVED`. Cara standar dan alasan matematis tetap wajib.
 
 ### 0.4.1 Matriks keputusan per bab
 
-| Bab | Status sumber akademik | Keputusan produksi |
-|---|---|---|
-| M01 | `NO_VALID_SHORTCUT`; perbandingan nilai tempat adalah prosedur standar | Ajarkan tabel nilai tempat dan membandingkan dari kiri; jangan menyebut shortcut. |
-| M02 | Kompensasi `CANDIDATE_NOT_APPROVED` | Masuk sesi siklus 2 sebagai strategi kandidat yang sedang dipelajari. Jangan klaim resmi/terbukti lebih cepat. |
-| M03 | `NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED` | Array, kelompok sama banyak, partitif/quotitif dan operasi balik adalah metode konsep, bukan trik. |
-| M04 | Pemindaian pasangan faktor `CANDIDATE_NOT_APPROVED`; selisih tetap = strategi inspeksi efisien, bukan shortcut baru | Pasangan faktor boleh diuji secara visual tanpa akar kuadrat. Pola diajarkan dengan membandingkan selisih tetap, bukan label shortcut. |
-| M05 | `NO_VALID_SHORTCUT` | Gunakan model keseluruhan sama, partisi sama besar, strip/grid dan pecahan senilai. |
-| M06 | `NO_VALID_SHORTCUT` | Pemilihan alat/satuan dan unit acuan adalah strategi konsep pengukuran, bukan trik konversi. |
-| M07 | `NO_VALID_SHORTCUT` | Kartu sifat → klasifikasi → uji orientasi dan komposisi/dekomposisi adalah metode inti. |
-| M08 | `NO_VALID_SHORTCUT` | Baca judul → label → satuan → legenda → skala → nilai → kesimpulan berbukti. |
-| M09 | `NO_VALID_SHORTCUT` lintas domain | Tidak ada trik universal lintas topik. Pilih cara sesuai domain/prasyarat dan jelaskan alasannya. |
+| Bab | Keputusan |
+|---|---|
+| M01 | Perkuat nilai tempat dan uraian bilangan; bandingkan dari digit paling kiri. Fondasi konsep, bukan shortcut. |
+| M02 | Adopsi ikatan bilangan 10 (make-ten/split-and-bridge) dan uraian nilai tempat. Kompensasi dekat puluhan/ratusan tetap kandidat setelah cara standar. |
+| M03 | Adopsi kelompok sama banyak/array dan uraian perkalian menurut nilai tempat hanya pada rentang raw materials. Hubungan kali-bagi dan makna sisa tetap fokus. |
+| M04 | Pasangan faktor boleh divisualkan sebagai pencarian terstruktur, tetapi kandidat efisiensi belum disahkan. Pola menggunakan selisih tetap dan verifikasi semua suku. Tanpa akar kuadrat atau bilangan negatif. |
+| M05 | Tidak menambah shortcut; gunakan keseluruhan sama, partisi sama besar, strip/grid dan pecahan senilai. |
+| M06 | Tidak ada shortcut konversi; gunakan benda, alat ukur, pembandingan langsung dan satuan acuan. |
+| M07 | Tidak ada shortcut; gunakan manipulasi/komposisi bentuk datar dan klasifikasi sifat sesuai sumber. |
+| M08 | Tidak ada shortcut; baca judul, label, satuan, legenda, skala, data, lalu simpulkan sebatas bukti. |
+| M09 | Tidak ada trik universal; pilih dan jelaskan strategi dari M01–M08, lalu periksa kewajaran. |
 
-### 0.4.2 Kandidat M02 — kompensasi penjumlahan dan pengurangan
+### 0.4.2 Teknik fondasional: ikatan bilangan 10 (M02)
 
-**Status: CANDIDATE_NOT_APPROVED.** Prinsip: ubah satu bilangan ke puluhan/ratusan bulat terdekat, lalu koreksi sebesar perubahan agar nilai tetap ekuivalen. Jangan mengubah satu suku tanpa koreksi.
+- Bangun pasangan pelengkap 10 dengan benda/kartu/ubin Numeria: 1+9, 2+8, 3+7, 4+6, 5+5.
+- Contoh: `8 + 7 = 8 + (2 + 5) = (8 + 2) + 5 = 10 + 5 = 15`.
+- Penerapan dua digit sesuai cakupan: `27 + 8 = 27 + (3 + 5) = 30 + 5 = 35`.
+- Metafora: kristal/ubin mengisi peti berkapasitas 10; sisa masuk peti berikutnya. Visual harus menjaga jumlah total.
+- Non-contoh: `8+7=10+7` salah; 2 dari 7 dipakai untuk melengkapi 8 sehingga sisa hanya 5.
+- Di video, pause setelah pemecahan bilangan: minta siswa menjelaskan bagian yang dipindah untuk mencapai 10 dan sisanya. Respons yang direkam/dinilai dilakukan melalui HTML.
+- HTML menggunakan item/konteks berbeda dari contoh video.
 
-**Penjumlahan dekat ratusan**
-- Contoh kanonis video: `199 + 36 = 200 + 36 - 1 = 235`.
-- Alasan: 199 dinaikkan 1 menjadi 200; jumlah sementara harus dikurangi 1 agar total awal tetap sama.
-- Variasi: `199 + 46 = 200 + 46 - 1 = 245`.
-- Non-contoh wajib: `199 + 36 ≠ 200 + 36`; 236 salah karena koreksi −1 terlupakan.
-- Latihan HTML berbeda dari contoh video: `298 + 47 = 300 + 47 - 2 = 345`. Hint 1: berapa yang ditambahkan pada 298 agar menjadi 300? Hint 2: berapa koreksi yang harus dikembalikan? Feedback: kurangi kembali 2.
+### 0.4.3 Teknik fondasional: uraian nilai tempat (M01/M02)
 
-**Pengurangan dekat ratusan**
-- Contoh kanonis video: `602 - 298 = 602 - 300 + 2 = 304`.
-- Alasan: mengurangi 300 berarti mengurangi 2 terlalu banyak dibanding mengurangi 298; tambahkan kembali 2.
-- Backtest aritmetika tambahan di raw materials: `503 - 198 = 503 - 200 + 2 = 305`; cek balik `305 + 198 = 503`; estimasi `500 - 200 ≈ 300`.
-- Latihan HTML baru: `701 - 398 = 701 - 400 + 2 = 303`. Hint: 398 kurang 2 dari 400; mengurangi 400 memberi hasil terlalu kecil 2. Feedback: tambahkan kembali 2.
-- Non-contoh: `602 - 298 ≠ 602 - 300`; jangan berhenti pada 302.
+- Uraikan ratusan, puluhan dan satuan; gunakan tabel/ubin nilai tempat dan regrouping jika perlu.
+- Contoh: `248 + 135 = (200+100) + (40+30) + (8+5) = 300+70+13 = 383`. Jelaskan 13 satuan dapat dikelompokkan menjadi 1 puluhan + 3 satuan.
+- Contoh pengurangan: `402 − 178 = 402 − 100 − 70 − 8 = 224`, dengan garis bilangan/kelompok nilai tempat. Jika penguraian belum dipahami, ajarkan regrouping standar terlebih dahulu.
+- M01 memakai uraian untuk membaca/menyusun angka dan membandingkan dari kiri.
+- Non-contoh: menjumlahkan digit tanpa mempertahankan nilai tempat. Checkpoint meminta siswa menyebut nilai digit/kelompok; HTML memakai bilangan baru.
 
-**Syarat penggunaan:** bilangan dekat ke puluhan/ratusan bulat; siswa telah menguasai nilai tempat dan makna operasi; koreksi serta tandanya dapat dijelaskan. **Hindari** jika bilangan tidak dekat nilai bulat, koreksi membuat langkah lebih rumit, siswa belum memahami ekuivalensi, atau algoritma standar lebih jelas. Algoritma bersusun/uraian nilai tempat tetap sah dan harus diajarkan dahulu.
+### 0.4.4 Teknik fondasional: kelompok sama banyak dan array (M03)
 
-**Urutan video M02-C2-O1/O2:** recall makna operasi/nilai tempat → representasi/cara standar → sorot bilangan dekat ke bilangan bulat → tampilkan penyesuaian dan koreksi sebagai satu kesetaraan → jelaskan alasan → non-contoh lupa koreksi → pause checkpoint → HTML menerima respons dan memberi feedback/tiga hint → cue penguatan → resume → rangkuman batas penggunaan → latihan HTML biasa/transfer.
+- Mulai dengan benda/kelompok di Gudang Numeria, lanjutkan array, kemudian ekspresi perkalian.
+- Contoh `23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92` hanya boleh digunakan bila faktor tersebut berada dalam raw materials; jika tidak, ganti dengan contoh yang diizinkan.
+- Hubungkan jumlah kelompok, isi kelompok, baris/kolom array dan hasil.
+- Perlihatkan pembagian sebagai berbagi rata (partitif) dan membentuk kelompok berukuran tetap (quotitif); hubungkan perkalian balik dan interpretasi sisa.
+- Jangan memasukkan 12×23 atau perkalian dua digit × dua digit sebagai target siswa kecuali eksplisit ada di sumber G04.
+- Checkpoint video meminta siswa memilih model dan menjelaskan arti angka; HTML memakai array/cerita baru.
 
-**Checkpoint M02**
-- C2-O1: “199 dinaikkan menjadi 200. Mengapa hasil 200+36 harus dikurangi 1? Apa yang terjadi jika tidak dikurangi?”
-- C2-O2: “Untuk 602−298, mengapa kita menghitung 602−300 lalu menambahkan kembali 2? Apa kesalahan jika 2 tidak dikembalikan?”
-- Feedback membedakan lupa koreksi dan salah tanda. Jangan sekadar menampilkan hasil akhir.
+### 0.4.5 Kandidat yang tetap belum disahkan
 
-### 0.4.3 Kandidat M04 — pasangan faktor; strategi pola selisih tetap
+**M02 kompensasi — `CANDIDATE_NOT_APPROVED`:** `199+36=200+36−1=235`; `602−298=602−300+2=304`. Ajarkan cara standar dahulu; jelaskan koreksi dan non-contoh lupa koreksi. HTML memakai item lain: `298+47=345`, `701−398=303`. Jangan klaim resmi atau terbukti lebih cepat.
 
-**A. Pemindaian pasangan faktor — CANDIDATE_NOT_APPROVED**
-- Makna: faktor adalah pembagi yang menghasilkan pembagian tepat tanpa sisa.
-- Contoh 24: pasangan `1×24`, `2×12`, `3×8`, `4×6`; setiap pasangan memberi dua faktor.
-- Prosedur visual kandidat: tulis pasangan di dua kolom/array; uji pembagi kecil dari 1 ke atas; setiap pembagian tepat menghasilkan pasangan `n÷d`. Berhenti ketika pasangan mulai bertemu/berbalik sehingga tidak ada pasangan baru.
-- **Untuk siswa kelas 4 jangan gunakan simbol akar kuadrat atau meminta menghitung akar.** Jika aturan berhenti belum dipahami, pakai daftar pasangan perkalian biasa dan jangan klaim shortcut.
-- Kasus batas wajib: 36 (pasangan 6×6 dicatat sekali), 17 dan 97 (prima: hanya 1 dan bilangan itu sendiri), 1 (hanya 1). Periksa faktor tidak terlewat atau berulang.
-- Pembanding: tabel perkalian lengkap/daftar pembagi berurutan. Pengurangan langkah adalah hipotesis yang wajib diuji dengan item paralel dan pilot.
-- Video C1-O1 menjelaskan faktor/pasangan; C1-O2 mengembangkan kelipatan/lompatan; C1-O3 mengajarkan pola selisih tetap dan nilai belum diketahui. Pemindaian pasangan faktor hanya boleh disisipkan tanpa mengurangi cakupan itu.
-- Checkpoint kandidat: “Bagaimana kamu tahu pasangan faktor mulai bertemu dan tidak ada pasangan baru?” HTML menangkap alasan kelengkapan dan duplikasi.
+**M04 pemindaian pasangan faktor — `CANDIDATE_NOT_APPROVED`:** 24: `1×24`, `2×12`, `3×8`, `4×6`; tanpa akar kuadrat. Kasus batas: 36 (6×6 sekali), prima 17/97, dan 1. Pola selisih tetap (+3 pada 5,8,11,14; −4 pada 20,16,12,8) bukan shortcut. Jangan gunakan faktor untuk menebak pola yang tidak ditentukan.
 
-**B. Pola aditif dengan selisih tetap — strategi inspeksi, bukan shortcut baru**
-- `5, 8, 11, 14`: selisih +3.
-- `20, 16, 12, 8`: selisih −4.
-- Siswa menghitung dua selisih pertama, memastikan konsisten, lalu menguji aturan pada pasangan berikutnya.
-- Jangan menetapkan satu jawaban dari `2, ?, 8, 16` karena aturan tidak ditentukan cukup. Instruksi “gunakan faktor untuk menebak pola” harus dihapus.
-- Checkpoint M04-C1-O3 menguji apakah selisih tetap dan apakah aturan cocok pada seluruh suku, bukan hanya angka berikutnya.
+### 0.4.6 Format video, latihan terpandu pada video yang sama, dan handoff HTML
 
-### 0.4.4 Protokol pengesahan kandidat
+1. **O1 — ajarkan rinci:** misi Numeria singkat → tujuan → konsep konkret → visual → simbol → cara standar → teknik yang sesuai dengan langkah dan alasan → syarat/batas/non-contoh.
+2. **Latihan video O1 yang sama:** sesudah demonstrasi, tampilkan soal baru langkah demi langkah; beri jeda agar siswa mencoba, lalu tampilkan penalaran dan pembahasan. Catat scene/cue stabil. Respons yang perlu direkam/dinilai dilakukan melalui HTML.
+3. **O2 — praktik terpandu:** ingatkan langkah inti, berikan satu soal pemantik, lalu cue ke checkpoint HTML. Jangan mengulang kuliah O1.
+4. **O3 — penerapan/transfer:** masalah Numeria membutuhkan pemilihan strategi, alasan dan pemeriksaan; HTML memakai angka/konteks berbeda.
+5. **HTML:** latihan guided → independent → transfer, feedback penjelas, tiga hint bertingkat (konsep, langkah, scaffolding), remediasi dan penyimpanan progres.
+6. **Ritme:** tidak menambah 12 siklus, 36 sesi online, 12 klinik manual, durasi atau beban tugas. Latihan terpandu video adalah bagian sesi yang sama.
 
-Sebelum status APPROVED: (1) tetapkan domain soal, usia/prasyarat, pembanding standar dan batas tidak dipakai; (2) siapkan item paralel, variasi angka, tipe soal dan kasus batas/non-contoh; (3) verifikasi matematis meja dan catat seluruh lulus/gagal—ini bukan bukti kecepatan belajar; (4) jalankan pilot kelayakan instruksi; (5) bila mengukur efisiensi, gunakan item paralel, urutan strategi seimbang/acak, waktu seragam, lalu ukur akurasi, waktu, langkah, kesalahan, alasan pemilihan dan transfer; (6) tetapkan margin non-inferioritas akurasi/pemahaman sebelum studi; (7) analisis sesuai desain dan laporkan ketidakpastian; (8) reviewer akademik dan owner menyetujui tertulis versi sumber, domain, bukti, tanggal dan batas penggunaan. Sampai seluruh bukti lengkap, tetap CANDIDATE_NOT_APPROVED atau NO_VALID_SHORTCUT.
+Urutan visual: Kota Numeria/misi → benda/ubin/kartu → diagram → simbol → cara standar → teknik fondasional → contoh terpandu + jeda mencoba → kesalahan umum/batas → cue HTML → rangkuman. Pertahankan karakter, lokasi, istilah, warna dan alur deck yang ada.
 
-### 0.4.5 Video penjelasan dan latihan interaktif untuk siswa
+### 0.4.7 Manifest dan kriteria penerimaan
 
-Setiap sesi O1/O2/O3 yang mengajarkan strategi harus berupa paket video–HTML:
-- Video mengajar konsep dan alasan, bukan membacakan slide. Cara standar tampil lebih dahulu.
-- Setelah demonstrasi strategi, video pause pada cue stabil (scene/cue ID + timestamp manifest).
-- HTML overlay menampilkan checkpoint alasan/syarat/pemilihan strategi dan menangkap jawaban. Kunci privat tidak boleh ada di MP4 atau terlihat sebelum jawaban.
-- HTML memberi feedback penjelas dan tiga hint: petunjuk konsep, petunjuk langkah, scaffolding sebagian.
-- Jawaban salah memicu cue penguatan/remediasi; setelah dituntaskan menurut aturan player, video resume dari cue yang benar tanpa skip/duplikasi.
-- Penutup merangkum strategi/batasnya lalu berpindah ke latihan HTML biasa: guided, independent, transfer. Angka/konteks latihan berbeda secara substansial dari contoh video.
-- Untuk bab NO_VALID_SHORTCUT, buat penjelasan metode inti dan checkpoint pemahaman, bukan segmen trik cepat.
-- O1 dominan penjelasan konsep/cara standar; O2 dominan latihan terbimbing; O3 dominan penerapan, penalaran, dan transfer.
+Catat `strategy_id`, `adoption_type` (`FOUNDATIONAL_GASING_INSPIRED` atau `CANDIDATE_NOT_APPROVED`), chapter/cycle/session IDs, domain, prasyarat, `standard_method_id`, `technique_steps`, `worked_video_practice_id`, batas/non-contoh, `checkpoint_id`, scene/cue/timestamp, hint/feedback IDs, HTML practice/transfer IDs dan source hashes.
 
-### 0.4.6 Manifest dan gate per sesi
+PASS memerlukan kebenaran/cakupan akademik, langkah teknik terlihat dan dapat dijelaskan, contoh sesuai raw materials, latihan video tidak menduplikasi item HTML, pause/resume dan HTML handoff berfungsi, feedback/hint/remediasi benar, ritme sesi tetap dan review akademik selesai. Tidak ada klaim Cara Cepat CADAS APPROVED tanpa pengesahan formal.
 
-Setiap sesi yang mengajarkan strategi merekam: `strategy_id`, status, domain, prasyarat, `standard_method_id`, `candidate_method_id` bila ada, syarat/larangan, bukti, contoh/non-contoh, `checkpoint_id`, scene/cue/timestamp, hint/feedback IDs, latihan/transfer IDs, keputusan reviewer dan source hashes.
+### 0.4.8 Referensi dan batas bukti
 
-PASS memerlukan kebenaran/cakupan akademik; alasan yang dapat dijelaskan siswa; pembanding dan batas; akurasi/pemahaman tidak turun; checkpoint pause/resume berfungsi; feedback/hint/remediasi benar; latihan HTML berbeda dan menguji transfer; bukti review sesuai status; visual/audio/caption/manifest lolos.
-
-**Status saat ini:** M02 compensation dan M04 factor-pair scan tetap CANDIDATE_NOT_APPROVED. M04 fixed-difference adalah efficient inspection strategy. M01/M03/M05/M06/M07/M08/M09 NO_VALID_SHORTCUT atau NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED. Tidak ada APPROVED Cara Cepat CADAS untuk rilis siswa G04.
-
-## 0.5 Rekonsiliasi alokasi sesi dengan penggunaan metode
-
-Alokasi tetap: 12 siklus, 36 sesi online O1/O2/O3, dan 12 klinik manual. Jangan menambah sesi atau mengubah hitungan bab.
-- M02 dua siklus. C1 fokus makna operasi, regrouping standar dan verifikasi. Kompensasi ditempatkan di C2-O1 (penjelasan kandidat), C2-O2 (latihan terbimbing kompensasi), C2-O3 (cerita terpadu/transfer). Sinkronkan video/HTML dengan delivery map dan session architecture.
-- M04 satu siklus. C1-O1 faktor/pasangan, C1-O2 kelipatan/lompatan, C1-O3 pola selisih tetap dan nilai yang belum diketahui. Kandidat pasangan faktor tidak boleh menggantikan cakupan faktor/kelipatan/pola.
-- H01–H03 adalah cluster historis, bukan sesi tambahan. Gunakan ID sesi kanonis dari shared session architecture/delivery map.
-
+Integrasi mengambil prinsip GASING yang aman diadaptasi: prasyarat/kelancaran fondasional, konkret ke abstrak ke mental, ikatan bilangan 10, uraian nilai tempat, dan model kelompok/array. Materi pelatihan yang ditemukan merupakan salinan pihak ketiga; studi kelas IV yang ditemukan menggabungkan GASING dengan TGT dan mengukur pemahaman konsep, bukan membuktikan peningkatan kecepatan universal. Integrasi ini merupakan adaptasi pedagogis terbatas dan tetap memerlukan review akademik serta uji siswa.
 
 ## 0.3 Standar wajib video pembelajaran interaktif G04
 
