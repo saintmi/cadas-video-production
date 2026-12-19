@@ -13,6 +13,42 @@
 
 ---
 
+
+## 0.0 Operational front door — mandatory entry point and control contract
+
+**This file is the only operational entry point for G04.** Every G04 production, audit, correction, regeneration, QA, packaging, and app-handoff task starts here and returns here for status/evidence closure. No second G04 roadmap, master checklist, production tracker, or competing progress ledger may be created.
+
+This rule is deliberately distinct from academic source authority: this master plan controls *where work starts, who/what is authoritative, what order work follows, what is blocked, and what evidence closes a task*. It does not rewrite or duplicate the underlying academic source material. The canonical files named in section 1 remain the sole authorities for their specific domains. If any of them conflicts with this plan, stop the affected work, record a discrepancy here, and resolve it at the correct source before generation.
+
+### Entry protocol — required for every G04 task
+1. Open this master plan first; read sections 0, 1, the relevant chapter/session rows, current blockers, and the latest Progress Ledger entry.
+2. Read the exact canonical source files listed in section 1 for the affected work. Do not rely on generated HTML, video, old PR descriptions, chat summaries, or historical H01–H03 tables as source authority.
+3. Confirm repository, branch, PR, base/head SHA, working tree and current CI. Do not write to main directly; use the repository's approved PR and branch policy.
+4. Record the affected IDs (chapter, cycle, session, item, media, HTML and package) before editing.
+5. Change the owning canonical source first. Update dependent source records only where their defined responsibility requires it. Never patch generated output to hide a source defect.
+6. Rebuild only affected outputs, mark all dependent outputs stale until rebuilt, and run the required chapter plus cross-chapter regression.
+7. Update the checklist rows and Progress Ledger in the same PR/change. Every PASS needs a current evidence pointer, commit/run identifier, and the exact scope tested.
+8. End with a concise status: completed with evidence, still blocked, or not run. Do not use final, ready, complete, or approved as synonyms for a passing build.
+
+### Authority and change rules
+- Curriculum allocation/scope/prerequisites: change the cross-grade session-planning source first; then reconcile G04 architecture, chapter references, raw materials, thematic concept, delivery map and outputs as affected.
+- Official reference interpretation / page / curriculum crosswalk: change the chapter references.md; then reconcile academic content and affected downstream assets.
+- Mathematical concept, worked example, item, answer, hint, feedback, misconception or boundary: change the chapter raw-materials.md (and restricted teacher/QA source when applicable); then reconcile the student-safe delivery map, theme/video/HTML and tests.
+- Story, character, district, visual grammar, mission, scene or learning interaction: change the chapter thematic-concept.md; do not change mathematical conditions there.
+- Session IDs, student-safe prompt, hint, feedback, independent/transfer task, workload or teacher follow-up: change the one canonical G04-SESSION-STUDENT-DELIVERY-MAP.md only after verifying the academic source; synchronize relevant raw/theme records.
+- Player/runtime contract: change G04-HTML-VIDEO-PLAYER.md and implementation/tests together; this master plan records the approved output contract and its evidence.
+- Operational sequence, status, blocker, decision, owner gate or evidence pointer: change this master plan.
+- Generated media/HTML/package: derived artifacts only; never authoritative over source files.
+
+### Definition of operationally closed
+A checklist row is CLOSED only when (a) the owning source is identified and pinned, (b) all dependent records/outputs are reconciled, (c) the stated test was actually run on the current commit, (d) its result and scope are linked, and (e) no unresolved P0/P1 remains for that scope. File exists, CI green, reviewed once, or generated alone is not closure.
+
+### Known contract discrepancy — must be resolved before candidate-ready
+The master plan currently describes 36 standalone session HTML files, while the player contract currently says the builder emits one chapter-level HTML player per chapter (9 chapter HTML containers, each containing its three online sessions). The 36 session-level learning experiences are unambiguous; the physical output/package shape is not. Treat this as P1 / HOLD until the player implementation, build manifest, app-ingest contract and owner-approved delivery requirement are reconciled. Do not silently count 9 chapter containers as 36 files, and do not claim 36 standalone files without 36 verified paths and hashes. The approved resolution must state: canonical output count, path pattern, whether each session is independently addressable, shared asset handling, manifest schema, app-ingest unit, and backward compatibility. Update this section, the player contract, generator and tests in the same controlled change.
+
+### Historical material rule
+Chapter thematic concepts contain older H01–H03 draft tables and proposal text. Their explicit canonical addenda and the shared session architecture/delivery map supersede those historical drafts. Producers must use the 48-session IDs (36 online + 12 manual), not infer final allocation from H01–H03 labels. If a historical paragraph conflicts with a later explicit canonical addendum, treat the historical paragraph as superseded and record/repair it in a source-cleanup pass; do not copy it into new prompts.
+
 # 0. Mission and definition of done
 
 Deliver **36 complete, student-safe, integrated HTML learning sessions** for G04 in the production repository, derived from the approved source chain, automatically backtested, and packaged with deterministic provenance. Only after the G04 production candidate meets its gates may it be ingested/trialled in `saintmi/cadas-cara-cerdas`. G04 is not considered released merely because its HTML files exist or a CI run passes.
@@ -635,6 +671,7 @@ If no Git write is possible, report the exact blocker; do not claim checklist wa
 ## 11.1 Progress Ledger
 
 | Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / pending new commit | Strengthened the master plan as the sole G04 operational front door; defined mandatory entry/exit protocol, source ownership/change propagation, evidence-based closure and historical-draft precedence. Explicitly recorded the unresolved 36 standalone HTML vs 9 chapter-player output contract as P1/HOLD rather than assuming either. | Re-read master plan, cross-grade planning, session architecture, student delivery map and player contract. Confirmed player contract currently describes 9 chapter-level HTML outputs; master plan describes 36 standalone outputs. | Added section 0.0; no source or release gate marked PASS by assumption. | Resolve output/package contract against actual builder, manifest and CADAS app ingest before candidate-ready; complete per-session source and visual/media audits. |
 |---|---|---|---|---|---|
 | 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `c16e992a0c59e0d02dc48196d746d771db3ea96e` | Added canonical visual-opener specification based on the owner-uploaded Kota Numeria teaser; defined visual grammar, story placement, teaser-to-chapter-to-session-HTML chain and asset acceptance gates. | Uploaded MP4 verified locally: 16,303,167 bytes; H.264 1344×768; AAC; 15.083333s; SHA-256 `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d`. PR #95 CI run 50433020135: 7/7 jobs PASS at head `c16e992a...`. PR #94 CI run 50431200373: 7/7 jobs PASS and merged as `e38f591e31627586e9a26c3abcbd20b33f15374b`. Binary still not in Git; connector has no binary upload action accepting this local file. | NUM-03/04 updated for merged M06 alignment; NUM-05, MED-07; section 3.3 visual opener gates. | Resolve PR #95 base synchronization after PR #94 merge; transfer MP4 through supported Git binary path, verify repository hash; refresh CI and link checks. |
 
