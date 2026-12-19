@@ -521,3 +521,57 @@ Player behavior:
 - **Keterlacakan:** cue merujuk sumber akademik M05 dan sesi yang sudah dialokasikan; HTML tidak sekadar menyalin contoh video.
 - **Fail-safe:** tanpa player bridge, MP4 tetap utuh sebagai video pembelajaran biasa.
 - **Replikasi:** setelah M05 lulus QA dan uji penggunaan, pola A/B menjadi standar bab lain dengan prompt dan scaffolding sesuai domain. Jangan salin contoh pecahan ke bab lain.
+
+
+---
+
+# 3B. Superseding M05 Canva source and direct video workflow (2026-12-19)
+
+This section supersedes any earlier M05 reference in this guide to the 8-page “Studio Rasa Numeria” deck.
+
+## Canonical Canva asset
+
+- **Current source:** Canva design **Misi Pecahan M05**, ID `DAHeKYR-0JE`, **11 pages**, 1920×1080. View link: https://www.canva.com/d/L8tehc52ZAG85WZ
+- **Retired legacy design:** `DAHdfAimB3w`, “Studio Rasa Numeria”, 8 pages. Do not revise, export or use it as the current source.
+- Story and visual setting remain Studio Rasa Numeria: Lila prepares a recipe/cake and divides portions fairly. Preserve the existing character artwork, page composition, color palette, typography and visual grammar.
+- Do not create a new Canva deck. Do not rebuild these pages as generic SVG/HTML. The current 11-page deck is the source visual.
+
+## Page-by-page correction register
+
+| Page | Existing subject | Required action before video |
+|---|---|---|
+| 1 | M05 cover | Retain title and current art; check title legibility. |
+| 2 | Lila’s mission at Studio Rasa Numeria | Retain story; ensure the story does not change the mathematical conditions. |
+| 3 | Equal whole and equal parts | Verify all parts are equal and the whole is consistent. |
+| 4 | Numerator and denominator | Verify labels match selected parts and total equal parts. |
+| 5 | “Teknik cepat membaca pecahan” | Review wording. M05 has no approved shortcut; prefer a neutral heading such as “Langkah membaca pecahan”. |
+| 6 | Guided example 5/8 | Verify exactly five of eight equal parts are selected. |
+| 7 | Equivalent fractions | Verify the same whole and matching shaded lengths/areas for the displayed equivalence. |
+| 8 | Guided equivalence; current text mentions cross multiplication/formal simplification | Remove cross multiplication and formal simplification. Replace with a visual-only strip/grid demonstration grounded in M05 raw materials. A heading-only change is not sufficient. |
+| 9 | Same-denominator comparison | Retain only when whole and denominator are the same; ensure visual quantity and comparison sign agree. |
+| 10 | Studio challenge/reflection | Keep within the mapped M05 learning scope; do not add unlike-denominator operations. |
+| 11 | Closing | Retain existing artwork and close the Studio Rasa Numeria story. |
+
+The page register is a text-level audit. It does not certify rendered visual quality or exact shaded-region accuracy. Inspect all 11 rendered pages after any edit. Preserve the 11-page count and page identity. If an automated numeral/fraction edit risks damaging the diagram or layout, flag that page `OWNER_MANUAL_EDIT_REQUIRED` with exact page and correction; owner may edit it manually in Canva. Do not rasterize mathematical labels before the manual correction is complete.
+
+## Canva → MP4: preferred production flow
+
+**Yes: this design can be converted to video in this workflow.** First try Canva’s native MP4 export from the existing design. This preserves its own slide layout, artwork, and any Canva-native animations/transitions. Use this path when page duration, audio/narration sync, captions and export quality meet the session contract.
+
+If native MP4 export cannot meet the required timing/cue/audio contract:
+1. Export the 11 existing pages as 1920×1080 PNGs.
+2. Use each exported page image as the actual video scene background. The renderer may add restrained pan/zoom, transitions, narration, captions and timing only.
+3. Do not redraw the pages, replace character artwork, invent a different story, or create generic SVG approximations.
+4. Keep numerals/fractions/labels editable in Canva. If a programmatic edit is unsafe or inaccurate, stop and request manual Canva correction; only render after the corrected export is supplied.
+5. Map every scene to Canva design ID + page number + existing session/video/cue IDs + audio + transcript/captions + source hash.
+6. Run pre-render validation, render, then post-render audio/video/academic QA. A file existing or a successful render is not a pass.
+
+A Canva-exported MP4 is linear: it can display a pause-and-think prompt and reveal an explanation after a timed pause, but it cannot capture student answers, persist progress, provide private hints or run remediation. Those functions remain in the HTML player and video-to-HTML bridge. The video must remain complete and understandable if the bridge is unavailable.
+
+## M05 production guardrails
+
+- Do not assume all 11 pages are one video or one O1 session. Map pages to the six allocated online sessions and the existing cycle/session architecture before rendering.
+- Use only the current approved academic examples. The visual story is motivational; it cannot alter the fraction whole, equal partition, quantity, labels or operation.
+- Do not introduce unlike-denominator addition/subtraction, cross multiplication or formal simplification.
+- The rejected generic HyperFrames prototype is not the design source and must not be reused as the visual foundation.
+- No Canva changes are claimed complete until the saved design is read back and all 11 rendered pages are inspected.
