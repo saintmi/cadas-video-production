@@ -2,7 +2,7 @@
 
 ## G04 Kota Numeria — panduan kerja tunggal
 
-Untuk seluruh pekerjaan Matematika Reguler Kelas 4 (G04-M01–M09), gunakan [G04 Master Plan & Production Control](G04-MASTER-PLAN-AND-CONTROL.md) sebagai satu-satunya panduan operasional, peta konsep Kota Numeria, checklist, dan ledger progres sampai 36 HTML terpadu siap diuji di aplikasi CADAS.
+Untuk seluruh pekerjaan Matematika Reguler Kelas 4 (G04-M01–M09), gunakan [G04 Master Plan & Production Control](G04-MASTER-PLAN-AND-CONTROL.md) sebagai satu-satunya panduan operasional, peta konsep Kota Numeria, checklist, dan ledger progres sampai 9 HTML player tingkat bab yang memuat 36 sesi online terpisah siap diuji di aplikasi CADAS.
 
 Dokumen sumber akademik dan session map tetap menjadi otoritas pada bidangnya masing-masing; master plan mengatur urutan kerja, status, evidence, dan gerbang handoff. Checklist wajib diperbarui setiap sesi kerja.
 
