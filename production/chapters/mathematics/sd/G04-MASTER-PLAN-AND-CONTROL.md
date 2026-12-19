@@ -848,3 +848,5 @@ Decision log (append only):
 5. Record a per-page evidence manifest with `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN` or `STALE`; no rendered preview means `BLOCKED`.
 6. In parallel, verify the academic source for M09's worked example and the intended data values for M08's chart before changing either.
 
+
+- **Additional preview-route blocker (2026-12-19):** Vercel Sandbox desktop could not be started because the connected Hobby plan returned HTTP 402 (`Snapshots Storage usage limit exceeded`). No desktop session was created and no retry was made. This is an environment/plan limit, not a Canva design failure. Use a supported Canva export or an already-authorized preview route; do not delete snapshots or alter billing settings as an unapproved workaround.
