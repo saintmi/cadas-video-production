@@ -438,7 +438,7 @@ A checkbox may be marked `[x]` only when status is PASS and evidence is included
 | NUM-01 | Kota Numeria is one G04 city/world; no “Kota Nara” variant. | PASS | 9 themes reviewed; no Kota Nara string found |
 | NUM-02 | Nara is archive keeper/city guide/coordinator; never city name or sole topic teacher. | PASS | M01 and continuity bridges |
 | NUM-03 | District/local specialist register consistent across all nine themes. | IN_PROGRESS | Master register in section 3.2; verify after M06 PR |
-| NUM-04 | Every theme explicitly locates mission/district inside Numeria. | IN_PROGRESS | M06 explicitly aligned through PR #94 proposal |
+| NUM-04 | Every theme explicitly locates mission/district inside Numeria. | IN_PROGRESS | M06 alignment merged in PR #94 (merge commit e38f591e31627586e9a26c3abcbd20b33f15374b) |
 | NUM-05 | Numeria map, palette, character sheet, logos, location names and visual grammar canonical, age-appropriate and accessible. | IN_PROGRESS | Owner-supplied 15.083s pixel-art teaser reviewed; visual grammar captured in section 3.3; full asset/character bible review remains |
 | NUM-06 | Story language, scene numbers, props, labels and narration agree with raw materials/delivery map; story never alters mathematics. | NOT_STARTED | Per-video storyboard and HTML audit required |
 | NUM-07 | M09 brings together specialists without repeating M04 or adding mathematics. | IN_PROGRESS | M09 continuity bridge present; task verification remains |
@@ -636,7 +636,7 @@ If no Git write is possible, report the exact blocker; do not claim checklist wa
 
 | Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
 |---|---|---|---|---|---|
-| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `db4171e567fbecf2d0049dd2b4e54321736eac97` | Added canonical visual-opener specification based on the owner-uploaded Kota Numeria teaser; defined visual grammar, story placement, teaser-to-chapter-to-session-HTML chain and asset acceptance gates. | Inspected uploaded MP4: H.264 1344×768, AAC, 15.083s; SHA-256 `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d`. Binary not yet in Git; exact destination recorded as pending. | NUM-05, MED-07; new section 3.3 visual opener gates. | Upload binary to canonical assets path; verify repo hash; add manifest reference; validate CI and visual continuity. |
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `c16e992a0c59e0d02dc48196d746d771db3ea96e` | Added canonical visual-opener specification based on the owner-uploaded Kota Numeria teaser; defined visual grammar, story placement, teaser-to-chapter-to-session-HTML chain and asset acceptance gates. | Uploaded MP4 verified locally: 16,303,167 bytes; H.264 1344×768; AAC; 15.083333s; SHA-256 `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d`. PR #95 CI run 50433020135: 7/7 jobs PASS at head `c16e992a...`. PR #94 CI run 50431200373: 7/7 jobs PASS and merged as `e38f591e31627586e9a26c3abcbd20b33f15374b`. Binary still not in Git; connector has no binary upload action accepting this local file. | NUM-03/04 updated for merged M06 alignment; NUM-05, MED-07; section 3.3 visual opener gates. | Resolve PR #95 base synchronization after PR #94 merge; transfer MP4 through supported Git binary path, verify repository hash; refresh CI and link checks. |
 
 ---
 
@@ -658,7 +658,7 @@ Decision log (append only):
 | ID | Issue | Affected IDs | Decision owner | Decision / date | Evidence | Downstream rebuild |
 |---|---|---|---|---|---|---|
 | DEC-001 | Numeria identity: one city; Nara is guide, not city | G04-M01–M09 | CADAS owner | Captured in plan 2026-12-19; no “Kota Nara” variant | 9 themes + 9 raw materials inspected; no “Kota Nara” in the 18 canonical docs | Scan generated story assets |
-| DEC-002 | M06 theme explicitly embeds expedition in Numeria | G04-M06 | CADAS owner/repo gate | PR #94 proposed; not merged at this plan baseline | PR #94 | Re-pin theme after merge; rebuild affected media/HTML |
+| DEC-002 | M06 theme explicitly embeds expedition in Numeria | G04-M06 | CADAS owner/repo gate | PR #94 merged after required CI PASS on 2026-12-19 (merge commit e38f591e31627586e9a26c3abcbd20b33f15374b) | PR #94 | Re-pin theme after merge; rebuild affected media/HTML |
 
 ---
 
