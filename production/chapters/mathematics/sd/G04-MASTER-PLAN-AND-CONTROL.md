@@ -1,0 +1,602 @@
+# G04 MASTER PLAN & PRODUCTION CONTROL
+## Matematika Reguler SD Kelas 4 — Kota Numeria
+**Single operational guide from source audit to 36 final integrated student HTML sessions**
+
+- Repository: `saintmi/cadas-video-production`
+- Scope: G04-M01 through G04-M09 only; Mathematics Regular, SD Grade 4.
+- Current control status: `ACTIVE_PLAN / HTML_CANDIDATE_NOT_RELEASED`
+- Baseline checked: 2026-12-19.
+- Owner decision authority: CADAS owner; academic approval remains a separate evidence-backed gate.
+- This guide is the single operational entry point and progress-control surface for G04. It does **not** duplicate or replace chapter academic source files or the canonical session map.
+
+> **Non-negotiable:** Every work session must update this document's Progress Ledger and the affected checklist rows in the same change/PR. Never mark a task complete from intention, generated file presence, CI alone, or a verbal assertion. Completion requires a reproducible evidence pointer.
+
+---
+
+# 0. Mission and definition of done
+
+Deliver **36 complete, student-safe, integrated HTML learning sessions** for G04 in the production repository, derived from the approved source chain, automatically backtested, and packaged with deterministic provenance. Only after the G04 production candidate meets its gates may it be ingested/trialled in `saintmi/cadas-cara-cerdas`. G04 is not considered released merely because its HTML files exist or a CI run passes.
+
+## 0.1 Two distinct finish lines
+
+### Finish line A — Production-complete HTML candidate
+All 36 online session HTML files exist and meet the requirements in sections 7–10; all 12 manual clinics have teacher-facing delivery evidence/instructions (not a student HTML requirement); source traceability and privacy checks pass; complete automated backtests, HTML player tests, accessibility checks, manifests/hashes/provenance and a reproducible package exist. The production output may be labelled `HTML_CANDIDATE_READY_FOR_APP_TRIAL`, not released.
+
+### Finish line B — Authorized use in CADAS application
+The candidate from Finish line A is ingested into the existing CADAS app through the documented, safe ingest path; storage/access/privacy checks pass; teacher and student trial evidence exists; issues are corrected and retested; owner records the decision to authorize use. Deployment/release must follow the existing application release controls. No production deployment, public publication, or automatic Full Release is authorized by this plan.
+
+## 0.2 Definition of a complete integrated HTML session
+
+Each online session is one standalone student-safe HTML experience with:
+1. Session identity, chapter/cycle/role and source revision.
+2. Student-facing objective and age-appropriate concept explanation appropriate to O1/O2/O3 role.
+3. Required session-specific video segment embedded where its source contract specifies; graceful learning path if video cannot play.
+4. Guided learning task, immediate response capture, staged hints and explanatory feedback.
+5. Independent item(s) and a distinct transfer item/task; never expose teacher keys/rubrics.
+6. Local progress/resume behavior and robust completion evidence according to the player contract.
+7. Keyboard/touch accessible controls, visible focus, readable contrast, captions/transcript, text alternatives for diagrams and reduced-motion handling.
+8. Student-safe data handling: no privileged keys, private answer sets, teacher rubrics, secret tokens, or unnecessary personal data.
+9. Clear completion state that cannot be falsely awarded by merely starting or watching a video.
+10. Build manifest and provenance: chapter/session IDs, canonical source hashes/revisions, generator version, asset references, output hash, QA result and timestamp.
+
+An HTML file is not complete merely because it renders. It must pass academic-content, instructional, functional, security, accessibility, media, and provenance tests.
+
+---
+
+# 1. Document authority — follow this chain, do not create parallel sources
+
+When sources conflict, follow this order and record the discrepancy; do not silently choose a convenient version.
+
+| Order | Canonical source | Authority | Must not become |
+|---|---|---|---|
+| 1 | [Grade 4–9 session planning](../../../curriculum/mathematics/regular/grade-4-9-session-planning.md) | Cross-grade mapping, prerequisite, scope boundary, cycles, session counts, O1 focus, calendar assumptions, HTML count formula | A chapter script or a second mapping |
+| 2 | Each chapter's `references.md` | Official source pins, curriculum/textbook crosswalk, page locations, source interpretation, CADAS decisions and exclusions | A claim that every item is already externally approved |
+| 3 | Each chapter's `raw-materials.md` | Sole academic content: concepts, methods, examples, items, answers, validators, misconceptions, hints and feedback | Student-facing teacher answer key |
+| 4 | Each chapter's `thematic-concept.md` | Sole learning experience: story, characters, visual grammar, video plan, sequence, HTML/game mechanics and chapter-specific handoff | A new curriculum mapping or alternative answer key |
+| 5 | [G04 Session Architecture](g04-shared/G04-SESSION-ARCHITECTURE.md) | Compact 48-session allocation and instructional contract | A second session-level prompt list |
+| 6 | [G04 Student Delivery Map](g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md) | Sole maintained session-level student-safe IDs, prompts, hints, feedback, workload estimates, teacher follow-up and evidence | A home for private keys/rubrics/reviewer notes |
+| 7 | [G04 HTML/Video Player Contract](g04-shared/G04-HTML-VIDEO-PLAYER.md) | Integrated delivery, playback/checkpoint, response capture and player behavior | A chapter content source |
+| 8 | This master plan | Operational sequencing, checklist, evidence links, status, blockers, owner decisions and app handoff gates | A replacement for any academic source above |
+| 9 | Generated HTML/video/audio/package | Derived output only; valid only against pinned source hashes | Source of truth for what should be taught |
+
+**Production README rule:** `references.md` = source and mapping; `raw-materials.md` = academic content; `thematic-concept.md` = learning experience. `chapter.json` is machine metadata; each chapter README is an index/status page. Do not make duplicate raw/theme/map documents.
+
+**Single session-map rule:** `G04-SESSION-STUDENT-DELIVERY-MAP.md` is the only maintained session-level map. No separate teacher master map is to be created. Teacher-only keys stay in restricted chapter raw-materials/QA sources. This avoids parallel sources and accidental key leakage.
+
+## 1.1 Change propagation
+
+If a source is changed:
+1. Record the source file, change reason, old/new commit or hash and affected chapter/session IDs.
+2. Update the canonical source first (session planning if allocation/scope changes; references if source interpretation changes; raw materials if academic content changes; thematic concept if story/learning design changes; delivery map if student session prompts/IDs/hints change).
+3. Synchronize the other dependent canonical records in the same PR where practical.
+4. Mark every dependent video, narration, slides, audio, HTML, package and manifest as `STALE — REBUILD REQUIRED`.
+5. Regenerate affected outputs and run chapter + cross-chapter regression.
+6. Close the checklist only when the new output hashes and tests are recorded.
+
+No downstream asset may be patched to conceal an upstream source error.
+
+---
+
+# 2. Project scope and canonical allocation
+
+## 2.1 In scope
+- Grade 4 SD, Mathematics Regular, G04-M01–G04-M09.
+- 12 cycles, 48 sessions total.
+- 36 online sessions / 36 integrated student HTML files.
+- 12 manual Teacher Clinics.
+- Kota Numeria narrative continuity across all nine chapters.
+- Video/audio/slides and HTML generation, automated QA, manifests and controlled app handoff.
+- Academic/source audit, teacher/student-safe data boundary, accessibility, technical tests and pilot evidence.
+
+## 2.2 Out of scope
+- G05–G09, TKA, Bahasa Indonesia, IPA/IPAS.
+- Expanding an M01–M09 curriculum boundary because a story or template suggests it.
+- Generating extra HTML per chapter without a prior session-planning decision.
+- Treating a video, Canva deck or game score as a substitute for the complete HTML lesson.
+- Publishing to YouTube or releasing to production CADAS app merely because production artifacts pass CI.
+- Inventing new student-facing competencies, answer conventions, shortcuts or source citations.
+
+## 2.3 Canonical chapter and session count
+
+| Chapter | Academic domain | Cycles | Online O1/O2/O3 | Manual | Total sessions | Integrated HTML |
+|---|---|---:|---:|---:|---:|---:|
+| G04-M01 | Bilangan cacah sampai 10.000 | 1 | 3 | 1 | 4 | 3 |
+| G04-M02 | Penjumlahan dan pengurangan sampai 1.000 | 2 | 6 | 2 | 8 | 6 |
+| G04-M03 | Perkalian dan pembagian sampai 100 | 2 | 6 | 2 | 8 | 6 |
+| G04-M04 | Faktor, kelipatan, pola, nilai belum diketahui | 1 | 3 | 1 | 4 | 3 |
+| G04-M05 | Pecahan awal, desimal, persen | 2 | 6 | 2 | 8 | 6 |
+| G04-M06 | Pengukuran baku dan estimasi | 1 | 3 | 1 | 4 | 3 |
+| G04-M07 | Geometri datar dan ruang awal | 1 | 3 | 1 | 4 | 3 |
+| G04-M08 | Data dan representasi | 1 | 3 | 1 | 4 | 3 |
+| G04-M09 | Pemecahan masalah terpadu | 1 | 3 | 1 | 4 | 3 |
+| **TOTAL** | | **12** | **36** | **12** | **48** | **36** |
+
+Baseline formula: `integrated HTML count = online sessions = cycles × 3`. Session counts are from mandatory session planning and G04 session architecture. Do not infer a video count from the number of HTMLs; session-specific video plans are separately reconciled with the delivery map.
+
+## 2.4 Per-session instructional contract
+
+- **O1 — Explain:** teach the concept explicitly; objective, concrete-to-symbolic explanation, accurate worked example, correct method and limits, misconception, understanding check. Never replace with a quiz/drill.
+- **O2 — Guided Practice:** guided work from simple to moderate, progressive hints and step-level explanatory feedback.
+- **O3 — Apply & Reason:** context, alternate representation, reasoning, transfer and justified decisions. Do not introduce an untaught concept.
+- **Manual Teacher Clinic:** diagnose evidence, address misconceptions, intervention, student explanation, recheck/transfer. Session duration is 60 minutes; teacher direct explanation/demo at most 15 minutes. Session estimates are not validated learner timings until trial measurement.
+
+---
+
+# 3. Kota Numeria — master story and world bible
+
+## 3.1 World identity
+**Numeria is the one shared city/world of Grade 4 mathematics.** The nine G04 chapters are districts, public services, studios or missions within the same city. The student is the recurring problem-solver who receives assignments, explores districts and helps Numeria function. A chapter theme may have a distinct local setting, but it must remain visibly and narratively inside Kota Numeria.
+
+**Nara is not the city.** Nara is the recurring archive keeper / city guide / coordinator introduced in M01. She may deliver a brief mission dispatch, connect chapters or receive a report. She must not replace the chapter specialist, teach every topic, or introduce new mathematics. Do not use “Kota Nara” as an alternative city/world name.
+
+## 3.2 Character and district continuity register
+
+| Chapter | District / mission identity | Local specialist | Academic role represented | Handoff |
+|---|---|---|---|---|
+| M01 | Operasi Arsip Rahasia — Buka Kode Kota Numeria | Nara, penjaga arsip | Bilangan, nilai tempat, nol, komposisi/dekomposisi, banding/urut, estimasi kewajaran | Correct archive codes allow warehouse stock records to be read |
+| M02 | Misi Gudang Numeria — Selamatkan Persediaan Kota | Danu, koordinator gudang | Addition/subtraction as quantity change, regrouping, strategy and stock stories | Warehouse report is sent to factory |
+| M03 | Pabrik Paket Numeria — Susun, Bagi, Kirim | Dira, perancang lini produksi | Equal groups, arrays, partitive/quotitive division, remainder interpretation | Factory report points to festival/pattern systems |
+| M04 | Kota Numeria — Festival Pola dan Mesin Kelipatan | Bima, teknisi festival | Factors, multiples, additive patterns, unknown values within Grade 4 boundary | Pattern/festival systems feed later city tasks; do not introduce formal KPK/FPB |
+| M05 | Studio Rasa Numeria — Resep, Potongan, dan 100 Kotak | Lila, penjaga studio | Equal whole/parts, same-denominator comparison, equivalence, visual fraction-decimal-percent links | Studio sends recipe/portion data to city logistics |
+| M06 | Ekspedisi Numeria: Kota Presisi — Ukur, Timbang, Bangun | Raka, ketua ekspedisi | Length, mass, estimation, area via square units, volume via unit cubes | Measurements support district layouts and festival preparation |
+| M07 | Studio Desain Numeria — Bangun Kota dari Bentuk | Timo, arsitek kota | 2D shape properties, composition/decomposition, familiar 3D form retrieval | Design plans are sent to data newsroom |
+| M08 | Detektif Data Numeria — Pecahkan Misteri dari Angka | Sita, reporter muda | Tables, pictograms, bar charts, evidence-bounded claims | Data report informs final city mission |
+| M09 | Misi Besar Numeria — Selamatkan Festival Kota | Nara as city coordinator + specialists above | Integration/transfer of previously taught M01–M08 competencies only | Culmination; no new mathematics |
+
+**Continuity rules**
+- Story is a memory aid and motivation; mathematics is always authoritative.
+- Dialogue, props, quantities, dates, labels and diagrams may never alter an item stem or mathematical condition.
+- A story transition may be changed to repair continuity; an academic task may not be changed without updating raw materials and delivery map.
+- Keep local specialists stable. Nara appears briefly at the opening/closing where helpful; do not crowd every frame with every character.
+- Visual motifs: archive code/scanner; warehouse stock-board; packaging array/factory; festival pattern systems; fraction studio/equal portions; field measuring expedition; architecture studio; newsroom/evidence board; festival command board.
+- Numeria map, logo and district colors must use approved CADAS visual identity. Avoid redesigning brand assets independently; use the existing official logo asset/source.
+
+## 3.3 Story and academic boundaries per chapter
+
+- **M01:** bilangan 0–9.999 uses up to four place positions; exactly 10.000 must explicitly show the fifth ten-thousands position. Do not import addition/subtraction/multiplication/division/factors/multiples as core chapter competencies. Rounding to tens/hundreds in CADAS examples is contextual estimation application, not an asserted formal textbook subchapter/mastery requirement; midpoint conventions require approval before scored use.
+- **M02:** quantity changes, addition/subtraction within the mapped range, place-value regrouping and contextual strategy. Compensation remains a candidate, not approved Cara Cepat until test + review.
+- **M03:** multiplication/division within the mapped boundary; equal groups/arrays; partitive and quotitive division; remainder must be interpreted in the story. Respect recorded source boundary and CP/textbook discrepancy; do not silently expand number range.
+- **M04:** simple factors, multiples, additive/increasing/decreasing patterns and missing values. No formal prime factorization, algorithmic KPK/FPB, powered patterns, formal algebra, or negative numbers.
+- **M05:** same whole/equal partitions; same-denominator comparisons; model-based equivalent fractions; fraction/decimal/percent examples only where mathematically and developmentally supported by source. Do not generalize arbitrary fractions to terminating decimals or introduce discount formulas.
+- **M06:** length, mass, estimate, area by equal square units, volume by unit cubes. Do not mix physical quantity or use a number-only conversion trick. Real-object tolerances are set from actual object/tool by teacher; never invent a universal tolerance.
+- **M07:** classify 2D shapes by properties independent of orientation; compose/decompose; familiar solid-shape retrieval only. Formal cube-property inference item Q07 remains excluded/HOLD unless sources and review explicitly authorize it.
+- **M08:** read table title/categories/units; apply pictogram legend; read bar-chart scale; limit conclusions to observed/sampled respondents. No formal probability/statistics chapter added.
+- **M09:** integrated transfer using previously taught domains only; no new formula/operation/measurement rule/shape property. The proposed 0–3 rubric remains `PENDING_ASSESSMENT_POLICY_REVIEW` until formally approved.
+
+---
+
+# 4. Correct references and source traceability
+
+## 4.1 Primary curriculum references
+The cross-grade session plan is pinned to:
+- BSKAP, *Panduan Mata Pelajaran Matematika Fase A–F*, 2025: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+
+For completeness, the session-planning document also retains TKA references, but TKA is outside this G04 Regular project:
+- Perka BSKAP 047/H/AN/2025: https://pusmendik.kemendikdasmen.go.id/tka/files/09159.pdf
+- TKA SD portal: https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/
+- TKA SMP portal: https://pusmendik.kemendikdasmen.go.id/tka/kerangka/smp/
+
+## 4.2 Chapter-level traceability requirement
+For every student-facing statement, explanation, worked example, visual model, video line, hint, feedback, independent item, transfer item and answer key:
+- identify its origin in official source (source title/version/page/section), or label it `CADAS-authored instructional example`;
+- record correct chapter/session/item ID;
+- verify math and units independently;
+- verify grade suitability and prerequisite availability;
+- mark source-based vs contextual adaptation vs CADAS-authored; never imply a CADAS-authored example is a textbook quotation or mandated CP;
+- retain teacher-only answers/rubrics in restricted raw-materials/QA paths, never in student delivery data or HTML bundle.
+
+Each G04 `references.md` is the chapter-specific crosswalk. A chapter crosswalk verification does not itself prove every item was reviewed. Item-level audit is mandatory.
+
+---
+
+# 5. Canonical G04 source links — all nine dossiers
+
+| Chapter | References | Raw materials | Thematic concept | Chapter index |
+|---|---|---|---|---|
+| M01 | [references](g04-m01/references.md) | [raw](g04-m01/raw-materials.md) | [theme](g04-m01/thematic-concept.md) | [README](g04-m01/README.md) |
+| M02 | [references](g04-m02/references.md) | [raw](g04-m02/raw-materials.md) | [theme](g04-m02/thematic-concept.md) | [README](g04-m02/README.md) |
+| M03 | [references](g04-m03/references.md) | [raw](g04-m03/raw-materials.md) | [theme](g04-m03/thematic-concept.md) | [README](g04-m03/README.md) |
+| M04 | [references](g04-m04/references.md) | [raw](g04-m04/raw-materials.md) | [theme](g04-m04/thematic-concept.md) | [README](g04-m04/README.md) |
+| M05 | [references](g04-m05/references.md) | [raw](g04-m05/raw-materials.md) | [theme](g04-m05/thematic-concept.md) | [README](g04-m05/README.md) |
+| M06 | [references](g04-m06/references.md) | [raw](g04-m06/raw-materials.md) | [theme](g04-m06/thematic-concept.md) | [README](g04-m06/README.md) |
+| M07 | [references](g04-m07/references.md) | [raw](g04-m07/raw-materials.md) | [theme](g04-m07/thematic-concept.md) | [README](g04-m07/README.md) |
+| M08 | [references](g04-m08/references.md) | [raw](g04-m08/raw-materials.md) | [theme](g04-m08/thematic-concept.md) | [README](g04-m08/README.md) |
+| M09 | [references](g04-m09/references.md) | [raw](g04-m09/raw-materials.md) | [theme](g04-m09/thematic-concept.md) | [README](g04-m09/README.md) |
+
+Shared controls:
+- [Session architecture](g04-shared/G04-SESSION-ARCHITECTURE.md)
+- [Student delivery map — sole maintained session map](g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md)
+- [HTML/video player contract](g04-shared/G04-HTML-VIDEO-PLAYER.md)
+- [Cross-chapter coherence QA](g04-shared/qa/G04-CROSS-CHAPTER-COHERENCE.md)
+- [Integrated audit](G04-INTEGRATED-AUDIT.md)
+- [Chapter registry](../CHAPTER-REGISTRY.md)
+- [Production README / source authority](../../README.md)
+- [Cross-grade session planning](../../../curriculum/mathematics/regular/grade-4-9-session-planning.md)
+
+---
+
+# 6. Execution roadmap to full integrated HTML
+
+Work in chapter order M01 → M09, but allow bounded parallel work only for independent audit/test tasks. Do not parallel-edit one canonical source file or competing versions of the same session. Academic prerequisites must be completed before dependent chapters are marked ready.
+
+## Phase 0 — Establish and pin baseline
+Outputs: this master document, source SHA/revision inventory, existing output inventory, 36-session build inventory, decision log and current CI baseline.
+Exit: all sources and generated assets are pinned to a reproducible revision; candidate-vs-final distinction is explicit.
+
+## Phase 1 — Academic source lock
+For each chapter:
+1. Read current `references.md`, `raw-materials.md`, `thematic-concept.md` in full.
+2. Reconcile source/curriculum mapping and explicit inclusions/exclusions.
+3. Audit every worked example, prompt, item, correct answer, distractor, hint and feedback.
+4. Check numerical accuracy, units, alternate valid answers, boundary cases, developmental suitability and prerequisites.
+5. Confirm no teacher-only answer/rubric is student-exportable.
+6. Resolve documented holds; retain exclusions until valid source/approval is recorded.
+7. Record qualified external/academic review separately from internal QA.
+Exit: chapter source internally coherent, item-level traceable and has explicit review disposition; no hidden HOLD material enters generation.
+
+## Phase 2 — Numeria learning design lock
+For each chapter:
+1. Verify city/district/character role and continuity.
+2. Verify thematic mechanics directly represent the academic competency.
+3. Confirm every video segment maps to an online session and its matching HTML.
+4. Confirm O1/O2/O3 sequence and manual clinic handoff.
+5. Verify worked-example values differ from guided/independent/transfer values as required by delivery map.
+6. Check video narration, storyboard, slide plan, diagram labels, caption/transcript and visual directions.
+Exit: pinned thematic design and session media plan with no academic divergence.
+
+## Phase 3 — Session contract reconciliation
+For all 36 online rows and 12 manual rows:
+1. Validate unique IDs, cycle and chapter mapping.
+2. Validate prerequisite chain.
+3. Validate video ID, guided HTML ID, independent ID and transfer ID.
+4. Validate student prompt, hint 1/2/3, explanatory feedback, evidence and teacher follow-up.
+5. Check each O1/O2/O3 instructional role.
+6. Check 60-minute manual clinic and teacher explanation <=15 minutes.
+7. Check estimated workload for plausibility; learner timing still needs trial.
+Exit: one consistent student delivery map; raw/theme rows synchronize to it; no second maintained map.
+
+## Phase 4 — Video/audio production candidate
+For every planned video ID:
+1. Produce storyboard with complete worked example, prompt, mathematical reasoning, error beat, answer check and transition.
+2. Produce narration script and TTS audio using approved voice/provider configuration.
+3. Create slides/visuals in approved production route; preserve Numeria design bible and official logo.
+4. Generate captions/subtitles and transcript.
+5. Validate all spoken numbers, symbols, operations, names, units, formula reading and page mapping.
+6. Render/assemble session-specific media. A chapter playlist may compile segments but cannot replace per-session IDs.
+7. Run pre-render and post-render QA; measure actual duration; compare audio/video durations; verify no silent gaps, cuts, wrong slide order or unsupported answer key.
+8. Save final media hash and source provenance.
+Exit: each video ID has usable, checked media assets and all 36 required session media slots are accounted for (a no-video exception is allowed only if authoritative source explicitly states so).
+
+## Phase 5 — Full HTML generation
+For each of 36 online sessions:
+1. Generate one standalone integrated HTML from pinned source and delivery map.
+2. Embed correct session-specific video or approved media fallback.
+3. Include full teach/guide/independent/transfer flow appropriate to O1/O2/O3.
+4. Capture learner responses and provide staged hints and explanatory feedback.
+5. Persist progress/resume locally using player contract.
+6. Protect teacher-only keys/rubrics.
+7. Include captions/transcript and accessible math/visual descriptions.
+8. Include safe completion rules, error handling and graceful media failure state.
+9. Generate build manifest and SHA-256 hash.
+Exit: exactly 36 unique HTML files, one for every online session ID; no missing/duplicate IDs, stale source revision or teacher-only leakage.
+
+## Phase 6 — Automated QA and regression
+Run at least:
+- Source schema/required-field validation.
+- Session-map count/uniqueness/prerequisite/role check.
+- Math fixtures including edge values, zeros, regrouping, remainders, equivalence and measurement units.
+- Item/answer-key/feedback consistency checks.
+- Cross-chapter scope, prerequisite and item-overlap checks.
+- Numeria character/district continuity scan.
+- HTML build, static validation, script/runtime errors and asset-reference checks.
+- Student-safe export scan; secret/teacher-key/rubric leakage tests.
+- Keyboard, touch, focus, contrast, captions/transcript, alt text, reduced-motion checks.
+- Browser tests for player, checkpoints, answer capture, completion, resume/local persistence and failed media.
+- Manifest/source-hash/output-hash/provenance checks.
+- Package reproducibility and integrity checks.
+Exit: every required gate PASS or a documented non-release HOLD. No P0/P1 defects remain in candidate.
+
+## Phase 7 — Internal candidate audit
+1. Review all 36 HTML files, not sample files only.
+2. Verify every video is correctly embedded and matches lesson/session.
+3. Verify every session academic sequence, answer explanation and evidence.
+4. Reconcile production report with actual file inventory and hashes.
+5. Publish internal candidate package/status as `HTML_CANDIDATE_READY_FOR_APP_TRIAL` only when gates pass.
+Exit: package ready for app trial, not automatically approved for release.
+
+## Phase 8 — CADAS app handoff and trial
+Target application: [saintmi/cadas-cara-cerdas](https://github.com/saintmi/cadas-cara-cerdas). No app code changes are part of this plan until production candidate passes and handoff requirements are reviewed.
+1. Confirm app ingest contract, permitted package type, authentication, role checks and private media handling.
+2. Validate source commit, package manifest and every file/hash before ingest.
+3. Ingest to non-production/trial path first; never overwrite active learning content without versioned rollback.
+4. Verify RLS, teacher/student role separation, media authorization and signed/private assets.
+5. Run teacher trial(s) and student trial(s) using actual candidate HTML.
+6. Capture results, device/browser context, completion, errors, misunderstandings, workload and feedback.
+7. Fix findings at source, rebuild affected outputs, rerun regression, re-ingest a new version.
+8. Record owner authorization before production/full release.
+Exit: owner-approved release evidence exists. Production deployment is governed by main app repo release policy.
+
+---
+
+# 7. Master checklist — update every work session
+
+**Status vocabulary**
+- `NOT_STARTED`: not yet examined.
+- `IN_PROGRESS`: being worked; no completion claim.
+- `PASS`: acceptance criteria satisfied and evidence linked.
+- `HOLD`: blocked by source, decision, review, dependency or risk.
+- `FAIL`: tested and did not meet criteria.
+- `STALE`: prior PASS invalidated by changed source/output/dependency.
+- `N/A`: explicitly not applicable with reason.
+
+A checkbox may be marked `[x]` only when status is PASS and evidence is included.
+
+## 7.1 Governance and source baseline
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| GOV-01 | Master plan is versioned in this G04 directory and linked from directory entry point. | IN_PROGRESS | This PR |
+| GOV-02 | Registry matches exactly 9 G04 chapter dossiers M01–M09. | PASS | Chapter Registry; tree inventory confirms 9 dossiers |
+| GOV-03 | Authority chain and no-duplicate-source rule confirmed against production README and G04 shared README. | PASS | Both source documents read; one maintained student delivery map |
+| GOV-04 | Pin current session planning, registry, nine references/raw/theme, session architecture, delivery map, player contract and cross-chapter QA revisions. | IN_PROGRESS | Full SHA ledger required |
+| GOV-05 | Inventory generated output and identify candidate/stale/final status by session ID and hash. | IN_PROGRESS | 18 Dec manifest: 36 candidate HTML, not released |
+| GOV-06 | Reconcile current G04 branches/PRs; no conflicting branch or parallel source edit. | IN_PROGRESS | PR #94 open at baseline |
+| GOV-07 | Checklist and Progress Ledger updated on every work session and PR. | IN_PROGRESS | Mandatory protocol in section 11 |
+
+## 7.2 Academic/source audit — all 9 chapters
+
+| ID | Chapter | Acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|---|
+| AC-M01 | M01 | Bilangan/place value/zero/10.000 boundary; estimate caveat; all items, hints, keys and edge cases traceable; no operations/factors in M01. | IN_PROGRESS | Raw/theme read; item audit and external review remain |
+| AC-M02 | M02 | Addition/subtraction range, regrouping, context, compensation candidate boundaries; arithmetic and feedback verified. | IN_PROGRESS | Raw/theme read; compensation not approved shortcut |
+| AC-M03 | M03 | Multiplication/array, partitive vs quotitive division, remainder decisions, number-range boundary; validate item/key variants. | IN_PROGRESS | Raw/theme read; source/CP discrepancy retained |
+| AC-M04 | M04 | Factors/multiples/patterns/unknown values only within G04 mapping; no formal KPK/FPB/algebra/negative numbers. | IN_PROGRESS | Raw/theme read; factor-pair scan not approved shortcut |
+| AC-M05 | M05 | Same whole/equal partition, equivalent fractions, decimal/percent limits; no unsupported conversion generalization. | IN_PROGRESS | Raw/theme read; item audit remains |
+| AC-M06 | M06 | Length/mass/area/volume distinct; conversion and measurement tolerances source-correct; no number-only shortcut. | IN_PROGRESS | Raw/theme read; Numeria alignment in PR #94 |
+| AC-M07 | M07 | Shape properties/classification and composition; familiar solids retrieval only; Q07 remains excluded/HOLD. | HOLD | Raw/theme read; Q07 exclusion retained |
+| AC-M08 | M08 | Table/pictogram/bar-chart legends/scales correct; conclusions bounded by sample/respondents; no formal probability. | IN_PROGRESS | Raw/theme read; item-level check remains |
+| AC-M09 | M09 | Integration tasks use prior competencies only; cross-domain reasoning and keys verified; rubric pending policy approval. | HOLD | Raw/theme read; rubric PENDING_ASSESSMENT_POLICY_REVIEW |
+
+## 7.3 Numeria world bible and thematic continuity
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| NUM-01 | Kota Numeria is one G04 city/world; no “Kota Nara” variant. | PASS | 9 themes reviewed; no Kota Nara string found |
+| NUM-02 | Nara is archive keeper/city guide/coordinator; never city name or sole topic teacher. | PASS | M01 and continuity bridges |
+| NUM-03 | District/local specialist register consistent across all nine themes. | IN_PROGRESS | Master register in section 3.2; verify after M06 PR |
+| NUM-04 | Every theme explicitly locates mission/district inside Numeria. | IN_PROGRESS | M06 explicitly aligned through PR #94 proposal |
+| NUM-05 | Numeria map, palette, character sheet, logos, location names and visual grammar canonical, age-appropriate and accessible. | NOT_STARTED | Consolidated visual asset review needed |
+| NUM-06 | Story language, scene numbers, props, labels and narration agree with raw materials/delivery map; story never alters mathematics. | NOT_STARTED | Per-video storyboard and HTML audit required |
+| NUM-07 | M09 brings together specialists without repeating M04 or adding mathematics. | IN_PROGRESS | M09 continuity bridge present; task verification remains |
+
+## 7.4 Session-map and instructional design reconciliation
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| SES-01 | Exactly 12 cycles / 48 sessions / 36 online / 12 manual. | PASS | Session planning + G04 architecture |
+| SES-02 | Exactly 36 unique online IDs and 12 unique manual IDs. | IN_PROGRESS | Canonical delivery map; automated report required |
+| SES-03 | Each O1 includes concept explanation and worked example. | IN_PROGRESS | Per-session content audit required |
+| SES-04 | Each O2 includes guided task, three-stage hints and explanatory feedback. | IN_PROGRESS | Per-session content audit required |
+| SES-05 | Each O3 includes application/reasoning/transfer without new concept. | IN_PROGRESS | Per-session content audit required |
+| SES-06 | Guided vs independent vs transfer items distinct where required; numbers/roles/context validated. | IN_PROGRESS | Per-session item-role audit required |
+| SES-07 | Manual clinics have intervention, evidence and recheck; explanation <=15/60 minutes. | IN_PROGRESS | Map contains estimates; timed pilot pending |
+| SES-08 | Raw/theme session addenda synchronize with sole student delivery map. | IN_PROGRESS | Automated row-level report required |
+| SES-09 | Workload estimates tested with learners; estimates not presented as measured results. | NOT_STARTED | Trial evidence required |
+
+## 7.5 Video, narration, audio and visual assets
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| MED-01 | All 36 online media slots accounted for with correct ID and disposition. | IN_PROGRESS | 18 Dec manifest: 1 generated, 35 pending |
+| MED-02 | Required video has storyboard with worked example, reasoning, misconception, feedback and handoff. | IN_PROGRESS | Per-session artifact audit required |
+| MED-03 | Narration scripts validated against source and spoken numbers/symbols. | IN_PROGRESS | Per-session TTS/script QA required |
+| MED-04 | Approved TTS voice/provider, audio duration and hash recorded. | IN_PROGRESS | Charon/Gemini manifest for M01-C1-O1 only |
+| MED-05 | Slide mapping, diagrams, captions, transcript and labels pass. | IN_PROGRESS | Per-session QA required |
+| MED-06 | Media durations, sync, integrity and hashes pass. | IN_PROGRESS | 1 candidate media; 35 pending per baseline |
+| MED-07 | Asset provenance/rights recorded; official CADAS logo used. | NOT_STARTED | Audit required |
+| MED-08 | No video leaks private answer to independent/transfer assessment. | IN_PROGRESS | Automated scan + manual QA required |
+
+## 7.6 Integrated student HTML — 36 sessions
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| HTML-01 | Exactly 36 standalone student HTML files, one for every canonical online session. | IN_PROGRESS | Manifest: 36 candidate files, 18 Dec 2026 |
+| HTML-02 | Every HTML built from pinned raw/theme/delivery revisions; no stale source. | IN_PROGRESS | Cross-check source hashes required |
+| HTML-03 | Correct session video embedded; checkpoint pause/resume works. | IN_PROGRESS | M01-C1-O1 browser smoke PASS; 35 pending |
+| HTML-04 | O1/O2/O3 teaching/practice/transfer flow complete and role-appropriate. | IN_PROGRESS | Full 36-session content review |
+| HTML-05 | Response capture, validation, explanatory feedback and retry correct. | IN_PROGRESS | Full item backtest |
+| HTML-06 | Local persistence/resume, completion and evidence reliable; no false completion. | IN_PROGRESS | Candidate browser smoke for one session |
+| HTML-07 | Visuals/captions/transcripts have accessible equivalents. | IN_PROGRESS | Per-session accessibility audit |
+| HTML-08 | Keyboard/touch/focus/contrast/reduced-motion pass. | IN_PROGRESS | Full browser/accessibility matrix |
+| HTML-09 | No keys/rubrics/secrets or privileged backend assumptions in HTML. | IN_PROGRESS | Security/export scan |
+| HTML-10 | Assets local or approved secure URLs; no broken/orphan media. | IN_PROGRESS | Package reference audit |
+| HTML-11 | Reproducible build or recorded permitted nondeterminism; SHA-256 per file. | IN_PROGRESS | Manifest/hash verification |
+| HTML-12 | 36-session manifest, inventory, source commit and QA evidence complete. | IN_PROGRESS | Candidate summary exists; final validation needed |
+
+## 7.7 Automated QA, security, accessibility and regression
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| QA-01 | Registry/planning reconcile to 9 chapters, 12 cycles, 48 sessions, 36 online HTML. | PASS | Source figures reconcile |
+| QA-02 | Math regression fixtures and answer/hint/feedback validators pass. | IN_PROGRESS | Historical 81-fixture count needs current run/report link |
+| QA-03 | Chapter/cross-chapter scope, prerequisite, duplicate-item scans pass. | IN_PROGRESS | QA source exists; current run evidence needed |
+| QA-04 | Numeria continuity/naming scan passes across student/story assets. | IN_PROGRESS | 18 canonical source docs scanned; generated outputs pending |
+| QA-05 | HTML validation, browser runtime, asset/console/network checks pass for 36. | IN_PROGRESS | Candidate browser smoke for one session |
+| QA-06 | Student-safe export, teacher-key/rubric/secret leakage checks pass. | IN_PROGRESS | Full 36 HTML/package scan required |
+| QA-07 | RLS/privacy/authorization/media access pass in target environments. | IN_PROGRESS | Link current CI; app trial pending |
+| QA-08 | Accessibility testing passes across session templates and representative content. | IN_PROGRESS | Current evidence required |
+| QA-09 | Provenance, hashes, deterministic rebuild and stale-source detection pass. | IN_PROGRESS | Candidate summary; reproducibility proof required |
+| QA-10 | Any P0/P1 defect blocks candidate-ready until fixed and revalidated. | PASS | Blocking policy in this plan |
+
+## 7.8 Production package and internal handoff
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| PKG-01 | Exactly 36 HTML and referenced assets exist; no missing/extra session IDs. | IN_PROGRESS | Candidate inventory reports 36; verify paths/hashes |
+| PKG-02 | Manifest lists source revisions, generator, output/media hashes, QA and timestamps. | IN_PROGRESS | Existing candidate summary is partial |
+| PKG-03 | Clean rebuild reproduces package hash or documents expected changes. | NOT_STARTED | Rebuild/repro test needed |
+| PKG-04 | Internal audit checks all 36 sessions, not sample-only. | NOT_STARTED | Audit ledger needed |
+| PKG-05 | Candidate status becomes `HTML_CANDIDATE_READY_FOR_APP_TRIAL` only when all Finish A gates pass. | HOLD | Current `HTML_CANDIDATE_NOT_RELEASED` |
+
+## 7.9 CADAS app integration and trial
+
+| ID | Task / acceptance criteria | Status | Evidence / last update |
+|---|---|---|---|
+| APP-01 | Verify app package-ingest contract and compatibility before ingest. | NOT_STARTED | App repo audit required after Finish A |
+| APP-02 | Verify authenticated ingest/private storage/signed URLs/RLS/role separation. | NOT_STARTED | Target app trial evidence required |
+| APP-03 | Ingest to isolated trial version; active content untouched and rollback exists. | NOT_STARTED | No app ingest recorded |
+| APP-04 | Teacher trial completed and documented with actual candidate HTML. | NOT_STARTED | Evidence required |
+| APP-05 | Student trial completed and documented with actual candidate HTML. | NOT_STARTED | Evidence required |
+| APP-06 | Trial findings fixed at source; affected package rebuilt and regressions pass. | NOT_STARTED | Evidence required |
+| APP-07 | Owner authorizes use/release with exact source/package SHA and scope. | HOLD | Never inferred from CI or trial |
+| APP-08 | Main app release policy followed; no production deploy from this repo. | NOT_STARTED | App release evidence required |
+
+---
+
+# 8. Current baseline — evidence, not assumptions
+
+Last recorded shared summary at `g04-shared/outputs/g04-html-v4c-manifest.summary.json`:
+- Generated: 2026-12-18T07:15:06Z.
+- Status: `HTML_CANDIDATE_NOT_RELEASED`.
+- Build backtest: PASS.
+- Expected online HTML: 36; standalone HTML candidates: 36; manual sessions: 12.
+- Chapters: 9.
+- Video assets generated: 1; pending: 35.
+- Browser smoke: PASS for a candidate media/checkpoint flow, including pause, response capture, resume and local persistence.
+- Media record: M01-C1-O1, candidate v4c MP4; duration 415,500 ms; audio 415,470 ms; voice Charon; source manifest/hash details retained in summary.
+- Academic approval: PENDING.
+- Teacher trials: PENDING.
+- Student trials: PENDING.
+- Application ingestion: PENDING.
+- Durable media storage: PENDING.
+- Full release: NOT_AUTHORIZED.
+
+**Interpretation:** this proves a 36-file HTML candidate baseline and one session's media/browser evidence. It does not prove 36 videos exist or that all 36 HTMLs have been reviewed individually. All wider claims remain pending until current run/artifacts are linked.
+
+G04 integrated audit records an internal content-audit disposition, but explicitly leaves external academic review, academic/owner approval and learner pilot as separate release gates. Preserve that distinction.
+
+---
+
+# 9. Release gates and defect severity
+
+## 9.1 Severity
+- **P0 — Critical:** wrong mathematics/answer, student sees teacher key/secret, unsafe data exposure, broken core learning path, false mastery/completion. Blocks affected output and Finish A.
+- **P1 — Major:** missing session/asset, wrong video-to-session mapping, incomplete explanation/practice/feedback, broken checkpoint/progress, inaccessible required interaction, wrong district/story changes mathematical meaning. Blocks candidate-ready.
+- **P2 — Moderate:** clarity, visual hierarchy, non-blocking copy/continuity, secondary feedback improvement. Schedule it; do not conceal P0/P1.
+- **P3 — Polish:** optional decorative enhancement that does not impair content or access.
+- Uncertain severity stays at the higher plausible level until tested.
+
+## 9.2 Candidate-ready gate (Finish A)
+- [ ] 36/36 unique student HTML sessions and required media slots reconciled.
+- [ ] All P0/P1 findings closed with evidence.
+- [ ] Item-level academic/source traceability and arithmetic validators pass.
+- [ ] Student-safe privacy/security, teacher-key exclusion and export scans pass.
+- [ ] HTML/player/browser, persistence, checkpoint and asset tests pass.
+- [ ] Accessibility and caption/transcript tests pass.
+- [ ] Cross-chapter coherence, Numeria continuity and scope checks pass.
+- [ ] Source/output manifests and hashes are complete and verifiable.
+- [ ] Clean build/reproducibility and package integrity pass.
+- [ ] Internal 36-session audit complete.
+- [ ] Candidate status changed only with evidence linked.
+
+## 9.3 App-trial/release gate (Finish B)
+- [ ] App ingest contract reviewed and versioned.
+- [ ] Trial ingest authenticated and isolated; no active content overwritten.
+- [ ] Storage/media access/RLS/roles tested.
+- [ ] Teacher trial evidence captured.
+- [ ] Student trial evidence captured.
+- [ ] Trial defects fixed and regression passes.
+- [ ] Owner decision recorded with exact source/package hash and scope.
+- [ ] Main app release controls green and followed.
+- [ ] No public YouTube upload or production deploy inferred from checklist.
+
+---
+
+# 10. Per-session checklist template
+
+Use for each of the 36 online session IDs; duplicate rows in a working issue/report, but do not create another canonical delivery map.
+
+| Gate | Acceptance | Status | Evidence |
+|---|---|---|---|
+| Source | references/raw/theme/delivery map revisions pinned | NOT_STARTED | |
+| Scope | Prerequisite and exclusions valid | NOT_STARTED | |
+| Academic | Example/prompt/key/distractors/hints/feedback verified | NOT_STARTED | |
+| Story | Numeria district and specialist correct; story not altering math | NOT_STARTED | |
+| Video | Correct session ID, storyboard, narration, captions, transcript and measured QA | NOT_STARTED | |
+| HTML | Complete O1/O2/O3-specific integrated experience | NOT_STARTED | |
+| Assessment | Guided, independent and transfer roles correct/distinct | NOT_STARTED | |
+| Privacy | No teacher keys/rubrics/secrets; student-safe output | NOT_STARTED | |
+| Accessibility | Keyboard/touch/focus/contrast/reduced-motion/alt text | NOT_STARTED | |
+| Runtime | Browser/checkpoint/response/resume/completion/media fallback | NOT_STARTED | |
+| Provenance | Manifest and output SHA-256 verified | NOT_STARTED | |
+| Regression | Chapter and cross-chapter backtests pass | NOT_STARTED | |
+
+---
+
+# 11. Mandatory progress update protocol — every work session
+
+**The checklist is the progress ledger, not a final report written at the end.**
+
+At the start of every work session:
+1. Read this master plan first.
+2. Read current Git status/branch/PR and source revisions for the task.
+3. Find all affected checklist rows.
+4. Verify last evidence still matches current source hashes; mark dependent PASS rows `STALE` if sources changed.
+
+During work:
+1. Work on one canonical source per edit sequence.
+2. Parallelize only independent audit/test tasks; do not race updates to the same file/branch.
+3. Record blockers as HOLD with owner/decision/dependency and next deterministic action.
+4. Preserve historical failure/PASS evidence; supersede with dated entries.
+
+Before ending the work session:
+1. Update affected checklist statuses and evidence.
+2. Update Progress Ledger below with timestamp, branch/PR/commit, what changed, tests run/result, files/output hashes affected and next task.
+3. Update chapter README only if index/status actually changes; do not duplicate the plan.
+4. Mark dependent outputs STALE until rebuilt if a source changed.
+5. Commit checklist update in same PR/change as the work it records.
+
+If no Git write is possible, report the exact blocker; do not claim checklist was updated. This protocol applies to subsequent CADAS production work sessions and requires an explicit Git progress update.
+
+## 11.1 Progress Ledger
+
+| Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
+|---|---|---|---|---|---|
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` (this PR) | Drafted single master plan; reconciled 9 chapters, 48 sessions, 36 online/HTML; documented Numeria world bible, source authority, execution phases and app-trial gates. | Read session planning, registry, production README, all 9 raw materials and 9 thematic concepts, shared architecture, sole delivery map, player contract, cross-chapter QA, integrated audit and 18 Dec HTML manifest. | GOV-01, GOV-04–07; NUM; initial phase/checklist baselines. | Validate plan paths and required CI; reconcile PR #94; pin exact source SHA ledger; continue end-to-end audits. |
+
+---
+
+# 12. Owner decisions and controlled holds
+
+Do not invent owner decisions. Each decision entry must contain exact issue, options, recommendation/evidence, affected IDs, owner decision/date and downstream regeneration.
+
+Current controls:
+- M02 compensation: candidate only; do not label approved Cara Cepat.
+- M04 factor-pair scan: candidate only; no approved shortcut.
+- M01/M03/M06/M07/M08/M09: respect NO_VALID_SHORTCUT/not-established decisions in raw materials; do not force a shortcut.
+- M07 solid-shape Q07: excluded/HOLD until direct source evidence and academic review explicitly authorize it.
+- M06 real measurement tolerance: teacher determines from actual object/tool.
+- M09 0–3 rubric: `PENDING_ASSESSMENT_POLICY_REVIEW`.
+- Any open source conflict, item-key disagreement or unclear assessment convention: HOLD affected item; do not invent resolution.
+- External audit, academic approval, teacher/student trials and owner release authorization are separate evidence records.
+
+Decision log (append only):
+| ID | Issue | Affected IDs | Decision owner | Decision / date | Evidence | Downstream rebuild |
+|---|---|---|---|---|---|---|
+| DEC-001 | Numeria identity: one city; Nara is guide, not city | G04-M01–M09 | CADAS owner | Captured in plan 2026-12-19; no “Kota Nara” variant | 9 themes + 9 raw materials inspected; no “Kota Nara” in the 18 canonical docs | Scan generated story assets |
+| DEC-002 | M06 theme explicitly embeds expedition in Numeria | G04-M06 | CADAS owner/repo gate | PR #94 proposed; not merged at this plan baseline | PR #94 | Re-pin theme after merge; rebuild affected media/HTML |
+
+---
+
+# 13. First execution queue
+
+1. Merge/reconcile this master plan and M06 Numeria alignment under required repository CI; no direct-main bypass.
+2. Pin exact revisions for all 9 references, raw materials, thematic concepts and shared session records.
+3. Audit current 36 HTML inventory against canonical session IDs; record each file path/hash/status.
+4. Establish a per-session video/audio/slide/HTML candidate matrix; refresh the 35-pending figure from current manifest instead of assuming unchanged.
+5. Prioritize M01 existing outputs for full academic/item/media/HTML QA; complete one chapter end-to-end as repeatable reference.
+6. Run batchable checks for M02–M09; keep M07 Q07 excluded and M09 rubric held.
+7. Fix at source; regenerate stale chapter/session outputs; run regression after each batch.
+8. Complete Finish A, then start CADAS app trial handoff. Do not start app production deployment as a shortcut around unfinished production.
+
+**Next work session:** read this file first, update ledger/checklist, then continue from the first open item. Do not ask the owner to repeat a known source, session count, repo, character or current status.
