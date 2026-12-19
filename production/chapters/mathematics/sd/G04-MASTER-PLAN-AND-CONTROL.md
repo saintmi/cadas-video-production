@@ -905,3 +905,22 @@ Decision log (append only):
 - Do not use a generic HTTP fetch, undocumented endpoint, guessed token, or browser workaround to bypass Canva authentication.
 - Do not use Vercel Sandbox desktop as the primary route; the previously recorded Hobby snapshot-storage HTTP 402 remains an independent blocker.
 - Next execution: enable the two official export tools in the Canva connection (or route through an existing authorized Connect API integration), test M05 p7 only, then update the page evidence register before expanding to the 72-page review.
+
+
+### Canva draft-preview route test — 2026-12-19 (after export research)
+
+**Test:** M05 page 7, existing active Canva transaction `7572202600285072340`, design `DAHdfAimB3w`. Read the same transaction with `thumbnails` and `design_content` for page 7; no edit, save, commit or cancel was performed.
+
+**Result:** `read_design` returned a page-7 thumbnail URL on `export-download.canva.com` from the active transaction. This is a useful discovery: the same-transaction draft read exposes a distinct signed preview URL, not only the `media.canva.com` page thumbnail returned by the page-list endpoint. However, the connector response surfaced the URL as text rather than an image payload. The browser open path returned Internal Error / inaccessible URL, and the container download gate rejected the URL because it had not been successfully opened by the web tool. Therefore the PNG bytes were not obtained and visual inspection did not occur.
+
+**Structured draft evidence from this read (not visual QA):**
+- The M05 p7 draft title and explanation are present, including the intended text `1/2 = 2/4 = 4/8`.
+- The diagram still has separate image-backed fraction graphics and text labels; the returned structure includes inconsistent/legacy labels (including 1, 2, 3, 4, 6, 8 and multiple separate numerator/denominator objects). This does not establish the correctness of the shaded areas or equivalence chain. Keep M05 p7 on HOLD; no further diagram edit.
+- The active transaction remains uncommitted. Do not use a saved-design export as proof of the draft's state.
+
+**Updated route assessment:**
+1. Same-transaction `read_design` thumbnail is now a candidate draft-preview source, but still not renderable in this environment.
+2. Official `export-design` remains preferred for saved designs, but the tool is absent from the connected Canva tool inventory.
+3. The remaining blocker is image-byte retrieval/rendering from Canva's signed preview/export URL, not a lack of Canva preview metadata.
+4. Next technical action: expose the official Canva `export-design` tool and test it on one saved page; separately adapt the client/connector to return or render the same-transaction thumbnail as an image payload. Do not use undocumented endpoints or persist signed URLs.
+5. Until one of those routes returns actual pixels, retain `VISUAL_QA_BLOCKED`; do not commit any Canva draft.
