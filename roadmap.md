@@ -3913,3 +3913,56 @@ Upstream README confirms Chalkboard is MIT licensed and provides a polished Mani
 5. Production DB migration, production queue/worker activation, paid AI generation, Vercel production deployment, membership access changes and YouTube publication remain separately gated.
 
 **Status:** Main CI 7/7 PASS; G04 resumable HTML batch CI PASS; G04 36 HTML produced; final lesson MP4 = 0; no verified YouTube publications; P0 live upload proof blocked; PR #83 awaiting exact-head CI; Regular P2 readiness before PR #83 merge = 23/54. No chapter is promoted to academic approval or release by this entry.
+
+## 24.42 — G04-M05 local HyperFrames pilot alignment and next execution gate (2026-12-19)
+
+### Purpose
+
+Record the local HyperFrames pilot as a controlled technical validation step for G04-M05. This section does not replace the canonical curriculum, chapter dossier, or existing release gates.
+
+### Source of truth and design constraints
+
+- `production/README.md` and `production/curriculum/mathematics/regular/grade-4-9-session-planning.md` remain mandatory production references.
+- The G04-M05 canonical dossier remains the academic source of truth.
+- The existing manually revised 11-page Canva design remains the visual source. Do not create a replacement deck.
+- Export and map the existing Canva pages to renderer scenes. HyperFrames must preserve the approved visual identity while adding narration, timing, subtitles, and appropriate animation.
+- The superseded or HOLD production package is not an authority for overriding the canonical dossier.
+- Fraction instruction must preserve the approved progression: meaning and models, equivalent fractions, and simplification by dividing numerator and denominator by the same non-zero factor. Simplification remains in Grade 4.
+
+### Local pilot verification requirements
+
+A successful Docker build or synthetic smoke MP4 is not proof that the actual instructional lesson is complete.
+
+Before declaring the G04-M05 video candidate technically verified, record evidence for:
+
+1. Actual lesson video output, distinguished from synthetic smoke output.
+2. Real narration generated with the approved Charon voice; silent placeholders do not qualify.
+3. Audio/video stream inspection, duration, non-silence, clipping, and synchronization.
+4. Correct mapping of all required Canva pages to scenes.
+5. Visual inspection of the rendered output against the approved Canva source.
+6. Transcript and subtitle alignment.
+7. Required learning checkpoints and corresponding HTML Player interaction.
+8. Source, narration, visual, checkpoint, and output hashes bound in a manifest.
+9. A machine-readable QA report with explicit PASS, HOLD, or FAIL results.
+
+### Candidate-first execution
+
+- Continue the local laptop pilot first.
+- Produce a traceable candidate package and evidence before application handoff.
+- Do not block safe candidate generation or handoff merely because academic approval, application readiness, or human trial evidence is pending.
+- Keep all unresolved release gates explicit. Candidate readiness must not be represented as release approval.
+- Scale the pipeline to subsequent chapters only after the pilot demonstrates a reproducible and verifiable workflow.
+
+### Release and operational restrictions
+
+- Full release trial quorum requires at least two distinct teachers and two distinct students to PASS on the same artifact hash.
+- One teacher and one student provide preliminary feedback only; they do not satisfy the full release quorum.
+- No production queue or worker activation, paid AI calls, database migrations, Vercel deployment, GHCR push, remote media upload, or YouTube publication without separate authorization.
+
+### Current disposition
+
+ACTIVE — local technical pilot.
+
+NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
+
+A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
