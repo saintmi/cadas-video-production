@@ -77,6 +77,131 @@ Each online session is one separately addressable student-safe learning experien
 
 A chapter-level HTML container or an individual session view is not complete merely because it renders. It must pass academic-content, instructional, functional, security, accessibility, media, and provenance tests.
 
+
+## 0.3 Standar wajib video pembelajaran interaktif G04
+
+### 0.3.1 Prinsip dasar: video dibuat untuk mengajar dan menyiapkan latihan
+
+Video G04 **bukan video hiburan, bukan rekaman slide yang dibacakan, dan bukan pengganti latihan HTML**. Video adalah bagian pengajaran terstruktur yang bertugas membangun pemahaman, mengajarkan metode/cara cepat yang benar-benar berguna, menguji pemahaman siswa atas metode tersebut, lalu menyiapkan siswa memasuki latihan soal interaktif biasa di HTML.
+
+Setiap video harus dirancang sejak awal sebagai satu kesatuan dengan sesi HTML yang memakainya. Video dan latihan tidak boleh diproduksi sebagai dua produk yang baru dicocokkan setelah selesai. Video mengajarkan konsep dan strategi; HTML mengambil alih latihan, respons, penilaian, umpan balik, remediasi, dan pencatatan kemajuan.
+
+**Alur wajib setiap video pembelajaran G04:**
+
+1. **Pembuka dan tujuan belajar** — konteks masalah/misi Numeria, apa yang akan dipelajari, dan mengapa kemampuan itu diperlukan. Pembuka singkat; jangan menghabiskan waktu dengan cerita yang tidak mengajar.
+2. **Penjelasan materi inti** — bangun konsep secara runtut dari konkret/visual ke representasi dan simbol. Beri definisi, makna, batas penggunaan, dan hubungan antar-konsep sesuai raw materials bab.
+3. **Demonstrasi cara standar** — tunjukkan metode baku/konseptual yang menjadi dasar kebenaran. Peragakan langkah, alasan setiap langkah, satuan/notasi, dan cara memeriksa hasil. Cara standar tidak boleh dilewati hanya karena ada trik cepat.
+4. **Demonstrasi cara cepat** — ajarkan strategi efisien yang sesuai usia dan ruang lingkup G04. Tunjukkan kapan strategi dapat dipakai, mengapa tetap benar, kapan tidak cocok, dan bagaimana memeriksa hasil. Cara cepat adalah strategi alternatif yang sah, bukan sulap, hafalan tanpa makna, atau jalan pintas yang mengubah konsep.
+5. **Checkpoint pertanyaan tentang cara cepat** — video berhenti pada titik yang direncanakan. HTML menampilkan pertanyaan yang secara khusus memeriksa pemahaman siswa atas alasan, urutan, syarat, atau pemilihan cara cepat yang baru diajarkan. Pertanyaan tidak boleh sekadar menanyakan hasil yang baru saja dibacakan atau membocorkan jawaban. Siswa harus mengirim jawaban sebelum video dapat dilanjutkan, kecuali jalur aksesibilitas/QA yang terdefinisi.
+6. **Penjelasan dan penguatan** — setelah respons, HTML memberi umpan balik sesuai jawaban. Video kemudian melanjutkan penjelasan atau memutar segmen penguatan yang menerangkan alasan, memperbaiki miskonsepsi umum, dan/atau membandingkan cara standar dengan cara cepat. Jawaban salah tidak boleh hanya diberi tanda salah; berikan petunjuk atau remediasi yang terarah.
+7. **Penutup/kesimpulan dan pengantar latihan** — rangkum konsep utama, cara standar, cara cepat, dan satu pemeriksaan penting. Akhiri dengan instruksi yang jelas bahwa siswa akan berpindah ke **latihan soal interaktif biasa di HTML** untuk mempraktikkan kemampuan secara mandiri. Penutup harus menjadi jembatan belajar, bukan layar kredit atau salam yang memutus konteks.
+8. **Serah-terima ke latihan HTML** — video selesai dan kontrol berpindah ke aktivitas latihan HTML. Latihan dimulai dengan soal yang berbeda dari contoh video, lalu bertahap menuju penerapan dan transfer. HTML mengelola pengerjaan dan bukti penguasaan.
+
+Urutan tersebut adalah standar isi minimum untuk video pengajaran G04. Penggabungan atau pemisahan segmen hanya boleh dilakukan jika semua fungsi pembelajaran tetap hadir dan urutannya tidak merusak prasyarat pemahaman.
+
+### 0.3.2 Standar materi akademik
+
+- Materi video wajib diturunkan dari `raw-materials.md` bab dan sesi terkait, dengan batas kompetensi serta sumber rujukan dari `references.md`. Story dan visual dari `thematic-concept.md` tidak boleh menambah atau mengubah matematika.
+- Sebelum naskah dibuat, tetapkan tujuan belajar yang dapat diamati, prasyarat, konsep inti, representasi konkret/visual, notasi/satuan, contoh kerja, miskonsepsi yang hendak dicegah, dan batas materi.
+- Setiap definisi, klaim, contoh, perhitungan, rumus, diagram, cara standar, cara cepat, pertanyaan checkpoint, kunci, hint, dan feedback harus dapat ditelusuri ke sumber akademik atau keputusan akademik yang disetujui.
+- Materi harus akurat, sesuai usia kelas 4, berurutan, tidak melompat langkah, dan konsisten antara narasi, teks layar, visual, subtitle, checkpoint, dan latihan HTML.
+- Contoh di video berfungsi untuk mengajar. Soal latihan HTML harus berbeda secara substansial dari contoh video; jangan sekadar mengganti nama tokoh atau angka jika struktur berpikirnya tetap identik.
+- Jangan memasukkan kompetensi di luar cakupan bab, prosedur formal yang belum diajarkan, istilah yang belum diperkenalkan, atau trik yang belum diverifikasi.
+- Untuk matematika, semua hasil dan kunci harus dihitung ulang secara deterministik. Diagram/arsiran, nilai tempat, skala, satuan, dan urutan langkah harus diperiksa tersendiri.
+- Jawaban checkpoint tidak boleh bocor melalui narasi, teks layar, animasi, subtitle, thumbnail, cuplikan, atau feedback yang tampil sebelum percobaan.
+
+### 0.3.3 Standar cara standar dan cara cepat
+
+**Cara standar wajib diajarkan lebih dahulu.** Cara standar memperlihatkan makna konsep dan alasan matematis di balik prosedur. Cara cepat boleh diajarkan setelah fondasi tersebut jelas.
+
+Setiap strategi cara cepat harus mempunyai catatan terverifikasi yang memuat:
+- nama/ID strategi dan kompetensi yang dilayani;
+- syarat angka, bentuk soal, atau kondisi yang membuat strategi berlaku;
+- hubungan strategi dengan konsep dan cara standar;
+- demonstrasi langkah demi langkah beserta alasan;
+- contoh yang valid dan contoh pembanding ketika strategi tidak tepat/tidak efisien;
+- cara pemeriksaan hasil;
+- miskonsepsi atau kesalahan umum dan umpan baliknya;
+- referensi akademik dan status persetujuan.
+
+Tidak semua materi harus memiliki cara cepat. Jika tidak ada strategi yang aman, bermakna, dan sesuai usia, video harus menyatakan bahwa cara standar adalah metode yang digunakan; **dilarang mengarang trik demi memenuhi format**. Strategi yang masih berupa usulan, belum tervalidasi, atau berpotensi menimbulkan miskonsepsi tidak boleh masuk video kandidat siswa.
+
+### 0.3.4 Standar checkpoint pertanyaan cara cepat
+
+- Checkpoint harus muncul tepat setelah demonstrasi cara cepat dan sebelum penjelasan penguatan/segmen berikutnya.
+- Video berhenti otomatis pada waktu/penanda cue yang ditetapkan dalam manifest. HTML mengambil alih tampilan soal, input, validasi, hint, feedback, dan keputusan melanjutkan.
+- Pertanyaan harus menguji pemahaman strategi, misalnya alasan suatu langkah sah, kondisi kapan strategi dapat digunakan, urutan langkah, koreksi yang diperlukan, atau pemilihan strategi yang tepat. Pertanyaan tidak cukup hanya meminta siswa menyalin hasil dari video.
+- Sediakan identitas stabil untuk setiap checkpoint, hubungan ke scene/cue, konsep, strategi, kompetensi, soal, kunci privat, rubrik bila diperlukan, serta feedback dan remediasi.
+- Jawaban dan rubrik privat tidak boleh dimasukkan ke aset video publik atau paket HTML siswa yang dapat dibaca sebelum jawaban dikirim.
+- Jawaban benar memperoleh alasan mengapa benar. Jawaban salah memperoleh petunjuk bertahap dan/atau diarahkan ke segmen penguatan yang relevan. Jumlah percobaan, aturan kelulusan, dan kebijakan membuka video kembali ditetapkan di kontrak player, bukan dibiarkan berbeda antarvideo.
+- Setelah checkpoint dituntaskan sesuai aturan player, video melanjutkan dari posisi/cue yang tepat tanpa mengulang, melompati, atau menggandakan segmen.
+- Sediakan kontrol aksesibilitas dan jalur QA yang tidak dapat dipakai sebagai jalan pintas untuk melewati kewajiban belajar pada rilis siswa.
+
+### 0.3.5 Standar penjelasan penguatan dan penutup
+
+Segmen penguatan harus menjelaskan *mengapa* metode bekerja, bukan mengulang instruksi yang sama. Isinya dipilih dari hasil checkpoint: klarifikasi konsep, penekanan langkah rawan salah, ilustrasi alternatif, atau perbandingan cara standar dan cara cepat. Segmen penguatan yang adaptif harus memiliki pemetaan yang eksplisit dari kategori jawaban/kesalahan ke cue video atau konten remediasi; jangan membuat percabangan yang tidak ditulis dalam manifest.
+
+Penutup minimal berisi:
+- ringkasan konsep yang dipelajari;
+- ringkasan cara standar dan cara cepat beserta batas penggunaan;
+- satu cara memeriksa kewajaran/kebenaran hasil;
+- instruksi transisi menuju latihan HTML, termasuk apa yang harus dilakukan siswa dan bahwa soal latihan bukan salinan contoh video.
+
+Penutup tidak boleh memberikan kunci untuk soal latihan yang belum dikerjakan.
+
+### 0.3.6 Batas tanggung jawab video dan latihan interaktif HTML
+
+| Bagian | Video pembelajaran | HTML Player |
+|---|---|---|
+| Mengajar konsep dan memberi konteks | Utama | Menyediakan ringkasan/rujukan bila perlu |
+| Menunjukkan cara standar | Utama | Latihan penerapan |
+| Menunjukkan cara cepat yang tervalidasi | Utama | Menguji penerapan/pemilihan strategi |
+| Mengajukan checkpoint saat pengajaran | Menyediakan cue dan jeda | Menampilkan soal dan menangkap jawaban |
+| Memeriksa jawaban checkpoint | Tidak mengandung logika tersembunyi di MP4 | Utama |
+| Feedback dan remediasi | Menyediakan segmen/cue penguatan | Mengatur respons dan pemutaran ulang |
+| Latihan reguler, mandiri, dan transfer | Tidak menggantikan latihan | Utama |
+| Nilai, progress, penyimpanan, laporan guru | Bukan tanggung jawab MP4 | Utama |
+
+MP4 adalah aset pengajaran yang dapat diputar; HTML adalah pengendali pengalaman belajar. Jangan menanam kunci, penilaian, atau logika bercabang hanya di dalam MP4. Jika video juga memiliki subtitle/caption, file tersebut harus berasal dari naskah/cue final dan diuji sinkron.
+
+### 0.3.7 Manifest keterhubungan video–checkpoint–latihan
+
+Setiap sesi video wajib mempunyai manifest terstruktur yang mengikat minimal:
+- `chapter_id`, `cycle_id`, `session_id`, `video_id`, `source_revision`;
+- urutan segmen: pembuka, materi inti, cara standar, cara cepat, checkpoint, penguatan, kesimpulan/pengantar latihan;
+- `scene_id` dan `cue_id` stabil, waktu mulai/akhir, serta relasi segmen ke halaman Canva/aset visual, audio, subtitle dan transcript;
+- checkpoint ID, waktu/cue pemicu pause, jenis pertanyaan, ID item, referensi kunci privat, aturan percobaan, hint, feedback, remediasi dan cue resume;
+- ID latihan HTML setelah video, termasuk guided task, independent practice, transfer, dan aturan progress;
+- checksum sumber, naskah, aset, manifest, MP4 dan paket HTML; versi generator/renderer; hasil tiap QA gate.
+
+Waktu checkpoint harus diverifikasi terhadap MP4 final, bukan hanya diperkirakan dari storyboard. Perubahan pada naskah, audio, urutan scene, durasi, atau render membatalkan pemetaan waktu dan persetujuan yang bergantung padanya sampai diuji ulang.
+
+### 0.3.8 Persyaratan uji dan status kelulusan
+
+Sebelum satu sesi dinyatakan kandidat siap:
+1. Backtest akademik membuktikan sumber, contoh, cara standar, cara cepat, soal checkpoint dan feedback konsisten.
+2. Backtest urutan video membuktikan seluruh segmen wajib hadir dan berada pada urutan yang benar.
+3. Backtest manifest membuktikan tidak ada cue, checkpoint, soal, aset, subtitle, atau latihan yang hilang, ganda, yatim, atau salah taut.
+4. Uji browser membuktikan video pause tepat pada checkpoint; pertanyaan muncul; respons tertangkap; feedback tepat; jalur benar/salah berfungsi; video resume pada cue yang benar.
+5. Uji mencegah jawaban bocor sebelum percobaan melalui video, subtitle, aset, dan HTML.
+6. Uji bahwa setelah kesimpulan, siswa berpindah ke latihan HTML biasa; latihan memiliki item berbeda dari contoh video dan menyimpan progress.
+7. Uji keyboard, sentuh, mobile, subtitle, transcript, pemulihan saat video gagal, penyimpanan dan pemulihan progress.
+8. Audit MP4 final, audio, subtitle, sinkronisasi visual, checksum, serta human review akademik dan produksi mengikuti `VIDEO-FACTORY-QA.md`.
+
+Kegagalan pada akurasi materi/cara cepat/kunci, urutan pengajaran, jawaban bocor, checkpoint tidak berhenti, feedback salah, atau latihan tidak tersambung adalah penghalang rilis. File MP4 berhasil dibuat atau video dapat diputar bukan bukti kelulusan.
+
+### 0.3.9 Pola baku lintas sesi G04
+
+Pola isi di atas berlaku untuk seluruh sesi video O1/O2/O3, tetapi kedalaman dan porsi tiap segmen mengikuti tujuan sesi:
+- O1: penjelasan konsep dan cara standar paling dominan; cara cepat hanya bila sesuai; checkpoint terutama menguji pemahaman awal strategi.
+- O2: demonstrasi ringkas/pengingat konsep seperlunya; penekanan pada cara menerapkan strategi melalui contoh terbimbing dan checkpoint langkah.
+- O3: penekanan pada pemilihan strategi, alasan, konteks, pemeriksaan, dan transfer; tidak memperkenalkan konsep baru yang belum diajarkan.
+- Ketiganya tetap harus ditutup dengan pengantar ke latihan HTML yang sesuai peran sesi. Video tidak boleh mengambil alih seluruh latihan mandiri.
+
+### 0.3.10 Aturan bahasa dokumen G04
+
+Seluruh dokumen operasional dan spesifikasi G04 yang ditujukan kepada tim produksi harus menggunakan Bahasa Indonesia yang konsisten. Istilah teknis, nama file, ID, status mesin, nama perintah, dan istilah baku yang diperlukan kode dapat dipertahankan dalam bahasa aslinya, tetapi makna dan instruksi operasional harus dijelaskan dalam Bahasa Indonesia. Naskah video untuk siswa menggunakan Bahasa Indonesia yang sederhana, alami, sesuai usia kelas 4, dan konsisten dengan istilah pada materi akademik.
+
 ---
 
 # 1. Document authority — follow this chain, do not create parallel sources
