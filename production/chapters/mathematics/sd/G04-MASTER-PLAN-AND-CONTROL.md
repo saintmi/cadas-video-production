@@ -261,7 +261,7 @@ For each of the 36 online sessions, maintain the following traceability in the e
 - [ ] The opening teaser is not counted as one of the 36 session-specific teaching videos.
 
 
-## 3.3 Story and academic boundaries per chapter
+## 3.4 Story and academic boundaries per chapter
 
 - **M01:** bilangan 0–9.999 uses up to four place positions; exactly 10.000 must explicitly show the fifth ten-thousands position. Do not import addition/subtraction/multiplication/division/factors/multiples as core chapter competencies. Rounding to tens/hundreds in CADAS examples is contextual estimation application, not an asserted formal textbook subchapter/mastery requirement; midpoint conventions require approval before scored use.
 - **M02:** quantity changes, addition/subtraction within the mapped range, place-value regrouping and contextual strategy. Compensation remains a candidate, not approved Cara Cepat until test + review.
@@ -274,6 +274,46 @@ For each of the 36 online sessions, maintain the following traceability in the e
 - **M09:** integrated transfer using previously taught domains only; no new formula/operation/measurement rule/shape property. The proposed 0–3 rubric remains `PENDING_ASSESSMENT_POLICY_REVIEW` until formally approved.
 
 ---
+
+
+## 3.5 Canva asset reuse audit — existing designs are the production baseline
+
+**Decision:** Do not generate replacement Canva presentations, slide decks, illustrations, or chapter designs for G04. Reuse the nine existing chapter designs listed below as the canonical visual/slide source. The required work after this document is locked is limited to targeted revisions in the existing designs (text corrections, removal/softening of out-of-scope claims, small labels/transition cards, and alignment of examples). New Canva generation is not in the production plan unless a specific existing page is technically unusable and the owner explicitly approves an exception.
+
+The audit used Canva design search, text extraction, page metadata and page thumbnails on 2026-12-19. Each canonical design is an 8-page, 1920×1080 presentation. Search results also surfaced duplicate designs titled “Operasi Arsip Rahasia”; use the canonical IDs below, not a similarly named duplicate. Design IDs and links are the durable references; thumbnails are temporary signed previews.
+
+| Chapter | Existing canonical Canva design | Design ID | Current visible content / reuse decision | Minimum revision before use |
+|---|---|---|---|---|
+| M01 | [Operasi Arsip Rahasia](https://www.canva.com/design/DAHdfNU7f6M) | `DAHdfNU7f6M` | 8 pages; four-place numbers, 3.286, 7.003, place value 2.150, comparison 4.582 vs 4.528, decomposition. Strong fit with the canonical chapter story. | Fix visible spacing/typography; make the 10,000 fifth place explicit if used; keep rounding as contextual estimation only; verify final challenge is sourced from current raw materials, not H01 legacy items. |
+| M02 | [Misi Gudang Numeria](https://www.canva.com/design/DAHdfNKXouM) | `DAHdfNKXouM` | 8 pages; stock change, 248+135, 402−178, compensation 199+36, two-step stock story. Strong visual/story fit. | Label compensation as an explored/candidate strategy, not an approved Cara Cepat; ensure correction −1 is visible; align two-cycle examples to the canonical session map. |
+| M03 | [Pabrik Paket Numeria](https://www.canva.com/design/DAHdfAIXTks) | `DAHdfAIXTks` | 8 pages; equal groups, repeated addition, multiplication, both division meanings, remainder. Strong fit. | Check all displayed quantities against M03 scope (numbers up to 100); distinguish “how many groups?” from “how many in each group?”; show remainder interpretation in context. |
+| M04 | [Festival Pola Numeria](https://www.canva.com/design/DAHdfDguT1s) | `DAHdfDguT1s` | 8 pages; factors, multiples, patterns, missing terms, pattern testing. Reuse the festival/pattern visuals and the pattern pages. | Keep simple factors and multiples because both are explicitly included in the M04 mapping/raw materials. Retain the 12 factor-pair example only after checking its visual arithmetic and avoid presenting factor-pair scanning as an approved Cara Cepat (it remains a candidate pending teacher/pilot approval). Do not teach formal KPK/FPB algorithms, prime factorization or algebra. Keep repeated addition/equal jumps and missing-value patterns within the mapped scope. |
+| M05 | [Studio Rasa Numeria](https://www.canva.com/design/DAHdfAimB3w) | `DAHdfAimB3w` | 8 pages; fractions, same-denominator comparison, equivalent fractions, 100-grid, different-denominator addition/subtraction. Visual setting is reusable, but one instructional page is out of scope. | Keep equal-whole partitioning, concrete fraction models, comparison with same denominator, and equivalence only where supported by raw materials. Remove/relabel the page that teaches “samakan penyebut” for addition/subtraction because raw materials explicitly exclude unlike-denominator fraction operations. Keep concrete fraction/decimal/percent equivalences only for the mapped examples (e.g. 1/2, 1/4, 3/4); do not imply general conversion for arbitrary fractions. |
+| M06 | [Ekspedisi Kota Presisi](https://www.canva.com/design/DAHdfMkpIWY) | `DAHdfMkpIWY` | 8 pages; estimate, length units/conversion, mass, area by square units, volume by unit cubes. Strong fit. | Verify conversion examples and labels; distinguish mass from weight in wording; state area uses equal square units without gaps/overlap and volume uses unit cubes; retain teacher-set tolerance for real-object estimation. |
+| M07 | [Studio Desain Numeria](https://www.canva.com/design/DAHdfOyPzQ0) | `DAHdfOyPzQ0` | 8 pages; orientation, classification, polygons, composition/decomposition, solid-shape gallery. Mostly reusable. | Keep solid-shape gallery explicitly as retrieval of familiar Fase A objects only. Remove formal claims about faces/edges/vertices or new 3D properties; the raw materials permit only retrieval of familiar Fase A forms. Exclude Q07/HOLD from all student-facing Canva, video and HTML. |
+| M08 | [Detektif Data Numeria](https://www.canva.com/design/DAHdfFRtgB8) | `DAHdfFRtgB8` | 8 pages; tables, pictograms, scale-one bar charts, comparison, evidence-based conclusions. Strong fit. | Correct wording/typos and verify chart axis starts at zero and intervals are one; ensure sample conclusions are bounded by the displayed dataset, not generalized to a whole city/population. |
+| M09 | [Misi Besar Numeria](https://www.canva.com/design/DAHdfDENvDY) | `DAHdfDENvDY` | 8 pages; integrated problem-solving, selecting information, planning, explaining, checking units/reasonableness and strategy comparison. Strong fit. | Remove the malformed arithmetic example where line wrapping/text extraction shows `6 + 4 = 10` joined to `10 − 3 = 7`; replace with one clearly typeset worked example from M09 raw materials. Keep the cross-domain rubric marked proposal pending assessment-policy review. |
+
+### Reuse and change-control rules
+
+1. The nine design IDs above are canonical. Do not fork or recreate them just to standardize naming. Do not use duplicate M01 “Operasi Arsip Rahasia” designs unless an owner explicitly identifies one as the preferred canonical source.
+2. Keep the existing 8-page structure and 16:9 1920×1080 canvas wherever possible. A page may be edited in place; do not add a new deck for each online session.
+3. Canva is the visual/slide asset source, not the academic authority. Every mathematical statement, worked example, answer and boundary must trace to the chapter's `raw-materials.md`, `references.md`, and canonical session delivery map.
+4. A single chapter design may supply visual material for the chapter's three O1/O2/O3 videos. Session-specific narration, worked examples, checkpoints and practice tasks must still be separately authored from the canonical session map; do not assume one 8-page deck is itself three complete session videos.
+5. Reuse backgrounds, characters, icons, diagrams and page composition. Only revise content that fails academic scope, mathematical accuracy, spelling/readability, or story continuity. Do not replace the overall art direction.
+6. The opening Kota Numeria teaser remains the one-time world opener, not an extra chapter deck or a repeated session video. Chapter designs transition from the shared city/world identity to their specialist mission.
+7. Do not mark Canva-ready solely because a design exists. After the small revisions, run page-by-page visual QA and record revision IDs, affected page numbers, and reviewer evidence in the master plan. No new Canva AI generation is required by this plan.
+
+### Design QA status
+
+- Inventory: 9/9 canonical chapter designs located; each has 8 pages at 1920×1080.
+- Text extraction and page metadata: inspected for all nine.
+- Full visual review: still required at page level before final sign-off; the thumbnails are available but not every page's visual legibility/diagram accuracy has been certified.
+- In-place revisions: not yet applied. Do not claim Canva designs have been corrected or approved.
+- New design generation: **NOT REQUIRED / PROHIBITED BY DEFAULT** for this G04 scope. Reuse and small revisions are the planned path.
+
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 | Audited nine existing Canva chapter presentations by design ID, extracted text and page metadata. Established a reuse-first policy and chapter-specific minimal correction list; no new Canva generation is required by default. | Canva search/fetch and page metadata: 9/9 canonical designs found, each 8 pages at 1920×1080. M04 factor scope, M05 unlike-denominator operations, M07 3D property wording and M09 malformed example flagged for targeted revision. | Added section 3.4; no Canva asset was edited or approved. | Finish page-level visual QA; revise only flagged pages in existing designs after confirming exact element locators; reconcile each change to raw materials and session map. |
+
 
 # 4. Correct references and source traceability
 
@@ -322,6 +362,27 @@ Shared controls:
 - [Chapter registry](../CHAPTER-REGISTRY.md)
 - [Production README / source authority](../../README.md)
 - [Cross-grade session planning](../../../curriculum/mathematics/regular/grade-4-9-session-planning.md)
+
+### Source revision pin register — PR #95 head snapshot (2026-12-19)
+
+These are Git blob SHAs for the exact source revisions inspected during this finalization pass. They pin content identity for audit/reproducibility; they do not imply academic approval. The master plan itself is pinned by the PR head commit, and this table must be refreshed whenever any listed source changes.
+
+| Source | Blob SHA |
+|---|---|
+| Cross-grade session planning | `3e992c79680a30b84ec1c243ee94f7db9e5346d6` |
+| Shared session architecture | `ba1ff14ded80cadc3616715330051a3fbf8301aa` |
+| Shared student delivery map | `bdf5e62ba69843e6eef4c6e8ded269e1000c5056` |
+| Shared HTML/video player contract | `d8a7d186313954e8f02c30233b0da50df6212e58` |
+| M01 references / raw / theme | `b08b510f00f5d7df3ae901f10631e019ed2a8a3b` / `fb151efb5d95a5df71c811ce445f7c2c59fe9c1d` / `92320abd57837ab85ac01ad89ddc651620106df6` |
+| M02 references / raw / theme | `434f09a2ff8a0fa4d4127ab3ff35f2f633e69289` / `d9e2219f6a1d6de44fcd18aeaf7db6c416d21cfd` / `e2f37dfb2a9601f0ff188f7d38c6597c824d9283` |
+| M03 references / raw / theme | `eefcba4f1d497b49e4a186686a736b24ecd9fa64` / `3d8ac2ff6ce9c7b63b136ff0a3949dc2ead78101` / `2d1ea0e420ef999b10a65257195de117388c9a6d` |
+| M04 references / raw / theme | `00f77f3e5b42cb1812ad772415d0a099e026989e` / `af4a0aac471c20529aaa6188c9d7e5b95341376a` / `b23ee300c043380c7c47b4dbc96e3c48760308b7` |
+| M05 references / raw / theme | `9d116a32d889e4f9ffc7d4520464f4d03d7bea95` / `f54788747ac204f9fc976a4ccb1dc1b6b30e03c1` / `7c33ffa2012abd54cb84a7d806d6604ca7bb7d44` |
+| M06 references / raw / theme | `88a637070d59ff3a1464d696ce4a731a3c9ef394` / `f45638c0e107138c600edd88dcddcc7ba8204029` / `f236b53fb872b7c75e554e3ffb565a6c9d8a6eb0` |
+| M07 references / raw / theme | `40ee80a1c8b5edccc0a039f0b806e4772ddcf642` / `5c529bc5466b1ccde046cf9c226b8a8599ac8bd4` / `a25cf98e1ba1af61c5b07d2a970a25fc62867de1` |
+| M08 references / raw / theme | `1f7761887a9d62d860b4497e694b448d3c6e0e2e` / `c6033507ad96ffedca02b1b0bed9154ba482c721` / `af6c70393ab39c3e4c327f0340806678a425605f` |
+| M09 references / raw / theme | `5c9e00e5f9596bc018ee6eafff6774d396033ec9` / `25fad29421b7abfc00317eabc3b9a7a2402a1c2b` / `8ae729d52d296c6f352c24313f20109f84a197b0` |
+
 
 ---
 
@@ -378,8 +439,7 @@ For every planned video ID:
 Exit: each video ID has usable, checked media assets and all 36 required session media slots are accounted for (a no-video exception is allowed only if authoritative source explicitly states so).
 
 ## Phase 5 — Full HTML generation
-For each of 36 online sessions:
-1. Generate one standalone integrated HTML from pinned source and delivery map.
+For each chapter M01–M09, generate one integrated chapter-level HTML container from pinned source and delivery map. Each container must expose its three online sessions as independent, addressable experiences (36 session experiences across 9 physical HTML files).
 2. Embed correct session-specific video or approved media fallback.
 3. Include full teach/guide/independent/transfer flow appropriate to O1/O2/O3.
 4. Capture learner responses and provide staged hints and explanatory feedback.
@@ -388,7 +448,7 @@ For each of 36 online sessions:
 7. Include captions/transcript and accessible math/visual descriptions.
 8. Include safe completion rules, error handling and graceful media failure state.
 9. Generate build manifest and SHA-256 hash.
-Exit: exactly 36 unique HTML files, one for every online session ID; no missing/duplicate IDs, stale source revision or teacher-only leakage.
+Exit: exactly 9 chapter-level HTML files, one per chapter, exposing all 36 unique online session IDs with independent state/progress; no missing/duplicate IDs, stale source revision or teacher-only leakage. A legacy 36-standalone-file preview is not the canonical output and must not be counted as satisfying this contract.
 
 ## Phase 6 — Automated QA and regression
 Run at least:
@@ -449,7 +509,7 @@ A checkbox may be marked `[x]` only when status is PASS and evidence is included
 | GOV-02 | Registry matches exactly 9 G04 chapter dossiers M01–M09. | PASS | Chapter Registry; tree inventory confirms 9 dossiers |
 | GOV-03 | Authority chain and no-duplicate-source rule confirmed against production README and G04 shared README. | PASS | Both source documents read; one maintained student delivery map |
 | GOV-04 | Pin current session planning, registry, nine references/raw/theme, session architecture, delivery map, player contract and cross-chapter QA revisions. | IN_PROGRESS | Full SHA ledger required |
-| GOV-05 | Inventory generated output and identify candidate/stale/final status by session ID and hash. | IN_PROGRESS | 18 Dec manifest: 36 candidate HTML, not released |
+| GOV-05 | Inventory generated output and identify candidate/stale/final status by session ID and hash. | IN_PROGRESS | 18 Dec manifest: 36 legacy standalone HTML candidates; superseded by the 19 Dec canonical 9-container contract and must be revalidated/regenerated before candidate-ready |
 | GOV-06 | Reconcile current G04 branches/PRs; no conflicting branch or parallel source edit. | IN_PROGRESS | PR #94 open at baseline |
 | GOV-07 | Checklist and Progress Ledger updated on every work session and PR. | IN_PROGRESS | Mandatory protocol in section 11 |
 
@@ -569,7 +629,7 @@ Last recorded shared summary at `g04-shared/outputs/g04-html-v4c-manifest.summar
 - Generated: 2026-12-18T07:15:06Z.
 - Status: `HTML_CANDIDATE_NOT_RELEASED`.
 - Build backtest: PASS.
-- Expected online HTML: 36; standalone HTML candidates: 36; manual sessions: 12.
+- Expected canonical HTML containers: 9; addressable online sessions: 36; manual sessions: 12. The 18 Dec manifest's 36 standalone HTML candidates are legacy preview outputs, not proof of the current canonical container contract.
 - Chapters: 9.
 - Video assets generated: 1; pending: 35.
 - Browser smoke: PASS for a candidate media/checkpoint flow, including pause, response capture, resume and local persistence.
@@ -581,7 +641,7 @@ Last recorded shared summary at `g04-shared/outputs/g04-html-v4c-manifest.summar
 - Durable media storage: PENDING.
 - Full release: NOT_AUTHORIZED.
 
-**Interpretation:** this proves a 36-file HTML candidate baseline and one session's media/browser evidence. It does not prove 36 videos exist or that all 36 HTMLs have been reviewed individually. All wider claims remain pending until current run/artifacts are linked.
+**Interpretation:** the 18 Dec record proves a historical 36-standalone-file preview baseline and one session's media/browser evidence. It does not prove the canonical 9-container build, 36 independent session routes/states, or 36 videos. Treat those legacy HTML outputs as non-canonical until rebuilt and verified against the current contract.
 
 G04 integrated audit records an internal content-audit disposition, but explicitly leaves external academic review, academic/owner approval and learner pilot as separate release gates. Preserve that distinction.
 
@@ -712,41 +772,3 @@ Decision log (append only):
 
 **Next work session:** read this file first, update ledger/checklist, then continue from the first open item. Do not ask the owner to repeat a known source, session count, repo, character or current status.
 
-
-## 3.4 Canva asset reuse audit — existing designs are the production baseline
-
-**Decision:** Do not generate replacement Canva presentations, slide decks, illustrations, or chapter designs for G04. Reuse the nine existing chapter designs listed below as the canonical visual/slide source. The required work after this document is locked is limited to targeted revisions in the existing designs (text corrections, removal/softening of out-of-scope claims, small labels/transition cards, and alignment of examples). New Canva generation is not in the production plan unless a specific existing page is technically unusable and the owner explicitly approves an exception.
-
-The audit used Canva design search, text extraction, page metadata and page thumbnails on 2026-12-19. Each canonical design is an 8-page, 1920×1080 presentation. Search results also surfaced duplicate designs titled “Operasi Arsip Rahasia”; use the canonical IDs below, not a similarly named duplicate. Design IDs and links are the durable references; thumbnails are temporary signed previews.
-
-| Chapter | Existing canonical Canva design | Design ID | Current visible content / reuse decision | Minimum revision before use |
-|---|---|---|---|---|
-| M01 | [Operasi Arsip Rahasia](https://www.canva.com/design/DAHdfNU7f6M) | `DAHdfNU7f6M` | 8 pages; four-place numbers, 3.286, 7.003, place value 2.150, comparison 4.582 vs 4.528, decomposition. Strong fit with the canonical chapter story. | Fix visible spacing/typography; make the 10,000 fifth place explicit if used; keep rounding as contextual estimation only; verify final challenge is sourced from current raw materials, not H01 legacy items. |
-| M02 | [Misi Gudang Numeria](https://www.canva.com/design/DAHdfNKXouM) | `DAHdfNKXouM` | 8 pages; stock change, 248+135, 402−178, compensation 199+36, two-step stock story. Strong visual/story fit. | Label compensation as an explored/candidate strategy, not an approved Cara Cepat; ensure correction −1 is visible; align two-cycle examples to the canonical session map. |
-| M03 | [Pabrik Paket Numeria](https://www.canva.com/design/DAHdfAIXTks) | `DAHdfAIXTks` | 8 pages; equal groups, repeated addition, multiplication, both division meanings, remainder. Strong fit. | Check all displayed quantities against M03 scope (numbers up to 100); distinguish “how many groups?” from “how many in each group?”; show remainder interpretation in context. |
-| M04 | [Festival Pola Numeria](https://www.canva.com/design/DAHdfDguT1s) | `DAHdfDguT1s` | 8 pages; factors, multiples, patterns, missing terms, pattern testing. Reuse the festival/pattern visuals and the pattern pages. | Keep simple factors and multiples because both are explicitly included in the M04 mapping/raw materials. Retain the 12 factor-pair example only after checking its visual arithmetic and avoid presenting factor-pair scanning as an approved Cara Cepat (it remains a candidate pending teacher/pilot approval). Do not teach formal KPK/FPB algorithms, prime factorization or algebra. Keep repeated addition/equal jumps and missing-value patterns within the mapped scope. |
-| M05 | [Studio Rasa Numeria](https://www.canva.com/design/DAHdfAimB3w) | `DAHdfAimB3w` | 8 pages; fractions, same-denominator comparison, equivalent fractions, 100-grid, different-denominator addition/subtraction. Visual setting is reusable, but one instructional page is out of scope. | Keep equal-whole partitioning, concrete fraction models, comparison with same denominator, and equivalence only where supported by raw materials. Remove/relabel the page that teaches “samakan penyebut” for addition/subtraction because raw materials explicitly exclude unlike-denominator fraction operations. Keep concrete fraction/decimal/percent equivalences only for the mapped examples (e.g. 1/2, 1/4, 3/4); do not imply general conversion for arbitrary fractions. |
-| M06 | [Ekspedisi Kota Presisi](https://www.canva.com/design/DAHdfMkpIWY) | `DAHdfMkpIWY` | 8 pages; estimate, length units/conversion, mass, area by square units, volume by unit cubes. Strong fit. | Verify conversion examples and labels; distinguish mass from weight in wording; state area uses equal square units without gaps/overlap and volume uses unit cubes; retain teacher-set tolerance for real-object estimation. |
-| M07 | [Studio Desain Numeria](https://www.canva.com/design/DAHdfOyPzQ0) | `DAHdfOyPzQ0` | 8 pages; orientation, classification, polygons, composition/decomposition, solid-shape gallery. Mostly reusable. | Keep solid-shape gallery explicitly as retrieval of familiar Fase A objects only. Remove formal claims about faces/edges/vertices or new 3D properties; the raw materials permit only retrieval of familiar Fase A forms. Exclude Q07/HOLD from all student-facing Canva, video and HTML. |
-| M08 | [Detektif Data Numeria](https://www.canva.com/design/DAHdfFRtgB8) | `DAHdfFRtgB8` | 8 pages; tables, pictograms, scale-one bar charts, comparison, evidence-based conclusions. Strong fit. | Correct wording/typos and verify chart axis starts at zero and intervals are one; ensure sample conclusions are bounded by the displayed dataset, not generalized to a whole city/population. |
-| M09 | [Misi Besar Numeria](https://www.canva.com/design/DAHdfDENvDY) | `DAHdfDENvDY` | 8 pages; integrated problem-solving, selecting information, planning, explaining, checking units/reasonableness and strategy comparison. Strong fit. | Remove the malformed arithmetic example where line wrapping/text extraction shows `6 + 4 = 10` joined to `10 − 3 = 7`; replace with one clearly typeset worked example from M09 raw materials. Keep the cross-domain rubric marked proposal pending assessment-policy review. |
-
-### Reuse and change-control rules
-
-1. The nine design IDs above are canonical. Do not fork or recreate them just to standardize naming. Do not use duplicate M01 “Operasi Arsip Rahasia” designs unless an owner explicitly identifies one as the preferred canonical source.
-2. Keep the existing 8-page structure and 16:9 1920×1080 canvas wherever possible. A page may be edited in place; do not add a new deck for each online session.
-3. Canva is the visual/slide asset source, not the academic authority. Every mathematical statement, worked example, answer and boundary must trace to the chapter's `raw-materials.md`, `references.md`, and canonical session delivery map.
-4. A single chapter design may supply visual material for the chapter's three O1/O2/O3 videos. Session-specific narration, worked examples, checkpoints and practice tasks must still be separately authored from the canonical session map; do not assume one 8-page deck is itself three complete session videos.
-5. Reuse backgrounds, characters, icons, diagrams and page composition. Only revise content that fails academic scope, mathematical accuracy, spelling/readability, or story continuity. Do not replace the overall art direction.
-6. The opening Kota Numeria teaser remains the one-time world opener, not an extra chapter deck or a repeated session video. Chapter designs transition from the shared city/world identity to their specialist mission.
-7. Do not mark Canva-ready solely because a design exists. After the small revisions, run page-by-page visual QA and record revision IDs, affected page numbers, and reviewer evidence in the master plan. No new Canva AI generation is required by this plan.
-
-### Design QA status
-
-- Inventory: 9/9 canonical chapter designs located; each has 8 pages at 1920×1080.
-- Text extraction and page metadata: inspected for all nine.
-- Full visual review: still required at page level before final sign-off; the thumbnails are available but not every page's visual legibility/diagram accuracy has been certified.
-- In-place revisions: not yet applied. Do not claim Canva designs have been corrected or approved.
-- New design generation: **NOT REQUIRED / PROHIBITED BY DEFAULT** for this G04 scope. Reuse and small revisions are the planned path.
-
-| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 | Audited nine existing Canva chapter presentations by design ID, extracted text and page metadata. Established a reuse-first policy and chapter-specific minimal correction list; no new Canva generation is required by default. | Canva search/fetch and page metadata: 9/9 canonical designs found, each 8 pages at 1920×1080. M04 factor scope, M05 unlike-denominator operations, M07 3D property wording and M09 malformed example flagged for targeted revision. | Added section 3.4; no Canva asset was edited or approved. | Finish page-level visual QA; revise only flagged pages in existing designs after confirming exact element locators; reconcile each change to raw materials and session map. |
