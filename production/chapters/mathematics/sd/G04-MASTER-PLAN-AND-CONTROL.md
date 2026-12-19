@@ -337,6 +337,78 @@ The audit used Canva design search, text extraction, page metadata and page thum
 | 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `9d1e2da134989794a3a96d4129958cc7dcb69a0a` | Added structural text-boundary scan across all 72 Canva pages. | Canva editable element scan: 72/72 pages returned; zero text boxes outside 1920×1080 bounds. Potential text-box intersections recorded as review candidates, not automatically defects; 9/9 read-only transactions cancelled. Rendered visual QA remains NOT PASSED. | Design QA status updated. | Continue rendered page QA and in-place corrections; no Canva changes saved. |
 
 
+
+## 3.5 Mandatory Canva revision and visual-QA protocol
+
+This protocol applies to every existing Canva deck used in G04 and is reusable for future CADAS materials. It is a required production gate, not an optional manual polish step.
+
+### A. Inspect before editing
+1. Resolve the canonical design ID from the design register; never infer a design from a similar title or use an old/duplicate deck.
+2. Read design metadata, page count, page IDs, editable element content, element geometry, text formatting and page dimensions.
+3. Extract and audit every page's text against the owning chapter `references.md`, `raw-materials.md`, and the canonical session delivery map. Check concept boundaries, mathematical accuracy, worked examples, answer consistency, units, terminology, spelling and student suitability.
+4. Record each finding with design ID, page number, element locator, severity, source evidence, exact correction and downstream dependencies.
+5. Open an edit transaction only after the read-only audit identifies a concrete change. Preserve the original deck, page count, visual identity and existing reusable assets unless a documented defect requires otherwise.
+
+### B. Two independent QA lanes — both required
+**Lane 1: semantic and structural QA**
+- Re-read the draft after each edit; verify exact text, numbers, symbols, fractions, diagram labels and page association.
+- Check page dimensions and all element bounding boxes against the page bounds.
+- Detect intersecting text/image/shape bounds, but treat intersections as candidates: intentional layering must be distinguished from actual obstruction.
+- Check font size, line height, text-box width, alignment, object ordering, grouping and diagram consistency.
+- Run academic arithmetic and scope checks against the canonical source. A visually attractive slide does not waive this lane.
+
+**Lane 2: rendered visual QA**
+- Obtain the actual page preview from Canva's draft/preview path. If the integration cannot expose or render the preview URL, try the supported Canva export path (PNG/PDF) and inspect the exported pixels.
+- If export is unavailable, use an authenticated Canva editor/browser preview or another supported rendering route. Do not treat a URL existing, an element tree, or successful text extraction as proof that the page was visually reviewed.
+- Inspect every page at presentation size for clipping, collisions, contrast, font legibility, hierarchy, whitespace, diagram correctness, chart axes/baselines/labels/data alignment, and consistency with the semantic lane.
+- Compare the rendered page against the draft element data and source content. Record the preview/export artifact or a reproducible editor-preview evidence pointer.
+- If all supported visual routes fail, mark `VISUAL_QA_BLOCKED`; never silently downgrade this to PASS.
+
+### C. Deterministic fallback ladder
+For each page, attempt in order:
+1. Canva draft thumbnail/preview from the active edit transaction.
+2. Canva page thumbnail from the saved design.
+3. Supported Canva PNG/PDF export and local pixel inspection.
+4. Authenticated Canva editor/browser preview or supported computer-use route.
+5. Structural geometry + semantic inspection as partial evidence only.
+
+A failed route triggers the next route, not a stop or an unsupported claim. Record which route failed and why. Lane 2 remains BLOCKED if no rendered pixels can be inspected.
+
+### D. In-place revision and save control
+1. Edit the existing canonical deck in place; do not regenerate a new Canva deck to solve a page-level defect.
+2. Make the smallest complete correction. For diagrams, revise all dependent labels, numerators/denominators, operators, bars, connectors and captions together; changing only the heading is not sufficient.
+3. Re-read the active transaction and inspect the draft preview after changes. Check for stale or missing transaction IDs; if a transaction expires, reopen from the saved original and reapply only after re-auditing the current state.
+4. Present the actual draft preview to the owner and obtain explicit approval before committing. Never commit based solely on text/geometry inspection.
+5. After approval and commit, read the saved design again and verify that the saved content matches the approved draft. Record design ID, page, transaction/revision, commit status and post-save evidence.
+6. If approval/preview is not available, keep the draft uncommitted or cancel it; do not claim the Canva revision is saved.
+
+### E. Per-page evidence manifest and status
+Each page must record:
+- canonical design ID, page ID/index and source revision;
+- content/academic QA status and evidence;
+- geometry/layout QA status and evidence;
+- rendered visual QA status and preview/export evidence;
+- defect IDs and severity, edit transaction/revision, owner approval and post-save verification;
+- final page status.
+
+Allowed statuses: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `STALE`. A deck is Canva-ready only when every page is PASS in both QA lanes and all P0/P1/P2 defects in scope are closed. A single blocked page blocks the deck-level visual sign-off. Text extraction and geometry scans alone can never produce visual PASS.
+
+### F. Reuse in future material production
+- Apply this protocol to every Canva deck before it is mapped to narration/video/HTML.
+- Preserve existing Canva assets and use in-place revisions by default.
+- Add reusable scripts/checks for text extraction, bounds, overlap candidates, typography and source-term/number scans; keep visual sign-off as an evidence-backed render inspection.
+- Store the page manifest with the production run and link it from the one operational master plan. Do not create a competing roadmap or duplicate progress ledger.
+- Carry recurring failure modes and their proven fallback route into the production playbook and CI checks where technically automatable.
+
+### G. Current G04 Canva execution status (2026-12-19)
+- Canonical deck inventory remains 9/9 designs, 8 pages each (72 pages).
+- Prior audit found nine confirmed content findings and additional visual holds; the exact finding register in this document remains authoritative until each correction is re-read and closed.
+- Existing edit transactions recorded in earlier chat context are no longer assumed active. Every transaction must be verified with Canva before use.
+- The current session has not yet established a usable rendered preview/export path. Therefore no page may be reported as visually PASS until that route is demonstrated and pixels are inspected.
+- No new Canva deck is authorized or required for these corrections. Reuse the nine canonical designs.
+- **Execution rule:** fix content defects first in the existing decks, then run the full 72-page rendered visual QA; update the defect register and page evidence statuses in this master plan in the same repository change.
+
+
 # 4. Correct references and source traceability
 
 ## 4.1 Primary curriculum references
