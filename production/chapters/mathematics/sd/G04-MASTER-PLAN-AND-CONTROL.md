@@ -820,3 +820,31 @@ Decision log (append only):
 
 **Next work session:** read this file first, update ledger/checklist, then continue from the first open item. Do not ask the owner to repeat a known source, session count, repo, character or current status.
 
+
+
+### Canva audit execution — 2026-12-19 (continued)
+
+**Scope inspected:** M01 p7, M02 p4, M04 p6, M05 p7, M07 p7, M08 p5, M09 p5. All nine canonical Canva design IDs remain the existing source designs; no replacement deck was created.
+
+**Draft changes applied in Canva (not committed/saved):**
+- M01 p7: corrected the missing plus sign in the place-value decomposition so the second line reads `4.000 + 0 + 50 + 2 = 4.052`. Canva returned `edits_unverified`; rendered comparison remains outstanding.
+- M04 p6: replaced the doubling pattern `2, ?, 8, 16` and factor-based prompt with the additive pattern `3, 6, ?, 12` and instruction to add 3 each step. The answer is 9. Canva returned `applied_unverified`; rendered comparison remains outstanding.
+- M07 p7: replaced the out-of-scope formal-property description with a familiar-solid matching task (cube, cuboid, cylinder, cone, sphere). The text box auto-expanded from about 144 px to 195 px high, encroaching on the next instruction line; this is a confirmed geometry collision in the structured layout and remains a required correction after visual review. Canva returned `edits_unverified`.
+
+**Audit findings / status:**
+- M02 p4: the apparent `248 135 + =` extraction is not evidence of missing operators. Structured element data shows separate text objects for `248`, `+`, `135`, and `=`. Keep open only for visual confirmation; no edit applied.
+- M05 p7: title/body are changed in the earlier draft toward `1/2 = 2/4 = 4/8`, but the diagram still contains legacy number labels and image-backed fraction graphics. The extracted labels do not yet establish that the three diagrams represent 1/2, 2/4 and 4/8. **HOLD further edits to this diagram until an actual before/after render can be inspected.**
+- M08 p5: category labels and vertical scale values (0–6) are present in structured content. The actual bar heights and category-to-value mapping are image/shape-backed and cannot be validated from text extraction alone. No chart correction is authorized without visual/source-data confirmation.
+- M09 p5: the current saved page still contains the older worked example `6 + 4 = 10; 10 − 3 = 7` in narrow text boxes (about 216 px and 287 px wide). The alternative `248 + 175 ...` remains an unverified draft from earlier work; do not substitute it until its academic source is checked and its preview is inspected.
+- Thumbnail URLs are returned by Canva, but the available image-opening path rejects the Canva media URLs. Consequently, the rendered-pixel comparison step is **VISUAL_QA_BLOCKED**, not PASS. The structured content/geometry audit is useful partial evidence only.
+
+**Current Canva gate:** `DRAFT_EDITS_UNVERIFIED / VISUAL_QA_BLOCKED`. No Canva draft has been committed. Do not claim that the nine decks are final, saved or visually approved.
+
+**Next deterministic actions:**
+1. Establish a supported authenticated Canva preview route or obtain supported PNG/PDF exports for the existing nine designs; do not regenerate decks.
+2. Inspect before/after renders for every edited page and all 72 pages. Prioritize M05 p7, M07 p7 collision, M04 p6, M01 p7, M09 p5, M08 p5 and M02 p4.
+3. Correct only verified defects in the same existing designs; re-read and compare each changed page after each correction.
+4. Keep every transaction open/uncommitted until preview evidence is available. Then present the actual previews for owner approval; commit only after explicit approval.
+5. Record a per-page evidence manifest with `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN` or `STALE`; no rendered preview means `BLOCKED`.
+6. In parallel, verify the academic source for M09's worked example and the intended data values for M08's chart before changing either.
+
