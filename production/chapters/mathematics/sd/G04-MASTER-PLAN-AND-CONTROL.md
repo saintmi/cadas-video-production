@@ -63,7 +63,7 @@ The candidate from Finish line A is ingested into the existing CADAS app through
 
 ## 0.2 Definition of a complete integrated HTML session
 
-Each online session is one standalone student-safe HTML experience with:
+Each online session is one separately addressable student-safe learning experience inside its chapter-level HTML player container, with:
 1. Session identity, chapter/cycle/role and source revision.
 2. Student-facing objective and age-appropriate concept explanation appropriate to O1/O2/O3 role.
 3. Required session-specific video segment embedded where its source contract specifies; graceful learning path if video cannot play.
@@ -75,7 +75,7 @@ Each online session is one standalone student-safe HTML experience with:
 9. Clear completion state that cannot be falsely awarded by merely starting or watching a video.
 10. Build manifest and provenance: chapter/session IDs, canonical source hashes/revisions, generator version, asset references, output hash, QA result and timestamp.
 
-An HTML file is not complete merely because it renders. It must pass academic-content, instructional, functional, security, accessibility, media, and provenance tests.
+A chapter-level HTML container or an individual session view is not complete merely because it renders. It must pass academic-content, instructional, functional, security, accessibility, media, and provenance tests.
 
 ---
 
@@ -407,7 +407,7 @@ Run at least:
 Exit: every required gate PASS or a documented non-release HOLD. No P0/P1 defects remain in candidate.
 
 ## Phase 7 — Internal candidate audit
-1. Review all 36 HTML files, not sample files only.
+1. Review all 36 separately addressable session experiences across the 9 chapter-level HTML containers, not sample sessions only.
 2. Verify every video is correctly embedded and matches lesson/session.
 3. Verify every session academic sequence, answer explanation and evidence.
 4. Reconcile production report with actual file inventory and hashes.
@@ -510,7 +510,7 @@ A checkbox may be marked `[x]` only when status is PASS and evidence is included
 
 | ID | Task / acceptance criteria | Status | Evidence / last update |
 |---|---|---|---|
-| HTML-01 | Exactly 36 standalone student HTML files, one for every canonical online session. | IN_PROGRESS | Manifest: 36 candidate files, 18 Dec 2026 |
+| HTML-01 | Exactly 9 chapter-level student HTML containers expose all 36 canonical online sessions as separately addressable experiences. | IN_PROGRESS | Historical manifest lists 36 candidate HTML records (18 Dec 2026); not yet reconciled to the canonical 9-container output contract. |
 | HTML-02 | Every HTML built from pinned raw/theme/delivery revisions; no stale source. | IN_PROGRESS | Cross-check source hashes required |
 | HTML-03 | Correct session video embedded; checkpoint pause/resume works. | IN_PROGRESS | M01-C1-O1 browser smoke PASS; 35 pending |
 | HTML-04 | O1/O2/O3 teaching/practice/transfer flow complete and role-appropriate. | IN_PROGRESS | Full 36-session content review |
@@ -671,7 +671,7 @@ If no Git write is possible, report the exact blocker; do not claim checklist wa
 ## 11.1 Progress Ledger
 
 | Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
-| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / pending new commit | Strengthened the master plan as the sole G04 operational front door; defined mandatory entry/exit protocol, source ownership/change propagation, evidence-based closure and historical-draft precedence. Explicitly recorded the unresolved 36 standalone HTML vs 9 chapter-player output contract as P1/HOLD rather than assuming either. | Re-read master plan, cross-grade planning, session architecture, student delivery map and player contract. Confirmed player contract currently describes 9 chapter-level HTML outputs; master plan describes 36 standalone outputs. | Added section 0.0; no source or release gate marked PASS by assumption. | Resolve output/package contract against actual builder, manifest and CADAS app ingest before candidate-ready; complete per-session source and visual/media audits. |
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / superseded by `a851a6c` and `21788fb` | Established the single operational front door, entry/exit protocol, source ownership, evidence-based closure and historical-draft precedence. The initial output wording conflict was subsequently resolved at documentation level in the later ledger entry below. | Master plan, cross-grade planning, session architecture, student delivery map and player contract inspected. | Section 0.0. | Implementation and app-ingest evidence remain P1/HOLD. |
 |---|---|---|---|---|---|
 | 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `c16e992a0c59e0d02dc48196d746d771db3ea96e` | Added canonical visual-opener specification based on the owner-uploaded Kota Numeria teaser; defined visual grammar, story placement, teaser-to-chapter-to-session-HTML chain and asset acceptance gates. | Uploaded MP4 verified locally: 16,303,167 bytes; H.264 1344×768; AAC; 15.083333s; SHA-256 `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d`. PR #95 CI run 50433020135: 7/7 jobs PASS at head `c16e992a...`. PR #94 CI run 50431200373: 7/7 jobs PASS and merged as `e38f591e31627586e9a26c3abcbd20b33f15374b`. Binary still not in Git; connector has no binary upload action accepting this local file. | NUM-03/04 updated for merged M06 alignment; NUM-05, MED-07; section 3.3 visual opener gates. | Resolve PR #95 base synchronization after PR #94 merge; transfer MP4 through supported Git binary path, verify repository hash; refresh CI and link checks. |
 
