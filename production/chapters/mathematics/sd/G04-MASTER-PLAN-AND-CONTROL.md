@@ -401,61 +401,14 @@ Allowed statuses: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `STALE`. A deck is Canva
 - Carry recurring failure modes and their proven fallback route into the production playbook and CI checks where technically automatable.
 
 ### G. Current G04 Canva execution status (2026-12-19)
-- Canonical deck inventory remains 9/9 designs, 8 pages each (72 pages).
-- Prior audit found nine confirmed content findings and additional visual holds; the exact finding register in this document remains authoritative until each correction is re-read and closed.
-- Existing edit transactions recorded in earlier chat context are no longer assumed active. Every transaction must be verified with Canva before use.
-- The current session has not yet established a usable rendered preview/export path. Therefore no page may be reported as visually PASS until that route is demonstrated and pixels are inspected.
-- No new Canva deck is authorized or required for these corrections. Reuse the nine canonical designs.
-- **Execution rule:** fix content defects first in the existing decks, then run the full 72-page rendered visual QA; update the defect register and page evidence statuses in this master plan in the same repository change.
-
-
-# 4. Correct references and source traceability
-
-## 4.1 Primary curriculum references
-The cross-grade session plan is pinned to:
-- BSKAP, *Panduan Mata Pelajaran Matematika Fase A–F*, 2025: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
-
-For completeness, the session-planning document also retains TKA references, but TKA is outside this G04 Regular project:
-- Perka BSKAP 047/H/AN/2025: https://pusmendik.kemendikdasmen.go.id/tka/files/09159.pdf
-- TKA SD portal: https://pusmendik.kemendikdasmen.go.id/tka/kerangka/sd/
-- TKA SMP portal: https://pusmendik.kemendikdasmen.go.id/tka/kerangka/smp/
-
-## 4.2 Chapter-level traceability requirement
-For every student-facing statement, explanation, worked example, visual model, video line, hint, feedback, independent item, transfer item and answer key:
-- identify its origin in official source (source title/version/page/section), or label it `CADAS-authored instructional example`;
-- record correct chapter/session/item ID;
-- verify math and units independently;
-- verify grade suitability and prerequisite availability;
-- mark source-based vs contextual adaptation vs CADAS-authored; never imply a CADAS-authored example is a textbook quotation or mandated CP;
-- retain teacher-only answers/rubrics in restricted raw-materials/QA paths, never in student delivery data or HTML bundle.
-
-Each G04 `references.md` is the chapter-specific crosswalk. A chapter crosswalk verification does not itself prove every item was reviewed. Item-level audit is mandatory.
-
----
-
-# 5. Canonical G04 source links — all nine dossiers
-
-| Chapter | References | Raw materials | Thematic concept | Chapter index |
-|---|---|---|---|---|
-| M01 | [references](g04-m01/references.md) | [raw](g04-m01/raw-materials.md) | [theme](g04-m01/thematic-concept.md) | [README](g04-m01/README.md) |
-| M02 | [references](g04-m02/references.md) | [raw](g04-m02/raw-materials.md) | [theme](g04-m02/thematic-concept.md) | [README](g04-m02/README.md) |
-| M03 | [references](g04-m03/references.md) | [raw](g04-m03/raw-materials.md) | [theme](g04-m03/thematic-concept.md) | [README](g04-m03/README.md) |
-| M04 | [references](g04-m04/references.md) | [raw](g04-m04/raw-materials.md) | [theme](g04-m04/thematic-concept.md) | [README](g04-m04/README.md) |
-| M05 | [references](g04-m05/references.md) | [raw](g04-m05/raw-materials.md) | [theme](g04-m05/thematic-concept.md) | [README](g04-m05/README.md) |
-| M06 | [references](g04-m06/references.md) | [raw](g04-m06/raw-materials.md) | [theme](g04-m06/thematic-concept.md) | [README](g04-m06/README.md) |
-| M07 | [references](g04-m07/references.md) | [raw](g04-m07/raw-materials.md) | [theme](g04-m07/thematic-concept.md) | [README](g04-m07/README.md) |
-| M08 | [references](g04-m08/references.md) | [raw](g04-m08/raw-materials.md) | [theme](g04-m08/thematic-concept.md) | [README](g04-m08/README.md) |
-| M09 | [references](g04-m09/references.md) | [raw](g04-m09/raw-materials.md) | [theme](g04-m09/thematic-concept.md) | [README](g04-m09/README.md) |
-
-Shared controls:
-- [Session architecture](g04-shared/G04-SESSION-ARCHITECTURE.md)
-- [Student delivery map — sole maintained session map](g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md)
-- [HTML/video player contract](g04-shared/G04-HTML-VIDEO-PLAYER.md)
-- [Cross-chapter coherence QA](g04-shared/qa/G04-CROSS-CHAPTER-COHERENCE.md)
-- [Integrated audit](G04-INTEGRATED-AUDIT.md)
-- [Chapter registry](../CHAPTER-REGISTRY.md)
-- [Production README / source authority](../../README.md)
-- [Cross-grade session planning](../../../curriculum/mathematics/regular/grade-4-9-session-planning.md)
+- Canonical deck inventory: 9 designs × 8 pages = 72 pages. No replacement deck has been created.
+- Draft content corrections are present in the existing Canva designs: M01 p2, M02 p3, M03 p4, M04 p5–p6, M05 p7, M06 p7, M07 p7, and M09 p5. These are draft-state changes only; none is declared saved or final.
+- Structured re-read confirms the intended wording and key values in M01, M02, M03, M04, M06, M07 and M09. This confirms content mutation, not final rendered appearance.
+- M05 p7: title/body and displayed fraction numerators/denominators were changed toward 1/2 = 2/4 = 4/8. One attempted operation targeted a rectangle with no text and failed; it did not alter that rectangle. The Canva tool explicitly returned `edits_unverified` and requires before/after thumbnail comparison before further edits. Do not commit this page yet.
+- Layout risks requiring render inspection: M09 p5 has long calculation/reasoning text in relatively narrow boxes; M04 p6 has a long instruction in a narrow text box; M07 p7 has a long instruction paragraph. Geometry/text extraction alone cannot prove these fit.
+- M08 p5 chart and M02 p4 worked arithmetic example remain open audit items; their content/render evidence has not been revalidated in this execution pass.
+- Visual route attempted: Canva edit response supplied a signed PNG preview URL, but the URL was inaccessible to the available image-opening/download route in this session. The available Canva tool catalog did not expose a design-export/download action. The visual QA state therefore remains `BLOCKED`, not PASS.
+- Current disposition: retain all draft transactions uncommitted. Continue by establishing an accessible rendered-preview route, inspect every changed page plus all 72 saved pages, correct any overflow/collision/chart issues, then obtain owner approval before committing. After commit, re-read the saved designs and update the per-page evidence manifest.
 
 ### Source revision pin register — PR #95 head snapshot (2026-12-19)
 
