@@ -942,3 +942,13 @@ Decision log (append only):
 - If M05 passes, proceed with the other existing eight decks; do not regenerate any deck.
 
 **Guardrails remain:** no Canva design is approved or committed by this connector-recovery step; M05 p7 stays HOLD until its fraction diagram and labels are visually inspected. Do not request or store Canva passwords, client secrets, or access tokens in chat.
+
+### Canva reconnect verification — 2026-12-19
+
+User confirmed Canva was disconnected/reconnected and all permissions allowed. Rechecked the live connected-tool inventory after reconnection:
+- `get_design_pages`, `read_design`, and `edit_design` are exposed.
+- `export-design` and `get-export-formats` remain absent.
+
+Retested the saved M05 design (`DAHdfAimB3w`), page 7, using `get_design_pages` (one page only). Canva returned page metadata (1920×1080) and a signed thumbnail URL. The URL remains inaccessible to the available web renderer (Internal Error); therefore this reconnection did not resolve pixel retrieval. No image bytes were obtained and no visual QA was performed.
+
+**Current state:** `CANVA_EXPORT_TOOL_NOT_EXPOSED / THUMBNAIL_RENDER_BLOCKED / VISUAL_QA_BLOCKED`. M05 p7 remains HOLD. No edit, commit, save, or discard action was performed. Do not repeat reconnect instructions as if they are likely to solve this by themselves. Next viable route requires Canva connector/provider to expose an actual export action or return the thumbnail as an image payload; until then continue only structural/content QA and do not visually approve the nine decks.
