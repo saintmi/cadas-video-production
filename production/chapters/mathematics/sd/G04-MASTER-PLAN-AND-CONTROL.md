@@ -850,3 +850,22 @@ Decision log (append only):
 
 
 - **Additional preview-route blocker (2026-12-19):** Vercel Sandbox desktop could not be started because the connected Hobby plan returned HTTP 402 (`Snapshots Storage usage limit exceeded`). No desktop session was created and no retry was made. This is an environment/plan limit, not a Canva design failure. Use a supported Canva export or an already-authorized preview route; do not delete snapshots or alter billing settings as an unapproved workaround.
+
+### Canva audit execution — 2026-12-19 (follow-up)
+
+**Additional structured verification of existing drafts (no save/commit in Canva):**
+- M07 p7: shortened the instruction to `Cocokkan benda dengan bentuk kubus, balok, tabung, kerucut, atau bola.`. Structured re-read confirms the text box returned to 144 px high, ending at y≈802; the next instruction starts at y≈830, leaving about 28 px clearance. This resolves the measured text-box collision at the geometry level, but remains `VISUAL_QA_BLOCKED` until a rendered preview is inspected.
+- M04 p6: structured re-read confirms the intended pattern is `3, ?, 9, 12` and the instruction says add 3 each step. Mathematical answer is 6, **not 9**. The earlier status note that listed 9 as the answer was incorrect and is superseded. Correct progression: 3, 6, 9, 12. The blank is second position, so the answer is 6. The visible sequence elements are correct as 3, ?, 9, 12.
+- M01 p7: structured re-read confirms `4.000 + 0 + 50 + 2 = 4.052`; the other decomposition line still reads `4.052 = 4.000 + 0 + 50 +2` (spacing before 2 is inconsistent but value is correct). The four place-value labels and digits are consistent.
+- M05 p7: structured re-read confirms title and explanation, but also reveals the diagram's visible fraction labels include `1/2`, another `1/2`, `3/6`, and `4/8` (additional labels appear in image-backed artwork). It therefore does **not** yet present the intended clean equivalence chain `1/2 = 2/4 = 4/8`. Do not attempt more edits based only on this extraction; inspect the diagram render and then make a deliberate in-place correction to the existing three-part visual.
+- Canva's `get_design_pages` returns page thumbnails as signed media URLs, but opening those URLs through the available web path returns Internal Error. Vercel Sandbox desktop remains blocked by the connected Hobby plan's snapshot-storage limit (HTTP 402). Therefore no actual rendered-pixel comparison has been completed.
+
+**Corrected gate and answer note:** M04 p6 missing term = 6. M07 p7 text geometry is improved but not visually approved. M05 p7 remains a content/diagram mismatch. All Canva edits remain draft/uncommitted and require the user-visible Canva review flow or a supported rendered export before saving.
+
+**Next execution order:**
+1. Resolve a usable preview/export route without creating replacement Canva designs.
+2. Fix M05 p7's fraction diagram to show exactly `1/2 = 2/4 = 4/8`, preserving the existing composition and checking all numerator/denominator labels and shaded portions in the rendered page.
+3. Recheck M04 p6 visually; answer key for the missing term is 6.
+4. Recheck M07 p7's shortened text and ensure the following prompts remain visible.
+5. Complete the remaining 72-page visual review and correct only defects supported by page/source evidence.
+6. Use the Canva review interaction to show changed pages for owner approval; save only after the user's explicit action. Then reread saved pages and close the per-page evidence manifest.
