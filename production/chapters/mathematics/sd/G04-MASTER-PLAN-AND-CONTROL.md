@@ -562,7 +562,7 @@ If no Git write is possible, report the exact blocker; do not claim checklist wa
 
 | Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
 |---|---|---|---|---|---|
-| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` (this PR) | Drafted single master plan; reconciled 9 chapters, 48 sessions, 36 online/HTML; documented Numeria world bible, source authority, execution phases and app-trial gates. | Read session planning, registry, production README, all 9 raw materials and 9 thematic concepts, shared architecture, sole delivery map, player contract, cross-chapter QA, integrated audit and 18 Dec HTML manifest. | GOV-01, GOV-04–07; NUM; initial phase/checklist baselines. | Validate plan paths and required CI; reconcile PR #94; pin exact source SHA ledger; continue end-to-end audits. |
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `013dd4ce422c2c10487f9d84a15cbdfca07f468a` | Drafted single master plan; reconciled 9 chapters, 48 sessions, 36 online/HTML; documented Numeria world bible, source authority, execution phases and app-trial gates; added SD index entry. | GitHub PR #95 open and mergeable; workflow run `50431888905` queued at last check; 49 Markdown links enumerated (relative paths still need automated resolution validation). Read session planning, registry, production README, all 9 raw materials and 9 thematic concepts, shared architecture, sole delivery map, player contract, cross-chapter QA, integrated audit and 18 Dec HTML manifest. | GOV-01, GOV-02–04, GOV-06–07; NUM-01–04; session count baselines. | Wait for CI result before merge; resolve PR #94; pin full source SHA ledger; continue per-session audits. |
 
 ---
 
