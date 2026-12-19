@@ -86,3 +86,41 @@ The full per-session prerequisites, video-to-guided-HTML handoff, independent pr
 ## Canonical video packaging reconciliation — session-level segments (2026-12-12)
 
 This section supersedes any earlier chapter-wide video count or single-video duration proposal above. The canonical delivery map assigns one session-specific video ID to each online session. Therefore this chapter uses **6 session video segments** across its 2 cycle(s), with a planning duration of **34 minutes total** (2 × 17 minutes; O1 6 min + O2 5 min + O3 6 min per cycle). A chapter playlist/master may compile the segments, but each segment remains separately addressable and embedded in its matching integrated HTML session. These are workload estimates, not final measured asset durations. No video asset is considered produced until the final storyboard, narration, captions and media QA are complete. The HTML session must hand off immediately to a different guided task, then independent practice and transfer as specified in the canonical delivery map.
+
+---
+## 10. Pilot M05 — dua latihan terpandu video dengan checkpoint HTML
+
+Bagian ini mengoperasionalkan kontrak lintas bab pada G04-CANVA-VIDEO-REVISION-GUIDE.md §3C. Tetap memakai Lila dan Studio Rasa Numeria: Lila membantu tim membagi bahan resep secara adil, memeriksa ukuran potongan, dan memastikan hiasan kue merepresentasikan bagian yang tepat. Jangan mengganti dunia cerita dengan tema kurir/arsip bab lain.
+
+### Latihan terpandu A — jawaban singkat, lalu penjelasan
+- **Penempatan:** segmen video M05-C1-O2 sebagai latihan terpandu singkat; tidak membuat sesi baru.
+- **Adegan:** Lila menunjukkan satu pita bahan dekorasi yang keseluruhannya utuh dan dibagi menjadi 8 bagian sama besar. Lima bagian diberi tanda.
+- **Dialog/prompt video:** “Ada delapan bagian yang sama besar. Lima bagian dipilih untuk hiasan. Berapa pecahan bagian yang dipilih? Coba pikirkan dan siapkan jawabanmu.”
+- **Jeda:** 3 detik. Prompt dan model tetap tampil.
+- **Penjelasan video sesudah jeda:** “Lima bagian dipilih dari delapan bagian yang sama besar. Jadi pecahannya lima per delapan, ditulis 5/8. Angka 5 adalah pembilang, yaitu bagian yang dipilih. Angka 8 adalah penyebut, yaitu jumlah seluruh bagian sama besar.”
+- **Checkpoint HTML:** input pecahan singkat; jawaban kanonis 5/8. Normalisasi boleh menerima 5/8, 5 / 8, atau lima per delapan jika parser mendukung; jangan menerima 5/6.
+- **Feedback benar:** “Tepat. Lima bagian dipilih dari delapan bagian yang sama besar: 5/8.”
+- **Feedback salah:** “Periksa lagi: angka bawah menunjukkan semua bagian sama besar. Hitung jumlah bagian yang dipilih untuk angka atas.”
+- **Hint:** (1) hitung semua bagian; (2) hitung bagian bertanda; (3) susun bagian bertanda/seluruh bagian.
+- **Fallback:** siswa boleh lanjut tanpa menjawab; video linear tetap mengungkap penjelasan utuh.
+
+### Latihan terpandu B — full guidance sampai paham teknik
+- **Penempatan:** segmen video M05-C1-O3 setelah demonstrasi konsep pecahan senilai; tidak membuat sesi baru.
+- **Adegan:** Lila membentangkan dua pita dengan panjang keseluruhan yang sama. Pita A dibagi menjadi 4 bagian sama dan 2 bagian diarsir. Pita B dibagi menjadi 8 bagian sama dan 4 bagian diarsir. Garis tepi dan panjang kedua keseluruhan harus identik.
+- **Tahap 1 — cek keseluruhan:** “Sebelum membandingkan, apa yang harus sama?” Jeda 3 detik. HTML checkpoint 1 meminta siswa memilih “panjang keseluruhan kedua pita sama”. Feedback menjelaskan bahwa pecahan dibandingkan melalui model yang memiliki keseluruhan sepadan.
+- **Tahap 2 — cek partisi:** video menyorot empat dan delapan bagian dengan ukuran sama di masing-masing pita. Narator: “Setiap pita dibagi menjadi bagian yang sama besar. Dua dari empat bagian dan empat dari delapan bagian menutupi panjang yang sama.”
+- **Tahap 3 — simbol:** “Karena panjang arsiran sama, 2/4 = 4/8. Keduanya juga menunjukkan setengah dari keseluruhan.” HTML checkpoint 2 meminta siswa memilih kesetaraan 2/4 = 4/8, lalu memilih alasan visual yang tepat.
+- **Tahap 4 — verifikasi:** tumpuk/selaraskan pita transparan dan tunjukkan ujung arsiran berhimpit. Narator menyatakan bahwa yang dibandingkan adalah panjang bagian diarsir, bukan sekadar banyak potongan.
+- **Hint checkpoint 1:** (1) lihat panjang total; (2) bandingkan ujung kiri/kanan; (3) pilih panjang keseluruhan sama.
+- **Hint checkpoint 2:** (1) lihat panjang arsiran; (2) hitung 2 dari 4 dan 4 dari 8; (3) pilih kesetaraan 2/4 = 4/8.
+- **Feedback salah:** “Jangan melihat banyak potongan saja. Periksa panjang keseluruhan dan panjang arsiran pada kedua pita.”
+- **Fallback:** tanpa bridge HTML, video menampilkan seluruh langkah dan jawaban secara linear.
+
+### Cue dan player behavior
+Gunakan cue ID M05-C1-O2-CP01 untuk Latihan A dan M05-C1-O3-CP01/CP02 untuk Latihan B. Timestamp final diisi setelah edit timeline video; jangan mengarang timestamp sebelum render. Player pause sebelum penjelasan jawaban, menyimpan posisi resume, menerima respons HTML, memberi feedback/hint, lalu melanjutkan dari sebelum penjelasan. Video biasa tetap utuh saat tidak ada HTML.
+
+### Standar tampilan
+Gunakan close-up pita, garis batas tebal, label pembilang/penyebut yang muncul bertahap, dan palet cerah studio yang konsisten dengan deck lama. Hindari dekorasi menutupi bagian. Kedua pita pada latihan B harus sama panjang secara piksel dan geometris; arsiran harus berhenti pada titik yang sama. Jangan mengandalkan warna saja: gunakan pola/label serta caption.
+
+### Status
+PILOT_CONTENT_DRAFTED — storyboard dan respons HTML telah ditetapkan. Belum ada klaim video dirender, HTML dibangun, timestamp diverifikasi, atau visual Canva disetujui.

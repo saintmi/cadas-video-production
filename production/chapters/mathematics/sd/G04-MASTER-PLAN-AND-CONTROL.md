@@ -79,103 +79,81 @@ A chapter-level HTML container or an individual session view is not complete mer
 
 
 
-## 0.4 Kebijakan resmi Cara Cepat CADAS untuk G04 — hasil audit, status, metode, dan pengajaran
+## 0.4 Kebijakan metode G04 dan integrasi pendekatan GASING
 
-Bagian ini mengikat semua klaim Cara Cepat CADAS di G04. Cara Cepat CADAS hanya boleh disebut **APPROVED** jika benar secara matematis, domain dan syaratnya eksplisit, lebih efisien daripada prosedur standar pada pembanding yang adil, diuji pada variasi serta kasus batas, tidak menurunkan akurasi/pemahaman/transfer, dan disetujui reviewer akademik/owner. Backtest komputer hanya memverifikasi fixture yang diuji; bukan bukti siswa lebih cepat atau lebih paham.
+Bagian ini mengikat semua klaim Cara Cepat CADAS dan teknik GASING pada G04. Teknik GASING hanya diadopsi bila memperkuat konsep dalam raw materials G04, sesuai usia, dapat dijelaskan, dan tidak menambah beban sesi. Teknik yang diadaptasi disebut **teknik fondasional terinspirasi GASING**, bukan klaim bahwa CADAS mengajarkan metode resmi/tersertifikasi GASING atau teknik tersebut terbukti lebih cepat untuk semua siswa.
 
-**Temuan audit per 19 Desember 2026: belum ada Cara Cepat CADAS berstatus APPROVED untuk siswa G04.** Dua strategi masih kandidat. Strategi lain adalah metode konsep/prosedur standar, bukan shortcut. Protokol evaluasi pada `production/chapters/README.md` sendiri berstatus PROPOSED, belum disahkan owner dan belum ada bukti efektivitas empiris; protokol itu harus disahkan sebelum pilot efisiensi formal.
+**Keputusan:** terapkan konkret → visual → simbolik → latihan mental; ikatan bilangan 10; uraian nilai tempat; serta model kelompok/array untuk perkalian. Teknik disisipkan dalam video pada sesi yang mengajarkan konsep terkait, dijelaskan rinci, lalu langsung diterapkan dalam latihan terpandu di video yang sama. HTML melanjutkan latihan interaktif, feedback, hint, remediasi, latihan mandiri dan transfer. Tidak ada sesi, siklus, klinik, atau alokasi waktu baru.
+
+**Batas klaim:** belum ada Cara Cepat CADAS berstatus APPROVED untuk G04. Kompensasi M02 dan pemindaian pasangan faktor M04 tetap `CANDIDATE_NOT_APPROVED`. Cara standar dan alasan matematis tetap wajib.
 
 ### 0.4.1 Matriks keputusan per bab
 
-| Bab | Status sumber akademik | Keputusan produksi |
-|---|---|---|
-| M01 | `NO_VALID_SHORTCUT`; perbandingan nilai tempat adalah prosedur standar | Ajarkan tabel nilai tempat dan membandingkan dari kiri; jangan menyebut shortcut. |
-| M02 | Kompensasi `CANDIDATE_NOT_APPROVED` | Masuk sesi siklus 2 sebagai strategi kandidat yang sedang dipelajari. Jangan klaim resmi/terbukti lebih cepat. |
-| M03 | `NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED` | Array, kelompok sama banyak, partitif/quotitif dan operasi balik adalah metode konsep, bukan trik. |
-| M04 | Pemindaian pasangan faktor `CANDIDATE_NOT_APPROVED`; selisih tetap = strategi inspeksi efisien, bukan shortcut baru | Pasangan faktor boleh diuji secara visual tanpa akar kuadrat. Pola diajarkan dengan membandingkan selisih tetap, bukan label shortcut. |
-| M05 | `NO_VALID_SHORTCUT` | Gunakan model keseluruhan sama, partisi sama besar, strip/grid dan pecahan senilai. |
-| M06 | `NO_VALID_SHORTCUT` | Pemilihan alat/satuan dan unit acuan adalah strategi konsep pengukuran, bukan trik konversi. |
-| M07 | `NO_VALID_SHORTCUT` | Kartu sifat → klasifikasi → uji orientasi dan komposisi/dekomposisi adalah metode inti. |
-| M08 | `NO_VALID_SHORTCUT` | Baca judul → label → satuan → legenda → skala → nilai → kesimpulan berbukti. |
-| M09 | `NO_VALID_SHORTCUT` lintas domain | Tidak ada trik universal lintas topik. Pilih cara sesuai domain/prasyarat dan jelaskan alasannya. |
+| Bab | Keputusan |
+|---|---|
+| M01 | Perkuat nilai tempat dan uraian bilangan; bandingkan dari digit paling kiri. Fondasi konsep, bukan shortcut. |
+| M02 | Adopsi ikatan bilangan 10 (make-ten/split-and-bridge) dan uraian nilai tempat. Kompensasi dekat puluhan/ratusan tetap kandidat setelah cara standar. |
+| M03 | Adopsi kelompok sama banyak/array dan uraian perkalian menurut nilai tempat hanya pada rentang raw materials. Hubungan kali-bagi dan makna sisa tetap fokus. |
+| M04 | Pasangan faktor boleh divisualkan sebagai pencarian terstruktur, tetapi kandidat efisiensi belum disahkan. Pola menggunakan selisih tetap dan verifikasi semua suku. Tanpa akar kuadrat atau bilangan negatif. |
+| M05 | Tidak menambah shortcut; gunakan keseluruhan sama, partisi sama besar, strip/grid dan pecahan senilai. |
+| M06 | Tidak ada shortcut konversi; gunakan benda, alat ukur, pembandingan langsung dan satuan acuan. |
+| M07 | Tidak ada shortcut; gunakan manipulasi/komposisi bentuk datar dan klasifikasi sifat sesuai sumber. |
+| M08 | Tidak ada shortcut; baca judul, label, satuan, legenda, skala, data, lalu simpulkan sebatas bukti. |
+| M09 | Tidak ada trik universal; pilih dan jelaskan strategi dari M01–M08, lalu periksa kewajaran. |
 
-### 0.4.2 Kandidat M02 — kompensasi penjumlahan dan pengurangan
+### 0.4.2 Teknik fondasional: ikatan bilangan 10 (M02)
 
-**Status: CANDIDATE_NOT_APPROVED.** Prinsip: ubah satu bilangan ke puluhan/ratusan bulat terdekat, lalu koreksi sebesar perubahan agar nilai tetap ekuivalen. Jangan mengubah satu suku tanpa koreksi.
+- Bangun pasangan pelengkap 10 dengan benda/kartu/ubin Numeria: 1+9, 2+8, 3+7, 4+6, 5+5.
+- Contoh: `8 + 7 = 8 + (2 + 5) = (8 + 2) + 5 = 10 + 5 = 15`.
+- Penerapan dua digit sesuai cakupan: `27 + 8 = 27 + (3 + 5) = 30 + 5 = 35`.
+- Metafora: kristal/ubin mengisi peti berkapasitas 10; sisa masuk peti berikutnya. Visual harus menjaga jumlah total.
+- Non-contoh: `8+7=10+7` salah; 2 dari 7 dipakai untuk melengkapi 8 sehingga sisa hanya 5.
+- Di video, pause setelah pemecahan bilangan: minta siswa menjelaskan bagian yang dipindah untuk mencapai 10 dan sisanya. Respons yang direkam/dinilai dilakukan melalui HTML.
+- HTML menggunakan item/konteks berbeda dari contoh video.
 
-**Penjumlahan dekat ratusan**
-- Contoh kanonis video: `199 + 36 = 200 + 36 - 1 = 235`.
-- Alasan: 199 dinaikkan 1 menjadi 200; jumlah sementara harus dikurangi 1 agar total awal tetap sama.
-- Variasi: `199 + 46 = 200 + 46 - 1 = 245`.
-- Non-contoh wajib: `199 + 36 ≠ 200 + 36`; 236 salah karena koreksi −1 terlupakan.
-- Latihan HTML berbeda dari contoh video: `298 + 47 = 300 + 47 - 2 = 345`. Hint 1: berapa yang ditambahkan pada 298 agar menjadi 300? Hint 2: berapa koreksi yang harus dikembalikan? Feedback: kurangi kembali 2.
+### 0.4.3 Teknik fondasional: uraian nilai tempat (M01/M02)
 
-**Pengurangan dekat ratusan**
-- Contoh kanonis video: `602 - 298 = 602 - 300 + 2 = 304`.
-- Alasan: mengurangi 300 berarti mengurangi 2 terlalu banyak dibanding mengurangi 298; tambahkan kembali 2.
-- Backtest aritmetika tambahan di raw materials: `503 - 198 = 503 - 200 + 2 = 305`; cek balik `305 + 198 = 503`; estimasi `500 - 200 ≈ 300`.
-- Latihan HTML baru: `701 - 398 = 701 - 400 + 2 = 303`. Hint: 398 kurang 2 dari 400; mengurangi 400 memberi hasil terlalu kecil 2. Feedback: tambahkan kembali 2.
-- Non-contoh: `602 - 298 ≠ 602 - 300`; jangan berhenti pada 302.
+- Uraikan ratusan, puluhan dan satuan; gunakan tabel/ubin nilai tempat dan regrouping jika perlu.
+- Contoh: `248 + 135 = (200+100) + (40+30) + (8+5) = 300+70+13 = 383`. Jelaskan 13 satuan dapat dikelompokkan menjadi 1 puluhan + 3 satuan.
+- Contoh pengurangan: `402 − 178 = 402 − 100 − 70 − 8 = 224`, dengan garis bilangan/kelompok nilai tempat. Jika penguraian belum dipahami, ajarkan regrouping standar terlebih dahulu.
+- M01 memakai uraian untuk membaca/menyusun angka dan membandingkan dari kiri.
+- Non-contoh: menjumlahkan digit tanpa mempertahankan nilai tempat. Checkpoint meminta siswa menyebut nilai digit/kelompok; HTML memakai bilangan baru.
 
-**Syarat penggunaan:** bilangan dekat ke puluhan/ratusan bulat; siswa telah menguasai nilai tempat dan makna operasi; koreksi serta tandanya dapat dijelaskan. **Hindari** jika bilangan tidak dekat nilai bulat, koreksi membuat langkah lebih rumit, siswa belum memahami ekuivalensi, atau algoritma standar lebih jelas. Algoritma bersusun/uraian nilai tempat tetap sah dan harus diajarkan dahulu.
+### 0.4.4 Teknik fondasional: kelompok sama banyak dan array (M03)
 
-**Urutan video M02-C2-O1/O2:** recall makna operasi/nilai tempat → representasi/cara standar → sorot bilangan dekat ke bilangan bulat → tampilkan penyesuaian dan koreksi sebagai satu kesetaraan → jelaskan alasan → non-contoh lupa koreksi → pause checkpoint → HTML menerima respons dan memberi feedback/tiga hint → cue penguatan → resume → rangkuman batas penggunaan → latihan HTML biasa/transfer.
+- Mulai dengan benda/kelompok di Gudang Numeria, lanjutkan array, kemudian ekspresi perkalian.
+- Contoh `23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92` hanya boleh digunakan bila faktor tersebut berada dalam raw materials; jika tidak, ganti dengan contoh yang diizinkan.
+- Hubungkan jumlah kelompok, isi kelompok, baris/kolom array dan hasil.
+- Perlihatkan pembagian sebagai berbagi rata (partitif) dan membentuk kelompok berukuran tetap (quotitif); hubungkan perkalian balik dan interpretasi sisa.
+- Jangan memasukkan 12×23 atau perkalian dua digit × dua digit sebagai target siswa kecuali eksplisit ada di sumber G04.
+- Checkpoint video meminta siswa memilih model dan menjelaskan arti angka; HTML memakai array/cerita baru.
 
-**Checkpoint M02**
-- C2-O1: “199 dinaikkan menjadi 200. Mengapa hasil 200+36 harus dikurangi 1? Apa yang terjadi jika tidak dikurangi?”
-- C2-O2: “Untuk 602−298, mengapa kita menghitung 602−300 lalu menambahkan kembali 2? Apa kesalahan jika 2 tidak dikembalikan?”
-- Feedback membedakan lupa koreksi dan salah tanda. Jangan sekadar menampilkan hasil akhir.
+### 0.4.5 Kandidat yang tetap belum disahkan
 
-### 0.4.3 Kandidat M04 — pasangan faktor; strategi pola selisih tetap
+**M02 kompensasi — `CANDIDATE_NOT_APPROVED`:** `199+36=200+36−1=235`; `602−298=602−300+2=304`. Ajarkan cara standar dahulu; jelaskan koreksi dan non-contoh lupa koreksi. HTML memakai item lain: `298+47=345`, `701−398=303`. Jangan klaim resmi atau terbukti lebih cepat.
 
-**A. Pemindaian pasangan faktor — CANDIDATE_NOT_APPROVED**
-- Makna: faktor adalah pembagi yang menghasilkan pembagian tepat tanpa sisa.
-- Contoh 24: pasangan `1×24`, `2×12`, `3×8`, `4×6`; setiap pasangan memberi dua faktor.
-- Prosedur visual kandidat: tulis pasangan di dua kolom/array; uji pembagi kecil dari 1 ke atas; setiap pembagian tepat menghasilkan pasangan `n÷d`. Berhenti ketika pasangan mulai bertemu/berbalik sehingga tidak ada pasangan baru.
-- **Untuk siswa kelas 4 jangan gunakan simbol akar kuadrat atau meminta menghitung akar.** Jika aturan berhenti belum dipahami, pakai daftar pasangan perkalian biasa dan jangan klaim shortcut.
-- Kasus batas wajib: 36 (pasangan 6×6 dicatat sekali), 17 dan 97 (prima: hanya 1 dan bilangan itu sendiri), 1 (hanya 1). Periksa faktor tidak terlewat atau berulang.
-- Pembanding: tabel perkalian lengkap/daftar pembagi berurutan. Pengurangan langkah adalah hipotesis yang wajib diuji dengan item paralel dan pilot.
-- Video C1-O1 menjelaskan faktor/pasangan; C1-O2 mengembangkan kelipatan/lompatan; C1-O3 mengajarkan pola selisih tetap dan nilai belum diketahui. Pemindaian pasangan faktor hanya boleh disisipkan tanpa mengurangi cakupan itu.
-- Checkpoint kandidat: “Bagaimana kamu tahu pasangan faktor mulai bertemu dan tidak ada pasangan baru?” HTML menangkap alasan kelengkapan dan duplikasi.
+**M04 pemindaian pasangan faktor — `CANDIDATE_NOT_APPROVED`:** 24: `1×24`, `2×12`, `3×8`, `4×6`; tanpa akar kuadrat. Kasus batas: 36 (6×6 sekali), prima 17/97, dan 1. Pola selisih tetap (+3 pada 5,8,11,14; −4 pada 20,16,12,8) bukan shortcut. Jangan gunakan faktor untuk menebak pola yang tidak ditentukan.
 
-**B. Pola aditif dengan selisih tetap — strategi inspeksi, bukan shortcut baru**
-- `5, 8, 11, 14`: selisih +3.
-- `20, 16, 12, 8`: selisih −4.
-- Siswa menghitung dua selisih pertama, memastikan konsisten, lalu menguji aturan pada pasangan berikutnya.
-- Jangan menetapkan satu jawaban dari `2, ?, 8, 16` karena aturan tidak ditentukan cukup. Instruksi “gunakan faktor untuk menebak pola” harus dihapus.
-- Checkpoint M04-C1-O3 menguji apakah selisih tetap dan apakah aturan cocok pada seluruh suku, bukan hanya angka berikutnya.
+### 0.4.6 Format video, latihan terpandu pada video yang sama, dan handoff HTML
 
-### 0.4.4 Protokol pengesahan kandidat
+1. **O1 — ajarkan rinci:** misi Numeria singkat → tujuan → konsep konkret → visual → simbol → cara standar → teknik yang sesuai dengan langkah dan alasan → syarat/batas/non-contoh.
+2. **Latihan video O1 yang sama:** sesudah demonstrasi, tampilkan soal baru langkah demi langkah; beri jeda agar siswa mencoba, lalu tampilkan penalaran dan pembahasan. Catat scene/cue stabil. Respons yang perlu direkam/dinilai dilakukan melalui HTML.
+3. **O2 — praktik terpandu:** ingatkan langkah inti, berikan satu soal pemantik, lalu cue ke checkpoint HTML. Jangan mengulang kuliah O1.
+4. **O3 — penerapan/transfer:** masalah Numeria membutuhkan pemilihan strategi, alasan dan pemeriksaan; HTML memakai angka/konteks berbeda.
+5. **HTML:** latihan guided → independent → transfer, feedback penjelas, tiga hint bertingkat (konsep, langkah, scaffolding), remediasi dan penyimpanan progres.
+6. **Ritme:** tidak menambah 12 siklus, 36 sesi online, 12 klinik manual, durasi atau beban tugas. Latihan terpandu video adalah bagian sesi yang sama.
 
-Sebelum status APPROVED: (1) tetapkan domain soal, usia/prasyarat, pembanding standar dan batas tidak dipakai; (2) siapkan item paralel, variasi angka, tipe soal dan kasus batas/non-contoh; (3) verifikasi matematis meja dan catat seluruh lulus/gagal—ini bukan bukti kecepatan belajar; (4) jalankan pilot kelayakan instruksi; (5) bila mengukur efisiensi, gunakan item paralel, urutan strategi seimbang/acak, waktu seragam, lalu ukur akurasi, waktu, langkah, kesalahan, alasan pemilihan dan transfer; (6) tetapkan margin non-inferioritas akurasi/pemahaman sebelum studi; (7) analisis sesuai desain dan laporkan ketidakpastian; (8) reviewer akademik dan owner menyetujui tertulis versi sumber, domain, bukti, tanggal dan batas penggunaan. Sampai seluruh bukti lengkap, tetap CANDIDATE_NOT_APPROVED atau NO_VALID_SHORTCUT.
+Urutan visual: Kota Numeria/misi → benda/ubin/kartu → diagram → simbol → cara standar → teknik fondasional → contoh terpandu + jeda mencoba → kesalahan umum/batas → cue HTML → rangkuman. Pertahankan karakter, lokasi, istilah, warna dan alur deck yang ada.
 
-### 0.4.5 Video penjelasan dan latihan interaktif untuk siswa
+### 0.4.7 Manifest dan kriteria penerimaan
 
-Setiap sesi O1/O2/O3 yang mengajarkan strategi harus berupa paket video–HTML:
-- Video mengajar konsep dan alasan, bukan membacakan slide. Cara standar tampil lebih dahulu.
-- Setelah demonstrasi strategi, video pause pada cue stabil (scene/cue ID + timestamp manifest).
-- HTML overlay menampilkan checkpoint alasan/syarat/pemilihan strategi dan menangkap jawaban. Kunci privat tidak boleh ada di MP4 atau terlihat sebelum jawaban.
-- HTML memberi feedback penjelas dan tiga hint: petunjuk konsep, petunjuk langkah, scaffolding sebagian.
-- Jawaban salah memicu cue penguatan/remediasi; setelah dituntaskan menurut aturan player, video resume dari cue yang benar tanpa skip/duplikasi.
-- Penutup merangkum strategi/batasnya lalu berpindah ke latihan HTML biasa: guided, independent, transfer. Angka/konteks latihan berbeda secara substansial dari contoh video.
-- Untuk bab NO_VALID_SHORTCUT, buat penjelasan metode inti dan checkpoint pemahaman, bukan segmen trik cepat.
-- O1 dominan penjelasan konsep/cara standar; O2 dominan latihan terbimbing; O3 dominan penerapan, penalaran, dan transfer.
+Catat `strategy_id`, `adoption_type` (`FOUNDATIONAL_GASING_INSPIRED` atau `CANDIDATE_NOT_APPROVED`), chapter/cycle/session IDs, domain, prasyarat, `standard_method_id`, `technique_steps`, `worked_video_practice_id`, batas/non-contoh, `checkpoint_id`, scene/cue/timestamp, hint/feedback IDs, HTML practice/transfer IDs dan source hashes.
 
-### 0.4.6 Manifest dan gate per sesi
+PASS memerlukan kebenaran/cakupan akademik, langkah teknik terlihat dan dapat dijelaskan, contoh sesuai raw materials, latihan video tidak menduplikasi item HTML, pause/resume dan HTML handoff berfungsi, feedback/hint/remediasi benar, ritme sesi tetap dan review akademik selesai. Tidak ada klaim Cara Cepat CADAS APPROVED tanpa pengesahan formal.
 
-Setiap sesi yang mengajarkan strategi merekam: `strategy_id`, status, domain, prasyarat, `standard_method_id`, `candidate_method_id` bila ada, syarat/larangan, bukti, contoh/non-contoh, `checkpoint_id`, scene/cue/timestamp, hint/feedback IDs, latihan/transfer IDs, keputusan reviewer dan source hashes.
+### 0.4.8 Referensi dan batas bukti
 
-PASS memerlukan kebenaran/cakupan akademik; alasan yang dapat dijelaskan siswa; pembanding dan batas; akurasi/pemahaman tidak turun; checkpoint pause/resume berfungsi; feedback/hint/remediasi benar; latihan HTML berbeda dan menguji transfer; bukti review sesuai status; visual/audio/caption/manifest lolos.
-
-**Status saat ini:** M02 compensation dan M04 factor-pair scan tetap CANDIDATE_NOT_APPROVED. M04 fixed-difference adalah efficient inspection strategy. M01/M03/M05/M06/M07/M08/M09 NO_VALID_SHORTCUT atau NO_VALID_SHORTCUT_NOT_YET_ESTABLISHED. Tidak ada APPROVED Cara Cepat CADAS untuk rilis siswa G04.
-
-## 0.5 Rekonsiliasi alokasi sesi dengan penggunaan metode
-
-Alokasi tetap: 12 siklus, 36 sesi online O1/O2/O3, dan 12 klinik manual. Jangan menambah sesi atau mengubah hitungan bab.
-- M02 dua siklus. C1 fokus makna operasi, regrouping standar dan verifikasi. Kompensasi ditempatkan di C2-O1 (penjelasan kandidat), C2-O2 (latihan terbimbing kompensasi), C2-O3 (cerita terpadu/transfer). Sinkronkan video/HTML dengan delivery map dan session architecture.
-- M04 satu siklus. C1-O1 faktor/pasangan, C1-O2 kelipatan/lompatan, C1-O3 pola selisih tetap dan nilai yang belum diketahui. Kandidat pasangan faktor tidak boleh menggantikan cakupan faktor/kelipatan/pola.
-- H01–H03 adalah cluster historis, bukan sesi tambahan. Gunakan ID sesi kanonis dari shared session architecture/delivery map.
-
+Integrasi mengambil prinsip GASING yang aman diadaptasi: prasyarat/kelancaran fondasional, konkret ke abstrak ke mental, ikatan bilangan 10, uraian nilai tempat, dan model kelompok/array. Materi pelatihan yang ditemukan merupakan salinan pihak ketiga; studi kelas IV yang ditemukan menggabungkan GASING dengan TGT dan mengukur pemahaman konsep, bukan membuktikan peningkatan kecepatan universal. Integrasi ini merupakan adaptasi pedagogis terbatas dan tetap memerlukan review akademik serta uji siswa.
 
 ## 0.3 Standar wajib video pembelajaran interaktif G04
 
@@ -500,11 +478,47 @@ For each of the 36 online sessions, maintain the following traceability in the e
 ---
 
 
+
+## 3.6 Canonical Canva correction — G04-M05 (decision 2026-12-19)
+
+**This addendum supersedes the M05 row and the page-count statements in the earlier 3.5 audit wherever they refer to the old M05 design.** The earlier M05 reference was a legacy design and must not be used as the production source.
+
+- **Canonical current design:** Canva design ID `DAHeKYR-0JE`, title **Misi Pecahan M05**, 11 pages, 1920×1080. View: https://www.canva.com/d/L8tehc52ZAG85WZ
+- **Legacy / retired reference:** `DAHdfAimB3w`, title “Studio Rasa Numeria”, 8 pages. It is retained only as historical audit evidence; it is not the current source and must not be exported or revised as the active deck.
+- The current deck’s story setting is **Studio Rasa Numeria**, with Lila preparing a cake/recipe and dividing portions fairly. Preserve the existing 11-page composition, illustrations, palette, typography and visual identity. Do not generate a replacement deck or rebuild its slides in SVG/HTML.
+- Page count reconciliation: the earlier 9 × 8 = 72-page audit is superseded for the current asset set. With M01–M04 and M06–M09 still 8 pages each and M05 now 11 pages, the current inventory is **75 pages**, subject to rechecking the other eight design IDs before claiming the full inventory is current.
+- Current M05 page-content audit (text/metadata, not final rendered visual sign-off):
+  - p1 cover; p2 Lila’s recipe mission; p3 equal whole and equal parts; p4 numerator/denominator; p5 “teknik cepat membaca pecahan”; p6 guided 5/8 example; p7 visual equivalent fractions; p8 guided equivalence with a cross-multiplication/formal-simplification explanation; p9 same-denominator comparison; p10 challenge/reflection; p11 closing.
+  - **Required academic correction:** remove cross multiplication and formal simplification language/steps on p8. Replace with a visual-only comparison/equivalence explanation grounded in the M05 raw materials (same whole, equal partitions, strip/grid). Do not change the mathematical target by editing only the heading.
+  - **Review, do not endorse:** p5 wording “teknik cepat membaca pecahan” must not imply an approved shortcut. M05 remains `NO_VALID_SHORTCUT`; rename to a neutral concept heading such as “Langkah membaca pecahan” if the existing editable text allows it.
+  - p7 and p8 equivalence diagrams must show equal wholes and accurately labelled equal partitions. Check every numerator/denominator against the visible shaded parts.
+  - p9 same-denominator comparison is in scope only when the whole and denominator are the same.
+  - Keep the mapped decimal/percent content for the correct cycle/session; do not force it into this fraction-introduction deck if it is not present in the current approved 11-page design.
+- **Edit policy:** preserve all 11 pages and existing page IDs/layout. Make only targeted text/diagram corrections. The owner may manually correct numerals, labels or fraction notation in Canva where programmatic editing risks changing typography, alignment, or diagram integrity. Do not rasterize editable mathematics before this correction is complete.
+- **Visual QA remains OPEN:** extracted text and page metadata do not prove that the rendered pages are free of clipping, overlap, contrast defects or incorrect shaded regions. Read back the saved Canva design and inspect all 11 rendered pages before marking it approved.
+
+## 3.7 Canva-to-video production path — use the Canva design as the visual source
+
+**Decision:** yes, the existing Canva design can be turned into the video source in this production process. The preferred path is to export the existing Canva deck to MP4 when its page timing, animation and audio capabilities meet the session specification. This is the least-destructive route and preserves Canva’s own composition and transitions.
+
+If Canva-native MP4 export cannot meet narration timing, checkpoint cues, caption/transcript or media QA requirements, use this fallback:
+1. Export the existing Canva pages as full-resolution 1920×1080 PNGs (or equivalent lossless page images), retaining the original deck and page order.
+2. Use those page images as the actual scene backgrounds in the video renderer. Add only restrained camera movement, page transitions, audio, captions and timing overlays. Do not redraw the slide, replace characters, invent a new story, or reconstruct the design as generic SVG.
+3. Keep mathematical numerals, fractions, labels and diagrams as editable Canva elements until the owner completes any manual corrections. If a number cannot be safely changed by the automated Canva editing interface, stop at that page and request/allow owner manual correction; do not approximate or silently alter it in the video layer.
+4. Bind each video scene to the existing Canva page number, source design ID, session/video ID, cue ID, narration/audio asset, caption/transcript and source hash. No new learning session is created by a page or scene.
+5. Generate the final MP4, thumbnail, title/description metadata, transcript/captions and provenance manifest through the existing production pipeline; then run pre-render and post-render QA. A successful export/render alone is not evidence of academic or media readiness.
+
+**Important interaction boundary:** a standalone MP4 is linear. It can show a pause-and-think prompt and reveal the worked explanation after a timed pause, but it cannot capture student answers, store progress, deliver private hints or perform adaptive remediation. Those actions remain in the HTML player using stable cue IDs and the video-to-HTML bridge. The MP4 must still play as a complete linear lesson when the bridge is unavailable.
+
+**M05 first pilot:** use the current 11-page Canva deck as the visual source for the mapped M05 video(s), not the legacy 8-page deck and not the rejected generic HyperFrames prototype. Confirm which existing M05 session/video each page supports against the canonical delivery map before timing or rendering. Do not assume all 11 pages belong to one 6-minute O1 video; the chapter allocation remains six online sessions across two cycles, and the page-to-session mapping must be explicit.
+
+**Owner manual-edit allowance:** if a page contains a fraction, numerator, denominator, decimal or percent value that cannot be reliably revised in place, mark the page `OWNER_MANUAL_EDIT_REQUIRED`, provide the exact correction and page number, and wait for the corrected Canva export before video rendering. This is an intentional quality gate, not a production failure.
+
 ## 3.5 Canva asset reuse audit — existing designs are the production baseline
 
 **Decision:** Do not generate replacement Canva presentations, slide decks, illustrations, or chapter designs for G04. Reuse the nine existing chapter designs listed below as the canonical visual/slide source. The required work after this document is locked is limited to targeted revisions in the existing designs (text corrections, removal/softening of out-of-scope claims, small labels/transition cards, and alignment of examples). New Canva generation is not in the production plan unless a specific existing page is technically unusable and the owner explicitly approves an exception.
 
-The audit used Canva design search, text extraction, page metadata and page thumbnails on 2026-12-19. Each canonical design is an 8-page, 1920×1080 presentation. Search results also surfaced duplicate designs titled “Operasi Arsip Rahasia”; use the canonical IDs below, not a similarly named duplicate. Design IDs and links are the durable references; thumbnails are temporary signed previews.
+The initial audit used Canva design search, text extraction, page metadata and page thumbnails on 2026-12-19. The original inventory recorded eight pages per design; M05 was subsequently identified as a newer 11-page design. See section 3.6 for the superseding M05 identity and inventory caveat. Search results also surfaced duplicate designs titled “Operasi Arsip Rahasia”; use the canonical IDs below, not a similarly named duplicate. Design IDs and links are the durable references; thumbnails are temporary signed previews.
 
 | Chapter | Existing canonical Canva design | Design ID | Current visible content / reuse decision | Minimum revision before use |
 |---|---|---|---|---|
@@ -512,7 +526,7 @@ The audit used Canva design search, text extraction, page metadata and page thum
 | M02 | [Misi Gudang Numeria](https://www.canva.com/design/DAHdfNKXouM) | `DAHdfNKXouM` | 8 pages; stock change, 248+135, 402−178, compensation 199+36, two-step stock story. Strong visual/story fit. | On the compensation page, retain both adjustments (+1 to 199 and −1 from 36) and label it a candidate strategy, not an approved Cara Cepat; fix tight text joins and align examples to the canonical session map. |
 | M03 | [Pabrik Paket Numeria](https://www.canva.com/design/DAHdfAIXTks) | `DAHdfAIXTks` | 8 pages; equal groups, repeated addition, multiplication, both division meanings, remainder. Strong fit. | Check all displayed quantities against M03 scope (numbers up to 100); distinguish “how many groups?” from “how many in each group?”; show remainder interpretation in context. |
 | M04 | [Festival Pola Numeria](https://www.canva.com/design/DAHdfDguT1s) | `DAHdfDguT1s` | 8 pages; factors, multiples, patterns, missing terms, pattern testing. Reuse the festival/pattern visuals and the pattern pages. | Page 3 factor example must preserve “12 ÷ 5 = 2,4” only as a non-factor contrast and make the non-integer result visually clear. Page 6 currently tells students to “Gunakan faktor” to find a missing number and displays 2, ?, 8, 16; this is a multiplicative/doubling pattern and is outside the M04 raw-material boundary (patterns are based on repeated addition/subtraction). Replace the sequence with an additive pattern, e.g. 3, ?, 9, 12 (missing 6), and replace the factor instruction with an explicit equal-addition rule. Keep factor-pair scan unapproved; exclude formal KPK/FPB algorithms, prime factorization and algebra. Correct cramped text joins on pages 3–7. |
-| M05 | [Studio Rasa Numeria](https://www.canva.com/design/DAHdfAimB3w) | `DAHdfAimB3w` | 8 pages; fractions, same-denominator comparison, equivalent fractions, 100-grid, different-denominator addition/subtraction. Visual setting is reusable, but one instructional page is out of scope. | Keep equal-whole partitioning, concrete fraction models, comparison with same denominator, and equivalence only where supported by raw materials. Page 7 is a confirmed scope violation: it explicitly teaches making unlike denominators equal and then adding/subtracting fractions. The out-of-scope content is embedded in both instructional text and the worked visual (1/2 and 1/3 converted to sixths and combined), so changing the heading alone is insufficient. Replace the worked example/diagram as well as the copy with a mapped visual-only equivalence example (e.g. 1/2 = 2/4 = 4/8) or same-denominator comparison; do not show a sum/difference. Keep decimal/percent links limited to mapped examples (1/2, 1/4, 3/4). |
+| M05 | **Superseded by section 3.6:** [Misi Pecahan M05](https://www.canva.com/d/L8tehc52ZAG85WZ), design `DAHeKYR-0JE`, 11 pages. Legacy `DAHdfAimB3w` is retired. |
 | M06 | [Ekspedisi Kota Presisi](https://www.canva.com/design/DAHdfMkpIWY) | `DAHdfMkpIWY` | 8 pages; estimate, length units/conversion, mass, area by square units, volume by unit cubes. Strong fit. | Verify conversion arrows/labels and distinguish mass from weight. On the volume page, replace “Volume adalah banyaknya ruang di dalam suatu benda” with “Volume menunjukkan banyaknya ruang yang ditempati benda” (or equivalent age-appropriate wording); “ruang di dalam benda” can be confused with capacity. Retain equal square units/no gaps for area and unit cubes for volume. “Dock Konversi Panjang” is a stylistic label, not a mathematical error; change to “Peta Konversi Panjang” only if desired for clearer Indonesian. |
 | M07 | [Studio Desain Numeria](https://www.canva.com/design/DAHdfOyPzQ0) | `DAHdfOyPzQ0` | 8 pages; orientation, classification, polygons, composition/decomposition, solid-shape gallery. Mostly reusable. | Page 7 currently states that each solid has different “wajah, rusuk, dan titik sudut”; this introduces formal 3D properties explicitly excluded by M07 raw materials. Replace the entire claim with a retrieval-only prompt to match familiar objects to cube, cuboid, cylinder, cone and sphere models, focusing on overall shape; do not replace “wajah” with “sisi” while retaining the same formal claim. Keep Q07/HOLD excluded from all student-facing assets. |
 | M08 | [Detektif Data Numeria](https://www.canva.com/design/DAHdfFRtgB8) | `DAHdfFRtgB8` | 8 pages; tables, pictograms, scale-one bar charts, comparison, evidence-based conclusions. Strong fit. | Page 5: verify the bar chart baseline is zero and each interval is one; fix crowded labels/typos and ensure conclusions stay bounded by the displayed sample. |
@@ -520,7 +534,7 @@ The audit used Canva design search, text extraction, page metadata and page thum
 
 ### Confirmed text-level academic audit — 2026-12-19
 
-**Current Canva academic status: `BLOCKED_FOR_STUDENT_USE_PENDING_CORRECTIONS`.** The audit inspected the extracted content of all 9 decks × 8 pages (72 pages) and checked the flagged examples against the corresponding pinned chapter raw materials. This is a content audit, not a full rendered-slide sign-off: page-level visual inspection for clipping, overlap, contrast, and diagram integrity remains separate and is not claimed as passed.
+**Current Canva academic status: `BLOCKED_FOR_STUDENT_USE_PENDING_CORRECTIONS`.** The initial audit inspected 72 pages from the then-listed legacy inventory; that count is superseded for M05 by the current 11-page design (see section 3.6) and checked the flagged examples against the corresponding pinned chapter raw materials. This is a content audit, not a full rendered-slide sign-off: page-level visual inspection for clipping, overlap, contrast, and diagram integrity remains separate and is not claimed as passed.
 
 | Chapter/page | Finding | Severity | Required correction |
 |---|---|---|---|
@@ -1201,3 +1215,96 @@ A detailed chapter-by-chapter audit and in-place Canva revision instruction has 
 **Evidence:** guide commit `6e3350d5cd288593320b7813d10842cd3bdf424a` on branch `docs/g04-master-plan-numeria-html-roadmap`.
 
 **Status:** `TEXT_CONTENT_AUDIT_COMPLETE / CANVA_SAVED_EDITS_NOT_DONE / VISUAL_QA_BLOCKED`. The guide is an instruction document, not proof that Canva designs have been revised or approved. No Canva changes were saved in this work. Visual review remains blocked until the existing page previews can be rendered. Apply the guide to the existing designs only; do not regenerate the nine decks.
+
+
+---
+
+## 0.6 Canva revision execution contract — required before any deck edit
+
+This section closes the execution gap identified in the Canva/video revision audit on 2026-12-19. It is a control contract, not evidence that any Canva page has been revised.
+
+### A. Supported edit and verification surfaces
+
+- Canva `read_design`: read saved design metadata/content and, with an active transaction, read draft element structure and request thumbnails.
+- Canva `edit_design`: apply reversible draft operations to an existing design transaction. Use `keep_open` during work; `commit` is irreversible and is permitted only after the preview has been reviewed and explicitly approved. `cancel` discards the draft.
+- Canva `get_design_pages`: retrieve saved-page metadata and thumbnail URLs. It does **not** return a draft thumbnail and must not be used as proof of uncommitted changes.
+- Canva `request_edit_review`: can present a draft page for user save/discard review only when a valid “Selected in the Canva editor” context is supplied by the editor. Do not call it without that context.
+- A thumbnail URL returned as text is not itself a visual inspection. Do not claim the image was viewed merely because a URL exists. A successful image retrieval/render or an actual editor review is required for visual PASS.
+
+### B. Per-page transaction protocol
+
+1. Pin the target deck ID, page number/page ID, current saved version, and before-state evidence. Confirm the design is the existing canonical deck; do not create a replacement.
+2. Read the page with metadata, design content and thumbnail. Record all existing element IDs, text, positions, dimensions, styles, media references and background. Identify the precise defects from the revision guide.
+3. Open one edit transaction for the design. Do not have overlapping transactions for the same design. Keep edits limited to the affected page and preserve all unaffected elements and page order.
+4. Apply small, deterministic edits. Never delete a whole page composition merely to replace wording unless the visual design specification explicitly requires a rebuild and the user has approved that scope. Prefer updating existing elements; add or remove only the elements necessary.
+5. Read the same page through the active transaction. Compare element IDs and properties with the baseline. Check text accuracy, bounding boxes, page bounds (1920×1080 where applicable), font sizes, line heights, media fills, z-order, and whether any untouched elements disappeared.
+6. Run structural geometry checks: all visible text/media bounds must remain within the page; no zero/negative dimensions; no unintended duplicate/overlapping text boxes; expected key labels/values present; forbidden content absent. Bounding-box overlap is a warning, not automatic failure, because intentional layering is possible; inspect it against the design.
+7. Obtain a genuine visual after-state preview. Preferred route: use the Canva editor-selected context and `request_edit_review` so the user sees the draft and can save/discard. If that context is unavailable, do not pretend that `read_design` text or a thumbnail URL is a preview. Attempt a supported image retrieval/export route only if an available tool explicitly returns image bytes or a renderable image object. The currently available `get_design_pages` surface returns a URL only; it is not a proven draft-export route.
+8. If no genuine draft preview can be displayed, stop before commit. Leave the transaction open only if a user/editor review is imminent; otherwise cancel it. Record `BLOCKED_VISUAL_PREVIEW` and the exact missing capability. Never substitute a saved-before thumbnail for an after-state preview.
+9. After visual review, require explicit user approval. Then commit the transaction. If the user rejects it, cancel and revise.
+10. Re-open the saved design without a transaction and read the page again. Verify saved content and element properties against the approved draft. Retrieve the saved-page preview again and confirm it represents the committed version. Only then record `SAVED_VERIFIED`.
+11. Record deck ID, page number/page ID, before and after evidence, transaction outcome, reviewer approval, saved design readback, and commit/date in the page ledger. Do not infer completion from a successful edit API response alone.
+
+### C. Required statuses
+
+- `NOT_STARTED`: no edit attempted.
+- `DRAFT_EDITED`: draft operations returned successfully; no visual approval or save yet.
+- `STRUCTURE_PASS`: draft structure and geometry passed; visual review still outstanding.
+- `BLOCKED_VISUAL_PREVIEW`: no genuine after-state preview can be shown/retrieved.
+- `VISUAL_REVIEW_PENDING`: preview displayed, awaiting user review.
+- `REJECTED_NEEDS_REVISION`: user rejected the draft or visual QA failed.
+- `SAVED_VERIFIED`: user approved, commit succeeded, and a fresh saved-design readback confirms the changes.
+- `FAILED_ROLLED_BACK`: edit failed or was cancelled; saved design remains unchanged.
+
+Only `SAVED_VERIFIED` closes a Canva page. A page can never be called complete from `DRAFT_EDITED` or `STRUCTURE_PASS`.
+
+### D. Evidence and visual QA checklist
+
+For every changed page, preserve:
+- Before and after preview evidence, with the exact page ID and page number.
+- A text/content diff and an element-property diff (IDs, positions, dimensions, font sizes, colors, media).
+- Page-bound and overlap-check results, including warnings reviewed manually.
+- Academic scope check against the owning raw-materials and delivery-map sources.
+- Explicit user review/approval record, commit result and post-commit readback.
+- A statement of any remaining defect or limitation.
+
+Visual review must cover mathematical correctness, labels/values, contrast, typography hierarchy, text clipping, image/diagram cropping, alignment, whitespace, layering, color-independent meaning, and consistency with the existing deck. For M05 specifically, compare the equal-whole strip lengths, equal partitions, shaded amounts and fraction labels. Do not accept a structurally valid page as visually correct.
+
+### E. Recovery and fallback rules
+
+- If a draft preview URL is returned but the runtime cannot retrieve/render it, record the failed retrieval and do not call it visual QA.
+- `get_design_pages` is a saved-state browser only. It may establish the before-state but cannot verify active draft edits.
+- If Canva editor review context is missing, request the user to select/open the target page in the Canva editor so the supported review handoff can be established; do not fabricate the context.
+- If image bytes/export are not exposed by any available tool, no automated image fallback is proven. Continue structural QA where useful, but leave the page blocked before commit.
+- If a draft is malformed, cancel it and reopen a clean transaction from the saved version. Do not layer a second speculative draft on top.
+- Do not use image generation, a recreated mockup, or a separately generated deck as a substitute for the original Canva page preview.
+
+### F. Batch execution gate
+
+Do not start the nine-deck batch until one pilot page completes the full sequence:
+`baseline → draft edit → structural QA → genuine visual preview → user approval → commit → saved readback`.
+After the pilot passes, process the deck/page inventory in the priority order in the revision guide. Keep a per-page ledger; update this master plan and the revision guide in the same PR/change. If the pilot cannot pass because visual preview cannot be surfaced, report the blocker and the precise editor handoff required rather than claiming batch readiness.
+
+**Initial execution audit 2026-12-19:** Canva read/edit operations and draft structural readback are available. The saved-page browser returns thumbnail URLs, but the active draft thumbnail could not be rendered in this execution environment. No valid Canva-editor-selected review context was present. The earlier M05 page-7 experiment was cancelled; it is not a saved revision. Therefore the pilot is `BLOCKED_VISUAL_PREVIEW`, zero pages are `SAVED_VERIFIED`, and the nine-deck batch is not authorized to proceed yet.
+
+
+## 0.7 Pilot M05 — kontrak latihan video terpandu yang menjadi standar bab
+
+Acuan instruksional video–HTML pilot ditetapkan pada [G04-CANVA-VIDEO-REVISION-GUIDE.md bagian 3C](./G04-CANVA-VIDEO-REVISION-GUIDE.md). Pilot wajib memuat dua pola latihan terpandu:
+- **A — short-response pause:** video mengajukan pertanyaan, memberi jeda 2–5 detik, lalu menjelaskan jawaban dan alasan. HTML pause pada cue sebelum jawaban, meminta respons singkat siswa, memberi feedback, lalu resume.
+- **B — full guidance:** video membimbing satu contoh dari konkret/visual ke simbol dan pemeriksaan. HTML memiliki minimal dua checkpoint yang menguji keputusan langkah berbeda.
+
+MP4 harus tetap menjadi video pembelajaran biasa dan utuh ketika ditonton linear. Interaksi tersimpan/terukur hanya terjadi di HTML; jeda visual pada MP4 sendiri bukan bukti siswa menjawab. Dua latihan menggunakan contoh berbeda dari contoh utama, sesuai raw materials M05, dan tidak menambah jumlah sesi/siklus.
+
+**Gate replikasi:** pola A/B baru menjadi acuan bab M01–M09 setelah pilot M05 memiliki video linear, HTML checkpoint, manifest cue, feedback/hint/remediasi, resume, dan QA akademik/instruksional yang lulus. Setelah itu adaptasikan pola ke domain bab masing-masing; jangan menyalin soal pecahan ke bab lain.
+
+
+
+## 0.8 Renderer decision — Remotion candidate, HyperFrames master compositor retained (2026-12-19)
+
+- Decision and acceptance gates are defined in [VIDEO-PRODUCTION-ARCHITECTURE.md §12](../../../../../docs/architecture/VIDEO-PRODUCTION-ARCHITECTURE.md).
+- Remotion may be evaluated as a deterministic React/SVG renderer for numeric mathematics scenes only. It is not yet the production renderer and does not replace HyperFrames, FFmpeg, Chalkboard/Manim specialist routing, the durable queue, or CADAS Audio/Charon.
+- The initial scope is the existing M05 sessions only; no session, cycle, HTML deliverable, or clinic is added.
+- Student numeric diagrams must be generated from schema-validated data and SVG geometry assertions. Do not use an AI-generated raster image as the source of exact fractions, labels, or partition counts.
+- No switch to Remotion production until the M05 parity report and every P0/P1 acceptance gate in architecture §12 pass. Preserve Canva for editable character/story/environment assets and preserve existing source designs.
+- This entry records an evaluation decision, not implementation or production completion.
