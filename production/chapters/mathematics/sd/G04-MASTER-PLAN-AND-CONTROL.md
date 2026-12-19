@@ -924,3 +924,21 @@ Decision log (append only):
 3. The remaining blocker is image-byte retrieval/rendering from Canva's signed preview/export URL, not a lack of Canva preview metadata.
 4. Next technical action: expose the official Canva `export-design` tool and test it on one saved page; separately adapt the client/connector to return or render the same-transaction thumbnail as an image payload. Do not use undocumented endpoints or persist signed URLs.
 5. Until one of those routes returns actual pixels, retain `VISUAL_QA_BLOCKED`; do not commit any Canva draft.
+
+### Canva connector recovery gate — 2026-12-19
+
+**New verification:** the current ChatGPT Canva connector tool inventory exposes design read/edit/page tools but does not expose `export-design` or `get-export-formats`. This is a connector capability/visibility gap, not evidence that the Canva account or the nine source designs lack export support. Canva's official MCP catalog lists both export tools, and Canva's Help Center says missing tools should be addressed by restarting the client or disconnecting and re-authorizing the Canva AI Connector.
+
+**Required recovery action (user-side, because this session cannot change connector authorization/tool exposure):**
+1. In ChatGPT Settings → Apps/Connectors, disconnect Canva.
+2. Reconnect Canva and complete Canva authorization using the same Canva account that owns the nine G04 designs.
+3. Start a fresh chat/session and verify that Canva export capability is exposed. If the export tools still do not appear, restart ChatGPT and reconnect once more; do not create a second Canva app or new OAuth credentials.
+
+**Acceptance test after reconnection:**
+- Confirm the tool inventory includes `export-design` (and, where exposed, `get-export-formats`).
+- Export only M05 (`DAHdfAimB3w`) page 7 as PNG first.
+- Confirm the returned file is actually retrievable/renderable; then inspect the saved page visually.
+- Separately verify whether the active M05 draft transaction can be previewed without committing it. Do not use a saved-design export as proof of uncommitted draft state.
+- If M05 passes, proceed with the other existing eight decks; do not regenerate any deck.
+
+**Guardrails remain:** no Canva design is approved or committed by this connector-recovery step; M05 p7 stays HOLD until its fraction diagram and labels are visually inspected. Do not request or store Canva passwords, client secrets, or access tokens in chat.
