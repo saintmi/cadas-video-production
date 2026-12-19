@@ -1,6 +1,6 @@
 # G04 MASTER PLAN & PRODUCTION CONTROL
 ## Matematika Reguler SD Kelas 4 — Kota Numeria
-**Single operational guide from source audit to 36 final integrated student HTML sessions**
+**Single operational guide from source audit to 9 chapter-level HTML players containing 36 addressable online sessions**
 
 - Repository: `saintmi/cadas-video-production`
 - Scope: G04-M01 through G04-M09 only; Mathematics Regular, SD Grade 4.
@@ -44,19 +44,19 @@ This rule is deliberately distinct from academic source authority: this master p
 A checklist row is CLOSED only when (a) the owning source is identified and pinned, (b) all dependent records/outputs are reconciled, (c) the stated test was actually run on the current commit, (d) its result and scope are linked, and (e) no unresolved P0/P1 remains for that scope. File exists, CI green, reviewed once, or generated alone is not closure.
 
 ### Known contract discrepancy — must be resolved before candidate-ready
-The master plan currently describes 36 standalone session HTML files, while the player contract currently says the builder emits one chapter-level HTML player per chapter (9 chapter HTML containers, each containing its three online sessions). The 36 session-level learning experiences are unambiguous; the physical output/package shape is not. Treat this as P1 / HOLD until the player implementation, build manifest, app-ingest contract and owner-approved delivery requirement are reconciled. Do not silently count 9 chapter containers as 36 files, and do not claim 36 standalone files without 36 verified paths and hashes. The approved resolution must state: canonical output count, path pattern, whether each session is independently addressable, shared asset handling, manifest schema, app-ingest unit, and backward compatibility. Update this section, the player contract, generator and tests in the same controlled change.
+**Documentation decision (2026-12-19):** the canonical production output is **9 chapter-level HTML player containers**, one at `g04-mXX/outputs/student-html/index.html` for each chapter M01–M09. Each container must expose its three online sessions as separately addressable session experiences, yielding **36 addressable online sessions**, not 36 physical HTML files. The 12 manual clinics remain outside student HTML. This resolves the wording conflict between the master plan and the existing player contract at the documentation level. It does **not** yet prove that the current builder implements all 36 session routes/states, that a complete manifest exists, or that the CADAS app ingests the chapter container correctly. Those implementation and app-ingest checks remain P1 / HOLD. Required evidence before candidate-ready: inspect the builder and its tests; verify all nine output paths and all 36 session IDs are reachable; pin the manifest schema and asset paths; inspect the CADAS app ingest unit and backward compatibility; record output hashes and test runs. Do not report 36 physical HTML files.
 
 ### Historical material rule
 Chapter thematic concepts contain older H01–H03 draft tables and proposal text. Their explicit canonical addenda and the shared session architecture/delivery map supersede those historical drafts. Producers must use the 48-session IDs (36 online + 12 manual), not infer final allocation from H01–H03 labels. If a historical paragraph conflicts with a later explicit canonical addendum, treat the historical paragraph as superseded and record/repair it in a source-cleanup pass; do not copy it into new prompts.
 
 # 0. Mission and definition of done
 
-Deliver **36 complete, student-safe, integrated HTML learning sessions** for G04 in the production repository, derived from the approved source chain, automatically backtested, and packaged with deterministic provenance. Only after the G04 production candidate meets its gates may it be ingested/trialled in `saintmi/cadas-cara-cerdas`. G04 is not considered released merely because its HTML files exist or a CI run passes.
+Deliver **9 complete, student-safe, chapter-level HTML player containers** exposing **36 individually addressable integrated online learning sessions** for G04, derived from the approved source chain, automatically backtested, and packaged with deterministic provenance. Only after the G04 production candidate meets its gates may it be ingested/trialled in `saintmi/cadas-cara-cerdas`. G04 is not considered released merely because its HTML files exist or a CI run passes.
 
 ## 0.1 Two distinct finish lines
 
 ### Finish line A — Production-complete HTML candidate
-All 36 online session HTML files exist and meet the requirements in sections 7–10; all 12 manual clinics have teacher-facing delivery evidence/instructions (not a student HTML requirement); source traceability and privacy checks pass; complete automated backtests, HTML player tests, accessibility checks, manifests/hashes/provenance and a reproducible package exist. The production output may be labelled `HTML_CANDIDATE_READY_FOR_APP_TRIAL`, not released.
+All 9 chapter-level HTML player containers exist and expose the 36 online sessions with distinct session identity/state; all 12 manual clinics have teacher-facing delivery evidence/instructions (not a student HTML requirement); source traceability and privacy checks pass; complete automated backtests, HTML player tests, accessibility checks, manifests/hashes/provenance and a reproducible package exist. The production output may be labelled `HTML_CANDIDATE_READY_FOR_APP_TRIAL`, not released.
 
 ### Finish line B — Authorized use in CADAS application
 The candidate from Finish line A is ingested into the existing CADAS app through the documented, safe ingest path; storage/access/privacy checks pass; teacher and student trial evidence exists; issues are corrected and retested; owner records the decision to authorize use. Deployment/release must follow the existing application release controls. No production deployment, public publication, or automatic Full Release is authorized by this plan.
@@ -118,7 +118,7 @@ No downstream asset may be patched to conceal an upstream source error.
 ## 2.1 In scope
 - Grade 4 SD, Mathematics Regular, G04-M01–G04-M09.
 - 12 cycles, 48 sessions total.
-- 36 online sessions / 36 integrated student HTML files.
+- 36 online sessions exposed through 9 chapter-level integrated student HTML player containers.
 - 12 manual Teacher Clinics.
 - Kota Numeria narrative continuity across all nine chapters.
 - Video/audio/slides and HTML generation, automated QA, manifests and controlled app handoff.
@@ -597,7 +597,7 @@ G04 integrated audit records an internal content-audit disposition, but explicit
 - Uncertain severity stays at the higher plausible level until tested.
 
 ## 9.2 Candidate-ready gate (Finish A)
-- [ ] 36/36 unique student HTML sessions and required media slots reconciled.
+- [ ] 9/9 chapter-level HTML player containers verified; all 36 online session IDs independently addressable within the correct chapter player; required media slots reconciled.
 - [ ] All P0/P1 findings closed with evidence.
 - [ ] Item-level academic/source traceability and arithmetic validators pass.
 - [ ] Student-safe privacy/security, teacher-key exclusion and export scans pass.
@@ -703,7 +703,7 @@ Decision log (append only):
 
 1. Merge/reconcile this master plan and M06 Numeria alignment under required repository CI; no direct-main bypass.
 2. Pin exact revisions for all 9 references, raw materials, thematic concepts and shared session records.
-3. Audit current 36 HTML inventory against canonical session IDs; record each file path/hash/status.
+3. Inspect the builder, then audit the 9 chapter-player outputs against all 36 canonical session IDs; record container paths, session route/state mapping, manifest entries and hashes/status.
 4. Establish a per-session video/audio/slide/HTML candidate matrix; refresh the 35-pending figure from current manifest instead of assuming unchanged.
 5. Prioritize M01 existing outputs for full academic/item/media/HTML QA; complete one chapter end-to-end as repeatable reference.
 6. Run batchable checks for M02–M09; keep M07 Q07 excluded and M09 rubric held.
