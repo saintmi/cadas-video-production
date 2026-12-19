@@ -869,3 +869,39 @@ Decision log (append only):
 4. Recheck M07 p7's shortened text and ensure the following prompts remain visible.
 5. Complete the remaining 72-page visual review and correct only defects supported by page/source evidence.
 6. Use the Canva review interaction to show changed pages for owner approval; save only after the user's explicit action. Then reread saved pages and close the per-page evidence manifest.
+
+
+### Canva preview route research — 2026-12-19
+
+**Purpose:** remove the rendered-preview blocker for the nine existing G04 Canva decks without creating replacement designs or committing unreviewed edits.
+
+**Verified official Canva behavior**
+- Canva page-thumbnail URLs returned by `get-design-pages` are signed, expire after 15 minutes, and require the complete query string. They must be consumed immediately; do not persist, strip query parameters, or reuse them later. Official references: Canva MCP `get-design-pages` and Connect API `Get design pages`.
+- Canva's export workflow is asynchronous: create export job, poll its job ID until `success` or `failed`, then consume the returned `urls[]` immediately. Export URLs are valid for 24 hours.
+- PNG export supports selected page numbers; with `as_single_image=false` (default), multi-page designs return one image URL per page. PNG is preferred for visual QA; PDF is a fallback when page-by-page raster output is unsuitable.
+- The Connect API export endpoints require an authenticated Canva OAuth access token with `design:content:read` for a user-authorized app (or `service:design:content:read` for service apps). Export job endpoints are `POST /rest/v1/exports` and `GET /rest/v1/exports/{exportId}`.
+- Canva's official MCP catalog lists `get-export-formats` and `export-design` as supported tools, with `export-design` listed for all Canva plans (quality/asset licensing can still constrain the result). The current connected Canva tool inventory in this environment includes neither `get_export_formats` nor `export_design`. This is a connector/tool-exposure gap, not evidence that the G04 designs cannot be exported.
+- Canva's troubleshooting guidance recommends checking the actual connected tool list and comparing behavior with Canva MCP Inspector. If expected tools are missing, the client may not expose them. Signed URLs also need correct redirect resolution and immediate rendering.
+
+**Evidence / official references**
+- Create export job: https://www.canva.dev/docs/apps/rest-apis/reference/exports/create-design-export-job/
+- Get export job: https://www.canva.dev/docs/apps/rest-apis/reference/exports/get-design-export-job/
+- Export formats: https://www.canva.dev/docs/apps/mcp/tools/get-export-formats/
+- Export design MCP tool: https://www.canva.dev/docs/apps/mcp/tools/export-design/
+- Page thumbnails and 15-minute expiry: https://www.canva.dev/docs/apps/mcp/tools/get-design-pages/
+- MCP troubleshooting / missing tools / signed URL handling: https://www.canva.dev/docs/apps/mcp/verify-app/
+
+**Recommended implementation — no deck regeneration**
+1. Preferred: expose/enable Canva MCP `get-export-formats` and `export-design` in the connected tool integration. Query supported formats for one existing design, then export only the target page as PNG.
+2. Fallback: use Canva Connect API with an already-authorized OAuth integration. Confirm the existing app has `design:content:read`; do not create a new OAuth app or request credentials in chat. Create a PNG export job for the single page, poll boundedly, and download the returned URL immediately.
+3. Preview adapter must follow redirects, preserve the entire signed URL/query string, fetch the image bytes immediately, and pass the image bytes to the visual inspection runtime. Never store signed URLs in Git, logs, the roadmap, or persistent manifests.
+4. Test first on existing M05 page 7 (highest diagram risk). Verify image dimensions, page identity, and that the returned image actually renders. Only then scale to other priority pages and eventually all 72 pages.
+5. Draft edits remain a separate gate: an export of the saved design does not prove it contains uncommitted transaction edits. Do not commit a draft just to obtain an export. For draft-state review, use the thumbnail returned by the same active editing transaction if the client can render it; otherwise use the approved Canva review UI or wait for a supported draft-preview route.
+6. Keep the existing approval rule: preview all edited pages, present evidence to the owner, and commit only after explicit approval. No Canva design has been saved or approved by this research update.
+
+**Current decision/status**
+- Preview strategy selected: single-page PNG export via official Canva MCP export tool; Connect API is the fallback.
+- Environment status: `EXPORT_TOOL_NOT_EXPOSED / VISUAL_QA_BLOCKED`. The official capability exists, but is absent from this session's connected Canva tool list; no export job has been started and no PNG has yet been obtained.
+- Do not use a generic HTTP fetch, undocumented endpoint, guessed token, or browser workaround to bypass Canva authentication.
+- Do not use Vercel Sandbox desktop as the primary route; the previously recorded Hobby snapshot-storage HTTP 402 remains an independent blocker.
+- Next execution: enable the two official export tools in the Canva connection (or route through an existing authorized Connect API integration), test M05 p7 only, then update the page evidence register before expanding to the 72-page review.
