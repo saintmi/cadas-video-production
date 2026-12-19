@@ -439,7 +439,7 @@ A checkbox may be marked `[x]` only when status is PASS and evidence is included
 | NUM-02 | Nara is archive keeper/city guide/coordinator; never city name or sole topic teacher. | PASS | M01 and continuity bridges |
 | NUM-03 | District/local specialist register consistent across all nine themes. | IN_PROGRESS | Master register in section 3.2; verify after M06 PR |
 | NUM-04 | Every theme explicitly locates mission/district inside Numeria. | IN_PROGRESS | M06 explicitly aligned through PR #94 proposal |
-| NUM-05 | Numeria map, palette, character sheet, logos, location names and visual grammar canonical, age-appropriate and accessible. | NOT_STARTED | Consolidated visual asset review needed |
+| NUM-05 | Numeria map, palette, character sheet, logos, location names and visual grammar canonical, age-appropriate and accessible. | IN_PROGRESS | Owner-supplied 15.083s pixel-art teaser reviewed; visual grammar captured in section 3.3; full asset/character bible review remains |
 | NUM-06 | Story language, scene numbers, props, labels and narration agree with raw materials/delivery map; story never alters mathematics. | NOT_STARTED | Per-video storyboard and HTML audit required |
 | NUM-07 | M09 brings together specialists without repeating M04 or adding mathematics. | IN_PROGRESS | M09 continuity bridge present; task verification remains |
 
@@ -467,7 +467,7 @@ A checkbox may be marked `[x]` only when status is PASS and evidence is included
 | MED-04 | Approved TTS voice/provider, audio duration and hash recorded. | IN_PROGRESS | Charon/Gemini manifest for M01-C1-O1 only |
 | MED-05 | Slide mapping, diagrams, captions, transcript and labels pass. | IN_PROGRESS | Per-session QA required |
 | MED-06 | Media durations, sync, integrity and hashes pass. | IN_PROGRESS | 1 candidate media; 35 pending per baseline |
-| MED-07 | Asset provenance/rights recorded; official CADAS logo used. | NOT_STARTED | Audit required |
+| MED-07 | Asset provenance/rights recorded; official CADAS logo used. | IN_PROGRESS | Source teaser provenance + SHA-256 recorded in section 3.3; repository binary upload and rights/official-logo audit remain |
 | MED-08 | No video leaks private answer to independent/transfer assessment. | IN_PROGRESS | Automated scan + manual QA required |
 
 ## 7.6 Integrated student HTML — 36 sessions
@@ -636,7 +636,7 @@ If no Git write is possible, report the exact blocker; do not claim checklist wa
 
 | Date (UTC) | Branch / PR / commit | Work completed | Tests / evidence | Checklist rows changed | Blocker / next task |
 |---|---|---|---|---|---|
-| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `013dd4ce422c2c10487f9d84a15cbdfca07f468a` | Drafted single master plan; reconciled 9 chapters, 48 sessions, 36 online/HTML; documented Numeria world bible, source authority, execution phases and app-trial gates; added SD index entry. | GitHub PR #95 open and mergeable; workflow run `50431888905` queued at last check; 49 Markdown links enumerated (relative paths still need automated resolution validation). Read session planning, registry, production README, all 9 raw materials and 9 thematic concepts, shared architecture, sole delivery map, player contract, cross-chapter QA, integrated audit and 18 Dec HTML manifest. | GOV-01, GOV-02–04, GOV-06–07; NUM-01–04; session count baselines. | Wait for CI result before merge; resolve PR #94; pin full source SHA ledger; continue per-session audits. |
+| 2026-12-19 | `docs/g04-master-plan-numeria-html-roadmap` / PR #95 / `db4171e567fbecf2d0049dd2b4e54321736eac97` | Added canonical visual-opener specification based on the owner-uploaded Kota Numeria teaser; defined visual grammar, story placement, teaser-to-chapter-to-session-HTML chain and asset acceptance gates. | Inspected uploaded MP4: H.264 1344×768, AAC, 15.083s; SHA-256 `4432d4e91c2286387868b32b33a221f16e684a6dfab9865d6b9d8b752881585d`. Binary not yet in Git; exact destination recorded as pending. | NUM-05, MED-07; new section 3.3 visual opener gates. | Upload binary to canonical assets path; verify repo hash; add manifest reference; validate CI and visual continuity. |
 
 ---
 
