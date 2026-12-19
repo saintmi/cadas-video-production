@@ -1250,3 +1250,14 @@ Do not start the nine-deck batch until one pilot page completes the full sequenc
 After the pilot passes, process the deck/page inventory in the priority order in the revision guide. Keep a per-page ledger; update this master plan and the revision guide in the same PR/change. If the pilot cannot pass because visual preview cannot be surfaced, report the blocker and the precise editor handoff required rather than claiming batch readiness.
 
 **Initial execution audit 2026-12-19:** Canva read/edit operations and draft structural readback are available. The saved-page browser returns thumbnail URLs, but the active draft thumbnail could not be rendered in this execution environment. No valid Canva-editor-selected review context was present. The earlier M05 page-7 experiment was cancelled; it is not a saved revision. Therefore the pilot is `BLOCKED_VISUAL_PREVIEW`, zero pages are `SAVED_VERIFIED`, and the nine-deck batch is not authorized to proceed yet.
+
+
+## 0.7 Pilot M05 — kontrak latihan video terpandu yang menjadi standar bab
+
+Acuan instruksional video–HTML pilot ditetapkan pada [G04-CANVA-VIDEO-REVISION-GUIDE.md bagian 3C](./G04-CANVA-VIDEO-REVISION-GUIDE.md). Pilot wajib memuat dua pola latihan terpandu:
+- **A — short-response pause:** video mengajukan pertanyaan, memberi jeda 2–5 detik, lalu menjelaskan jawaban dan alasan. HTML pause pada cue sebelum jawaban, meminta respons singkat siswa, memberi feedback, lalu resume.
+- **B — full guidance:** video membimbing satu contoh dari konkret/visual ke simbol dan pemeriksaan. HTML memiliki minimal dua checkpoint yang menguji keputusan langkah berbeda.
+
+MP4 harus tetap menjadi video pembelajaran biasa dan utuh ketika ditonton linear. Interaksi tersimpan/terukur hanya terjadi di HTML; jeda visual pada MP4 sendiri bukan bukti siswa menjawab. Dua latihan menggunakan contoh berbeda dari contoh utama, sesuai raw materials M05, dan tidak menambah jumlah sesi/siklus.
+
+**Gate replikasi:** pola A/B baru menjadi acuan bab M01–M09 setelah pilot M05 memiliki video linear, HTML checkpoint, manifest cue, feedback/hint/remediasi, resume, dan QA akademik/instruksional yang lulus. Setelah itu adaptasikan pola ke domain bab masing-masing; jangan menyalin soal pecahan ke bab lain.
