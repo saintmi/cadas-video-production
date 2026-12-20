@@ -4041,3 +4041,22 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - The G05-M01 and G05-M02 pilots establish the initial audit pattern, but their item-count targets are not a universal default for all chapters.
 
 **Status:** G05-M01 has an exact 32-item 10/12/10 map; G05-M02 has an exact 28-item 10/10/8 map awaiting exact-head CI. G05-M03/M04 each have 32 source items but remain unmapped pending explicit session coverage targets.
+
+
+## 24.53 — G05-M03/M04 candidate session maps and deterministic coverage gate (2026-12-20)
+
+### G05-M03
+- Expanded the bank from 32 to 39 items with Q033–Q039 to strengthen factor/multiple representation and early-cycle grouping/pattern evidence.
+- Added candidate mapping for all six online sessions: C1-O1 5, C1-O2 4, C1-O3 5, C2-O1 5, C2-O2 11, C2-O3 9.
+- The map follows the documented session focus: concrete factor/multiple and array work in Cycle 1; prime factorization, KPK/FPB computation and context selection in Cycle 2.
+
+### G05-M04
+- Added candidate mapping for all 32 existing items across six online sessions: C1-O1 2, C1-O2 5, C1-O3 7, C2-O1 7, C2-O2 6, C2-O3 5.
+- Corrected the map to include Q015, the equal-denominator addition misconception item, in the Cycle 1 guided-practice evidence.
+
+### Automated checks
+- Added `scripts/audit-g05-m03-m04-session-items.mjs`, package script `math:g05:m03:m04:session-audit`, and a required CI step.
+- Read-only deterministic validation against branch sources confirmed 39/39 G05-M03 and 32/32 G05-M04 items are mapped exactly once across all six sessions, with stated row counts matching the item ranges.
+- This audit checks structural completeness and unique assignment only. It does not validate mathematical quality, age appropriateness, difficulty progression, assessment balance, or academic approval.
+
+**Academic/release boundary:** all G05-M03/M04 maps and new M03 items remain DRAFT AKADEMIK / REVIEW REQUIRED. Student HTML generation and release remain blocked until academic review and canonical manifest conversion.
