@@ -1,21 +1,26 @@
 # G04-M05 W1 — Storyboard & Narration Candidate Draft
 
 **Status:** DRAFT / HOLD — source-aligned preparation only; not an approved academic script and not a render instruction until the Canva content conflict is resolved.  
-**Canva source inspected:** `Misi Pecahan M05`, design ID `DAHeKYR-0JE`, 11 pages, 1920×1080, last updated 2026-12-19 (Canva metadata).  
+**Canonical Canva source inspected:** `Studio Rasa Numeria`, design ID `DAHdfAimB3w`, 8 pages, 1920×1080, last updated 2026-12-19 (Canva metadata; the exact design ID is referenced by `G04-MASTER-PLAN-AND-CONTROL.md`). The separate search result `Misi Pecahan M05` (`DAHeKYR-0JE`, 11 pages) is not the canonical source and is excluded.  
 **Canonical dossier:** `references.md`, `raw-materials.md`, `thematic-concept.md`; session IDs governed by `g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` and `G04-SESSION-ARCHITECTURE.md`.  
 **Important:** this document is a derived production draft. It does not change the academic source, Canva design, or student HTML.
 
-## 1. W1 audit result — current Canva deck is not yet render-ready
+## 1. W1 audit result — canonical Canva source identified; not render-ready
 
-The actual 11-page design was located and its text/page metadata inspected. It is a 1920×1080 presentation, but its current content does **not** fully match the six canonical online session segments:
+The G04 master plan names Canva design ID `DAHdfAimB3w` (“Studio Rasa Numeria”). The design was read directly and returns 8 pages at 1920×1080. A separate search result titled “Misi Pecahan M05” (`DAHeKYR-0JE`, 11 pages) is a different design and must not be used as a substitute.
 
-- Pages 1–7 cover introduction, equal parts, numerator/denominator, reading a fraction, 5/8 guided example, and equivalent fractions.
-- Page 8 includes a worked verification by cross multiplication. This is outside the current G04-M05 student-facing boundary and must not be narrated or animated as a required procedure.
-- Page 9 covers comparison with the same denominator and can support the C1-O2 concept after checking its visual labels.
-- Pages 10–11 are recap/challenge/closing.
-- No page text found in the 11-page design teaches the C2-O1/O2/O3 concrete fraction–decimal–percent progression. That part of the canonical six-session map is absent.
+The canonical design's extracted text contains these content clusters:
+- Opening story: “Resep Tidak Boleh Dibagi Curang”.
+- Fraction as part of a whole; concrete fraction representation.
+- Same-denominator comparison.
+- Equivalent fractions.
+- A “Jembatan 100 Kotak” section whose extracted text describes ten boxes/ten units, not the complete decimal-percent lesson.
+- A section about unlike denominators and making common denominators before addition/subtraction. This is outside the current G04-M05 student scope and must not be narrated or used as a learning target.
+- HTML challenge/reflection wording that appears unrelated to the current canonical fraction-decimal-percent session tasks and requires reconciliation.
 
-**Disposition:** preserve the existing design; do not edit, delete, replace, or append pages without owner direction. Do not use page 8's cross-multiplication content. The deck can be a visual source for the fraction-focused C1 segments, but it cannot alone support all six session videos. The C2 segments need supplementary visuals consistent with the existing design language (e.g. a 10×10 grid/decimal representation), or an owner-approved design extension. This is a content/design alignment HOLD, not a reason to falsify the page map.
+**Important evidence limitation:** Canva returned page metadata, aggregate design text and signed thumbnail URLs, but the connected integration did not return renderable image bytes. The page-specific visual QA is therefore still blocked. Do not claim that the diagrams, labels, alignment, or visual correctness have been inspected. The aggregate text extraction is not a verified page-by-page visual map.
+
+**Disposition:** preserve the canonical design; do not edit, delete, replace, or append pages without owner direction. Do not use unlike-denominator addition/subtraction. The existing deck alone does not establish coverage of all six canonical session videos. C2 decimal/percent scenes need supplementary visuals consistent with the deck's design language, or an owner-approved design extension. Any page-to-scene mapping remains PROVISIONAL until the actual page exports are visually inspected.
 
 ## 2. Six session video drafts
 
@@ -105,28 +110,25 @@ Each segment is separately addressable and embedded in its matching integrated H
 **HTML handoff:** 75/100, 0.75 and 75%, task ID `HTML-M05-REP-02`.  
 **Do not:** generalize conversion to all fractions or introduce formal percentage algorithms.
 
-## 3. Canva page-to-scene register (provisional, not an export manifest)
+## 3. Canva page-to-scene register (provisional; page-level visual QA blocked)
 
-| Canva page | Observed content from design text | Candidate use | Gate |
-|---|---|---|---|
-| 1 | M05 cover / Studio Rasa Numeria | Intro/brand anchor for C1 | Verify visual identity |
-| 2 | Lila mission / fair sharing | C1-O1 hook | Verify text and pacing |
-| 3 | Definition of fraction / equal parts | C1-O1 | Confirm equal-part diagram |
-| 4 | Numerator and denominator | C1-O1 | Confirm labels |
-| 5 | Steps to read a fraction | C1-O1 recap | Confirm sequence |
-| 6 | Guided example 5/8 | Optional C1-O1 worked check; not a substitute for canonical 3/4 example | Confirm visual labels |
-| 7 | Equivalent fractions | C1-O3 | Check symbols/strip lengths |
-| 8 | Guided equivalence + cross multiplication | **HOLD — exclude cross-multiplication content** | Needs owner-approved correction/omission before any page-level render |
-| 9 | Same-denominator comparison | C1-O2 | Verify same whole and equal partition |
-| 10 | Final studio challenge / recap | Chapter close only after all six segments | Check scope; does not cover C2 |
-| 11 | Closing / mastery encouragement | Chapter close | Check student-safe claim |
+| Page range / content cluster from aggregate text | Candidate use | Gate |
+|---|---|---|
+| Opening story / “Resep Tidak Boleh Dibagi Curang” | C1-O1 hook / identity | Exact page assignment and visual inspection pending |
+| Fraction as part of a whole / concrete fraction representation | C1-O1 | Confirm equal-part diagrams, numerator/denominator labels and whole |
+| Same-denominator comparison | C1-O2 | Confirm same whole, equal partitions and symbols |
+| Equivalent fractions | C1-O3 | Confirm equal shaded length; avoid algorithm-only explanation |
+| “Jembatan 100 Kotak” | Potential visual bridge for C2 | Extracted text describes ten boxes/ten units; does not yet demonstrate 25/100, 0.25 or percent |
+| Unlike-denominator/common-denominator addition or subtraction | **HOLD — out of current M05 student scope** | Exclude from student video/HTML; requires authorized correction/omission before use |
+| HTML challenge/reflection text | **HOLD — reconcile against canonical session delivery** | Do not use as a substitute for the six session-specific HTML tasks |
+| Remaining page/closing content | Page-level content not reliably attributable from aggregate extraction | Await export and visual inspection |
 
-**C2 gap:** pages 1–11 do not provide the canonical decimal/percent sequence. Supplementary visuals are required; page numbers cannot be invented for content that is absent.
+**C2 gap:** the extracted deck text does not provide the full canonical decimal/percent progression. Supplementary 10×10-grid and decimal-place visuals are required. No page numbers should be assigned to absent content.
 
 ## 4. Render prerequisites and stop conditions
 
 Before any actual video render:
-1. Owner/academic review resolves page 8 cross-multiplication and confirms whether the existing Canva deck may be used with that page excluded or requires an approved correction.
+1. Owner/academic review resolves the unlike-denominator/common-denominator addition-subtraction content found in the canonical deck and confirms whether the page/section may be excluded or requires an approved correction.
 2. C2 supplementary visuals are produced in a traceable design source and checked for visual consistency. No Canva deck edits or new pages are implied by this draft.
 3. The page-to-scene map is updated from provisional to verified only after actual export and visual inspection.
 4. Narration text is approved for production and Charon access/cost is explicitly authorized.
