@@ -82,6 +82,41 @@ Persentase diskon dihitung dari harga awal, bukan dari harga setelah diskon.
 | G06R-M03-Q019 | 30% dari Rp100.000. | Rp30.000 | 30/100×100.000. |
 | G06R-M03-Q020 | Harga Rp100.000 setelah diskon 30%. | Rp70.000 | 100.000−30.000. |
 
+| G06R-M03-Q021 | 5 pensil berharga Rp15.000. Berapa harga satu pensil? | Rp3.000 | 15.000÷5. |
+| G06R-M03-Q022 | Jika satu pensil Rp3.000, berapa harga 9 pensil? | Rp27.000 | 9×3.000. |
+| G06R-M03-Q023 | 8 kg jeruk berharga Rp96.000. Berapa harga per kg? | Rp12.000 | 96.000÷8. |
+| G06R-M03-Q024 | Pada tarif Rp12.000 per kg, berapa harga 3,5 kg jeruk? | Rp42.000 | 12.000×3,5. |
+| G06R-M03-Q025 | Sebuah mesin menghasilkan 45 botol dalam 3 menit. Berapa botol per menit pada laju tetap? | 15 botol | 45÷3. |
+| G06R-M03-Q026 | Rasio tepung dan gula adalah 4:1. Jika tepung 12 gelas, berapa gelas gula? | 3 gelas | Faktor skala 3; 1×3. |
+| G06R-M03-Q027 | Untuk 2 porsi diperlukan 150 g beras. Berapa gram untuk 6 porsi dengan resep sama? | 450 g | Faktor skala 3; 150×3. |
+| G06R-M03-Q028 | 5 tiket berharga Rp75.000. Berapa harga 8 tiket pada tarif sama? | Rp120.000 | 75.000÷5×8. |
+| G06R-M03-Q029 | 3 liter cat menutup 24 m². Berapa luas yang ditutup 7 liter pada daya tutup tetap? | 56 m² | 24÷3×7. |
+| G06R-M03-Q030 | Pada peta skala 1:50.000, jarak 2 cm mewakili berapa km? | 1 km | 2×50.000=100.000 cm=1 km. |
+| G06R-M03-Q031 | Jarak sebenarnya 4 km. Pada peta skala 1:100.000, berapa cm jaraknya? | 4 cm | 4 km=400.000 cm; ÷100.000=4 cm. |
+| G06R-M03-Q032 | Skala gambar 1:200. Panjang pada gambar 6 cm. Berapa panjang sebenarnya? | 1.200 cm atau 12 m | 6×200=1.200 cm; 100 cm=1 m. |
+| G06R-M03-Q033 | Jarak 3,5 cm pada denah berskala 1:100 mewakili berapa meter? | 3,5 m | 3,5×100=350 cm=3,5 m. |
+| G06R-M03-Q034 | Rasio panjang dan lebar persegi panjang 3:2. Jika panjang 15 cm, berapa lebarnya? | 10 cm | Faktor skala 5; 2×5. |
+| G06R-M03-Q035 | Campuran dibuat dengan rasio konsentrat:air 1:4. Jika konsentrat 250 mL, berapa air? | 1.000 mL | Faktor skala 250; 4×250. |
+| G06R-M03-Q036 | Sebuah foto 8 cm × 12 cm diperbesar dengan faktor 2. Berapa ukuran barunya? | 16 cm × 24 cm | Kalikan kedua dimensi dengan faktor yang sama. |
+| G06R-M03-Q037 | Ubah 35% menjadi pecahan sederhana. | 7/20 | 35/100 disederhanakan dengan membagi 5. |
+| G06R-M03-Q038 | Ubah 3/5 menjadi persen. | 60% | 3/5=60/100. |
+| G06R-M03-Q039 | Ubah 0,08 menjadi persen. | 8% | 0,08×100%. |
+| G06R-M03-Q040 | Berapa 15% dari Rp200.000? | Rp30.000 | 15/100×200.000. |
+| G06R-M03-Q041 | Berapa 12,5% dari 80 siswa? | 10 siswa | 12,5/100×80=10. |
+| G06R-M03-Q042 | Harga Rp150.000 mendapat diskon 20%. Berapa besar diskonnya? | Rp30.000 | 20/100×150.000. |
+| G06R-M03-Q043 | Harga awal Rp150.000 didiskon 20%. Berapa harga setelah diskon? | Rp120.000 | 150.000−30.000. |
+| G06R-M03-Q044 | Setelah diskon 10%, harga barang menjadi Rp90.000. Berapa harga awal? | Rp100.000 | 90% dari harga awal=90.000; 90.000÷0,9. |
+| G06R-M03-Q045 | Harga Rp80.000 naik 25%. Berapa harga baru? | Rp100.000 | 25%×80.000=20.000; tambah ke harga awal. |
+| G06R-M03-Q046 | Sebuah barang turun harga dari Rp120.000 menjadi Rp90.000. Berapa persen penurunannya? | 25% | 30.000÷120.000×100%. |
+| G06R-M03-Q047 | Biaya parkir Rp5.000 tetap ditambah Rp2.000 per jam. Berapa total untuk 4 jam? | Rp13.000 | 5.000+4×2.000. |
+| G06R-M03-Q048 | Apakah total biaya parkir pada Q047 berbanding lurus dengan lama parkir? | Tidak | Ada komponen biaya tetap; rasio total terhadap jam tidak konstan. |
+| G06R-M03-Q049 | Sebuah paket internet memiliki biaya tetap Rp10.000 dan Rp3.000 per GB. Berapa biaya 5 GB? | Rp25.000 | 10.000+5×3.000. |
+| G06R-M03-Q050 | Dua promo: A Rp8.000 per barang tanpa biaya tetap; B Rp5.000 per barang ditambah Rp12.000 biaya tetap. Untuk 4 barang, promo mana lebih murah? | Promo A: Rp32.000; Promo B: Rp32.000; sama | A=4×8.000=32.000; B=12.000+4×5.000=32.000. |
+| G06R-M03-Q051 | Untuk 6 barang, bandingkan promo A Rp8.000 per barang dan promo B Rp5.000 per barang + Rp12.000 tetap. | Promo B: Rp42.000; A: Rp48.000 | Bandingkan 6×8.000 dengan 12.000+6×5.000. |
+| G06R-M03-Q052 | Sebuah resep untuk 4 orang memakai 300 g tepung. Berapa tepung untuk 10 orang? | 750 g | 300÷4×10. |
+| G06R-M03-Q053 | Denah menunjukkan panjang 4,5 cm pada skala 1:200. Berapa panjang sebenarnya? | 9 m | 4,5×200=900 cm=9 m. |
+| G06R-M03-Q054 | Harga awal Rp240.000 naik 10%, lalu mendapat potongan Rp24.000. Berapa harga akhir? | Rp240.000 | Kenaikan 24.000; 240.000+24.000−24.000. |
+
 ## 8. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -105,3 +140,17 @@ Persentase diskon dihitung dari harga awal, bukan dari harga setelah diskon.
 
 ## 10. Gerbang review
 Periksa semua satuan, batas proporsi langsung, skala, perhitungan persen, harga awal/diskon/harga akhir dan item nonproporsional. Draft memerlukan review akademik.
+
+
+## 11. Pemetaan kandidat item ke sesi online — 54 butir unik, REVIEW REQUIRED
+
+| Sesi | Item | Jumlah |
+|---|---|---:|
+| M03-C1-O1 | G06R-M03-Q001–Q003, G06R-M03-Q017–Q018, G06R-M03-Q021–Q025 | 10 |
+| M03-C1-O2 | G06R-M03-Q004, G06R-M03-Q006, G06R-M03-Q026–Q031 | 8 |
+| M03-C1-O3 | G06R-M03-Q005, G06R-M03-Q032–Q038 | 8 |
+| M03-C2-O1 | G06R-M03-Q007–Q010, G06R-M03-Q012–Q014, G06R-M03-Q039–Q041 | 10 |
+| M03-C2-O2 | G06R-M03-Q011, G06R-M03-Q019–Q020, G06R-M03-Q042–Q048 | 10 |
+| M03-C2-O3 | G06R-M03-Q015–Q016, G06R-M03-Q049–Q054 | 8 |
+
+**Batas review:** peta ini mengalokasikan 54 butir unik ke enam sesi berdasarkan fokus kurikulum dan jumlah bukti sesi. Semua butir tetap DRAFT AKADEMIK / REVIEW REQUIRED; periksa hitungan, konteks harga, kesesuaian level, variasi metode, dan validator sebelum status dinaikkan.
