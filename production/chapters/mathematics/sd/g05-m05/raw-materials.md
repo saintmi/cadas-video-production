@@ -66,6 +66,19 @@ Aturan ini adalah representasi konsep, bukan trik untuk mempercepat semua perhit
 | G05-M05-Q015 | Berapa 75% dari 100 stiker? | 75 stiker | 75 per 100. |
 | G05-M05-Q016 | Jika 25% dari 80 kue terjual, berapa kue terjual? | 20 kue | 1/4×80. |
 
+| G05-M05-Q017 | Ubah 0,3 menjadi pecahan per sepuluh dan persen. | 3/10 dan 30% | 0,3=3/10=30/100. |
+| G05-M05-Q018 | Pada bilangan 4,8, angka 8 menempati nilai tempat apa? | Persepuluhan | Digit pertama setelah koma. |
+| G05-M05-Q019 | Ubah 0,9 menjadi pecahan per sepuluh. | 9/10 | Sembilan persepuluh. |
+| G05-M05-Q020 | Lengkapi: 1/2 = 0,5 = ...%. | 50% | Setengah dari 100 adalah 50. |
+| G05-M05-Q021 | Ubah 3/4 menjadi desimal. | 0,75 | 3/4=75/100=0,75. |
+| G05-M05-Q022 | Ubah 0,1 menjadi persen. | 10% | 0,1=10/100. |
+| G05-M05-Q023 | Gambarkan 25% pada kisi 10×10. Berapa kotak diarsir? | 25 kotak | 25 dari 100 kotak. |
+| G05-M05-Q024 | Gambarkan 75% pada pita 100 bagian. Berapa bagian diarsir? | 75 bagian | Persen berarti per seratus. |
+| G05-M05-Q025 | Berapa 10% dari 200 kelereng? | 20 kelereng | 10/100×200=20. |
+| G05-M05-Q026 | Berapa 50% dari Rp36.000? | Rp18.000 | Setengah dari 36.000. |
+| G05-M05-Q027 | Urutkan 0,2; 0,7; 0,4 dari terkecil. | 0,2; 0,4; 0,7 | Bandingkan angka persepuluhan. |
+| G05-M05-Q028 | Harga Rp60.000 mendapat diskon 10%. Berapa harga setelah diskon? | Rp54.000 | Diskon Rp6.000; 60.000−6.000. |
+
 ## 7. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -81,6 +94,13 @@ Aturan ini adalah representasi konsep, bukan trik untuk mempercepat semua perhit
 | M05-C1-O2 | Online | Persen sebagai per seratus dan pecahan setara. | 10 item model 100 bagian. |
 | M05-C1-O3 | Online | Mengurutkan desimal satu angka dan masalah uang sederhana. | 8 item urutan dan konteks diskon/bagian. |
 | M05-C1-MANUAL | Manual | Klinik representasi 0,5/50%/1/2 dan konteks uang. | Observasi guru dan penjelasan siswa. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M05-C1-O1 | G05-M05-Q001–Q002, G05-M05-Q011–Q012, G05-M05-Q017–Q022 | 10 |
+| M05-C1-O2 | G05-M05-Q003–Q004, G05-M05-Q008–Q009, G05-M05-Q015–Q016, G05-M05-Q023–Q026 | 10 |
+| M05-C1-O3 | G05-M05-Q005–Q007, G05-M05-Q010, G05-M05-Q013–Q014, G05-M05-Q027–Q028 | 8 |
 
 ## 9. Gerbang review
 Periksa bahwa persen selalu dihubungkan ke keseluruhan 100 bagian, bahwa target pengurutan desimal tetap satu angka di belakang koma, dan bahwa soal uang memiliki satuan serta validator yang benar. Keputusan no-shortcut perlu direview.
