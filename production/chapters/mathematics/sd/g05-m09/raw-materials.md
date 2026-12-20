@@ -77,6 +77,19 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE; reviewer menilai ketepatan batas peluang
 | G05-M09-Q015 | Kategori A=12, B=9. Selisih? | 3 | 12−9. |
 | G05-M09-Q016 | Jika sumbu diagram bertambah 2 tiap garis, tinggi 5 garis dari nol berarti? | 10 | Skala 2 per interval. |
 
+| G05-M09-Q017 | Data nilai 5, 6, 5, 7, 6, 5. Berapa frekuensi nilai 5? | 3 | Hitung kemunculan nilai 5. |
+| G05-M09-Q018 | Tabel frekuensi memiliki kategori A=4, B=7, C=5. Berapa jumlah seluruh data? | 16 | 4+7+5=16. |
+| G05-M09-Q019 | Piktogram 1 simbol mewakili 3 anak. Berapa anak diwakili 5 simbol? | 15 anak | 5×3. |
+| G05-M09-Q020 | Piktogram 1 simbol mewakili 4 buku. Berapa simbol untuk 20 buku? | 5 simbol | 20÷4. |
+| G05-M09-Q021 | Diagram batang menunjukkan A=6 dan B=10. Kategori mana lebih banyak dan berapa selisihnya? | B, selisih 4 | 10−6=4. |
+| G05-M09-Q022 | Skala diagram 0, 5, 10, 15. Batang mencapai garis ketiga setelah nol. Nilainya? | 15 | Setiap interval bernilai 5. |
+| G05-M09-Q023 | Dalam kantong ada 3 bola merah dan 1 biru. Warna mana lebih mungkin diambil? | Merah | Jumlah bola merah lebih banyak. |
+| G05-M09-Q024 | Dadu memiliki enam sisi sama, tiga bernomor genap dan tiga ganjil. Mana lebih mungkin? | Sama mungkin | Banyak hasil genap dan ganjil sama. |
+| G05-M09-Q025 | Sebuah spinner memiliki 5 sektor sama, 4 hijau dan 1 kuning. Apakah kuning mustahil? | Tidak | Peluangnya lebih kecil, tetapi sektornya tetap ada. |
+| G05-M09-Q026 | Dari 20 percobaan, hasil A muncul 14 kali. Apakah percobaan berikutnya pasti A? | Tidak | Frekuensi sebelumnya tidak memastikan hasil berikutnya. |
+| G05-M09-Q027 | Dua kantong masing-masing memiliki 2 bola merah dan 2 biru. Apakah peluang merah sama? | Ya | Komposisi dan jumlah sektor sama. |
+| G05-M09-Q028 | Pada spinner dengan 2 sektor merah dan 2 biru, apakah merah lebih mungkin daripada biru? | Tidak, sama mungkin | Jumlah sektor kedua warna sama. |
+
 ## 9. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -93,6 +106,13 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE; reviewer menilai ketepatan batas peluang
 | M09-C1-O2 | Online | Diagram batang, skala dan selisih. | 10 item interpretasi. |
 | M09-C1-O3 | Online | Peluang kualitatif dan percobaan acak. | 8 item lebih/kurang/sama mungkin. |
 | M09-C1-MANUAL | Manual | Klinik pengumpulan data dan percobaan acak. | Tabel hasil, diskusi dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M09-C1-O1 | G05-M09-Q001–Q002, G05-M09-Q004–Q005, G05-M09-Q013–Q014, G05-M09-Q017–Q020 | 10 |
+| M09-C1-O2 | G05-M09-Q003, G05-M09-Q006–Q008, G05-M09-Q015–Q016, G05-M09-Q021–Q022 | 8 |
+| M09-C1-O3 | G05-M09-Q009–Q012, G05-M09-Q023–Q028 | 10 |
 
 ## 11. Gerbang review
 Uji setiap tabel/grafik dengan data sumber yang sama, pastikan skala benar, kunci piktogram dinyatakan, dan pertanyaan peluang tidak mengklaim kepastian. Q013 menggunakan setengah simbol hanya karena nilainya menghasilkan jumlah benda utuh; validator harus memeriksa representasi tersebut.
