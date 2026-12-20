@@ -4160,3 +4160,18 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - This closes the structural source-volume gap, but it does not prove academic accuracy, difficulty progression, age appropriateness, or teacher approval. The 48 new items and the complete map remain DRAFT AKADEMIK / REVIEW REQUIRED.
 
 **Status:** G06R-M02 source and deterministic audit are committed; CI evidence for the latest branch head is pending. No student HTML generated or released from this draft.
+
+
+## 24.60 — G06R-M02 read-only structural backtest (2026-12-20)
+
+A read-only structural check was run against the current PR branch source after the 72-item expansion:
+
+- 72 bank rows found, IDs contiguous Q001–Q072.
+- No empty prompt, answer, or validator fields.
+- All nine canonical online sessions found with exact counts: 10, 8, 8, 8, 8, 6, 8, 8, 8.
+- 72 assignments are unique; every bank item is assigned exactly once; no item is omitted or duplicated.
+- Q053's validator was corrected to match the verified sum (2\;1/6 + 1\;1/3 = 3\;1/2).
+
+This is structural evidence only. It does not replace independent mathematical review, distractor/validator testing, progression review, source alignment, or teacher approval. The candidate set remains DRAFT AKADEMIK / REVIEW REQUIRED.
+
+**CI status:** the latest source/workflow commits are not yet associated with an observed exact-head Actions run. Do not report the G06R-M02 CI audit as PASS until that run is available.
