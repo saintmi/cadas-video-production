@@ -110,20 +110,32 @@ Each segment is separately addressable and embedded in its matching integrated H
 **Canonical HTML handoff:** guided session H-G04-M05-C2-O3; independent prompt writes fraction, decimal and percent for 60 shaded cells; transfer writes all three forms for a half-shaded 100-grid.  
 **Do not:** generalize conversion to all fractions or introduce formal percentage algorithms.
 
-## 3. Canva page-to-scene register (provisional; page-level visual QA blocked)
+## 3. Canva page-to-scene register (page-level text mapping; visual QA still blocked)
 
-| Page range / content cluster from aggregate text | Candidate use | Gate |
-|---|---|---|
-| Opening story / “Resep Tidak Boleh Dibagi Curang” | C1-O1 hook / identity | Exact page assignment and visual inspection pending |
-| Fraction as part of a whole / concrete fraction representation | C1-O1 | Confirm equal-part diagrams, numerator/denominator labels and whole |
-| Same-denominator comparison | C1-O2 | Confirm same whole, equal partitions and symbols |
-| Equivalent fractions | C1-O3 | Confirm equal shaded length; avoid algorithm-only explanation |
-| “Jembatan 100 Kotak” | Potential visual bridge for C2 | Extracted text describes ten boxes/ten units; does not yet demonstrate 25/100, 0.25 or percent |
-| Unlike-denominator/common-denominator addition or subtraction | **HOLD — out of current M05 student scope** | Exclude from student video/HTML; requires authorized correction/omission before use |
-| HTML challenge/reflection text | **HOLD — reconcile against canonical session delivery** | Do not use as a substitute for the six session-specific HTML tasks |
-| Remaining page/closing content | Page-level content not reliably attributable from aggregate extraction | Await export and visual inspection |
+The canonical Canva design was read page-by-page through the connected Canva integration. The design reports exactly eight pages at 1920×1080. The following is a **textual page map**, not visual approval: the integration returned page metadata and signed thumbnail URLs, but the thumbnail pixels could not be retrieved/rendered in this session. Therefore no claim is made about layout, geometry, shading accuracy, text legibility, or visual quality.
 
-**C2 gap:** the extracted deck text does not prove the canonical 3/10-to-decimal, percent-as-per-hundred, and three-representation progression. Supplementary tenths/place-value and 10×10-grid visuals are required. No page numbers should be assigned to absent content.
+| Canva page | Page-level extracted content | Candidate use / disposition | Gate |
+|---:|---|---|---|
+| 1 | No extractable text; page metadata only | Cover/transition candidate; do not assign to a lesson scene yet | Pixel export and visual inspection required |
+| 2 | “Resep Tidak Boleh Dibagi Curang”; equal sharing story | C1-O1 opening story / hook | Verify illustration shows equal-sized portions and one consistent whole |
+| 3 | Fraction as part of a whole; concrete fraction; simple form | C1-O1 concept reference | Verify numerator/denominator labels, equal partitions and concrete model |
+| 4 | Same-denominator comparison; example 3/8 and 5/8 | C1-O2 concept reference | Verify identical wholes, equal partition sizes and direction of comparison |
+| 5 | Equivalent fractions; text references 2/4, 4/8 and 1/2 | C1-O3 concept reference | Verify same-length whole and equal shaded measure across representations |
+| 6 | “Jembatan 100 Kotak”; one row represents 10 boxes / 10 units | Potential C2 bridge only; not sufficient evidence for decimal/percent objectives | Need supplementary tenths/place-value and 10×10-grid visuals; verify current page pixels |
+| 7 | Unlike denominators; making common denominators before addition/subtraction | **EXCLUDE / HOLD** — outside current M05 scope | Do not narrate, animate, or reuse as a student task; owner disposition needed before any source edit |
+| 8 | HTML authoring challenge and generic reflection prompts | **EXCLUDE / RECONCILE** — not aligned to the six canonical fraction-decimal-percent tasks | Use canonical delivery-map tasks instead; do not copy these prompts into M05 HTML |
+
+### Exact source-to-session mapping now supported by text
+
+- Page 2–3 → C1-O1 hook and fraction meaning. The video example remains 3/4; the HTML independent and transfer tasks remain the delivery-map 2/5 and 4/6 tasks.
+- Page 4 → C1-O2 same-denominator comparison. The video example remains 5/8 vs 3/8; HTML tasks remain 3/9 vs 7/9 and 2/6 vs 5/6.
+- Page 5 → C1-O3 equivalent fractions. The video example remains 1/2 = 2/4 = 4/8; HTML tasks remain 2/4 = __/8 and 3/6 vs 1/2.
+- Page 6 → C2 visual-language reference only. It does not replace the canonical tenths strip, 100-grid percent, or three-representation visuals required by C2-O1/O2/O3.
+- Page 7 and page 8 are explicitly excluded from instructional reuse until their scope mismatch is resolved; neither may override the canonical session delivery map.
+
+**C2 gap:** create traceable supplementary visuals for 3/10 → 0,3, percent as per hundred on a 10×10 grid, and fraction/decimal/percent transfer. Preserve the current design identity; do not modify the Canva source or create a replacement deck in this task.
+
+**Disposition:** the page-level textual map is now recorded, but the page-to-scene map remains `PROVISIONAL_TEXT_ONLY`. Visual QA cannot pass until the eight actual page images/export are inspected. No narration/video render should treat this table as visual sign-off.
 
 ## 4. Session coverage and render prerequisites
 
