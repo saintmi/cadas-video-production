@@ -4187,3 +4187,29 @@ The consistency audit and control disposition are documented. This closes the *a
 ### Exact-head CI evidence
 
 The PR #99 head `110dde7e643b34111a23a51f6cae8652f0076c12` has now completed CI run `50607754319` with SUCCESS across all seven jobs: verify, database migration smoke, HyperFrames container smoke, renderer container smoke, AI authoring worker container smoke, player browser smoke and API container smoke. This validates repository regression only; synthetic media smoke does not validate the actual M05 lesson, Canva visuals, Charon audio or release readiness.
+
+
+## 24.48 — G04-M05 canonical Canva page-level textual mapping (2026-12-20)
+
+**Execution update:** the connected Canva design `DAHdfAimB3w` was read page-by-page, rather than relying only on aggregate design text. Canva confirms eight pages, each 1920×1080. The resulting page-level extracted text and session dispositions are recorded in `production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md`.
+
+### Textual page map
+
+- Page 1: no extractable text; cover/transition role remains unassigned.
+- Page 2: “Resep Tidak Boleh Dibagi Curang” equal-sharing hook → C1-O1 candidate.
+- Page 3: fraction as part of a whole and concrete fraction representation → C1-O1 candidate.
+- Page 4: same-denominator comparison with 3/8 and 5/8 → C1-O2 candidate.
+- Page 5: equivalent fractions with 1/2, 2/4 and 4/8 → C1-O3 candidate.
+- Page 6: “Jembatan 100 Kotak” with a ten-box/ten-unit description → C2 visual-language reference only; not sufficient for the required tenths/decimal/percent progression.
+- Page 7: unlike-denominator/common-denominator addition or subtraction → EXCLUDE/HOLD; outside current M05 scope.
+- Page 8: HTML authoring challenge and generic reflection → EXCLUDE/RECONCILE; not a substitute for the six canonical fraction/decimal/percent HTML tasks.
+
+### Candidate-to-session mapping
+
+Pages 2–3 support C1-O1; page 4 supports C1-O2; page 5 supports C1-O3. Page 6 may inform C2 visual styling only. C2-O1/O2/O3 still require traceable supplementary tenths/place-value and 10×10-grid visuals. Pages 7–8 must not be copied into student video or HTML. The six session examples and independent/transfer prompts remain those in the canonical G04 student delivery map.
+
+### Evidence limitation and disposition
+
+The Canva connector returned page metadata and signed thumbnail URLs, but no renderable page-image payload. Therefore this is a **page-level textual map only**, not pixel/visual QA. Geometry, equal partitioning, shading, legibility, layout and page-to-scene visual correctness remain NOT VERIFIED. The storyboard status remains `PROVISIONAL_TEXT_ONLY`; actual narration/render stays HOLD until visual evidence and the out-of-scope source disposition are resolved.
+
+**No source design was edited, no new Canva pages/design were created, no paid audio/video generation was called, and no production media was uploaded or published.**
