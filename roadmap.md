@@ -3983,3 +3983,25 @@ The G05-M01 raw-materials dossier defined session evidence targets of 10 items f
 **CANDIDATE AUTHORING / TECHNICAL VALIDATION IN PROGRESS.** The new questions and map remain DRAFT AKADEMIK; no external academic audit, owner approval, HTML generation, app handoff, teacher/student trial or release is claimed. Keep answer keys and validators out of student HTML. Canonical allocation remains one cycle, three online sessions and one manual clinic.
 
 CI exact-head run for PR #100 is pending. Do not mark the chapter fully ready until the new deterministic CI gate passes and the content receives the required academic review.
+
+
+## 24.50 — Exact-head CI closure and parallel work checkpoint (2026-12-20)
+
+### G05-M01 session-map gate
+- PR #100 head `e42ed0e37815340f7dca545cd17f7b4118e08433` completed exact-head CI run #2142 (`50617992853`) with **7/7 jobs PASS**.
+- The `verify` job passed the G05-M01 session-item audit, G04 resumable HTML batch/idempotency checks, canonical G04 online-session HTML count, Mathematics content-readiness audit, and HTML release-hold backtests.
+- API, AI authoring worker, HyperFrames renderer, FFmpeg renderer, disposable database/migration + durable queue/RLS/S3 recovery, and Chromium player jobs all passed.
+- This is reproducible technical evidence for the PR head only. It does not establish academic correctness, approval, HTML generation for G05-M01, trial, or release.
+
+### G04-M05 Canva map disposition
+- PR #99 exact-head CI #2139 remains **7/7 PASS**.
+- The 8-page canonical Canva design `DAHdfAimB3w` has a text-derived provisional map: pages 2–3 → C1-O1; page 4 → C1-O2; page 5 → C1-O3; page 6 → C2 visual reference only; pages 7–8 excluded/hold.
+- Pixel-level thumbnail inspection was not available from the connector response. Therefore the mapping remains `PROVISIONAL_TEXT_ONLY`; do not claim visual QA or render the lesson video from this map as approved.
+- Actual lesson narration, subtitles, MP4, scene sync and immutable lesson evidence remain outstanding.
+
+### Parallel track boundary
+- App PR #20 exact-head CI #975 is 4/4 PASS; migration 0022 and production deployment remain owner-gated and untouched.
+- Continue HTML-first package integration independently of final lesson video. Do not let video/Canva visual QA block student-safe HTML work.
+- PRs #99 and #100 remain open/unmerged. No production DB mutation, Vercel deployment, paid provider run, media upload, or YouTube publication was performed.
+
+**Status:** G05-M01 automated session map CI PASS; G04-M05 Canva map provisional text-only; G04 HTML regression PASS; full G04–G09 HTML target and release gates remain open.
