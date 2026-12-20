@@ -103,6 +103,8 @@ jobs:
         run: npm run math:g05:m07:m09:session-audit
       - name: Verify G06R-M01 candidate session item mapping
         run: npm run math:g06r:m01:session-audit
+      - name: Verify G06R-M02 72-item candidate session mapping
+        run: npm run math:g06r:m02:session-audit
       - name: Retain Mathematics content readiness evidence
         uses: actions/upload-artifact@v4
         with:
