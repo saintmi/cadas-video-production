@@ -224,7 +224,7 @@ Still open:
 **Latest main baseline:** `0a1061eea58b8111f04d61c5d98190345f53998b`; [CI #2124 / run #50510255760 — SUCCESS 7/7](https://github.com/saintmi/cadas-video-production/actions/runs/50510255760). The HyperFrames job rendered a synthetic smoke MP4 only. This is not an actual G04-M05 lesson deliverable.
 
 **Verified status:**
-- G04 HTML batch: 36 standalone session HTML files built with idempotency/resume checks in CI.
+- G04 HTML batch: CI includes resumable/idempotent checks for the 36 canonical online sessions. The canonical output contract is 9 chapter-level HTML player containers exposing 36 addressable sessions, not 36 physical standalone HTML files.
 - HyperFrames/FFmpeg: container build and synthetic render smoke passed.
 - Chromium: checkpoint player and integrated G04 HTML browser smoke passed.
 - G04-M05 academic dossier: remains HOLD; external audit not run and academic review pending.
@@ -239,3 +239,20 @@ Still open:
 **Next actions:** pin current G04-M05 source and design hashes; rebuild six-session storyboard/narration and checkpoint map; obtain/confirm authorized local Canva and Voice Studio access; export/map the existing 11 pages; generate Charon narration only with separate approval; render locally; run media, subtitle, visual and checkpoint QA; produce a hash-bound manifest and QA report.
 
 **Disposition:** W1 ACTIVE / NOT VERIFIED. This is not a release blocker for safe preparation of other non-video candidate materials, but instructional video scaling remains gated on a reproducible G04-M05 pilot. No paid call, production activation, DB migration, deploy, remote upload or publication was performed.
+
+
+### W1 continuation — canonical Canva source reconciliation (2026-12-20)
+
+**Correction to earlier W1 wording:** the exact M05 Canva design referenced by the G04 master plan is `Studio Rasa Numeria`, ID `DAHdfAimB3w`, 8 pages, 1920×1080. The separately discovered `Misi Pecahan M05` / `DAHeKYR-0JE` (11 pages) is a different design and is not the canonical source. Do not substitute it.
+
+**Additional verified blockers:**
+1. Canva returned design metadata, aggregate text and signed thumbnail URLs, but the connected tool did not return renderable image bytes. Page-level visual QA remains blocked; page-to-scene assignments are provisional.
+2. Canonical deck text includes unlike-denominator/common-denominator addition/subtraction, outside the current M05 student-facing scope. Exclude it from video/HTML narration until owner-approved handling is recorded.
+3. The deck's “100 boxes” section does not establish the full C2 decimal/percent progression. Supplementary visual assets consistent with the existing visual language are required, or an owner-approved design extension.
+4. Generic HTML challenge/reflection wording must not replace the six session-specific guided HTML tasks from the canonical delivery map.
+
+**Candidate preparation completed:** `production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md` now contains six session-specific narration drafts, canonical HTML handoffs, scope guardrails and a provisional scene register. It remains DRAFT/HOLD, not approved narration or render input.
+
+**Next action:** resolve the out-of-scope Canva content with owner direction; restore a usable Canva export/image-payload path; visually inspect the exact eight pages; complete supplementary C2 visuals; then finalize the source-locked script and scene map. Paid Charon calls, Canva edits, remote upload and actual rendering remain separately gated.
+
+**W1 disposition:** ACTIVE / NOT VERIFIED. No actual lesson MP4 or full evidence manifest has been produced.
