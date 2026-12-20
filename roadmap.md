@@ -4100,3 +4100,58 @@ The earlier C2-O1 narration using 1/2 and 1/4 as its session worked examples did
 **Candidate preparation: UPDATED / SOURCE-ALIGNED DRAFT.** It is not academically approved or render-authorized. Canva page pixels remain unavailable; visual QA and page-to-scene mapping remain blocked/provisional. The out-of-scope unlike-denominator/common-denominator operation content remains excluded pending owner-approved handling. Supplementary C2 visual assets have not yet been created/visually approved. Charon audio, actual lesson MP4, full media QA and immutable candidate manifest remain NOT VERIFIED.
 
 No Canva edits, paid provider/TTS calls, production queue/worker activation, persistent DB migration, Vercel deployment, GHCR push, remote media upload or YouTube publication were performed. Continue safe candidate preparation and technical checks; keep actual media render on HOLD until its source/visual/authorization prerequisites are satisfied.
+
+---
+
+## 24.46 — W1 exact-head CI closure and execution plan (2026-12-20)
+
+### Latest repository and CI evidence
+
+- PR [#99](https://github.com/saintmi/cadas-video-production/pull/99) remains **OPEN / MERGEABLE**; do not treat it as merged.
+- Current PR head at this checkpoint: `5bc6a0dba9f7614349812fb6197288fd8e293c0b`.
+- Exact-head CI [#2134 / run 50581138049](https://github.com/saintmi/cadas-video-production/actions/runs/50581138049) completed **SUCCESS — 7/7 jobs**:
+  - `verify`
+  - `api-container-smoke`
+  - `ai-authoring-worker-container-smoke`
+  - `database-migration-smoke`
+  - `player-browser-smoke`
+  - `hyperframes-container-smoke`
+  - `renderer-container-smoke`
+- The verification job completed dossier/curriculum reconciliation, G04 source/preflight checks, session/content backtests, typecheck, unit/contract tests, lint, production build, HTML packaging/idempotency checks and release-hold checks. Browser, disposable database, API, worker and renderer smoke jobs also passed.
+- HyperFrames and renderer outputs in CI are synthetic smoke artifacts. They are not the actual M05 lesson MP4, do not prove the Canva-to-Charon production path and do not satisfy media QA.
+- PR description was refreshed to record exact-head CI success and the remaining W1 gates. No merge or production-side action was performed.
+
+### Updated W1 disposition
+
+**REPOSITORY_REGRESSION: PASS (7/7) / STORYBOARD: SOURCE-ALIGNED DRAFT / VISUAL_QA: HOLD / ACTUAL_M05_MEDIA: NOT VERIFIED / RELEASE: HOLD.**
+
+The CI gate for this documentation head is closed. The instructional production gate is not closed. The candidate remains six online storyboard segments aligned to the canonical M05 delivery map; two manual Teacher Clinics remain outside the video storyboard.
+
+### Prioritized execution plan
+
+| Priority | Work package | Required output / exit evidence | Gate |
+|---|---|---|---|
+| P0 | Obtain and inspect the canonical Canva export for Studio Rasa Numeria (`DAHdfAimB3w`, 8 pages, 1920×1080) | Page images/export, page inventory and visual inspection record; verify design ID and page count | Do not map scenes from aggregate text or thumbnails alone |
+| P0 | Resolve the out-of-scope unlike-denominator/common-denominator content visible in the source | Explicit owner disposition for exclusion, masking/cropping, or an approved design correction; retain source traceability | No Canva edit or source alteration without separate owner authorization |
+| P1 | Lock visual-to-scene mapping and supplementary C2 visuals | Eight-page map to the six online segments, scene IDs, crop/visibility notes and C2 decimal/percent visuals consistent with the existing visual identity | Each visual supports the canonical session objective and HTML checkpoint |
+| P1 | Finalize narration and checkpoint crosswalk | Six final session scripts with canonical IDs, pronunciation/decimal-comma rules, timing estimates and checkpoint-to-HTML interaction IDs | No new tasks or algorithms beyond the canonical delivery map |
+| P2 | Generate and verify Charon narration | Actual WAV/audio files, provider/voice metadata, duration, non-silence, clipping and source hashes | Requires separate authorization for any paid/provider call and valid access |
+| P2 | Render actual M05 instructional video locally | Actual instructional MP4 from the approved Canva pages and verified Charon audio; retain renderer/version and input/output hashes | Synthetic smoke MP4 is not acceptable evidence |
+| P2 | Run full media QA and build immutable candidate manifest | ffprobe/audio report, scene/page visual QA, transcript/subtitle timing, checkpoint QA, machine-readable PASS/HOLD/FAIL report and hash-bound manifest | Any failed or missing critical evidence keeps candidate on HOLD |
+| P3 | Handoff candidate into CADAS app and conduct trials | Candidate linked to the app with exact artifact hash; at least two distinct teachers and two distinct students PASS on that same hash for full release quorum | One teacher plus one student is preliminary feedback only |
+| P4 | Release and publication decision | Academic/owner disposition, same-hash trial quorum, release checklist, verified YouTube processing/link where applicable | Separate authorization remains required for deployment, remote upload and YouTube publication |
+
+### Parallelizable work and dependencies
+
+- Can proceed in parallel without provider spend: prepare the C2 visual specifications, complete the six-script timing/checkpoint crosswalk, prepare QA report schemas and manifest structure, and inspect local renderer/player compatibility.
+- The page-to-scene map and final visual QA depend on obtaining the actual eight Canva page exports.
+- Charon audio depends on approved narration and separate provider-call authorization.
+- Actual render depends on locked page mapping, approved visuals and verified audio.
+- App handoff and trial depend on a reproducible candidate package and exact artifact hash; release depends on the same-hash teacher/student quorum.
+- Do not start a paid call, modify Canva, activate workers/queues, migrate production DB, deploy, push GHCR, upload remote media or publish YouTube as part of this plan without separate authorization.
+
+### Immediate next execution gate
+
+The next concrete blocker is **canonical eight-page Canva export plus page-level visual inspection**. Prioritize finding a supported read/export route for design `DAHdfAimB3w`; do not substitute the separate 11-page `DAHeKYR-0JE` design. If the connector cannot provide page pixels, record the exact limitation and request an owner-provided export rather than inventing a page map.
+
+**Exit criterion for W1:** actual lesson MP4 and complete evidence package exist, pass technical/media QA, and are bound to one immutable candidate manifest. This is candidate completion only; academic approval and the later same-hash teacher/student trial quorum remain separate release gates.
