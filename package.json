@@ -38,7 +38,8 @@
     "voice:preflight": "node scripts/voice-runtime-preflight.mjs",
     "media:upload:cadas": "node scripts/upload-cadas-package-media.mjs",
     "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs",
-    "math:tka:audit": "node scripts/audit-mathematics-tka.mjs"
+    "math:tka:audit": "node scripts/audit-mathematics-tka.mjs",
+    "math:g05:m01:session-audit": "node scripts/audit-g05-m01-session-items.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
