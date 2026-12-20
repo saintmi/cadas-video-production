@@ -4141,3 +4141,22 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - Exact-head CI rerun: #2176 / `50633751250`; status was queued/in progress at the time of this roadmap update. Do not mark this fix CI-verified until the run completes.
 
 **Status:** parser correction committed to PR #100; exact-head CI pending. Candidate content remains DRAFT AKADEMIK / REVIEW REQUIRED.
+
+
+## 24.59 — Follow-on audit findings and G06R-M02 72-item source completion (2026-12-20)
+
+### G05 audit follow-on
+- Exact-head run #2176 / `50633751250` confirms the corrected G05-M03/M04 parser now passes: M03 39/39 and M04 32/32 candidate items are mapped once across six sessions.
+- The same verify job then exposed a second parser defect in `audit-g05-m05-m06-session-items.mjs`: the parser used an over-escaped newline split and failed at G05-M05 with incomplete coverage before reaching M06.
+- Corrected that audit to split real Markdown lines, accept only the current chapter's canonical session IDs, ignore table header/separator rows, and preserve all existing count/uniqueness checks. Fix commit: `8c8fe549692f33343681b8f65cd40751814f7f62`.
+- The latest commit's exact-head CI result has not yet been observed; do not claim G05-M05/M06 revalidated until CI runs against the corrected branch head.
+
+### G06R-M02 — explicit unique-item contract
+- Resolved the earlier 24-bank/72-exposure ambiguity by choosing the conservative **72 distinct question items** contract, not repeated exposure aliases. The bank now contains Q001–Q072.
+- Added 48 candidate questions across the nine canonical online sessions with target counts 10/8/8, 8/8/6, and 8/8/8. Each question has its own stable item ID, prompt, answer and validator.
+- Existing 24 source items were retained; Q025–Q072 are new candidate items. Corrected the mixed-number addition validator for Q053 after checking the arithmetic.
+- Added `scripts/audit-g06r-m02-session-items.mjs`, package script `math:g06r:m02:session-audit`, and a required CI step after G06R-M01.
+- The audit requires contiguous Q001–Q072, non-empty prompt/answer/validator fields, all nine canonical sessions, exact per-session counts, and unique assignment of every item exactly once.
+- This closes the structural source-volume gap, but it does not prove academic accuracy, difficulty progression, age appropriateness, or teacher approval. The 48 new items and the complete map remain DRAFT AKADEMIK / REVIEW REQUIRED.
+
+**Status:** G06R-M02 source and deterministic audit are committed; CI evidence for the latest branch head is pending. No student HTML generated or released from this draft.
