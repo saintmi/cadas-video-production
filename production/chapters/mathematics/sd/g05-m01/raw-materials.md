@@ -200,6 +200,30 @@ Estimasi: 3 × Rp20.000 + 2 × Rp7.000 ≈ Rp74.000. Total eksak Rp70.000 masih 
 | G05-M01-Q018 | Apakah 52.000 + 19.500 = 81.500 masuk akal? Jelaskan. | Tidak; hasil tepat 71.500. | Estimasi 52k+20k≈72k. |
 | G05-M01-Q019 | Seorang kasir menghitung Rp50.000 − Rp19.980 sebagai Rp30.020. Apakah benar? | Benar. | 50.000−20.000+20=30.020. |
 | G05-M01-Q020 | Buat satu dekomposisi lain untuk 427.305 selain bentuk nilai tempat standar. | Contoh: 427.000 + 305. | Setiap bentuk harus bernilai sama. |
+| G05-M01-Q021 | Tuliskan 804.062 dengan kata-kata. | Delapan ratus empat ribu enam puluh dua. | Posisi nol pada puluh ribuan dan ratusan dipertahankan saat membaca. |
+| G05-M01-Q022 | Berapa nilai digit 7 pada bilangan 572.416? | 70.000. | Digit 7 berada pada posisi puluh ribuan. |
+| G05-M01-Q023 | Bentuk bilangan dari 9 ratus ribuan, 0 puluh ribuan, 4 ribuan, 0 ratusan, 6 puluhan dan 3 satuan. | 904.063. | Nilai tempat dijumlahkan; nol menjaga posisi digit. |
+| G05-M01-Q024 | Urutkan 305.090; 305.900; 350.090; 305.009 dari yang terkecil. | 305.009; 305.090; 305.900; 350.090. | Bandingkan digit dari kiri ke kanan pada posisi yang sama. |
+| G05-M01-Q025 | Hitung 48.750 + 2.998 dengan kompensasi. | 51.748. | 48.750 + 3.000 − 2; koreksi mengurangi kelebihan 2. |
+| G05-M01-Q026 | Hitung 65.100 − 29.990 dengan kompensasi. | 35.110. | 65.100 − 30.000 + 10; koreksi menambah kembali 10. |
+| G05-M01-Q027 | Hitung 34.675 + 12.450. | 47.125. | Penjumlahan nilai tempat atau algoritma bersusun benar. |
+| G05-M01-Q028 | Hitung 80.000 − 37.850. | 42.150. | Pengurangan nilai tempat atau algoritma bersusun benar. |
+| G05-M01-Q029 | Untuk 39.995 + 2.350, jika 39.995 diubah menjadi 40.000, berapa hasil akhir setelah koreksi? | 42.345. | 40.000 + 2.350 − 5; koreksi harus mengurangi 5. |
+| G05-M01-Q030 | Tiga buku berharga Rp12.500 per buku dan dua pena berharga Rp4.750 per pena. Berapa total belanja dan kembalian jika membayar Rp50.000? | Total Rp47.000; kembalian Rp3.000. | 3×12.500 + 2×4.750 = 47.000; 50.000 − 47.000 = 3.000. |
+| G05-M01-Q031 | Empat buku tulis berharga Rp8.750 per buku dan tiga pensil berharga Rp2.500 per pensil. Jika membayar Rp50.000, berapa kembalian? | Rp7.500. | Total 4×8.750 + 3×2.500 = 42.500; kembalian 7.500. |
+| G05-M01-Q032 | Tiga buku berharga Rp18.500 per buku dan dua penggaris Rp7.250 per buah. Perkirakan total dengan pembulatan ke ribuan terdekat, lalu tulis total eksaknya. | Estimasi sekitar Rp74.000; total eksak Rp70.000. | Estimasi 3×20.000 + 2×7.000 = 74.000; eksak 55.500 + 14.500 = 70.000. |
+
+### Pemetaan item kanonis ke sesi online
+
+Pemetaan berikut menetapkan item bank ke target bukti belajar pada peta sesi. Setiap sesi memiliki 10–12 item unik; item kunci dan validator tetap berada di sumber guru/QA, bukan di HTML siswa.
+
+| Sesi | Item ID | Jumlah | Fokus |
+|---|---|---:|---|
+| M01-C1-O1 | G05-M01-Q001–Q005, G05-M01-Q020–Q024 | 10 | Membaca/menulis bilangan, nilai tempat, nol, komposisi/dekomposisi, perbandingan dan urutan |
+| M01-C1-O2 | G05-M01-Q006–Q011, G05-M01-Q019, G05-M01-Q025–Q029 | 12 | Operasi, kompensasi, koreksi, metode standar dan pemeriksaan hasil |
+| M01-C1-O3 | G05-M01-Q012–Q018, G05-M01-Q030–Q032 | 10 | Estimasi, transaksi, total, pembayaran, kembalian dan kewajaran |
+
+**Catatan:** item Q021–Q032 adalah tambahan kandidat untuk menutup kekurangan volume bukti pada peta sesi. Statusnya tetap DRAFT AKADEMIK dan wajib divalidasi oleh reviewer sebelum release. Pemetaan ini tidak mengubah alokasi 1 siklus / 3 online / 1 manual.
 
 ### Aturan penerimaan jawaban
 - Terima pemisah ribuan titik, spasi atau tanpa pemisah selama nilai numeriknya benar.
