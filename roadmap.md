@@ -3966,3 +3966,53 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.43 — W1 G04-M05 pilot evidence checkpoint (2026-12-20)
+
+### Session outcome — evidence-backed, not a completed lesson render
+
+This session re-audited the current main-branch implementation, G04-M05 dossier and latest CI evidence. It did **not** produce or accept an actual G04-M05 instructional MP4. The W1 pilot remains ACTIVE / NOT VERIFIED.
+
+**Latest verified baseline:** commit `0a1061eea58b8111f04d61c5d98190345f53998b`; CI run [#50510255760 — SUCCESS, 7/7](https://github.com/saintmi/cadas-video-production/actions/runs/50510255760). All seven jobs completed successfully:
+- `verify`: canonical G04–G09 reconciliation, G04 preflight/source fingerprint, dossier/session/content backtests, typecheck, tests, lint, build, resumable 36-session HTML build and release-hold checks.
+- `hyperframes-container-smoke`: pinned renderer image build and **synthetic** 1080p MP4 render/QA.
+- `renderer-container-smoke`: synthetic slide/narration render.
+- `player-browser-smoke`: checkpoint player and integrated G04 HTML in Chromium; retained G04-M01 animated-scene visual QA.
+- `ai-authoring-worker-container-smoke`, `database-migration-smoke`, and `api-container-smoke`: isolated container/disposable-PostgreSQL/API tests only.
+
+The HyperFrames artifact [`hyperframes-1080p-smoke`](https://github.com/saintmi/cadas-video-production/actions/runs/50510255760) is explicitly synthetic and is not the G04-M05 lesson. The retained HTML artifact proves the G04 HTML batch, not the W1 video. CI therefore remains technical regression evidence, not proof of actual Canva-to-Charon-to-HyperFrames lesson completion.
+
+### G04-M05 source and design audit
+
+- Canonical dossier: `production/chapters/mathematics/sd/g04-m05/`; the chapter remains `HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT`, with external audit not run and academic review pending.
+- Existing 11-page Canva deck remains the visual source of truth. No replacement deck is authorized.
+- Current raw-materials scope includes equal-part/unit-fraction meaning, same-denominator comparison under the same whole, equivalent fractions, and concrete fraction/decimal/percent models. Do not import algorithms for unlike-denominator operations or formal discount/ratio procedures.
+- The old `outputs/production/PRODUCTION-PACKAGE.md` explicitly identifies itself as superseded/HOLD. It must not be used as the render source; the current raw-materials, thematic concept and session map must be reconciled into a fresh source-locked storyboard/narration package first.
+- The thematic concept describes six online session segments across two cycles, with HTML checkpoints and visual interactions. The actual page-to-scene map and checkpoint-to-player evidence still need to be bound to the current approved design and exact output hashes.
+
+### W1 gates and disposition
+
+| Gate | Session finding | Disposition |
+|---|---|---|
+| Source-locked narration/storyboard from current dossier | Historical package is superseded; no fresh W1 source-locked narration artifact was verified | HOLD |
+| Export the existing 11 Canva pages and map each page to a scene | No current export/page manifest or scene-map evidence verified in this session | HOLD |
+| Real Charon narration | The repository generator requires authenticated CADAS Voice Studio access and checks provider metadata; no authorized generation was run | HOLD |
+| Actual G04-M05 lesson MP4 | Latest CI only proves synthetic smoke MP4; no actual lesson MP4 was verified | HOLD |
+| Audio/video, transcript/subtitle, visual, timing and checkpoint QA | No actual lesson evidence package available to inspect | HOLD |
+| Manifest binding source, Canva pages, narration, checkpoints and MP4 hashes | No complete lesson manifest/QA report verified | HOLD |
+| Candidate handoff | Safe handoff remains allowed after candidate package and evidence exist; package not yet complete | NOT READY |
+
+### Safe next execution sequence
+
+1. Freeze the exact source inputs and hashes from current G04-M05 `references.md`, `raw-materials.md`, `thematic-concept.md`, canonical session map and the existing 11-page Canva design. Reconcile the stale production package; do not silently reuse it.
+2. Produce the six-session storyboard/narration and page-to-scene map, with explicit checkpoint IDs linked to the matching HTML Player interactions.
+3. Run the local Canva export and Charon narration only when the required owner-authorized credentials/access are available. The existing Canva importer writes to object storage; do not invoke remote upload without separate authorization. Do not make a paid TTS/provider call without separate authorization.
+4. Render the actual lesson locally using the pinned HyperFrames path; retain the MP4, ffprobe/audio analysis, transcript/subtitle alignment, visual review evidence, and a machine-readable PASS/HOLD/FAIL report.
+5. Bind all source and output hashes into one immutable candidate manifest. Only then hand off the candidate for app integration/review. Academic approval and the later 2-teacher + 2-student same-hash release quorum remain separate gates.
+
+### Operational boundary
+
+No paid AI/TTS call, production queue/worker activation, production database migration, Vercel deployment, GHCR push, remote media upload, or YouTube publication was performed or authorized by this checkpoint.
+
+**W1 status: IN PROGRESS — technical baseline PASS; actual G04-M05 lesson render and evidence package NOT VERIFIED.** Do not scale instructional video rendering to other chapters until this pilot is reproducible and verifiable. Safe source preparation and non-video candidate work may continue independently.
