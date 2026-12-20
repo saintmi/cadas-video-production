@@ -125,7 +125,7 @@ Saat membandingkan 0,7 dan 0,5, bandingkan persepuluhan: 7/10>5/10.
 | G06R-M02-Q050 | Hitung 3 1/3 − 1 2/3. | 1 2/3 | 10/3−5/3=5/3=1 2/3. |
 | G06R-M02-Q051 | Hitung 2 3/4 + 1 5/8. | 4 3/8 | Ubah 3/4 menjadi 6/8; 3 11/8 = 4 3/8. |
 | G06R-M02-Q052 | Hitung 4 1/5 − 2 3/5. | 1 3/5 | Ubah 4 1/5 menjadi 3 6/5; kurangi 2 3/5. |
-| G06R-M02-Q053 | Hitung 2 1/6 + 1 1/3. | 3 1/2 | 1/3=2/6; 2/6+2/6=4/6=2/3? |
+| G06R-M02-Q053 | Hitung 2 1/6 + 1 1/3. | 3 1/2 | 1/3=2/6; 1/6+2/6=3/6=1/2; jumlah bagian bulat 3. |
 | G06R-M02-Q054 | Hitung 5 1/4 − 2 3/4. | 2 1/2 | Ubah 5 1/4 menjadi 4 5/4; hasil 2 2/4=2 1/2. |
 | G06R-M02-Q055 | Ibu memiliki 3/4 kg tepung lalu membeli 1/2 kg lagi. Berapa kg tepung sekarang? | 1 1/4 kg | 3/4+2/4=5/4=1 1/4. |
 | G06R-M02-Q056 | Pita sepanjang 2 1/2 m dipotong 3/4 m. Berapa meter tersisa? | 1 3/4 m | 10/4−3/4=7/4=1 3/4. |
