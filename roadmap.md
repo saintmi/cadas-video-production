@@ -4115,3 +4115,14 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - This begins the G06R content expansion after G05-M01–M09 candidate coverage. The chapter remains DRAFT AKADEMIK / REVIEW REQUIRED; the additions do not imply academic approval, HTML generation, or release.
 
 **Status:** G06R-M01 structural session map validated locally against branch source; exact-head CI pending.
+
+
+## 24.57 — G06R-M02 evidence-volume gap identified (2026-12-20)
+
+- G06R-M02 currently has 24 unique bank items and 9 canonical online sessions across 3 cycles.
+- The session plan states evidence counts of 10 + 8 + 8 + 8 + 8 + 6 + 8 + 8 + 8 = 72 item exposures.
+- The current source does not specify whether these are 72 distinct question items, repeated practice exposures with variants, or mixed task forms. A simple 24-to-72 assignment would fabricate coverage and risk reusing identical items as if they were new evidence.
+- Do not produce a session map or HTML from this chapter until the item/exposure contract is clarified. The safe next step is to define stable parent item IDs plus variant/exposure IDs (if reuse is intended), or expand the unique bank to the required count.
+- G06R-M01 is the active pilot with 32 unique items mapped 10/12/10 and deterministic CI audit. G06R-M02 remains REVIEW REQUIRED / MAPPING BLOCKED.
+
+**Status:** G06R-M02 coverage discrepancy logged; no arbitrary mapping created.
