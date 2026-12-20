@@ -1234,3 +1234,34 @@ A detailed chapter-by-chapter audit and in-place Canva revision instruction has 
 5. Render actual session videos locally and run audio, subtitle, timing, visual, checkpoint and hash-manifest QA.
 
 **Evidence status:** Canva design identity and text metadata verified; actual page pixels/export, actual Charon audio, actual MP4 and full QA remain NOT VERIFIED. Do not mark W1 closed.
+
+
+## W1 progress ledger — canonical delivery-map reconciliation (2026-12-20)
+
+**Status:** storyboard/narration candidate reconciled to canonical session delivery; actual media remains HOLD.
+
+### Canonical alignment completed
+The derived W1 storyboard at g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md was corrected against the current G04-M05 raw materials, thematic concept, shared session architecture and sole canonical student delivery map.
+
+- M05 allocation is **8 sessions**: six online video sessions plus two manual Teacher Clinics. The storyboard covers only the six online video IDs; neither clinic is assigned a mandatory video.
+- C1-O1 handoff now points to H-G04-M05-C1-O1 and the canonical 2/5 independent + 4/6 transfer tasks.
+- C1-O2 handoff now points to H-G04-M05-C1-O2 and the canonical 3/9 vs 7/9 independent + 2/6 vs 5/6 transfer tasks.
+- C1-O3 handoff now points to H-G04-M05-C1-O3 and the canonical 2/4 = __/8 independent + 3/6 vs 1/2 model transfer.
+- C2-O1 corrected from the prior noncanonical 1/2 and 1/4 examples to 3/10 = 0,3 on a tenths model; transfer uses 70/100 as a decimal.
+- C2-O2 now uses the canonical 25/100 = 25% worked example, 40-cell independent prompt and 75-cell transfer.
+- C2-O3 now uses 60/100 = 0,60 = 60% and a half-grid transfer across fraction, decimal and percent representations.
+- Hints, feedback, workload, teacher follow-up and evidence are not duplicated as alternate sources; they remain owned by the canonical delivery map.
+
+### Verification
+- Storyboard update commit: 991d39edf5f19e4bed47173fc909611f6720e3ce.
+- PR #99 exact-head CI run [#2131 / 50580759910](https://github.com/saintmi/cadas-video-production/actions/runs/50580759910) completed **SUCCESS, 7/7 jobs**. This includes source/session backtests, G04 HTML build/idempotency, Chromium player, disposable PostgreSQL, API, renderer, HyperFrames synthetic render and AI worker container checks.
+- CI success proves repository/technical regression only. It does not prove M05 lesson MP4, Charon audio, Canva visual correctness, academic approval or release readiness.
+
+### Outstanding gates
+1. Canva canonical design remains DAHdfAimB3w (8 pages); no renderable page pixels/export are available, so page-level visual QA is BLOCKED and page-to-scene mapping remains PROVISIONAL.
+2. Unlike-denominator/common-denominator addition/subtraction content in extracted Canva text remains out of student scope and must not enter narration/HTML; owner-approved handling is still required for the source deck.
+3. Supplementary C2 tenths/place-value and 10×10-grid visuals are not yet created and visually verified.
+4. No Charon WAV, actual lesson MP4, subtitle/transcript sync report, post-render QA or hash-bound candidate manifest has been produced.
+5. No paid provider call, Canva edit, remote upload, production activation, DB migration, deployment or YouTube publication occurred.
+
+**Disposition:** STORYBOARD_SOURCE_ALIGNED_DRAFT / VISUAL_QA_BLOCKED / ACTUAL_MEDIA_NOT_VERIFIED. Continue non-paid candidate preparation; do not render or release actual lesson media until the required visual, content and authorization gates are satisfied.
