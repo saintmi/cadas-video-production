@@ -4270,3 +4270,25 @@ This is structural evidence only. It does not replace independent mathematical r
 - Keep PR #100 open and unmerged pending review/owner decision. Do not bypass branch protections.
 
 **Status:** technical CI for the latest observed video head is green (7/7); academic and release gates remain open.
+
+
+## 24.66 — G06R-M04 30-item candidate expansion and required CI audit (2026-12-20)
+
+### Source finding and correction
+- Canonical Grade 6 Regular planning allocates G06R-M04 one cycle: three online sessions and one manual clinic.
+- The original raw-material bank contained only 20 unique items, while the session evidence targets in its own session plan were 10 + 12 + 8 = 30. The bank therefore could not support the declared online evidence volume without item reuse or invented exposure aliases.
+- Expanded the unique bank to 30 items (Q001–Q030), adding Q021–Q030. New candidates cover multiplicative sequences, a changing-difference sequence, two-step inverse operations, and the non-unique solution case for zero divided by a positive divisor.
+- Added an explicit one-to-one candidate map: C1-O1 10 items, C1-O2 12 items, C1-O3 8 items. Each ID is assigned exactly once; no repeated item is counted as a new question.
+
+### Deterministic gate
+- Added `scripts/audit-g06r-m04-session-items.mjs`.
+- Added package command `math:g06r:m04:session-audit`.
+- Added a required verify step in `.github/workflows/ci.yml`.
+- The audit enforces contiguous Q001–Q030, non-empty prompt/answer/validator fields, all three canonical sessions, exact 10/12/8 counts, and unique complete assignment.
+
+### Academic and release boundary
+- This closes the source-volume and structural-map gap only. It does not establish correctness of every item, suitability of difficulty, ambiguity handling, or pedagogical progression.
+- Q021–Q030 and the full M04 bank remain DRAFT AKADEMIK / REVIEW REQUIRED. In particular, the sequence with changing differences and zero-division domain assumptions require explicit teacher review.
+- No student HTML/MP4 generated or released from this expansion. No Gemini call, production queue activation, production migration, deployment or merge occurred.
+
+**Status:** source expansion, audit script and CI gate committed; exact-head CI for this change is pending.
