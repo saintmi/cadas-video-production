@@ -4025,3 +4025,19 @@ The existing G05-M02 bank contained 16 items while its canonical online session 
 All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. The checks prove completeness and mapping consistency, not correctness of academic level, independent review, approval, student HTML generation, trial, or release. Keep reference answers and validators out of student HTML.
 
 **CI disposition:** the G05-M02 CI step has been added to the workflow; exact-head CI completion is pending. PR #100 remains open and unmerged.
+
+
+## 24.52 — G05-M03/M04 session evidence audit findings (2026-12-20)
+
+### Inventory findings
+- G05-M03 contains 32 question rows and six online sessions across two cycles. Its source currently provides session focuses but no explicit question-ID-to-session map and no per-session item-count acceptance targets.
+- G05-M04 also contains 32 question rows and six online sessions across two cycles. Its source provides session focuses but no explicit question-ID-to-session map and no per-session item-count acceptance targets.
+- A raw bank total of 32 is not evidence that each of the six sessions has suitable coverage. Nor should an even split be assumed without an agreed item-exposure policy.
+
+### Safe next action
+- Keep G05-M03/M04 at candidate status. Do not create arbitrary session assignments or claim a mapping pass based only on bank size.
+- Establish session-level coverage targets from the canonical learning design / authoring policy first, then map existing questions by concept, difficulty, misconception and evidence type.
+- Once targets and mappings are explicit, add deterministic audits for contiguous IDs, required prompt/answer/validator fields, session coverage, no duplicate assignment, and alignment between each item and the session focus.
+- The G05-M01 and G05-M02 pilots establish the initial audit pattern, but their item-count targets are not a universal default for all chapters.
+
+**Status:** G05-M01 has an exact 32-item 10/12/10 map; G05-M02 has an exact 28-item 10/10/8 map awaiting exact-head CI. G05-M03/M04 each have 32 source items but remain unmapped pending explicit session coverage targets.
