@@ -4080,3 +4080,27 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - The existing M03/M04 audit similarly validates 39/39 and 32/32 items across six sessions.
 
 **Academic/release boundary:** all additions and maps remain DRAFT AKADEMIK / REVIEW REQUIRED. Deterministic coverage is not an academic approval. Do not expose reference answers/validators in student HTML. Latest exact-head CI remains pending.
+
+
+## 24.55 — G05-M07/M08/M09 candidate bank and session map expansion (2026-12-20)
+
+### G05-M07 — Measurement, perimeter, area, time and angles
+- Expanded bank from 32 to 40 candidate items (Q033–Q040).
+- Mapped all 40 items across six canonical online sessions: C1-O1 6, C1-O2 7, C1-O3 6, C2-O1 5, C2-O2 12, C2-O3 4.
+- The map separates basic perimeter/area concepts, basic shape calculations, context selection, composite shapes, time/angle practice, and integrated application.
+
+### G05-M08 — Solid geometry and grid maps
+- Expanded bank from 16 to 28 candidate items (Q017–Q028).
+- Mapped to the documented evidence targets: O1 10, O2 8, O3 10.
+
+### G05-M09 — Data and introductory probability
+- Expanded bank from 16 to 28 candidate items (Q017–Q028).
+- Candidate map: O1 10, O2 8, O3 10. The source session evidence line was adjusted to match this allocation; this is a draft authoring allocation and requires academic review before adoption.
+- O1 covers frequency tables/pictograms, O2 chart scales and comparisons, O3 qualitative likelihood and simple random experiments.
+
+### Automated checks and boundary
+- Added `scripts/audit-g05-m07-m09-session-items.mjs`, package script `math:g05:m07:m09:session-audit`, and required CI step.
+- Read-only validation confirms G05-M07 40/40, G05-M08 28/28 and G05-M09 28/28 items mapped exactly once, with every canonical online session represented.
+- The complete G05 M03–M09 candidate mapping now covers 223 items across 30 online sessions. M01/M02 are separately audited at 32 and 28 items; total mapped candidate bank across M01–M09 is 283 items across 36 online sessions.
+- Structural audits do not prove academic correctness, progression, source alignment, or teacher approval. All content remains DRAFT AKADEMIK / REVIEW REQUIRED; do not generate or release student HTML from these additions until academic gate passes.
+- Latest exact-head CI for this expanded set is pending.
