@@ -4238,3 +4238,35 @@ This is structural evidence only. It does not replace independent mathematical r
 - All G05/G06R source changes remain DRAFT AKADEMIK / REVIEW REQUIRED. No academic sign-off, student HTML generation/release, trial, publication or merge is claimed.
 
 **Status:** G06R-M03 candidate audit CI verified; latest exact-head CI #2192 pending. PR #100 remains open/unmerged.
+
+
+## 24.65 — Parallel finalization checkpoint and CI closure (2026-12-20)
+
+### Exact-head CI closure
+- Video pipeline run [#2193](https://github.com/saintmi/cadas-video-production/actions/runs/50639250183) completed **7/7 jobs PASS** at the latest observed checkpoint.
+- Passed jobs: `verify`, `api-container-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `player-browser-smoke`, and `hyperframes-container-smoke`.
+- The verify job completed the G04–G09 curriculum/dossier reconciliation, G04 pilot preflight and deterministic source fingerprint, G04 narration/TTS and session-map checks, all G05 candidate session-map audits, G06R-M01/M02/M03 audits, HTML batch idempotency/resume, one-HTML-per-canonical-session checks, content readiness audit, and YouTube metadata/thumbnail package checks.
+- Database/queue smoke used disposable PostgreSQL and S3-compatible storage. HyperFrames rendered and audited a synthetic 1080p MP4. These checks do not authorize production queue activation, provider spend, or deployment.
+
+### Current content inventory
+- G05-M01–M09: 283 candidate items across 36 online sessions.
+- G06R-M01: 32 candidate items across 3 sessions.
+- G06R-M02: 72 candidate items across 9 sessions.
+- G06R-M03: 54 candidate items across 6 sessions.
+- Total: **441 candidate items across 54 online sessions**.
+- All G05/G06R candidates remain DRAFT AKADEMIK / REVIEW REQUIRED. Structural mapping and CI success are not proof of mathematical correctness, progression, assessment validity, or teacher approval.
+
+### Finalization sequence and release gates
+1. **Academic closure (parallel chapter lanes):** independent reviewer checks every item, solution, validator, distractor, difficulty progression, curriculum alignment and student/teacher information boundary. Fix defects at source; rerun chapter audit and exact-head CI.
+2. **Canonical package generation:** generate student HTML, teacher key/review material, manifest and SHA-256 from the same pinned source revision. Verify all canonical online sessions, deterministic regeneration, idempotency and no teacher-only leakage.
+3. **App integration:** register only the exact HTML artifact hash; assignment, launch, progress, resume and teacher review must preserve that hash. A changed artifact hash requires a new registration/review, never silent substitution.
+4. **Controlled trial:** run at least two teacher and two student trials against the same artifact hash. Record usability, workload, correctness, answer equivalence, checkpoint recovery and teacher review evidence. Trial is a release gate, not an informal demo.
+5. **Release:** only after academic disposition, package/hash audit, trial evidence, security/access checks and owner release decision. HTML learning release is independent of video completion.
+6. **Media lane:** narration/TTS, MP4, thumbnails, metadata and YouTube publication follow the approved HTML/session source. Media failure must not block the HTML learning package.
+
+### Explicit holds
+- No academic approval, student release, public publication or trial completion is inferred from CI.
+- No real Gemini generation, production AI queue activation, pricing-policy insertion, production migration or deployment is authorized by this checkpoint.
+- Keep PR #100 open and unmerged pending review/owner decision. Do not bypass branch protections.
+
+**Status:** technical CI for the latest observed video head is green (7/7); academic and release gates remain open.
