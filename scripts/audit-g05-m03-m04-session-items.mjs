@@ -22,25 +22,27 @@ const report = [];
 for (const chapter of chapters) {
   const file = path.resolve("production/chapters/mathematics/sd/" + chapter.code.toLowerCase() + "/raw-materials.md");
   const source = fs.readFileSync(file,"utf8");
-  const rows = [...source.matchAll(new RegExp("^\\|\\s*("+chapter.code+"-Q\\d{3})\\s*\\|([^|]*)\\|([^|]*)\\|([^|]*)\\|\\s*$","gm"))];
+  const rows = [...source.matchAll(new RegExp("^\\|\\s*(" + chapter.code + "-Q\\d{3})\\s*\\|([^|]*)\\|([^|]*)\\|([^|]*)\\|\\s*$","gm"))];
   const ids = rows.map(m=>m[1]);
   const expected = Array.from({length:chapter.count},(_,i)=>chapter.code+"-Q"+String(i+1).padStart(3,"0"));
   if (JSON.stringify(ids)!==JSON.stringify(expected)) throw new Error(chapter.code+": expected "+chapter.count+" contiguous unique item rows.");
   if (rows.some(m=>!m[2].trim()||!m[3].trim()||!m[4].trim())) throw new Error(chapter.code+": empty prompt, answer, or validator.");
+
   const marker = "Pemetaan kandidat item ke sesi online";
   const start = source.indexOf(marker);
   if (start<0) throw new Error(chapter.code+": session mapping missing.");
-  const section = source.slice(start).split(/\\r?\\n/).slice(0,12);
+  const section = source.slice(start).split(/\r?\n/).slice(0,12);
   const assigned = new Map();
   const foundSessions = [];
-  for (const line of section.filter(x=>/^\\|\\s*M0[34]-C[12]-O[123]\\s*\\|/.test(x))) {
-    const cells=line.split("|").slice(1,-1).map(x=>x.trim());
-    const session=cells[0], tokens=cells[1].split(",").map(x=>x.trim());
-    if (!chapter.sessions.includes(session)) throw new Error(chapter.code+": unexpected session "+session);
+  for (const line of section) {
+    const cells = line.split("|").slice(1,-1).map(x=>x.trim());
+    if (cells.length !== 3 || !chapter.sessions.includes(cells[0])) continue;
+    const [session, itemCell, countCell] = cells;
     if (foundSessions.includes(session)) throw new Error(chapter.code+": duplicate session row "+session);
     foundSessions.push(session);
+    const tokens=itemCell.split(",").map(x=>x.trim()).filter(Boolean);
     const mapped=tokens.flatMap(token=>expand(token,chapter.code));
-    if (mapped.length!==Number(cells[2])) throw new Error(session+": stated count does not match mapped items.");
+    if (mapped.length!==Number(countCell)) throw new Error(session+": stated count does not match mapped items.");
     for (const id of mapped) {
       if (!ids.includes(id)) throw new Error(session+": missing item "+id);
       if (assigned.has(id)) throw new Error(id+": assigned to both "+assigned.get(id)+" and "+session);
@@ -51,4 +53,4 @@ for (const chapter of chapters) {
   if (assigned.size!==ids.length) throw new Error(chapter.code+": mapped "+assigned.size+" of "+ids.length+" items.");
   report.push({chapter:chapter.code,items:ids.length,sessions:foundSessions.length,allItemsMappedOnce:true,academicStatus:"DRAFT_REVIEW_REQUIRED"});
 }
-process.stdout.write(JSON.stringify({status:"PASS_CANDIDATE_SESSION_MAPS",chapters:report},null,2)+"\\n");
+process.stdout.write(JSON.stringify({status:"PASS_CANDIDATE_SESSION_MAPS",chapters:report},null,2)+"\n");
