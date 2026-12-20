@@ -44,6 +44,7 @@
     "math:g05:m03:m04:session-audit": "node scripts/audit-g05-m03-m04-session-items.mjs",
     "math:g05:m05:m06:session-audit": "node scripts/audit-g05-m05-m06-session-items.mjs",
     "math:g05:m07:m09:session-audit": "node scripts/audit-g05-m07-m09-session-items.mjs",
+    "math:g06r:m01:session-audit": "node scripts/audit-g06r-m01-session-items.mjs",
     "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs"
   },
   "dependencies": {
