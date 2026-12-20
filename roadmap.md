@@ -3966,3 +3966,250 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.43 — W1 G04-M05 pilot evidence checkpoint (2026-12-20)
+
+### Session outcome — evidence-backed, not a completed lesson render
+
+This session re-audited the current main-branch implementation, G04-M05 dossier and latest CI evidence. It did **not** produce or accept an actual G04-M05 instructional MP4. The W1 pilot remains ACTIVE / NOT VERIFIED.
+
+**Latest verified baseline:** commit `0a1061eea58b8111f04d61c5d98190345f53998b`; CI run [#50510255760 — SUCCESS, 7/7](https://github.com/saintmi/cadas-video-production/actions/runs/50510255760). All seven jobs completed successfully:
+- `verify`: canonical G04–G09 reconciliation, G04 preflight/source fingerprint, dossier/session/content backtests, typecheck, tests, lint, build, resumable 36-session HTML build and release-hold checks.
+- `hyperframes-container-smoke`: pinned renderer image build and **synthetic** 1080p MP4 render/QA.
+- `renderer-container-smoke`: synthetic slide/narration render.
+- `player-browser-smoke`: checkpoint player and integrated G04 HTML in Chromium; retained G04-M01 animated-scene visual QA.
+- `ai-authoring-worker-container-smoke`, `database-migration-smoke`, and `api-container-smoke`: isolated container/disposable-PostgreSQL/API tests only.
+
+The HyperFrames artifact [`hyperframes-1080p-smoke`](https://github.com/saintmi/cadas-video-production/actions/runs/50510255760) is explicitly synthetic and is not the G04-M05 lesson. The retained HTML artifact proves the G04 HTML batch, not the W1 video. CI therefore remains technical regression evidence, not proof of actual Canva-to-Charon-to-HyperFrames lesson completion.
+
+### G04-M05 source and design audit
+
+- Canonical dossier: `production/chapters/mathematics/sd/g04-m05/`; the chapter remains `HOLD_ACADEMIC_BACKTEST_AND_EXTERNAL_AUDIT`, with external audit not run and academic review pending.
+- Existing 11-page Canva deck remains the visual source of truth. No replacement deck is authorized.
+- Current raw-materials scope includes equal-part/unit-fraction meaning, same-denominator comparison under the same whole, equivalent fractions, and concrete fraction/decimal/percent models. Do not import algorithms for unlike-denominator operations or formal discount/ratio procedures.
+- The old `outputs/production/PRODUCTION-PACKAGE.md` explicitly identifies itself as superseded/HOLD. It must not be used as the render source; the current raw-materials, thematic concept and session map must be reconciled into a fresh source-locked storyboard/narration package first.
+- The thematic concept describes six online session segments across two cycles, with HTML checkpoints and visual interactions. The actual page-to-scene map and checkpoint-to-player evidence still need to be bound to the current approved design and exact output hashes.
+
+### W1 gates and disposition
+
+| Gate | Session finding | Disposition |
+|---|---|---|
+| Source-locked narration/storyboard from current dossier | Historical package is superseded; no fresh W1 source-locked narration artifact was verified | HOLD |
+| Export the existing 11 Canva pages and map each page to a scene | No current export/page manifest or scene-map evidence verified in this session | HOLD |
+| Real Charon narration | The repository generator requires authenticated CADAS Voice Studio access and checks provider metadata; no authorized generation was run | HOLD |
+| Actual G04-M05 lesson MP4 | Latest CI only proves synthetic smoke MP4; no actual lesson MP4 was verified | HOLD |
+| Audio/video, transcript/subtitle, visual, timing and checkpoint QA | No actual lesson evidence package available to inspect | HOLD |
+| Manifest binding source, Canva pages, narration, checkpoints and MP4 hashes | No complete lesson manifest/QA report verified | HOLD |
+| Candidate handoff | Safe handoff remains allowed after candidate package and evidence exist; package not yet complete | NOT READY |
+
+### Safe next execution sequence
+
+1. Freeze the exact source inputs and hashes from current G04-M05 `references.md`, `raw-materials.md`, `thematic-concept.md`, canonical session map and the existing 11-page Canva design. Reconcile the stale production package; do not silently reuse it.
+2. Produce the six-session storyboard/narration and page-to-scene map, with explicit checkpoint IDs linked to the matching HTML Player interactions.
+3. Run the local Canva export and Charon narration only when the required owner-authorized credentials/access are available. The existing Canva importer writes to object storage; do not invoke remote upload without separate authorization. Do not make a paid TTS/provider call without separate authorization.
+4. Render the actual lesson locally using the pinned HyperFrames path; retain the MP4, ffprobe/audio analysis, transcript/subtitle alignment, visual review evidence, and a machine-readable PASS/HOLD/FAIL report.
+5. Bind all source and output hashes into one immutable candidate manifest. Only then hand off the candidate for app integration/review. Academic approval and the later 2-teacher + 2-student same-hash release quorum remain separate gates.
+
+### Operational boundary
+
+No paid AI/TTS call, production queue/worker activation, production database migration, Vercel deployment, GHCR push, remote media upload, or YouTube publication was performed or authorized by this checkpoint.
+
+**W1 status: IN PROGRESS — technical baseline PASS; actual G04-M05 lesson render and evidence package NOT VERIFIED.** Do not scale instructional video rendering to other chapters until this pilot is reproducible and verifiable. Safe source preparation and non-video candidate work may continue independently.
+
+
+## 24.44 — W1 canonical Canva identity and content-scope correction (2026-12-20)
+
+This entry corrects any prior W1 note that referred to an “11-page Canva deck” as the canonical G04-M05 source. The G04 master plan's exact Canva source ID was checked directly.
+
+### Canonical design identity
+
+- Canonical design named in `G04-MASTER-PLAN-AND-CONTROL.md`: **Studio Rasa Numeria**, Canva design ID `DAHdfAimB3w`, 8 pages, 1920×1080, updated 2026-12-19 (metadata).
+- A separate search result **Misi Pecahan M05**, design ID `DAHeKYR-0JE`, 11 pages, is a different design and is not the master-plan source. Do not substitute it.
+- Canva returned design metadata, aggregate text and signed thumbnail URLs. The connected tool did not return renderable page image bytes; page-level visual QA remains BLOCKED. Aggregate text is not a verified page-by-page map.
+
+### Content alignment findings
+
+- The canonical design text includes fraction meaning, same-denominator comparison, equivalent fractions and a “Jembatan 100 Kotak” bridge.
+- The same extracted text includes unlike-denominator/common-denominator addition or subtraction. This is outside the current M05 student-facing boundary and must not enter narration, video or HTML as an instructional target.
+- The 100-box section does not, from its extracted text, establish the complete canonical decimal/percent progression required for C2-O1/O2/O3. Supplementary visuals in the existing visual language are needed, or an owner-approved design extension.
+- Some extracted HTML challenge/reflection text does not map cleanly to the six canonical M05 session tasks. Keep each session's HTML handoff aligned to the canonical delivery map, not generic slide wording.
+
+### Candidate work completed
+
+- Created `production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md` with six session-specific Indonesian narration drafts, canonical session handoffs, prohibited content and provisional scene mapping.
+- Updated `G04-MASTER-PLAN-AND-CONTROL.md` with this W1 evidence checkpoint.
+- This candidate draft is not academic approval, final narration, Charon audio, page-level visual approval, or a completed MP4.
+
+### W1 disposition and next steps
+
+**ACTIVE / HOLD — source preparation advanced; render not authorized/verified.**
+
+1. Resolve out-of-scope unlike-denominator content through owner-approved handling; do not edit the Canva design in this work.
+2. Obtain a working Canva export/image-payload route and inspect all eight canonical pages visually.
+3. Produce/inspect supplementary C2 decimal-percent visuals without replacing the existing deck.
+4. Lock the page-to-scene map and narration against the current dossier and six canonical session IDs.
+5. Only after the content/visual gates, obtain separate authorization for Charon provider calls, then render actual session video locally and run full media/checkpoint/hash QA.
+
+No Canva edits, paid AI/TTS calls, production worker activation, DB migration, deployment, remote upload or YouTube publication were performed.
+
+### G04 HTML count wording correction
+
+The canonical G04 output contract is **9 chapter-level HTML player containers exposing 36 separately addressable online sessions**, plus 12 manual clinics outside student HTML. Do not describe this as 36 physical standalone HTML files. CI evidence for 36 session builds/checks must not be used to override the canonical container/session contract.
+
+
+## 24.45 — W1 storyboard reconciled to canonical M05 delivery map (2026-12-20)
+
+This entry supersedes any earlier W1 storyboard handoff details that conflict with the current canonical G04-M05 session delivery map. It does not approve academic content, authorize Canva edits, or authorize paid audio generation.
+
+### Source authority and corrections
+
+The derived candidate at production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md has been reconciled to:
+- G04-M05 raw-materials.md and thematic-concept.md;
+- g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md;
+- g04-shared/G04-SESSION-ARCHITECTURE.md.
+
+The six video segments cover only the six online sessions. M05 remains **8 sessions total**: six online sessions plus two manual Teacher Clinics (C1 and C2). The clinics have no mandatory video and remain governed by the canonical delivery map/teacher materials.
+
+### Session-level alignment
+
+| Video ID | Canonical video focus | Canonical guided HTML handoff / task alignment |
+|---|---|---|
+| V-G04-M05-C1-O1 | Whole, equal partitions, numerator/denominator; worked example 3/4 | H-G04-M05-C1-O1; independent 2/5 shaded on same-length strip; transfer 4/6 colored on equal six-part ribbon |
+| V-G04-M05-C1-O2 | Compare same-denominator fractions only when whole and unit are the same | H-G04-M05-C1-O2; independent 3/9 vs 7/9; transfer 2/6 vs 5/6 on equal-length strips |
+| V-G04-M05-C1-O3 | Model equivalence 1/2 = 2/4 = 4/8 | H-G04-M05-C1-O3; independent 2/4 = __/8; transfer compare 3/6 with 1/2 using equal-length ribbons |
+| V-G04-M05-C2-O1 | 3/10 as 0,3 on tenths model; decimal place-value reading | H-G04-M05-C2-O1; independent 3/10 as decimal; transfer 70/100 as decimal |
+| V-G04-M05-C2-O2 | Percent means per hundred; 25/100 = 25% on 10×10 grid | H-G04-M05-C2-O2; independent 40 shaded cells as percent; transfer 75/100 and percent |
+| V-G04-M05-C2-O3 | 60/100 = 0,60 = 60%; model-based three-representation transfer | H-G04-M05-C2-O3; independent write all forms for 60 shaded cells; transfer half-grid in fraction/decimal/percent |
+
+All session tasks, three-stage hints, explanatory feedback, workload estimates, teacher follow-up and evidence remain owned by the canonical delivery map. The storyboard references them and must not create competing task definitions.
+
+### Correction to the previous draft
+
+The earlier C2-O1 narration using 1/2 and 1/4 as its session worked examples did not match the canonical delivery map. It has been replaced with the canonical 3/10 → 0,3 example and 70/100 decimal transfer. C2-O2 and C2-O3 narration/handoffs have likewise been aligned to the delivery map. Decimal notation in Indonesian narration uses comma notation (0,3; 0,70; 0,60).
+
+### Verification
+
+- PR #99 exact-head CI run [#2131 / 50580759910 — SUCCESS, 7/7 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/50580759910).
+- CI includes canonical G04 dossier/session synchronization, arithmetic and delivery-map backtests, G04 HTML build/idempotency, Chromium player smoke, disposable PostgreSQL migration/queue/RLS smoke, API/renderer/HyperFrames container smoke, and AI authoring worker container smoke.
+- CI's HyperFrames/renderer MP4 remains synthetic smoke evidence, not an actual M05 lesson.
+- Updated storyboard commit: 991d39edf5f19e4bed47173fc909611f6720e3ce (subsequent documentation commits on the same PR branch may advance the branch head).
+
+### Remaining status and boundaries
+
+**Candidate preparation: UPDATED / SOURCE-ALIGNED DRAFT.** It is not academically approved or render-authorized. Canva page pixels remain unavailable; visual QA and page-to-scene mapping remain blocked/provisional. The out-of-scope unlike-denominator/common-denominator operation content remains excluded pending owner-approved handling. Supplementary C2 visual assets have not yet been created/visually approved. Charon audio, actual lesson MP4, full media QA and immutable candidate manifest remain NOT VERIFIED.
+
+No Canva edits, paid provider/TTS calls, production queue/worker activation, persistent DB migration, Vercel deployment, GHCR push, remote media upload or YouTube publication were performed. Continue safe candidate preparation and technical checks; keep actual media render on HOLD until its source/visual/authorization prerequisites are satisfied.
+
+---
+
+## 24.46 — W1 exact-head CI closure and execution plan (2026-12-20)
+
+### Latest repository and CI evidence
+
+- PR [#99](https://github.com/saintmi/cadas-video-production/pull/99) remains **OPEN / MERGEABLE**; do not treat it as merged.
+- Current PR head at this checkpoint: `5bc6a0dba9f7614349812fb6197288fd8e293c0b`.
+- Exact-head CI [#2134 / run 50581138049](https://github.com/saintmi/cadas-video-production/actions/runs/50581138049) completed **SUCCESS — 7/7 jobs**:
+  - `verify`
+  - `api-container-smoke`
+  - `ai-authoring-worker-container-smoke`
+  - `database-migration-smoke`
+  - `player-browser-smoke`
+  - `hyperframes-container-smoke`
+  - `renderer-container-smoke`
+- The verification job completed dossier/curriculum reconciliation, G04 source/preflight checks, session/content backtests, typecheck, unit/contract tests, lint, production build, HTML packaging/idempotency checks and release-hold checks. Browser, disposable database, API, worker and renderer smoke jobs also passed.
+- HyperFrames and renderer outputs in CI are synthetic smoke artifacts. They are not the actual M05 lesson MP4, do not prove the Canva-to-Charon production path and do not satisfy media QA.
+- PR description was refreshed to record exact-head CI success and the remaining W1 gates. No merge or production-side action was performed.
+
+### Updated W1 disposition
+
+**REPOSITORY_REGRESSION: PASS (7/7) / STORYBOARD: SOURCE-ALIGNED DRAFT / VISUAL_QA: HOLD / ACTUAL_M05_MEDIA: NOT VERIFIED / RELEASE: HOLD.**
+
+The CI gate for this documentation head is closed. The instructional production gate is not closed. The candidate remains six online storyboard segments aligned to the canonical M05 delivery map; two manual Teacher Clinics remain outside the video storyboard.
+
+### Prioritized execution plan
+
+| Priority | Work package | Required output / exit evidence | Gate |
+|---|---|---|---|
+| P0 | Obtain and inspect the canonical Canva export for Studio Rasa Numeria (`DAHdfAimB3w`, 8 pages, 1920×1080) | Page images/export, page inventory and visual inspection record; verify design ID and page count | Do not map scenes from aggregate text or thumbnails alone |
+| P0 | Resolve the out-of-scope unlike-denominator/common-denominator content visible in the source | Explicit owner disposition for exclusion, masking/cropping, or an approved design correction; retain source traceability | No Canva edit or source alteration without separate owner authorization |
+| P1 | Lock visual-to-scene mapping and supplementary C2 visuals | Eight-page map to the six online segments, scene IDs, crop/visibility notes and C2 decimal/percent visuals consistent with the existing visual identity | Each visual supports the canonical session objective and HTML checkpoint |
+| P1 | Finalize narration and checkpoint crosswalk | Six final session scripts with canonical IDs, pronunciation/decimal-comma rules, timing estimates and checkpoint-to-HTML interaction IDs | No new tasks or algorithms beyond the canonical delivery map |
+| P2 | Generate and verify Charon narration | Actual WAV/audio files, provider/voice metadata, duration, non-silence, clipping and source hashes | Requires separate authorization for any paid/provider call and valid access |
+| P2 | Render actual M05 instructional video locally | Actual instructional MP4 from the approved Canva pages and verified Charon audio; retain renderer/version and input/output hashes | Synthetic smoke MP4 is not acceptable evidence |
+| P2 | Run full media QA and build immutable candidate manifest | ffprobe/audio report, scene/page visual QA, transcript/subtitle timing, checkpoint QA, machine-readable PASS/HOLD/FAIL report and hash-bound manifest | Any failed or missing critical evidence keeps candidate on HOLD |
+| P3 | Handoff candidate into CADAS app and conduct trials | Candidate linked to the app with exact artifact hash; at least two distinct teachers and two distinct students PASS on that same hash for full release quorum | One teacher plus one student is preliminary feedback only |
+| P4 | Release and publication decision | Academic/owner disposition, same-hash trial quorum, release checklist, verified YouTube processing/link where applicable | Separate authorization remains required for deployment, remote upload and YouTube publication |
+
+### Parallelizable work and dependencies
+
+- Can proceed in parallel without provider spend: prepare the C2 visual specifications, complete the six-script timing/checkpoint crosswalk, prepare QA report schemas and manifest structure, and inspect local renderer/player compatibility.
+- The page-to-scene map and final visual QA depend on obtaining the actual eight Canva page exports.
+- Charon audio depends on approved narration and separate provider-call authorization.
+- Actual render depends on locked page mapping, approved visuals and verified audio.
+- App handoff and trial depend on a reproducible candidate package and exact artifact hash; release depends on the same-hash teacher/student quorum.
+- Do not start a paid call, modify Canva, activate workers/queues, migrate production DB, deploy, push GHCR, upload remote media or publish YouTube as part of this plan without separate authorization.
+
+### Immediate next execution gate
+
+The next concrete blocker is **canonical eight-page Canva export plus page-level visual inspection**. Prioritize finding a supported read/export route for design `DAHdfAimB3w`; do not substitute the separate 11-page `DAHeKYR-0JE` design. If the connector cannot provide page pixels, record the exact limitation and request an owner-provided export rather than inventing a page map.
+
+**Exit criterion for W1:** actual lesson MP4 and complete evidence package exist, pass technical/media QA, and are bound to one immutable candidate manifest. This is candidate completion only; academic approval and the later same-hash teacher/student trial quorum remain separate release gates.
+
+
+## 24.47 — G04–G06R dossier consistency audit and P0 control disposition (2026-12-20)
+
+**Audit scope:** the current `main` snapshot `0a1061eea58b8111f04d61c5d98190345f53998b`, covering the 26 active Mathematics Regular dossiers: G04-M01–M09, G05-M01–M09 and G06R-M01–M08. The audit report is `docs/operations/G04-G06R-DOSSIER-CONSISTENCY-AUDIT.md`.
+
+### Verified baseline and status
+
+- Allocation baseline remains 37 cycles = 111 online sessions + 37 manual Teacher Clinics = 148 total sessions (G04: 12 cycles/48 sessions; G05: 12/48; G06R: 13/52). These are allocated sessions, not a claim that 148 student HTML/video artifacts have been produced.
+- The consolidated authority for active allocation is `production/curriculum/mathematics/regular/grade-4-9-session-planning.md`. Historical mapping pins in individual dossiers must be retained as provenance and distinguished from the active session-allocation authority; do not rewrite historical commit references merely to make metadata look uniform.
+- G04's 2026-12-12 internal audit PASS is not a current whole-grade release PASS. The cross-chapter matrix still says REVIEW REQUIRED and documents incomplete chapter-level overlap/source-sync work. External academic audit remains NOT RUN.
+- G04 dossier review states that were invalidated by raw/theme/session revisions remain invalidated; no previous approval is inherited. G05/G06R dossiers whose review fields are absent are UNRECORDED, not PASS.
+- G04 player contract describes one integrated HTML per chapter with addressable online sessions; session allocation counts must not be translated into claims of physical file counts without respecting that contract.
+- `videoCount` is not safe to normalize globally until its semantics are formally defined (per-chapter candidate videos vs per-online-session video mapping). G06R-M06's provisional 0–2 candidate video note must not be silently converted into six approved videos merely because six online sessions are allocated.
+- No lesson media files were found in the audited `production/chapters/mathematics/sd/` tree on the audited main snapshot. This is a repository-path finding, not a claim about untracked/local assets elsewhere.
+
+### P0 decisions
+
+1. **Allocation authority:** use the consolidated session-planning document for current cycle/session allocation. Keep historical source mapping refs as provenance; add/maintain an explicit distinction between historical curriculum mapping and active allocation authority.
+2. **Review semantics:** use explicit values such as `PENDING`, `NOT_RUN`, `INVALIDATED`, `PASS`, and `HOLD`. Missing fields mean `UNRECORDED`; never infer approval.
+3. **G04 audit status:** retain the historical internal PASS with its date and scope, but report the current overall state as `INTERNAL_AUDIT_HISTORICAL_PASS / CROSS_CHAPTER_RECONCILIATION_OPEN / EXTERNAL_AUDIT_NOT_RUN / RELEASE_HOLD`.
+4. **Video metadata:** defer bulk edits until a versioned metadata contract defines video cardinality, candidate vs approved media, and the mapping from online session IDs to video IDs.
+5. **Production readiness:** no dossier is promoted to media-ready or release-ready solely from content-draft status or allocated session counts. Require actual media, page/scene mapping, transcript/checkpoint QA and hash-bound evidence.
+6. **No unsafe mass rewrite:** do not overwrite 26 dossier files or historical source pins in one pass. First define and validate a schema against representative G04, G05 and G06R dossiers, then migrate in controlled batches with automated validation.
+
+### P0 exit and next sequence
+
+The consistency audit and control disposition are documented. This closes the *audit-reporting* task, not the unresolved academic/source/visual approvals. Next: (P1) define and test a versioned dossier metadata contract against G04-M05, G05-M01 and G06R-M06; (P2) reconcile G04 cross-chapter overlap/source divergences with exact session/item IDs; (P3) complete the M05 Canva pixel-export and visual QA gate; (P4) expand production only after the contract and QA evidence are reproducible. Preserve the release HOLD until the independent review and same-hash teacher/student trial requirements are met.
+
+### Exact-head CI evidence
+
+The PR #99 head `110dde7e643b34111a23a51f6cae8652f0076c12` has now completed CI run `50607754319` with SUCCESS across all seven jobs: verify, database migration smoke, HyperFrames container smoke, renderer container smoke, AI authoring worker container smoke, player browser smoke and API container smoke. This validates repository regression only; synthetic media smoke does not validate the actual M05 lesson, Canva visuals, Charon audio or release readiness.
+
+
+## 24.48 — G04-M05 canonical Canva page-level textual mapping (2026-12-20)
+
+**Execution update:** the connected Canva design `DAHdfAimB3w` was read page-by-page, rather than relying only on aggregate design text. Canva confirms eight pages, each 1920×1080. The resulting page-level extracted text and session dispositions are recorded in `production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md`.
+
+### Textual page map
+
+- Page 1: no extractable text; cover/transition role remains unassigned.
+- Page 2: “Resep Tidak Boleh Dibagi Curang” equal-sharing hook → C1-O1 candidate.
+- Page 3: fraction as part of a whole and concrete fraction representation → C1-O1 candidate.
+- Page 4: same-denominator comparison with 3/8 and 5/8 → C1-O2 candidate.
+- Page 5: equivalent fractions with 1/2, 2/4 and 4/8 → C1-O3 candidate.
+- Page 6: “Jembatan 100 Kotak” with a ten-box/ten-unit description → C2 visual-language reference only; not sufficient for the required tenths/decimal/percent progression.
+- Page 7: unlike-denominator/common-denominator addition or subtraction → EXCLUDE/HOLD; outside current M05 scope.
+- Page 8: HTML authoring challenge and generic reflection → EXCLUDE/RECONCILE; not a substitute for the six canonical fraction/decimal/percent HTML tasks.
+
+### Candidate-to-session mapping
+
+Pages 2–3 support C1-O1; page 4 supports C1-O2; page 5 supports C1-O3. Page 6 may inform C2 visual styling only. C2-O1/O2/O3 still require traceable supplementary tenths/place-value and 10×10-grid visuals. Pages 7–8 must not be copied into student video or HTML. The six session examples and independent/transfer prompts remain those in the canonical G04 student delivery map.
+
+### Evidence limitation and disposition
+
+The Canva connector returned page metadata and signed thumbnail URLs, but no renderable page-image payload. Therefore this is a **page-level textual map only**, not pixel/visual QA. Geometry, equal partitioning, shading, legibility, layout and page-to-scene visual correctness remain NOT VERIFIED. The storyboard status remains `PROVISIONAL_TEXT_ONLY`; actual narration/render stays HOLD until visual evidence and the out-of-scope source disposition are resolved.
+
+**No source design was edited, no new Canva pages/design were created, no paid audio/video generation was called, and no production media was uploaded or published.**
