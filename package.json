@@ -40,6 +40,7 @@
     "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs",
     "math:tka:audit": "node scripts/audit-mathematics-tka.mjs",
     "math:g05:m01:session-audit": "node scripts/audit-g05-m01-session-items.mjs",
+    "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs",
     "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs"
   },
   "dependencies": {
