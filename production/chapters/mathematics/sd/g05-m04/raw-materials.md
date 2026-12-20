@@ -125,7 +125,7 @@ Untuk seluruh kompetensi bab ini tidak ada satu shortcut yang selalu lebih cepat
 | Sesi | Item | Jumlah kandidat |
 |---|---|---:|
 | M04-C1-O1 | G05-M04-Q001, G05-M04-Q016 | 2 |
-| M04-C1-O2 | G05-M04-Q002, G05-M04-Q017, G05-M04-Q031–Q032 | 4 |
+| M04-C1-O2 | G05-M04-Q002, G05-M04-Q015, G05-M04-Q017, G05-M04-Q031–Q032 | 5 |
 | M04-C1-O3 | G05-M04-Q003–Q006, G05-M04-Q012, G05-M04-Q018, G05-M04-Q029 | 7 |
 | M04-C2-O1 | G05-M04-Q007–Q010, G05-M04-Q019–Q020, G05-M04-Q025 | 7 |
 | M04-C2-O2 | G05-M04-Q011, G05-M04-Q013–Q014, G05-M04-Q021–Q022, G05-M04-Q028 | 6 |
