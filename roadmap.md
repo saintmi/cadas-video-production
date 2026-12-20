@@ -4155,3 +4155,35 @@ The CI gate for this documentation head is closed. The instructional production 
 The next concrete blocker is **canonical eight-page Canva export plus page-level visual inspection**. Prioritize finding a supported read/export route for design `DAHdfAimB3w`; do not substitute the separate 11-page `DAHeKYR-0JE` design. If the connector cannot provide page pixels, record the exact limitation and request an owner-provided export rather than inventing a page map.
 
 **Exit criterion for W1:** actual lesson MP4 and complete evidence package exist, pass technical/media QA, and are bound to one immutable candidate manifest. This is candidate completion only; academic approval and the later same-hash teacher/student trial quorum remain separate release gates.
+
+
+## 24.47 — G04–G06R dossier consistency audit and P0 control disposition (2026-12-20)
+
+**Audit scope:** the current `main` snapshot `0a1061eea58b8111f04d61c5d98190345f53998b`, covering the 26 active Mathematics Regular dossiers: G04-M01–M09, G05-M01–M09 and G06R-M01–M08. The audit report is `docs/operations/G04-G06R-DOSSIER-CONSISTENCY-AUDIT.md`.
+
+### Verified baseline and status
+
+- Allocation baseline remains 37 cycles = 111 online sessions + 37 manual Teacher Clinics = 148 total sessions (G04: 12 cycles/48 sessions; G05: 12/48; G06R: 13/52). These are allocated sessions, not a claim that 148 student HTML/video artifacts have been produced.
+- The consolidated authority for active allocation is `production/curriculum/mathematics/regular/grade-4-9-session-planning.md`. Historical mapping pins in individual dossiers must be retained as provenance and distinguished from the active session-allocation authority; do not rewrite historical commit references merely to make metadata look uniform.
+- G04's 2026-12-12 internal audit PASS is not a current whole-grade release PASS. The cross-chapter matrix still says REVIEW REQUIRED and documents incomplete chapter-level overlap/source-sync work. External academic audit remains NOT RUN.
+- G04 dossier review states that were invalidated by raw/theme/session revisions remain invalidated; no previous approval is inherited. G05/G06R dossiers whose review fields are absent are UNRECORDED, not PASS.
+- G04 player contract describes one integrated HTML per chapter with addressable online sessions; session allocation counts must not be translated into claims of physical file counts without respecting that contract.
+- `videoCount` is not safe to normalize globally until its semantics are formally defined (per-chapter candidate videos vs per-online-session video mapping). G06R-M06's provisional 0–2 candidate video note must not be silently converted into six approved videos merely because six online sessions are allocated.
+- No lesson media files were found in the audited `production/chapters/mathematics/sd/` tree on the audited main snapshot. This is a repository-path finding, not a claim about untracked/local assets elsewhere.
+
+### P0 decisions
+
+1. **Allocation authority:** use the consolidated session-planning document for current cycle/session allocation. Keep historical source mapping refs as provenance; add/maintain an explicit distinction between historical curriculum mapping and active allocation authority.
+2. **Review semantics:** use explicit values such as `PENDING`, `NOT_RUN`, `INVALIDATED`, `PASS`, and `HOLD`. Missing fields mean `UNRECORDED`; never infer approval.
+3. **G04 audit status:** retain the historical internal PASS with its date and scope, but report the current overall state as `INTERNAL_AUDIT_HISTORICAL_PASS / CROSS_CHAPTER_RECONCILIATION_OPEN / EXTERNAL_AUDIT_NOT_RUN / RELEASE_HOLD`.
+4. **Video metadata:** defer bulk edits until a versioned metadata contract defines video cardinality, candidate vs approved media, and the mapping from online session IDs to video IDs.
+5. **Production readiness:** no dossier is promoted to media-ready or release-ready solely from content-draft status or allocated session counts. Require actual media, page/scene mapping, transcript/checkpoint QA and hash-bound evidence.
+6. **No unsafe mass rewrite:** do not overwrite 26 dossier files or historical source pins in one pass. First define and validate a schema against representative G04, G05 and G06R dossiers, then migrate in controlled batches with automated validation.
+
+### P0 exit and next sequence
+
+The consistency audit and control disposition are documented. This closes the *audit-reporting* task, not the unresolved academic/source/visual approvals. Next: (P1) define and test a versioned dossier metadata contract against G04-M05, G05-M01 and G06R-M06; (P2) reconcile G04 cross-chapter overlap/source divergences with exact session/item IDs; (P3) complete the M05 Canva pixel-export and visual QA gate; (P4) expand production only after the contract and QA evidence are reproducible. Preserve the release HOLD until the independent review and same-hash teacher/student trial requirements are met.
+
+### Exact-head CI evidence
+
+The PR #99 head `110dde7e643b34111a23a51f6cae8652f0076c12` has now completed CI run `50607754319` with SUCCESS across all seven jobs: verify, database migration smoke, HyperFrames container smoke, renderer container smoke, AI authoring worker container smoke, player browser smoke and API container smoke. This validates repository regression only; synthetic media smoke does not validate the actual M05 lesson, Canva visuals, Charon audio or release readiness.
