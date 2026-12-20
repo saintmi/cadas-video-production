@@ -1201,3 +1201,36 @@ A detailed chapter-by-chapter audit and in-place Canva revision instruction has 
 **Evidence:** guide commit `6e3350d5cd288593320b7813d10842cd3bdf424a` on branch `docs/g04-master-plan-numeria-html-roadmap`.
 
 **Status:** `TEXT_CONTENT_AUDIT_COMPLETE / CANVA_SAVED_EDITS_NOT_DONE / VISUAL_QA_BLOCKED`. The guide is an instruction document, not proof that Canva designs have been revised or approved. No Canva changes were saved in this work. Visual review remains blocked until the existing page previews can be rendered. Apply the guide to the existing designs only; do not regenerate the nine decks.
+
+
+## W1 progress ledger — G04-M05 Canva source reconciliation (2026-12-20)
+
+**Session status:** source audit advanced; storyboard/narration candidate draft created; actual media render remains HOLD.
+
+### Source pins checked
+- `references.md`: blob `9d116a32d889e4f9ffc7d4520464f4d03d7bea95`.
+- `raw-materials.md`: blob `f54788747ac204f9fc976a4ccb1dc1b6b30e03c1`.
+- `thematic-concept.md`: blob `7c33ffa2012abd54cb84a7d806d6604ca7bb7d44`.
+- Canonical Canva design named by the master plan: `Studio Rasa Numeria`, design ID `DAHdfAimB3w`, 8 pages, 1920×1080, updated 2026-12-19 (Canva metadata).
+- A separate search result `Misi Pecahan M05` / `DAHeKYR-0JE` (11 pages) was identified as a different design and excluded. It must not be substituted for the master-plan design.
+
+### Findings and corrections
+1. The canonical Canva deck's aggregate extracted text covers the fraction story, fraction-as-part-of-whole, same-denominator comparison, equivalent fractions and a “100 boxes” bridge.
+2. Its text also includes unlike-denominator/common-denominator addition or subtraction, which is outside the current M05 student scope. Do not narrate or use this as a learning objective.
+3. The extracted “100 boxes” text does not demonstrate the full canonical decimal/percent progression (e.g. 25/100 = 0.25 = 25%). Supplementary visuals are required for C2-O1/O2/O3, consistent with the existing visual language, or an owner-approved design extension.
+4. Canva returned metadata, aggregate text and signed thumbnail URLs, but no renderable image bytes. **Page-level visual QA remains BLOCKED**; do not claim the diagrams, labels or visual layout have passed.
+5. Aggregate text extraction is not a reliable page-by-page visual map. The page-to-scene register remains PROVISIONAL until page exports can be inspected.
+
+### Candidate artifact
+- `outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md` created in this PR.
+- Contains six session-specific Indonesian narration drafts aligned to canonical M05-C1-O1/O2/O3 and M05-C2-O1/O2/O3, their different HTML handoff tasks, prohibited content and provisional scene plan.
+- Draft is not academic approval, final narration, Charon audio, or render authorization.
+
+### Next W1 actions
+1. Resolve the out-of-scope unlike-denominator content in the existing Canva design through owner-approved handling; do not edit the design in this task.
+2. Restore an actual Canva export/render route or receive image payloads, then inspect the exact eight pages and verify the visual system.
+3. Build/inspect supplementary C2 decimal-percent visuals without replacing the deck.
+4. Finalize page-to-scene mapping and source-locked narration; only then request/confirm Charon access and paid-call authorization.
+5. Render actual session videos locally and run audio, subtitle, timing, visual, checkpoint and hash-manifest QA.
+
+**Evidence status:** Canva design identity and text metadata verified; actual page pixels/export, actual Charon audio, actual MP4 and full QA remain NOT VERIFIED. Do not mark W1 closed.
