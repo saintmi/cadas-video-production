@@ -4292,3 +4292,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - No student HTML/MP4 generated or released from this expansion. No Gemini call, production queue activation, production migration, deployment or merge occurred.
 
 **Status:** source expansion, audit script and CI gate committed; exact-head CI for this change is pending.
+
+
+## 24.67 — Latest parallel CI checkpoint after G06R-M04 expansion (2026-12-20)
+
+- Previous exact-head CI #2194 / `50639676130` completed **7/7 PASS** across verify, API, player browser, AI worker, renderer, HyperFrames and disposable database migration smoke.
+- Added G06R-M04 Q021–Q030, raising the bank to 30 unique items and mapping all 30 exactly once across the canonical online sessions (10/12/8).
+- Added deterministic audit script, npm command and mandatory CI verify step. The new exact-head CI #2199 / `50640117237` is queued/in progress; the M04 audit is **not yet CI-verified**.
+- The M04 source remains DRAFT AKADEMIK / REVIEW REQUIRED. No student HTML/MP4 release, academic sign-off, production migration, provider call, deployment or merge is claimed.
