@@ -3966,3 +3966,20 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.49 — G05-M01 session evidence volume and explicit item map (2026-12-20)
+
+### Finding
+The G05-M01 raw-materials dossier defined session evidence targets of 10 items for O1, 12 for O2 and 10 for O3 (32 item exposures), but the authored bank contained only 20 items and did not explicitly map question IDs to online sessions. Dossier presence and a complete session-focus table therefore did not prove that the three sessions had their required item banks.
+
+### Candidate correction
+- Added candidate items G05-M01-Q021–Q032, bringing the source bank to 32 uniquely identified items.
+- Added an explicit session map: O1 = Q001–Q005 and Q020–Q024 (10); O2 = Q006–Q011, Q019 and Q025–Q029 (12); O3 = Q012–Q018 and Q030–Q032 (10).
+- Added `scripts/audit-g05-m01-session-items.mjs` and `npm run math:g05:m01:session-audit`; CI now checks contiguous IDs, non-empty prompts/answers/validators, exact per-session counts, complete coverage and no duplicate assignment.
+- A read-only execution of the same deterministic checks against the branch content returned 32/32 unique IDs, 3/3 session maps and 10/12/10 mapped items.
+
+### Status and release boundary
+**CANDIDATE AUTHORING / TECHNICAL VALIDATION IN PROGRESS.** The new questions and map remain DRAFT AKADEMIK; no external academic audit, owner approval, HTML generation, app handoff, teacher/student trial or release is claimed. Keep answer keys and validators out of student HTML. Canonical allocation remains one cycle, three online sessions and one manual clinic.
+
+CI exact-head run for PR #100 is pending. Do not mark the chapter fully ready until the new deterministic CI gate passes and the content receives the required academic review.
