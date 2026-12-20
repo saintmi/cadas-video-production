@@ -4005,3 +4005,23 @@ CI exact-head run for PR #100 is pending. Do not mark the chapter fully ready un
 - PRs #99 and #100 remain open/unmerged. No production DB mutation, Vercel deployment, paid provider run, media upload, or YouTube publication was performed.
 
 **Status:** G05-M01 automated session map CI PASS; G04-M05 Canva map provisional text-only; G04 HTML regression PASS; full G04–G09 HTML target and release gates remain open.
+
+
+## 24.51 — G05-M02 candidate item coverage and session map (2026-12-20)
+
+### Finding
+The existing G05-M02 bank contained 16 items while its canonical online session evidence targets were 10 + 10 + 8 = 28. The session focus table alone did not establish sufficient item evidence volume.
+
+### Candidate correction
+- Added G05-M02-Q017–Q028 (12 candidate items), bringing the bank to 28 items.
+- Explicit session mapping:
+  - M02-C1-O1: Q001–Q004, Q009–Q010, Q017–Q020 = 10.
+  - M02-C1-O2: Q005–Q008, Q011–Q012, Q015–Q016, Q021–Q022 = 10.
+  - M02-C1-O3: Q013–Q014, Q023–Q028 = 8.
+- Added `scripts/audit-g05-m02-session-items.mjs`, registered `npm run math:g05:m02:session-audit`, and added a required CI verify step.
+- Read-only deterministic validation against the branch source confirmed 28 item rows, contiguous Q001–Q028, all 28 mapped exactly once, and exact 10/10/8 session counts.
+
+### Academic and release boundary
+All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. The checks prove completeness and mapping consistency, not correctness of academic level, independent review, approval, student HTML generation, trial, or release. Keep reference answers and validators out of student HTML.
+
+**CI disposition:** the G05-M02 CI step has been added to the workflow; exact-head CI completion is pending. PR #100 remains open and unmerged.
