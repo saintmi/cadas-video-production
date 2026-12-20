@@ -4104,3 +4104,14 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - The complete G05 M03–M09 candidate mapping now covers 223 items across 30 online sessions. M01/M02 are separately audited at 32 and 28 items; total mapped candidate bank across M01–M09 is 283 items across 36 online sessions.
 - Structural audits do not prove academic correctness, progression, source alignment, or teacher approval. All content remains DRAFT AKADEMIK / REVIEW REQUIRED; do not generate or release student HTML from these additions until academic gate passes.
 - Latest exact-head CI for this expanded set is pending.
+
+
+## 24.56 — G06R-M01 candidate bank and session mapping (2026-12-20)
+
+- Expanded G06R-M01 from 20 to 32 candidate items (Q021–Q032), covering place-value retrieval, comparison/rounding, money transactions and multi-step reasoning.
+- Mapped all 32 items to the canonical three online sessions: O1 10, O2 12, O3 10.
+- Added `scripts/audit-g06r-m01-session-items.mjs`, package script `math:g06r:m01:session-audit`, and a required CI step.
+- Read-only validation confirms 32 contiguous items, all prompt/answer/validator fields populated, all three sessions represented, and each item mapped exactly once.
+- This begins the G06R content expansion after G05-M01–M09 candidate coverage. The chapter remains DRAFT AKADEMIK / REVIEW REQUIRED; the additions do not imply academic approval, HTML generation, or release.
+
+**Status:** G06R-M01 structural session map validated locally against branch source; exact-head CI pending.
