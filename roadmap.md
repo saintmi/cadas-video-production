@@ -4126,3 +4126,18 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - G06R-M01 is the active pilot with 32 unique items mapped 10/12/10 and deterministic CI audit. G06R-M02 remains REVIEW REQUIRED / MAPPING BLOCKED.
 
 **Status:** G06R-M02 coverage discrepancy logged; no arbitrary mapping created.
+
+
+## 24.58 — G05-M03/M04 audit parser regression and correction (2026-12-20)
+
+### Failure evidence
+- Exact-head CI run #2172 / `50624767997` reached the required candidate-map audits after the six container/API/browser/database/worker checks passed.
+- The `verify` job failed at `math:g05:m03:m04:session-audit`: the parser treated the table header cell `Sesi` as a session identifier (`G05-M03: unexpected session Sesi`). This was an audit-script parsing defect, not evidence that the source mapping itself was wrong.
+- Downstream verify steps were skipped because the audit command exited non-zero. The six non-verify jobs completed successfully.
+
+### Correction
+- Updated `scripts/audit-g05-m03-m04-session-items.mjs` to parse newline-delimited Markdown table rows, accept only exact canonical session IDs, and ignore header/separator rows. The parser still enforces all six sessions, unique item assignment, complete bank coverage, valid item IDs, and declared counts.
+- Fix commit: `d4918a27f84c04cafc64bfc3ce00594cd320c438`.
+- Exact-head CI rerun: #2176 / `50633751250`; status was queued/in progress at the time of this roadmap update. Do not mark this fix CI-verified until the run completes.
+
+**Status:** parser correction committed to PR #100; exact-head CI pending. Candidate content remains DRAFT AKADEMIK / REVIEW REQUIRED.
