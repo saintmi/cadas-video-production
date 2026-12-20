@@ -30,7 +30,7 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **Objective:** identify the whole, equal partition, numerator and denominator; represent 3/4 accurately.
 
-**Visual plan:** use Canva pages 2–5 as context/definition/steps. Page 6's 5/8 illustration is not the canonical worked example; only reuse it as a visual transition or omit it from this segment until its labels are checked. Create a distinct four-equal-part strip for the 3/4 worked example in the same visual language if the existing pages do not show it.
+**Visual plan:** use the canonical deck's fraction-as-part-of-a-whole and concrete fraction content as the visual reference. Exact page mapping is provisional because page-level pixels are unavailable. Create a distinct four-equal-part strip for the 3/4 worked example in the same visual language if the current design does not show it.
 
 **Narration draft:**
 > Lila ingin membagi satu kue dengan adil. Sebelum menghitung bagian, kita harus melihat satu kue utuh terlebih dahulu. Kue itu adalah keseluruhan. Jika keseluruhan dibagi menjadi empat bagian yang sama besar, setiap bagian bernilai satu per empat. Perhatikan: bukan sekadar ada empat potong. Keempat potong harus sama besar. Jika tiga bagian dipilih, kita menulis tiga per empat. Angka tiga disebut pembilang karena menunjukkan banyak bagian yang dipilih. Angka empat disebut penyebut karena menunjukkan jumlah seluruh bagian yang sama besar. Jadi, saat membaca pecahan, periksa keseluruhan, pastikan partisinya sama besar, lalu hitung bagian yang dipilih.
@@ -44,7 +44,7 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **Objective:** compare fractions only when the whole and denominator are the same.
 
-**Visual plan:** use Canva page 9 only after visual QA confirms identical whole lengths and equal partitions. Page 5 may be used as a short recap of numerator/denominator.
+**Visual plan:** use the deck's same-denominator comparison content as the visual reference only after the actual page is exported and inspected for identical wholes and equal partitions. Exact page number is not confirmed.
 
 **Narration draft:**
 > Sekarang Lila membandingkan dua bagian dari kue yang ukurannya sama. Kedua kue dibagi menjadi delapan bagian yang sama besar. Pada kue pertama, lima bagian dipilih. Pada kue kedua, tiga bagian dipilih. Karena keseluruhannya sama dan setiap bagian berukuran satu per delapan, kita dapat membandingkan banyaknya bagian yang dipilih. Lima bagian lebih banyak daripada tiga bagian. Jadi, lima per delapan lebih besar daripada tiga per delapan. Ingat syaratnya: keseluruhan harus sama dan penyebut harus sama. Pembilang saja tidak cukup jika ukuran satu bagiannya berbeda.
@@ -58,7 +58,7 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **Objective:** show that equivalent fractions preserve the same shaded length/area on the same whole.
 
-**Visual plan:** Canva page 7 can support the concept if its labels and diagrams are confirmed. Page 8 is HOLD: do not use its cross-multiplication verification. Replace that explanation in the video with a direct same-length strip model; do not modify the Canva source in this task.
+**Visual plan:** use the deck's equivalent-fractions section as a visual reference if the diagram is confirmed. Exclude the deck's unlike-denominator/common-denominator operation section; do not use it as a proof or teaching step. Replace that explanation in the video with a direct same-length strip model; do not modify the Canva source in this task.
 
 **Narration draft:**
 > Lila memiliki satu pita dengan panjang tetap. Mula-mula pita dibagi menjadi dua bagian sama besar, lalu satu bagian diarsir. Sekarang pita yang sama dibagi menjadi empat bagian sama besar. Dua bagian diarsir. Panjang arsiran tetap sama. Jika dibagi menjadi delapan bagian sama besar, empat bagian diarsir dan panjangnya tetap sama. Karena keseluruhan dan panjang arsiran tidak berubah, satu per dua, dua per empat, dan empat per delapan menunjukkan nilai yang sama. Inilah pecahan senilai. Kita membuktikannya dengan model, bukan dengan menambah angka yang sama pada pembilang dan penyebut.
