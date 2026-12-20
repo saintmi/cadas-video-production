@@ -256,3 +256,21 @@ Still open:
 **Next action:** resolve the out-of-scope Canva content with owner direction; restore a usable Canva export/image-payload path; visually inspect the exact eight pages; complete supplementary C2 visuals; then finalize the source-locked script and scene map. Paid Charon calls, Canva edits, remote upload and actual rendering remain separately gated.
 
 **W1 disposition:** ACTIVE / NOT VERIFIED. No actual lesson MP4 or full evidence manifest has been produced.
+
+
+### W1 continuation — canonical M05 delivery-map reconciliation (2026-12-20)
+
+**Updated candidate:** the six-session storyboard/narration draft has been reconciled to the canonical G04-M05 raw materials, thematic concept, shared session architecture and canonical student delivery map. The former C2-O1 example set (1/2 and 1/4) was replaced with the delivery-map example 3/10 = 0,3 and 70/100 decimal transfer. C2-O2 and C2-O3 were aligned to their canonical 25/100, 40-cell, 75-cell, 60-cell and half-grid tasks. C1 guided/independent/transfer handoffs were corrected to the exact delivery-map prompts.
+
+**Session count clarification:** M05 has eight sessions: six online video segments and two manual Teacher Clinics. The storyboard covers only the six online segments; clinics do not require video.
+
+**Exact-head CI:** PR #99 run [#2131 / 50580759910 — SUCCESS, 7/7 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/50580759910). The run includes dossier/source/session backtests, G04 HTML build and idempotency, Chromium player, disposable PostgreSQL/queue/RLS, API, renderer, HyperFrames synthetic render and AI worker container checks. Synthetic render is not an actual M05 lesson.
+
+**Open blockers unchanged:**
+1. Canva page export/image payload unavailable; page-level visual QA BLOCKED and page-to-scene map PROVISIONAL.
+2. Out-of-scope unlike-denominator/common-denominator operation content remains in extracted source text; exclude it from student materials pending owner-approved treatment.
+3. Supplementary C2 tenths/place-value and 10×10-grid visuals still need to be created and visually checked.
+4. No Charon WAV, actual instructional MP4, transcript/subtitle alignment, complete post-render QA or immutable candidate manifest is verified.
+5. No paid provider call, Canva edit, remote media upload, production activation, DB migration, deployment or YouTube publication occurred.
+
+**Disposition:** STORYBOARD_SOURCE_ALIGNED_DRAFT / VISUAL_QA_BLOCKED / ACTUAL_MEDIA_NOT_VERIFIED. Continue safe non-paid preparation. Do not claim release readiness or close W1 based on CI alone.
