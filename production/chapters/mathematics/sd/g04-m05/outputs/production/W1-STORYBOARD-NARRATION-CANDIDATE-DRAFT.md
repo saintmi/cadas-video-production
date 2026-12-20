@@ -37,7 +37,7 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **On-screen sequence:** whole → four equal partitions → select three → label 3/4 → non-example with unequal partitions (clearly marked NOT 3/4).  
 **Pause/checkpoint:** “Apa yang harus sama agar gambar ini menunjukkan perempat?”  
-**HTML handoff:** new strip with 5 of 6 equal parts; task ID `HTML-M05-FRAC-01`.  
+**Canonical HTML handoff:** guided session H-G04-M05-C1-O1; its independent prompt is a same-length strip with 2 of 5 equal parts shaded, and its transfer prompt is a same-length ribbon divided into 6 equal parts with 4 colored. Keep the separate video demonstration (3/4) distinct from both HTML tasks.  
 **Do not:** imply that any four unequal pieces are fourths.
 
 ### V-G04-M05-C1-O2 — Membandingkan pecahan dengan penyebut sama (target 5 min)
@@ -51,7 +51,7 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **On-screen sequence:** two identical wholes → both divided into eighths → highlight 5/8 and 3/8 → compare 5 units of 1/8 with 3 units of 1/8.  
 **Pause/checkpoint:** “Mengapa kita boleh membandingkan pembilang pada contoh ini?”  
-**HTML handoff:** compare 4/7 and 2/7, task ID `HTML-M05-CMP-01`.  
+**Canonical HTML handoff:** guided session H-G04-M05-C1-O2; independent prompt compares 3/9 and 7/9 on the same strip, and transfer compares 2/6 with 5/6 on equal-length strips. Use the delivery-map hint ladder and explanatory feedback; do not replace these tasks with the video example.  
 **Do not:** introduce unlike-denominator comparison or cross multiplication.
 
 ### V-G04-M05-C1-O3 — Membentuk pecahan senilai dengan model (target 6 min)
@@ -65,49 +65,49 @@ Each segment is separately addressable and embedded in its matching integrated H
 
 **On-screen sequence:** one same-length strip → 1/2 → subdivide each half into two (2/4) → subdivide again (4/8) → overlay shaded lengths.  
 **Pause/checkpoint:** “Apa yang tetap sama saat jumlah bagian bertambah?”  
-**HTML handoff:** model for 1/3 = __/6, task ID `HTML-M05-EQ-01`.  
+**Canonical HTML handoff:** guided session H-G04-M05-C1-O3; independent prompt completes 2/4 = __/8 with a strip model, and transfer asks whether 3/6 and 1/2 shade the same amount on equal-length ribbons. Preserve the three-stage hints and evidence specified in the delivery map.  
 **Do not:** use cross multiplication or add the same number to numerator and denominator.
 
 ### V-G04-M05-C2-O1 — Menghubungkan pecahan dengan desimal melalui model (target 6 min)
 
-**Objective:** connect 1/2 and 1/4 to 0.5 and 0.25 using concrete tenths/hundredths models.
+**Objective:** represent 3/10 as a decimal using a tenths model, then connect tenths and hundredths notation without introducing a general conversion algorithm.
 
-**Visual plan:** no suitable C2 decimal/percent content was found in the existing 11 Canva pages. Use supplementary 10×10 grid and place-value visuals rendered in the same design language. This is not a replacement deck and must be checked against the current Canva style before render.
+**Visual plan:** use a 10-part strip or tenths place-value model for 3/10 = 0,3. The transfer may use a 10×10 grid with 70 shaded cells to show 70/100 = 0,70. Existing Canva text extraction does not prove these exact visuals are present; page mapping remains provisional and supplementary visuals must follow the approved Studio Rasa Numeria art direction.
 
 **Narration draft:**
-> Kita sudah mengenal setengah dari satu keseluruhan. Sekarang kita melihat nilai yang sama dengan cara lain. Pada kisi seratus kotak, setengah dari seluruh kotak berarti lima puluh dari seratus kotak. Dalam bentuk desimal, nilainya ditulis nol koma lima. Seperempat dari keseluruhan sama dengan dua puluh lima dari seratus kotak, yaitu nol koma dua lima. Perhatikan nilai tempatnya: nol koma lima berbeda dari nol koma nol lima. Kita memakai gambar agar setiap angka terhubung dengan bagian dari keseluruhan.
+> Lila menyiapkan satu pita utuh yang dibagi menjadi sepuluh bagian sama besar. Tiga bagian diwarnai. Artinya, bagian yang diwarnai adalah tiga per sepuluh. Dalam bentuk desimal, tiga per sepuluh ditulis nol koma tiga. Perhatikan bahwa angka tiga berada pada tempat persepuluhan. Sekarang kita lihat model lain: jika tujuh puluh dari seratus kotak diwarnai, bentuk desimalnya nol koma tujuh puluh. Jumlah bagian yang diwarnai selalu harus dibaca bersama jumlah seluruh bagian. Kita menghubungkan pecahan dan desimal melalui model, bukan menghafal aturan yang berlaku untuk semua pecahan.
 
-**On-screen sequence:** same whole → 1/2 strip → 50/100 grid → 0.5; then 1/4 → 25/100 → 0.25.  
-**Pause/checkpoint:** “Pada kisi 100, berapa kotak yang menunjukkan seperempat?”  
-**HTML handoff:** represent 1/4 on 100-grid and write 0.25.  
-**Do not:** imply every fraction has a terminating decimal.
+**On-screen sequence:** 10-part strip → shade 3 → label 3/10 → place-value notation 0,3; then transfer-only 10×10 grid with 70/100 → 0,70.  
+**Pause/checkpoint:** “Jika tiga dari sepuluh bagian diwarnai, angka berapa yang berada pada tempat persepuluhan?”  
+**Canonical HTML handoff:** guided session H-G04-M05-C2-O1; independent prompt represents 3/10 as a decimal on a tenths model; transfer prompt shades 70 cells on a 100-grid and asks for the decimal. Use the delivery-map hint ladder and feedback.  
+**Do not:** imply every fraction has a terminating decimal or teach a general conversion algorithm.
 
 ### V-G04-M05-C2-O2 — Persen sebagai per seratus (target 5 min)
 
-**Objective:** introduce percent as a concrete “out of one hundred” representation.
+**Objective:** introduce percent as a concrete “per seratus” representation on a 10×10 grid.
 
-**Visual plan:** supplementary 10×10 grid consistent with the deck. No existing page text in the 11-page deck covers percent.
+**Visual plan:** supplementary 10×10 grid in the Studio Rasa Numeria visual language. The video example uses 25 shaded cells; the canonical HTML independent task uses 40 cells and the transfer uses 75 cells.
 
 **Narration draft:**
-> Persen berarti per seratus. Artinya, kita melihat berapa bagian dari seratus bagian yang sama besar. Jika dua puluh lima dari seratus kotak diarsir, kita menulis dua puluh lima per seratus. Bentuk persennya adalah dua puluh lima persen. Jumlah kotak yang diarsir dan jumlah seluruh kotak harus jelas. Jadi, dua puluh lima per seratus sama dengan nol koma dua lima dan dua puluh lima persen. Kita membaca semuanya dari model yang sama.
+> Persen berarti per seratus. Kita menggunakan kisi yang memiliki seratus kotak sama besar. Jika dua puluh lima kotak diwarnai, bagian yang diwarnai adalah dua puluh lima dari seratus, atau dua puluh lima per seratus. Karena persen berarti per seratus, kita menuliskannya sebagai dua puluh lima persen. Perhatikan bahwa jumlah seluruh kotak tetap seratus. Sekarang kita dapat membaca model yang sama sebagai 25/100 dan 25%. Kita tidak sedang menghitung diskon atau memakai rumus persentase umum; kita hanya membaca bagian dari seratus kotak.
 
-**On-screen sequence:** 10×10 grid → shade 25 cells → labels 25/100, 0.25, 25%.  
-**Pause/checkpoint:** “Apa arti kata persen pada gambar ini?”  
-**HTML handoff:** 50/100, 0.50 and 50%, task ID `HTML-M05-100-01`.  
+**On-screen sequence:** 10×10 grid → shade 25 cells → label 25/100 → explain “per seratus” → 25%.  
+**Pause/checkpoint:** “Mengapa 25 kotak dari 100 dapat ditulis 25%?”  
+**Canonical HTML handoff:** guided session H-G04-M05-C2-O2; independent prompt shades 40 cells and asks for percent; transfer shades 75 cells and asks for the fraction per hundred and percent.  
 **Do not:** teach discount, tax, ratio, or general percentage procedures.
 
-### V-G04-M05-C2-O3 — Transfer representasi pada kisi 100 (target 6 min)
+### V-G04-M05-C2-O3 — Transfer tiga representasi pada kisi 100 (target 6 min)
 
-**Objective:** connect 3/4 to 75/100, 0.75 and 75% using a concrete grid.
+**Objective:** read one concrete 100-grid model consistently as a fraction per hundred, decimal and percent; keep the lesson bounded to displayed models.
 
-**Visual plan:** supplementary 10×10 grid; no corresponding C2 page exists in the current deck.
+**Visual plan:** supplementary 10×10 grid in the approved theme. The video example uses 60 shaded cells; the canonical HTML independent task uses the same 60-cell model to write all three representations, while the transfer uses a half-shaded grid.
 
 **Narration draft:**
-> Sekarang Lila menyelesaikan misi terakhir. Kita mulai dari tiga per empat. Jika setiap bagian dari empat bagian dibagi menjadi dua puluh lima kotak kecil pada kisi seratus, tiga bagian mencakup tujuh puluh lima kotak. Jadi, tiga per empat dapat ditunjukkan sebagai tujuh puluh lima per seratus. Pada bentuk desimal, kita menulis nol koma tujuh lima. Dalam bentuk persen, kita menulis tujuh puluh lima persen. Ketiga bentuk itu mewakili bagian yang sama dari satu keseluruhan. Kita memeriksa dengan melihat jumlah kotak yang diarsir, bukan menghafal aturan tanpa model.
+> Pada misi terakhir, Lila melihat kisi yang terdiri dari seratus kotak sama besar. Enam puluh kotak diwarnai. Kita dapat menuliskan bagian itu sebagai enam puluh per seratus. Karena satu keseluruhan berisi seratus kotak, bentuk desimalnya adalah nol koma enam puluh, dan bentuk persennya enam puluh persen. Ketiganya menunjukkan bagian yang sama dari keseluruhan yang sama. Sekarang bayangkan setengah kisi diwarnai. Itu berarti lima puluh dari seratus kotak, atau lima puluh per seratus. Bentuk desimalnya nol koma lima puluh dan bentuk persennya lima puluh persen. Kita memeriksa setiap bentuk dengan kembali ke jumlah kotak yang diwarnai.
 
-**On-screen sequence:** 3/4 strip → matching 75/100 grid → 0.75 → 75% → visual equivalence check.  
-**Pause/checkpoint:** “Bagaimana kisi 100 membuktikan bahwa 3/4 sama dengan 75%?”  
-**HTML handoff:** 75/100, 0.75 and 75%, task ID `HTML-M05-REP-02`.  
+**On-screen sequence:** 10×10 grid → shade 60 cells → 60/100 → 0,60 → 60%; transfer check with 50/100 → 0,50 → 50%.  
+**Pause/checkpoint:** “Jika 60 dari 100 kotak diarsir, bagaimana kamu menuliskan ketiga representasinya?”  
+**Canonical HTML handoff:** guided session H-G04-M05-C2-O3; independent prompt writes fraction, decimal and percent for 60 shaded cells; transfer writes all three forms for a half-shaded 100-grid.  
 **Do not:** generalize conversion to all fractions or introduce formal percentage algorithms.
 
 ## 3. Canva page-to-scene register (provisional; page-level visual QA blocked)
@@ -123,15 +123,17 @@ Each segment is separately addressable and embedded in its matching integrated H
 | HTML challenge/reflection text | **HOLD — reconcile against canonical session delivery** | Do not use as a substitute for the six session-specific HTML tasks |
 | Remaining page/closing content | Page-level content not reliably attributable from aggregate extraction | Await export and visual inspection |
 
-**C2 gap:** the extracted deck text does not provide the full canonical decimal/percent progression. Supplementary 10×10-grid and decimal-place visuals are required. No page numbers should be assigned to absent content.
+**C2 gap:** the extracted deck text does not prove the canonical 3/10-to-decimal, percent-as-per-hundred, and three-representation progression. Supplementary tenths/place-value and 10×10-grid visuals are required. No page numbers should be assigned to absent content.
 
-## 4. Render prerequisites and stop conditions
+## 4. Session coverage and render prerequisites
+
+This storyboard covers only the six online video IDs. The canonical M05 allocation remains **8 sessions**: six online sessions plus two manual Teacher Clinics (M05-C1-MANUAL and M05-C2-MANUAL). The clinics have no mandatory video and are not counted as storyboard segments. Their diagnosis, transfer, mastery/bridge decision and evidence remain governed by the canonical delivery map and teacher materials.
 
 Before any actual video render:
-1. Owner/academic review resolves the unlike-denominator/common-denominator addition-subtraction content found in the canonical deck and confirms whether the page/section may be excluded or requires an approved correction.
-2. C2 supplementary visuals are produced in a traceable design source and checked for visual consistency. No Canva deck edits or new pages are implied by this draft.
-3. The page-to-scene map is updated from provisional to verified only after actual export and visual inspection.
+1. Owner/academic review resolves the unlike-denominator/common-denominator addition-subtraction content found in the canonical deck and confirms whether the page/section may be excluded or requires an approved correction; keep it out of all six student videos and HTML tasks meanwhile.
+2. C2 tenths/place-value and 10×10-grid supplementary visuals are produced in a traceable design source and checked for visual consistency. No Canva deck edits or new pages are implied by this draft.
+3. The page-to-scene map is updated from provisional to verified only after actual export and visual inspection; no page numbers are inferred from aggregate text.
 4. Narration text is approved for production and Charon access/cost is explicitly authorized.
-5. Actual audio, subtitle, checkpoint and source hashes are captured.
+5. Actual audio, subtitle, checkpoint and source hashes are captured and bound to one immutable manifest.
 
 Until then, this draft is safe preparation only. It is not an approved script, final storyboard, audio, MP4, or release candidate.
