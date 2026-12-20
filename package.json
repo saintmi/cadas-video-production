@@ -41,6 +41,7 @@
     "math:tka:audit": "node scripts/audit-mathematics-tka.mjs",
     "math:g05:m01:session-audit": "node scripts/audit-g05-m01-session-items.mjs",
     "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs",
+    "math:g05:m03:m04:session-audit": "node scripts/audit-g05-m03-m04-session-items.mjs",
     "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs"
   },
   "dependencies": {
