@@ -85,6 +85,19 @@ Contoh distributif: 7×(20+3)=7×20+7×3=140+21=161.
 | G05-M02-Q015 | Pilih benar/salah: 7×(20+3)=7×20+7×3 | Benar | Distributif |
 | G05-M02-Q016 | Apakah 0×□=12 memiliki solusi bilangan cacah? | Tidak | 0 dikali bilangan apa pun hasilnya 0 |
 
+| G05-M02-Q017 | 720 + □ = 1.000 | 280 | 720+280=1.000 |
+| G05-M02-Q018 | □ − 348 = 352 | 700 | 700−348=352 |
+| G05-M02-Q019 | 936 − □ = 489 | 447 | 936−447=489 |
+| G05-M02-Q020 | □ + 125 = 900 | 775 | 775+125=900 |
+| G05-M02-Q021 | 15 × □ = 975 | 65 | 15×65=975 |
+| G05-M02-Q022 | □ ÷ 8 = 75 | 600 | 600÷8=75 |
+| G05-M02-Q023 | 3 × (□ − 20) = 180 | 80 | 3×(80−20)=180 |
+| G05-M02-Q024 | 4 × (□ + 15) = 260 | 50 | 4×(50+15)=260 |
+| G05-M02-Q025 | 600 − (□ + 80) = 220 | 300 | 600−(300+80)=220 |
+| G05-M02-Q026 | 5 × □ + 35 = 410 | 75 | 5×75+35=410 |
+| G05-M02-Q027 | 7 × (□ + 10) = 350 | 40 | 7×(40+10)=350 |
+| G05-M02-Q028 | 3 × □ − 45 = 180 | 75 | 3×75−45=180 |
+
 Aturan: terima kotak, huruf atau simbol variabel; nilai proses untuk penjelasan; wajibkan substitusi pada item transfer.
 
 ## 6. Miskonsepsi, hint dan feedback
@@ -103,6 +116,13 @@ Aturan: terima kotak, huruf atau simbol variabel; nilai proses untuk penjelasan;
 | M02-C1-O2 | Online | Nilai tak diketahui pada kali/bagi dan sifat operasi. | 10 item, termasuk distributif dan kasus nol. |
 | M02-C1-O3 | Online | Kalimat dua langkah terbimbing, strategi dan verifikasi. | 8 item transfer dengan alasan langkah. |
 | M02-C1-MANUAL | Manual | Klinik persamaan terbuka dan penjelasan lisan/tulisan. | Guru mengamati strategi invers, kesetaraan dan pemeriksaan. |
+
+### Pemetaan item kanonis ke sesi online
+| Sesi | Item | Jumlah |
+|---|---|---:|
+| M02-C1-O1 | G05-M02-Q001–Q004, G05-M02-Q009–Q010, G05-M02-Q017–Q020 | 10 |
+| M02-C1-O2 | G05-M02-Q005–Q008, G05-M02-Q011–Q012, G05-M02-Q015–Q016, G05-M02-Q021–Q022 | 10 |
+| M02-C1-O3 | G05-M02-Q013–Q014, G05-M02-Q023–Q028 | 8 |
 
 ## 8. Rubrik dan gerbang review
 Nilai ketepatan nilai tak diketahui, pemilihan invers, pemahaman tanda sama dengan, dan substitusi. Draft ini memerlukan review akademik terhadap contoh, batas domain, bank soal dan validator sebelum dijadikan materi rilis.
