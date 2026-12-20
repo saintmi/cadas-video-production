@@ -75,6 +75,19 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE. Reviewer mengonfirmasi bahwa prosedur vi
 | G05-M08-Q015 | Susunan alas 2×2 memiliki berapa petak pada tampak atas? | 4 | Jejak alas. |
 | G05-M08-Q016 | Satu kubus tambahan di atas satu petak mengubah jejak atas? | Tidak | Jejak petak sama; tinggi berubah. |
 
+| G05-M08-Q017 | Berapa sisi, rusuk dan titik sudut kubus? | 6 sisi, 12 rusuk, 8 titik sudut | Cocokkan karakteristik bangun. |
+| G05-M08-Q018 | Balok berukuran 5×3×2 satuan memiliki berapa rusuk? | 12 rusuk | Setiap balok memiliki 12 rusuk. |
+| G05-M08-Q019 | Jika arah depan ditetapkan pada sisi 5×3, apa ukuran tampak depan? | 5×3 | Tampak depan memperlihatkan panjang dan tinggi. |
+| G05-M08-Q020 | Jika lebar 2 dan tinggi 3, apa ukuran tampak samping? | 2×3 | Tampak samping memperlihatkan lebar dan tinggi. |
+| G05-M08-Q021 | Pada peta, lokasi D-2 berarti baris dan kolom apa? | Baris D, kolom 2 | Huruf menunjukkan baris; angka menunjukkan kolom. |
+| G05-M08-Q022 | Tulis lokasi baris A kolom 5. | A-5 | Format huruf-baris lalu angka-kolom. |
+| G05-M08-Q023 | Dari B-2 bergerak satu baris ke bawah. Lokasi baru? | C-2 | Kolom tetap; baris turun satu. |
+| G05-M08-Q024 | Dari C-3 bergerak satu kolom ke kanan. Lokasi baru? | C-4 | Baris tetap; kolom bertambah satu. |
+| G05-M08-Q025 | Apakah lokasi B-4 sama dengan 4-B? | Tidak | Urutan label baris-kolom harus konsisten. |
+| G05-M08-Q026 | Sebuah kelas berada di C-2 dan perpustakaan di C-5. Berapa kolom ke kanan? | 3 kolom | 5−2=3 pada baris sama. |
+| G05-M08-Q027 | Susunan kubus memiliki jejak 2×3. Berapa petak tampak atas? | 6 petak | 2×3 petak alas terlihat dari atas. |
+| G05-M08-Q028 | Dua susunan memiliki tampak atas sama tetapi tinggi berbeda. Apakah susunannya pasti sama? | Tidak | Tampak atas tidak memuat informasi tinggi. |
+
 ## 9. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -91,6 +104,13 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE. Reviewer mengonfirmasi bahwa prosedur vi
 | M08-C1-O2 | Online | Tampak depan, atas dan samping. | 8 item visual dengan orientasi eksplisit. |
 | M08-C1-O3 | Online | Peta berpetak dan lokasi. | 10 item baris/kolom. |
 | M08-C1-MANUAL | Manual | Klinik model 3D dan peta ruang kelas. | Model rak/kubus dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M08-C1-O1 | G05-M08-Q001–Q005, G05-M08-Q012, G05-M08-Q015–Q018 | 10 |
+| M08-C1-O2 | G05-M08-Q006–Q009, G05-M08-Q013–Q014, G05-M08-Q019–Q020 | 8 |
+| M08-C1-O3 | G05-M08-Q010–Q011, G05-M08-Q021–Q028 | 10 |
 
 ## 11. Gerbang review
 Semua ilustrasi harus memiliki orientasi tetap, tidak menyembunyikan kubus penting, dan menyediakan deskripsi teks. Validasi semua tampak dengan model 3D independen.
