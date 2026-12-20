@@ -211,7 +211,7 @@ Estimasi: 3 × Rp20.000 + 2 × Rp7.000 ≈ Rp74.000. Total eksak Rp70.000 masih 
 | G05-M01-Q029 | Untuk 39.995 + 2.350, jika 39.995 diubah menjadi 40.000, berapa hasil akhir setelah koreksi? | 42.345. | 40.000 + 2.350 − 5; koreksi harus mengurangi 5. |
 | G05-M01-Q030 | Tiga buku berharga Rp12.500 per buku dan dua pena berharga Rp4.750 per pena. Berapa total belanja dan kembalian jika membayar Rp50.000? | Total Rp47.000; kembalian Rp3.000. | 3×12.500 + 2×4.750 = 47.000; 50.000 − 47.000 = 3.000. |
 | G05-M01-Q031 | Empat buku tulis berharga Rp8.750 per buku dan tiga pensil berharga Rp2.500 per pensil. Jika membayar Rp50.000, berapa kembalian? | Rp7.500. | Total 4×8.750 + 3×2.500 = 42.500; kembalian 7.500. |
-| G05-M01-Q032 | Tiga buku berharga Rp18.500 per buku dan dua penggaris Rp7.250 per buah. Perkirakan total dengan pembulatan ke ribuan terdekat, lalu tulis total eksaknya. | Estimasi sekitar Rp74.000; total eksak Rp70.000. | Estimasi 3×20.000 + 2×7.000 = 74.000; eksak 55.500 + 14.500 = 70.000. |
+| G05-M01-Q032 | Tiga buku berharga Rp18.500 per buku dan dua penggaris Rp7.250 per buah. Perkirakan total dengan membulatkan harga buku menjadi Rp20.000 dan harga penggaris menjadi Rp7.000, lalu tulis total eksaknya. | Estimasi sekitar Rp74.000; total eksak Rp70.000. | Estimasi 3×20.000 + 2×7.000 = 74.000; eksak 55.500 + 14.500 = 70.000. |
 
 ### Pemetaan item kanonis ke sesi online
 
