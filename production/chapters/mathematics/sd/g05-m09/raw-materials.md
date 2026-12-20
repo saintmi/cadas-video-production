@@ -103,8 +103,8 @@ Keputusan: NO_VALID_SHORTCUT_CANDIDATE; reviewer menilai ketepatan batas peluang
 | Sesi | Jenis | Fokus | Bukti |
 |---|---|---|---|
 | M09-C1-O1 | Online | Tabel frekuensi dan piktogram. | 10 item baca kunci dan jumlah data. |
-| M09-C1-O2 | Online | Diagram batang, skala dan selisih. | 10 item interpretasi. |
-| M09-C1-O3 | Online | Peluang kualitatif dan percobaan acak. | 8 item lebih/kurang/sama mungkin. |
+| M09-C1-O2 | Online | Diagram batang, skala dan selisih. | 8 item interpretasi. |
+| M09-C1-O3 | Online | Peluang kualitatif dan percobaan acak. | 10 item lebih/kurang/sama mungkin. |
 | M09-C1-MANUAL | Manual | Klinik pengumpulan data dan percobaan acak. | Tabel hasil, diskusi dan observasi guru. |
 
 ### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
