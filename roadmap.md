@@ -4215,3 +4215,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - The later G06R-M03 audit/workflow commit `d65617730390e1a5b183777d59c9b2f569094db1` triggered #2190 / `50638980460`, queued at last poll. Do not claim the new G06R-M03 CI audit is PASS until #2190 completes.
 
 **Status:** G05 M07–M09 parser correction verified by CI #2186 7/7 PASS. G06R-M03 54-item candidate source and audit are committed; CI #2190 pending. No HTML release or merge.
+
+
+## 24.63 — G06R-M03 audit verified in CI and final parallel checkpoint (2026-12-20)
+
+- Run #2187 / `50638860352` completed **7/7 PASS** for the previous roadmap/parser checkpoint.
+- Run #2190 / `50638980460` includes the new G06R-M03 source, package script and required CI audit. Its `verify` job passed, and API, AI worker and renderer container jobs passed; database migration, player browser and HyperFrames jobs were still in progress at last poll.
+- Run #2191 / `50639061419` was triggered by this roadmap update and was in progress/queued at last poll. It is the newest exact-head CI gate; do not report it green until all seven jobs complete.
+- Structural source check for G06R-M03 independently confirms 54/54 unique item IDs, all six sessions, exact target counts, complete assignment and no empty prompt/answer/validator.
+- Candidate content remains draft/review-required. The CI proves deterministic structure and technical pipeline, not academic sign-off, HTML release, trial or publication.
+
+**Status:** G06R-M03 audit step passed in #2190 verify; full run #2190 and latest exact-head #2191 pending. PR #100 open/unmerged.
