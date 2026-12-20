@@ -4016,3 +4016,43 @@ The HyperFrames artifact [`hyperframes-1080p-smoke`](https://github.com/saintmi/
 No paid AI/TTS call, production queue/worker activation, production database migration, Vercel deployment, GHCR push, remote media upload, or YouTube publication was performed or authorized by this checkpoint.
 
 **W1 status: IN PROGRESS — technical baseline PASS; actual G04-M05 lesson render and evidence package NOT VERIFIED.** Do not scale instructional video rendering to other chapters until this pilot is reproducible and verifiable. Safe source preparation and non-video candidate work may continue independently.
+
+
+## 24.44 — W1 canonical Canva identity and content-scope correction (2026-12-20)
+
+This entry corrects any prior W1 note that referred to an “11-page Canva deck” as the canonical G04-M05 source. The G04 master plan's exact Canva source ID was checked directly.
+
+### Canonical design identity
+
+- Canonical design named in `G04-MASTER-PLAN-AND-CONTROL.md`: **Studio Rasa Numeria**, Canva design ID `DAHdfAimB3w`, 8 pages, 1920×1080, updated 2026-12-19 (metadata).
+- A separate search result **Misi Pecahan M05**, design ID `DAHeKYR-0JE`, 11 pages, is a different design and is not the master-plan source. Do not substitute it.
+- Canva returned design metadata, aggregate text and signed thumbnail URLs. The connected tool did not return renderable page image bytes; page-level visual QA remains BLOCKED. Aggregate text is not a verified page-by-page map.
+
+### Content alignment findings
+
+- The canonical design text includes fraction meaning, same-denominator comparison, equivalent fractions and a “Jembatan 100 Kotak” bridge.
+- The same extracted text includes unlike-denominator/common-denominator addition or subtraction. This is outside the current M05 student-facing boundary and must not enter narration, video or HTML as an instructional target.
+- The 100-box section does not, from its extracted text, establish the complete canonical decimal/percent progression required for C2-O1/O2/O3. Supplementary visuals in the existing visual language are needed, or an owner-approved design extension.
+- Some extracted HTML challenge/reflection text does not map cleanly to the six canonical M05 session tasks. Keep each session's HTML handoff aligned to the canonical delivery map, not generic slide wording.
+
+### Candidate work completed
+
+- Created `production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md` with six session-specific Indonesian narration drafts, canonical session handoffs, prohibited content and provisional scene mapping.
+- Updated `G04-MASTER-PLAN-AND-CONTROL.md` with this W1 evidence checkpoint.
+- This candidate draft is not academic approval, final narration, Charon audio, page-level visual approval, or a completed MP4.
+
+### W1 disposition and next steps
+
+**ACTIVE / HOLD — source preparation advanced; render not authorized/verified.**
+
+1. Resolve out-of-scope unlike-denominator content through owner-approved handling; do not edit the Canva design in this work.
+2. Obtain a working Canva export/image-payload route and inspect all eight canonical pages visually.
+3. Produce/inspect supplementary C2 decimal-percent visuals without replacing the existing deck.
+4. Lock the page-to-scene map and narration against the current dossier and six canonical session IDs.
+5. Only after the content/visual gates, obtain separate authorization for Charon provider calls, then render actual session video locally and run full media/checkpoint/hash QA.
+
+No Canva edits, paid AI/TTS calls, production worker activation, DB migration, deployment, remote upload or YouTube publication were performed.
+
+### G04 HTML count wording correction
+
+The canonical G04 output contract is **9 chapter-level HTML player containers exposing 36 separately addressable online sessions**, plus 12 manual clinics outside student HTML. Do not describe this as 36 physical standalone HTML files. CI evidence for 36 session builds/checks must not be used to override the canonical container/session contract.
