@@ -4060,3 +4060,23 @@ All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. 
 - This audit checks structural completeness and unique assignment only. It does not validate mathematical quality, age appropriateness, difficulty progression, assessment balance, or academic approval.
 
 **Academic/release boundary:** all G05-M03/M04 maps and new M03 items remain DRAFT AKADEMIK / REVIEW REQUIRED. Student HTML generation and release remain blocked until academic review and canonical manifest conversion.
+
+
+## 24.54 — G05-M05/M06 bank expansion and session evidence mapping (2026-12-20)
+
+### G05-M05 — Desimal dan persen
+- Expanded candidate bank from 16 to 28 items (Q017–Q028).
+- Mapped all items to the three canonical online sessions: O1 10, O2 10, O3 8.
+- Coverage follows decimal place value/fraction-decimal representation; percent as per hundred; decimal ordering and simple money contexts.
+
+### G05-M06 — Pola, rasio satuan dan proporsi awal
+- Expanded candidate bank from 16 to 28 items (Q017–Q028).
+- Mapped all items to the three canonical online sessions: O1 10, O2 10, O3 8.
+- Added examples that distinguish additive from multiplicative patterns, establish unit rate, and detect non-proportional contexts with fixed fees.
+
+### Deterministic coverage
+- Added `scripts/audit-g05-m05-m06-session-items.mjs`, package script `math:g05:m05:m06:session-audit`, and required CI verify step.
+- Read-only validation confirms 28 contiguous items per chapter, all prompt/answer/validator fields present, all three sessions mapped, and each item assigned exactly once with 10/10/8 counts.
+- The existing M03/M04 audit similarly validates 39/39 and 32/32 items across six sessions.
+
+**Academic/release boundary:** all additions and maps remain DRAFT AKADEMIK / REVIEW REQUIRED. Deterministic coverage is not an academic approval. Do not expose reference answers/validators in student HTML. Latest exact-head CI remains pending.
