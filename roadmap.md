@@ -4056,3 +4056,47 @@ No Canva edits, paid AI/TTS calls, production worker activation, DB migration, d
 ### G04 HTML count wording correction
 
 The canonical G04 output contract is **9 chapter-level HTML player containers exposing 36 separately addressable online sessions**, plus 12 manual clinics outside student HTML. Do not describe this as 36 physical standalone HTML files. CI evidence for 36 session builds/checks must not be used to override the canonical container/session contract.
+
+
+## 24.45 — W1 storyboard reconciled to canonical M05 delivery map (2026-12-20)
+
+This entry supersedes any earlier W1 storyboard handoff details that conflict with the current canonical G04-M05 session delivery map. It does not approve academic content, authorize Canva edits, or authorize paid audio generation.
+
+### Source authority and corrections
+
+The derived candidate at production/chapters/mathematics/sd/g04-m05/outputs/production/W1-STORYBOARD-NARRATION-CANDIDATE-DRAFT.md has been reconciled to:
+- G04-M05 raw-materials.md and thematic-concept.md;
+- g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md;
+- g04-shared/G04-SESSION-ARCHITECTURE.md.
+
+The six video segments cover only the six online sessions. M05 remains **8 sessions total**: six online sessions plus two manual Teacher Clinics (C1 and C2). The clinics have no mandatory video and remain governed by the canonical delivery map/teacher materials.
+
+### Session-level alignment
+
+| Video ID | Canonical video focus | Canonical guided HTML handoff / task alignment |
+|---|---|---|
+| V-G04-M05-C1-O1 | Whole, equal partitions, numerator/denominator; worked example 3/4 | H-G04-M05-C1-O1; independent 2/5 shaded on same-length strip; transfer 4/6 colored on equal six-part ribbon |
+| V-G04-M05-C1-O2 | Compare same-denominator fractions only when whole and unit are the same | H-G04-M05-C1-O2; independent 3/9 vs 7/9; transfer 2/6 vs 5/6 on equal-length strips |
+| V-G04-M05-C1-O3 | Model equivalence 1/2 = 2/4 = 4/8 | H-G04-M05-C1-O3; independent 2/4 = __/8; transfer compare 3/6 with 1/2 using equal-length ribbons |
+| V-G04-M05-C2-O1 | 3/10 as 0,3 on tenths model; decimal place-value reading | H-G04-M05-C2-O1; independent 3/10 as decimal; transfer 70/100 as decimal |
+| V-G04-M05-C2-O2 | Percent means per hundred; 25/100 = 25% on 10×10 grid | H-G04-M05-C2-O2; independent 40 shaded cells as percent; transfer 75/100 and percent |
+| V-G04-M05-C2-O3 | 60/100 = 0,60 = 60%; model-based three-representation transfer | H-G04-M05-C2-O3; independent write all forms for 60 shaded cells; transfer half-grid in fraction/decimal/percent |
+
+All session tasks, three-stage hints, explanatory feedback, workload estimates, teacher follow-up and evidence remain owned by the canonical delivery map. The storyboard references them and must not create competing task definitions.
+
+### Correction to the previous draft
+
+The earlier C2-O1 narration using 1/2 and 1/4 as its session worked examples did not match the canonical delivery map. It has been replaced with the canonical 3/10 → 0,3 example and 70/100 decimal transfer. C2-O2 and C2-O3 narration/handoffs have likewise been aligned to the delivery map. Decimal notation in Indonesian narration uses comma notation (0,3; 0,70; 0,60).
+
+### Verification
+
+- PR #99 exact-head CI run [#2131 / 50580759910 — SUCCESS, 7/7 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/50580759910).
+- CI includes canonical G04 dossier/session synchronization, arithmetic and delivery-map backtests, G04 HTML build/idempotency, Chromium player smoke, disposable PostgreSQL migration/queue/RLS smoke, API/renderer/HyperFrames container smoke, and AI authoring worker container smoke.
+- CI's HyperFrames/renderer MP4 remains synthetic smoke evidence, not an actual M05 lesson.
+- Updated storyboard commit: 991d39edf5f19e4bed47173fc909611f6720e3ce (subsequent documentation commits on the same PR branch may advance the branch head).
+
+### Remaining status and boundaries
+
+**Candidate preparation: UPDATED / SOURCE-ALIGNED DRAFT.** It is not academically approved or render-authorized. Canva page pixels remain unavailable; visual QA and page-to-scene mapping remain blocked/provisional. The out-of-scope unlike-denominator/common-denominator operation content remains excluded pending owner-approved handling. Supplementary C2 visual assets have not yet been created/visually approved. Charon audio, actual lesson MP4, full media QA and immutable candidate manifest remain NOT VERIFIED.
+
+No Canva edits, paid provider/TTS calls, production queue/worker activation, persistent DB migration, Vercel deployment, GHCR push, remote media upload or YouTube publication were performed. Continue safe candidate preparation and technical checks; keep actual media render on HOLD until its source/visual/authorization prerequisites are satisfied.
