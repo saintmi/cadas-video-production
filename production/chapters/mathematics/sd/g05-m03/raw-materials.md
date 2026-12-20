@@ -92,6 +92,14 @@ Contoh FPB: 24 pita merah dan 36 pita biru dibuat menjadi paket identik terbanya
 | G05-M03-Q031 | Dua alarm berbunyi tiap 8 dan 12 menit. Keduanya mulai bersama. Kapan bersama lagi? | 24 menit | KPK(8,12). |
 | G05-M03-Q032 | Siswa menyebut FPB sebagai kelipatan bersama terkecil. Apa koreksinya? | FPB adalah faktor persekutuan terbesar | Definisi membedakan faktor dan kelipatan. |
 
+| G05-M03-Q033 | Tuliskan semua faktor positif dari 24. | 1, 2, 3, 4, 6, 8, 12, 24 | Setiap angka membagi 24 tanpa sisa; daftar lengkap. |
+| G05-M03-Q034 | Tuliskan empat kelipatan positif pertama dari 9. | 9, 18, 27, 36 | 9×1 sampai 9×4. |
+| G05-M03-Q035 | 24 kursi disusun menjadi baris sama panjang tanpa kursi tersisa. Sebutkan kemungkinan banyak kursi per baris. | 1, 2, 3, 4, 6, 8, 12, 24 | Banyak kursi per baris merupakan faktor 24. |
+| G05-M03-Q036 | Jadwal latihan A berulang setiap 3 hari. Tuliskan tiga hari latihan pertama setelah hari ini. | Hari ke-3, 6, dan 9 | Membuat daftar kelipatan 3 tanpa rumus KPK. |
+| G05-M03-Q037 | Sebuah baki memiliki 4 baris dengan 6 kue di setiap baris. Berapa kue seluruhnya? | 24 | Array 4×6 merepresentasikan 24 objek. |
+| G05-M03-Q038 | Kartu bernomor 1 sampai 20. Lingkari kartu yang merupakan kelipatan 4. | 4, 8, 12, 16, 20 | Setiap angka merupakan 4×bilangan asli. |
+| G05-M03-Q039 | 18 jeruk dibagi ke beberapa kantong dengan isi sama dan tanpa sisa. Sebutkan kemungkinan jumlah jeruk per kantong. | 1, 2, 3, 6, 9, 18 | Isi tiap kantong harus menjadi faktor 18. |
+
 ## 6. Miskonsepsi, hint dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -117,6 +125,16 @@ Contoh FPB: 24 pita merah dan 36 pita biru dibuat menjadi paket identik terbanya
 | M03-C2-O2 | Online Guided Practice | Hitung KPK/FPB beberapa bilangan; verifikasi dengan uji kelipatan dan pembagian. | Hasil serta pemeriksaan. |
 | M03-C2-O3 | Online Apply & Reason | Pilih KPK untuk kejadian periodik atau FPB untuk kelompok identik; soal konteks campuran. | Pemilihan operasi dengan alasan kontekstual. |
 | M03-C2-MANUAL | Manual Clinic | Klinik membedakan konteks yang mirip, mengoreksi pilihan operasi dan transfer. | Lembar kerja dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M03-C1-O1 | G05-M03-Q001–Q004, G05-M03-Q027 | 5 |
+| M03-C1-O2 | G05-M03-Q017–Q018, G05-M03-Q033–Q034 | 4 |
+| M03-C1-O3 | G05-M03-Q035–Q039 | 5 |
+| M03-C2-O1 | G05-M03-Q005, G05-M03-Q019–Q020, G05-M03-Q025–Q026 | 5 |
+| M03-C2-O2 | G05-M03-Q006–Q011, G05-M03-Q014, G05-M03-Q021–Q022, G05-M03-Q028–Q029 | 11 |
+| M03-C2-O3 | G05-M03-Q012–Q013, G05-M03-Q015–Q016, G05-M03-Q023–Q024, G05-M03-Q030–Q032 | 9 |
 
 ## 8. Rubrik dan gerbang review
 Nilai ketepatan faktorisasi, pemilihan pangkat, pemeriksaan hasil, dan kemampuan memetakan konteks ke KPK/FPB. Draft memerlukan review akademik dan uji item sebelum rilis.
