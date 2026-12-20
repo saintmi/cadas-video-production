@@ -29,11 +29,12 @@ for(const chapter of chapters){
   if(rows.some(m=>!m[2].trim()||!m[3].trim()||!m[4].trim())) throw new Error(chapter.code+": empty prompt, answer or validator.");
   const start=source.indexOf("Pemetaan kandidat item ke sesi online");
   if(start<0) throw new Error(chapter.code+": session map missing.");
-  const lines=source.slice(start).split(/\\r?\\n/).slice(0,10);
+  const lines=source.slice(start).split(/\r?\n/).slice(0,12);
   const assigned=new Map(), found=[];
-  for(const line of lines.filter(x=>/^\\|\\s*M05-C1-O[123]|^\\|\\s*M06-C1-O[123]/.test(x))){
+  for(const line of lines){
     const cells=line.split("|").slice(1,-1).map(x=>x.trim());
-    const session=cells[0], mapped=cells[1].split(",").map(x=>x.trim()).flatMap(x=>expand(x,chapter.code));
+    if(cells.length!==3 || !chapter.sessions.includes(cells[0])) continue;
+    const session=cells[0], mapped=cells[1].split(",").map(x=>x.trim()).filter(Boolean).flatMap(x=>expand(x,chapter.code));
     const expectedCount=chapter.expected[chapter.sessions.indexOf(session)];
     if(expectedCount===undefined||Number(cells[2])!==mapped.length||mapped.length!==expectedCount) throw new Error(session+": session count mismatch.");
     if(found.includes(session)) throw new Error(chapter.code+": duplicate session row "+session);
@@ -47,4 +48,4 @@ for(const chapter of chapters){
   if(found.length!==chapter.sessions.length||assigned.size!==ids.length) throw new Error(chapter.code+": incomplete session coverage.");
   report.push({chapter:chapter.code,items:ids.length,sessions:found.length,counts:chapter.expected,allItemsMappedOnce:true});
 }
-process.stdout.write(JSON.stringify({status:"PASS_CANDIDATE_SESSION_MAPS",chapters:report},null,2)+"\\n");
+process.stdout.write(JSON.stringify({status:"PASS_CANDIDATE_SESSION_MAPS",chapters:report},null,2)+"\n");
