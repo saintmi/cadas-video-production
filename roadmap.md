@@ -4175,3 +4175,22 @@ A read-only structural check was run against the current PR branch source after 
 This is structural evidence only. It does not replace independent mathematical review, distractor/validator testing, progression review, source alignment, or teacher approval. The candidate set remains DRAFT AKADEMIK / REVIEW REQUIRED.
 
 **CI status:** the latest source/workflow commits are not yet associated with an observed exact-head Actions run. Do not report the G06R-M02 CI audit as PASS until that run is available.
+
+
+## 24.61 — G05-M07/M08/M09 audit parser regression and current CI checkpoint (2026-12-20)
+
+### CI evidence
+- Exact-head run #2185 / `50634125210` completed six non-verify jobs successfully; `verify` failed at `math:g05:m07:m09:session-audit` with `G05-M07: incomplete session coverage`.
+- G05-M03/M04 audit passed in the same run (39 and 32 items across six sessions). G05-M05/M06 audit also passed (28 items each; 10/10/8 across three sessions).
+- Failure cause was the older M07/M08/M09 parser's over-escaped newline split and restrictive session-row filter, not a demonstrated source-map defect.
+
+### Correction and rerun
+- Replaced the parser with exact canonical session filtering and real Markdown newline splitting. It now checks contiguous item IDs, non-empty prompt/answer/validator, stated and expected per-session counts, complete session coverage, and unique item assignment.
+- Expected maps enforced: M07 6/7/6/5/12/4 across six sessions; M08 and M09 10/8/10 across three sessions each.
+- Fix commit: `b26f506c247e50488471e26a426de29e25be06f4`.
+- Exact-head CI #2186 / `50638751138` was running at the time of this update; all seven jobs had started and were in progress. Do not report PASS until the run completes.
+
+### App workstream checkpoint
+- The paired CADAS App PR #20 roadmap head triggered run #982 / `50633766643`, completed **4/4 PASS**. See app roadmap Section 10.48 for inspected API/browser lifecycle evidence and the remaining same-artifact hash-chain integration gap.
+
+**Status:** G05-M07/M08/M09 parser correction committed; latest CI pending. Candidate content remains DRAFT AKADEMIK / REVIEW REQUIRED. PR #100 stays open/unmerged.
