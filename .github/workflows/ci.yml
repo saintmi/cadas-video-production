@@ -95,6 +95,8 @@ jobs:
         run: npm run math:g05:m01:session-audit
       - name: Verify G05-M02 session item mapping and candidate bank coverage
         run: npm run math:g05:m02:session-audit
+      - name: Verify G05-M03 and G05-M04 candidate session item mapping
+        run: npm run math:g05:m03:m04:session-audit
       - name: Retain Mathematics content readiness evidence
         uses: actions/upload-artifact@v4
         with:
