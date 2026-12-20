@@ -4300,3 +4300,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - Added G06R-M04 Q021–Q030, raising the bank to 30 unique items and mapping all 30 exactly once across the canonical online sessions (10/12/8).
 - Added deterministic audit script, npm command and mandatory CI verify step. The new exact-head CI #2199 / `50640117237` is queued/in progress; the M04 audit is **not yet CI-verified**.
 - The M04 source remains DRAFT AKADEMIK / REVIEW REQUIRED. No student HTML/MP4 release, academic sign-off, production migration, provider call, deployment or merge is claimed.
+
+
+## 24.68 — Exact-head CI closure and next material gate (2026-12-20)
+
+- Exact-head CI run #2199 / `50640117237` completed **7/7 PASS** on the G06R-M04 expansion branch. All seven jobs passed: verify, API container, HyperFrames, AI authoring worker, player browser, renderer, and disposable database migration smoke.
+- G06R-M04 now has 30 unique candidate items mapped exactly once across the three canonical online sessions (10/12/8); the deterministic audit is included in the successful verify job.
+- This is structural/source-volume validation only. The M04 content remains `DRAFT AKADEMIK / REVIEW REQUIRED`; no academic approval, student HTML release, trial, merge, production migration, deployment, paid AI call, or publication is implied.
+- Next content work: continue G06R-M05 only after inspecting its source dossier and confirming canonical session evidence targets. Do not infer session splits or generate content to fill an undefined contract.
+- Next release-critical work remains canonical student/teacher HTML generation with manifest and SHA-256, then App same-artifact lifecycle integration and teacher/student trial evidence.
+
+**Status:** G06R-M04 source-map CI gate CLOSED; academic, HTML, App handoff, trial, and release gates OPEN.
