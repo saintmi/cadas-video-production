@@ -4345,3 +4345,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - Video/HyperFrames remains a separate deliverable: page/scene mapping, narration/audio duration alignment, transcript/subtitle/checkpoint QA, rendered MP4 inspection and thumbnail/metadata. No paid provider call, media publication or YouTube upload is claimed here.
 
 **Status:** Video CI #2203 6/7 PASS with HyperFrames IN_PROGRESS; PR #100 OPEN; G05-M01 academic approval and HTML generation/handoff OPEN; media and release gates OPEN.
+
+
+## 24.72 — Generator capability audit and HTML-first blocker (2026-12-21)
+
+- Re-read the branch `package.json` and repository README. The documented student HTML build/batch commands are currently G04-specific: `html:g04:build`, `html:g04:batch`, and `html:g04:session-backtest`. No G05 or G06R chapter HTML build/batch command is declared in the current package scripts.
+- PR #100 adds a deterministic G05-M01 source-bank/session-map audit (32 items, 10/12/10) and CI registration. This is a source-coverage audit, not an HTML generator. The source still labels the added items as academic-review candidates.
+- Therefore, the HTML-first production plan is not yet executable for the full G05–G09 / G06R backlog using a proven generic builder. Do not state that these candidate maps have produced student HTML packages.
+- Required next engineering slice: extract or generalize the G04 compiler/batch pipeline behind a chapter-neutral contract (canonical session ID, student-safe manifest, source/teacher answer separation, theme/asset references, output URI and SHA-256); add G05-M01 as the first non-G04 fixture; prove deterministic output and backtest it; then expand by chapter only after canonical dossier checks.
+- Keep the academic boundary: generator can create candidate HTML without claiming academic approval. App trial/review and Full Release remain app-owned gates. No paid AI calls, media render, upload or publication was performed in this audit.
+
+**Status:** source/session map audits exist; generic G05/G06R HTML build is NOT VERIFIED / BLOCKED by missing chapter-neutral builder command and end-to-end artifact evidence.
