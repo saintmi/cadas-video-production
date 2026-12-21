@@ -4608,3 +4608,16 @@ This is structural evidence only. It does not replace independent mathematical r
 - Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`. Teacher review and minimum two teacher plus two student trials remain outstanding. No production deployment, database mutation, paid media generation, YouTube publication or merge was performed.
 
 **Status:** retained bundle pinned in App; O1 lifecycle implementation awaiting CI; O2/O3 lifecycle and iframe bridge OPEN; academic/trial/Full Release OPEN.
+
+
+## 24.94 — Canonical student manifest embedded in HTML compiler (2026-12-21)
+
+- App same-artifact integration exposed a real contract mismatch: retained G05-M01 HTML did not include the canonical `<script id="cadas-manifest" type="application/cadas+json">` required by App package registration. App CI #1034 therefore returned HTTP 422 `canonical_manifest_missing_or_duplicated` after the retained-byte SHA checks had passed.
+- Updated `scripts/build-student-html-contract.mjs` to embed one deterministic, student-safe canonical manifest in each compiled HTML session. Each manifest carries package identity, version, package type, mapped competency code and three long-text questions aligned to guided, independent and transfer tasks. JSON is escaped for safe script embedding; no answer key or teacher rubric is embedded.
+- Added `competencyCode` to the G05-M01 contract (`MAT-G05-M01-NUMBER-OPERATIONS`). Generic contracts without an explicit competency code receive a deterministic `MAT-<chapter>-CORE` fallback so G04 semantic parity remains compatible.
+- Expanded compiler and G05 adapter tests to assert manifest presence, package identity, competency mapping and the three task question IDs. Added a regression test for the generic fallback.
+- Video CI #2243 / run `50741652560` failed in the G04 semantic parity step because its checkout predated the generic fallback. The fallback and regression test were committed afterward; no CI result for that exact latest head has been observed yet.
+- This changes HTML bytes by design. The previous retained bundle and its SHA values are superseded for future G05 App handoff; rerun the retained exporter, obtain a fresh artifact/provenance bundle, and replace App fixtures only from that exact new bundle.
+- App CI #1034 / run `50738445947` proved browser E2E, validate and learning intelligence PASS, while HTTP API failed because the HTML lacked the canonical manifest. App smoke now extracts packageCode/version/packageType/competency from the embedded O1 manifest and seeds the disposable competency with the same code. Exact-head App CI after this adaptation is not yet observed.
+
+**Status:** compiler manifest support implemented; generic fallback regression covered in source; exact-head Video CI PENDING; new retained bundle PENDING; App registration/lifecycle rerun PENDING; iframe checkpoint bridge and O2/O3 lifecycle remain OPEN; academic review and teacher/student trials remain OPEN.
