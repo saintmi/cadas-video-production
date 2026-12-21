@@ -4407,3 +4407,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - No paid AI/media calls, production upload, deployment, YouTube publication or production DB mutation was performed.
 
 **Next Video slice:** create a G05-M01 adapter that reads the existing source dossier, normalizes the three online session records and student-only lesson/task fields into the new contract, then generate a DRAFT PREVIEW only. Add an exact-source adapter test and compare generic output inventory/hashes with expected 3 online session IDs before considering wider chapter expansion.
+
+
+## 24.77 — Compiler CI failure diagnosis and correction (2026-12-21)
+
+- First CI run #2210 / 50711689222 exposed a test-discovery mismatch: the new compiler test used Node's built-in `node:test` API but was discovered by the repository's Vitest `npm test` command. Existing Vitest tests passed (32 files / 191 tests); the additional file failed with “No test suite found”. The explicit Node test step was skipped because the earlier `npm test` step failed.
+- Corrected `scripts/tests/chapter-neutral-html-compiler.test.mjs` to use Vitest's `describe/it/expect` and removed the redundant `node --test` workflow step. This aligns the new tests with the repository's established test runner.
+- The corrected source commit is `be8cda1219356ac2b81050090ea14de43dacd485`. No exact-head CI run was visible at the time of this roadmap update; the fix is therefore awaiting CI proof, not marked green.
+- The compiler remains a normalized contract compiler only. The G05 source adapter, G04 parity regression, and real G05-M01 draft HTML build are still open.
