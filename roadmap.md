@@ -4415,3 +4415,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - Corrected `scripts/tests/chapter-neutral-html-compiler.test.mjs` to use Vitest's `describe/it/expect` and removed the redundant `node --test` workflow step. This aligns the new tests with the repository's established test runner.
 - The corrected source commit is `be8cda1219356ac2b81050090ea14de43dacd485`. No exact-head CI run was visible at the time of this roadmap update; the fix is therefore awaiting CI proof, not marked green.
 - The compiler remains a normalized contract compiler only. The G05 source adapter, G04 parity regression, and real G05-M01 draft HTML build are still open.
+
+
+## 24.78 — Corrected compiler suite queued for CI (2026-12-21)
+
+- After converting the compiler test to Vitest and fixing its test structure, exact-head CI #2214 / 50711927806 was created for commit `51f194c7e5cb92b5cd25969e15ba5f288236016c`. All seven jobs were QUEUED at this poll; no pass/fail conclusion is available yet.
+- The preceding run #2210 failure was isolated to the test runner mismatch and its malformed initial Vitest conversion; the corrected suite is now in the new run, but must be proven by CI before acceptance.
+- Generic compiler is still contract-level only; G05 adapter, G04 36-session parity and real G05-M01 HTML build remain open.
+- PR #100 remains OPEN / UNMERGED. Do not merge until #2214 completes and the output adapter/regression work is reviewed.
