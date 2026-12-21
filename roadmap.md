@@ -4621,3 +4621,20 @@ This is structural evidence only. It does not replace independent mathematical r
 - App CI #1034 / run `50738445947` proved browser E2E, validate and learning intelligence PASS, while HTTP API failed because the HTML lacked the canonical manifest. App smoke now extracts packageCode/version/packageType/competency from the embedded O1 manifest and seeds the disposable competency with the same code. Exact-head App CI after this adaptation is not yet observed.
 
 **Status:** compiler manifest support implemented; generic fallback regression covered in source; exact-head Video CI PENDING; new retained bundle PENDING; App registration/lifecycle rerun PENDING; iframe checkpoint bridge and O2/O3 lifecycle remain OPEN; academic review and teacher/student trials remain OPEN.
+
+
+## 24.95 — Canonical-manifest compiler and retained G05 bundle verified (2026-12-21)
+
+- Exact-head Video CI #2246 / run `50741885757` completed **7/7 PASS** on commit `6353452cb07c83b128f5c694e77b4bab96bb316c`: verify, player-browser-smoke, API container, renderer container, HyperFrames container, AI authoring worker container and database migration smoke.
+- Verify job passed the chapter-neutral compiler, G04 semantic parity, G05-M01 adapter/backtest and retained exporter. The earlier #2243 failure was from the preceding commit before the generic competency fallback; #2246 includes the fallback and regression test.
+- Retained artifact ID `17413330238`, artifact name `cadas-g05-m01-student-html-draft-32eea7c50852f8521b269ac8b6bb88155eb9b1c9`. Its provenance and session-index hashes were independently checked. O1/O2/O3 HTML hashes match exactly:
+  - O1 `032d770cfaf28a01b364192c3488f5f2d60bdd14c9828b7edcde92bc87e3f1da`
+  - O2 `bf6740675bc2ff167b53a4fda1000f126b80f5a3025c23c0727f10fb45790402`
+  - O3 `c9955117c3225edb59a6c369df0605be8f724e15d225246c8e2fb9f5b383007e`
+  - session index `7d22b6df196d5e3a6512078b6169d56776ce314ef4dbfd7d201533fa27b10257`
+- All three HTML files now embed one canonical student manifest with stable session-specific package identity and three long-text question IDs mapped to the three tasks. No teacher answer key is embedded. Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`.
+- App fixtures were refreshed from this exact retained artifact and independently hash-checked against provenance: all three HTML files and session-index SHA-256 match. This closes the cross-repository byte-sync gap for this artifact version.
+- Important production mapping caveat: `MAT-G05-M01-NUMBER-OPERATIONS` is the candidate competency code used by this draft and disposable CI fixture. Before production registration, map it to the canonical competency record/ID in the target App curriculum database; the CI seed creates a disposable matching competency and does not prove that production already contains it.
+- The HTML still contains textareas and canonical manifest but does not yet implement the App iframe parent-message checkpoint bridge. Do not claim checkpoint persistence inside the HTML itself; the current App API smoke tests checkpoint via API after launch.
+  
+**Status:** Video CI 7/7 PASS; retained bundle and cross-repo hash sync PASS; canonical manifest registration path implemented in App but exact-head App CI not yet observed; production competency mapping PENDING; iframe bridge and O2/O3 full lifecycle OPEN; academic review/trials and Full Release OPEN.
