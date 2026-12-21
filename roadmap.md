@@ -4392,3 +4392,18 @@ This is structural evidence only. It does not replace independent mathematical r
 - PR #100 remains OPEN / UNMERGED; review submission list is empty at this checkpoint. No paid AI/media calls, production uploads, YouTube publication, deployment or production DB mutation were performed.
 
 **Status:** tested Video CI #2205 7/7 PASS; PR #100 OPEN; generic non-G04 HTML compiler NOT IMPLEMENTED; G05 academic/HTML/App/trial/release gates OPEN.
+
+
+## 24.76 — First chapter-neutral compiler implementation (2026-12-21)
+
+- Added `scripts/build-student-html-contract.mjs`, a chapter-neutral compiler that accepts the explicit `cadas.student-html.v1` normalized input contract and emits one standalone student HTML file per session plus `session-index.json`.
+- Contract validation is fail-closed: only an allow-listed set of student fields is accepted; unknown fields such as `answerKey` are rejected. It validates chapter/session IDs, unique session identities, lesson sections and all three task prompts.
+- Each generated session HTML receives chapter/session identity meta tags. The manifest records compiler version, source revision, canonical source SHA-256, and each generated HTML SHA-256. The renderer escapes authored text before output.
+- Added `scripts/tests/chapter-neutral-html-compiler.test.mjs` covering deterministic output hashes, required identity, absence of teacher-key markers in the fixture, rejection of unknown teacher-only fields, and duplicate session IDs.
+- Exposed `html:contract:build` in `package.json` and wired the Node test into the required `verify` CI job.
+- This is the first reusable compiler contract, **not yet a G05-M01 source adapter or a replacement for the G04 production compiler**. The test fixture uses a minimal G05-M01 contract to prove chapter-neutral behavior; no G05 HTML production artifact has been built or academically approved.
+- Video PR #100 head is `58beb6ff5380b431926eef112a5c32a8ffad5ea2`; exact-head CI run #2210 / 50711689222 is IN_PROGRESS at this checkpoint. Earlier CI #2205 7/7 PASS remains a separate tested head.
+- The generic compiler has not yet been proven against the complete G04 36-session production source; retain G04's existing compiler and backtest as the release path until an adapter parity/regression run passes.
+- No paid AI/media calls, production upload, deployment, YouTube publication or production DB mutation was performed.
+
+**Next Video slice:** create a G05-M01 adapter that reads the existing source dossier, normalizes the three online session records and student-only lesson/task fields into the new contract, then generate a DRAFT PREVIEW only. Add an exact-source adapter test and compare generic output inventory/hashes with expected 3 online session IDs before considering wider chapter expansion.
