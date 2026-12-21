@@ -4667,3 +4667,18 @@ This is structural evidence only. It does not replace independent mathematical r
 - Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no teacher/student trial or Full Release is implied by CI.
 
 **Status:** Video CI 7/7 PASS; bridge-enabled retained artifact PASS; App fixture lineage recorded with separate local hashes; actual G05 iframe and O2/O3 App CI acceptance PENDING; production competency mapping, academic review/trials and Full Release OPEN.
+
+
+## 24.98 — App-side byte identity confirmed against retained Video artifact (2026-12-21)
+
+- Correction to Section 24.97: App fixture transfer was byte-identical. The earlier mismatch came from an incomplete SHA-256 helper used during manual verification, not from line-ending normalization or altered HTML.
+- Recomputed hashes using a corrected SHA-256 implementation and checked the standard `abc` vector. The App repository's O1/O2/O3 and session-index fixture bytes match the retained artifact from run #2253 / artifact `17415784838` exactly.
+- Confirmed source hashes:
+  - Index `f870eaa51df272e69d1d8d36fc44c1876de16bd0b9f0d04c05d6c622a82d264c`
+  - O1 `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`
+  - O2 `16fa7d601a7ff61ff649afff3b7f57cb214f6aa5838a1f2ad61ec093be50f4e0`
+  - O3 `734a3e9587f0d21e5c097c7adc524b8038602791c77aa1c84aab40eb8b6f2d58`
+- The App primary provenance values have been restored to the source artifact hashes; the additional `sourceArtifact` object documents the retained artifact's run, ID and source commit.
+- The next gate is exact-head App CI for the real O1 iframe and O2/O3 lifecycle tests. Video Production remains green 7/7; no additional Video code change is required for this artifact.
+
+**Status:** retained artifact PASS; cross-repo byte identity PASS; App bridge/browser and O2/O3 lifecycle CI PENDING; academic review/trials and Full Release OPEN.
