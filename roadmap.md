@@ -4504,3 +4504,16 @@ This is structural evidence only. It does not replace independent mathematical r
 - G05-M01 remains DRAFT AKADEMIK — REVIEW REQUIRED; two-teacher/two-student trial and Full Release remain open. PR #100 remains OPEN / UNMERGED.
 
 **Status:** G04 semantic contract parity 36/36 PASS; Video exact-head CI #2225 7/7 PASS; legacy G04 builder retained; G05 academic/trial/release gates OPEN.
+
+
+## 24.86 — G05-M01 draft artifact hash backtest implemented (2026-12-21)
+
+- Added `scripts/backtest-g05-m01-draft-output.mjs` and `npm run html:g05-m01:backtest`.
+- The backtest compiles the current student-safe G05-M01 contract into an isolated temporary output, requires exactly O1/O2/O3, verifies every generated HTML file exists, recomputes its SHA-256 against the manifest, checks session identity, and rejects teacher-only answer/rubric markers.
+- Added a required CI verify step immediately after the G05-M01 session/item mapping audit. This exercises actual draft output and manifest/hash integrity, not only the in-memory adapter unit test.
+- The report is explicitly `DRAFT_AKADEMIK_REVIEW_REQUIRED`. A passing technical build does not constitute academic approval, student/teacher trial acceptance, App registration or release.
+- Implementation commits: `d70576544b1ce3b5e01adaddea967d6b93c84ff3` (backtest), `f852330f7443490713e348eca6b371346e24f16d` (package command), `6e6a10c1a703c1c37152dd487991775b252e728e` (required CI step). Exact-head CI proof is pending.
+
+**Next:** inspect exact-head CI. After technical pass, retain the generated draft as a review artifact, connect its exact manifest/hash to App registration, and obtain academic review plus two teacher and two student trials before Full Release.
+
+**Status:** G05-M01 actual draft output/hash backtest implemented; CI proof pending; academic and trial gates OPEN.
