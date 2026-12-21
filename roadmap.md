@@ -4567,3 +4567,15 @@ This is structural evidence only. It does not replace independent mathematical r
 - This is a retained CI review artifact, not a Full Release or production upload. Academic review and two-teacher/two-student trials remain mandatory. The App has not yet consumed this exact bundle; cross-repository exact-byte registration and iframe verification remain OPEN.
 
 **Status:** retained G05-M01 export implemented; exact-head CI pending; App handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.91 — Retained G05-M01 exporter exact-head CI closure (2026-12-21)
+
+- Re-polled Video Production workflow run #2235 / 50731251344: **completed / success, 7/7 jobs PASS**.
+- Passing jobs: `verify`, `player-browser-smoke`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, `renderer-container-smoke`, and `database-migration-smoke`.
+- The CI workflow includes the retained G05-M01 draft export step and uploads `cadas-g05-m01-student-html-draft-<commit>` using `actions/upload-artifact@v4`, with a 30-day retention period and fail-on-missing-artifact behavior.
+- The exporter implementation, provenance metadata and non-overwrite tests are therefore covered by the successful full CI run. This proves the CI workflow completed successfully; it does not by itself prove that App has downloaded and consumed the retained artifact.
+- App PR #20 still needs an authorized, reproducible cross-repository artifact acquisition path and exact-byte registration/iframe verification. Do not substitute a synthetic fixture or regenerate bytes in App.
+- G05-M01 remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no academic approval, teacher/student trial, Full Release, paid media call, YouTube publication, production DB mutation, deployment or PR merge is implied.
+
+**Status:** retained exporter + full Video CI #2235 7/7 PASS; App exact-byte handoff OPEN; academic/trial/Full Release gates OPEN.
