@@ -70,6 +70,76 @@ function validateContract(input) {
   return { schemaVersion: input.schemaVersion, chapterCode, title, sourceRevision, competencyCode, sessions };
 }
 
+const playerBridgeScript = String.raw\`(() => {
+  const taskToQuestion = { guided: "QREG1", independent: "QREG2", transfer: "QREG3" };
+  let trustedParentOrigin = null;
+  let checkpointTimer = null;
+  let initialized = false;
+  const status = document.getElementById("cadas-player-status");
+  const finish = document.getElementById("cadas-finish");
+  const readDrafts = () => {
+    const drafts = {};
+    for (const [task, questionId] of Object.entries(taskToQuestion)) {
+      const field = document.querySelector('textarea[name="' + task + '"]');
+      if (field) drafts[questionId] = { text: field.value };
+    }
+    return drafts;
+  };
+  const send = (message) => {
+    if (trustedParentOrigin) window.parent.postMessage(message, trustedParentOrigin);
+  };
+  const applyDrafts = (drafts) => {
+    if (!drafts || typeof drafts !== "object") return;
+    for (const [task, questionId] of Object.entries(taskToQuestion)) {
+      const field = document.querySelector('textarea[name="' + task + '"]');
+      const draft = drafts[questionId];
+      if (field && draft && typeof draft.text === "string") field.value = draft.text;
+    }
+  };
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || !event.origin || event.origin === "null") return;
+    const message = event.data;
+    if (!message || typeof message !== "object") return;
+    if (message.type === "CADAS_INIT") {
+      trustedParentOrigin = event.origin;
+      initialized = true;
+      applyDrafts(message.resumeState && message.resumeState.drafts);
+      if (status) status.textContent = "Materi terhubung. Progres tersimpan otomatis.";
+      return;
+    }
+    if (event.origin !== trustedParentOrigin) return;
+    if (message.type === "CADAS_DRAFTS_SYNC") {
+      applyDrafts(message.drafts);
+    } else if (message.type === "CADAS_ASSESSMENT_RESULT") {
+      if (status) status.textContent = "Jawaban diterima untuk penilaian.";
+    } else if (message.type === "CADAS_SUBMITTED") {
+      if (finish) finish.disabled = true;
+      if (status) status.textContent = "Jawaban sudah dikirim.";
+    }
+  });
+  for (const field of document.querySelectorAll("textarea[name]")) {
+    field.addEventListener("input", () => {
+      if (!initialized) return;
+      if (checkpointTimer) clearTimeout(checkpointTimer);
+      checkpointTimer = setTimeout(() => {
+        send({ type: "CADAS_CHECKPOINT", drafts: readDrafts() });
+        if (status) status.textContent = "Menyimpan progres…";
+      }, 350);
+    });
+  }
+  if (finish) finish.addEventListener("click", () => {
+    if (!initialized || finish.disabled) return;
+    if (checkpointTimer) clearTimeout(checkpointTimer);
+    const drafts = readDrafts();
+    send({ type: "CADAS_CHECKPOINT", drafts });
+    for (const [task, questionId] of Object.entries(taskToQuestion)) {
+      send({ type: "CADAS_SUBMISSION", questionId, response: { text: drafts[questionId].text } });
+    }
+    send({ type: "CADAS_COMPLETE" });
+    finish.disabled = true;
+    if (status) status.textContent = "Mengirim jawaban dan menyelesaikan sesi…";
+  });
+})();\`;
 function renderSession(chapter, session) {
   const canonicalManifest = {
     schemaVersion: "1.0",
@@ -99,7 +169,10 @@ function renderSession(chapter, session) {
     '</p><h1>' + escapeHtml(chapter.title) + '</h1><h2>' + escapeHtml(session.sessionId) + '</h2><p>' +
     escapeHtml(session.objective) + '</p></header>' + sections + task("guided", "Latihan terbimbing") +
     task("independent", "Latihan mandiri") + task("transfer", "Tantangan transfer") +
-    '<script id="cadas-manifest" type="application/cadas+json">' + manifestJson + '</script></body></html>\n';
+    '<section class="player-controls"><p id="cadas-player-status" role="status" aria-live="polite">Menunggu koneksi ke CADAS…</p>' +
+    '<button id="cadas-finish" type="button">Kirim jawaban dan selesaikan</button></section>' +
+    '<script id="cadas-manifest" type="application/cadas+json">' + manifestJson + '</script>' +
+    '<script>' + playerBridgeScript + '</script></body></html>\n';
 }
 
 export function compileStudentHtmlContract(input, outputDir) {
