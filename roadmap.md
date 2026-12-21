@@ -4423,3 +4423,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - The preceding run #2210 failure was isolated to the test runner mismatch and its malformed initial Vitest conversion; the corrected suite is now in the new run, but must be proven by CI before acceptance.
 - Generic compiler is still contract-level only; G05 adapter, G04 36-session parity and real G05-M01 HTML build remain open.
 - PR #100 remains OPEN / UNMERGED. Do not merge until #2214 completes and the output adapter/regression work is reviewed.
+
+
+## 24.79 — G05-M01 student HTML draft adapter added (2026-12-21)
+
+- Added `production/chapters/mathematics/sd/g05-m01/student-html-contract.json` as an explicit student-safe contract for the three mapped online sessions O1/O2/O3. It includes objectives, explanatory sections and guided/independent/transfer prompts, and deliberately excludes answer keys and teacher validators.
+- Added `scripts/build-g05-m01-student-html.mjs` to compile that contract through the chapter-neutral compiler and emit a `DRAFT_PREVIEW` report with source and per-session HTML hashes. It refuses a contract whose chapter code or three-session count changes.
+- Added `scripts/tests/g05-m01-student-html-adapter.test.mjs`, asserting exact session identity order, three generated outputs and no teacher-answer/validator markers in student HTML.
+- Added package command `npm run html:g05-m01:draft`. Vitest should automatically discover the adapter test; exact-head CI #2217 / run 50720237955 for commit `fed5c0bbe0512ffb18edb574be53653fb139aa23` is QUEUED at this checkpoint.
+- The adapter content is intentionally derived from the G05-M01 raw-material dossier and remains **DRAFT AKADEMIK — REVIEW REQUIRED**. It is not a reviewed/approved lesson, not a release package and not evidence of App registration. No generated output artifact has been uploaded or published.
+- The compiler has not yet passed G04 36-session parity. Keep the existing G04 production builder as the release path until the new compiler is validated against it.
+- Next: run exact-head CI; inspect and fix compiler/adapter findings; add a parity test for G04; then connect the generated manifest/HTML to App's real registration route using disposable storage and database only.
