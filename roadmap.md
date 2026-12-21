@@ -4323,3 +4323,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - No production mutation or deployment was performed in this checkpoint.
 
 **Status:** G06R-M04 structural audit gate CLOSED (7/7 exact-head CI as recorded in 24.68); academic review and HTML/package handoff remain OPEN. PR #100 is a separate G05-M01 change and remains subject to its own exact-head CI.
+
+
+## 24.70 — Latest repository CI and production workstream split (2026-12-21)
+
+- Roadmap checkpoint commit `1ae80753e7b6dee3c5de7a8cfb053918b3204ab1` completed CI run #2202 / 50707043811 with **7/7 PASS**: verify, API container, AI authoring worker container, database migration smoke, player browser smoke, HyperFrames container smoke and renderer container smoke.
+- This run validates repository regression for the tested roadmap checkpoint. It is not academic approval, HTML package generation, visual/media QA, app ingestion, trial, publication or Full Release evidence.
+- PR #100 remains an OPEN candidate-content PR for G05-M01 (32 items mapped 10/12/10). It is separate from G06R-M04 and must be checked against its own current PR head and exact-head workflow before merge.
+- The HTML-first production workstream remains independent of App integration: generate student-safe HTML from approved sources, validate manifest and answer-key separation, calculate SHA-256, and retain deterministic audit evidence. Do not label planned G05/G06R mappings as completed HTML deliverables.
+- Academic review and release gates remain explicit; draft candidate items must not be promoted by CI status.
+
+**Status:** CI #2202 7/7 PASS for commit 1ae80753; PR #100 remains open/unmerged pending its own exact-head checks/review; HTML generation/handoff and academic/release gates remain open.
