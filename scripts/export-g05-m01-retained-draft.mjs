@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { compileStudentHtmlContract } from "./build-student-html-contract.mjs";
 
@@ -35,6 +36,13 @@ for (const entry of manifest.sessions) {
   const bytes = fs.readFileSync(filePath);
   if (hash(bytes) !== entry.contentSha256) throw new Error(entry.sessionId + ": HTML hash mismatch");
   const html = bytes.toString("utf8");
+  if (html.includes("new Set<string>") || html.includes("HTMLTextAreaElement")) {
+    throw new Error(entry.sessionId + ": TypeScript annotation leaked into browser HTML");
+  }
+  for (const match of html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+    if (match[1].includes("application/cadas+json")) continue;
+    new vm.Script(match[2], { filename: entry.sessionId + ".inline.js" });
+  }
   if (!html.includes(entry.sessionId) || /(?:jawaban acuan|kunci guru|rubrik guru|validator guru)/i.test(html)) {
     throw new Error(entry.sessionId + ": student-only content boundary failed");
   }
