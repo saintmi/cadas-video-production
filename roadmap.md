@@ -4555,3 +4555,15 @@ This is structural evidence only. It does not replace independent mathematical r
 - No paid AI/media calls, external upload, YouTube publication, production DB mutation, deployment or PR merge was performed or authorized by this checkpoint.
 
 **Status:** Video CI #2228 7/7 PASS; G05 draft output/hash 3/3 PASS; retained artifact export and App exact-byte handoff OPEN; academic/trial/Full Release OPEN.
+
+
+## 24.90 — G05-M01 retained draft bundle export implemented (2026-12-21)
+
+- Added `scripts/export-g05-m01-retained-draft.mjs`. It compiles the canonical G05-M01 contract into a caller-selected new/empty directory, requires the exact O1/O2/O3 session inventory, recalculates every HTML SHA-256, and rejects teacher-only markers.
+- The exporter writes `package-provenance.json` containing draft academic status, source revision, compiler version, contract hash, session-index hash and per-session HTML hashes. It refuses to overwrite a non-empty directory so an existing reviewed bundle cannot be silently replaced.
+- Added Vitest coverage for successful export/hash metadata and refusal to overwrite a non-empty directory.
+- Added `npm run html:g05-m01:export-retained` and a CI step that exports to an isolated temporary directory and uploads the bundle as a 30-day workflow artifact named `cadas-g05-m01-student-html-draft-<commit>`.
+- Implementation commits include `38d747c2039bd4233529e4bee7e5c329dabcba1b` (exporter), `40e971d27290e073f7fe326cd243fae236d0e4b4` (tests), `4185a6a373ee1e4a98bf02c6300b939e39ec1154` (package command) and `870827dbfd04e1fa6cd7201835808107f25e0ab3` (CI artifact retention). Exact-head CI evidence has not yet been returned; do not mark this change green until the verify job and artifact upload complete.
+- This is a retained CI review artifact, not a Full Release or production upload. Academic review and two-teacher/two-student trials remain mandatory. The App has not yet consumed this exact bundle; cross-repository exact-byte registration and iframe verification remain OPEN.
+
+**Status:** retained G05-M01 export implemented; exact-head CI pending; App handoff OPEN; academic/trial/Full Release gates OPEN.
