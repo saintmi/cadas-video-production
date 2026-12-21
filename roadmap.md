@@ -4579,3 +4579,20 @@ This is structural evidence only. It does not replace independent mathematical r
 - G05-M01 remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no academic approval, teacher/student trial, Full Release, paid media call, YouTube publication, production DB mutation, deployment or PR merge is implied.
 
 **Status:** retained exporter + full Video CI #2235 7/7 PASS; App exact-byte handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.92 — Retained G05-M01 bundle retrieved and independently inspected (2026-12-21)
+
+- Retrieved the actual CI artifact from Video Production run #2236 / `50732074753`: artifact ID `17408319160`, name `cadas-g05-m01-student-html-draft-452d4a64f059c43ad8221156b2131c005515fef1`.
+- Independently inspected the downloaded ZIP. It contains exactly:
+  - `sessions/M01-C1-O1.html`
+  - `sessions/M01-C1-O2.html`
+  - `sessions/M01-C1-O3.html`
+  - `session-index.json`
+  - `package-provenance.json`
+- Recomputed SHA-256 of each HTML file; all three values match the provenance/session-index values. Provenance retains `DRAFT_AKADEMIK_REVIEW_REQUIRED`, source revision and compiler version.
+- This closes the operational question of whether CI actually retained a downloadable bundle: YES. It does not close App consumption. App's current registered-artifact integration still uses a controlled synthetic fixture, and actual G05 registration/iframe consumption remains OPEN.
+- App CI #1022 exposed a separate resume-response assertion mismatch; see App roadmap Section 10.77. App test correction is committed for revalidation.
+- Do not treat the draft artifact as academically approved or student-release-ready. Teacher review and the minimum two-teacher/two-student trials remain required.
+
+**Status:** retained G05 bundle downloadable and hashes independently verified; App actual-byte registration/iframe handoff OPEN; academic/trial/Full Release gates OPEN.
