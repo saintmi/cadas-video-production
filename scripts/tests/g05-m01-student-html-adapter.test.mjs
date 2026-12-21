@@ -12,6 +12,7 @@ describe("G05-M01 source adapter contract", () => {
   it("preserves the three mapped online session identities and emits student-only HTML", () => {
     const contract = JSON.parse(fs.readFileSync(contractPath, "utf8"));
     expect(contract.chapterCode).toBe("G05-M01");
+    expect(contract.competencyCode).toBe("MAT-G05-M01-NUMBER-OPERATIONS");
     expect(contract.sessions.map((session) => session.sessionId)).toEqual([
       "M01-C1-O1", "M01-C1-O2", "M01-C1-O3",
     ]);
@@ -22,6 +23,10 @@ describe("G05-M01 source adapter contract", () => {
       for (const entry of manifest.sessions) {
         const html = fs.readFileSync(path.join(root, entry.file), "utf8");
         expect(html).toContain(entry.sessionId);
+        const embedded = JSON.parse(html.match(/<script id="cadas-manifest" type="application\\/cadas\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+        expect(embedded.packageCode).toBe("CADAS-G05-M01-" + entry.sessionId);
+        expect(embedded.competencies).toEqual([contract.competencyCode]);
+        expect(embedded.questions).toHaveLength(3);
         expect(html).not.toMatch(/jawaban acuan|kunci guru|rubrik guru|validator guru/i);
       }
     } finally {
