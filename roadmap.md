@@ -4517,3 +4517,18 @@ This is structural evidence only. It does not replace independent mathematical r
 **Next:** inspect exact-head CI. After technical pass, retain the generated draft as a review artifact, connect its exact manifest/hash to App registration, and obtain academic review plus two teacher and two student trials before Full Release.
 
 **Status:** G05-M01 actual draft output/hash backtest implemented; CI proof pending; academic and trial gates OPEN.
+
+
+## 24.87 — G04 and G05 draft contract backtests passed (2026-12-21)
+
+- In Video CI #2228 / run `50728120759`, the `verify` job completed SUCCESS and ran both required gates:
+  - `PASS_G04_SEMANTIC_CONTRACT_PARITY`: 36/36 canonical G04 online sessions across G04-M01–G04-M09; objectives and guided/independent/transfer prompts preserved; student-only boundary checked.
+  - `PASS_G05_M01_DRAFT_ARTIFACT`: three outputs O1/O2/O3; generated file hashes recomputed against manifest; teacher-only marker checks passed. Manifest SHA-256: `85a4f0bcb57d1554125c5b64b64b8e5392e39b7c4bb62ecf07701cdd55125c39`.
+- G05-M01 HTML SHA-256 values from the passing backtest:
+  - O1: `83f63f09903738de46d7e7b8637b12cbd91c50e815397499840d2269a09df9cc`
+  - O2: `ebb43311deee85ea26199b0e391027885ff02799f3027b981f3e8dc349bad7e0`
+  - O3: `2806e1bbec3e4e7f071913b88db52a68ca98bab702569231aaf741896fb8384e`
+- At this checkpoint, the remaining six container/browser jobs in #2228 are still running; the verify job has passed, but do not mark the full seven-job run complete yet.
+- The G05-M01 report explicitly retains `DRAFT_AKADEMIK_REVIEW_REQUIRED`. Hash integrity and student/teacher separation do not replace academic review or teacher/student trials.
+
+**Status:** G04 semantic parity PASS 36/36; G05-M01 draft output/hash PASS 3/3; full Video CI #2228 pending remaining jobs; G05 academic/trial/Full Release gates OPEN.
