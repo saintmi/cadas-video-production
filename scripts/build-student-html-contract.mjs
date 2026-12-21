@@ -26,12 +26,13 @@ function requiredText(value, label, max = 12000) {
 }
 
 function validateContract(input) {
-  assertExactKeys(input, ["schemaVersion", "chapterCode", "title", "sourceRevision", "sessions"], "contract");
+  assertExactKeys(input, ["schemaVersion", "chapterCode", "title", "sourceRevision", "competencyCode", "sessions"], "contract");
   if (input.schemaVersion !== "cadas.student-html.v1") throw new Error("Unsupported schemaVersion");
   const chapterCode = requiredText(input.chapterCode, "chapterCode", 32).toUpperCase();
   if (!/^(G0[4-9]|G1[0-2])-M\d{2}$/.test(chapterCode)) throw new Error("Invalid chapterCode");
   const title = requiredText(input.title, "title", 200);
   const sourceRevision = requiredText(input.sourceRevision, "sourceRevision", 200);
+  const competencyCode = requiredText(input.competencyCode, "competencyCode", 120);
   if (!Array.isArray(input.sessions) || input.sessions.length < 1 || input.sessions.length > 100) {
     throw new Error("sessions must contain between 1 and 100 entries");
   }
@@ -64,10 +65,23 @@ function validateContract(input) {
     }
     return { sessionId, sessionType, objective, lessonSections, tasks };
   });
-  return { schemaVersion: input.schemaVersion, chapterCode, title, sourceRevision, sessions };
+  return { schemaVersion: input.schemaVersion, chapterCode, title, sourceRevision, competencyCode, sessions };
 }
 
 function renderSession(chapter, session) {
+  const canonicalManifest = {
+    schemaVersion: "1.0",
+    packageCode: "CADAS-" + chapter.chapterCode + "-" + session.sessionId,
+    version: "1.0.0",
+    packageType: "core_learning",
+    competencies: [chapter.competencyCode],
+    questions: [
+      { id: "QREG1", responseType: "long_text", prompt: session.tasks.guided.prompt },
+      { id: "QREG2", responseType: "long_text", prompt: session.tasks.independent.prompt },
+      { id: "QREG3", responseType: "long_text", prompt: session.tasks.transfer.prompt },
+    ],
+  };
+  const manifestJson = JSON.stringify(canonicalManifest).replace(/</g, "\\u003c");
   const sections = session.lessonSections.map((section) =>
     '<section><h2>' + escapeHtml(section.heading) + '</h2><p>' + escapeHtml(section.body).replace(/\n/g, "<br>") + "</p></section>"
   ).join("\n");
@@ -82,7 +96,8 @@ function renderSession(chapter, session) {
     '</head><body><header><p>' + escapeHtml(chapter.chapterCode) + ' · ' + escapeHtml(session.sessionType) +
     '</p><h1>' + escapeHtml(chapter.title) + '</h1><h2>' + escapeHtml(session.sessionId) + '</h2><p>' +
     escapeHtml(session.objective) + '</p></header>' + sections + task("guided", "Latihan terbimbing") +
-    task("independent", "Latihan mandiri") + task("transfer", "Tantangan transfer") + '</body></html>\n';
+    task("independent", "Latihan mandiri") + task("transfer", "Tantangan transfer") +
+    '<script id="cadas-manifest" type="application/cadas+json">' + manifestJson + '</script></body></html>\n';
 }
 
 export function compileStudentHtmlContract(input, outputDir) {
