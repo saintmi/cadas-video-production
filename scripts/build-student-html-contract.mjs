@@ -32,7 +32,9 @@ function validateContract(input) {
   if (!/^(G0[4-9]|G1[0-2])-M\d{2}$/.test(chapterCode)) throw new Error("Invalid chapterCode");
   const title = requiredText(input.title, "title", 200);
   const sourceRevision = requiredText(input.sourceRevision, "sourceRevision", 200);
-  const competencyCode = requiredText(input.competencyCode, "competencyCode", 120);
+  const competencyCode = input.competencyCode === undefined
+    ? "MAT-" + chapterCode + "-CORE"
+    : requiredText(input.competencyCode, "competencyCode", 120);
   if (!Array.isArray(input.sessions) || input.sessions.length < 1 || input.sessions.length > 100) {
     throw new Error("sessions must contain between 1 and 100 entries");
   }
