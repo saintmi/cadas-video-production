@@ -4542,3 +4542,16 @@ This is structural evidence only. It does not replace independent mathematical r
 - G05-M01 remains DRAFT AKADEMIK — REVIEW REQUIRED. No Full Release, App registration of the generated G05 artifact, paid media call, YouTube publication or production deployment is claimed.
 
 **Status:** Video CI #2228 7/7 PASS; G04 semantic parity 36/36 PASS; G05-M01 draft artifact 3/3 PASS; academic/trial/release gates OPEN.
+
+
+## 24.89 — Cross-repository finalization gate: retain G05 artifact and prove App handoff (2026-12-21)
+
+- Re-polled Video CI #2228 / 50728120759 on the G05 draft backtest implementation: **completed / success (7/7)**. It proves G04 semantic contract parity (36/36 sessions) and G05-M01 draft output integrity (O1/O2/O3 hashes match the generated manifest).
+- Boundary clarification: the G05-M01 backtest currently builds into an isolated temporary directory and verifies hashes there. The resulting HTML bundle is not yet a retained review artifact and has not been consumed by the App registration integration. Do not describe this as an end-to-end Video→App handoff.
+- Next implementation slice: add a deterministic retained-draft export target that emits O1/O2/O3 HTML plus session-index manifest and a top-level provenance record (source revision, compiler version, per-file SHA-256, manifest SHA-256, DRAFT_AKADEMIK_REVIEW_REQUIRED). Export must be reproducible and must never overwrite a reviewed/released artifact.
+- App integration must ingest those exact emitted bytes and verify their hashes through registration, package publication in disposable test state, student launch and iframe content fetch. The same package-version ID/hash must remain attached through checkpoint/resume, submission and teacher review.
+- Add a tamper-negative test: alter one byte after manifest generation and require registration/read-back to fail closed before assignment. Keep answer keys, validators and teacher rubric outside student HTML.
+- Academic review and the minimum two-teacher/two-student trial remain real-world gates; no trial result may be fabricated. HTML-first release remains independent of MP4 rendering. Video quality gates (narration/audio duration, page/scene mapping, transcript, subtitle and checkpoint alignment) remain mandatory before any MP4 is usable.
+- No paid AI/media calls, external upload, YouTube publication, production DB mutation, deployment or PR merge was performed or authorized by this checkpoint.
+
+**Status:** Video CI #2228 7/7 PASS; G05 draft output/hash 3/3 PASS; retained artifact export and App exact-byte handoff OPEN; academic/trial/Full Release OPEN.
