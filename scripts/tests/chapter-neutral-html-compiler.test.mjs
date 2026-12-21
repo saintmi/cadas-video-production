@@ -44,6 +44,22 @@ describe("chapter-neutral student HTML compiler", () => {
     }
   });
 
+  it("provides a deterministic competency fallback for generic chapter contracts", () => {
+    const input = fixture();
+    delete input.competencyCode;
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+    try {
+      const manifest = compileStudentHtmlContract(input, root);
+      const html = fs.readFileSync(path.join(root, "sessions", "M01-C1-O1.html"), "utf8");
+      const marker = '<script id="cadas-manifest" type="application/cadas+json">';
+      const embedded = JSON.parse(html.split(marker)[1].split("</script>")[0]);
+      expect(embedded.competencies).toEqual(["MAT-G05-M01-CORE"]);
+      expect(manifest.count).toBe(1);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("fails closed when a teacher-only or unknown field enters the student contract", () => {
     const input = fixture();
     input.sessions[0].answerKey = "42";
