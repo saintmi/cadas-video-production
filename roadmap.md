@@ -4481,3 +4481,16 @@ This is structural evidence only. It does not replace independent mathematical r
 - No production deployment, content publication, YouTube upload or paid media generation was performed.
 
 **Status:** Video roadmap-head CI #2220 7/7 PASS; PR #100 OPEN / UNMERGED; G04 semantic parity and G05 academic/trial gates OPEN.
+
+
+## 24.84 — G04 semantic parity backtest implemented (2026-12-21)
+
+- Added `scripts/backtest-g04-contract-parity.mjs`. It consumes the established G04 builder's standalone per-session HTML and session index for G04-M01 through G04-M09, reconciles each chapter against the canonical raw-materials online session map, and requires exactly 36 canonical online sessions.
+- For each session it extracts the student objective, student lesson material and guided/independent/transfer prompts into the chapter-neutral `cadas.student-html.v1` contract, compiles into an isolated temporary directory, and checks session identity, objective/task preservation and teacher-only marker exclusion.
+- Added `npm run html:g04:contract-parity` and a required verify workflow step immediately after the established G04 standalone-session backtest.
+- This is a **semantic content/inventory parity gate**, not a claim that the generic compiler replaces the integrated G04 player or is runtime/visual byte-identical. The existing G04 builder remains the production release path until broader player behavior and UI parity are separately proven.
+- Implementation commits: `05c7d743225b0a3d964b0b6e4c8e32e1b45e2a88` (backtest), `c6a8e80cb1f4c1c6c2755822749cdb2463fbb2de` (package command), `aee2cb6c68b1b175fb643d53d452ee6246d39a46` (required CI step). Exact-head CI proof is pending.
+
+**Next:** inspect exact-head CI. Fix parser/contract findings without weakening the fail-closed student/teacher boundary. Once semantic parity passes, retain the legacy G04 builder for release and consider a separate visual/player compatibility gate before any migration.
+
+**Status:** G04 semantic parity backtest implemented; CI proof pending; legacy builder retained; G05-M01 academic/trial gates remain open.
