@@ -4596,3 +4596,15 @@ This is structural evidence only. It does not replace independent mathematical r
 - Do not treat the draft artifact as academically approved or student-release-ready. Teacher review and the minimum two-teacher/two-student trials remain required.
 
 **Status:** retained G05 bundle downloadable and hashes independently verified; App actual-byte registration/iframe handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.93 — App pins retained G05-M01 bundle for exact-byte integration (2026-12-21)
+
+- App PR #20 now contains a pinned snapshot of the retained G05-M01 CI bundle retrieved from Video Production run #2236 / artifact ID `17408319160`: O1/O2/O3 HTML, `session-index.json` and `package-provenance.json`.
+- App's HTTP integration test validates the three HTML hashes against provenance and uses the exact O1 bytes in the real registration-to-review lifecycle, followed by content-origin read-back/hash verification and a one-byte tamper digest check.
+- This is a deliberate pinned-fixture handoff; it is not an automated cross-repository artifact downloader. O2/O3 are not yet separately registered/launched by App.
+- The G05 generated pages are static content forms and do not implement the App HTML Player message protocol. A parent-side bridge/wrapper and browser iframe test are still needed if interactive checkpoint persistence is required without modifying the retained HTML bytes.
+- App exact-head CI for the integration change is pending. Until it passes, record this as implementation in progress, not a verified handoff.
+- Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`. Teacher review and minimum two teacher plus two student trials remain outstanding. No production deployment, database mutation, paid media generation, YouTube publication or merge was performed.
+
+**Status:** retained bundle pinned in App; O1 lifecycle implementation awaiting CI; O2/O3 lifecycle and iframe bridge OPEN; academic/trial/Full Release OPEN.
