@@ -4460,3 +4460,15 @@ This is structural evidence only. It does not replace independent mathematical r
 **Next Video gates:** retain the existing G04 builder as production path; implement a semantic G04 adapter only after defining a source-to-contract mapping for all 36 sessions; compare session identity, objective, guided/independent/transfer prompts and teacher-only exclusions; build and inspect G05-M01 draft HTML; then run the App same-artifact integration against a controlled generated artifact. HTML release remains independent of video render completion.
 
 **Status:** Video exact-head CI #2218 7/7 PASS; existing G04 builder regression PASS; generic compiler parity OPEN; G05-M01 academic/trial gates OPEN.
+
+
+## 24.82 — Current Video CI rerun and App publication-state dependency (2026-12-21)
+
+- Exact-head Video run #2219 / `50726881608` for roadmap head `76576dce28beb615c7342883a55454ecf0bf4f24` completed **7/7 PASS**: verify, player-browser-smoke, database-migration-smoke, api-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke and renderer-container-smoke.
+- The passing verify job confirms the existing G04 builder's 36-session standalone HTML inventory and current G05/G06R candidate mapping checks. It does not prove generic-compiler semantic parity for G04.
+- App same-artifact integration now invokes real package registration and then the package review/approval/publish transitions before assignment, because registration intentionally creates a draft version and students must not launch it before publication. App exact-head CI for this expanded test is pending; see App roadmap Section 10.67.
+- G05-M01 stays DRAFT AKADEMIK — REVIEW REQUIRED. No academic review, two-teacher/two-student trial, Full Release, paid media generation, YouTube publication or production deployment is claimed.
+
+**Next:** complete App corrected CI; implement G04 semantic source-to-contract mapping and parity tests without replacing the proven builder; build/inspect G05-M01 draft; then validate the exact generated artifact in App and collect academic/trial evidence.
+
+**Status:** Video CI #2219 7/7 PASS; G04 generic parity OPEN; G05 academic/trial gates OPEN; App lifecycle CI pending.
