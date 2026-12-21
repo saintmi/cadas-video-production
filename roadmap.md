@@ -4713,3 +4713,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - Follow-up: trace the App fixture generation/wrapping path, define a single canonical byte-producing adapter or remove unintended transformations, then regenerate O1/O2/O3 and provenance as one source-of-truth operation. Only after byte equality should App fixtures be updated and its exact-head CI rerun.
 
 **Status:** Video compiler fix is verified and retained internally consistent; App integration remains blocked on byte-canonicalization, not API registration. Academic approval and production changes remain gated.
+
+
+## 25.01 — Fix inline bridge JavaScript parse error and gate retained export (2026-12-22)
+
+- Inspection of artifact `17468417325` found TypeScript-only syntax embedded in browser inline JavaScript: `new Set<string>()` and a typed parameter `(field: HTMLTextAreaElement)`. Because the HTML script is ordinary JavaScript, the browser parser rejects the entire bridge IIFE, so no `question.viewed`, checkpoint, or submission listeners from that IIFE can register. This is the root cause behind the zero viewed counter; it is not a missing focus event or App API issue.
+- Updated compiler output to browser-valid `new Set()` and `(field)`, preserving focusin/click dedupe semantics and existing checkpoint/submission logic.
+- Hardened `export-g05-m01-retained-draft.mjs`: reject leaked TypeScript annotations and compile every executable inline script via `node:vm` before writing provenance. Canonical JSON manifest script is excluded from JavaScript parsing.
+- Source commit `30aceb92490d4083beb98c20de569e881cd0fbfd`; exporter guard commits `19c460776fa3650a5cba718449b4d496ce33784e` and `35b4b40ef947e204f77cf96cad8ba51b326287ba`. Exact-head CI pending.
+- After CI passes, regenerate retained O1/O2/O3 and provenance from this source. Import only those exact bytes into App; do not manually edit hashes or change academic draft status.
+
+**Status:** Browser syntax root cause fixed in compiler; retained exporter now checks executable script parseability; exact-head Video CI pending; App sync/retest and academic trials remain open.
