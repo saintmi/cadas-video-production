@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "cadas.student-html.v1",
+  "chapterCode": "G05-M01",
+  "title": "Bilangan sampai 1.000.000 dan uang",
+  "sourceRevision": "raw-materials.md@DRAFT-AKADEMIK-2026-12-21",
+  "sessions": [
+    {
+      "sessionId": "M01-C1-O1",
+      "sessionType": "Online",
+      "objective": "Membaca dan menulis bilangan sampai 1.000.000; menentukan nilai tempat; menyusun, mengurai, membandingkan, dan mengurutkan bilangan.",
+      "lessonSections": [
+        {
+          "heading": "Nilai tempat dan peran nol",
+          "body": "Nilai digit ditentukan oleh posisinya. Dari kanan ke kiri: satuan, puluhan, ratusan, ribuan, puluh ribuan, dan ratus ribuan. Pada 427.305, nol menunjukkan tidak ada puluhan. Jangan menghapus nol karena posisi digit lain akan berubah."
+        },
+        {
+          "heading": "Komposisi dan dekomposisi",
+          "body": "427.305 = 400.000 + 20.000 + 7.000 + 300 + 5. Bentuk lain yang setara antara lain 427.000 + 305 dan 400.000 + 27.305. Periksa bahwa jumlah setiap bentuk tetap sama."
+        },
+        {
+          "heading": "Membandingkan dan mengurutkan",
+          "body": "Bandingkan digit dari posisi paling kiri. Jika sama, lanjutkan ke posisi berikutnya sampai ditemukan digit berbeda. Bandingkan digit pada posisi yang sama, bukan panjang tulisan atau jumlah digit."
+        }
+      ],
+      "tasks": {
+        "guided": {
+          "prompt": "Tuliskan 608.045 dengan kata-kata. Kemudian uraikan 735.208 berdasarkan nilai tempat dan jelaskan peran angka nol.",
+          "responseLabel": "Jawaban dan penjelasan"
+        },
+        "independent": {
+          "prompt": "Bandingkan 509.090 dan 509.900. Urutkan 120.500; 102.500; 125.000; 120.050 dari yang terkecil.",
+          "responseLabel": "Jawaban dan langkah"
+        },
+        "transfer": {
+          "prompt": "Buat dua dekomposisi berbeda yang nilainya sama dengan 427.305. Jelaskan cara memeriksa kesetaraannya.",
+          "responseLabel": "Dua bentuk dan alasan"
+        }
+      }
+    },
+    {
+      "sessionId": "M01-C1-O2",
+      "sessionType": "Online",
+      "objective": "Melakukan operasi bilangan cacah sampai 100.000; menggunakan kompensasi secara tepat; memeriksa hasil dengan estimasi atau operasi balik.",
+      "lessonSections": [
+        {
+          "heading": "Makna operasi",
+          "body": "Penjumlahan menggabungkan kuantitas. Pengurangan mencari selisih, sisa, atau nilai awal. Perkalian menyatakan kelompok sama banyak atau penskalaan. Pembagian menyatakan pembagian sama banyak atau banyak kelompok."
+        },
+        {
+          "heading": "Kompensasi pada penjumlahan",
+          "body": "Ubah salah satu bilangan menjadi bilangan bulat yang mudah, lalu koreksi perubahan. Contoh: 49.800 + 2.995 = 49.800 + 3.000 − 5 = 52.795."
+        },
+        {
+          "heading": "Kompensasi pada pengurangan",
+          "body": "Jika bilangan yang dikurangkan dinaikkan agar menjadi bulat, tambahkan kembali selisihnya. Contoh: 73.250 − 19.980 = 73.250 − 20.000 + 20 = 53.270."
+        },
+        {
+          "heading": "Pilih strategi dan periksa",
+          "body": "Metode bersusun, dekomposisi nilai tempat, dan strategi sahih lain tetap diterima. Gunakan kompensasi hanya jika perubahan dan koreksinya jelas. Estimasi membantu memeriksa kewajaran hasil."
+        }
+      ],
+      "tasks": {
+        "guided": {
+          "prompt": "Hitung 49.800 + 2.995 dan 73.250 − 19.980 dengan kompensasi. Tulis perubahan dan koreksi yang dilakukan.",
+          "responseLabel": "Langkah kompensasi"
+        },
+        "independent": {
+          "prompt": "Hitung 36.475 + 18.260; 80.000 − 26.485; 1.250 × 24; dan 96.000 ÷ 8. Tunjukkan strategi yang dipilih.",
+          "responseLabel": "Perhitungan"
+        },
+        "transfer": {
+          "prompt": "Untuk 39.995 + 2.350, ubah 39.995 menjadi 40.000. Jelaskan koreksi yang diperlukan dan periksa hasilnya dengan estimasi.",
+          "responseLabel": "Koreksi dan pemeriksaan"
+        }
+      }
+    },
+    {
+      "sessionId": "M01-C1-O3",
+      "sessionType": "Online",
+      "objective": "Menggunakan estimasi dan pembulatan; menyelesaikan masalah uang multi-langkah; menentukan total dan kembalian; memeriksa kewajaran.",
+      "lessonSections": [
+        {
+          "heading": "Estimasi untuk memeriksa kewajaran",
+          "body": "Bulatkan bilangan ke nilai yang mudah dihitung. Estimasi bukan hasil eksak; gunakan sebagai pembanding untuk mendeteksi kesalahan hitung."
+        },
+        {
+          "heading": "Total harga dan pembayaran",
+          "body": "Untuk beberapa barang, hitung harga setiap kelompok terlebih dahulu, jumlahkan untuk memperoleh total, lalu kurangi total dari uang pembayaran untuk memperoleh kembalian."
+        },
+        {
+          "heading": "Menjelaskan keputusan",
+          "body": "Tuliskan operasi yang dipilih, alasan pemilihannya, hasil eksak, dan estimasi pembanding. Periksa apakah kembalian masuk akal dan tidak melebihi pembayaran."
+        }
+      ],
+      "tasks": {
+        "guided": {
+          "prompt": "Perkirakan 49.800 + 19.980 ke ribuan terdekat. Setelah itu hitung 4 paket seharga Rp12.500 per paket dan jelaskan pemeriksaan kewajarannya.",
+          "responseLabel": "Estimasi dan perhitungan"
+        },
+        "independent": {
+          "prompt": "Belanja Rp68.750 dibayar Rp100.000. Hitung kembalian. Kemudian hitung total 2 tas seharga Rp35.500 dan 3 buku seharga Rp8.250.",
+          "responseLabel": "Total dan kembalian"
+        },
+        "transfer": {
+          "prompt": "Tiga buku seharga Rp18.500 per buku dan dua penggaris Rp7.250 per buah. Perkirakan total dengan pembulatan yang wajar, hitung total eksak, lalu tentukan kembalian dari Rp100.000.",
+          "responseLabel": "Estimasi, total, dan kembalian"
+        }
+      }
+    }
+  ]
+}
