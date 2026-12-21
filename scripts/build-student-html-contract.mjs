@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const COMPILER_VERSION = "1.0.0";
 const ID_PATTERN = /^[A-Z0-9][A-Z0-9-]{2,79}$/;
@@ -123,7 +124,7 @@ function parseArgs(args) {
   return values;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   try {
     const args = parseArgs(process.argv.slice(2));
     const input = JSON.parse(fs.readFileSync(args.input, "utf8"));
