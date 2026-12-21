@@ -9,6 +9,7 @@ const fixture = () => ({
   chapterCode: "G05-M01",
   title: "Bilangan dan operasi",
   sourceRevision: "fixture-r1",
+  competencyCode: "MAT-G05-M01-NUMBER-OPERATIONS",
   sessions: [{
     sessionId: "M01-C1-O1",
     sessionType: "Online",
@@ -32,6 +33,10 @@ describe("chapter-neutral student HTML compiler", () => {
       expect(first.sessions[0].contentSha256).toBe(second.sessions[0].contentSha256);
       const html = fs.readFileSync(path.join(root, "first", first.sessions[0].file), "utf8");
       expect(html).toMatch(/cadas-session-id/);
+      expect(html).toMatch(/id="cadas-manifest" type="application\/cadas\+json"/);
+      const embedded = JSON.parse(html.match(/<script id="cadas-manifest" type="application\/cadas\+json">([\s\S]*?)<\/script>/)[1]);
+      expect(embedded).toMatchObject({ schemaVersion: "1.0", packageCode: "CADAS-G05-M01-M01-C1-O1", version: "1.0.0", packageType: "core_learning", competencies: ["MAT-G05-M01-NUMBER-OPERATIONS"] });
+      expect(embedded.questions.map((question) => question.id)).toEqual(["QREG1", "QREG2", "QREG3"]);
       expect(html).toMatch(/M01-C1-O1/);
       expect(html).not.toMatch(/jawaban acuan|kunci guru|rubrik guru/i);
     } finally {
