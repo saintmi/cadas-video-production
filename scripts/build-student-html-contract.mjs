@@ -127,8 +127,8 @@ const playerBridgeScript = String.raw`(() => {
       if (finish && Object.values(taskToQuestion).every(questionId => submittedQuestionIds.has(questionId))) finish.disabled = true;
     }
   });
-  const viewedQuestions = new Set<string>();
-  const sendQuestionViewed = (field: HTMLTextAreaElement) => {
+  const viewedQuestions = new Set();
+  const sendQuestionViewed = (field) => {
     if (!initialized) return;
     const questionId = taskToQuestion[field.name];
     if (typeof questionId !== "string" || viewedQuestions.has(questionId)) return;
