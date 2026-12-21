@@ -4334,3 +4334,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - Academic review and release gates remain explicit; draft candidate items must not be promoted by CI status.
 
 **Status:** CI #2202 7/7 PASS for commit 1ae80753; PR #100 remains open/unmerged pending its own exact-head checks/review; HTML generation/handoff and academic/release gates remain open.
+
+
+## 24.71 — Parallel exact-head CI poll and G05-M01 boundary (2026-12-21)
+
+- Exact-commit workflow lookup for roadmap checkpoint `29cf85201907fa8005902c7da553505083a8ce09` returned no `push` run. The `pull_request` lookup currently exposes CI run #2203 / 50710265661.
+- At this checkpoint, #2203 has **6/7 jobs PASS** (`verify`, API container, AI authoring worker container, database migration smoke, renderer container, player browser); `hyperframes-container-smoke` remains IN_PROGRESS. Do not call this exact-head CI green until it completes.
+- PR #100 remains OPEN / UNMERGED. Its G05-M01 bank/mapping is a 32-item candidate map with session counts 10/12/10; this is not an approved academic source, generated HTML, or released package.
+- Keep the parallel HTML-first workstream explicit: complete source-dossier review → deterministic student HTML generation → manifest/answer-key privacy checks → byte-level SHA-256 evidence → app handoff. Do not wait for MP4 production to complete the HTML deliverable.
+- Video/HyperFrames remains a separate deliverable: page/scene mapping, narration/audio duration alignment, transcript/subtitle/checkpoint QA, rendered MP4 inspection and thumbnail/metadata. No paid provider call, media publication or YouTube upload is claimed here.
+
+**Status:** Video CI #2203 6/7 PASS with HyperFrames IN_PROGRESS; PR #100 OPEN; G05-M01 academic approval and HTML generation/handoff OPEN; media and release gates OPEN.
