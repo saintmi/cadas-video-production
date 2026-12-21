@@ -4434,3 +4434,17 @@ This is structural evidence only. It does not replace independent mathematical r
 - The adapter content is intentionally derived from the G05-M01 raw-material dossier and remains **DRAFT AKADEMIK — REVIEW REQUIRED**. It is not a reviewed/approved lesson, not a release package and not evidence of App registration. No generated output artifact has been uploaded or published.
 - The compiler has not yet passed G04 36-session parity. Keep the existing G04 production builder as the release path until the new compiler is validated against it.
 - Next: run exact-head CI; inspect and fix compiler/adapter findings; add a parity test for G04; then connect the generated manifest/HTML to App's real registration route using disposable storage and database only.
+
+
+## 24.80 — G05-M01 adapter exact-head CI closure and parity gate (2026-12-21)
+
+- Rechecked PR #100 head `ea92e579f7af16ce55c2f41c533f5acee75b14a4`: PR remains OPEN / UNMERGED, base `main`, mergeable state `clean`.
+- Exact-head Video CI #2218 / run `50720284991` completed **7/7 PASS**: `verify`, `player-browser-smoke`, `database-migration-smoke`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, and `renderer-container-smoke`.
+- CI #2217 / run `50720237955` on the G05 adapter implementation ancestry also completed **7/7 PASS**. The passing verify job includes canonical Mathematics G04–G09 reconciliation, G04 production HTML build/idempotency checks, existing G05/G06R candidate item audits, and the compiler/adapter Vitest suite.
+- G05-M01 adapter currently emits a student-safe three-session draft contract for O1/O2/O3, with source and per-session SHA-256 recorded in the manifest. Its content remains **DRAFT AKADEMIK — REVIEW REQUIRED**; CI proves structural/build contract behavior, not academic correctness or teacher/student acceptance.
+- G04 remains on its established production builder. The chapter-neutral compiler has **not** yet passed an explicit byte/inventory parity comparison against all 36 canonical G04 online sessions. Do not switch G04 production builds to the new compiler until parity, output hash, session mapping, and student/teacher separation checks pass.
+- No production upload, deployment, paid AI/media generation, YouTube publication, production DB mutation, or PR merge was performed.
+
+**Next Video gates:** (1) add an explicit G04 36-session adapter/parity regression comparing canonical session inventory and content boundaries; (2) build G05-M01 only as a retained draft artifact and inspect actual HTML/manifest hashes; (3) connect draft artifacts to App's controlled registration integration; (4) obtain academic review and two teacher plus two student trials before release. Keep HTML-first delivery independent of the video render pipeline.
+
+**Status:** exact-head CI #2218 7/7 PASS; PR #100 OPEN; G04 parity OPEN; G05-M01 academic review and trial OPEN; no release/publication claimed.
