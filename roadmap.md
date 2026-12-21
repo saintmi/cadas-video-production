@@ -4724,3 +4724,14 @@ This is structural evidence only. It does not replace independent mathematical r
 - After CI passes, regenerate retained O1/O2/O3 and provenance from this source. Import only those exact bytes into App; do not manually edit hashes or change academic draft status.
 
 **Status:** Browser syntax root cause fixed in compiler; retained exporter now checks executable script parseability; exact-head Video CI pending; App sync/retest and academic trials remain open.
+
+
+## 25.02 — Corrected retained G05-M01 export generated; full CI still running (2026-12-22)
+
+- PR #100 current head: `d9151a871c087b369d5b5f0c0be9b82c23a35a7c`; exact-head workflow run `50880484765` (run #2266). At checkpoint, `verify`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `api-container-smoke`, and `hyperframes-container-smoke` passed; `database-migration-smoke` and `player-browser-smoke` were still in progress. Do not call this run green until all seven jobs complete successfully.
+- Corrected retained G05-M01 bundle is available as artifact `17473045444` (`cadas-g05-m01-student-html-draft-f54c7429a2dd693e89f7924bae3f3f5722efb087`), ZIP digest `098e28926803c160b33265fcabd722af625be0d62377ab670d4ee04b5023e47a`. It contains the expected five files: provenance, session index, and O1/O2/O3 HTML.
+- Inspected the extracted bundle: all three HTML files contain the `question.viewed` bridge with `focusin` and `click` triggers; no `new Set<string>` or `HTMLTextAreaElement` tokens remain. Exporter runtime parser has already passed in the `verify` job. HTML SHA-256 values: O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`, O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`, O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index SHA `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`.
+- App PR #20 run `50880466539` was on exact head `c457c1f9f659ac85dcd2d2c18c29c6e36a29979e`: validate, HTTP API, and intelligence passed; browser E2E failed because it still exercised the old O1 fixture SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`, with `question_viewed_count=0` and three answer submissions persisted. This run started before the corrected bundle was imported; it is not evidence against the new artifact.
+- Next integration gate: replace App's O1/O2/O3 fixture bytes and both metadata files from this exact generated bundle, then rerun App PR #20 exact-head CI. Do not manually edit SHA values independently of the bytes.
+
+**Status:** Corrected retained bundle generated and internally verified; Video full CI partially green but still running at checkpoint; App cross-repo fixture synchronization and exact-head browser rerun OPEN; academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; teacher/student trials and production approval remain gated.
