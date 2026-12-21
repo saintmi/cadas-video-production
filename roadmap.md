@@ -4448,3 +4448,15 @@ This is structural evidence only. It does not replace independent mathematical r
 **Next Video gates:** (1) add an explicit G04 36-session adapter/parity regression comparing canonical session inventory and content boundaries; (2) build G05-M01 only as a retained draft artifact and inspect actual HTML/manifest hashes; (3) connect draft artifacts to App's controlled registration integration; (4) obtain academic review and two teacher plus two student trials before release. Keep HTML-first delivery independent of the video render pipeline.
 
 **Status:** exact-head CI #2218 7/7 PASS; PR #100 OPEN; G04 parity OPEN; G05-M01 academic review and trial OPEN; no release/publication claimed.
+
+
+## 24.81 — Cross-repository same-artifact integration work and G04 parity boundary (2026-12-21)
+
+- App PR #20 now contains a new disposable HTTP integration scenario that uses the real package registration route and a controlled local HTML content origin, then carries the returned package-version ID and exact SHA-256 through assignment, student launch, checkpoint/resume, submission and teacher review. Its exact-head CI result is pending; see App roadmap Section 10.65.
+- Reconfirmed the Video CI verify job on run #2218 / `50720284991`: it builds the established G04 HTML packages with bounded parallelism, checks idempotency/resume and verifies one standalone HTML per canonical G04 online session. This is evidence for the **existing G04 builder**, not a parity comparison against the new chapter-neutral compiler.
+- The generic compiler and G05-M01 adapter are still additive. Do not switch G04 to the generic compiler or call G04 parity complete until a semantic adapter/parity test compares all 36 canonical online session identities, objective/task content and student/teacher boundaries.
+- G05-M01 remains draft-only and requires academic review. The current G05 adapter test and CI prove contract/build behavior, not academic approval, App registration or student trial acceptance.
+
+**Next Video gates:** retain the existing G04 builder as production path; implement a semantic G04 adapter only after defining a source-to-contract mapping for all 36 sessions; compare session identity, objective, guided/independent/transfer prompts and teacher-only exclusions; build and inspect G05-M01 draft HTML; then run the App same-artifact integration against a controlled generated artifact. HTML release remains independent of video render completion.
+
+**Status:** Video exact-head CI #2218 7/7 PASS; existing G04 builder regression PASS; generic compiler parity OPEN; G05-M01 academic/trial gates OPEN.
