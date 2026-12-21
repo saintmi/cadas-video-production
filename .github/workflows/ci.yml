@@ -95,6 +95,8 @@ jobs:
         run: npm run math:content-audit -- --output /tmp/cadas-mathematics-content-readiness.json
       - name: Verify G05-M01 session item mapping and candidate bank coverage
         run: npm run math:g05:m01:session-audit
+      - name: Build and verify G05-M01 student draft artifact hashes
+        run: npm run html:g05-m01:backtest
       - name: Verify G05-M02 session item mapping and candidate bank coverage
         run: npm run math:g05:m02:session-audit
       - name: Verify G05-M03 and G05-M04 candidate session item mapping
