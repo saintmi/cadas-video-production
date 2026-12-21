@@ -48,7 +48,8 @@
     "math:g06r:m02:session-audit": "node scripts/audit-g06r-m02-session-items.mjs",
     "math:g06r:m03:session-audit": "node scripts/audit-g06r-m03-session-items.mjs",
     "math:g06r:m04:session-audit": "node scripts/audit-g06r-m04-session-items.mjs",
-    "html:contract:build": "node scripts/build-student-html-contract.mjs"
+    "html:contract:build": "node scripts/build-student-html-contract.mjs",
+    "html:g05-m01:draft": "node scripts/build-g05-m01-student-html.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
