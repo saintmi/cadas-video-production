@@ -75,6 +75,7 @@ const playerBridgeScript = String.raw`(() => {
   let trustedParentOrigin = null;
   let checkpointTimer = null;
   let initialized = false;
+  const submittedQuestionIds = new Set();
   const status = document.getElementById("cadas-player-status");
   const finish = document.getElementById("cadas-finish");
   const readDrafts = () => {
@@ -104,6 +105,16 @@ const playerBridgeScript = String.raw`(() => {
       trustedParentOrigin = event.origin;
       initialized = true;
       applyDrafts(message.resumeState && message.resumeState.drafts);
+      const answers = message.resumeState && Array.isArray(message.resumeState.answers) ? message.resumeState.answers : [];
+      for (const answer of answers) {
+        if (answer && typeof answer.question_id === "string") {
+          submittedQuestionIds.add(answer.question_id);
+          const task = Object.keys(taskToQuestion).find(key => taskToQuestion[key] === answer.question_id);
+          const field = task ? document.querySelector('textarea[name="' + task + '"]') : null;
+          if (field && answer.response && typeof answer.response.text === "string") field.value = answer.response.text;
+        }
+      }
+      if (finish && Object.values(taskToQuestion).every(questionId => submittedQuestionIds.has(questionId))) finish.disabled = true;
       if (status) status.textContent = "Materi terhubung. Progres tersimpan otomatis.";
       return;
     }
@@ -111,10 +122,9 @@ const playerBridgeScript = String.raw`(() => {
     if (message.type === "CADAS_DRAFTS_SYNC") {
       applyDrafts(message.drafts);
     } else if (message.type === "CADAS_ASSESSMENT_RESULT") {
-      if (status) status.textContent = "Jawaban diterima untuk penilaian.";
-    } else if (message.type === "CADAS_SUBMITTED") {
-      if (finish) finish.disabled = true;
-      if (status) status.textContent = "Jawaban sudah dikirim.";
+      if (typeof message.questionId === "string") submittedQuestionIds.add(message.questionId);
+      if (status) status.textContent = "Jawaban diterima. Menunggu pemeriksaan guru.";
+      if (finish && Object.values(taskToQuestion).every(questionId => submittedQuestionIds.has(questionId))) finish.disabled = true;
     }
   });
   for (const field of document.querySelectorAll("textarea[name]")) {
@@ -133,11 +143,13 @@ const playerBridgeScript = String.raw`(() => {
     const drafts = readDrafts();
     send({ type: "CADAS_CHECKPOINT", drafts });
     for (const [task, questionId] of Object.entries(taskToQuestion)) {
-      send({ type: "CADAS_SUBMISSION", questionId, response: { text: drafts[questionId].text } });
+      if (!submittedQuestionIds.has(questionId)) {
+        send({ type: "CADAS_SUBMISSION", questionId, response: { text: drafts[questionId].text } });
+        submittedQuestionIds.add(questionId);
+      }
     }
-    send({ type: "CADAS_COMPLETE" });
     finish.disabled = true;
-    if (status) status.textContent = "Mengirim jawaban dan menyelesaikan sesi…";
+    if (status) status.textContent = "Jawaban dikirim untuk pemeriksaan guru.";
   });
 })();`;
 function renderSession(chapter, session) {
@@ -170,7 +182,7 @@ function renderSession(chapter, session) {
     escapeHtml(session.objective) + '</p></header>' + sections + task("guided", "Latihan terbimbing") +
     task("independent", "Latihan mandiri") + task("transfer", "Tantangan transfer") +
     '<section class="player-controls"><p id="cadas-player-status" role="status" aria-live="polite">Menunggu koneksi ke CADAS…</p>' +
-    '<button id="cadas-finish" type="button">Kirim jawaban dan selesaikan</button></section>' +
+    '<button id="cadas-finish" type="button">Kirim jawaban untuk review guru</button></section>' +
     '<script id="cadas-manifest" type="application/cadas+json">' + manifestJson + '</script>' +
     '<script>' + playerBridgeScript + '</script></body></html>\n';
 }
