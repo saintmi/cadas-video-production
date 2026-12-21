@@ -4682,3 +4682,13 @@ This is structural evidence only. It does not replace independent mathematical r
 - The next gate is exact-head App CI for the real O1 iframe and O2/O3 lifecycle tests. Video Production remains green 7/7; no additional Video code change is required for this artifact.
 
 **Status:** retained artifact PASS; cross-repo byte identity PASS; App bridge/browser and O2/O3 lifecycle CI PENDING; academic review/trials and Full Release OPEN.
+
+
+## 24.96 — Post-bridge retained HTML regression CI confirmation (2026-12-21)
+
+- Video CI #2258 / run `50753835290` completed **7/7 PASS** on Video PR #100 head `c73c56c9a5c270e9845d7908f23fa32a95028a5e`.
+- Verify, player-browser, API container, renderer container, HyperFrames container, AI authoring worker container and database migration smoke all passed.
+- This confirms the compiler, manifest and student HTML bridge source continue to pass Video Production's own regression suite. It does not close the App P4 persistence regression: the App's parent/iframe trusted-origin handshake and server checkpoint path must pass in App CI independently.
+- App CI #1079 exposed an actual G05 browser persistence failure after parent dashboard reload. A handshake-status assertion was added to App's next browser run (#1080) to distinguish missing `CADAS_INIT` from downstream checkpoint delivery/persistence failure.
+  
+**Status:** Video CI 7/7 PASS; App P4 G05 checkpoint regression under re-test; academic review and trial gates remain OPEN.
