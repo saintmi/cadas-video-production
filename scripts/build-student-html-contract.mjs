@@ -70,7 +70,7 @@ function validateContract(input) {
   return { schemaVersion: input.schemaVersion, chapterCode, title, sourceRevision, competencyCode, sessions };
 }
 
-const playerBridgeScript = String.raw\`(() => {
+const playerBridgeScript = String.raw`(() => {
   const taskToQuestion = { guided: "QREG1", independent: "QREG2", transfer: "QREG3" };
   let trustedParentOrigin = null;
   let checkpointTimer = null;
@@ -139,7 +139,7 @@ const playerBridgeScript = String.raw\`(() => {
     finish.disabled = true;
     if (status) status.textContent = "Mengirim jawaban dan menyelesaikan sesi…";
   });
-})();\`;
+})();`;
 function renderSession(chapter, session) {
   const canonicalManifest = {
     schemaVersion: "1.0",
