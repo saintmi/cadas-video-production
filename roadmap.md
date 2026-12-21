@@ -4311,3 +4311,15 @@ This is structural evidence only. It does not replace independent mathematical r
 - Next release-critical work remains canonical student/teacher HTML generation with manifest and SHA-256, then App same-artifact lifecycle integration and teacher/student trial evidence.
 
 **Status:** G06R-M04 source-map CI gate CLOSED; academic, HTML, App handoff, trial, and release gates OPEN.
+
+
+## 24.69 — Cross-repository execution reconciliation (2026-12-21)
+
+- Re-read the live PR and roadmap state before continuing. PR #100 is the G05-M01 session-item mapping PR; it is not the G06R-M04 expansion. Do not conflate the two scopes.
+- G06R-M04's 30-item candidate bank and 10/12/8 mapping are already recorded in Sections 24.66–24.68. Section 24.68 records exact-head CI #2199 / 50640117237 as completed 7/7 PASS, including the deterministic M04 audit.
+- The G06R-M04 source remains DRAFT AKADEMIK / REVIEW REQUIRED. CI validates structural coverage, not mathematical correctness, difficulty, ambiguity, or teaching progression.
+- PR #100 remains a separate G05-M01 candidate mapping change. Its own latest head/CI must be assessed against its actual branch and must not inherit M04's CI evidence.
+- Continue HTML generation and source/manifest/hash evidence as a production-owned workstream; App integration must not block candidate generation. Do not claim HTML handoff, trial, approval, release, production migration, paid AI calls, deployment or publication without their own evidence.
+- No production mutation or deployment was performed in this checkpoint.
+
+**Status:** G06R-M04 structural audit gate CLOSED (7/7 exact-head CI as recorded in 24.68); academic review and HTML/package handoff remain OPEN. PR #100 is a separate G05-M01 change and remains subject to its own exact-head CI.
