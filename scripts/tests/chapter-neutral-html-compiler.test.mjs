@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { compileStudentHtmlContract } from "../build-student-html-contract.mjs";
+
+const fixture = () => ({
+  schemaVersion: "cadas.student-html.v1",
+  chapterCode: "G05-M01",
+  title: "Bilangan dan operasi",
+  sourceRevision: "fixture-r1",
+  sessions: [{
+    sessionId: "M01-C1-O1",
+    sessionType: "Online",
+    objective: "Siswa membaca dan membandingkan bilangan.",
+    lessonSections: [{ heading: "Nilai tempat", body: "Setiap digit memiliki nilai sesuai posisinya." }],
+    tasks: {
+      guided: { prompt: "Tuliskan 608.045 dengan kata-kata.", responseLabel: "Jawaban dan langkah berpikir" },
+      independent: { prompt: "Bandingkan 509.090 dan 509.900.", responseLabel: "Jawaban" },
+      transfer: { prompt: "Buat contoh bilangan lain.", responseLabel: "Alasan" },
+    },
+  }],
+});
+
+test("compiles deterministic student HTML and content-hash manifest", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+  try {
+    const first = compileStudentHtmlContract(fixture(), path.join(root, "first"));
+    const second = compileStudentHtmlContract(fixture(), path.join(root, "second"));
+    assert.equal(first.sourceSha256, second.sourceSha256);
+    assert.equal(first.sessions[0].contentSha256, second.sessions[0].contentSha256);
+    const html = fs.readFileSync(path.join(root, "first", first.sessions[0].file), "utf8");
+    assert.match(html, /cadas-session-id/);
+    assert.match(html, /M01-C1-O1/);
+    assert.doesNotMatch(html, /jawaban acuan|kunci guru|rubrik guru/i);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("fails closed when a teacher-only or unknown field enters the student contract", () => {
+  const input = fixture();
+  input.sessions[0].answerKey = "42";
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+  try {
+    assert.throws(() => compileStudentHtmlContract(input, root), /unsupported fields: answerKey/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects duplicate session identities", () => {
+  const input = fixture();
+  input.sessions.push({ ...input.sessions[0] });
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+  try {
+    assert.throws(() => compileStudentHtmlContract(input, root), /Invalid or duplicate sessionId/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
