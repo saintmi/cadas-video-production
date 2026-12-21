@@ -62,8 +62,6 @@ jobs:
         run: npm run typecheck
       - name: Unit and contract tests
         run: npm test
-      - name: Test chapter-neutral student HTML contract compiler
-        run: node --test scripts/tests/chapter-neutral-html-compiler.test.mjs
       - name: Lint
         run: npm run lint
       - name: Production build
