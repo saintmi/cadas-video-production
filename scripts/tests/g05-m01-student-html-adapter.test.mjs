@@ -29,7 +29,7 @@ describe("G05-M01 source adapter contract", () => {
         expect(embedded.packageCode).toBe("CADAS-G05-M01-" + entry.sessionId);
         expect(embedded.competencies).toEqual([contract.competencyCode]);
         expect(embedded.questions).toHaveLength(3);
-        for (const protocolMessage of ["CADAS_INIT", "CADAS_CHECKPOINT", "CADAS_DRAFTS_SYNC", "CADAS_SUBMISSION", "CADAS_COMPLETE", "CADAS_SUBMITTED"]) {
+        for (const protocolMessage of ["CADAS_INIT", "CADAS_CHECKPOINT", "CADAS_DRAFTS_SYNC", "CADAS_SUBMISSION", "CADAS_ASSESSMENT_RESULT"]) {
           expect(html).toContain(protocolMessage);
         }
         expect(html).toContain('id="cadas-finish"');
