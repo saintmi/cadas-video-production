@@ -20,44 +20,44 @@ const fixture = () => ({
       transfer: { prompt: "Buat contoh bilangan lain.", responseLabel: "Alasan" },
     },
   }],
- });
 });
 
 describe("chapter-neutral student HTML compiler", () => {
- it("compiles deterministic student HTML and content-hash manifest", () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
-  try {
-    const first = compileStudentHtmlContract(fixture(), path.join(root, "first"));
-    const second = compileStudentHtmlContract(fixture(), path.join(root, "second"));
-    expect(first.sourceSha256).toBe(second.sourceSha256);
-    expect(first.sessions[0].contentSha256).toBe(second.sessions[0].contentSha256);
-    const html = fs.readFileSync(path.join(root, "first", first.sessions[0].file), "utf8");
-    expect(html).toMatch(/cadas-session-id/);
-    expect(html).toMatch(/M01-C1-O1/);
-    expect(html).not.toMatch(/jawaban acuan|kunci guru|rubrik guru/i);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-});
+  it("compiles deterministic student HTML and content-hash manifest", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+    try {
+      const first = compileStudentHtmlContract(fixture(), path.join(root, "first"));
+      const second = compileStudentHtmlContract(fixture(), path.join(root, "second"));
+      expect(first.sourceSha256).toBe(second.sourceSha256);
+      expect(first.sessions[0].contentSha256).toBe(second.sessions[0].contentSha256);
+      const html = fs.readFileSync(path.join(root, "first", first.sessions[0].file), "utf8");
+      expect(html).toMatch(/cadas-session-id/);
+      expect(html).toMatch(/M01-C1-O1/);
+      expect(html).not.toMatch(/jawaban acuan|kunci guru|rubrik guru/i);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 
- it("fails closed when a teacher-only or unknown field enters the student contract", () => {
-  const input = fixture();
-  input.sessions[0].answerKey = "42";
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
-  try {
-    expect(() => compileStudentHtmlContract(input, root)).toThrow(/unsupported fields: answerKey/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
-});
+  it("fails closed when a teacher-only or unknown field enters the student contract", () => {
+    const input = fixture();
+    input.sessions[0].answerKey = "42";
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+    try {
+      expect(() => compileStudentHtmlContract(input, root)).toThrow(/unsupported fields: answerKey/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 
- it("rejects duplicate session identities", () => {
-  const input = fixture();
-  input.sessions.push({ ...input.sessions[0] });
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
-  try {
-    expect(() => compileStudentHtmlContract(input, root)).toThrow(/Invalid or duplicate sessionId/);
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
-  }
+  it("rejects duplicate session identities", () => {
+    const input = fixture();
+    input.sessions.push({ ...input.sessions[0] });
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "cadas-html-contract-"));
+    try {
+      expect(() => compileStudentHtmlContract(input, root)).toThrow(/Invalid or duplicate sessionId/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
