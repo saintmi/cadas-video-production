@@ -37,7 +37,7 @@ describe("chapter-neutral student HTML compiler", () => {
       const embedded = JSON.parse(html.match(/<script id="cadas-manifest" type="application\/cadas\+json">([\s\S]*?)<\/script>/)[1]);
       expect(embedded).toMatchObject({ schemaVersion: "1.0", packageCode: "CADAS-G05-M01-M01-C1-O1", version: "1.0.0", packageType: "core_learning", competencies: ["MAT-G05-M01-NUMBER-OPERATIONS"] });
       expect(embedded.questions.map((question) => question.id)).toEqual(["QREG1", "QREG2", "QREG3"]);
-      for (const protocolMessage of ["CADAS_INIT", "CADAS_CHECKPOINT", "CADAS_DRAFTS_SYNC", "CADAS_SUBMISSION", "CADAS_ASSESSMENT_RESULT"]) {
+      for (const protocolMessage of ["CADAS_INIT", "CADAS_CHECKPOINT", "CADAS_DRAFTS_SYNC", "CADAS_SUBMISSION", "CADAS_ASSESSMENT_RESULT", "CADAS_EVENT", "question.viewed"]) {
         expect(html).toContain(protocolMessage);
       }
       expect(html).toContain('id="cadas-finish"');
