@@ -4379,3 +4379,16 @@ This is structural evidence only. It does not replace independent mathematical r
 - No G05/G06R generic HTML builder was implemented in this checkpoint. The roadmap records the specific G04 coupling and the normalized compiler acceptance contract; implementation remains the next engineering slice.
 
 **Status:** Video #2205 6/7 PASS + HyperFrames IN_PROGRESS; latest roadmap head exact-head CI NOT YET OBSERVED; generic non-G04 HTML generation and academic/release gates remain open.
+
+
+## 24.75 — Finalization rerun: all CI jobs pass; generic HTML compiler still open (2026-12-21)
+
+- Re-polled Video Production CI run #2205 / 50711065771. All seven jobs completed SUCCESS: `verify`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `player-browser-smoke`, `hyperframes-container-smoke`, and `renderer-container-smoke`.
+- This confirms the tested PR head's repository regression and container/browser checks. It does not prove G05/G06R HTML generation, academic approval, student/teacher separation in a new chapter artifact, or a trial/release.
+- Re-read the G05-M01 and G04-M01 source dossiers. G04's compiler contract currently expects the G04 marker `## Canonical session map — authoritative 48-session allocation` and G04-specific delivery-map rows/focus definitions; G05-M01's source map has a different section/row shape. A generic adapter must parse normalized structured session records, not use broad regex substitutions or rename G04 IDs.
+- The G04 batch state fingerprint includes the G04 compiler, animated experience module, G04 shared delivery map and G04 planning file. A generic implementation must key fingerprints on the selected chapter adapter, normalized source, shared theme/assets and compiler version; it must retain safe concurrent output isolation so different chapter jobs do not overwrite a shared directory.
+- G05-M01 remains 32 candidate items mapped 10/12/10 and DRAFT AKADEMIK / REVIEW REQUIRED. Its teacher key/answer content must not enter student HTML. No generated G05 HTML was verified in this checkpoint.
+- No compiler source code was changed in this checkpoint: the available GitHub write path was used to update the roadmap only; avoid representing the architecture contract as an implemented builder.
+- PR #100 remains OPEN / UNMERGED; review submission list is empty at this checkpoint. No paid AI/media calls, production uploads, YouTube publication, deployment or production DB mutation were performed.
+
+**Status:** tested Video CI #2205 7/7 PASS; PR #100 OPEN; generic non-G04 HTML compiler NOT IMPLEMENTED; G05 academic/HTML/App/trial/release gates OPEN.
