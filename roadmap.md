@@ -4369,3 +4369,13 @@ This is structural evidence only. It does not replace independent mathematical r
 - No paid AI/media call, production upload, YouTube publication, deployment or production database mutation was performed.
 
 **Next execution gate:** deliver the normalized compiler contract and G04 adapter/regression first, then add G05-M01 adapter/fixture and verify exact generated artifact hashes. Do not claim G05/G06R HTML production until a real build and backtest artifact exists.
+
+
+## 24.74 — Final poll: HyperFrames CI still running, roadmap-head CI pending (2026-12-21)
+
+- Video run #2205 / 50711065771 remains **6/7 PASS + 1 IN_PROGRESS** at the final poll. The only running job is `hyperframes-container-smoke`, currently at the pinned HyperFrames renderer image build step; its MP4 render/audit steps have not yet completed. Do not call run #2205 green.
+- Exact-commit lookup for the new roadmap commit `2dc61037d76ad1479cf9c29691e96db57b7ce773` returned no pull_request workflow run at the time of this poll. A separate exact-head run is still required for that roadmap commit.
+- PR #100 remains OPEN / UNMERGED and the latest review list is empty. G05-M01 remains a 32-item candidate source map, not an academically approved or generated student HTML package.
+- No G05/G06R generic HTML builder was implemented in this checkpoint. The roadmap records the specific G04 coupling and the normalized compiler acceptance contract; implementation remains the next engineering slice.
+
+**Status:** Video #2205 6/7 PASS + HyperFrames IN_PROGRESS; latest roadmap head exact-head CI NOT YET OBSERVED; generic non-G04 HTML generation and academic/release gates remain open.
