@@ -39,7 +39,7 @@ for (const entry of manifest.sessions) {
   if (html.includes("new Set<string>") || html.includes("HTMLTextAreaElement")) {
     throw new Error(entry.sessionId + ": TypeScript annotation leaked into browser HTML");
   }
-  for (const match of html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+  for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (match[1].includes("application/cadas+json")) continue;
     new vm.Script(match[2], { filename: entry.sessionId + ".inline.js" });
   }
