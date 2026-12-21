@@ -4494,3 +4494,13 @@ This is structural evidence only. It does not replace independent mathematical r
 **Next:** inspect exact-head CI. Fix parser/contract findings without weakening the fail-closed student/teacher boundary. Once semantic parity passes, retain the legacy G04 builder for release and consider a separate visual/player compatibility gate before any migration.
 
 **Status:** G04 semantic parity backtest implemented; CI proof pending; legacy builder retained; G05-M01 academic/trial gates remain open.
+
+
+## 24.85 — G04 semantic parity verified on exact roadmap head (2026-12-21)
+
+- Video CI #2224 / run `50727683902` completed **7/7 PASS** on the workflow implementation commit. Its `verify` job ran `html:g04:contract-parity` and emitted `PASS_G04_SEMANTIC_CONTRACT_PARITY` with **36 canonical online sessions** across G04-M01 through G04-M09, preserving session IDs, objectives and guided/independent/transfer prompts while excluding teacher-only markers.
+- Exact latest-roadmap CI #2225 / run `50727706450` also completed **7/7 PASS** on roadmap head `b50076fe0db84c89919e35d2a28b08971dbf8a13`.
+- Semantic parity is now verified for the normalized student content contract. This does not claim visual/player byte parity or authorize replacing the established integrated G04 production builder.
+- G05-M01 remains DRAFT AKADEMIK — REVIEW REQUIRED; two-teacher/two-student trial and Full Release remain open. PR #100 remains OPEN / UNMERGED.
+
+**Status:** G04 semantic contract parity 36/36 PASS; Video exact-head CI #2225 7/7 PASS; legacy G04 builder retained; G05 academic/trial/release gates OPEN.
