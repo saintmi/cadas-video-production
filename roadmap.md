@@ -4638,3 +4638,15 @@ This is structural evidence only. It does not replace independent mathematical r
 - The HTML still contains textareas and canonical manifest but does not yet implement the App iframe parent-message checkpoint bridge. Do not claim checkpoint persistence inside the HTML itself; the current App API smoke tests checkpoint via API after launch.
   
 **Status:** Video CI 7/7 PASS; retained bundle and cross-repo hash sync PASS; canonical manifest registration path implemented in App but exact-head App CI not yet observed; production competency mapping PENDING; iframe bridge and O2/O3 full lifecycle OPEN; academic review/trials and Full Release OPEN.
+
+
+## 24.96 — Generated student HTML now implements the App player bridge (2026-12-21)
+
+- Added a parent-origin-bound player bridge to the chapter-neutral HTML compiler. It accepts `CADAS_INIT` only from its parent window with a non-opaque origin, restores QREG1–QREG3 drafts, accepts `CADAS_DRAFTS_SYNC`, and sends debounced `CADAS_CHECKPOINT` messages on textarea input.
+- Added a student-facing finish control. It sends a final checkpoint, one `CADAS_SUBMISSION` per canonical long-text question, and `CADAS_COMPLETE`. It handles `CADAS_ASSESSMENT_RESULT` and `CADAS_SUBMITTED` responses.
+- Added compiler and G05 adapter assertions for the protocol messages, accessible status region and finish control. Source HTML now contains both the canonical manifest and player bridge; this is intentionally a new artifact version with new SHA-256 values.
+- Intermediate Video CI #2248 / run `50749614086` failed at unit tests while the bridge template delimiters were being corrected. The corrected compiler was included in #2249 / run `50749686570`, whose verify job passed; the final test assertions are in the subsequent exact-head #2250 / run `50749745786`, still queued at time of update.
+- App CI #1042 / run `50749448750`: HTTP API, learning intelligence and browser journey passed. Validate failed only because the new polling assertion supplied unsupported `cache` in RequestInit. Removed that option in App commit `36b7664`; exact-head App CI is pending.
+- Next cross-repository gate: Video CI #2250 must pass and emit a fresh retained artifact; App fixtures must then be replaced from that exact artifact. App browser smoke must launch O1 and prove input -> checkpoint -> reload/resume -> submission -> completion through the actual iframe bridge. Do not reuse the previous no-bridge artifact or hashes.
+
+**Status:** bridge source and protocol tests implemented; final exact-head Video CI PENDING; new retained artifact PENDING; App fixture refresh and real iframe journey PENDING; O2/O3 full lifecycle PENDING; production competency mapping, academic review and teacher/student trials OPEN.
