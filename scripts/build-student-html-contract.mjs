@@ -127,15 +127,21 @@ const playerBridgeScript = String.raw`(() => {
       if (finish && Object.values(taskToQuestion).every(questionId => submittedQuestionIds.has(questionId))) finish.disabled = true;
     }
   });
-  for (const field of document.querySelectorAll("textarea[name]")) {
-    field.addEventListener("focus", () => {
-      if (!initialized) return;
-      send({
-        type: "CADAS_EVENT",
-        eventType: "question.viewed",
-        payload: { questionId: taskToQuestion[field.name] },
-      });
+  const viewedQuestions = new Set<string>();
+  const sendQuestionViewed = (field: HTMLTextAreaElement) => {
+    if (!initialized) return;
+    const questionId = taskToQuestion[field.name];
+    if (typeof questionId !== "string" || viewedQuestions.has(questionId)) return;
+    viewedQuestions.add(questionId);
+    send({
+      type: "CADAS_EVENT",
+      eventType: "question.viewed",
+      payload: { questionId },
     });
+  };
+  for (const field of document.querySelectorAll("textarea[name]")) {
+    field.addEventListener("focusin", () => sendQuestionViewed(field));
+    field.addEventListener("click", () => sendQuestionViewed(field));
     field.addEventListener("input", () => {
       if (!initialized) return;
       if (checkpointTimer) clearTimeout(checkpointTimer);
