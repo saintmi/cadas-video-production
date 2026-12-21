@@ -23,7 +23,9 @@ describe("G05-M01 source adapter contract", () => {
       for (const entry of manifest.sessions) {
         const html = fs.readFileSync(path.join(root, entry.file), "utf8");
         expect(html).toContain(entry.sessionId);
-        const embedded = JSON.parse(html.match(/<script id="cadas-manifest" type="application\\/cadas\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+        const marker = '<script id="cadas-manifest" type="application/cadas+json">';
+        expect(html).toContain(marker);
+        const embedded = JSON.parse(html.split(marker)[1].split("</script>")[0]);
         expect(embedded.packageCode).toBe("CADAS-G05-M01-" + entry.sessionId);
         expect(embedded.competencies).toEqual([contract.competencyCode]);
         expect(embedded.questions).toHaveLength(3);
