@@ -128,6 +128,14 @@ const playerBridgeScript = String.raw`(() => {
     }
   });
   for (const field of document.querySelectorAll("textarea[name]")) {
+    field.addEventListener("focus", () => {
+      if (!initialized) return;
+      send({
+        type: "CADAS_EVENT",
+        eventType: "question.viewed",
+        payload: { questionId: taskToQuestion[field.name] },
+      });
+    });
     field.addEventListener("input", () => {
       if (!initialized) return;
       if (checkpointTimer) clearTimeout(checkpointTimer);
