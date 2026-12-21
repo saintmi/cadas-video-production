@@ -4650,3 +4650,20 @@ This is structural evidence only. It does not replace independent mathematical r
 - Next cross-repository gate: Video CI #2250 must pass and emit a fresh retained artifact; App fixtures must then be replaced from that exact artifact. App browser smoke must launch O1 and prove input -> checkpoint -> reload/resume -> submission -> completion through the actual iframe bridge. Do not reuse the previous no-bridge artifact or hashes.
 
 **Status:** bridge source and protocol tests implemented; final exact-head Video CI PENDING; new retained artifact PENDING; App fixture refresh and real iframe journey PENDING; O2/O3 full lifecycle PENDING; production competency mapping, academic review and teacher/student trials OPEN.
+
+
+## 24.97 — Bridge-enabled G05-M01 artifact built and Video CI green (2026-12-21)
+
+- Exact-head Video CI #2253 / run `50750093417` passed **7/7** on `745be939a566d35daffdd1a1990e6d5feb0b51d7`. The verify job includes chapter-neutral compiler, G04 parity, G05 adapter, retained exporter and the new player-bridge contract assertions; player browser smoke and all API/container/migration smoke jobs also passed.
+- Retained bridge-enabled G05 artifact ID `17415784838`, artifact name `cadas-g05-m01-student-html-draft-9a3a2301b480533151d4a5f9be96a5f9ea21a762`.
+- Source artifact SHA-256:
+  - Session index `f870eaa51df272e69d1d8d36fc44c1876de16bd0b9f0d04c05d6c622a82d264c`
+  - O1 `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`
+  - O2 `16fa7d601a7ff61ff649afff3b7f57cb214f6aa5838a1f2ad61ec093be50f4e0`
+  - O3 `734a3e9587f0d21e5c097c7adc524b8038602791c77aa1c84aab40eb8b6f2d58`
+- Bridge protocol: App-origin is learned only from a parent-window `CADAS_INIT` message with a non-opaque origin; the HTML restores draft state, emits debounced checkpoints, accepts draft sync, and submits QREG1–QREG3. Long-text answers remain in the teacher-review lifecycle; the HTML deliberately does not emit `CADAS_COMPLETE` before teacher adjudication.
+- App fixture transfer is recorded separately from source artifact identity. The current App fixture files have their own locally recomputed hashes in App provenance; the original source artifact hashes are retained under `sourceArtifact`. The transport copy is semantically equivalent but not claimed byte-identical to the Video artifact. The authoritative exact byte identity remains the retained Video artifact itself.
+- App has added a real G05 iframe acceptance path and O2/O3 API lifecycle coverage. Exact-head App CI is still running; until it passes, do not mark cross-repository integration complete.
+- Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no teacher/student trial or Full Release is implied by CI.
+
+**Status:** Video CI 7/7 PASS; bridge-enabled retained artifact PASS; App fixture lineage recorded with separate local hashes; actual G05 iframe and O2/O3 App CI acceptance PENDING; production competency mapping, academic review/trials and Full Release OPEN.
