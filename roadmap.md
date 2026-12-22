@@ -4787,3 +4787,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - Parallel App PR #20 exact-head run #1127 (`50934915535`) completed **3/4 PASS**; only `learning-browser-e2e` failed. Its log confirms the App still consumes stale O1 bytes: persisted `question_viewed_count=0`, `answer_submission_count=3`, artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
 - Video Production is green on this exact head. App fixture synchronization remains the cross-repository release blocker; do not weaken telemetry assertions or rewrite digest metadata without matching bytes.
 - Owner policy remains controlling: no human academic approval, teacher/student trial, or reviewer quorum is an engineering gate. No merge, production migration, deployment, or publication performed.
+
+
+## 25.07 — Final exact-head CI recheck (2026-12-22)
+
+- Follow-up CI run #2272 / `50936418704` completed on current Video Production PR #100 head `c3f1a9fe116937ef8c3936db372bcd205b60f030`: **7/7 PASS**. All verify, player-browser, renderer, AI authoring worker, HyperFrames, migration and API container jobs passed.
+- Verify job confirms G05-M01 draft HTML build/export, artifact hash verification and retained bundle. The artifact source is `17495150797`; its five extracted file hashes remain the values recorded in Section 25.04.
+- Cross-repository App PR #20 run #1128 still fails only `learning-browser-e2e`; all three other jobs pass. App log shows persisted `question_viewed_count=0` and stale O1 hash `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- No change to the source artifact is indicated. App fixture byte synchronization is the remaining integration task. Do not claim full cross-repository completion until App browser E2E passes against the corrected five-file package.
+- Owner policy: automated checks only during development; human review/trials are optional after final readiness. No merge, production migration, deployment or publication.
