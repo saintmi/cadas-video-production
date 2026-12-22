@@ -4921,3 +4921,13 @@ This is structural evidence only. It does not replace independent mathematical r
 - App PR #20 code head 1988cea2862f87131d51c0c9245e29d1f3e082c6 completed exact-head run #1154 / 51049964220 **4/4 PASS**: validate, learning-http-api, learning-intelligence, and learning-browser-e2e. App roadmap Section 10.128 records the five-file hashes and test evidence.
 - Video PR #100 latest code head 473959c287d6acdd5a15388dd4a65c03507ecbc7 completed run #2286 / 51044803352 **7/7 PASS**. The subsequent roadmap-only commit does not change code or artifact output.
 - **G05-M01 cross-repository fixture import and question-view telemetry blocker: CLOSED.** Both PRs remain OPEN and unmerged. No production migration, deployment, publication, or human academic approval/trial gate is required for this engineering closeout.
+
+## 25.23 — Paired App readiness and production blocker audit — 22 December 2026
+
+- Paired App PR #20 exact head `388a52a3793a0dbc1508f92d6e01009c51221b1f` completed CADAS CI #1155 / `51050432573` **4/4 PASS**. The five G05-M01 fixture files are imported and byte-identical to the source artifact; O1/O2/O3 same-artifact registration-to-teacher-review lifecycle passed in disposable CI, and the browser test asserts persisted teacher/student viewed and submission activity counters.
+- Video PR #100 exact head `7cdbe80fecc1de10c12c83a97d06d215f66bdb57` completed CI #2288 / `51050471507` **7/7 PASS**. Video and App PRs remain OPEN and unmerged.
+- This closes the G05-M01 cross-repository transfer and automated engineering-test blocker. App is ready for automated CI validation; the current PR SHA does not yet have a Vercel preview deployment. The current production Vercel alias still points to old main SHA `666fb4a8edd392675835782e13856e87a66f248c`.
+- Read-only production Neon inspection found the ledger still at migration 0021; the three Trial tables and four Trial columns required by migration 0022 are absent. Production lookup also found no competency row for manifest code `MAT-G05-M01-NUMBER-OPERATIONS`. These are live production prerequisites, not failures of the disposable CI fixture.
+- Remaining App gates are: (1) owner-authorized isolated preview or local test environment for hands-on click-through; (2) establish the correct production G05 competency mapping; (3) fresh backup and owner-authorized migration 0022 with post-migration/RLS verification before deploying the intended SHA; (4) production smoke checks after deployment.
+- Provenance continues to label G05-M01 `DRAFT_AKADEMIK_REVIEW_REQUIRED`. This is truthful content status, not an engineering blocker or a requirement for third-party human review. No academic approval is claimed.
+- No production migration, deployment, package publication, or merge was performed.
