@@ -4883,3 +4883,9 @@ This is structural evidence only. It does not replace independent mathematical r
 - Latest App exact-head run #1139 completed **3/4 PASS**; browser E2E still records `question_viewed_count=0` with three answer submissions. Therefore the video pipeline is green but the cross-repository G05-M01 integration is not final.
 - App's five fixture files have not been imported as a verified byte-for-byte commit. Closeout remains contingent on exact five-file transfer, remote SHA-256 verification, App persisted question-view telemetry, and App 4/4 PASS.
 - PR #100 remains OPEN. No merge, deployment, production migration, or publication. No teacher/student trial or academic approval gate is introduced into engineering finalization.
+
+
+## 25.19 — Final paired CI checkpoint — 22 December 2026
+- Latest verified Video Production run #2283 (`51040962772`) completed **7/7 PASS** on head `45c37c4f81fb1f2bbc116c6b001351c99b761d3d`. The subsequent roadmap-only commit records the same result; no newer Video code change was made in this session.
+- Paired App run #1140 completed **3/4 PASS** on exact head `62e8a134d42c712a2df8a4b726394a859afd3f7f`; browser E2E remains failed because the G05-M01 fixture package in App is stale and persisted question-view count is zero.
+- Video pipeline technical checks are green, but end-to-end App integration is not complete. Keep PR #100 OPEN and do not merge/deploy/publish pending the App integration gate.
