@@ -4760,3 +4760,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - The `verify` job includes the generated-inline-script parser guard and the G05 mapping/content audit checks.
 - Next technical action after this run: verify the retained corrected bundle is generated from this exact source head and reconcile the App fixture wrapper contract before any byte replacement. Do not manually edit artifact hashes.
 - No merge, production migration, deployment, publication, or human approval is implied by this checkpoint.
+
+
+## 25.04 — Exact-head CI closure and retained artifact proof (2026-12-22)
+
+- PR #100 exact current head `c9adf9fbbad63459c9a96fdb8248242130ce9898` completed workflow run #2269 (`50933627275`) with **7/7 PASS**: verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- Retrieved retained artifact `cadas-g05-m01-student-html-draft-d6854f82661d8432e18e0c6266529df84b2f11a9` (artifact ID `17495150797`, 9,644 bytes). ZIP inventory is exactly package-provenance.json, session-index.json, and O1/O2/O3 HTML.
+- Independently inspected the extracted artifact: O1 SHA-256 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`. O1 contains the repaired question.viewed bridge and focusin/click listeners; no leaked TypeScript tokens.
+- This closes Video Production CI for the current PR head. App fixture synchronization remains downstream and is not implied by this repository's PASS.
+- Owner policy remains: no human academic approval, teacher/student trial, or reviewer quorum during engineering development. No merge, production migration, deployment, or publication performed.
