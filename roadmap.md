@@ -4735,3 +4735,18 @@ This is structural evidence only. It does not replace independent mathematical r
 - Next integration gate: replace App's O1/O2/O3 fixture bytes and both metadata files from this exact generated bundle, then rerun App PR #20 exact-head CI. Do not manually edit SHA values independently of the bytes.
 
 **Status:** Corrected retained bundle generated and internally verified; Video full CI partially green but still running at checkpoint; App cross-repo fixture synchronization and exact-head browser rerun OPEN; academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; teacher/student trials and production approval remain gated.
+
+
+## 25.03 — OWNER DIRECTIVE: no human-review gates during development (2026-12-22)
+
+**This section is the controlling policy and supersedes every earlier roadmap statement that makes academic approval, external review, teacher/student trials, reviewer sign-off, human approval, or trial quorum a prerequisite for development, technical completion, CI, integration, or continued production work.**
+
+- There is no required teacher trial, student trial, external academic review, independent reviewer, reviewer UI action, or two-teacher/two-student quorum during development or technical finalization.
+- All human/academic decisions and responsibility are exclusively the project owner's responsibility. Do not request, simulate, invent, or wait for third-party human approvals as a development gate.
+- Teacher/student trials may be considered by the owner only after the application and learning materials are genuinely final. They are post-finalization activities, never blockers for building, testing, fixing, integrating, or preparing the system.
+- Continue to use automated deterministic validation, content consistency checks, runtime/browser tests, security tests, artifact/hash integrity, and CI as engineering evidence. These are not human approval gates.
+- Keep provenance/status metadata factually accurate; do not falsely label content academically approved. A draft label is descriptive metadata, not permission to block development. The owner alone decides final academic disposition.
+- Any prior roadmap wording such as "two teacher plus two student trials required", "qualified independent academic review required", "human approval required before development/closure", or equivalent is retired as an active requirement. Historical entries remain only as records of superseded policy and must not be used to stop current work.
+- Continue G05-M01 technical integration immediately: canonical artifact/fixture sync, browser event telemetry, checkpoint/resume, O1/O2/O3 lifecycle, exact-head CI, and roadmap evidence. No need to wait for human trials.
+
+**Status:** Owner directive applied. Development and technical finalization have no human-review/trial gate. Post-finalization human evaluation is solely owner-controlled.
