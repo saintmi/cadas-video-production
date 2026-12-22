@@ -4750,3 +4750,13 @@ This is structural evidence only. It does not replace independent mathematical r
 - Continue G05-M01 technical integration immediately: canonical artifact/fixture sync, browser event telemetry, checkpoint/resume, O1/O2/O3 lifecycle, exact-head CI, and roadmap evidence. No need to wait for human trials.
 
 **Status:** Owner directive applied. Development and technical finalization have no human-review/trial gate. Post-finalization human evaluation is solely owner-controlled.
+
+
+## 25.03 — Owner policy and exact-head CI checkpoint (2026-12-22)
+
+- Reconfirmed controlling owner directive: human academic approval, external review, teacher/student trials, and trial quorum are not development or technical-finalization gates. They may occur only after the app and materials are final, solely at the owner's discretion.
+- PR #100 remains OPEN on exact head `6def6cbff890b5321f825b7e34e790b100c28a55`. Exact-head workflow run `50933326271` (#2268) is still in progress at this checkpoint.
+- Five of seven jobs have completed PASS: `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `verify`, and `api-container-smoke`. `hyperframes-container-smoke` and `database-migration-smoke` remain in progress. Do not label the run fully green until both finish successfully.
+- The `verify` job includes the generated-inline-script parser guard and the G05 mapping/content audit checks.
+- Next technical action after this run: verify the retained corrected bundle is generated from this exact source head and reconcile the App fixture wrapper contract before any byte replacement. Do not manually edit artifact hashes.
+- No merge, production migration, deployment, publication, or human approval is implied by this checkpoint.
