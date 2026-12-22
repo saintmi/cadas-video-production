@@ -4845,3 +4845,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - Roadmap commit `eea03ae3b15cad04f0aa257d389a111cad9a581a` triggered CI run #2278 / `50944761222` on this exact head. Completed **7/7 PASS**: renderer, AI authoring worker, HyperFrames, player browser, database migration, API, and verify.
 - PR #100 remains OPEN and unmerged. Video-side container/browser checks are green on the latest roadmap head. Cross-repository App integration remains blocked by the stale fixture package recorded in the App roadmap.
 - Continue with complete five-file App fixture import and exact-head App browser verification. Do not merge, deploy, publish, or migrate production as part of this engineering checkpoint.
+
+
+## Parallel finalization checkpoint — 22 December 2026 (Section 25.14)
+- Latest PR #100 head verified: `7803f68f22e7912e0241f84086a82020e8872b8e`; exact-head CI run #2279 / `50975894714` completed **7/7 PASS** (verify, API container, HyperFrames, renderer, player browser, AI authoring worker, database migration).
+- PR #100 remains OPEN and unmerged. This checkpoint confirms Video Production CI only; cross-repository App fixture integration remains open.
+- The corrected G05-M01 bundle available in the current execution environment was revalidated: all five expected files match their published SHA-256 values; O1 contains the question-view bridge markers/listeners. This is source-bundle validation, not proof of import into the App repository.
+- Owner policy remains: no teacher/student trials, external academic reviewer, or human approval is an engineering gate. Automated integrity and CI/browser evidence are the development gates. Human review is post-finalization and owner-discretionary only.
+- Next gate remains byte-for-byte import of all five bundle files into the App fixture directory, then exact-head App CI proving persisted `question_viewed_count > 0`. No merge, production migration, deployment, or publication is authorized by this checkpoint.
