@@ -4861,3 +4861,10 @@ This is structural evidence only. It does not replace independent mathematical r
 - Paired App PR #20 exact-head run #1136 is still **3/4 PASS**, with only learning-browser-e2e failing. Its log proves three answer submissions, zero viewed events, and stale persisted O1 SHA. The upstream Video Production green result does not prove cross-repository integration.
 - The artifact has been retrieved and verified locally, but the five files have not yet been imported into App fixture paths. Record this as the remaining cross-repository handoff blocker; do not mark integration complete until remote Git blobs match all five hashes and App exact-head CI proves nonzero persisted question views and **4/4 PASS**.
 - PR #100 remains OPEN and unmerged. No merge, deployment, production migration, or publication. No human trial/reviewer/approval gate is introduced; human evaluation remains post-finalization and owner-discretionary.
+
+
+## 25.16 — Paired App exact-head recheck after roadmap update — 22 December 2026
+- Video Production PR #100 remains OPEN. Run #2280 / `50985275487` on code head `28aae1baa4cfaf751ac9043a4d5612070d3c9fe3` remains **7/7 PASS**. The five-file G05-M01 artifact source bundle from this run remains locally verified.
+- App PR #20's roadmap-only head `e2047f885b094dacade2cdf5a7d990ec6cf928ac` triggered run #1137 / `50986400867`, which completed **3/4 PASS**. Browser E2E still recorded three successful answer submissions but zero viewed events; DB retained stale artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Therefore the upstream artifact is verified and Video CI is green, but the cross-repository import is not complete. No claim of App integration readiness is permitted until five exact remote fixture hashes and browser persistence are proven.
+- Next execution gate is the byte-exact five-file Git tree update on App PR #20, followed by App CI 4/4 and a fresh paired-repository status check. Keep PRs open; no merge, deployment, production migration, or publication. Human trials/approval remain post-finalization and owner-discretionary only.
