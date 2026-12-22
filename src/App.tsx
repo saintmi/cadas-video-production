@@ -73,13 +73,13 @@ export default function App() {
         <div className="heading"><b>Validation findings</b><small>{report.findings.length} finding(s) · P0 {report.summary.p0} / P1 {report.summary.p1} / P2 {report.summary.p2}</small></div>
         {report.findings.length === 0 ? <div className="success"><CheckCircle2/> Manifest checks passed. Ini belum merupakan persetujuan akademik atau izin full render.</div> : report.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p>{finding.sceneId&&<small>Scene: {finding.sceneId}</small>}</div></div>)}
         <div className="notice"><ShieldCheck/> Pemeriksaan isi visual memerlukan export/OCR per halaman. Lolos manifest tidak membuktikan kebenaran rumus, diagram, atau kecocokan semantik Canva.</div>
-      </section> : <section className="panel">
+      </section> : page === "live" ? <LiveE2EPanel/> : <section className="panel">
         <div className="heading"><div><small>ACTUAL ARTIFACT AUDIT RULES</small><h3>MP4 audit evidence</h3><p>Uji metadata FFprobe, decode penuh, frame sampling, dan metrik audio.</p></div><b className={postReport.status === "PASS" ? "pass" : "fail"}>{postReport.status}</b></div>
         <label htmlFor="postrender">Post-render audit input JSON</label><textarea id="postrender" value={postRaw} onChange={event => setPostRaw(event.target.value)} spellCheck={false}/>
         <div className="heading"><b>Audit findings</b><small>{postReport.findings.length} finding(s) · P0 {postReport.summary.p0} / P1 {postReport.summary.p1} / P2 {postReport.summary.p2}</small></div>
         {postReport.findings.length === 0 ? <div className="success"><CheckCircle2/> Probe fixture passed. Ini belum membuktikan MP4 nyata telah diperiksa.</div> : postReport.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p></div></div>)}
         <div className="notice"><ScanEye/> Worker sudah dapat memeriksa MP4 aktual melalui FFprobe/FFmpeg dan menghitung SHA-256. Halaman UI ini masih memakai fixture JSON dan belum terhubung ke API/worker; status PASS di sini bukan hasil audit berkas nyata.</div>
-      </section> : page === "live" ? <LiveE2EPanel/>}
+      </section>}
       <footer>CADAS VIDEO · PRODUCTION SOURCE OF TRUTH · 2026</footer>
     </main>
   </div>;
