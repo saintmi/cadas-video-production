@@ -4868,3 +4868,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - App PR #20's roadmap-only head `e2047f885b094dacade2cdf5a7d990ec6cf928ac` triggered run #1137 / `50986400867`, which completed **3/4 PASS**. Browser E2E still recorded three successful answer submissions but zero viewed events; DB retained stale artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
 - Therefore the upstream artifact is verified and Video CI is green, but the cross-repository import is not complete. No claim of App integration readiness is permitted until five exact remote fixture hashes and browser persistence are proven.
 - Next execution gate is the byte-exact five-file Git tree update on App PR #20, followed by App CI 4/4 and a fresh paired-repository status check. Keep PRs open; no merge, deployment, production migration, or publication. Human trials/approval remain post-finalization and owner-discretionary only.
+
+
+## 25.17 — Latest exact-head CI recheck during paired finalization — 22 December 2026
+- PR #100 remains OPEN at head `f8473f3c256be247e1df3c935f1aeb61dd38e4f4`. Exact-head workflow #2282 / run `51040092968` completed **7/7 PASS**: HyperFrames container, player browser, AI authoring worker, renderer container, API container, verify, and database migration smoke.
+- This confirms the latest Video Production roadmap head is green. G05-M01 source artifact integrity remains validated for the five-file ZIP documented in Sections 25.15–25.16.
+- Cross-repository integration is not complete: App PR #20 exact-head run #1138 is 3/4 PASS and browser E2E still records zero question views with three answer submissions. App fixture files have not been committed as a byte-for-byte import.
+- Continue paired closeout by completing exact five-file App fixture import, SHA-256 remote verification, and App 4/4 PASS with persisted `question_viewed_count > 0`. Do not equate upstream Video green with App integration readiness.
+- No merge, production migration, deployment or publication. Human review/trials remain post-finalization and owner-discretionary, not engineering gates.
