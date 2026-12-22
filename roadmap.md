@@ -4896,3 +4896,19 @@ This is structural evidence only. It does not replace independent mathematical r
 - Video Production technical CI is green on the latest head. G05-M01 artifact source ZIP and all five source-file SHA-256 values are recorded in the paired App roadmap checkpoint.
 - End-to-end App integration is **not closed**: PR #20 current head CI #1141 is 3/4 PASS, browser E2E fails at the offline checkpoint authoritative-state assertion, and the five source files have not been committed byte-for-byte to App fixture. Video green must not be interpreted as cross-repository integration success.
 - Maintain PR #100 OPEN. App closeout remains gated by exact fixture import, remote SHA-256 verification, persisted question-view telemetry, and exact-head App CI 4/4 PASS. No merge, deployment, production migration, publication, or human approval gate.
+
+## 25.21 — G05-M01 five-file App import and integrity verification — 22 December 2026
+
+- Corrected the prior status in Sections 25.08–25.20: the five-file G05-M01 package is now present in the App PR #20 fixture directory and has been verified against the exact source artifact from this repository.
+- Source: Video Production run #2280 / `50985275487`, source commit `28aae1baa4cfaf751ac9043a4d5612070d3c9fe3`, artifact ID `17516248442`, ZIP SHA-256 `24f1fa162096addb1721f6d662bc334f28a65cf7380d0dbacd3464775c56cc5a`.
+- App fixture paths:
+  - `scripts/fixtures/g05-m01/package-provenance.json`
+  - `scripts/fixtures/g05-m01/session-index.json`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O1.html`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O2.html`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O3.html`
+- Independently computed SHA-256 from the remote App Git blobs matches the source artifact for all five files: provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`.
+- The imported O1/O2/O3 HTML contains the trusted `CADAS_INIT` handshake and emits `CADAS_EVENT` / `question.viewed` on question-field focus/click. The App browser backtest exercises teacher and student trial journeys and asserts persisted `question_viewed_count >= 1`; no telemetry assertion was weakened.
+- Video Production PR #100 remains OPEN. Latest exact-head run #2286 / `51044803352` on code head `473959c287d6acdd5a15388dd4a65c03507ecbc7` completed **7/7 PASS** across verify, API, renderer, HyperFrames, AI authoring worker, player browser, and database migration smoke.
+- Paired App PR #20 has the exact five-file import committed; the latest App browser test exposed a student-trial iframe initialization timing gap after the teacher flow and persisted activity path were exercised. A test-only readiness wait now waits for the trusted `CADAS_INIT` status before student interaction. Exact-head App CI is running; do not report App 4/4 until the current head completes successfully.
+- PRs remain OPEN and unmerged. No production migration, deployment, publication, or human approval/trial gate is part of this engineering closeout.
