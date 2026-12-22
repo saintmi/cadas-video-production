@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, AudioLines, CheckCircle2, Clapperboard, FileCheck2, Film, Palette, ShieldCheck, AlertCircle, ScanEye } from "lucide-react";
 import { validateManifest } from "./domain/validator";
+import LiveE2EPanel from "./LiveE2EPanel";
 import { auditRenderedMedia, type PostRenderAuditInput } from "./domain/post-render-audit";
 
 const sampleManifest = {
@@ -23,7 +24,7 @@ const samplePostRender: PostRenderAuditInput = {
   fullDecodeSucceeded: true, blackFrameCount: 0, frozenFrameCount: 0, audioPeakDbfs: -1.2, audioSilenceRatio: 0.02
 };
 
-type Page = "overview" | "backtest" | "postrender";
+type Page = "overview" | "backtest" | "postrender" | "live";
 export default function App() {
   const [page, setPage] = useState<Page>("overview");
   const [raw, setRaw] = useState(() => {
@@ -45,13 +46,14 @@ export default function App() {
       <button className={page === "overview" ? "active" : ""} onClick={() => setPage("overview")}><Activity/> Overview</button>
       <button className={page === "backtest" ? "active" : ""} onClick={() => setPage("backtest")}><ShieldCheck/> Pre-render Backtest</button>
       <button className={page === "postrender" ? "active" : ""} onClick={() => setPage("postrender")}><ScanEye/> Post-render Audit</button>
+      <button className={page === "live" ? "active" : ""} onClick={() => setPage("live")}><Clapperboard/> Live Render E2E</button>
       <hr/><label>CONNECTED SERVICES</label>
       <p><Palette/> Canva <em>Adapter contract tested</em></p>
       <p><AudioLines/> CADAS Audio <em>WAV inspector tested</em></p>
       <footer>P0–P4 FOUNDATION · DEVELOPMENT</footer>
     </aside>
     <main>
-      <header><div><small>LEARNING VIDEO PRODUCTION</small><h1>{page === "overview" ? "Production overview" : page === "backtest" ? "Pre-render backtest" : "Post-render audit"}</h1></div><span>DEVELOPMENT</span></header>
+      <header><div><small>LEARNING VIDEO PRODUCTION</small><h1>{page === "overview" ? "Production overview" : page === "backtest" ? "Pre-render backtest" : page === "live" ? "Live render E2E" : "Post-render audit"}</h1></div><span>DEVELOPMENT</span></header>
       {page === "overview" ? <>
         <section className="intro"><div><h2>Quality before volume.</h2><p>Setiap video harus lolos pemeriksaan isi, visual, narasi, dan timing sebelum full render.</p></div><button className="gold" onClick={() => setPage("backtest")}><FileCheck2/> Jalankan backtest</button></section>
         <section className="metrics">
@@ -77,7 +79,7 @@ export default function App() {
         <div className="heading"><b>Audit findings</b><small>{postReport.findings.length} finding(s) · P0 {postReport.summary.p0} / P1 {postReport.summary.p1} / P2 {postReport.summary.p2}</small></div>
         {postReport.findings.length === 0 ? <div className="success"><CheckCircle2/> Probe fixture passed. Ini belum membuktikan MP4 nyata telah diperiksa.</div> : postReport.findings.map((finding,index)=><div className="finding" key={finding.code+index}><AlertCircle/><div><b>{finding.code} · {finding.severity}</b><p>{finding.message}</p></div></div>)}
         <div className="notice"><ScanEye/> Worker sudah dapat memeriksa MP4 aktual melalui FFprobe/FFmpeg dan menghitung SHA-256. Halaman UI ini masih memakai fixture JSON dan belum terhubung ke API/worker; status PASS di sini bukan hasil audit berkas nyata.</div>
-      </section>}
+      </section> : page === "live" ? <LiveE2EPanel/>}
       <footer>CADAS VIDEO · PRODUCTION SOURCE OF TRUTH · 2026</footer>
     </main>
   </div>;
