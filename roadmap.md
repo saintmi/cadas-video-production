@@ -4889,3 +4889,10 @@ This is structural evidence only. It does not replace independent mathematical r
 - Latest verified Video Production run #2283 (`51040962772`) completed **7/7 PASS** on head `45c37c4f81fb1f2bbc116c6b001351c99b761d3d`. The subsequent roadmap-only commit records the same result; no newer Video code change was made in this session.
 - Paired App run #1140 completed **3/4 PASS** on exact head `62e8a134d42c712a2df8a4b726394a859afd3f7f`; browser E2E remains failed because the G05-M01 fixture package in App is stale and persisted question-view count is zero.
 - Video pipeline technical checks are green, but end-to-end App integration is not complete. Keep PR #100 OPEN and do not merge/deploy/publish pending the App integration gate.
+
+
+## 25.20 — Paired finalization status — 22 December 2026
+- PR #100 current head `c310961346c2cc44d020ae36c57093265fb5da2d`; exact-head CI #2285 / run `51043296806` completed **7/7 PASS**: API, HyperFrames, renderer, player browser, database migration, verify, and AI authoring worker.
+- Video Production technical CI is green on the latest head. G05-M01 artifact source ZIP and all five source-file SHA-256 values are recorded in the paired App roadmap checkpoint.
+- End-to-end App integration is **not closed**: PR #20 current head CI #1141 is 3/4 PASS, browser E2E fails at the offline checkpoint authoritative-state assertion, and the five source files have not been committed byte-for-byte to App fixture. Video green must not be interpreted as cross-repository integration success.
+- Maintain PR #100 OPEN. App closeout remains gated by exact fixture import, remote SHA-256 verification, persisted question-view telemetry, and exact-head App CI 4/4 PASS. No merge, deployment, production migration, publication, or human approval gate.
