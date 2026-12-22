@@ -4970,3 +4970,24 @@ This is structural evidence only. It does not replace independent mathematical r
 - **Real API-backed generator / render job manual E2E:** NOT READY; requires isolated non-production runtime configuration and dependencies.
 - **Actual lesson MP4 / production runtime / YouTube publication:** NOT COMPLETE.
 - PR #100 remains OPEN. No merge, production deployment, production DB migration, worker activation, or YouTube publication occurred.
+
+
+## 25.26 — Latest exact-head CI and refreshed owner Preview — 22 December 2026
+
+### Verified engineering CI
+- PR #100 head `b67a30ab33fab67dafcbb3773455de22d55d4056` completed exact-head CI run #2292 / `51059257791` with **7/7 PASS**.
+- All seven jobs passed: `verify`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `hyperframes-container-smoke`, `player-browser-smoke`, and `renderer-container-smoke`.
+- The database job exercised disposable PostgreSQL migration/replay, schema and RLS, queue lifecycle, disposable S3-compatible storage, durable worker execution, expired-lease recovery and transactional outbox. HyperFrames and FFmpeg produced synthetic smoke output; these are not final instructional lesson media.
+- Paired CADAS App PR #20 latest verified exact-head run #1157 / `51056922971` remains **4/4 PASS**. Cross-repository G05-M01 fixture and telemetry closeout remains recorded in Sections 25.21–25.23.
+
+### Refreshed Preview deployment
+- Created a new Vercel Preview for the exact PR #100 head `b67a30ab33fab67dafcbb3773455de22d55d4056`: deployment `dpl_DSErRzzRimBfUuwrZx3LB6vpbyet`, URL https://cadas-video-production-pfcjpcitk-appmi.vercel.app.
+- The deployment is confirmed as **BUILDING** at this checkpoint. Frontend Vite build completed successfully and the API container build reached its server TypeScript compilation step; deployment is not yet READY. Recheck before giving the owner a final manual UI link.
+- The branch Preview environment inventory remains empty. Production-only secrets were not copied. The deployment-scoped ignored-build override is used only for this deployment and does not persistently alter Vercel project settings.
+
+### Readiness boundary
+- Automated CI: **GREEN, 7/7** on the exact head above.
+- Current-head Preview: **BUILDING**, not yet available for a verified manual session.
+- Real API-backed render-job E2E remains blocked on isolated non-production runtime configuration: dedicated DB and least-privilege runtime identities, OIDC/API context, private object storage and secrets. No new Neon project/branch or persistent storage was provisioned without owner authorization.
+- Real instructional video still requires actual Charon narration and approved visual source assets, scene/audio synchronization, subtitles/checkpoints, MP4 decode/audio QA, manifest hashes and retained QA evidence. Synthetic smoke MP4s do not satisfy this.
+- No production DB migration, production deployment, worker activation, YouTube upload/publication, PR merge, or human academic approval gate was performed or introduced. Academic disposition remains owner-controlled and is not an engineering blocker.
