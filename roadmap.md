@@ -5018,3 +5018,25 @@ This is structural evidence only. It does not replace independent mathematical r
 - The current Studio UI still contains static backtest/post-render fixtures and is not yet wired to create projects, manifests, validation runs, render jobs and artifact listings through the API. Build and verify that live operator flow after the identity contract is resolved.
 - The live worker E2E uses synthetic assets. Real lesson completion still requires actual Charon narration, Canva/visual source assets, scene/audio mapping, timed subtitles/checkpoints, real lesson MP4 QA and artifact verification.
 - No production database/schema migration, production secret change, PR merge, production deployment, public YouTube upload, or academic approval gate was performed. Human academic review remains owner-controlled and does not block engineering.
+
+
+## 25.28 — Protected Live Render E2E operator flow and READY Preview — 22 December 2026
+
+### Live operator UI and preview-only identity
+- Added a dedicated **Live Render E2E** workspace to the Studio UI. It connects to the Preview-only session endpoint, creates a project and video, saves a manifest with pinned synthetic asset hashes, records pre-render validation, enqueues a full-render job, polls worker status, and lists resulting artifacts and SHA-256 values.
+- Added authenticated API listing for a video's artifacts.
+- Added a Preview-only test identity path in the API. It is enabled only when `VERCEL_ENV=preview` and branch-scoped `PREVIEW_TEST_AUTH_ENABLED=true`; the token endpoint requires the exact configured Preview origin. The deployment remains behind Vercel SSO. Production continues to use OIDC JWT verification and does not accept this test identity.
+- Seeded one isolated test user in the dedicated E2E database. Branch-scoped Preview environment now contains the isolated API database URL, API context secret, Preview test identity settings, and `RENDER_QUEUE_ENABLED=true`. `AI_AUTHORING_QUEUE_ENABLED=false`; no AI/Gemini spending is enabled.
+- The Live Render E2E panel is a technical test harness using synthetic PNG/WAV fixtures. It does not claim to produce a real lesson, Charon narration, Canva-approved visual, or academic approval.
+
+### Latest CI and manual Preview
+- PR #100 head `baaed959ea54f687ba97db5eb5830a8b3f118dac` passed CI run #2303 / `51069416359`: **7/7 PASS** (verify, API container, AI worker container, HyperFrames, database migration, FFmpeg renderer, Chromium player).
+- Vercel Preview deployment `dpl_ACCQJypM9dp7HfaDqiZ9ahKCBTEs` is **READY** on that exact code head. The branch alias is https://cadas-video-production-git-feat-g05-m01-session-it-b1055a-appmi.vercel.app. Use this branch alias, not the deployment-specific URL, because the Preview test-session origin is intentionally restricted to the branch alias.
+- Runtime log query returned no application records yet; the protected Preview has not received an authenticated browser request in this session. The first owner SSO session should click **Live Render E2E → Hubungkan sesi Preview → Jalankan full render E2E**. This first browser run is the remaining verification of the UI-to-API route and session bootstrap; worker-to-storage-to-MP4 E2E has already passed independently in Section 25.27.
+- Narrowed the Railway worker's watch patterns to worker/runtime source and dependencies so docs/UI-only commits no longer cause unnecessary worker redeploys. Deleted the one-shot asset-seed service after its successful upload; the private test assets remain in the bucket.
+
+### Current disposition
+- CI: **7/7 PASS**. Vercel Preview: **READY**. Isolated Neon DB and private Railway bucket: provisioned. Railway render worker: **online, 1 replica**. Direct queue-to-MP4 worker E2E: **PASS**.
+- Owner manual browser E2E: **ready to run, not yet observed** because Preview SSO requires the owner's authenticated browser session. Do not report this final browser gate as passed until the owner opens the branch alias and the job/artifact appears.
+- Real lesson media and final content production remain separate from this synthetic infrastructure test: actual Charon narration, Canva exports, scene mapping, subtitles/checkpoints, real lesson MP4 QA and content review remain to be completed from the chapter's source materials.
+- PR #100 remains OPEN/unmerged. No production DB/schema/secret changes, production deployment, worker activation in Vercel, YouTube publication, or human academic approval gate was performed.
