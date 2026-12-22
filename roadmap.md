@@ -4831,3 +4831,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - This validates the latest roadmap commit and repeats the green upstream build/export checks. G05-M01 corrected artifact integrity is independently confirmed in Section 25.09.
 - Cross-repository App PR #20 remains blocked by the stale five-file fixture and browser telemetry failure in run #1131; upstream green status does not close that dependency.
 - No merge, deployment, production migration or publication performed. Human approval/trials are not engineering gates.
+
+
+## Parallel finalization checkpoint — 22 December 2026 (Section 25.12)
+- Re-polled PR #100 exact head `92bc537d7ffc024d29306b8b99b67a78bd772054`; CI run #2277 / `50942028494` is completed **7/7 PASS**: AI authoring worker, renderer, HyperFrames, API, database migration, verify, and player browser.
+- PR #100 remains OPEN and unmerged. This confirms the video-production side only; it does not imply the App fixture import or end-to-end learning journey is complete.
+- The corrected G05-M01 artifact bundle (run #2273, artifact `17496871782`) was integrity-checked outside the repository. Its three HTML files and both metadata files have internally consistent SHA-256 values. App repository still needs a byte-for-byte five-file import before its browser journey can pass.
+- Owner policy: no teacher/student trial, academic reviewer, or human approval is an engineering gate. Human evaluation is post-finalization and owner-discretionary only. Automated integrity, CI and browser evidence remain the development gates.
+- Next parallel gate: import the complete five-file artifact bundle into `cadas-cara-cerdas/scripts/fixtures/g05-m01/`, preserve exact bytes and metadata, run exact-head App CI, then verify persisted `question_viewed_count > 0` without weakening assertions or synthesizing telemetry. No merge, production migration, deployment or publication is authorized by this checkpoint.
