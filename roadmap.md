@@ -4778,3 +4778,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - Cross-repo App PR #20 run #1126 (`50934572890`) is still running at the time of this checkpoint. Its browser job has failed again on the stale App fixture: persisted `question_viewed_count=0`, `answer_submission_count=3`, O1 SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`. App's current fixture has not yet been synchronized to the corrected bundle.
 - Do not weaken the viewed-event assertion or patch digest metadata independently of file bytes. Next action remains coherent import of all three HTML files, session-index and provenance from artifact `17495150797`, followed by exact-head App CI.
 - Owner directive remains controlling: no human academic approval, external reviewer, teacher/student trial, or quorum is a development gate. No merge, deployment, production migration, or publication performed.
+
+
+## 25.06 — Re-polled exact PR head and parallel App status (2026-12-22)
+
+- Re-polled PR #100 head `5acd9df89f3ed2017616e9a54c28cbc83ee8bdfa`. Exact-head workflow run #2271 (`50934909422`) completed **7/7 PASS**: verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- The verify job includes G05-M01 artifact build/export and retention; the retained corrected bundle remains artifact `17495150797`, with byte-level hashes listed in Section 25.04.
+- Parallel App PR #20 exact-head run #1127 (`50934915535`) completed **3/4 PASS**; only `learning-browser-e2e` failed. Its log confirms the App still consumes stale O1 bytes: persisted `question_viewed_count=0`, `answer_submission_count=3`, artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Video Production is green on this exact head. App fixture synchronization remains the cross-repository release blocker; do not weaken telemetry assertions or rewrite digest metadata without matching bytes.
+- Owner policy remains controlling: no human academic approval, teacher/student trial, or reviewer quorum is an engineering gate. No merge, production migration, deployment, or publication performed.
