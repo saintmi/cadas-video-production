@@ -13,6 +13,7 @@ type ApiDependencies = {
   contextSecret?: string;
   queueEnabled?: boolean;
   aiAuthoringQueueEnabled?: boolean;
+  previewSession?: { token: string; identity: VerifiedIdentity; allowedOrigin: string };
 };
 type Actor = { id: string; identity: VerifiedIdentity };
 const projectInput = z.object({ code: z.string().trim().min(2).max(40).regex(/^[A-Za-z0-9_-]+$/), title: z.string().trim().min(2).max(160), description: z.string().max(2000).optional() });
@@ -130,6 +131,13 @@ export function createApiServer(deps: ApiDependencies): Server {
     if (method === "GET" && url.pathname === "/api/health/ready") {
       try { await deps.pool.query("SELECT 1"); send(response, 200, { status: "ready" }); }
       catch { send(response, 503, { status: "not_ready" }); }
+      return;
+    }
+    if (method === "POST" && url.pathname === "/api/preview/session") {
+      const previewSession = deps.previewSession;
+      if (!previewSession) { send(response, 404, { error: { code: "NOT_FOUND", message: "Preview session is not enabled." } }); return; }
+      if (request.headers.origin !== previewSession.allowedOrigin) { send(response, 403, { error: { code: "ORIGIN_NOT_ALLOWED", message: "Preview session can only be requested from the protected Preview origin." } }); return; }
+      send(response, 200, { token: previewSession.token, identity: previewSession.identity, previewOnly: true });
       return;
     }
     const token = bearerToken(request.headers.authorization);
@@ -306,6 +314,16 @@ export function createApiServer(deps: ApiDependencies): Server {
             await client.query("UPDATE cadas_video.videos SET lifecycle_status=$1,updated_at=now() WHERE id=$2", [parsed.data.jobType === "full_render" ? "render_queued" : "preview_queued", videoId]);
           }
           return { status: created.rows[0] ? 202 : 200, body: { id: jobId, idempotentReplay: !created.rows[0] } };
+        }
+
+        const artifactsRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/artifacts$/i);
+        if (artifactsRoute && method === "GET") {
+          const videoId = artifactsRoute[1];
+          const video = await client.query<{ project_id: string }>("SELECT project_id FROM cadas_video.videos WHERE id=$1", [videoId]);
+          if (!video.rows[0]) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };
+          if (!await requireRole(client, video.rows[0].project_id, actor.id, ["producer","administrator","academic_reviewer","production_reviewer","consumer"])) return { status: 404, body: { error: { code: "NOT_FOUND", message: "Video not found." } } };
+          const rows = await client.query("SELECT id,kind,object_uri,sha256,mime_type,byte_size,duration_ms,metadata,created_at FROM cadas_video.artifacts WHERE video_id=$1 ORDER BY created_at DESC", [videoId]);
+          return { status: 200, body: { items: rows.rows } };
         }
 
         const approvalsRoute = routeMatch(url.pathname, /^\/api\/videos\/([0-9a-f-]{36})\/approvals$/i);
