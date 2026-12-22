@@ -4806,3 +4806,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - Corrected upstream artifact 17495150797 was downloaded and all five payload hashes rechecked locally: O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
 - App fixture import is still not committed. Do not report the five-file synchronization as complete. Next gate is exact byte-for-byte replacement of all five fixture files, independent SHA check, then exact-head App CI with persisted `question_viewed_count>0`. No telemetry assertion weakening or digest-only patch.
 - Owner directive controls development: automated engineering checks only; human academic review/trials may occur after full final readiness and only at the owner's discretion. No merge, production migration, deployment or publication.
+
+
+## 25.09 — Re-downloaded current-run G05-M01 artifact and package integrity (2026-12-22)
+
+- Downloaded the current-run artifact `cadas-g05-m01-student-html-draft-2c3908237fa7a79f8ee06108699d78082f6bdf2f`, artifact ID `17496871782`, from Video Production run #2273 / `50937180683`.
+- Extracted the five expected files locally and independently checked the complete package: all three HTML file hashes match both `session-index.json` and `package-provenance.json`; the session-index SHA also matches provenance. Package integrity check: **PASS**.
+- Confirmed O1 HTML contains the `question.viewed` bridge and listeners for `focusin` and `click`. O1 SHA-256 is `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
+- This confirms the latest run's artifact has the corrected bytes previously identified. It does not mean the App repository fixture has been updated: the five-file GitHub commit is still pending. App run #1129 remains the current browser telemetry failure.
+- No merge, deployment, production migration, or publication performed. Human trials/approval remain optional after final readiness, never an engineering gate.
