@@ -10,6 +10,7 @@ export type S3Config = {
   region: string;
   accessKey: string;
   secretKey: string;
+  urlStyle?: "path" | "virtual-host";
 };
 
 export function parseObjectUri(uri: string, expectedBucket: string): string {
