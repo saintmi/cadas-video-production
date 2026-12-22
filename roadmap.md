@@ -4939,3 +4939,34 @@ This is structural evidence only. It does not replace independent mathematical r
 - Video Production PR #100 remains OPEN and unmerged at current head `d523cb9bd3fbf6fe09dd206d0124e81b061da081`. Exact-head CI #2289 / run `51052615634` is still **IN_PROGRESS**: six jobs have completed successfully (`verify`, API container, renderer container, HyperFrames container, AI authoring worker, player browser); only `database-migration-smoke` remains in progress.
 - At the latest step inspection, the database migration job was still at `Install PostgreSQL client`; later migration replay, schema/RLS, queue, object-storage and outbox steps had not started. This is a pending job, not a reported failure. Earlier CI #2288 7/7 PASS is historical evidence for its earlier exact head and must not be substituted for #2289.
 - No merge, production deployment, production database migration, content publication or human approval gate was introduced. Candidate content retains its documented draft status and owner-controlled academic disposition.
+
+
+## 25.25 — Exact-head CI closure and isolated Vercel Preview for manual UI testing — 22 December 2026
+
+### Exact-head CI
+- CADAS Video Production PR #100 remains OPEN and unmerged at `e7d358d63f09b9e883a9aaf501db63cbc8619264`. Exact-head run #2290 / `51056942684` completed **7/7 PASS**: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `hyperframes-container-smoke`, `player-browser-smoke`, and `ai-authoring-worker-container-smoke`.
+- Paired CADAS App PR #20 exact-head run #1157 / `51056922971` also completed **4/4 PASS**: `validate`, `learning-http-api`, `learning-intelligence`, and `learning-browser-e2e`.
+- Run #2290 uploaded eight artifacts, including the G05-M01 student HTML draft, G04 student HTML, G04 pilot preflight, G04 animated visual QA, HyperFrames 1080p smoke, and YouTube sample package. These prove automated candidate/test outputs, not a completed real lesson MP4 or live YouTube publication.
+
+### Vercel Preview
+- Created Vercel Preview deployment `dpl_GjtnuSYuZ4sLYTJKQeiH73LNwJ44`, state **READY**, from exact PR #100 head `e7d358d63f09b9e883a9aaf501db63cbc8619264`.
+- Manual UI Preview: https://cadas-video-production-2fug7557s-appmi.vercel.app
+- Stable branch alias: https://cadas-video-production-git-feat-g05-m01-session-it-b1055a-appmi.vercel.app
+- Vercel deployment build completed: frontend `tsc -b && vite build`, API server `server:build`, and render-worker container image build/push to the project's Vercel Container Registry all completed. The worker image is built/pushed only; the daemon is not activated or scaled.
+- The project had a global Ignored Build Step `exit 0`, which canceled preview builds. It is now scoped so only `feat/g05-m01-session-item-map-2026-12-20` proceeds to build; other branches (including main) remain ignored. No production deployment was created.
+- Vercel SSO protection remains enabled for non-custom domains. Owner must use the authorized Vercel team SSO session to open the Preview. External unauthenticated web access was unavailable, and runtime error logs were empty during the inspection window; no claim of browser/login acceptance is made.
+
+### Manual-test boundary and remaining runtime gates
+- Preview environment inventory for this branch is **empty**. The five existing variables (`CADAS_APP_BASE_URL`, `CADAS_PACKAGE_MEDIA_INGEST_TOKEN`, `CADAS_AUDIO_BASE_URL`, `CADAS_AUDIO_TOKEN`, `CADAS_AUDIO_VERCEL_BYPASS`) are configured for **Production only** and were not copied to Preview.
+- Therefore the deployed frontend can be opened for owner UI inspection, but authenticated API operations and real render execution are **not yet certified for manual end-to-end testing**. The API readiness requirements in RUN-005 include a dedicated runtime database URL, OIDC issuer/audience/JWKS, and API context secret. Worker execution additionally requires its own database identity/context secret and private object-storage endpoint/bucket/credentials.
+- The two existing Neon P0/P4 non-production projects inspected for possible reuse are archived; neither is treated as an active CADAS Video runtime database. No new Neon project/branch, database migration, secret copy, object-storage bucket, queue activation, or worker scale-up was performed.
+- The Git tree at this head contains **zero committed MP4, WAV, or MP3 assets** (one legacy SRT only). The CI HyperFrames MP4 is a smoke artifact; it must not be reported as a finished instructional lesson. The actual lesson evidence still requires real Charon narration, source-mapped scenes, synchronized subtitles/checkpoints, audio/video QA, manifest hashes, and a machine-readable QA result.
+- Existing Vercel runtime register RUN-001 through RUN-005 remains partially/fully blocked for persistent database, OIDC, private storage, active worker/outbox runtime and production readiness. Continue implementing safe source/CI improvements without making academic review, teacher trials, or human approval engineering gates.
+
+### Current disposition
+- **Automated CI:** GREEN (Video 7/7; App 4/4).
+- **Vercel frontend Preview:** READY and owner-openable with SSO.
+- **Manual visual/UI inspection:** available now.
+- **Real API-backed generator / render job manual E2E:** NOT READY; requires isolated non-production runtime configuration and dependencies.
+- **Actual lesson MP4 / production runtime / YouTube publication:** NOT COMPLETE.
+- PR #100 remains OPEN. No merge, production deployment, production DB migration, worker activation, or YouTube publication occurred.
