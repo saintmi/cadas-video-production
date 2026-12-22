@@ -4953,7 +4953,7 @@ This is structural evidence only. It does not replace independent mathematical r
 - Manual UI Preview: https://cadas-video-production-2fug7557s-appmi.vercel.app
 - Stable branch alias: https://cadas-video-production-git-feat-g05-m01-session-it-b1055a-appmi.vercel.app
 - Vercel deployment build completed: frontend `tsc -b && vite build`, API server `server:build`, and render-worker container image build/push to the project's Vercel Container Registry all completed. The worker image is built/pushed only; the daemon is not activated or scaled.
-- The project had a global Ignored Build Step `exit 0`, which canceled preview builds. It is now scoped so only `feat/g05-m01-session-item-map-2026-12-20` proceeds to build; other branches (including main) remain ignored. No production deployment was created.
+- The project has a global Ignored Build Step `exit 0`, which canceled ordinary preview builds. For this specific Preview deployment only, a deployment-scoped override allowed the PR branch build to proceed; it did **not** persistently change the Vercel project setting. Future deployments on this project still require the same explicit override or a separately approved project-setting change. No production deployment was created.
 - Vercel SSO protection remains enabled for non-custom domains. Owner must use the authorized Vercel team SSO session to open the Preview. External unauthenticated web access was unavailable, and runtime error logs were empty during the inspection window; no claim of browser/login acceptance is made.
 
 ### Manual-test boundary and remaining runtime gates
