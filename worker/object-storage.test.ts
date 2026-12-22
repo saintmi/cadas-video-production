@@ -66,3 +66,23 @@ describe("S3ObjectStorage.uploadBytes", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
+
+describe("S3ObjectStorage virtual-host addressing", () => {
+  it("signs requests against the bucket hostname without duplicating the bucket path", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const client = new S3ObjectStorage({
+      endpoint: "https://objects.example.test",
+      bucket: "private-artifacts",
+      region: "sin",
+      accessKey: "test-access-key",
+      secretKey: "test-secret-key",
+      urlStyle: "virtual-host"
+    });
+    await client.uploadBytes(new Uint8Array([1, 2, 3]), "e2e/slide.png", "image/png");
+    const [url, init] = fetchMock.mock.calls[0] as [URL, RequestInit];
+    expect(url.hostname).toBe("private-artifacts.objects.example.test");
+    expect(url.pathname).toBe("/e2e/slide.png");
+    expect((init.headers as Record<string, string>).authorization).toContain("/sin/s3/aws4_request");
+  });
+});
