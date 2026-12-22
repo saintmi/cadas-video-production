@@ -4769,3 +4769,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - Independently inspected the extracted artifact: O1 SHA-256 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`. O1 contains the repaired question.viewed bridge and focusin/click listeners; no leaked TypeScript tokens.
 - This closes Video Production CI for the current PR head. App fixture synchronization remains downstream and is not implied by this repository's PASS.
 - Owner policy remains: no human academic approval, teacher/student trial, or reviewer quorum during engineering development. No merge, production migration, deployment, or publication performed.
+
+
+## 25.05 — Exact latest-head CI closure and cross-repo blocker confirmation (2026-12-22)
+
+- PR #100 latest head `b9134fb7fef122547fb1dcf5f59e99610be6c52e` triggered run #2270 (`50934563419`). Polled all seven jobs: **7/7 PASS**, including verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- This closes Video Production CI on the current PR head, including the documentation-only roadmap commit. The previously retained G05-M01 artifact and hashes in Section 25.04 remain the validated source bundle.
+- Cross-repo App PR #20 run #1126 (`50934572890`) is still running at the time of this checkpoint. Its browser job has failed again on the stale App fixture: persisted `question_viewed_count=0`, `answer_submission_count=3`, O1 SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`. App's current fixture has not yet been synchronized to the corrected bundle.
+- Do not weaken the viewed-event assertion or patch digest metadata independently of file bytes. Next action remains coherent import of all three HTML files, session-index and provenance from artifact `17495150797`, followed by exact-head App CI.
+- Owner directive remains controlling: no human academic approval, external reviewer, teacher/student trial, or quorum is a development gate. No merge, deployment, production migration, or publication performed.
