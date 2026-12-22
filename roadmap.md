@@ -4839,3 +4839,9 @@ This is structural evidence only. It does not replace independent mathematical r
 - The corrected G05-M01 artifact bundle (run #2273, artifact `17496871782`) was integrity-checked outside the repository. Its three HTML files and both metadata files have internally consistent SHA-256 values. App repository still needs a byte-for-byte five-file import before its browser journey can pass.
 - Owner policy: no teacher/student trial, academic reviewer, or human approval is an engineering gate. Human evaluation is post-finalization and owner-discretionary only. Automated integrity, CI and browser evidence remain the development gates.
 - Next parallel gate: import the complete five-file artifact bundle into `cadas-cara-cerdas/scripts/fixtures/g05-m01/`, preserve exact bytes and metadata, run exact-head App CI, then verify persisted `question_viewed_count > 0` without weakening assertions or synthesizing telemetry. No merge, production migration, deployment or publication is authorized by this checkpoint.
+
+
+## Latest exact-head CI verification — 22 December 2026 (Section 25.13)
+- Roadmap commit `eea03ae3b15cad04f0aa257d389a111cad9a581a` triggered CI run #2278 / `50944761222` on this exact head. Completed **7/7 PASS**: renderer, AI authoring worker, HyperFrames, player browser, database migration, API, and verify.
+- PR #100 remains OPEN and unmerged. Video-side container/browser checks are green on the latest roadmap head. Cross-repository App integration remains blocked by the stale fixture package recorded in the App roadmap.
+- Continue with complete five-file App fixture import and exact-head App browser verification. Do not merge, deploy, publish, or migrate production as part of this engineering checkpoint.
