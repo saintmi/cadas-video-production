@@ -4815,3 +4815,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - Confirmed O1 HTML contains the `question.viewed` bridge and listeners for `focusin` and `click`. O1 SHA-256 is `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
 - This confirms the latest run's artifact has the corrected bytes previously identified. It does not mean the App repository fixture has been updated: the five-file GitHub commit is still pending. App run #1129 remains the current browser telemetry failure.
 - No merge, deployment, production migration, or publication performed. Human trials/approval remain optional after final readiness, never an engineering gate.
+
+
+## 25.10 — Post-roadmap exact-head CI run #2275 (2026-12-22)
+
+- Latest Video Production PR #100 head `2d78c6a19f31c6425cd4806f5a5ed69352924977` triggered run #2275 / `50941288977`. All seven jobs completed **7/7 PASS**: player-browser-smoke, AI authoring worker container, renderer container, verify, HyperFrames container, API container, and database migration smoke.
+- The verify job passed the G05-M01 mapping and draft bundle integrity/export steps. Latest artifact ID `17496871782` was independently downloaded and its five-file package integrity was confirmed in Section 25.09.
+- This is an upstream green result only. The App fixture still consumes old O1 bytes; do not describe cross-repo integration as complete.
+- No merge, deployment, production migration or publication performed. Owner policy remains: no human approval/trial gate during development.
