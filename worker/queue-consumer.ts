@@ -280,7 +280,8 @@ async function main(): Promise<void> {
     bucket: required("OBJECT_STORAGE_BUCKET"),
     region: process.env.OBJECT_STORAGE_REGION || "us-east-1",
     accessKey: required("OBJECT_STORAGE_ACCESS_KEY"),
-    secretKey: required("OBJECT_STORAGE_SECRET_KEY")
+    secretKey: required("OBJECT_STORAGE_SECRET_KEY"),
+    urlStyle: process.env.OBJECT_STORAGE_URL_STYLE === "virtual-host" ? "virtual-host" : "path"
   });
   const workRoot = path.resolve(process.env.CADAS_VIDEO_WORK_ROOT || "/work");
   await mkdir(workRoot, { recursive: true });
