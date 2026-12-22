@@ -4912,3 +4912,12 @@ This is structural evidence only. It does not replace independent mathematical r
 - Video Production PR #100 remains OPEN. Latest exact-head run #2286 / `51044803352` on code head `473959c287d6acdd5a15388dd4a65c03507ecbc7` completed **7/7 PASS** across verify, API, renderer, HyperFrames, AI authoring worker, player browser, and database migration smoke.
 - Paired App PR #20 has the exact five-file import committed; the latest App browser test exposed a student-trial iframe initialization timing gap after the teacher flow and persisted activity path were exercised. A test-only readiness wait now waits for the trusted `CADAS_INIT` status before student interaction. Exact-head App CI is running; do not report App 4/4 until the current head completes successfully.
 - PRs remain OPEN and unmerged. No production migration, deployment, publication, or human approval/trial gate is part of this engineering closeout.
+
+## 25.22 — Paired G05-M01 import, telemetry and CI closeout — 22 December 2026
+
+- App PR #20 fixture import is now complete. The five remote App Git blobs were independently re-fetched and match the five source artifact blobs byte-for-byte; the corresponding SHA-256 values are recorded in App roadmap Section 10.128.
+- Source package remains Video Production run #2280 / 50985275487, artifact ID 17516248442, source commit 28aae1baa4cfaf751ac9043a4d5612070d3c9fe3. The three HTML files carry the question-view event bridge and trusted initialization behavior.
+- App browser E2E now passes the student and teacher trial event paths. The persisted database assertion confirms question_viewed_count >= 1 and answer_submission_count >= 1; the diagnostic run observed question_viewed_count=1 and answer_submission_count increasing to 3 for the student flow. No synthetic telemetry or weakened assertion was used.
+- App PR #20 code head 1988cea2862f87131d51c0c9245e29d1f3e082c6 completed exact-head run #1154 / 51049964220 **4/4 PASS**: validate, learning-http-api, learning-intelligence, and learning-browser-e2e. App roadmap Section 10.128 records the five-file hashes and test evidence.
+- Video PR #100 latest code head 473959c287d6acdd5a15388dd4a65c03507ecbc7 completed run #2286 / 51044803352 **7/7 PASS**. The subsequent roadmap-only commit does not change code or artifact output.
+- **G05-M01 cross-repository fixture import and question-view telemetry blocker: CLOSED.** Both PRs remain OPEN and unmerged. No production migration, deployment, publication, or human academic approval/trial gate is required for this engineering closeout.
