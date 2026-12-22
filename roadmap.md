@@ -4991,3 +4991,30 @@ This is structural evidence only. It does not replace independent mathematical r
 - Real API-backed render-job E2E remains blocked on isolated non-production runtime configuration: dedicated DB and least-privilege runtime identities, OIDC/API context, private object storage and secrets. No new Neon project/branch or persistent storage was provisioned without owner authorization.
 - Real instructional video still requires actual Charon narration and approved visual source assets, scene/audio synchronization, subtitles/checkpoints, MP4 decode/audio QA, manifest hashes and retained QA evidence. Synthetic smoke MP4s do not satisfy this.
 - No production DB migration, production deployment, worker activation, YouTube upload/publication, PR merge, or human academic approval gate was performed or introduced. Academic disposition remains owner-controlled and is not an engineering blocker.
+
+
+## 25.27 — Isolated runtime provisioned and first real worker E2E completed — 22 December 2026
+
+### Non-production infrastructure
+- Provisioned a dedicated Neon project `cadas-video-production-e2e-nonprod` in Singapore, database `cadas_video`, separate from production and other CADAS databases. Applied migrations `0001_initial_schema.sql` through `0011_worker_validation_read.sql` successfully.
+- Created distinct non-BYPASSRLS API and worker login roles, restricted API access to the application schema/tables and removed access to `security_config`. Worker login receives only the worker role. API and worker signed-context secrets are generated and stored in the isolated database; credentials are not committed or printed in this roadmap.
+- Provisioned a private Railway S3-compatible bucket in Singapore and an always-on single-replica render worker service. Worker uses only the dedicated Neon database and private bucket. AI authoring worker and YouTube publication remain disabled.
+- Configured the worker for Railway bucket virtual-host addressing. Found and fixed a genuine integration defect: the S3 adapter previously always constructed path-style URLs although Railway buckets require virtual-host URLs. Added optional `OBJECT_STORAGE_URL_STYLE`, wired the worker configuration, and added a virtual-host signing test.
+- The one-shot asset-seed service uploaded a synthetic 640×360 PNG and a 500 ms PCM WAV to the private bucket, then exited successfully. It is not a persistent worker and holds no persistent volume.
+
+### First live worker E2E evidence
+- Seeded an isolated engineering fixture through the database owner role: project `E2E-20261222`, video `E2E-001`, manifest, pre-render validation evidence and one full-render queue job.
+- Job `d0dc7e10-b0af-49a5-9838-da2518697146` completed successfully on the Railway worker in attempt 1. Video lifecycle reached `rendered`.
+- Worker downloaded both source assets from the private bucket, rendered with FFmpeg at 1920×1080, fully decoded the MP4, audited the audio/video streams and uploaded both MP4 and audit JSON. MP4 SHA-256: `d61ea294adccdf44d77c82bd528ec4bf1db4b0e1940f0ce5864f921626288955`; size 50,680 bytes; measured duration 522 ms. Audit: PASS, zero findings, zero black frames, zero frozen frames, audio peak −19.3 dBFS, silence ratio 0.
+- This is proof of the queue-to-private-artifact technical path only. The fixture is synthetic and is explicitly not a lesson video, real Charon narration, Canva production visual, or academic approval.
+
+### Exact-head CI and Preview
+- PR #100 head `a74708184064be03ab0300b441ba69cc709571c7` passed CI run #2295 / `51067557443`: **7/7 PASS** including the new virtual-host S3 addressing test, all container smoke tests, database migration smoke and player browser tests.
+- Added branch-scoped Preview environment variables for the isolated database URL and API signed-context secret. Render queue remains disabled in Vercel until Preview authentication is configured; production secrets were not copied.
+- Refreshed Vercel Preview deployment `dpl_BenPCkrPKT9GkFaGVrnNuCDPxLMp` for exact head `a74708184064be03ab0300b441ba69cc709571c7`. Deployment was initializing at this checkpoint; recheck its final state before sharing its URL as READY.
+
+### Remaining finalization gates
+- Vercel Preview API still requires an approved identity integration. The CADAS app currently uses Better Auth sessions; CADAS Video API currently verifies OIDC JWTs. Do not invent an issuer/audience or add a public preview auth bypass. Preferred next integration is a narrowly scoped Better Auth JWT/OIDC bridge with explicit issuer/audience and JWKS, tested before any production auth-schema migration.
+- The current Studio UI still contains static backtest/post-render fixtures and is not yet wired to create projects, manifests, validation runs, render jobs and artifact listings through the API. Build and verify that live operator flow after the identity contract is resolved.
+- The live worker E2E uses synthetic assets. Real lesson completion still requires actual Charon narration, Canva/visual source assets, scene/audio mapping, timed subtitles/checkpoints, real lesson MP4 QA and artifact verification.
+- No production database/schema migration, production secret change, PR merge, production deployment, public YouTube upload, or academic approval gate was performed. Human academic review remains owner-controlled and does not block engineering.
