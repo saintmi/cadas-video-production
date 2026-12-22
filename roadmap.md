@@ -4796,3 +4796,13 @@ This is structural evidence only. It does not replace independent mathematical r
 - Cross-repository App PR #20 run #1128 still fails only `learning-browser-e2e`; all three other jobs pass. App log shows persisted `question_viewed_count=0` and stale O1 hash `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
 - No change to the source artifact is indicated. App fixture byte synchronization is the remaining integration task. Do not claim full cross-repository completion until App browser E2E passes against the corrected five-file package.
 - Owner policy: automated checks only during development; human review/trials are optional after final readiness. No merge, production migration, deployment or publication.
+
+
+## 25.08 — Current exact-head CI and cross-repository integration status (2026-12-22)
+
+- Re-polled PR #100 head `3a465d42fef6f89427e8520249cebd59eb026157`. Exact-head workflow run #2273 / `50937180683` completed **7/7 PASS**: `verify`, `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, `database-migration-smoke`, and `api-container-smoke`.
+- The verify job passed G05-M01 item mapping, draft artifact build/hash verification and artifact retention. This establishes upstream artifact generation integrity, not App fixture consumption.
+- App PR #20 current exact-head run #1129 / `50937192493` failed only `learning-browser-e2e`; the other three jobs passed. Its log records `question_viewed_count=0`, `answer_submission_count=3`, and stale registered O1 artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Corrected upstream artifact 17495150797 was downloaded and all five payload hashes rechecked locally: O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
+- App fixture import is still not committed. Do not report the five-file synchronization as complete. Next gate is exact byte-for-byte replacement of all five fixture files, independent SHA check, then exact-head App CI with persisted `question_viewed_count>0`. No telemetry assertion weakening or digest-only patch.
+- Owner directive controls development: automated engineering checks only; human academic review/trials may occur after full final readiness and only at the owner's discretion. No merge, production migration, deployment or publication.
