@@ -4931,3 +4931,11 @@ This is structural evidence only. It does not replace independent mathematical r
 - Remaining App gates are: (1) owner-authorized isolated preview or local test environment for hands-on click-through; (2) establish the correct production G05 competency mapping; (3) fresh backup and owner-authorized migration 0022 with post-migration/RLS verification before deploying the intended SHA; (4) production smoke checks after deployment.
 - Provenance continues to label G05-M01 `DRAFT_AKADEMIK_REVIEW_REQUIRED`. This is truthful content status, not an engineering blocker or a requirement for third-party human review. No academic approval is claimed.
 - No production migration, deployment, package publication, or merge was performed.
+
+
+## 25.24 — Paired App Preview and exact-head CI checkpoint — 22 December 2026
+
+- App PR #20 now has a READY isolated Vercel Preview from exact SHA `bd360aed526c963dc45ca28dd981c2662d9318bb`; deployment ID `dpl_4v78e6Tv5u4EKu7TNBfGkfWm7nqZ`. Its branch-specific Preview configuration is isolated from production. App exact-head CI #1156 completed 4/4 PASS.
+- Video Production PR #100 remains OPEN and unmerged at current head `d523cb9bd3fbf6fe09dd206d0124e81b061da081`. Exact-head CI #2289 / run `51052615634` is still **IN_PROGRESS**: six jobs have completed successfully (`verify`, API container, renderer container, HyperFrames container, AI authoring worker, player browser); only `database-migration-smoke` remains in progress.
+- At the latest step inspection, the database migration job was still at `Install PostgreSQL client`; later migration replay, schema/RLS, queue, object-storage and outbox steps had not started. This is a pending job, not a reported failure. Earlier CI #2288 7/7 PASS is historical evidence for its earlier exact head and must not be substituted for #2289.
+- No merge, production deployment, production database migration, content publication or human approval gate was introduced. Candidate content retains its documented draft status and owner-controlled academic disposition.
