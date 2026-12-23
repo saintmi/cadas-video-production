@@ -5094,3 +5094,35 @@ This is structural evidence only. It does not replace independent mathematical r
 - Latest PR #100 head is `09d5cbe7bb051e96aec200b5d2bdef9b147da67e`; PR #100 remains OPEN/unmerged.
 - Technical source correction, three-session HTML draft build/backtest and video scene/narration planning are complete for this checkpoint. Real-media assembly and render QA are not complete because the exact Canva source for O1 and chapter-pinned Charon audio are still absent.
 - No production database/schema/secret changes, production deployment, YouTube publication, PR merge, or human academic approval gate was performed. Academic decisions remain owner-controlled and do not block engineering preparation.
+
+
+## 25.31 — Parallel G05-M01 visual production kickoff and exact-head CI closure — 23 December 2026
+
+### CI verification
+- Rechecked CI run #2308 / `51220968459` for roadmap commit `bded00b6a7787027e6ece36dab3203f27167a98f`.
+- All seven jobs completed successfully: verify, API container smoke, AI authoring worker container smoke, HyperFrames container smoke, renderer container smoke, database migration smoke, and player browser smoke. **7/7 PASS**.
+- This confirms the roadmap/source-plan head is green; it does not imply that the actual lesson media has been rendered or accepted.
+
+### Parallel visual production kickoff
+- Started two independent Canva editable presentation-generation jobs in parallel:
+  - O1: **Baca Kode sampai Satu Juta** — new 16:9 presentation with required seven positions (satuan through jutaan), explicit 1.000.000 boundary, zero placeholder, expanded form, reading/comparison, guided checkpoints.
+  - O2: **Kompensasi: Dekatkan, Hitung, Koreksi** — new 16:9 presentation using `Misi Gudang Numeria` only as visual reference, with the exact G05-M01 examples and corrected arithmetic:
+    - 49.800 + 2.995 = 49.800 + 3.000 − 5 = 52.795
+    - 73.250 − 19.980 = 73.250 − 20.000 + 20 = 53.270
+    - 39.995 + 2.350 = 40.000 + 2.350 − 5 = 42.345
+- Canva generation jobs were accepted and are pending asynchronous completion at this checkpoint. They are drafts; page-level inspection and content verification are required before export or use in a video.
+- The source Canva designs were not overwritten.
+
+### Remaining work and execution lanes
+- **Lane A — O1 visuals:** complete Canva generation, inspect every page against the seven-position contract, fix errors, export versioned assets.
+- **Lane B — O2 visuals:** complete Canva generation, inspect compensation steps/signs and all three exact results, export versioned assets.
+- **Lane C — Charon narration:** use the existing `scripts/generate-narration.mjs` → CADAS Voice Studio path; pin the approved source scripts, generate WAVs, verify voice identity, duration, RIFF/ffprobe and SHA-256. No substitute voice or synthetic fixture is accepted as Charon.
+- **Lane D — assembly and validation:** build a versioned scene/audio manifest; align scene IDs, page IDs, narration, subtitles, checkpoint events and durations; run media preflight; render both lesson videos; decode and audit MP4/audio; verify checkpoint/player mapping and retain audit JSON plus hashes.
+- **Lane E — release packaging:** generate thumbnails, YouTube titles/descriptions and draft metadata; retain as unpublished drafts until separately authorized.
+
+### Current boundary
+- CI #2308: **7/7 PASS** on the roadmap commit.
+- Canva O1 and O2: generation jobs accepted, completion/page QA pending.
+- Charon WAVs and final lesson MP4s: not yet generated/verified in this checkpoint.
+- Synthetic Live Render E2E remains infrastructure evidence only, not lesson output.
+- PR #100 remains OPEN/unmerged. No production deployment, production DB/secrets change, YouTube publication, or human academic approval gate was performed. Owner-controlled academic decisions do not block these engineering lanes.
