@@ -10,6 +10,7 @@ const envSchema = z.object({
   OIDC_JWKS_URL: z.string().url().optional(),
   API_CONTEXT_SECRET: z.string().regex(/^(?:[a-f0-9]{2}){32,}$/i).optional(),
   OBJECT_STORAGE_ENDPOINT: z.string().url().optional().or(z.literal("")),
+  OBJECT_STORAGE_URL_STYLE: z.enum(["path", "virtual-host"]).optional(),
   OBJECT_STORAGE_ACCESS_KEY: z.string().optional(),
   OBJECT_STORAGE_SECRET_KEY: z.string().optional()
 });

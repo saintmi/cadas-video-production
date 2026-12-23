@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "chapter": "G05-M01",
+  "status": "canva_revisions_in_active_drafts_ready_for_owner_review",
+  "updated_at": "2026-12-23",
+  "videos": {
+    "O1": {
+      "title": "Baca Kode Satu Juta",
+      "canva_design_id": "DAHegYnHRjY",
+      "canva_view_url": "https://www.canva.com/d/PA2d_eRUQDddtYE",
+      "canva_edit_url": "https://www.canva.com/d/gsPjDYxKTu4KcmG",
+      "page_count": 10,
+      "dimensions": "1920x1080",
+      "narration_source": "production/chapters/mathematics/sd/g05-m01/narration/o1-charon.txt",
+      "qa_status": "content_and_student_checkpoint_draft_revised_pending_owner_review_and_raster_export",
+      "findings": [
+        "The original ten-page deck has an eleventh draft page for checkpoint answer reveal; saved metadata still reports 10 pages because the editing transaction has not been committed.",
+        "Fixed the 123 | 456 | 789 grouping labels to Jutaan | Ribuan | Satuan.",
+        "Changed all visible thousands separators on the one-million boundary to Indonesian dot notation.",
+        "Added a clean cover, active learner prompts for reading one million and place-value comparison, and a separate answer/explanation page.",
+        "Added presenter notes that pause the video before revealing answers.",
+        "Full-resolution image sharpness, source media pixel dimensions, raster contrast over image backgrounds and clipping still require exported PNG/PDF inspection."
+      ],
+      "exported_asset": null,
+      "audio_asset": null,
+      "rendered_mp4": null,
+      "draft_page_count": 11
+    },
+    "O2": {
+      "title": "Kompensasi Matematika",
+      "canva_design_id": "DAHegZLAtJ0",
+      "canva_view_url": "https://www.canva.com/d/RhqIYaYef2vowbU",
+      "canva_edit_url": "https://www.canva.com/d/5X5zsJbIX1Vw0Oo",
+      "page_count": 10,
+      "dimensions": "1920x1080",
+      "narration_source": "production/chapters/mathematics/sd/g05-m01/narration/o2-charon.txt",
+      "qa_status": "arithmetic_and_student_checkpoint_draft_revised_pending_owner_review_and_raster_export",
+      "verified_examples": [
+        "497 + 298 = 795 (500 + 300 − 5)",
+        "498 + 297 = 795 (500 + 300 − 5)",
+        "503 + 297 = 800 (510 + 297 = 807; 807 − 7)",
+        "49.800 + 2.995 = 52.795",
+        "73.250 − 19.980 = 53.270",
+        "735 − 298 = 437",
+        "39.995 + 2.350 = 42.345",
+        "628 + 197 = 825 (628 + 200 − 3)",
+        "842 − 398 = 444 (842 − 400 + 2)"
+      ],
+      "findings": [
+        "Corrected the 498 + 297 example and all corresponding checks from 805 to 795; the 800 value is explicitly an estimate before subtracting 5.",
+        "Rebuilt the addition worked example 503 + 297 with intermediate 807, correction −7, and result 800.",
+        "Renamed solved slides from Checkpoint to Contoh Terbimbing.",
+        "Added a new learner practice page with 628 + 197 and 842 − 398, followed by a separate worked answer page.",
+        "Added presenter notes to pause for student responses before the solution reveal.",
+        "Darkened orange accents to #A94316 for stronger contrast on light backgrounds.",
+        "Full-resolution image sharpness, source media pixel dimensions, raster contrast over image backgrounds and clipping still require exported PNG/PDF inspection."
+      ],
+      "exported_asset": null,
+      "audio_asset": null,
+      "rendered_mp4": null,
+      "draft_page_count": 12
+    }
+  },
+  "production_boundary": {
+    "canva_exports_created": false,
+    "charon_wavs_generated": false,
+    "final_lesson_mp4s_rendered": false,
+    "synthetic_fixture_is_not_lesson_media": true
+  },
+  "audit": {
+    "gate": "BLOCKED_BEFORE_VIDEO",
+    "deterministic_backtest": {
+      "arithmetic_examples": "PASS_FOR_REVIEWED_EXAMPLES",
+      "indonesian_number_notation": "PASS_IN_DRAFT",
+      "place_value_group_labels": "PASS_IN_DRAFT",
+      "student_checkpoint_structure": "PASS_IN_DRAFT_WITH_SEPARATE_ANSWER_REVEAL"
+    },
+    "visual_audit": {
+      "canvas_dimensions": "1920x1080 for every inspected page",
+      "source_asset_resolution_verified": false,
+      "full_resolution_page_exports_available": false,
+      "pixelation_check": "PENDING",
+      "contrast_ratio_check": "PENDING_RASTER_SAMPLING",
+      "clipping_safe_area_check": "PENDING_RASTER_INSPECTION",
+      "ocr_text_legibility": "PENDING",
+      "ai_vision_review": "PENDING"
+    },
+    "student_delivery": {
+      "instructional_sequence": "PARTIAL",
+      "true_student_checkpoints": "NEEDS_REVISION",
+      "note": "Slides labeled Checkpoint currently behave mainly as worked examples; add a genuine pause-and-answer prompt with a separate reveal/feedback state before video assembly."
+    },
+    "production_gate": "BLOCKED_UNTIL_OWNER_REVIEW_AND_FULL_RASTER_AUDIT",
+    "draft_state": "UNSAVED_CANVA_TRANSACTIONS_PENDING_OWNER_REVIEW"
+  }
+}

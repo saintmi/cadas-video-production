@@ -89,8 +89,39 @@ jobs:
         run: npm run html:g04:batch -- --concurrency=3 --max-attempts=2 --state-file=/tmp/cadas-g04-html-batch-state.json --expect-noop
       - name: Verify one standalone HTML per canonical G04 online session
         run: npm run html:g04:session-backtest
+      - name: Verify G04 semantic parity through chapter-neutral HTML compiler
+        run: npm run html:g04:contract-parity
       - name: Audit Mathematics G04-G09 content readiness and production evidence
         run: npm run math:content-audit -- --output /tmp/cadas-mathematics-content-readiness.json
+      - name: Verify G05-M01 session item mapping and candidate bank coverage
+        run: npm run math:g05:m01:session-audit
+      - name: Build and verify G05-M01 student draft artifact hashes
+        run: npm run html:g05-m01:backtest
+      - name: Export retained G05-M01 draft bundle with provenance
+        run: node scripts/export-g05-m01-retained-draft.mjs --out=/tmp/cadas-g05-m01-retained-draft
+      - name: Retain G05-M01 student HTML draft bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-g05-m01-student-html-draft-${{ github.sha }}
+          path: /tmp/cadas-g05-m01-retained-draft/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify G05-M02 session item mapping and candidate bank coverage
+        run: npm run math:g05:m02:session-audit
+      - name: Verify G05-M03 and G05-M04 candidate session item mapping
+        run: npm run math:g05:m03:m04:session-audit
+      - name: Verify G05-M05 and G05-M06 candidate session item mapping
+        run: npm run math:g05:m05:m06:session-audit
+      - name: Verify G05-M07 through G05-M09 candidate session item mapping
+        run: npm run math:g05:m07:m09:session-audit
+      - name: Verify G06R-M01 candidate session item mapping
+        run: npm run math:g06r:m01:session-audit
+      - name: Verify G06R-M02 72-item candidate session mapping
+        run: npm run math:g06r:m02:session-audit
+      - name: Verify G06R-M03 54-item candidate session mapping
+        run: npm run math:g06r:m03:session-audit
+      - name: Verify G06R-M04 30-item candidate session mapping
+        run: npm run math:g06r:m04:session-audit
       - name: Retain Mathematics content readiness evidence
         uses: actions/upload-artifact@v4
         with:

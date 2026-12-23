@@ -81,6 +81,19 @@ Jika 72.000 dibagi 18 menghasilkan 4.000, periksa 4.000×18=72.000. Pemeriksaan 
 | G06R-M01-Q019 | Pilih strategi untuk 36.475+18.260. | Dekomposisi/bersusun | Tidak perlu memaksa kompensasi. |
 | G06R-M01-Q020 | Jelaskan mengapa estimasi perlu sebelum menghitung. | Memeriksa kewajaran dan mendeteksi salah pilih operasi | Penjelasan mengacu besaran. |
 
+| G06R-M01-Q021 | Tuliskan 604.080 dengan kata-kata. | Enam ratus empat ribu delapan puluh | Nilai digit dan posisi nol tepat. |
+| G06R-M01-Q022 | Nilai angka 8 pada bilangan 381.406 adalah? | 80.000 | Angka 8 berada pada puluh ribuan. |
+| G06R-M01-Q023 | Bandingkan 480.099 dan 480.909. | 480.099 < 480.909 | Setelah ratusan ribu dan puluh ribu sama, ratusan 0<9. |
+| G06R-M01-Q024 | Uraikan 902.040 berdasarkan nilai tempat. | 900.000+2.000+40 | Jumlah kembali 902.040. |
+| G06R-M01-Q025 | Urutkan 507.050, 507.500, 570.050 dari terkecil. | 507.050; 507.500; 570.050 | Bandingkan dari digit terbesar ke kanan. |
+| G06R-M01-Q026 | Nilai angka 6 pada 650.321 adalah? | 600.000 | Angka 6 berada pada ratus ribuan. |
+| G06R-M01-Q027 | Bulatkan 694.251 ke ribuan terdekat. | 694.000 | Ratusan 2 kurang dari 5. |
+| G06R-M01-Q028 | Bulatkan 694.251 ke puluh ribuan terdekat. | 690.000 | Ribuan 4 kurang dari 5. |
+| G06R-M01-Q029 | Beli 2 buku Rp12.500 dan 3 pena Rp4.750. Berapa total? | Rp39.250 | 25.000+14.250. |
+| G06R-M01-Q030 | Belanja Rp39.250 dibayar Rp50.000. Kembalian? | Rp10.750 | 50.000−39.250. |
+| G06R-M01-Q031 | Toko memiliki 4 kotak berisi 1.250 pensil tiap kotak. Terjual 2.750. Sisa? | 2.250 pensil | 4×1.250−2.750. |
+| G06R-M01-Q032 | Sekolah membeli 25 pak seharga Rp1.200 dan 15 pak seharga Rp800. Total? | Rp42.000 | 25×1.200+15×800=30.000+12.000. |
+
 ## 6. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -97,6 +110,13 @@ Jika 72.000 dibagi 18 menghasilkan 4.000, periksa 4.000×18=72.000. Pemeriksaan 
 | M01-C1-O2 | Online | Operasi sampai 100.000, pemilihan strategi dan estimasi. | 12 item operasi/cek kewajaran. |
 | M01-C1-O3 | Online | Masalah uang dan operasi multi-langkah. | 10 item total, sisa, pembayaran/kembalian. |
 | M01-C1-MANUAL | Manual | Klinik transfer metode dan pemeriksaan tertulis. | Lembar kerja, alasan strategi dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M01-C1-O1 | G06R-M01-Q001–Q002, G06R-M01-Q021–Q028 | 10 |
+| M01-C1-O2 | G06R-M01-Q003–Q010, G06R-M01-Q017–Q020 | 12 |
+| M01-C1-O3 | G06R-M01-Q011–Q016, G06R-M01-Q029–Q032 | 10 |
 
 ## 8. Gerbang review
 Pastikan soal multi-langkah konsisten satuan, operasi tidak melampaui batas mapping, teknik kompensasi dipakai pada domain yang sesuai, dan estimasi tidak menggantikan jawaban eksak. Draft memerlukan review akademik.

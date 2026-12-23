@@ -70,6 +70,27 @@ Batas: operasi invers harus sesuai domain bilangan cacah. Pembagian dengan nol t
 | G06R-M04-Q019 | Pola 4,8,12,16 bersifat? | Aditif +4 | Selisih tetap. |
 | G06R-M04-Q020 | Mengapa aturan harus diuji pada semua suku? | Agar pola konsisten | Satu pasangan belum cukup. |
 
+| G06R-M04-Q021 | Lanjutkan 3,9,27,81,... | 243 | Setiap suku dikali 3; 81×3=243. |
+| G06R-M04-Q022 | Lanjutkan 96,48,24,12,... | 6 | Setiap suku dibagi 2; 12÷2=6. |
+| G06R-M04-Q023 | 6×□+18=90 | 12 | 6×□=72; □=12; substitusi menghasilkan 90. |
+| G06R-M04-Q024 | 250−(□×5)=100 | 30 | □×5=150; □=30; 250−150=100. |
+| G06R-M04-Q025 | Lanjutkan 2,5,11,23,... dengan aturan ×2+1. | 47 | 23×2+1=47; aturan berlaku pada suku sebelumnya. |
+| G06R-M04-Q026 | Lanjutkan 100,90,75,55,30,... | 0 | Selisih −10, −15, −20, −25; berikutnya −30 sehingga 0. |
+| G06R-M04-Q027 | 3×(□+4)=36 | 8 | □+4=12; □=8; 3×(8+4)=36. |
+| G06R-M04-Q028 | 144÷(□+2)=12 | 10 | □+2=12; □=10; 144÷12=12. |
+| G06R-M04-Q029 | Apakah 0÷□=0 menentukan satu nilai □ jika pembagi bilangan cacah positif? | Tidak | Setiap pembagi positif memenuhi; solusi tidak tunggal. |
+| G06R-M04-Q030 | 600÷□=15 | 40 | □=600÷15=40; 600÷40=15. |
+
+## 9. Pemetaan kandidat item ke sesi online — 30 butir unik, REVIEW REQUIRED
+
+| Sesi | Item | Jumlah |
+|---|---|---:|
+| M04-C1-O1 | G06R-M04-Q001–Q003, G06R-M04-Q010–Q012, G06R-M04-Q019–Q022 | 10 |
+| M04-C1-O2 | G06R-M04-Q004–Q009, G06R-M04-Q013–Q016, G06R-M04-Q023–Q024 | 12 |
+| M04-C1-O3 | G06R-M04-Q017–Q018, G06R-M04-Q025–Q030 | 8 |
+
+**Batas review:** 30 butir ini merupakan kandidat unik, bukan pengulangan eksposur. Audit otomatis memeriksa ID, field, cakupan sesi dan penugasan unik. Reviewer tetap harus memeriksa domain, ambiguitas pola, operasi invers, tingkat kesulitan, dan validator. Status seluruh butir tetap DRAFT AKADEMIK / REVIEW REQUIRED.
+
 ## 6. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|

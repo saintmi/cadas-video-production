@@ -3966,3 +3966,1260 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.49 — G05-M01 session evidence volume and explicit item map (2026-12-20)
+
+### Finding
+The G05-M01 raw-materials dossier defined session evidence targets of 10 items for O1, 12 for O2 and 10 for O3 (32 item exposures), but the authored bank contained only 20 items and did not explicitly map question IDs to online sessions. Dossier presence and a complete session-focus table therefore did not prove that the three sessions had their required item banks.
+
+### Candidate correction
+- Added candidate items G05-M01-Q021–Q032, bringing the source bank to 32 uniquely identified items.
+- Added an explicit session map: O1 = Q001–Q005 and Q020–Q024 (10); O2 = Q006–Q011, Q019 and Q025–Q029 (12); O3 = Q012–Q018 and Q030–Q032 (10).
+- Added `scripts/audit-g05-m01-session-items.mjs` and `npm run math:g05:m01:session-audit`; CI now checks contiguous IDs, non-empty prompts/answers/validators, exact per-session counts, complete coverage and no duplicate assignment.
+- A read-only execution of the same deterministic checks against the branch content returned 32/32 unique IDs, 3/3 session maps and 10/12/10 mapped items.
+
+### Status and release boundary
+**CANDIDATE AUTHORING / TECHNICAL VALIDATION IN PROGRESS.** The new questions and map remain DRAFT AKADEMIK; no external academic audit, owner approval, HTML generation, app handoff, teacher/student trial or release is claimed. Keep answer keys and validators out of student HTML. Canonical allocation remains one cycle, three online sessions and one manual clinic.
+
+CI exact-head run for PR #100 is pending. Do not mark the chapter fully ready until the new deterministic CI gate passes and the content receives the required academic review.
+
+
+## 24.50 — Exact-head CI closure and parallel work checkpoint (2026-12-20)
+
+### G05-M01 session-map gate
+- PR #100 head `e42ed0e37815340f7dca545cd17f7b4118e08433` completed exact-head CI run #2142 (`50617992853`) with **7/7 jobs PASS**.
+- The `verify` job passed the G05-M01 session-item audit, G04 resumable HTML batch/idempotency checks, canonical G04 online-session HTML count, Mathematics content-readiness audit, and HTML release-hold backtests.
+- API, AI authoring worker, HyperFrames renderer, FFmpeg renderer, disposable database/migration + durable queue/RLS/S3 recovery, and Chromium player jobs all passed.
+- This is reproducible technical evidence for the PR head only. It does not establish academic correctness, approval, HTML generation for G05-M01, trial, or release.
+
+### G04-M05 Canva map disposition
+- PR #99 exact-head CI #2139 remains **7/7 PASS**.
+- The 8-page canonical Canva design `DAHdfAimB3w` has a text-derived provisional map: pages 2–3 → C1-O1; page 4 → C1-O2; page 5 → C1-O3; page 6 → C2 visual reference only; pages 7–8 excluded/hold.
+- Pixel-level thumbnail inspection was not available from the connector response. Therefore the mapping remains `PROVISIONAL_TEXT_ONLY`; do not claim visual QA or render the lesson video from this map as approved.
+- Actual lesson narration, subtitles, MP4, scene sync and immutable lesson evidence remain outstanding.
+
+### Parallel track boundary
+- App PR #20 exact-head CI #975 is 4/4 PASS; migration 0022 and production deployment remain owner-gated and untouched.
+- Continue HTML-first package integration independently of final lesson video. Do not let video/Canva visual QA block student-safe HTML work.
+- PRs #99 and #100 remain open/unmerged. No production DB mutation, Vercel deployment, paid provider run, media upload, or YouTube publication was performed.
+
+**Status:** G05-M01 automated session map CI PASS; G04-M05 Canva map provisional text-only; G04 HTML regression PASS; full G04–G09 HTML target and release gates remain open.
+
+
+## 24.51 — G05-M02 candidate item coverage and session map (2026-12-20)
+
+### Finding
+The existing G05-M02 bank contained 16 items while its canonical online session evidence targets were 10 + 10 + 8 = 28. The session focus table alone did not establish sufficient item evidence volume.
+
+### Candidate correction
+- Added G05-M02-Q017–Q028 (12 candidate items), bringing the bank to 28 items.
+- Explicit session mapping:
+  - M02-C1-O1: Q001–Q004, Q009–Q010, Q017–Q020 = 10.
+  - M02-C1-O2: Q005–Q008, Q011–Q012, Q015–Q016, Q021–Q022 = 10.
+  - M02-C1-O3: Q013–Q014, Q023–Q028 = 8.
+- Added `scripts/audit-g05-m02-session-items.mjs`, registered `npm run math:g05:m02:session-audit`, and added a required CI verify step.
+- Read-only deterministic validation against the branch source confirmed 28 item rows, contiguous Q001–Q028, all 28 mapped exactly once, and exact 10/10/8 session counts.
+
+### Academic and release boundary
+All 12 added items and the new mapping remain DRAFT AKADEMIK / REVIEW REQUIRED. The checks prove completeness and mapping consistency, not correctness of academic level, independent review, approval, student HTML generation, trial, or release. Keep reference answers and validators out of student HTML.
+
+**CI disposition:** the G05-M02 CI step has been added to the workflow; exact-head CI completion is pending. PR #100 remains open and unmerged.
+
+
+## 24.52 — G05-M03/M04 session evidence audit findings (2026-12-20)
+
+### Inventory findings
+- G05-M03 contains 32 question rows and six online sessions across two cycles. Its source currently provides session focuses but no explicit question-ID-to-session map and no per-session item-count acceptance targets.
+- G05-M04 also contains 32 question rows and six online sessions across two cycles. Its source provides session focuses but no explicit question-ID-to-session map and no per-session item-count acceptance targets.
+- A raw bank total of 32 is not evidence that each of the six sessions has suitable coverage. Nor should an even split be assumed without an agreed item-exposure policy.
+
+### Safe next action
+- Keep G05-M03/M04 at candidate status. Do not create arbitrary session assignments or claim a mapping pass based only on bank size.
+- Establish session-level coverage targets from the canonical learning design / authoring policy first, then map existing questions by concept, difficulty, misconception and evidence type.
+- Once targets and mappings are explicit, add deterministic audits for contiguous IDs, required prompt/answer/validator fields, session coverage, no duplicate assignment, and alignment between each item and the session focus.
+- The G05-M01 and G05-M02 pilots establish the initial audit pattern, but their item-count targets are not a universal default for all chapters.
+
+**Status:** G05-M01 has an exact 32-item 10/12/10 map; G05-M02 has an exact 28-item 10/10/8 map awaiting exact-head CI. G05-M03/M04 each have 32 source items but remain unmapped pending explicit session coverage targets.
+
+
+## 24.53 — G05-M03/M04 candidate session maps and deterministic coverage gate (2026-12-20)
+
+### G05-M03
+- Expanded the bank from 32 to 39 items with Q033–Q039 to strengthen factor/multiple representation and early-cycle grouping/pattern evidence.
+- Added candidate mapping for all six online sessions: C1-O1 5, C1-O2 4, C1-O3 5, C2-O1 5, C2-O2 11, C2-O3 9.
+- The map follows the documented session focus: concrete factor/multiple and array work in Cycle 1; prime factorization, KPK/FPB computation and context selection in Cycle 2.
+
+### G05-M04
+- Added candidate mapping for all 32 existing items across six online sessions: C1-O1 2, C1-O2 5, C1-O3 7, C2-O1 7, C2-O2 6, C2-O3 5.
+- Corrected the map to include Q015, the equal-denominator addition misconception item, in the Cycle 1 guided-practice evidence.
+
+### Automated checks
+- Added `scripts/audit-g05-m03-m04-session-items.mjs`, package script `math:g05:m03:m04:session-audit`, and a required CI step.
+- Read-only deterministic validation against branch sources confirmed 39/39 G05-M03 and 32/32 G05-M04 items are mapped exactly once across all six sessions, with stated row counts matching the item ranges.
+- This audit checks structural completeness and unique assignment only. It does not validate mathematical quality, age appropriateness, difficulty progression, assessment balance, or academic approval.
+
+**Academic/release boundary:** all G05-M03/M04 maps and new M03 items remain DRAFT AKADEMIK / REVIEW REQUIRED. Student HTML generation and release remain blocked until academic review and canonical manifest conversion.
+
+
+## 24.54 — G05-M05/M06 bank expansion and session evidence mapping (2026-12-20)
+
+### G05-M05 — Desimal dan persen
+- Expanded candidate bank from 16 to 28 items (Q017–Q028).
+- Mapped all items to the three canonical online sessions: O1 10, O2 10, O3 8.
+- Coverage follows decimal place value/fraction-decimal representation; percent as per hundred; decimal ordering and simple money contexts.
+
+### G05-M06 — Pola, rasio satuan dan proporsi awal
+- Expanded candidate bank from 16 to 28 items (Q017–Q028).
+- Mapped all items to the three canonical online sessions: O1 10, O2 10, O3 8.
+- Added examples that distinguish additive from multiplicative patterns, establish unit rate, and detect non-proportional contexts with fixed fees.
+
+### Deterministic coverage
+- Added `scripts/audit-g05-m05-m06-session-items.mjs`, package script `math:g05:m05:m06:session-audit`, and required CI verify step.
+- Read-only validation confirms 28 contiguous items per chapter, all prompt/answer/validator fields present, all three sessions mapped, and each item assigned exactly once with 10/10/8 counts.
+- The existing M03/M04 audit similarly validates 39/39 and 32/32 items across six sessions.
+
+**Academic/release boundary:** all additions and maps remain DRAFT AKADEMIK / REVIEW REQUIRED. Deterministic coverage is not an academic approval. Do not expose reference answers/validators in student HTML. Latest exact-head CI remains pending.
+
+
+## 24.55 — G05-M07/M08/M09 candidate bank and session map expansion (2026-12-20)
+
+### G05-M07 — Measurement, perimeter, area, time and angles
+- Expanded bank from 32 to 40 candidate items (Q033–Q040).
+- Mapped all 40 items across six canonical online sessions: C1-O1 6, C1-O2 7, C1-O3 6, C2-O1 5, C2-O2 12, C2-O3 4.
+- The map separates basic perimeter/area concepts, basic shape calculations, context selection, composite shapes, time/angle practice, and integrated application.
+
+### G05-M08 — Solid geometry and grid maps
+- Expanded bank from 16 to 28 candidate items (Q017–Q028).
+- Mapped to the documented evidence targets: O1 10, O2 8, O3 10.
+
+### G05-M09 — Data and introductory probability
+- Expanded bank from 16 to 28 candidate items (Q017–Q028).
+- Candidate map: O1 10, O2 8, O3 10. The source session evidence line was adjusted to match this allocation; this is a draft authoring allocation and requires academic review before adoption.
+- O1 covers frequency tables/pictograms, O2 chart scales and comparisons, O3 qualitative likelihood and simple random experiments.
+
+### Automated checks and boundary
+- Added `scripts/audit-g05-m07-m09-session-items.mjs`, package script `math:g05:m07:m09:session-audit`, and required CI step.
+- Read-only validation confirms G05-M07 40/40, G05-M08 28/28 and G05-M09 28/28 items mapped exactly once, with every canonical online session represented.
+- The complete G05 M03–M09 candidate mapping now covers 223 items across 30 online sessions. M01/M02 are separately audited at 32 and 28 items; total mapped candidate bank across M01–M09 is 283 items across 36 online sessions.
+- Structural audits do not prove academic correctness, progression, source alignment, or teacher approval. All content remains DRAFT AKADEMIK / REVIEW REQUIRED; do not generate or release student HTML from these additions until academic gate passes.
+- Latest exact-head CI for this expanded set is pending.
+
+
+## 24.56 — G06R-M01 candidate bank and session mapping (2026-12-20)
+
+- Expanded G06R-M01 from 20 to 32 candidate items (Q021–Q032), covering place-value retrieval, comparison/rounding, money transactions and multi-step reasoning.
+- Mapped all 32 items to the canonical three online sessions: O1 10, O2 12, O3 10.
+- Added `scripts/audit-g06r-m01-session-items.mjs`, package script `math:g06r:m01:session-audit`, and a required CI step.
+- Read-only validation confirms 32 contiguous items, all prompt/answer/validator fields populated, all three sessions represented, and each item mapped exactly once.
+- This begins the G06R content expansion after G05-M01–M09 candidate coverage. The chapter remains DRAFT AKADEMIK / REVIEW REQUIRED; the additions do not imply academic approval, HTML generation, or release.
+
+**Status:** G06R-M01 structural session map validated locally against branch source; exact-head CI pending.
+
+
+## 24.57 — G06R-M02 evidence-volume gap identified (2026-12-20)
+
+- G06R-M02 currently has 24 unique bank items and 9 canonical online sessions across 3 cycles.
+- The session plan states evidence counts of 10 + 8 + 8 + 8 + 8 + 6 + 8 + 8 + 8 = 72 item exposures.
+- The current source does not specify whether these are 72 distinct question items, repeated practice exposures with variants, or mixed task forms. A simple 24-to-72 assignment would fabricate coverage and risk reusing identical items as if they were new evidence.
+- Do not produce a session map or HTML from this chapter until the item/exposure contract is clarified. The safe next step is to define stable parent item IDs plus variant/exposure IDs (if reuse is intended), or expand the unique bank to the required count.
+- G06R-M01 is the active pilot with 32 unique items mapped 10/12/10 and deterministic CI audit. G06R-M02 remains REVIEW REQUIRED / MAPPING BLOCKED.
+
+**Status:** G06R-M02 coverage discrepancy logged; no arbitrary mapping created.
+
+
+## 24.58 — G05-M03/M04 audit parser regression and correction (2026-12-20)
+
+### Failure evidence
+- Exact-head CI run #2172 / `50624767997` reached the required candidate-map audits after the six container/API/browser/database/worker checks passed.
+- The `verify` job failed at `math:g05:m03:m04:session-audit`: the parser treated the table header cell `Sesi` as a session identifier (`G05-M03: unexpected session Sesi`). This was an audit-script parsing defect, not evidence that the source mapping itself was wrong.
+- Downstream verify steps were skipped because the audit command exited non-zero. The six non-verify jobs completed successfully.
+
+### Correction
+- Updated `scripts/audit-g05-m03-m04-session-items.mjs` to parse newline-delimited Markdown table rows, accept only exact canonical session IDs, and ignore header/separator rows. The parser still enforces all six sessions, unique item assignment, complete bank coverage, valid item IDs, and declared counts.
+- Fix commit: `d4918a27f84c04cafc64bfc3ce00594cd320c438`.
+- Exact-head CI rerun: #2176 / `50633751250`; status was queued/in progress at the time of this roadmap update. Do not mark this fix CI-verified until the run completes.
+
+**Status:** parser correction committed to PR #100; exact-head CI pending. Candidate content remains DRAFT AKADEMIK / REVIEW REQUIRED.
+
+
+## 24.59 — Follow-on audit findings and G06R-M02 72-item source completion (2026-12-20)
+
+### G05 audit follow-on
+- Exact-head run #2176 / `50633751250` confirms the corrected G05-M03/M04 parser now passes: M03 39/39 and M04 32/32 candidate items are mapped once across six sessions.
+- The same verify job then exposed a second parser defect in `audit-g05-m05-m06-session-items.mjs`: the parser used an over-escaped newline split and failed at G05-M05 with incomplete coverage before reaching M06.
+- Corrected that audit to split real Markdown lines, accept only the current chapter's canonical session IDs, ignore table header/separator rows, and preserve all existing count/uniqueness checks. Fix commit: `8c8fe549692f33343681b8f65cd40751814f7f62`.
+- The latest commit's exact-head CI result has not yet been observed; do not claim G05-M05/M06 revalidated until CI runs against the corrected branch head.
+
+### G06R-M02 — explicit unique-item contract
+- Resolved the earlier 24-bank/72-exposure ambiguity by choosing the conservative **72 distinct question items** contract, not repeated exposure aliases. The bank now contains Q001–Q072.
+- Added 48 candidate questions across the nine canonical online sessions with target counts 10/8/8, 8/8/6, and 8/8/8. Each question has its own stable item ID, prompt, answer and validator.
+- Existing 24 source items were retained; Q025–Q072 are new candidate items. Corrected the mixed-number addition validator for Q053 after checking the arithmetic.
+- Added `scripts/audit-g06r-m02-session-items.mjs`, package script `math:g06r:m02:session-audit`, and a required CI step after G06R-M01.
+- The audit requires contiguous Q001–Q072, non-empty prompt/answer/validator fields, all nine canonical sessions, exact per-session counts, and unique assignment of every item exactly once.
+- This closes the structural source-volume gap, but it does not prove academic accuracy, difficulty progression, age appropriateness, or teacher approval. The 48 new items and the complete map remain DRAFT AKADEMIK / REVIEW REQUIRED.
+
+**Status:** G06R-M02 source and deterministic audit are committed; CI evidence for the latest branch head is pending. No student HTML generated or released from this draft.
+
+
+## 24.60 — G06R-M02 read-only structural backtest (2026-12-20)
+
+A read-only structural check was run against the current PR branch source after the 72-item expansion:
+
+- 72 bank rows found, IDs contiguous Q001–Q072.
+- No empty prompt, answer, or validator fields.
+- All nine canonical online sessions found with exact counts: 10, 8, 8, 8, 8, 6, 8, 8, 8.
+- 72 assignments are unique; every bank item is assigned exactly once; no item is omitted or duplicated.
+- Q053's validator was corrected to match the verified sum (2\;1/6 + 1\;1/3 = 3\;1/2).
+
+This is structural evidence only. It does not replace independent mathematical review, distractor/validator testing, progression review, source alignment, or teacher approval. The candidate set remains DRAFT AKADEMIK / REVIEW REQUIRED.
+
+**CI status:** the latest source/workflow commits are not yet associated with an observed exact-head Actions run. Do not report the G06R-M02 CI audit as PASS until that run is available.
+
+
+## 24.61 — G05-M07/M08/M09 audit parser regression and current CI checkpoint (2026-12-20)
+
+### CI evidence
+- Exact-head run #2185 / `50634125210` completed six non-verify jobs successfully; `verify` failed at `math:g05:m07:m09:session-audit` with `G05-M07: incomplete session coverage`.
+- G05-M03/M04 audit passed in the same run (39 and 32 items across six sessions). G05-M05/M06 audit also passed (28 items each; 10/10/8 across three sessions).
+- Failure cause was the older M07/M08/M09 parser's over-escaped newline split and restrictive session-row filter, not a demonstrated source-map defect.
+
+### Correction and rerun
+- Replaced the parser with exact canonical session filtering and real Markdown newline splitting. It now checks contiguous item IDs, non-empty prompt/answer/validator, stated and expected per-session counts, complete session coverage, and unique item assignment.
+- Expected maps enforced: M07 6/7/6/5/12/4 across six sessions; M08 and M09 10/8/10 across three sessions each.
+- Fix commit: `b26f506c247e50488471e26a426de29e25be06f4`.
+- Exact-head CI #2186 / `50638751138` was running at the time of this update; all seven jobs had started and were in progress. Do not report PASS until the run completes.
+
+### App workstream checkpoint
+- The paired CADAS App PR #20 roadmap head triggered run #982 / `50633766643`, completed **4/4 PASS**. See app roadmap Section 10.48 for inspected API/browser lifecycle evidence and the remaining same-artifact hash-chain integration gap.
+
+**Status:** G05-M07/M08/M09 parser correction committed; latest CI pending. Candidate content remains DRAFT AKADEMIK / REVIEW REQUIRED. PR #100 stays open/unmerged.
+
+
+## 24.62 — G06R-M03 54-item expansion and G05 audit CI closure (2026-12-20)
+
+### G05 M07–M09 audit closure
+- Exact-head CI #2186 / `50638751138` completed **7/7 PASS** after the M07/M08/M09 parser correction.
+- The verify job passed G05-M01, M02, M03/M04, M05/M06, M07/M08/M09 and G06R-M01 audit steps. All six container/browser/database/worker jobs also passed.
+- This proves the structural candidate-map checks on the #2186 head; it is not academic approval or release evidence.
+
+### G06R-M03 source expansion
+- Expanded the unique question bank from 20 to **54 candidate items** (Q001–Q054), adding 34 new items.
+- Mapped 54 unique items across six canonical online sessions with exact counts 10/8/8 and 10/10/8 across the two cycles.
+- Added `scripts/audit-g06r-m03-session-items.mjs`, package script `math:g06r:m03:session-audit`, and a required CI verify step.
+- Read-only structural backtest: 54 contiguous IDs; no empty prompt, answer or validator; all six sessions represented with exact counts; all 54 IDs assigned exactly once with no duplicate or omitted item.
+- The draft spans unit rates, direct proportion, scale, percent representations, discounts and fixed-plus-variable cost contexts. This does not establish academic correctness or progression; all content remains DRAFT AKADEMIK / REVIEW REQUIRED.
+
+### Latest CI
+- Roadmap commit `d78a60d8765510f2fc4bd7304382a36fe6fb7887` triggered #2187 / `50638860352`; verify and five other jobs had passed while database and HyperFrames were still running at last poll.
+- The later G06R-M03 audit/workflow commit `d65617730390e1a5b183777d59c9b2f569094db1` triggered #2190 / `50638980460`, queued at last poll. Do not claim the new G06R-M03 CI audit is PASS until #2190 completes.
+
+**Status:** G05 M07–M09 parser correction verified by CI #2186 7/7 PASS. G06R-M03 54-item candidate source and audit are committed; CI #2190 pending. No HTML release or merge.
+
+
+## 24.63 — G06R-M03 audit verified in CI and final parallel checkpoint (2026-12-20)
+
+- Run #2187 / `50638860352` completed **7/7 PASS** for the previous roadmap/parser checkpoint.
+- Run #2190 / `50638980460` includes the new G06R-M03 source, package script and required CI audit. Its `verify` job passed, and API, AI worker and renderer container jobs passed; database migration, player browser and HyperFrames jobs were still in progress at last poll.
+- Run #2191 / `50639061419` was triggered by this roadmap update and was in progress/queued at last poll. It is the newest exact-head CI gate; do not report it green until all seven jobs complete.
+- Structural source check for G06R-M03 independently confirms 54/54 unique item IDs, all six sessions, exact target counts, complete assignment and no empty prompt/answer/validator.
+- Candidate content remains draft/review-required. The CI proves deterministic structure and technical pipeline, not academic sign-off, HTML release, trial or publication.
+
+**Status:** G06R-M03 audit step passed in #2190 verify; full run #2190 and latest exact-head #2191 pending. PR #100 open/unmerged.
+
+
+## 24.64 — Session-end CI status and verified G06R-M03 audit (2026-12-20)
+
+- Exact-head CI #2190 / `50638980460` completed **7/7 PASS**, including the new G06R-M03 audit step in `verify`. This is the first full CI closure proving the 54-item G06R-M03 structural audit runs successfully in CI.
+- CI #2191 / `50639061419` for the following roadmap head had six jobs PASS and HyperFrames still in progress at final poll.
+- CI #2192 / `50639145580` for the latest roadmap head had AI authoring worker PASS; verify, API, renderer, database, player browser and HyperFrames were in progress at final poll.
+- G05-M07/M08/M09 parser correction is verified by #2186 7/7 PASS; #2187 also 7/7 PASS.
+- G06R-M02 source structural audit was manually checked (72/72). G06R-M03 source structural audit passed in #2190.
+- All G05/G06R source changes remain DRAFT AKADEMIK / REVIEW REQUIRED. No academic sign-off, student HTML generation/release, trial, publication or merge is claimed.
+
+**Status:** G06R-M03 candidate audit CI verified; latest exact-head CI #2192 pending. PR #100 remains open/unmerged.
+
+
+## 24.65 — Parallel finalization checkpoint and CI closure (2026-12-20)
+
+### Exact-head CI closure
+- Video pipeline run [#2193](https://github.com/saintmi/cadas-video-production/actions/runs/50639250183) completed **7/7 jobs PASS** at the latest observed checkpoint.
+- Passed jobs: `verify`, `api-container-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `player-browser-smoke`, and `hyperframes-container-smoke`.
+- The verify job completed the G04–G09 curriculum/dossier reconciliation, G04 pilot preflight and deterministic source fingerprint, G04 narration/TTS and session-map checks, all G05 candidate session-map audits, G06R-M01/M02/M03 audits, HTML batch idempotency/resume, one-HTML-per-canonical-session checks, content readiness audit, and YouTube metadata/thumbnail package checks.
+- Database/queue smoke used disposable PostgreSQL and S3-compatible storage. HyperFrames rendered and audited a synthetic 1080p MP4. These checks do not authorize production queue activation, provider spend, or deployment.
+
+### Current content inventory
+- G05-M01–M09: 283 candidate items across 36 online sessions.
+- G06R-M01: 32 candidate items across 3 sessions.
+- G06R-M02: 72 candidate items across 9 sessions.
+- G06R-M03: 54 candidate items across 6 sessions.
+- Total: **441 candidate items across 54 online sessions**.
+- All G05/G06R candidates remain DRAFT AKADEMIK / REVIEW REQUIRED. Structural mapping and CI success are not proof of mathematical correctness, progression, assessment validity, or teacher approval.
+
+### Finalization sequence and release gates
+1. **Academic closure (parallel chapter lanes):** independent reviewer checks every item, solution, validator, distractor, difficulty progression, curriculum alignment and student/teacher information boundary. Fix defects at source; rerun chapter audit and exact-head CI.
+2. **Canonical package generation:** generate student HTML, teacher key/review material, manifest and SHA-256 from the same pinned source revision. Verify all canonical online sessions, deterministic regeneration, idempotency and no teacher-only leakage.
+3. **App integration:** register only the exact HTML artifact hash; assignment, launch, progress, resume and teacher review must preserve that hash. A changed artifact hash requires a new registration/review, never silent substitution.
+4. **Controlled trial:** run at least two teacher and two student trials against the same artifact hash. Record usability, workload, correctness, answer equivalence, checkpoint recovery and teacher review evidence. Trial is a release gate, not an informal demo.
+5. **Release:** only after academic disposition, package/hash audit, trial evidence, security/access checks and owner release decision. HTML learning release is independent of video completion.
+6. **Media lane:** narration/TTS, MP4, thumbnails, metadata and YouTube publication follow the approved HTML/session source. Media failure must not block the HTML learning package.
+
+### Explicit holds
+- No academic approval, student release, public publication or trial completion is inferred from CI.
+- No real Gemini generation, production AI queue activation, pricing-policy insertion, production migration or deployment is authorized by this checkpoint.
+- Keep PR #100 open and unmerged pending review/owner decision. Do not bypass branch protections.
+
+**Status:** technical CI for the latest observed video head is green (7/7); academic and release gates remain open.
+
+
+## 24.66 — G06R-M04 30-item candidate expansion and required CI audit (2026-12-20)
+
+### Source finding and correction
+- Canonical Grade 6 Regular planning allocates G06R-M04 one cycle: three online sessions and one manual clinic.
+- The original raw-material bank contained only 20 unique items, while the session evidence targets in its own session plan were 10 + 12 + 8 = 30. The bank therefore could not support the declared online evidence volume without item reuse or invented exposure aliases.
+- Expanded the unique bank to 30 items (Q001–Q030), adding Q021–Q030. New candidates cover multiplicative sequences, a changing-difference sequence, two-step inverse operations, and the non-unique solution case for zero divided by a positive divisor.
+- Added an explicit one-to-one candidate map: C1-O1 10 items, C1-O2 12 items, C1-O3 8 items. Each ID is assigned exactly once; no repeated item is counted as a new question.
+
+### Deterministic gate
+- Added `scripts/audit-g06r-m04-session-items.mjs`.
+- Added package command `math:g06r:m04:session-audit`.
+- Added a required verify step in `.github/workflows/ci.yml`.
+- The audit enforces contiguous Q001–Q030, non-empty prompt/answer/validator fields, all three canonical sessions, exact 10/12/8 counts, and unique complete assignment.
+
+### Academic and release boundary
+- This closes the source-volume and structural-map gap only. It does not establish correctness of every item, suitability of difficulty, ambiguity handling, or pedagogical progression.
+- Q021–Q030 and the full M04 bank remain DRAFT AKADEMIK / REVIEW REQUIRED. In particular, the sequence with changing differences and zero-division domain assumptions require explicit teacher review.
+- No student HTML/MP4 generated or released from this expansion. No Gemini call, production queue activation, production migration, deployment or merge occurred.
+
+**Status:** source expansion, audit script and CI gate committed; exact-head CI for this change is pending.
+
+
+## 24.67 — Latest parallel CI checkpoint after G06R-M04 expansion (2026-12-20)
+
+- Previous exact-head CI #2194 / `50639676130` completed **7/7 PASS** across verify, API, player browser, AI worker, renderer, HyperFrames and disposable database migration smoke.
+- Added G06R-M04 Q021–Q030, raising the bank to 30 unique items and mapping all 30 exactly once across the canonical online sessions (10/12/8).
+- Added deterministic audit script, npm command and mandatory CI verify step. The new exact-head CI #2199 / `50640117237` is queued/in progress; the M04 audit is **not yet CI-verified**.
+- The M04 source remains DRAFT AKADEMIK / REVIEW REQUIRED. No student HTML/MP4 release, academic sign-off, production migration, provider call, deployment or merge is claimed.
+
+
+## 24.68 — Exact-head CI closure and next material gate (2026-12-20)
+
+- Exact-head CI run #2199 / `50640117237` completed **7/7 PASS** on the G06R-M04 expansion branch. All seven jobs passed: verify, API container, HyperFrames, AI authoring worker, player browser, renderer, and disposable database migration smoke.
+- G06R-M04 now has 30 unique candidate items mapped exactly once across the three canonical online sessions (10/12/8); the deterministic audit is included in the successful verify job.
+- This is structural/source-volume validation only. The M04 content remains `DRAFT AKADEMIK / REVIEW REQUIRED`; no academic approval, student HTML release, trial, merge, production migration, deployment, paid AI call, or publication is implied.
+- Next content work: continue G06R-M05 only after inspecting its source dossier and confirming canonical session evidence targets. Do not infer session splits or generate content to fill an undefined contract.
+- Next release-critical work remains canonical student/teacher HTML generation with manifest and SHA-256, then App same-artifact lifecycle integration and teacher/student trial evidence.
+
+**Status:** G06R-M04 source-map CI gate CLOSED; academic, HTML, App handoff, trial, and release gates OPEN.
+
+
+## 24.69 — Cross-repository execution reconciliation (2026-12-21)
+
+- Re-read the live PR and roadmap state before continuing. PR #100 is the G05-M01 session-item mapping PR; it is not the G06R-M04 expansion. Do not conflate the two scopes.
+- G06R-M04's 30-item candidate bank and 10/12/8 mapping are already recorded in Sections 24.66–24.68. Section 24.68 records exact-head CI #2199 / 50640117237 as completed 7/7 PASS, including the deterministic M04 audit.
+- The G06R-M04 source remains DRAFT AKADEMIK / REVIEW REQUIRED. CI validates structural coverage, not mathematical correctness, difficulty, ambiguity, or teaching progression.
+- PR #100 remains a separate G05-M01 candidate mapping change. Its own latest head/CI must be assessed against its actual branch and must not inherit M04's CI evidence.
+- Continue HTML generation and source/manifest/hash evidence as a production-owned workstream; App integration must not block candidate generation. Do not claim HTML handoff, trial, approval, release, production migration, paid AI calls, deployment or publication without their own evidence.
+- No production mutation or deployment was performed in this checkpoint.
+
+**Status:** G06R-M04 structural audit gate CLOSED (7/7 exact-head CI as recorded in 24.68); academic review and HTML/package handoff remain OPEN. PR #100 is a separate G05-M01 change and remains subject to its own exact-head CI.
+
+
+## 24.70 — Latest repository CI and production workstream split (2026-12-21)
+
+- Roadmap checkpoint commit `1ae80753e7b6dee3c5de7a8cfb053918b3204ab1` completed CI run #2202 / 50707043811 with **7/7 PASS**: verify, API container, AI authoring worker container, database migration smoke, player browser smoke, HyperFrames container smoke and renderer container smoke.
+- This run validates repository regression for the tested roadmap checkpoint. It is not academic approval, HTML package generation, visual/media QA, app ingestion, trial, publication or Full Release evidence.
+- PR #100 remains an OPEN candidate-content PR for G05-M01 (32 items mapped 10/12/10). It is separate from G06R-M04 and must be checked against its own current PR head and exact-head workflow before merge.
+- The HTML-first production workstream remains independent of App integration: generate student-safe HTML from approved sources, validate manifest and answer-key separation, calculate SHA-256, and retain deterministic audit evidence. Do not label planned G05/G06R mappings as completed HTML deliverables.
+- Academic review and release gates remain explicit; draft candidate items must not be promoted by CI status.
+
+**Status:** CI #2202 7/7 PASS for commit 1ae80753; PR #100 remains open/unmerged pending its own exact-head checks/review; HTML generation/handoff and academic/release gates remain open.
+
+
+## 24.71 — Parallel exact-head CI poll and G05-M01 boundary (2026-12-21)
+
+- Exact-commit workflow lookup for roadmap checkpoint `29cf85201907fa8005902c7da553505083a8ce09` returned no `push` run. The `pull_request` lookup currently exposes CI run #2203 / 50710265661.
+- At this checkpoint, #2203 has **6/7 jobs PASS** (`verify`, API container, AI authoring worker container, database migration smoke, renderer container, player browser); `hyperframes-container-smoke` remains IN_PROGRESS. Do not call this exact-head CI green until it completes.
+- PR #100 remains OPEN / UNMERGED. Its G05-M01 bank/mapping is a 32-item candidate map with session counts 10/12/10; this is not an approved academic source, generated HTML, or released package.
+- Keep the parallel HTML-first workstream explicit: complete source-dossier review → deterministic student HTML generation → manifest/answer-key privacy checks → byte-level SHA-256 evidence → app handoff. Do not wait for MP4 production to complete the HTML deliverable.
+- Video/HyperFrames remains a separate deliverable: page/scene mapping, narration/audio duration alignment, transcript/subtitle/checkpoint QA, rendered MP4 inspection and thumbnail/metadata. No paid provider call, media publication or YouTube upload is claimed here.
+
+**Status:** Video CI #2203 6/7 PASS with HyperFrames IN_PROGRESS; PR #100 OPEN; G05-M01 academic approval and HTML generation/handoff OPEN; media and release gates OPEN.
+
+
+## 24.72 — Generator capability audit and HTML-first blocker (2026-12-21)
+
+- Re-read the branch `package.json` and repository README. The documented student HTML build/batch commands are currently G04-specific: `html:g04:build`, `html:g04:batch`, and `html:g04:session-backtest`. No G05 or G06R chapter HTML build/batch command is declared in the current package scripts.
+- PR #100 adds a deterministic G05-M01 source-bank/session-map audit (32 items, 10/12/10) and CI registration. This is a source-coverage audit, not an HTML generator. The source still labels the added items as academic-review candidates.
+- Therefore, the HTML-first production plan is not yet executable for the full G05–G09 / G06R backlog using a proven generic builder. Do not state that these candidate maps have produced student HTML packages.
+- Required next engineering slice: extract or generalize the G04 compiler/batch pipeline behind a chapter-neutral contract (canonical session ID, student-safe manifest, source/teacher answer separation, theme/asset references, output URI and SHA-256); add G05-M01 as the first non-G04 fixture; prove deterministic output and backtest it; then expand by chapter only after canonical dossier checks.
+- Keep the academic boundary: generator can create candidate HTML without claiming academic approval. App trial/review and Full Release remain app-owned gates. No paid AI calls, media render, upload or publication was performed in this audit.
+
+**Status:** source/session map audits exist; generic G05/G06R HTML build is NOT VERIFIED / BLOCKED by missing chapter-neutral builder command and end-to-end artifact evidence.
+
+
+## 24.73 — Parallel finalization execution checkpoint and generator contract (2026-12-21)
+
+- Rechecked PR #100's current exact-head CI run #2205 / 50711065771. At this checkpoint, `verify`, `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `api-container-smoke`, and `database-migration-smoke` are SUCCESS; `hyperframes-container-smoke` is still building the pinned renderer image. This is 6/7 jobs complete, not a green workflow.
+- Inspected `scripts/build-g04-student-html.mjs`: the compiler is not merely a generic template. It hardcodes G04 chapter IDs, G04 shared delivery-map location, chapter-specific learning-section extraction and focus-by-session maps, G04 animated experience, G04 publication/checkpoint lookup conventions and a G04 canonical session-map marker. Do not extend it by changing only the chapter allow-list.
+- Inspected `scripts/run-g04-html-batch.mjs` and `scripts/backtest-g04-html-session-packages.mjs`: batch fingerprints and expected-session inventory are G04-bound; the backtest enforces 36 G04 online HTML files and contains G04-specific lesson-focus assertions. A safe refactor must generalize the contract and preserve these G04 assertions as regression fixtures.
+- G05-M01 source currently contains 32 candidate items mapped 10/12/10. Its canonical map uses a different heading and source layout from the G04 compiler's `## Canonical session map — authoritative 48-session allocation` contract. It remains DRAFT AKADEMIK / REVIEW REQUIRED. Candidate item mapping does not prove student HTML exists or that the source is approved.
+- Implementation sequence for the compiler: (1) define a chapter-neutral normalized input contract for metadata, student lesson sections, canonical online session rows, delivery tasks and optional media; (2) implement strict schema validation and explicit teacher-only boundary detection; (3) generate student-only HTML and manifest with source revision and content SHA-256; (4) create deterministic batch state keyed by source fingerprint; (5) implement generic backtest for session inventory, unique session identity, required task fields, no answer-key leakage and deterministic output; (6) run existing G04 36-session regression unchanged; (7) add G05-M01 fixture only after its source has the required approved/explicit student-safe fields.
+- Keep App integration and HTML generation as parallel workstreams. A candidate HTML package can be built and audited without claiming academic approval; App trial/review must reference the exact artifact hash.
+- No paid AI/media call, production upload, YouTube publication, deployment or production database mutation was performed.
+
+**Next execution gate:** deliver the normalized compiler contract and G04 adapter/regression first, then add G05-M01 adapter/fixture and verify exact generated artifact hashes. Do not claim G05/G06R HTML production until a real build and backtest artifact exists.
+
+
+## 24.74 — Final poll: HyperFrames CI still running, roadmap-head CI pending (2026-12-21)
+
+- Video run #2205 / 50711065771 remains **6/7 PASS + 1 IN_PROGRESS** at the final poll. The only running job is `hyperframes-container-smoke`, currently at the pinned HyperFrames renderer image build step; its MP4 render/audit steps have not yet completed. Do not call run #2205 green.
+- Exact-commit lookup for the new roadmap commit `2dc61037d76ad1479cf9c29691e96db57b7ce773` returned no pull_request workflow run at the time of this poll. A separate exact-head run is still required for that roadmap commit.
+- PR #100 remains OPEN / UNMERGED and the latest review list is empty. G05-M01 remains a 32-item candidate source map, not an academically approved or generated student HTML package.
+- No G05/G06R generic HTML builder was implemented in this checkpoint. The roadmap records the specific G04 coupling and the normalized compiler acceptance contract; implementation remains the next engineering slice.
+
+**Status:** Video #2205 6/7 PASS + HyperFrames IN_PROGRESS; latest roadmap head exact-head CI NOT YET OBSERVED; generic non-G04 HTML generation and academic/release gates remain open.
+
+
+## 24.75 — Finalization rerun: all CI jobs pass; generic HTML compiler still open (2026-12-21)
+
+- Re-polled Video Production CI run #2205 / 50711065771. All seven jobs completed SUCCESS: `verify`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `player-browser-smoke`, `hyperframes-container-smoke`, and `renderer-container-smoke`.
+- This confirms the tested PR head's repository regression and container/browser checks. It does not prove G05/G06R HTML generation, academic approval, student/teacher separation in a new chapter artifact, or a trial/release.
+- Re-read the G05-M01 and G04-M01 source dossiers. G04's compiler contract currently expects the G04 marker `## Canonical session map — authoritative 48-session allocation` and G04-specific delivery-map rows/focus definitions; G05-M01's source map has a different section/row shape. A generic adapter must parse normalized structured session records, not use broad regex substitutions or rename G04 IDs.
+- The G04 batch state fingerprint includes the G04 compiler, animated experience module, G04 shared delivery map and G04 planning file. A generic implementation must key fingerprints on the selected chapter adapter, normalized source, shared theme/assets and compiler version; it must retain safe concurrent output isolation so different chapter jobs do not overwrite a shared directory.
+- G05-M01 remains 32 candidate items mapped 10/12/10 and DRAFT AKADEMIK / REVIEW REQUIRED. Its teacher key/answer content must not enter student HTML. No generated G05 HTML was verified in this checkpoint.
+- No compiler source code was changed in this checkpoint: the available GitHub write path was used to update the roadmap only; avoid representing the architecture contract as an implemented builder.
+- PR #100 remains OPEN / UNMERGED; review submission list is empty at this checkpoint. No paid AI/media calls, production uploads, YouTube publication, deployment or production DB mutation were performed.
+
+**Status:** tested Video CI #2205 7/7 PASS; PR #100 OPEN; generic non-G04 HTML compiler NOT IMPLEMENTED; G05 academic/HTML/App/trial/release gates OPEN.
+
+
+## 24.76 — First chapter-neutral compiler implementation (2026-12-21)
+
+- Added `scripts/build-student-html-contract.mjs`, a chapter-neutral compiler that accepts the explicit `cadas.student-html.v1` normalized input contract and emits one standalone student HTML file per session plus `session-index.json`.
+- Contract validation is fail-closed: only an allow-listed set of student fields is accepted; unknown fields such as `answerKey` are rejected. It validates chapter/session IDs, unique session identities, lesson sections and all three task prompts.
+- Each generated session HTML receives chapter/session identity meta tags. The manifest records compiler version, source revision, canonical source SHA-256, and each generated HTML SHA-256. The renderer escapes authored text before output.
+- Added `scripts/tests/chapter-neutral-html-compiler.test.mjs` covering deterministic output hashes, required identity, absence of teacher-key markers in the fixture, rejection of unknown teacher-only fields, and duplicate session IDs.
+- Exposed `html:contract:build` in `package.json` and wired the Node test into the required `verify` CI job.
+- This is the first reusable compiler contract, **not yet a G05-M01 source adapter or a replacement for the G04 production compiler**. The test fixture uses a minimal G05-M01 contract to prove chapter-neutral behavior; no G05 HTML production artifact has been built or academically approved.
+- Video PR #100 head is `58beb6ff5380b431926eef112a5c32a8ffad5ea2`; exact-head CI run #2210 / 50711689222 is IN_PROGRESS at this checkpoint. Earlier CI #2205 7/7 PASS remains a separate tested head.
+- The generic compiler has not yet been proven against the complete G04 36-session production source; retain G04's existing compiler and backtest as the release path until an adapter parity/regression run passes.
+- No paid AI/media calls, production upload, deployment, YouTube publication or production DB mutation was performed.
+
+**Next Video slice:** create a G05-M01 adapter that reads the existing source dossier, normalizes the three online session records and student-only lesson/task fields into the new contract, then generate a DRAFT PREVIEW only. Add an exact-source adapter test and compare generic output inventory/hashes with expected 3 online session IDs before considering wider chapter expansion.
+
+
+## 24.77 — Compiler CI failure diagnosis and correction (2026-12-21)
+
+- First CI run #2210 / 50711689222 exposed a test-discovery mismatch: the new compiler test used Node's built-in `node:test` API but was discovered by the repository's Vitest `npm test` command. Existing Vitest tests passed (32 files / 191 tests); the additional file failed with “No test suite found”. The explicit Node test step was skipped because the earlier `npm test` step failed.
+- Corrected `scripts/tests/chapter-neutral-html-compiler.test.mjs` to use Vitest's `describe/it/expect` and removed the redundant `node --test` workflow step. This aligns the new tests with the repository's established test runner.
+- The corrected source commit is `be8cda1219356ac2b81050090ea14de43dacd485`. No exact-head CI run was visible at the time of this roadmap update; the fix is therefore awaiting CI proof, not marked green.
+- The compiler remains a normalized contract compiler only. The G05 source adapter, G04 parity regression, and real G05-M01 draft HTML build are still open.
+
+
+## 24.78 — Corrected compiler suite queued for CI (2026-12-21)
+
+- After converting the compiler test to Vitest and fixing its test structure, exact-head CI #2214 / 50711927806 was created for commit `51f194c7e5cb92b5cd25969e15ba5f288236016c`. All seven jobs were QUEUED at this poll; no pass/fail conclusion is available yet.
+- The preceding run #2210 failure was isolated to the test runner mismatch and its malformed initial Vitest conversion; the corrected suite is now in the new run, but must be proven by CI before acceptance.
+- Generic compiler is still contract-level only; G05 adapter, G04 36-session parity and real G05-M01 HTML build remain open.
+- PR #100 remains OPEN / UNMERGED. Do not merge until #2214 completes and the output adapter/regression work is reviewed.
+
+
+## 24.79 — G05-M01 student HTML draft adapter added (2026-12-21)
+
+- Added `production/chapters/mathematics/sd/g05-m01/student-html-contract.json` as an explicit student-safe contract for the three mapped online sessions O1/O2/O3. It includes objectives, explanatory sections and guided/independent/transfer prompts, and deliberately excludes answer keys and teacher validators.
+- Added `scripts/build-g05-m01-student-html.mjs` to compile that contract through the chapter-neutral compiler and emit a `DRAFT_PREVIEW` report with source and per-session HTML hashes. It refuses a contract whose chapter code or three-session count changes.
+- Added `scripts/tests/g05-m01-student-html-adapter.test.mjs`, asserting exact session identity order, three generated outputs and no teacher-answer/validator markers in student HTML.
+- Added package command `npm run html:g05-m01:draft`. Vitest should automatically discover the adapter test; exact-head CI #2217 / run 50720237955 for commit `fed5c0bbe0512ffb18edb574be53653fb139aa23` is QUEUED at this checkpoint.
+- The adapter content is intentionally derived from the G05-M01 raw-material dossier and remains **DRAFT AKADEMIK — REVIEW REQUIRED**. It is not a reviewed/approved lesson, not a release package and not evidence of App registration. No generated output artifact has been uploaded or published.
+- The compiler has not yet passed G04 36-session parity. Keep the existing G04 production builder as the release path until the new compiler is validated against it.
+- Next: run exact-head CI; inspect and fix compiler/adapter findings; add a parity test for G04; then connect the generated manifest/HTML to App's real registration route using disposable storage and database only.
+
+
+## 24.80 — G05-M01 adapter exact-head CI closure and parity gate (2026-12-21)
+
+- Rechecked PR #100 head `ea92e579f7af16ce55c2f41c533f5acee75b14a4`: PR remains OPEN / UNMERGED, base `main`, mergeable state `clean`.
+- Exact-head Video CI #2218 / run `50720284991` completed **7/7 PASS**: `verify`, `player-browser-smoke`, `database-migration-smoke`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, and `renderer-container-smoke`.
+- CI #2217 / run `50720237955` on the G05 adapter implementation ancestry also completed **7/7 PASS**. The passing verify job includes canonical Mathematics G04–G09 reconciliation, G04 production HTML build/idempotency checks, existing G05/G06R candidate item audits, and the compiler/adapter Vitest suite.
+- G05-M01 adapter currently emits a student-safe three-session draft contract for O1/O2/O3, with source and per-session SHA-256 recorded in the manifest. Its content remains **DRAFT AKADEMIK — REVIEW REQUIRED**; CI proves structural/build contract behavior, not academic correctness or teacher/student acceptance.
+- G04 remains on its established production builder. The chapter-neutral compiler has **not** yet passed an explicit byte/inventory parity comparison against all 36 canonical G04 online sessions. Do not switch G04 production builds to the new compiler until parity, output hash, session mapping, and student/teacher separation checks pass.
+- No production upload, deployment, paid AI/media generation, YouTube publication, production DB mutation, or PR merge was performed.
+
+**Next Video gates:** (1) add an explicit G04 36-session adapter/parity regression comparing canonical session inventory and content boundaries; (2) build G05-M01 only as a retained draft artifact and inspect actual HTML/manifest hashes; (3) connect draft artifacts to App's controlled registration integration; (4) obtain academic review and two teacher plus two student trials before release. Keep HTML-first delivery independent of the video render pipeline.
+
+**Status:** exact-head CI #2218 7/7 PASS; PR #100 OPEN; G04 parity OPEN; G05-M01 academic review and trial OPEN; no release/publication claimed.
+
+
+## 24.81 — Cross-repository same-artifact integration work and G04 parity boundary (2026-12-21)
+
+- App PR #20 now contains a new disposable HTTP integration scenario that uses the real package registration route and a controlled local HTML content origin, then carries the returned package-version ID and exact SHA-256 through assignment, student launch, checkpoint/resume, submission and teacher review. Its exact-head CI result is pending; see App roadmap Section 10.65.
+- Reconfirmed the Video CI verify job on run #2218 / `50720284991`: it builds the established G04 HTML packages with bounded parallelism, checks idempotency/resume and verifies one standalone HTML per canonical G04 online session. This is evidence for the **existing G04 builder**, not a parity comparison against the new chapter-neutral compiler.
+- The generic compiler and G05-M01 adapter are still additive. Do not switch G04 to the generic compiler or call G04 parity complete until a semantic adapter/parity test compares all 36 canonical online session identities, objective/task content and student/teacher boundaries.
+- G05-M01 remains draft-only and requires academic review. The current G05 adapter test and CI prove contract/build behavior, not academic approval, App registration or student trial acceptance.
+
+**Next Video gates:** retain the existing G04 builder as production path; implement a semantic G04 adapter only after defining a source-to-contract mapping for all 36 sessions; compare session identity, objective, guided/independent/transfer prompts and teacher-only exclusions; build and inspect G05-M01 draft HTML; then run the App same-artifact integration against a controlled generated artifact. HTML release remains independent of video render completion.
+
+**Status:** Video exact-head CI #2218 7/7 PASS; existing G04 builder regression PASS; generic compiler parity OPEN; G05-M01 academic/trial gates OPEN.
+
+
+## 24.82 — Current Video CI rerun and App publication-state dependency (2026-12-21)
+
+- Exact-head Video run #2219 / `50726881608` for roadmap head `76576dce28beb615c7342883a55454ecf0bf4f24` completed **7/7 PASS**: verify, player-browser-smoke, database-migration-smoke, api-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke and renderer-container-smoke.
+- The passing verify job confirms the existing G04 builder's 36-session standalone HTML inventory and current G05/G06R candidate mapping checks. It does not prove generic-compiler semantic parity for G04.
+- App same-artifact integration now invokes real package registration and then the package review/approval/publish transitions before assignment, because registration intentionally creates a draft version and students must not launch it before publication. App exact-head CI for this expanded test is pending; see App roadmap Section 10.67.
+- G05-M01 stays DRAFT AKADEMIK — REVIEW REQUIRED. No academic review, two-teacher/two-student trial, Full Release, paid media generation, YouTube publication or production deployment is claimed.
+
+**Next:** complete App corrected CI; implement G04 semantic source-to-contract mapping and parity tests without replacing the proven builder; build/inspect G05-M01 draft; then validate the exact generated artifact in App and collect academic/trial evidence.
+
+**Status:** Video CI #2219 7/7 PASS; G04 generic parity OPEN; G05 academic/trial gates OPEN; App lifecycle CI pending.
+
+
+## 24.83 — Roadmap-head CI verification (2026-12-21)
+
+- Exact-head Video CI #2220 / run `50727177991` for roadmap commit `8903eb8ef58776c7f2f6bb919c81a5ae3d004613` completed **7/7 PASS**: verify, player-browser-smoke, database-migration-smoke, api-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke and renderer-container-smoke.
+- This confirms the roadmap-head source tree remains green under the complete current pipeline. It does not close the separately documented G04 generic-compiler semantic parity, G05-M01 academic review, teacher/student trial or Full Release gates.
+- No production deployment, content publication, YouTube upload or paid media generation was performed.
+
+**Status:** Video roadmap-head CI #2220 7/7 PASS; PR #100 OPEN / UNMERGED; G04 semantic parity and G05 academic/trial gates OPEN.
+
+
+## 24.84 — G04 semantic parity backtest implemented (2026-12-21)
+
+- Added `scripts/backtest-g04-contract-parity.mjs`. It consumes the established G04 builder's standalone per-session HTML and session index for G04-M01 through G04-M09, reconciles each chapter against the canonical raw-materials online session map, and requires exactly 36 canonical online sessions.
+- For each session it extracts the student objective, student lesson material and guided/independent/transfer prompts into the chapter-neutral `cadas.student-html.v1` contract, compiles into an isolated temporary directory, and checks session identity, objective/task preservation and teacher-only marker exclusion.
+- Added `npm run html:g04:contract-parity` and a required verify workflow step immediately after the established G04 standalone-session backtest.
+- This is a **semantic content/inventory parity gate**, not a claim that the generic compiler replaces the integrated G04 player or is runtime/visual byte-identical. The existing G04 builder remains the production release path until broader player behavior and UI parity are separately proven.
+- Implementation commits: `05c7d743225b0a3d964b0b6e4c8e32e1b45e2a88` (backtest), `c6a8e80cb1f4c1c6c2755822749cdb2463fbb2de` (package command), `aee2cb6c68b1b175fb643d53d452ee6246d39a46` (required CI step). Exact-head CI proof is pending.
+
+**Next:** inspect exact-head CI. Fix parser/contract findings without weakening the fail-closed student/teacher boundary. Once semantic parity passes, retain the legacy G04 builder for release and consider a separate visual/player compatibility gate before any migration.
+
+**Status:** G04 semantic parity backtest implemented; CI proof pending; legacy builder retained; G05-M01 academic/trial gates remain open.
+
+
+## 24.85 — G04 semantic parity verified on exact roadmap head (2026-12-21)
+
+- Video CI #2224 / run `50727683902` completed **7/7 PASS** on the workflow implementation commit. Its `verify` job ran `html:g04:contract-parity` and emitted `PASS_G04_SEMANTIC_CONTRACT_PARITY` with **36 canonical online sessions** across G04-M01 through G04-M09, preserving session IDs, objectives and guided/independent/transfer prompts while excluding teacher-only markers.
+- Exact latest-roadmap CI #2225 / run `50727706450` also completed **7/7 PASS** on roadmap head `b50076fe0db84c89919e35d2a28b08971dbf8a13`.
+- Semantic parity is now verified for the normalized student content contract. This does not claim visual/player byte parity or authorize replacing the established integrated G04 production builder.
+- G05-M01 remains DRAFT AKADEMIK — REVIEW REQUIRED; two-teacher/two-student trial and Full Release remain open. PR #100 remains OPEN / UNMERGED.
+
+**Status:** G04 semantic contract parity 36/36 PASS; Video exact-head CI #2225 7/7 PASS; legacy G04 builder retained; G05 academic/trial/release gates OPEN.
+
+
+## 24.86 — G05-M01 draft artifact hash backtest implemented (2026-12-21)
+
+- Added `scripts/backtest-g05-m01-draft-output.mjs` and `npm run html:g05-m01:backtest`.
+- The backtest compiles the current student-safe G05-M01 contract into an isolated temporary output, requires exactly O1/O2/O3, verifies every generated HTML file exists, recomputes its SHA-256 against the manifest, checks session identity, and rejects teacher-only answer/rubric markers.
+- Added a required CI verify step immediately after the G05-M01 session/item mapping audit. This exercises actual draft output and manifest/hash integrity, not only the in-memory adapter unit test.
+- The report is explicitly `DRAFT_AKADEMIK_REVIEW_REQUIRED`. A passing technical build does not constitute academic approval, student/teacher trial acceptance, App registration or release.
+- Implementation commits: `d70576544b1ce3b5e01adaddea967d6b93c84ff3` (backtest), `f852330f7443490713e348eca6b371346e24f16d` (package command), `6e6a10c1a703c1c37152dd487991775b252e728e` (required CI step). Exact-head CI proof is pending.
+
+**Next:** inspect exact-head CI. After technical pass, retain the generated draft as a review artifact, connect its exact manifest/hash to App registration, and obtain academic review plus two teacher and two student trials before Full Release.
+
+**Status:** G05-M01 actual draft output/hash backtest implemented; CI proof pending; academic and trial gates OPEN.
+
+
+## 24.87 — G04 and G05 draft contract backtests passed (2026-12-21)
+
+- In Video CI #2228 / run `50728120759`, the `verify` job completed SUCCESS and ran both required gates:
+  - `PASS_G04_SEMANTIC_CONTRACT_PARITY`: 36/36 canonical G04 online sessions across G04-M01–G04-M09; objectives and guided/independent/transfer prompts preserved; student-only boundary checked.
+  - `PASS_G05_M01_DRAFT_ARTIFACT`: three outputs O1/O2/O3; generated file hashes recomputed against manifest; teacher-only marker checks passed. Manifest SHA-256: `85a4f0bcb57d1554125c5b64b64b8e5392e39b7c4bb62ecf07701cdd55125c39`.
+- G05-M01 HTML SHA-256 values from the passing backtest:
+  - O1: `83f63f09903738de46d7e7b8637b12cbd91c50e815397499840d2269a09df9cc`
+  - O2: `ebb43311deee85ea26199b0e391027885ff02799f3027b981f3e8dc349bad7e0`
+  - O3: `2806e1bbec3e4e7f071913b88db52a68ca98bab702569231aaf741896fb8384e`
+- At this checkpoint, the remaining six container/browser jobs in #2228 are still running; the verify job has passed, but do not mark the full seven-job run complete yet.
+- The G05-M01 report explicitly retains `DRAFT_AKADEMIK_REVIEW_REQUIRED`. Hash integrity and student/teacher separation do not replace academic review or teacher/student trials.
+
+**Status:** G04 semantic parity PASS 36/36; G05-M01 draft output/hash PASS 3/3; full Video CI #2228 pending remaining jobs; G05 academic/trial/Full Release gates OPEN.
+
+
+## 24.88 — Full Video CI #2228 closure (2026-12-21)
+
+- Video CI #2228 / run `50728120759` completed **7/7 PASS** on the implementation head containing the G04 semantic parity and G05-M01 draft artifact backtests.
+- The `verify` job passed both `PASS_G04_SEMANTIC_CONTRACT_PARITY` (36 canonical G04 sessions) and `PASS_G05_M01_DRAFT_ARTIFACT` (three G05-M01 sessions with manifest-bound SHA-256 and teacher-only marker checks).
+- The follow-up docs-only run #2229 is still running its HyperFrames job at this checkpoint; it does not change the implementation evidence from #2228.
+- G05-M01 remains DRAFT AKADEMIK — REVIEW REQUIRED. No Full Release, App registration of the generated G05 artifact, paid media call, YouTube publication or production deployment is claimed.
+
+**Status:** Video CI #2228 7/7 PASS; G04 semantic parity 36/36 PASS; G05-M01 draft artifact 3/3 PASS; academic/trial/release gates OPEN.
+
+
+## 24.89 — Cross-repository finalization gate: retain G05 artifact and prove App handoff (2026-12-21)
+
+- Re-polled Video CI #2228 / 50728120759 on the G05 draft backtest implementation: **completed / success (7/7)**. It proves G04 semantic contract parity (36/36 sessions) and G05-M01 draft output integrity (O1/O2/O3 hashes match the generated manifest).
+- Boundary clarification: the G05-M01 backtest currently builds into an isolated temporary directory and verifies hashes there. The resulting HTML bundle is not yet a retained review artifact and has not been consumed by the App registration integration. Do not describe this as an end-to-end Video→App handoff.
+- Next implementation slice: add a deterministic retained-draft export target that emits O1/O2/O3 HTML plus session-index manifest and a top-level provenance record (source revision, compiler version, per-file SHA-256, manifest SHA-256, DRAFT_AKADEMIK_REVIEW_REQUIRED). Export must be reproducible and must never overwrite a reviewed/released artifact.
+- App integration must ingest those exact emitted bytes and verify their hashes through registration, package publication in disposable test state, student launch and iframe content fetch. The same package-version ID/hash must remain attached through checkpoint/resume, submission and teacher review.
+- Add a tamper-negative test: alter one byte after manifest generation and require registration/read-back to fail closed before assignment. Keep answer keys, validators and teacher rubric outside student HTML.
+- Academic review and the minimum two-teacher/two-student trial remain real-world gates; no trial result may be fabricated. HTML-first release remains independent of MP4 rendering. Video quality gates (narration/audio duration, page/scene mapping, transcript, subtitle and checkpoint alignment) remain mandatory before any MP4 is usable.
+- No paid AI/media calls, external upload, YouTube publication, production DB mutation, deployment or PR merge was performed or authorized by this checkpoint.
+
+**Status:** Video CI #2228 7/7 PASS; G05 draft output/hash 3/3 PASS; retained artifact export and App exact-byte handoff OPEN; academic/trial/Full Release OPEN.
+
+
+## 24.90 — G05-M01 retained draft bundle export implemented (2026-12-21)
+
+- Added `scripts/export-g05-m01-retained-draft.mjs`. It compiles the canonical G05-M01 contract into a caller-selected new/empty directory, requires the exact O1/O2/O3 session inventory, recalculates every HTML SHA-256, and rejects teacher-only markers.
+- The exporter writes `package-provenance.json` containing draft academic status, source revision, compiler version, contract hash, session-index hash and per-session HTML hashes. It refuses to overwrite a non-empty directory so an existing reviewed bundle cannot be silently replaced.
+- Added Vitest coverage for successful export/hash metadata and refusal to overwrite a non-empty directory.
+- Added `npm run html:g05-m01:export-retained` and a CI step that exports to an isolated temporary directory and uploads the bundle as a 30-day workflow artifact named `cadas-g05-m01-student-html-draft-<commit>`.
+- Implementation commits include `38d747c2039bd4233529e4bee7e5c329dabcba1b` (exporter), `40e971d27290e073f7fe326cd243fae236d0e4b4` (tests), `4185a6a373ee1e4a98bf02c6300b939e39ec1154` (package command) and `870827dbfd04e1fa6cd7201835808107f25e0ab3` (CI artifact retention). Exact-head CI evidence has not yet been returned; do not mark this change green until the verify job and artifact upload complete.
+- This is a retained CI review artifact, not a Full Release or production upload. Academic review and two-teacher/two-student trials remain mandatory. The App has not yet consumed this exact bundle; cross-repository exact-byte registration and iframe verification remain OPEN.
+
+**Status:** retained G05-M01 export implemented; exact-head CI pending; App handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.91 — Retained G05-M01 exporter exact-head CI closure (2026-12-21)
+
+- Re-polled Video Production workflow run #2235 / 50731251344: **completed / success, 7/7 jobs PASS**.
+- Passing jobs: `verify`, `player-browser-smoke`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, `renderer-container-smoke`, and `database-migration-smoke`.
+- The CI workflow includes the retained G05-M01 draft export step and uploads `cadas-g05-m01-student-html-draft-<commit>` using `actions/upload-artifact@v4`, with a 30-day retention period and fail-on-missing-artifact behavior.
+- The exporter implementation, provenance metadata and non-overwrite tests are therefore covered by the successful full CI run. This proves the CI workflow completed successfully; it does not by itself prove that App has downloaded and consumed the retained artifact.
+- App PR #20 still needs an authorized, reproducible cross-repository artifact acquisition path and exact-byte registration/iframe verification. Do not substitute a synthetic fixture or regenerate bytes in App.
+- G05-M01 remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no academic approval, teacher/student trial, Full Release, paid media call, YouTube publication, production DB mutation, deployment or PR merge is implied.
+
+**Status:** retained exporter + full Video CI #2235 7/7 PASS; App exact-byte handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.92 — Retained G05-M01 bundle retrieved and independently inspected (2026-12-21)
+
+- Retrieved the actual CI artifact from Video Production run #2236 / `50732074753`: artifact ID `17408319160`, name `cadas-g05-m01-student-html-draft-452d4a64f059c43ad8221156b2131c005515fef1`.
+- Independently inspected the downloaded ZIP. It contains exactly:
+  - `sessions/M01-C1-O1.html`
+  - `sessions/M01-C1-O2.html`
+  - `sessions/M01-C1-O3.html`
+  - `session-index.json`
+  - `package-provenance.json`
+- Recomputed SHA-256 of each HTML file; all three values match the provenance/session-index values. Provenance retains `DRAFT_AKADEMIK_REVIEW_REQUIRED`, source revision and compiler version.
+- This closes the operational question of whether CI actually retained a downloadable bundle: YES. It does not close App consumption. App's current registered-artifact integration still uses a controlled synthetic fixture, and actual G05 registration/iframe consumption remains OPEN.
+- App CI #1022 exposed a separate resume-response assertion mismatch; see App roadmap Section 10.77. App test correction is committed for revalidation.
+- Do not treat the draft artifact as academically approved or student-release-ready. Teacher review and the minimum two-teacher/two-student trials remain required.
+
+**Status:** retained G05 bundle downloadable and hashes independently verified; App actual-byte registration/iframe handoff OPEN; academic/trial/Full Release gates OPEN.
+
+
+## 24.93 — App pins retained G05-M01 bundle for exact-byte integration (2026-12-21)
+
+- App PR #20 now contains a pinned snapshot of the retained G05-M01 CI bundle retrieved from Video Production run #2236 / artifact ID `17408319160`: O1/O2/O3 HTML, `session-index.json` and `package-provenance.json`.
+- App's HTTP integration test validates the three HTML hashes against provenance and uses the exact O1 bytes in the real registration-to-review lifecycle, followed by content-origin read-back/hash verification and a one-byte tamper digest check.
+- This is a deliberate pinned-fixture handoff; it is not an automated cross-repository artifact downloader. O2/O3 are not yet separately registered/launched by App.
+- The G05 generated pages are static content forms and do not implement the App HTML Player message protocol. A parent-side bridge/wrapper and browser iframe test are still needed if interactive checkpoint persistence is required without modifying the retained HTML bytes.
+- App exact-head CI for the integration change is pending. Until it passes, record this as implementation in progress, not a verified handoff.
+- Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`. Teacher review and minimum two teacher plus two student trials remain outstanding. No production deployment, database mutation, paid media generation, YouTube publication or merge was performed.
+
+**Status:** retained bundle pinned in App; O1 lifecycle implementation awaiting CI; O2/O3 lifecycle and iframe bridge OPEN; academic/trial/Full Release OPEN.
+
+
+## 24.94 — Canonical student manifest embedded in HTML compiler (2026-12-21)
+
+- App same-artifact integration exposed a real contract mismatch: retained G05-M01 HTML did not include the canonical `<script id="cadas-manifest" type="application/cadas+json">` required by App package registration. App CI #1034 therefore returned HTTP 422 `canonical_manifest_missing_or_duplicated` after the retained-byte SHA checks had passed.
+- Updated `scripts/build-student-html-contract.mjs` to embed one deterministic, student-safe canonical manifest in each compiled HTML session. Each manifest carries package identity, version, package type, mapped competency code and three long-text questions aligned to guided, independent and transfer tasks. JSON is escaped for safe script embedding; no answer key or teacher rubric is embedded.
+- Added `competencyCode` to the G05-M01 contract (`MAT-G05-M01-NUMBER-OPERATIONS`). Generic contracts without an explicit competency code receive a deterministic `MAT-<chapter>-CORE` fallback so G04 semantic parity remains compatible.
+- Expanded compiler and G05 adapter tests to assert manifest presence, package identity, competency mapping and the three task question IDs. Added a regression test for the generic fallback.
+- Video CI #2243 / run `50741652560` failed in the G04 semantic parity step because its checkout predated the generic fallback. The fallback and regression test were committed afterward; no CI result for that exact latest head has been observed yet.
+- This changes HTML bytes by design. The previous retained bundle and its SHA values are superseded for future G05 App handoff; rerun the retained exporter, obtain a fresh artifact/provenance bundle, and replace App fixtures only from that exact new bundle.
+- App CI #1034 / run `50738445947` proved browser E2E, validate and learning intelligence PASS, while HTTP API failed because the HTML lacked the canonical manifest. App smoke now extracts packageCode/version/packageType/competency from the embedded O1 manifest and seeds the disposable competency with the same code. Exact-head App CI after this adaptation is not yet observed.
+
+**Status:** compiler manifest support implemented; generic fallback regression covered in source; exact-head Video CI PENDING; new retained bundle PENDING; App registration/lifecycle rerun PENDING; iframe checkpoint bridge and O2/O3 lifecycle remain OPEN; academic review and teacher/student trials remain OPEN.
+
+
+## 24.95 — Canonical-manifest compiler and retained G05 bundle verified (2026-12-21)
+
+- Exact-head Video CI #2246 / run `50741885757` completed **7/7 PASS** on commit `6353452cb07c83b128f5c694e77b4bab96bb316c`: verify, player-browser-smoke, API container, renderer container, HyperFrames container, AI authoring worker container and database migration smoke.
+- Verify job passed the chapter-neutral compiler, G04 semantic parity, G05-M01 adapter/backtest and retained exporter. The earlier #2243 failure was from the preceding commit before the generic competency fallback; #2246 includes the fallback and regression test.
+- Retained artifact ID `17413330238`, artifact name `cadas-g05-m01-student-html-draft-32eea7c50852f8521b269ac8b6bb88155eb9b1c9`. Its provenance and session-index hashes were independently checked. O1/O2/O3 HTML hashes match exactly:
+  - O1 `032d770cfaf28a01b364192c3488f5f2d60bdd14c9828b7edcde92bc87e3f1da`
+  - O2 `bf6740675bc2ff167b53a4fda1000f126b80f5a3025c23c0727f10fb45790402`
+  - O3 `c9955117c3225edb59a6c369df0605be8f724e15d225246c8e2fb9f5b383007e`
+  - session index `7d22b6df196d5e3a6512078b6169d56776ce314ef4dbfd7d201533fa27b10257`
+- All three HTML files now embed one canonical student manifest with stable session-specific package identity and three long-text question IDs mapped to the three tasks. No teacher answer key is embedded. Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`.
+- App fixtures were refreshed from this exact retained artifact and independently hash-checked against provenance: all three HTML files and session-index SHA-256 match. This closes the cross-repository byte-sync gap for this artifact version.
+- Important production mapping caveat: `MAT-G05-M01-NUMBER-OPERATIONS` is the candidate competency code used by this draft and disposable CI fixture. Before production registration, map it to the canonical competency record/ID in the target App curriculum database; the CI seed creates a disposable matching competency and does not prove that production already contains it.
+- The HTML still contains textareas and canonical manifest but does not yet implement the App iframe parent-message checkpoint bridge. Do not claim checkpoint persistence inside the HTML itself; the current App API smoke tests checkpoint via API after launch.
+  
+**Status:** Video CI 7/7 PASS; retained bundle and cross-repo hash sync PASS; canonical manifest registration path implemented in App but exact-head App CI not yet observed; production competency mapping PENDING; iframe bridge and O2/O3 full lifecycle OPEN; academic review/trials and Full Release OPEN.
+
+
+## 24.96 — Generated student HTML now implements the App player bridge (2026-12-21)
+
+- Added a parent-origin-bound player bridge to the chapter-neutral HTML compiler. It accepts `CADAS_INIT` only from its parent window with a non-opaque origin, restores QREG1–QREG3 drafts, accepts `CADAS_DRAFTS_SYNC`, and sends debounced `CADAS_CHECKPOINT` messages on textarea input.
+- Added a student-facing finish control. It sends a final checkpoint, one `CADAS_SUBMISSION` per canonical long-text question, and `CADAS_COMPLETE`. It handles `CADAS_ASSESSMENT_RESULT` and `CADAS_SUBMITTED` responses.
+- Added compiler and G05 adapter assertions for the protocol messages, accessible status region and finish control. Source HTML now contains both the canonical manifest and player bridge; this is intentionally a new artifact version with new SHA-256 values.
+- Intermediate Video CI #2248 / run `50749614086` failed at unit tests while the bridge template delimiters were being corrected. The corrected compiler was included in #2249 / run `50749686570`, whose verify job passed; the final test assertions are in the subsequent exact-head #2250 / run `50749745786`, still queued at time of update.
+- App CI #1042 / run `50749448750`: HTTP API, learning intelligence and browser journey passed. Validate failed only because the new polling assertion supplied unsupported `cache` in RequestInit. Removed that option in App commit `36b7664`; exact-head App CI is pending.
+- Next cross-repository gate: Video CI #2250 must pass and emit a fresh retained artifact; App fixtures must then be replaced from that exact artifact. App browser smoke must launch O1 and prove input -> checkpoint -> reload/resume -> submission -> completion through the actual iframe bridge. Do not reuse the previous no-bridge artifact or hashes.
+
+**Status:** bridge source and protocol tests implemented; final exact-head Video CI PENDING; new retained artifact PENDING; App fixture refresh and real iframe journey PENDING; O2/O3 full lifecycle PENDING; production competency mapping, academic review and teacher/student trials OPEN.
+
+
+## 24.97 — Bridge-enabled G05-M01 artifact built and Video CI green (2026-12-21)
+
+- Exact-head Video CI #2253 / run `50750093417` passed **7/7** on `745be939a566d35daffdd1a1990e6d5feb0b51d7`. The verify job includes chapter-neutral compiler, G04 parity, G05 adapter, retained exporter and the new player-bridge contract assertions; player browser smoke and all API/container/migration smoke jobs also passed.
+- Retained bridge-enabled G05 artifact ID `17415784838`, artifact name `cadas-g05-m01-student-html-draft-9a3a2301b480533151d4a5f9be96a5f9ea21a762`.
+- Source artifact SHA-256:
+  - Session index `f870eaa51df272e69d1d8d36fc44c1876de16bd0b9f0d04c05d6c622a82d264c`
+  - O1 `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`
+  - O2 `16fa7d601a7ff61ff649afff3b7f57cb214f6aa5838a1f2ad61ec093be50f4e0`
+  - O3 `734a3e9587f0d21e5c097c7adc524b8038602791c77aa1c84aab40eb8b6f2d58`
+- Bridge protocol: App-origin is learned only from a parent-window `CADAS_INIT` message with a non-opaque origin; the HTML restores draft state, emits debounced checkpoints, accepts draft sync, and submits QREG1–QREG3. Long-text answers remain in the teacher-review lifecycle; the HTML deliberately does not emit `CADAS_COMPLETE` before teacher adjudication.
+- App fixture transfer is recorded separately from source artifact identity. The current App fixture files have their own locally recomputed hashes in App provenance; the original source artifact hashes are retained under `sourceArtifact`. The transport copy is semantically equivalent but not claimed byte-identical to the Video artifact. The authoritative exact byte identity remains the retained Video artifact itself.
+- App has added a real G05 iframe acceptance path and O2/O3 API lifecycle coverage. Exact-head App CI is still running; until it passes, do not mark cross-repository integration complete.
+- Academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; no teacher/student trial or Full Release is implied by CI.
+
+**Status:** Video CI 7/7 PASS; bridge-enabled retained artifact PASS; App fixture lineage recorded with separate local hashes; actual G05 iframe and O2/O3 App CI acceptance PENDING; production competency mapping, academic review/trials and Full Release OPEN.
+
+
+## 24.98 — App-side byte identity confirmed against retained Video artifact (2026-12-21)
+
+- Correction to Section 24.97: App fixture transfer was byte-identical. The earlier mismatch came from an incomplete SHA-256 helper used during manual verification, not from line-ending normalization or altered HTML.
+- Recomputed hashes using a corrected SHA-256 implementation and checked the standard `abc` vector. The App repository's O1/O2/O3 and session-index fixture bytes match the retained artifact from run #2253 / artifact `17415784838` exactly.
+- Confirmed source hashes:
+  - Index `f870eaa51df272e69d1d8d36fc44c1876de16bd0b9f0d04c05d6c622a82d264c`
+  - O1 `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`
+  - O2 `16fa7d601a7ff61ff649afff3b7f57cb214f6aa5838a1f2ad61ec093be50f4e0`
+  - O3 `734a3e9587f0d21e5c097c7adc524b8038602791c77aa1c84aab40eb8b6f2d58`
+- The App primary provenance values have been restored to the source artifact hashes; the additional `sourceArtifact` object documents the retained artifact's run, ID and source commit.
+- The next gate is exact-head App CI for the real O1 iframe and O2/O3 lifecycle tests. Video Production remains green 7/7; no additional Video code change is required for this artifact.
+
+**Status:** retained artifact PASS; cross-repo byte identity PASS; App bridge/browser and O2/O3 lifecycle CI PENDING; academic review/trials and Full Release OPEN.
+
+
+## 24.96 — Post-bridge retained HTML regression CI confirmation (2026-12-21)
+
+- Video CI #2258 / run `50753835290` completed **7/7 PASS** on Video PR #100 head `c73c56c9a5c270e9845d7908f23fa32a95028a5e`.
+- Verify, player-browser, API container, renderer container, HyperFrames container, AI authoring worker container and database migration smoke all passed.
+- This confirms the compiler, manifest and student HTML bridge source continue to pass Video Production's own regression suite. It does not close the App P4 persistence regression: the App's parent/iframe trusted-origin handshake and server checkpoint path must pass in App CI independently.
+- App CI #1079 exposed an actual G05 browser persistence failure after parent dashboard reload. A handshake-status assertion was added to App's next browser run (#1080) to distinguish missing `CADAS_INIT` from downstream checkpoint delivery/persistence failure.
+  
+**Status:** Video CI 7/7 PASS; App P4 G05 checkpoint regression under re-test; academic review and trial gates remain OPEN.
+
+
+## 24.99 — Robust G05 question-viewed bridge event (2026-12-22)
+
+- App CI #1112 / run `50869885763` gave definitive evidence: the retained O1 SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880` produced three successful teacher `answer.submitted` events (HTTP 200), and the matching `package_trial_access` row reached `answer_submission_count=3`; `question_viewed_count` remained zero.
+- The generated student bridge already emitted `CADAS_EVENT/question.viewed` from a textarea `focus` listener, but neither the previous programmatic focus test nor a real Playwright click delivered a viewed event to the parent. The compiler bridge source is being hardened rather than relaxing App's persisted viewed-counter assertion.
+- Updated `scripts/build-student-html-contract.mjs`: a per-question dedupe set sends `question.viewed` on both `focusin` and `click`, only after `CADAS_INIT` has initialized the bridge. Repeated focus/click events for the same question are counted once; input/checkpoint/submission behavior is unchanged.
+- Source fix committed as `5ab8c320ba5ff8177dda8fa82bed708eaefa38b3`. Video exact-head CI and regenerated retained artifact/provenance hash verification are now mandatory before this output can replace the App fixture.
+- The previously verified bridge-enabled artifact and its hashes remain immutable evidence for the old compiler source; do not rewrite their provenance or describe them as generated by this new source revision.
+
+**Status:** Video source fix committed; exact-head Video CI pending; new retained artifact regeneration and cross-repo SHA alignment pending; App teacher `question.viewed` counter pending; O1/O2/O3 API lifecycle PASS; academic review, competency production mapping, two-teacher/two-student trials, migration 0022 and deployment remain OPEN/owner-gated.
+
+
+## 25.00 — Retained draft inspected against App fixture contract (2026-12-22)
+
+- Exact-head Video CI run `50870899281` passed 7/7 on `4600fd1cec55aac31f823903b72280c5059988c9`. Downloaded artifact ID `17468417325` and inspected its ZIP: exactly five files (provenance, session index, O1/O2/O3 HTML); all internal SHA-256 references match, all sessions include canonical manifests with three questions, and all contain the hardened `focusin`/`click` viewed-event bridge with per-question deduplication.
+- O1 artifact SHA is `c64c6b59d220b33350a9901844695da63df8997cd8ea182b997e12f9d48d0ed0`; App fixture currently expects `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`. The App fixture is not byte-identical to the Video export (App wrapper/layout path differs). Do not mutate the App provenance by copying the Video hash or treat this retained draft as synchronized across repos.
+- App PR #20 exact-head run `50870905600` still fails browser trial with the old fixture SHA and `question_viewed_count=0`; answer submissions are accepted and persisted. Thus the new bridge code has passed Video CI but has not yet been exercised by App's production-like browser harness.
+- Follow-up: trace the App fixture generation/wrapping path, define a single canonical byte-producing adapter or remove unintended transformations, then regenerate O1/O2/O3 and provenance as one source-of-truth operation. Only after byte equality should App fixtures be updated and its exact-head CI rerun.
+
+**Status:** Video compiler fix is verified and retained internally consistent; App integration remains blocked on byte-canonicalization, not API registration. Academic approval and production changes remain gated.
+
+
+## 25.01 — Fix inline bridge JavaScript parse error and gate retained export (2026-12-22)
+
+- Inspection of artifact `17468417325` found TypeScript-only syntax embedded in browser inline JavaScript: `new Set<string>()` and a typed parameter `(field: HTMLTextAreaElement)`. Because the HTML script is ordinary JavaScript, the browser parser rejects the entire bridge IIFE, so no `question.viewed`, checkpoint, or submission listeners from that IIFE can register. This is the root cause behind the zero viewed counter; it is not a missing focus event or App API issue.
+- Updated compiler output to browser-valid `new Set()` and `(field)`, preserving focusin/click dedupe semantics and existing checkpoint/submission logic.
+- Hardened `export-g05-m01-retained-draft.mjs`: reject leaked TypeScript annotations and compile every executable inline script via `node:vm` before writing provenance. Canonical JSON manifest script is excluded from JavaScript parsing.
+- Source commit `30aceb92490d4083beb98c20de569e881cd0fbfd`; exporter guard commits `19c460776fa3650a5cba718449b4d496ce33784e` and `35b4b40ef947e204f77cf96cad8ba51b326287ba`. Exact-head CI pending.
+- After CI passes, regenerate retained O1/O2/O3 and provenance from this source. Import only those exact bytes into App; do not manually edit hashes or change academic draft status.
+
+**Status:** Browser syntax root cause fixed in compiler; retained exporter now checks executable script parseability; exact-head Video CI pending; App sync/retest and academic trials remain open.
+
+
+## 25.02 — Corrected retained G05-M01 export generated; full CI still running (2026-12-22)
+
+- PR #100 current head: `d9151a871c087b369d5b5f0c0be9b82c23a35a7c`; exact-head workflow run `50880484765` (run #2266). At checkpoint, `verify`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `api-container-smoke`, and `hyperframes-container-smoke` passed; `database-migration-smoke` and `player-browser-smoke` were still in progress. Do not call this run green until all seven jobs complete successfully.
+- Corrected retained G05-M01 bundle is available as artifact `17473045444` (`cadas-g05-m01-student-html-draft-f54c7429a2dd693e89f7924bae3f3f5722efb087`), ZIP digest `098e28926803c160b33265fcabd722af625be0d62377ab670d4ee04b5023e47a`. It contains the expected five files: provenance, session index, and O1/O2/O3 HTML.
+- Inspected the extracted bundle: all three HTML files contain the `question.viewed` bridge with `focusin` and `click` triggers; no `new Set<string>` or `HTMLTextAreaElement` tokens remain. Exporter runtime parser has already passed in the `verify` job. HTML SHA-256 values: O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`, O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`, O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index SHA `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`.
+- App PR #20 run `50880466539` was on exact head `c457c1f9f659ac85dcd2d2c18c29c6e36a29979e`: validate, HTTP API, and intelligence passed; browser E2E failed because it still exercised the old O1 fixture SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`, with `question_viewed_count=0` and three answer submissions persisted. This run started before the corrected bundle was imported; it is not evidence against the new artifact.
+- Next integration gate: replace App's O1/O2/O3 fixture bytes and both metadata files from this exact generated bundle, then rerun App PR #20 exact-head CI. Do not manually edit SHA values independently of the bytes.
+
+**Status:** Corrected retained bundle generated and internally verified; Video full CI partially green but still running at checkpoint; App cross-repo fixture synchronization and exact-head browser rerun OPEN; academic status remains `DRAFT_AKADEMIK_REVIEW_REQUIRED`; teacher/student trials and production approval remain gated.
+
+
+## 25.03 — OWNER DIRECTIVE: no human-review gates during development (2026-12-22)
+
+**This section is the controlling policy and supersedes every earlier roadmap statement that makes academic approval, external review, teacher/student trials, reviewer sign-off, human approval, or trial quorum a prerequisite for development, technical completion, CI, integration, or continued production work.**
+
+- There is no required teacher trial, student trial, external academic review, independent reviewer, reviewer UI action, or two-teacher/two-student quorum during development or technical finalization.
+- All human/academic decisions and responsibility are exclusively the project owner's responsibility. Do not request, simulate, invent, or wait for third-party human approvals as a development gate.
+- Teacher/student trials may be considered by the owner only after the application and learning materials are genuinely final. They are post-finalization activities, never blockers for building, testing, fixing, integrating, or preparing the system.
+- Continue to use automated deterministic validation, content consistency checks, runtime/browser tests, security tests, artifact/hash integrity, and CI as engineering evidence. These are not human approval gates.
+- Keep provenance/status metadata factually accurate; do not falsely label content academically approved. A draft label is descriptive metadata, not permission to block development. The owner alone decides final academic disposition.
+- Any prior roadmap wording such as "two teacher plus two student trials required", "qualified independent academic review required", "human approval required before development/closure", or equivalent is retired as an active requirement. Historical entries remain only as records of superseded policy and must not be used to stop current work.
+- Continue G05-M01 technical integration immediately: canonical artifact/fixture sync, browser event telemetry, checkpoint/resume, O1/O2/O3 lifecycle, exact-head CI, and roadmap evidence. No need to wait for human trials.
+
+**Status:** Owner directive applied. Development and technical finalization have no human-review/trial gate. Post-finalization human evaluation is solely owner-controlled.
+
+
+## 25.03 — Owner policy and exact-head CI checkpoint (2026-12-22)
+
+- Reconfirmed controlling owner directive: human academic approval, external review, teacher/student trials, and trial quorum are not development or technical-finalization gates. They may occur only after the app and materials are final, solely at the owner's discretion.
+- PR #100 remains OPEN on exact head `6def6cbff890b5321f825b7e34e790b100c28a55`. Exact-head workflow run `50933326271` (#2268) is still in progress at this checkpoint.
+- Five of seven jobs have completed PASS: `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `verify`, and `api-container-smoke`. `hyperframes-container-smoke` and `database-migration-smoke` remain in progress. Do not label the run fully green until both finish successfully.
+- The `verify` job includes the generated-inline-script parser guard and the G05 mapping/content audit checks.
+- Next technical action after this run: verify the retained corrected bundle is generated from this exact source head and reconcile the App fixture wrapper contract before any byte replacement. Do not manually edit artifact hashes.
+- No merge, production migration, deployment, publication, or human approval is implied by this checkpoint.
+
+
+## 25.04 — Exact-head CI closure and retained artifact proof (2026-12-22)
+
+- PR #100 exact current head `c9adf9fbbad63459c9a96fdb8248242130ce9898` completed workflow run #2269 (`50933627275`) with **7/7 PASS**: verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- Retrieved retained artifact `cadas-g05-m01-student-html-draft-d6854f82661d8432e18e0c6266529df84b2f11a9` (artifact ID `17495150797`, 9,644 bytes). ZIP inventory is exactly package-provenance.json, session-index.json, and O1/O2/O3 HTML.
+- Independently inspected the extracted artifact: O1 SHA-256 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`. O1 contains the repaired question.viewed bridge and focusin/click listeners; no leaked TypeScript tokens.
+- This closes Video Production CI for the current PR head. App fixture synchronization remains downstream and is not implied by this repository's PASS.
+- Owner policy remains: no human academic approval, teacher/student trial, or reviewer quorum during engineering development. No merge, production migration, deployment, or publication performed.
+
+
+## 25.05 — Exact latest-head CI closure and cross-repo blocker confirmation (2026-12-22)
+
+- PR #100 latest head `b9134fb7fef122547fb1dcf5f59e99610be6c52e` triggered run #2270 (`50934563419`). Polled all seven jobs: **7/7 PASS**, including verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- This closes Video Production CI on the current PR head, including the documentation-only roadmap commit. The previously retained G05-M01 artifact and hashes in Section 25.04 remain the validated source bundle.
+- Cross-repo App PR #20 run #1126 (`50934572890`) is still running at the time of this checkpoint. Its browser job has failed again on the stale App fixture: persisted `question_viewed_count=0`, `answer_submission_count=3`, O1 SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`. App's current fixture has not yet been synchronized to the corrected bundle.
+- Do not weaken the viewed-event assertion or patch digest metadata independently of file bytes. Next action remains coherent import of all three HTML files, session-index and provenance from artifact `17495150797`, followed by exact-head App CI.
+- Owner directive remains controlling: no human academic approval, external reviewer, teacher/student trial, or quorum is a development gate. No merge, deployment, production migration, or publication performed.
+
+
+## 25.06 — Re-polled exact PR head and parallel App status (2026-12-22)
+
+- Re-polled PR #100 head `5acd9df89f3ed2017616e9a54c28cbc83ee8bdfa`. Exact-head workflow run #2271 (`50934909422`) completed **7/7 PASS**: verify, player-browser-smoke, renderer-container-smoke, ai-authoring-worker-container-smoke, hyperframes-container-smoke, database-migration-smoke, and api-container-smoke.
+- The verify job includes G05-M01 artifact build/export and retention; the retained corrected bundle remains artifact `17495150797`, with byte-level hashes listed in Section 25.04.
+- Parallel App PR #20 exact-head run #1127 (`50934915535`) completed **3/4 PASS**; only `learning-browser-e2e` failed. Its log confirms the App still consumes stale O1 bytes: persisted `question_viewed_count=0`, `answer_submission_count=3`, artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Video Production is green on this exact head. App fixture synchronization remains the cross-repository release blocker; do not weaken telemetry assertions or rewrite digest metadata without matching bytes.
+- Owner policy remains controlling: no human academic approval, teacher/student trial, or reviewer quorum is an engineering gate. No merge, production migration, deployment, or publication performed.
+
+
+## 25.07 — Final exact-head CI recheck (2026-12-22)
+
+- Follow-up CI run #2272 / `50936418704` completed on current Video Production PR #100 head `c3f1a9fe116937ef8c3936db372bcd205b60f030`: **7/7 PASS**. All verify, player-browser, renderer, AI authoring worker, HyperFrames, migration and API container jobs passed.
+- Verify job confirms G05-M01 draft HTML build/export, artifact hash verification and retained bundle. The artifact source is `17495150797`; its five extracted file hashes remain the values recorded in Section 25.04.
+- Cross-repository App PR #20 run #1128 still fails only `learning-browser-e2e`; all three other jobs pass. App log shows persisted `question_viewed_count=0` and stale O1 hash `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- No change to the source artifact is indicated. App fixture byte synchronization is the remaining integration task. Do not claim full cross-repository completion until App browser E2E passes against the corrected five-file package.
+- Owner policy: automated checks only during development; human review/trials are optional after final readiness. No merge, production migration, deployment or publication.
+
+
+## 25.08 — Current exact-head CI and cross-repository integration status (2026-12-22)
+
+- Re-polled PR #100 head `3a465d42fef6f89427e8520249cebd59eb026157`. Exact-head workflow run #2273 / `50937180683` completed **7/7 PASS**: `verify`, `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `hyperframes-container-smoke`, `database-migration-smoke`, and `api-container-smoke`.
+- The verify job passed G05-M01 item mapping, draft artifact build/hash verification and artifact retention. This establishes upstream artifact generation integrity, not App fixture consumption.
+- App PR #20 current exact-head run #1129 / `50937192493` failed only `learning-browser-e2e`; the other three jobs passed. Its log records `question_viewed_count=0`, `answer_submission_count=3`, and stale registered O1 artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Corrected upstream artifact 17495150797 was downloaded and all five payload hashes rechecked locally: O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; session-index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
+- App fixture import is still not committed. Do not report the five-file synchronization as complete. Next gate is exact byte-for-byte replacement of all five fixture files, independent SHA check, then exact-head App CI with persisted `question_viewed_count>0`. No telemetry assertion weakening or digest-only patch.
+- Owner directive controls development: automated engineering checks only; human academic review/trials may occur after full final readiness and only at the owner's discretion. No merge, production migration, deployment or publication.
+
+
+## 25.09 — Re-downloaded current-run G05-M01 artifact and package integrity (2026-12-22)
+
+- Downloaded the current-run artifact `cadas-g05-m01-student-html-draft-2c3908237fa7a79f8ee06108699d78082f6bdf2f`, artifact ID `17496871782`, from Video Production run #2273 / `50937180683`.
+- Extracted the five expected files locally and independently checked the complete package: all three HTML file hashes match both `session-index.json` and `package-provenance.json`; the session-index SHA also matches provenance. Package integrity check: **PASS**.
+- Confirmed O1 HTML contains the `question.viewed` bridge and listeners for `focusin` and `click`. O1 SHA-256 is `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`.
+- This confirms the latest run's artifact has the corrected bytes previously identified. It does not mean the App repository fixture has been updated: the five-file GitHub commit is still pending. App run #1129 remains the current browser telemetry failure.
+- No merge, deployment, production migration, or publication performed. Human trials/approval remain optional after final readiness, never an engineering gate.
+
+
+## 25.10 — Post-roadmap exact-head CI run #2275 (2026-12-22)
+
+- Latest Video Production PR #100 head `2d78c6a19f31c6425cd4806f5a5ed69352924977` triggered run #2275 / `50941288977`. All seven jobs completed **7/7 PASS**: player-browser-smoke, AI authoring worker container, renderer container, verify, HyperFrames container, API container, and database migration smoke.
+- The verify job passed the G05-M01 mapping and draft bundle integrity/export steps. Latest artifact ID `17496871782` was independently downloaded and its five-file package integrity was confirmed in Section 25.09.
+- This is an upstream green result only. The App fixture still consumes old O1 bytes; do not describe cross-repo integration as complete.
+- No merge, deployment, production migration or publication performed. Owner policy remains: no human approval/trial gate during development.
+
+
+## 25.11 — Latest Video Production PR head CI #2276 (2026-12-22)
+
+- On latest PR #100 head `bf9221ff2b42cb06a8c8293b6b31673e2fc4ed84`, workflow run #2276 / `50941687744` completed **7/7 PASS**: database-migration-smoke, hyperframes-container-smoke, renderer-container-smoke, verify, ai-authoring-worker-container-smoke, api-container-smoke, and player-browser-smoke.
+- This validates the latest roadmap commit and repeats the green upstream build/export checks. G05-M01 corrected artifact integrity is independently confirmed in Section 25.09.
+- Cross-repository App PR #20 remains blocked by the stale five-file fixture and browser telemetry failure in run #1131; upstream green status does not close that dependency.
+- No merge, deployment, production migration or publication performed. Human approval/trials are not engineering gates.
+
+
+## Parallel finalization checkpoint — 22 December 2026 (Section 25.12)
+- Re-polled PR #100 exact head `92bc537d7ffc024d29306b8b99b67a78bd772054`; CI run #2277 / `50942028494` is completed **7/7 PASS**: AI authoring worker, renderer, HyperFrames, API, database migration, verify, and player browser.
+- PR #100 remains OPEN and unmerged. This confirms the video-production side only; it does not imply the App fixture import or end-to-end learning journey is complete.
+- The corrected G05-M01 artifact bundle (run #2273, artifact `17496871782`) was integrity-checked outside the repository. Its three HTML files and both metadata files have internally consistent SHA-256 values. App repository still needs a byte-for-byte five-file import before its browser journey can pass.
+- Owner policy: no teacher/student trial, academic reviewer, or human approval is an engineering gate. Human evaluation is post-finalization and owner-discretionary only. Automated integrity, CI and browser evidence remain the development gates.
+- Next parallel gate: import the complete five-file artifact bundle into `cadas-cara-cerdas/scripts/fixtures/g05-m01/`, preserve exact bytes and metadata, run exact-head App CI, then verify persisted `question_viewed_count > 0` without weakening assertions or synthesizing telemetry. No merge, production migration, deployment or publication is authorized by this checkpoint.
+
+
+## Latest exact-head CI verification — 22 December 2026 (Section 25.13)
+- Roadmap commit `eea03ae3b15cad04f0aa257d389a111cad9a581a` triggered CI run #2278 / `50944761222` on this exact head. Completed **7/7 PASS**: renderer, AI authoring worker, HyperFrames, player browser, database migration, API, and verify.
+- PR #100 remains OPEN and unmerged. Video-side container/browser checks are green on the latest roadmap head. Cross-repository App integration remains blocked by the stale fixture package recorded in the App roadmap.
+- Continue with complete five-file App fixture import and exact-head App browser verification. Do not merge, deploy, publish, or migrate production as part of this engineering checkpoint.
+
+
+## Parallel finalization checkpoint — 22 December 2026 (Section 25.14)
+- Latest PR #100 head verified: `7803f68f22e7912e0241f84086a82020e8872b8e`; exact-head CI run #2279 / `50975894714` completed **7/7 PASS** (verify, API container, HyperFrames, renderer, player browser, AI authoring worker, database migration).
+- PR #100 remains OPEN and unmerged. This checkpoint confirms Video Production CI only; cross-repository App fixture integration remains open.
+- The corrected G05-M01 bundle available in the current execution environment was revalidated: all five expected files match their published SHA-256 values; O1 contains the question-view bridge markers/listeners. This is source-bundle validation, not proof of import into the App repository.
+- Owner policy remains: no teacher/student trials, external academic reviewer, or human approval is an engineering gate. Automated integrity and CI/browser evidence are the development gates. Human review is post-finalization and owner-discretionary only.
+- Next gate remains byte-for-byte import of all five bundle files into the App fixture directory, then exact-head App CI proving persisted `question_viewed_count > 0`. No merge, production migration, deployment, or publication is authorized by this checkpoint.
+
+
+## 25.15 — Latest artifact and paired-repository finalization checkpoint — 22 December 2026
+- Rechecked PR #100: OPEN, branch `feat/g05-m01-session-item-map-2026-12-20`, head `28aae1baa4cfaf751ac9043a4d5612070d3c9fe3`. Latest exact-head Video Production run #2280 / `50985275487` completed **7/7 PASS** across verify, API, renderer, HyperFrames, AI authoring worker, player browser, and database migration smoke.
+- Downloaded artifact `cadas-g05-m01-student-html-draft`, ID `17516248442`, from run #2280. ZIP SHA-256 `24f1fa162096addb1721f6d662bc334f28a65cf7380d0dbacd3464775c56cc5a`; five-file package SHA-256 values: provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`. Package metadata is internally consistent and O1 contains the question-view bridge/listeners.
+- Paired App PR #20 exact-head run #1136 is still **3/4 PASS**, with only learning-browser-e2e failing. Its log proves three answer submissions, zero viewed events, and stale persisted O1 SHA. The upstream Video Production green result does not prove cross-repository integration.
+- The artifact has been retrieved and verified locally, but the five files have not yet been imported into App fixture paths. Record this as the remaining cross-repository handoff blocker; do not mark integration complete until remote Git blobs match all five hashes and App exact-head CI proves nonzero persisted question views and **4/4 PASS**.
+- PR #100 remains OPEN and unmerged. No merge, deployment, production migration, or publication. No human trial/reviewer/approval gate is introduced; human evaluation remains post-finalization and owner-discretionary.
+
+
+## 25.16 — Paired App exact-head recheck after roadmap update — 22 December 2026
+- Video Production PR #100 remains OPEN. Run #2280 / `50985275487` on code head `28aae1baa4cfaf751ac9043a4d5612070d3c9fe3` remains **7/7 PASS**. The five-file G05-M01 artifact source bundle from this run remains locally verified.
+- App PR #20's roadmap-only head `e2047f885b094dacade2cdf5a7d990ec6cf928ac` triggered run #1137 / `50986400867`, which completed **3/4 PASS**. Browser E2E still recorded three successful answer submissions but zero viewed events; DB retained stale artifact SHA `b5de4eefe4a0671a518f3b1edee994ea9d7d718516fe2d10274632750150d880`.
+- Therefore the upstream artifact is verified and Video CI is green, but the cross-repository import is not complete. No claim of App integration readiness is permitted until five exact remote fixture hashes and browser persistence are proven.
+- Next execution gate is the byte-exact five-file Git tree update on App PR #20, followed by App CI 4/4 and a fresh paired-repository status check. Keep PRs open; no merge, deployment, production migration, or publication. Human trials/approval remain post-finalization and owner-discretionary only.
+
+
+## 25.17 — Latest exact-head CI recheck during paired finalization — 22 December 2026
+- PR #100 remains OPEN at head `f8473f3c256be247e1df3c935f1aeb61dd38e4f4`. Exact-head workflow #2282 / run `51040092968` completed **7/7 PASS**: HyperFrames container, player browser, AI authoring worker, renderer container, API container, verify, and database migration smoke.
+- This confirms the latest Video Production roadmap head is green. G05-M01 source artifact integrity remains validated for the five-file ZIP documented in Sections 25.15–25.16.
+- Cross-repository integration is not complete: App PR #20 exact-head run #1138 is 3/4 PASS and browser E2E still records zero question views with three answer submissions. App fixture files have not been committed as a byte-for-byte import.
+- Continue paired closeout by completing exact five-file App fixture import, SHA-256 remote verification, and App 4/4 PASS with persisted `question_viewed_count > 0`. Do not equate upstream Video green with App integration readiness.
+- No merge, production migration, deployment or publication. Human review/trials remain post-finalization and owner-discretionary, not engineering gates.
+
+
+## 25.18 — Paired finalization session closeout — 22 December 2026
+- Latest Video exact-head run #2283 (`51040962772`, head `45c37c4f81fb1f2bbc116c6b001351c99b761d3d`) completed **7/7 PASS**: API, verify, player browser, HyperFrames, renderer, database migration smoke, and AI authoring worker.
+- Latest App exact-head run #1139 completed **3/4 PASS**; browser E2E still records `question_viewed_count=0` with three answer submissions. Therefore the video pipeline is green but the cross-repository G05-M01 integration is not final.
+- App's five fixture files have not been imported as a verified byte-for-byte commit. Closeout remains contingent on exact five-file transfer, remote SHA-256 verification, App persisted question-view telemetry, and App 4/4 PASS.
+- PR #100 remains OPEN. No merge, deployment, production migration, or publication. No teacher/student trial or academic approval gate is introduced into engineering finalization.
+
+
+## 25.19 — Final paired CI checkpoint — 22 December 2026
+- Latest verified Video Production run #2283 (`51040962772`) completed **7/7 PASS** on head `45c37c4f81fb1f2bbc116c6b001351c99b761d3d`. The subsequent roadmap-only commit records the same result; no newer Video code change was made in this session.
+- Paired App run #1140 completed **3/4 PASS** on exact head `62e8a134d42c712a2df8a4b726394a859afd3f7f`; browser E2E remains failed because the G05-M01 fixture package in App is stale and persisted question-view count is zero.
+- Video pipeline technical checks are green, but end-to-end App integration is not complete. Keep PR #100 OPEN and do not merge/deploy/publish pending the App integration gate.
+
+
+## 25.20 — Paired finalization status — 22 December 2026
+- PR #100 current head `c310961346c2cc44d020ae36c57093265fb5da2d`; exact-head CI #2285 / run `51043296806` completed **7/7 PASS**: API, HyperFrames, renderer, player browser, database migration, verify, and AI authoring worker.
+- Video Production technical CI is green on the latest head. G05-M01 artifact source ZIP and all five source-file SHA-256 values are recorded in the paired App roadmap checkpoint.
+- End-to-end App integration is **not closed**: PR #20 current head CI #1141 is 3/4 PASS, browser E2E fails at the offline checkpoint authoritative-state assertion, and the five source files have not been committed byte-for-byte to App fixture. Video green must not be interpreted as cross-repository integration success.
+- Maintain PR #100 OPEN. App closeout remains gated by exact fixture import, remote SHA-256 verification, persisted question-view telemetry, and exact-head App CI 4/4 PASS. No merge, deployment, production migration, publication, or human approval gate.
+
+## 25.21 — G05-M01 five-file App import and integrity verification — 22 December 2026
+
+- Corrected the prior status in Sections 25.08–25.20: the five-file G05-M01 package is now present in the App PR #20 fixture directory and has been verified against the exact source artifact from this repository.
+- Source: Video Production run #2280 / `50985275487`, source commit `28aae1baa4cfaf751ac9043a4d5612070d3c9fe3`, artifact ID `17516248442`, ZIP SHA-256 `24f1fa162096addb1721f6d662bc334f28a65cf7380d0dbacd3464775c56cc5a`.
+- App fixture paths:
+  - `scripts/fixtures/g05-m01/package-provenance.json`
+  - `scripts/fixtures/g05-m01/session-index.json`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O1.html`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O2.html`
+  - `scripts/fixtures/g05-m01/sessions/M01-C1-O3.html`
+- Independently computed SHA-256 from the remote App Git blobs matches the source artifact for all five files: provenance `2f247cddefa2ea91331a5250cca17bc4b3ad7b7b33ad2809af79c121d1ab299e`; index `aab656c5127905320b0cab2d8ea67a9ce17048beb5c554c72a45565863cb68e3`; O1 `511de3822c00f57f3a89e9d537c4174c6d39e665f56a4a60ad832cce60f0f694`; O2 `39b1da6fb1b30d8da7c704e17c4ea959ecfc640385f23d1b2f92038142f49104`; O3 `e8a5037ad1d4337c2d87fe5ba2abdbee548fa6cd195a4091bfe792e417273822`.
+- The imported O1/O2/O3 HTML contains the trusted `CADAS_INIT` handshake and emits `CADAS_EVENT` / `question.viewed` on question-field focus/click. The App browser backtest exercises teacher and student trial journeys and asserts persisted `question_viewed_count >= 1`; no telemetry assertion was weakened.
+- Video Production PR #100 remains OPEN. Latest exact-head run #2286 / `51044803352` on code head `473959c287d6acdd5a15388dd4a65c03507ecbc7` completed **7/7 PASS** across verify, API, renderer, HyperFrames, AI authoring worker, player browser, and database migration smoke.
+- Paired App PR #20 has the exact five-file import committed; the latest App browser test exposed a student-trial iframe initialization timing gap after the teacher flow and persisted activity path were exercised. A test-only readiness wait now waits for the trusted `CADAS_INIT` status before student interaction. Exact-head App CI is running; do not report App 4/4 until the current head completes successfully.
+- PRs remain OPEN and unmerged. No production migration, deployment, publication, or human approval/trial gate is part of this engineering closeout.
+
+## 25.22 — Paired G05-M01 import, telemetry and CI closeout — 22 December 2026
+
+- App PR #20 fixture import is now complete. The five remote App Git blobs were independently re-fetched and match the five source artifact blobs byte-for-byte; the corresponding SHA-256 values are recorded in App roadmap Section 10.128.
+- Source package remains Video Production run #2280 / 50985275487, artifact ID 17516248442, source commit 28aae1baa4cfaf751ac9043a4d5612070d3c9fe3. The three HTML files carry the question-view event bridge and trusted initialization behavior.
+- App browser E2E now passes the student and teacher trial event paths. The persisted database assertion confirms question_viewed_count >= 1 and answer_submission_count >= 1; the diagnostic run observed question_viewed_count=1 and answer_submission_count increasing to 3 for the student flow. No synthetic telemetry or weakened assertion was used.
+- App PR #20 code head 1988cea2862f87131d51c0c9245e29d1f3e082c6 completed exact-head run #1154 / 51049964220 **4/4 PASS**: validate, learning-http-api, learning-intelligence, and learning-browser-e2e. App roadmap Section 10.128 records the five-file hashes and test evidence.
+- Video PR #100 latest code head 473959c287d6acdd5a15388dd4a65c03507ecbc7 completed run #2286 / 51044803352 **7/7 PASS**. The subsequent roadmap-only commit does not change code or artifact output.
+- **G05-M01 cross-repository fixture import and question-view telemetry blocker: CLOSED.** Both PRs remain OPEN and unmerged. No production migration, deployment, publication, or human academic approval/trial gate is required for this engineering closeout.
+
+## 25.23 — Paired App readiness and production blocker audit — 22 December 2026
+
+- Paired App PR #20 exact head `388a52a3793a0dbc1508f92d6e01009c51221b1f` completed CADAS CI #1155 / `51050432573` **4/4 PASS**. The five G05-M01 fixture files are imported and byte-identical to the source artifact; O1/O2/O3 same-artifact registration-to-teacher-review lifecycle passed in disposable CI, and the browser test asserts persisted teacher/student viewed and submission activity counters.
+- Video PR #100 exact head `7cdbe80fecc1de10c12c83a97d06d215f66bdb57` completed CI #2288 / `51050471507` **7/7 PASS**. Video and App PRs remain OPEN and unmerged.
+- This closes the G05-M01 cross-repository transfer and automated engineering-test blocker. App is ready for automated CI validation; the current PR SHA does not yet have a Vercel preview deployment. The current production Vercel alias still points to old main SHA `666fb4a8edd392675835782e13856e87a66f248c`.
+- Read-only production Neon inspection found the ledger still at migration 0021; the three Trial tables and four Trial columns required by migration 0022 are absent. Production lookup also found no competency row for manifest code `MAT-G05-M01-NUMBER-OPERATIONS`. These are live production prerequisites, not failures of the disposable CI fixture.
+- Remaining App gates are: (1) owner-authorized isolated preview or local test environment for hands-on click-through; (2) establish the correct production G05 competency mapping; (3) fresh backup and owner-authorized migration 0022 with post-migration/RLS verification before deploying the intended SHA; (4) production smoke checks after deployment.
+- Provenance continues to label G05-M01 `DRAFT_AKADEMIK_REVIEW_REQUIRED`. This is truthful content status, not an engineering blocker or a requirement for third-party human review. No academic approval is claimed.
+- No production migration, deployment, package publication, or merge was performed.
+
+
+## 25.24 — Paired App Preview and exact-head CI checkpoint — 22 December 2026
+
+- App PR #20 now has a READY isolated Vercel Preview from exact SHA `bd360aed526c963dc45ca28dd981c2662d9318bb`; deployment ID `dpl_4v78e6Tv5u4EKu7TNBfGkfWm7nqZ`. Its branch-specific Preview configuration is isolated from production. App exact-head CI #1156 completed 4/4 PASS.
+- Video Production PR #100 remains OPEN and unmerged at current head `d523cb9bd3fbf6fe09dd206d0124e81b061da081`. Exact-head CI #2289 / run `51052615634` is still **IN_PROGRESS**: six jobs have completed successfully (`verify`, API container, renderer container, HyperFrames container, AI authoring worker, player browser); only `database-migration-smoke` remains in progress.
+- At the latest step inspection, the database migration job was still at `Install PostgreSQL client`; later migration replay, schema/RLS, queue, object-storage and outbox steps had not started. This is a pending job, not a reported failure. Earlier CI #2288 7/7 PASS is historical evidence for its earlier exact head and must not be substituted for #2289.
+- No merge, production deployment, production database migration, content publication or human approval gate was introduced. Candidate content retains its documented draft status and owner-controlled academic disposition.
+
+
+## 25.25 — Exact-head CI closure and isolated Vercel Preview for manual UI testing — 22 December 2026
+
+### Exact-head CI
+- CADAS Video Production PR #100 remains OPEN and unmerged at `e7d358d63f09b9e883a9aaf501db63cbc8619264`. Exact-head run #2290 / `51056942684` completed **7/7 PASS**: `verify`, `api-container-smoke`, `renderer-container-smoke`, `database-migration-smoke`, `hyperframes-container-smoke`, `player-browser-smoke`, and `ai-authoring-worker-container-smoke`.
+- Paired CADAS App PR #20 exact-head run #1157 / `51056922971` also completed **4/4 PASS**: `validate`, `learning-http-api`, `learning-intelligence`, and `learning-browser-e2e`.
+- Run #2290 uploaded eight artifacts, including the G05-M01 student HTML draft, G04 student HTML, G04 pilot preflight, G04 animated visual QA, HyperFrames 1080p smoke, and YouTube sample package. These prove automated candidate/test outputs, not a completed real lesson MP4 or live YouTube publication.
+
+### Vercel Preview
+- Created Vercel Preview deployment `dpl_GjtnuSYuZ4sLYTJKQeiH73LNwJ44`, state **READY**, from exact PR #100 head `e7d358d63f09b9e883a9aaf501db63cbc8619264`.
+- Manual UI Preview: https://cadas-video-production-2fug7557s-appmi.vercel.app
+- Stable branch alias: https://cadas-video-production-git-feat-g05-m01-session-it-b1055a-appmi.vercel.app
+- Vercel deployment build completed: frontend `tsc -b && vite build`, API server `server:build`, and render-worker container image build/push to the project's Vercel Container Registry all completed. The worker image is built/pushed only; the daemon is not activated or scaled.
+- The project has a global Ignored Build Step `exit 0`, which canceled ordinary preview builds. For this specific Preview deployment only, a deployment-scoped override allowed the PR branch build to proceed; it did **not** persistently change the Vercel project setting. Future deployments on this project still require the same explicit override or a separately approved project-setting change. No production deployment was created.
+- Vercel SSO protection remains enabled for non-custom domains. Owner must use the authorized Vercel team SSO session to open the Preview. External unauthenticated web access was unavailable, and runtime error logs were empty during the inspection window; no claim of browser/login acceptance is made.
+
+### Manual-test boundary and remaining runtime gates
+- Preview environment inventory for this branch is **empty**. The five existing variables (`CADAS_APP_BASE_URL`, `CADAS_PACKAGE_MEDIA_INGEST_TOKEN`, `CADAS_AUDIO_BASE_URL`, `CADAS_AUDIO_TOKEN`, `CADAS_AUDIO_VERCEL_BYPASS`) are configured for **Production only** and were not copied to Preview.
+- Therefore the deployed frontend can be opened for owner UI inspection, but authenticated API operations and real render execution are **not yet certified for manual end-to-end testing**. The API readiness requirements in RUN-005 include a dedicated runtime database URL, OIDC issuer/audience/JWKS, and API context secret. Worker execution additionally requires its own database identity/context secret and private object-storage endpoint/bucket/credentials.
+- The two existing Neon P0/P4 non-production projects inspected for possible reuse are archived; neither is treated as an active CADAS Video runtime database. No new Neon project/branch, database migration, secret copy, object-storage bucket, queue activation, or worker scale-up was performed.
+- The Git tree at this head contains **zero committed MP4, WAV, or MP3 assets** (one legacy SRT only). The CI HyperFrames MP4 is a smoke artifact; it must not be reported as a finished instructional lesson. The actual lesson evidence still requires real Charon narration, source-mapped scenes, synchronized subtitles/checkpoints, audio/video QA, manifest hashes, and a machine-readable QA result.
+- Existing Vercel runtime register RUN-001 through RUN-005 remains partially/fully blocked for persistent database, OIDC, private storage, active worker/outbox runtime and production readiness. Continue implementing safe source/CI improvements without making academic review, teacher trials, or human approval engineering gates.
+
+### Current disposition
+- **Automated CI:** GREEN (Video 7/7; App 4/4).
+- **Vercel frontend Preview:** READY and owner-openable with SSO.
+- **Manual visual/UI inspection:** available now.
+- **Real API-backed generator / render job manual E2E:** NOT READY; requires isolated non-production runtime configuration and dependencies.
+- **Actual lesson MP4 / production runtime / YouTube publication:** NOT COMPLETE.
+- PR #100 remains OPEN. No merge, production deployment, production DB migration, worker activation, or YouTube publication occurred.
+
+
+## 25.26 — Latest exact-head CI and refreshed owner Preview — 22 December 2026
+
+### Verified engineering CI
+- PR #100 head `b67a30ab33fab67dafcbb3773455de22d55d4056` completed exact-head CI run #2292 / `51059257791` with **7/7 PASS**.
+- All seven jobs passed: `verify`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `hyperframes-container-smoke`, `player-browser-smoke`, and `renderer-container-smoke`.
+- The database job exercised disposable PostgreSQL migration/replay, schema and RLS, queue lifecycle, disposable S3-compatible storage, durable worker execution, expired-lease recovery and transactional outbox. HyperFrames and FFmpeg produced synthetic smoke output; these are not final instructional lesson media.
+- Paired CADAS App PR #20 latest verified exact-head run #1157 / `51056922971` remains **4/4 PASS**. Cross-repository G05-M01 fixture and telemetry closeout remains recorded in Sections 25.21–25.23.
+
+### Refreshed Preview deployment
+- Created a new Vercel Preview for the exact PR #100 head `b67a30ab33fab67dafcbb3773455de22d55d4056`: deployment `dpl_DSErRzzRimBfUuwrZx3LB6vpbyet`, URL https://cadas-video-production-pfcjpcitk-appmi.vercel.app.
+- The deployment is confirmed as **BUILDING** at this checkpoint. Frontend Vite build completed successfully and the API container build reached its server TypeScript compilation step; deployment is not yet READY. Recheck before giving the owner a final manual UI link.
+- The branch Preview environment inventory remains empty. Production-only secrets were not copied. The deployment-scoped ignored-build override is used only for this deployment and does not persistently alter Vercel project settings.
+
+### Readiness boundary
+- Automated CI: **GREEN, 7/7** on the exact head above.
+- Current-head Preview: **BUILDING**, not yet available for a verified manual session.
+- Real API-backed render-job E2E remains blocked on isolated non-production runtime configuration: dedicated DB and least-privilege runtime identities, OIDC/API context, private object storage and secrets. No new Neon project/branch or persistent storage was provisioned without owner authorization.
+- Real instructional video still requires actual Charon narration and approved visual source assets, scene/audio synchronization, subtitles/checkpoints, MP4 decode/audio QA, manifest hashes and retained QA evidence. Synthetic smoke MP4s do not satisfy this.
+- No production DB migration, production deployment, worker activation, YouTube upload/publication, PR merge, or human academic approval gate was performed or introduced. Academic disposition remains owner-controlled and is not an engineering blocker.
+
+
+## 25.27 — Isolated runtime provisioned and first real worker E2E completed — 22 December 2026
+
+### Non-production infrastructure
+- Provisioned a dedicated Neon project `cadas-video-production-e2e-nonprod` in Singapore, database `cadas_video`, separate from production and other CADAS databases. Applied migrations `0001_initial_schema.sql` through `0011_worker_validation_read.sql` successfully.
+- Created distinct non-BYPASSRLS API and worker login roles, restricted API access to the application schema/tables and removed access to `security_config`. Worker login receives only the worker role. API and worker signed-context secrets are generated and stored in the isolated database; credentials are not committed or printed in this roadmap.
+- Provisioned a private Railway S3-compatible bucket in Singapore and an always-on single-replica render worker service. Worker uses only the dedicated Neon database and private bucket. AI authoring worker and YouTube publication remain disabled.
+- Configured the worker for Railway bucket virtual-host addressing. Found and fixed a genuine integration defect: the S3 adapter previously always constructed path-style URLs although Railway buckets require virtual-host URLs. Added optional `OBJECT_STORAGE_URL_STYLE`, wired the worker configuration, and added a virtual-host signing test.
+- The one-shot asset-seed service uploaded a synthetic 640×360 PNG and a 500 ms PCM WAV to the private bucket, then exited successfully. It is not a persistent worker and holds no persistent volume.
+
+### First live worker E2E evidence
+- Seeded an isolated engineering fixture through the database owner role: project `E2E-20261222`, video `E2E-001`, manifest, pre-render validation evidence and one full-render queue job.
+- Job `d0dc7e10-b0af-49a5-9838-da2518697146` completed successfully on the Railway worker in attempt 1. Video lifecycle reached `rendered`.
+- Worker downloaded both source assets from the private bucket, rendered with FFmpeg at 1920×1080, fully decoded the MP4, audited the audio/video streams and uploaded both MP4 and audit JSON. MP4 SHA-256: `d61ea294adccdf44d77c82bd528ec4bf1db4b0e1940f0ce5864f921626288955`; size 50,680 bytes; measured duration 522 ms. Audit: PASS, zero findings, zero black frames, zero frozen frames, audio peak −19.3 dBFS, silence ratio 0.
+- This is proof of the queue-to-private-artifact technical path only. The fixture is synthetic and is explicitly not a lesson video, real Charon narration, Canva production visual, or academic approval.
+
+### Exact-head CI and Preview
+- PR #100 head `a74708184064be03ab0300b441ba69cc709571c7` passed CI run #2295 / `51067557443`: **7/7 PASS** including the new virtual-host S3 addressing test, all container smoke tests, database migration smoke and player browser tests.
+- Added branch-scoped Preview environment variables for the isolated database URL and API signed-context secret. Render queue remains disabled in Vercel until Preview authentication is configured; production secrets were not copied.
+- Refreshed Vercel Preview deployment `dpl_BenPCkrPKT9GkFaGVrnNuCDPxLMp` for exact head `a74708184064be03ab0300b441ba69cc709571c7`. Deployment was initializing at this checkpoint; recheck its final state before sharing its URL as READY.
+
+### Remaining finalization gates
+- Vercel Preview API still requires an approved identity integration. The CADAS app currently uses Better Auth sessions; CADAS Video API currently verifies OIDC JWTs. Do not invent an issuer/audience or add a public preview auth bypass. Preferred next integration is a narrowly scoped Better Auth JWT/OIDC bridge with explicit issuer/audience and JWKS, tested before any production auth-schema migration.
+- The current Studio UI still contains static backtest/post-render fixtures and is not yet wired to create projects, manifests, validation runs, render jobs and artifact listings through the API. Build and verify that live operator flow after the identity contract is resolved.
+- The live worker E2E uses synthetic assets. Real lesson completion still requires actual Charon narration, Canva/visual source assets, scene/audio mapping, timed subtitles/checkpoints, real lesson MP4 QA and artifact verification.
+- No production database/schema migration, production secret change, PR merge, production deployment, public YouTube upload, or academic approval gate was performed. Human academic review remains owner-controlled and does not block engineering.
+
+
+## 25.28 — Protected Live Render E2E operator flow and READY Preview — 22 December 2026
+
+### Live operator UI and preview-only identity
+- Added a dedicated **Live Render E2E** workspace to the Studio UI. It connects to the Preview-only session endpoint, creates a project and video, saves a manifest with pinned synthetic asset hashes, records pre-render validation, enqueues a full-render job, polls worker status, and lists resulting artifacts and SHA-256 values.
+- Added authenticated API listing for a video's artifacts.
+- Added a Preview-only test identity path in the API. It is enabled only when `VERCEL_ENV=preview` and branch-scoped `PREVIEW_TEST_AUTH_ENABLED=true`; the token endpoint requires the exact configured Preview origin. The deployment remains behind Vercel SSO. Production continues to use OIDC JWT verification and does not accept this test identity.
+- Seeded one isolated test user in the dedicated E2E database. Branch-scoped Preview environment now contains the isolated API database URL, API context secret, Preview test identity settings, and `RENDER_QUEUE_ENABLED=true`. `AI_AUTHORING_QUEUE_ENABLED=false`; no AI/Gemini spending is enabled.
+- The Live Render E2E panel is a technical test harness using synthetic PNG/WAV fixtures. It does not claim to produce a real lesson, Charon narration, Canva-approved visual, or academic approval.
+
+### Latest CI and manual Preview
+- PR #100 head `baaed959ea54f687ba97db5eb5830a8b3f118dac` passed CI run #2303 / `51069416359`: **7/7 PASS** (verify, API container, AI worker container, HyperFrames, database migration, FFmpeg renderer, Chromium player).
+- Vercel Preview deployment `dpl_ACCQJypM9dp7HfaDqiZ9ahKCBTEs` is **READY** on that exact code head. The branch alias is https://cadas-video-production-git-feat-g05-m01-session-it-b1055a-appmi.vercel.app. Use this branch alias, not the deployment-specific URL, because the Preview test-session origin is intentionally restricted to the branch alias.
+- Runtime log query returned no application records yet; the protected Preview has not received an authenticated browser request in this session. The first owner SSO session should click **Live Render E2E → Hubungkan sesi Preview → Jalankan full render E2E**. This first browser run is the remaining verification of the UI-to-API route and session bootstrap; worker-to-storage-to-MP4 E2E has already passed independently in Section 25.27.
+- Narrowed the Railway worker's watch patterns to worker/runtime source and dependencies so docs/UI-only commits no longer cause unnecessary worker redeploys. Deleted the one-shot asset-seed service after its successful upload; the private test assets remain in the bucket.
+
+### Current disposition
+- CI: **7/7 PASS**. Vercel Preview: **READY**. Isolated Neon DB and private Railway bucket: provisioned. Railway render worker: **online, 1 replica**. Direct queue-to-MP4 worker E2E: **PASS**.
+- Owner manual browser E2E: **ready to run, not yet observed** because Preview SSO requires the owner's authenticated browser session. Do not report this final browser gate as passed until the owner opens the branch alias and the job/artifact appears.
+- Real lesson media and final content production remain separate from this synthetic infrastructure test: actual Charon narration, Canva exports, scene mapping, subtitles/checkpoints, real lesson MP4 QA and content review remain to be completed from the chapter's source materials.
+- PR #100 remains OPEN/unmerged. No production DB/schema/secret changes, production deployment, worker activation in Vercel, YouTube publication, or human academic approval gate was performed.
+
+## 25.29 — Owner-confirmed Live Render E2E completed through protected Preview UI — 23 December 2026
+
+### Browser-to-artifact execution evidence
+- The owner completed the protected Preview workspace flow: **Hubungkan sesi Preview → Jalankan full render E2E**. The UI displayed **succeeded**, **Validation: PASS**, and **2 object(s)** retrieved.
+- Project: `939f749f-10d2-43c9-8491-36bb0b7b513c`; video: `05c606af-6494-48ac-a526-5334b6fff346`; render job: `af0046ad-397d-4949-9900-132fd1cf892d`.
+- Read-only Neon verification on isolated project `nameless-sound-68697233`, branch `br-dark-block-bimmuvyk`, database `cadas_video`: render job is `succeeded`, attempt 1, no error; it started at `2026-12-23T01:23:39.558Z` and finished at `2026-12-23T01:23:45.737Z`.
+- The associated pre-render validation row is `pass` with zero findings (P0–P3 all zero).
+- The artifact ledger contains exactly two rows for this video/job:
+  - Audit JSON: 933 bytes, SHA-256 `8fcb38e35e90cc647d02e433051988ff22b8bf530032a410b1419f3659d6f398`; metadata `auditStatus=PASS`, zero findings, zero black/frozen frames, full decode succeeded.
+  - MP4: 50,680 bytes, 522 ms, 1920×1080, SHA-256 `d61ea294adccdf44d77c82bd528ec4bf1db4b0e1940f0ce5864f921626288955`; renderer FFmpeg, one scene, audit PASS.
+- The database records match the two object URIs and hashes displayed in the Preview UI. This closes the previous owner-browser/session-bootstrap verification gap and demonstrates the complete **Preview UI → API → isolated DB/queue → Railway worker → private object storage → artifact retrieval** path.
+
+### Runtime and safety boundary
+- Railway render worker remains live in the isolated `preview` environment, with no staged changes; latest worker deployment `68cadbaa-dc09-4650-aebe-4790d47814cf` is SUCCESS. The docs-only roadmap deployment was SKIPPED, as expected from worker watch patterns.
+- All verification above is against the isolated non-production database and private bucket. No production database, production secrets, production deployment, YouTube publication, or AI/Gemini generation was involved.
+- The PNG/WAV inputs are synthetic fixtures. The 522 ms MP4 is an engineering render proof, **not a real instructional lesson**, and does not establish pedagogy, narration quality, scene correctness, subtitles/checkpoints, or academic approval.
+
+### Updated disposition and next execution tranche
+- **Protected Preview UI-to-worker full render E2E: PASS.**
+- **Pre-render validation: PASS.**
+- **Artifact retrieval and audit ledger: PASS (2/2 artifacts).**
+- **CI evidence:** latest previously verified code head `baaed959ea54f687ba97db5eb5830a8b3f118dac`, run #2303 / `51069416359`, 7/7 PASS. This roadmap-only update is not an application-code change and does not claim a new CI run.
+- **PR #100 remains OPEN/unmerged.** No merge or production action is authorized by this checkpoint.
+- Next work is actual lesson asset production: map the selected lesson's Canva exports and Charon narration to a versioned scene/audio manifest; add timing, subtitle and interaction checkpoints; run media preflight and full render; verify decoded MP4/audio metrics and audit evidence. Keep content/academic disposition owner-controlled and do not turn teacher/student testing or human approval into an engineering blocker.
+
+## 25.30 — G05-M01 source correction, retained HTML draft, and staged video production plan — 23 December 2026
+
+### Source and HTML contract correction
+- Audited the G05-M01 source dossier and found that O1's student HTML contract stated coverage through 1.000.000 but listed place-value positions only through ratus ribuan. This omitted the **jutaan** position needed to represent the chapter's upper boundary.
+- Updated `raw-materials.md` with the seven-position place-value table and an explicit 1.000.000 boundary explanation (commit `3421bb43f6144efe9c15170a14993c8293887129`).
+- Updated `student-html-contract.json` to teach the jutaan position and explicitly read 1.000.000 in the O1 guided task (commit `f650e7645759d1402fa90ba9a1147867ec3bc01d`).
+- Exact-head CI #2306 / `51220249507` on `f650e764...` completed **7/7 PASS**. Its verify job passed the 32-item/session mapping audit, G05-M01 HTML draft build/hash backtest, provenance export, and retained student draft bundle. GitHub Actions retained artifact `cadas-g05-m01-student-html-draft-21daadeb1f37c61549aec924e5b7598dcf50e3ee` (9,792 bytes). This is a draft bundle, not a release package.
+
+### Canva discovery and scene/narration plan
+- Added `production/chapters/mathematics/sd/g05-m01/video-production-plan.md` in commit `09d5cbe7bb051e96aec200b5d2bdef9b147da67e`.
+- The plan stages two candidate videos: O1 **Baca Kode sampai Satu Juta** and O2 **Kompensasi: Dekatkan, Hitung, Koreksi**. O3 remains HTML-led for estimates and money transactions; no unnecessary third video was added.
+- The plan contains scene-by-scene visual beats, checkpoints, full Indonesian narration text for Charon, media identity requirements, and pre-/post-render QA criteria.
+- Canva discovery inspected Numeria designs:
+  - `Misi Gudang Numeria` (`DAHdfNKXouM`) is a candidate visual reference for O2 compensation, but its examples (199+36, 248+135, 402−178) are not the G05-M01 source examples and must be revised before final export.
+  - `Operasi Arsip Rahasia` (`DAHdfNU7f6M`) and `Arsip Rahasia Numeria` (`DAHdx2MgOTg`) cover four place-value positions/numbers through 10.000; they are not valid G05-M01 O1 media as-is because G05-M01 extends through 1.000.000 and requires the jutaan position.
+  - `Misi Besar Numeria` (`DAHdfDENvDY`) is a generic multi-step problem-solving reference, not a direct source for these videos.
+- No exact G05-M01 O1 Canva deck for values through one million was identified. No previously recorded G05-M01 Canva page mapping or Charon WAV filename/path/hash was found in project-history retrieval. The proposed chapter theme label “Misi Kasir Super” remains PROPOSED and was not promoted to an approved brand.
+
+### Charon integration and remaining media work
+- Confirmed the production code already has a Charon-capable path: `scripts/generate-narration.mjs` calls CADAS Voice Studio `/api/tts`, defaults to the configured Charon voice/Gemini TTS model, rejects mock/test-tone output, verifies WAV structure and ffprobe duration, and checks returned SHA-256 metadata.
+- Voice Studio's service endpoint and Charon default are present in `saintmi/cadas-voice-studio`; however, no G05-M01 Charon WAV or matching asset manifest is available in the repository or connected execution context. No generation was attempted without the runtime credentials and a pinned source script.
+- Actual Canva exports, Charon WAVs, scene/audio timing, final MP4s, thumbnails and post-render media QA remain outstanding. Do not substitute the earlier synthetic PNG/WAV fixture; do not claim a real lesson video is complete.
+
+### CI and current disposition
+- Exact-head CI #2307 / `51220645082` for plan commit `09d5cbe7...` completed **7/7 PASS** (verify, API container, AI worker container, HyperFrames, database migration, renderer, player browser).
+- Latest PR #100 head is `09d5cbe7bb051e96aec200b5d2bdef9b147da67e`; PR #100 remains OPEN/unmerged.
+- Technical source correction, three-session HTML draft build/backtest and video scene/narration planning are complete for this checkpoint. Real-media assembly and render QA are not complete because the exact Canva source for O1 and chapter-pinned Charon audio are still absent.
+- No production database/schema/secret changes, production deployment, YouTube publication, PR merge, or human academic approval gate was performed. Academic decisions remain owner-controlled and do not block engineering preparation.
+
+
+## 25.31 — Parallel G05-M01 visual production kickoff and exact-head CI closure — 23 December 2026
+
+### CI verification
+- Rechecked CI run #2308 / `51220968459` for roadmap commit `bded00b6a7787027e6ece36dab3203f27167a98f`.
+- All seven jobs completed successfully: verify, API container smoke, AI authoring worker container smoke, HyperFrames container smoke, renderer container smoke, database migration smoke, and player browser smoke. **7/7 PASS**.
+- This confirms the roadmap/source-plan head is green; it does not imply that the actual lesson media has been rendered or accepted.
+
+### Parallel visual production kickoff
+- Started two independent Canva editable presentation-generation jobs in parallel:
+  - O1: **Baca Kode sampai Satu Juta** — new 16:9 presentation with required seven positions (satuan through jutaan), explicit 1.000.000 boundary, zero placeholder, expanded form, reading/comparison, guided checkpoints.
+  - O2: **Kompensasi: Dekatkan, Hitung, Koreksi** — new 16:9 presentation using `Misi Gudang Numeria` only as visual reference, with the exact G05-M01 examples and corrected arithmetic:
+    - 49.800 + 2.995 = 49.800 + 3.000 − 5 = 52.795
+    - 73.250 − 19.980 = 73.250 − 20.000 + 20 = 53.270
+    - 39.995 + 2.350 = 40.000 + 2.350 − 5 = 42.345
+- Canva generation jobs were accepted and are pending asynchronous completion at this checkpoint. They are drafts; page-level inspection and content verification are required before export or use in a video.
+- The source Canva designs were not overwritten.
+
+### Remaining work and execution lanes
+- **Lane A — O1 visuals:** complete Canva generation, inspect every page against the seven-position contract, fix errors, export versioned assets.
+- **Lane B — O2 visuals:** complete Canva generation, inspect compensation steps/signs and all three exact results, export versioned assets.
+- **Lane C — Charon narration:** use the existing `scripts/generate-narration.mjs` → CADAS Voice Studio path; pin the approved source scripts, generate WAVs, verify voice identity, duration, RIFF/ffprobe and SHA-256. No substitute voice or synthetic fixture is accepted as Charon.
+- **Lane D — assembly and validation:** build a versioned scene/audio manifest; align scene IDs, page IDs, narration, subtitles, checkpoint events and durations; run media preflight; render both lesson videos; decode and audit MP4/audio; verify checkpoint/player mapping and retain audit JSON plus hashes.
+- **Lane E — release packaging:** generate thumbnails, YouTube titles/descriptions and draft metadata; retain as unpublished drafts until separately authorized.
+
+### Current boundary
+- CI #2308: **7/7 PASS** on the roadmap commit.
+- Canva O1 and O2: generation jobs accepted, completion/page QA pending.
+- Charon WAVs and final lesson MP4s: not yet generated/verified in this checkpoint.
+- Synthetic Live Render E2E remains infrastructure evidence only, not lesson output.
+- PR #100 remains OPEN/unmerged. No production deployment, production DB/secrets change, YouTube publication, or human academic approval gate was performed. Owner-controlled academic decisions do not block these engineering lanes.
+
+
+## 25.32 — G05-M01 Canva decks inspected, narration pinned, media gate clarified — 23 December 2026
+
+### CI closure before source-asset commits
+- CI #2309 / `51223282462` completed successfully with **7/7 PASS** on commit `f633e8b695a01f0fa2b0a482b651379bd5126bee`.
+- All seven jobs passed: verify, API container smoke, AI authoring worker container smoke, HyperFrames container smoke, renderer container smoke, database migration smoke and player browser smoke.
+- Subsequent narration/manifest source commits are newer than the #2309 tested head. No workflow run was returned for the latest head at the time of this roadmap update; do not extend the 7/7 claim to the newer commits until exact-head CI is observed.
+
+### Canva designs generated and inspected
+- O1 new Canva deck: **Baca Kode Satu Juta**, design ID `DAHegYnHRjY`, 10 pages, 1920×1080. View: https://www.canva.com/d/PA2d_eRUQDddtYE
+- O2 new Canva deck: **Kompensasi Matematika**, design ID `DAHegZLAtJ0`, 10 pages, 1920×1080. View: https://www.canva.com/d/RhqIYaYef2vowbU
+- Both are new editable designs; the original Numeria reference decks were not overwritten.
+- O1 text inspection confirms the seven positions through jutaan and the one-million boundary. However, its number strings use comma grouping (for example `1,000,000`, `999,999`, `100,000`, `10,000`, `1,000`) instead of Indonesian dot grouping. This must be corrected before export. A read-only editing transaction was cancelled; no saved design edits were made.
+- O2 text inspection confirms the three canonical calculations:
+  - `49.800 + 2.995 = 52.795`
+  - `73.250 − 19.980 = 53.270`
+  - `39.995 + 2.350 = 42.345`
+- O2 addition checkpoint slide has a dense/ambiguous number group and needs a visual/step-label pass before export. Both decks require final page-by-page visual QA; text extraction alone is not final design approval.
+
+### Narration source and manifest pinned in Git
+- Added `production/chapters/mathematics/sd/g05-m01/narration/o1-charon.txt` (commit `0610e298d73ba64abe2dddba1eb78f6097668b5e`).
+- Added `production/chapters/mathematics/sd/g05-m01/narration/o2-charon.txt` (commit `0c15f1244cf645ff07a59d70b747e4ad9fa06e4c`).
+- Added `production/chapters/mathematics/sd/g05-m01/media-source-manifest.json` (commit `68910471628e92cbe488f39e1042f1f87e4d8e08`) to pin Canva design IDs, URLs, page counts, dimensions, narration paths, QA findings and explicit null media outputs.
+- The existing `scripts/generate-narration.mjs` was inspected. It calls CADAS Voice Studio `/api/tts`, defaults to Charon/Gemini TTS, rejects mock audio, and validates WAV/ffprobe/SHA-256 metadata. The required Voice Studio runtime URL/token/bypass credentials are not available in this connected execution context; no Charon WAV was generated. No credentials were added to Git.
+
+### Finalization disposition
+- **Completed:** source and HTML contract correction; O1/O2 scene and narration planning; two new editable Canva decks; text-level arithmetic and scope inspection; pinned narration source files; pinned media-source manifest; CI #2309 7/7 PASS on its exact head.
+- **Not complete:** Indonesian number-notation correction in O1 Canva; O2 checkpoint visual cleanup; final visual QA; Canva exports; Charon WAV generation; scene/audio timing manifest completion; preflight; real lesson MP4 renders; post-render audit; thumbnails and YouTube draft packaging.
+- Canva export/download is not exposed by the currently connected Canva actions in this execution context. Do not claim an export exists or substitute a synthetic fixture.
+- PR #100 remains **OPEN/unmerged**. Latest observed PR head at this checkpoint is `68910471628e92cbe488f39e1042f1f87e4d8e08`. No production deployment, production database/secrets change, or YouTube publication was performed.
+- Teacher/student trials and human academic approval remain outside the engineering completion gate. Owner-controlled academic decisions do not block source, visual, audio or renderer engineering work.
+
+### Next maraton tranche — parallel lanes and hard dependencies
+1. **Canva O1 correction lane:** correct all grouping separators to Indonesian dot notation; visually inspect every page and freeze the selected page map.
+2. **Canva O2 correction lane:** clarify the addition checkpoint number sequence and correction labels; visually inspect all pages and freeze the page map.
+3. **Voice lane:** provide the runtime configuration through the secure execution environment (not Git); run the two pinned narration sources through the existing Charon script in parallel; retain WAVs and manifests with verified hashes.
+4. **Manifest/preflight lane:** bind Canva page IDs, narration IDs, durations, scene IDs, subtitle text and HTML checkpoint IDs; reject missing/mismatched assets before render.
+5. **Render lane:** render O1 and O2 independently in parallel after their own preflight passes; decode and audit each MP4/audio stream; record dimensions, duration, sync, frame anomalies, hashes and audit JSON.
+6. **Packaging lane:** generate thumbnails and YouTube title/description metadata as unpublished drafts; publication remains separately gated by owner authorization.
+7. **CI/repository lane:** wait for exact-head CI on the latest source/manifest commits; only then make the final roadmap checkpoint commit and recheck its CI. Keep PR #100 open/unmerged until the owner decides otherwise.
+
+
+## 25.33 — G05-M01 Canva content audit found and corrected draft arithmetic/notation defects; pre-video gate defined — 23 December 2026
+
+**Canva review:** inspected the structured content and element metadata for both 10-page, 1920x1080 candidate decks. This was a content/geometry metadata audit, not a full-resolution raster inspection; Canva PNG exports were not available through the connected export actions in this session.
+
+**O1 — Baca Kode Satu Juta:**
+- Corrected the grouped-number labels on the 123 | 456 | 789 page to **Jutaan | Ribuan | Satuan**.
+- Corrected Indonesian thousands separators on the one-million boundary page to dot notation (1.000.000, 999.999, 100.000, 10.000, 1.000), including the explanatory sentence.
+- The changes remain in unsaved Canva editing transactions pending visual preview and explicit save approval.
+
+**O2 — Kompensasi Matematika:**
+- Corrected 498 + 297 from 805 to **795**, with the correct compensation 500 + 300 − 5 = 795; updated the summary and reasonableness-check slide as well.
+- Rebuilt the addition worked example as **503 + 297 = 800**: round 503 to 510; 510 + 297 = 807; subtract 7; final 800.
+- Other reviewed examples remain arithmetically consistent: 49.800 + 2.995 = 52.795; 73.250 − 19.980 = 53.270; 735 − 298 = 437; 39.995 + 2.350 = 42.345.
+- These changes remain in an unsaved Canva editing transaction pending visual preview and explicit save approval.
+
+**Delivery finding:** slides labelled “Checkpoint” currently function mainly as solved worked examples. They do not yet consistently pause before the answer and require a learner response. Rename/restructure them as worked examples or add a true pause → learner response → reveal/feedback sequence before video assembly.
+
+**Visual QA boundary:** canvas metadata reports 1920x1080, but this does not prove that embedded raster assets are native-resolution or unpixelated. Contrast ratios over image backgrounds, OCR legibility, clipping/safe margins, and visual comfort cannot be certified without full-resolution PNG exports. Do not start lesson-video rendering yet.
+
+**Audit protocol:** added [canva-prevideo-audit-protocol.md](production/chapters/mathematics/sd/g05-m01/canva-prevideo-audit-protocol.md), specifying deterministic arithmetic/notation backtests, Sharp/Pillow/OpenCV raster checks, OCR, WCAG contrast sampling, AI vision review, and student-delivery gates. Updated [media-source-manifest.json](production/chapters/mathematics/sd/g05-m01/media-source-manifest.json) to record the findings and explicit blocked status.
+
+**CI context:** prior exact-head run [#51244402279](https://github.com/saintmi/cadas-video-production/actions/runs/51244402279) completed **SUCCESS 7/7** on e26dc5968f09dff90b548dd612af042346ce84ec; it predates the audit-protocol and manifest commits and does not test Canva raster exports. Re-run CI on the latest PR head before treating these repository changes as verified.
+
+**Production boundary:** Canva drafts are not saved; no export, Charon WAV, lesson MP4, thumbnail, YouTube publication, merge, deployment, or Production change was performed.
+
+
+## 25.34 — G05-M01 Canva draft revisions completed for owner review; student checkpoints and answer reveals added — 23 December 2026
+
+**O1 — Baca Kode Satu Juta:**
+- Filled the previously blank first page with a clean cover.
+- Kept the seven place-value positions and corrected the grouping labels to **Jutaan | Ribuan | Satuan**.
+- Standardized Indonesian thousands notation (1.000.000, 999.999, 100.000, 10.000, 1.000).
+- Reworked the reading checkpoint into an active question, changed the second checkpoint to two learner tasks (digit value and comparison), and added a separate answer/explanation page.
+- Added presenter notes to pause the video before answer reveal.
+- Draft transaction currently contains 11 pages; the last saved design metadata still reports 10 until commit.
+
+**O2 — Kompensasi Matematika:**
+- Filled the previously blank first page with a clean cover.
+- Corrected 498 + 297 to 795 in the worked example, summary and reasonableness check; 800 is retained only as the estimate before correction −5.
+- Rebuilt the 503 + 297 worked example: 510 + 297 = 807; correction −7; final 800.
+- Renamed solved slides from “Checkpoint” to “Contoh Terbimbing”.
+- Added two real learner tasks (628 + 197; 842 − 398), followed by a separate answer page and presenter notes to hold the reveal until after the learner response.
+- Darkened orange accent text to #A94316 for stronger contrast on light backgrounds.
+- Draft transaction currently contains 12 pages; the last saved design metadata still reports 10 until commit.
+
+**Backtest:** all reviewed arithmetic examples were recalculated; O1 place-value grouping and Indonesian dot notation checked. Every inspected page reports 1920x1080 canvas dimensions. These are draft-content/metadata checks, not full raster proof.
+
+**Remaining visual audit:** full-resolution PNG/PDF exports are not yet available through the connected Canva export tools. Therefore pixelation/source image resolution, sampled WCAG contrast over image backgrounds, OCR legibility, overlap/clipping and AI vision review remain pending. Do not start lesson video rendering.
+
+**Canva review links:** O1 edit [Baca Kode Satu Juta](https://www.canva.com/d/gsPjDYxKTu4KcmG); O2 edit [Kompensasi Matematika](https://www.canva.com/d/5X5zsJbIX1Vw0Oo). Draft changes are held in active Canva editing transactions and have not been permanently saved; obtain owner review/approval before commit.
+
+**System documentation:** [canva-prevideo-audit-protocol.md](production/chapters/mathematics/sd/g05-m01/canva-prevideo-audit-protocol.md) and [media-source-manifest.json](production/chapters/mathematics/sd/g05-m01/media-source-manifest.json) updated to capture this gate and draft status.
+
+**Production boundary:** no Canva commit, exports, Charon WAVs, lesson MP4s, thumbnails, YouTube publication, PR merge, deployment, or Production change performed.

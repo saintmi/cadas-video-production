@@ -28,6 +28,29 @@ describe("control-plane HTTP boundary", () => {
     return "http://127.0.0.1:" + address.port;
   }
 
+  it("issues a Preview-only session token only to the exact protected Preview origin", async () => {
+    const pool = { query: vi.fn(), connect: vi.fn() } as unknown as Pool;
+    server = createApiServer({
+      pool,
+      authenticate: vi.fn(),
+      previewSession: {
+        token: "preview-test-token",
+        identity: { issuer: "https://cadas-video-preview.invalid", subject: "owner-preview-e2e" },
+        allowedOrigin: "https://cadas-video-preview.example"
+      }
+    });
+    await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Test server did not bind a TCP port.");
+    const base = "http://127.0.0.1:" + address.port;
+    const denied = await fetch(base + "/api/preview/session", { method: "POST", headers: { origin: "https://attacker.example" } });
+    expect(denied.status).toBe(403);
+    const allowed = await fetch(base + "/api/preview/session", { method: "POST", headers: { origin: "https://cadas-video-preview.example" } });
+    expect(allowed.status).toBe(200);
+    expect(await allowed.json()).toMatchObject({ token: "preview-test-token", previewOnly: true });
+    expect(pool.connect).not.toHaveBeenCalled();
+  });
+
   it("keeps readiness public but does not expose application data without a token", async () => {
     const query = vi.fn().mockResolvedValue({ rows: [], rowCount: 0 });
     const pool = { query, connect: vi.fn() } as unknown as Pool;

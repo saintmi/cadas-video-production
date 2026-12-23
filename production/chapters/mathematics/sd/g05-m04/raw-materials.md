@@ -121,6 +121,16 @@ Untuk seluruh kompetensi bab ini tidak ada satu shortcut yang selalu lebih cepat
 | M04-C2-O3 | Online Apply & Reason | Soal konteks beberapa porsi; memilih representasi, memperkirakan dan memeriksa kewajaran. | Penyelesaian kontekstual dengan alasan. |
 | M04-C2-MANUAL | Manual Clinic | Diagnosis kesulitan operasi, regrouping, dan transfer ke soal baru. | Catatan guru dan lembar remedial/pengayaan. |
 
+## 9. Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M04-C1-O1 | G05-M04-Q001, G05-M04-Q016 | 2 |
+| M04-C1-O2 | G05-M04-Q002, G05-M04-Q015, G05-M04-Q017, G05-M04-Q031–Q032 | 5 |
+| M04-C1-O3 | G05-M04-Q003–Q006, G05-M04-Q012, G05-M04-Q018, G05-M04-Q029 | 7 |
+| M04-C2-O1 | G05-M04-Q007–Q010, G05-M04-Q019–Q020, G05-M04-Q025 | 7 |
+| M04-C2-O2 | G05-M04-Q011, G05-M04-Q013–Q014, G05-M04-Q021–Q022, G05-M04-Q028 | 6 |
+| M04-C2-O3 | G05-M04-Q023–Q024, G05-M04-Q026–Q027, G05-M04-Q030 | 5 |
+
 ## 10. Gerbang review
 Periksa representasi, batas operasi, kunci dan validator. Pastikan C2-O1 tetap memberi penjelasan mikro untuk subtopik operasi (bukan mengulang bab dari nol). Keputusan NO_VALID_SHORTCUT_CANDIDATE harus direview; jangan mengganti dengan trik yang tidak menjaga makna pecahan.
 

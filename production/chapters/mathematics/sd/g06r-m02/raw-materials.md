@@ -97,6 +97,55 @@ Saat membandingkan 0,7 dan 0,5, bandingkan persepuluhan: 7/10>5/10.
 | G06R-M02-Q023 | Hitung 5/4×2. | 2 1/2 | 10/4=5/2. |
 | G06R-M02-Q024 | Hitung 4/5÷2. | 2/5 | 4/10=2/5. |
 
+| G06R-M02-Q025 | Gambarkan 2/5 pada garis bilangan dari 0 sampai 1 yang dibagi sama panjang. | Titik kedua dari lima bagian sama. | Bagi ruas 0–1 menjadi lima interval sama; tandai interval kedua. |
+| G06R-M02-Q026 | Buat pecahan senilai 4/6 dengan penyebut 12. | 8/12 | Kalikan pembilang dan penyebut dengan 2. |
+| G06R-M02-Q027 | Bandingkan 5/8 dan 3/8. | 5/8 > 3/8 | Penyebut sama; 5 lebih besar dari 3. |
+| G06R-M02-Q028 | Bandingkan 2/3 dan 2/5. | 2/3 > 2/5 | Pembilang sama dan positif; pertiga lebih besar daripada perlima. |
+| G06R-M02-Q029 | Manakah yang lebih dekat ke 1: 4/5 atau 3/5? | 4/5 | Jarak ke 1 masing-masing 1/5 dan 2/5. |
+| G06R-M02-Q030 | Urutkan 1/4, 3/4, 2/4 dari kecil. | 1/4, 2/4, 3/4 | Penyebut sama; urutkan pembilang. |
+| G06R-M02-Q031 | Sebuah pita dibagi 10 bagian sama dan 7 bagian diwarnai. Tuliskan pecahan bagian berwarna. | 7/10 | Ada 7 bagian terpilih dari 10 bagian sama. |
+| G06R-M02-Q032 | Ubah 9/4 menjadi pecahan campuran. | 2 1/4 | 9 = 2×4 + 1. |
+| G06R-M02-Q033 | Ubah 2 3/5 menjadi pecahan tidak wajar. | 13/5 | 2×5+3=13; penyebut tetap 5. |
+| G06R-M02-Q034 | Bandingkan 2 1/4 dan 2 3/8. | 2 1/4 < 2 3/8 | Bagian bulat sama; 1/4=2/8 < 3/8. |
+| G06R-M02-Q035 | Urutkan 1 1/2, 1 1/4, dan 1 3/4 dari terbesar. | 1 3/4, 1 1/2, 1 1/4 | Bagian bulat sama; bandingkan pecahannya. |
+| G06R-M02-Q036 | Sebuah wadah berisi 1 2/3 liter dan wadah lain 1 1/3 liter. Mana lebih banyak? | 1 2/3 liter | Bagian bulat sama; 2/3 lebih besar dari 1/3. |
+| G06R-M02-Q037 | Nyatakan 11/6 sebagai pecahan campuran. | 1 5/6 | 11 = 6 + 5. |
+| G06R-M02-Q038 | Bandingkan 3 1/5 dan 2 4/5. | 3 1/5 > 2 4/5 | Bandingkan bagian bulat terlebih dahulu: 3 > 2. |
+| G06R-M02-Q039 | Hitung 3/8 + 2/8. | 5/8 | Penyebut sama; jumlahkan pembilang. |
+| G06R-M02-Q040 | Hitung 6/10 − 2/10. | 4/10 = 2/5 | Kurangi pembilang; sederhanakan dengan membagi 2. |
+| G06R-M02-Q041 | Rani membaca 2/7 buku pada pagi hari dan 3/7 pada sore hari. Berapa bagian buku yang dibaca? | 5/7 | Kedua pecahan memiliki penyebut sama. |
+| G06R-M02-Q042 | Hitung 1/2 + 1/3. | 5/6 | KPK(2,3)=6; 3/6+2/6=5/6. |
+| G06R-M02-Q043 | Hitung 3/5 + 1/2. | 1 1/10 | KPK(5,2)=10; 6/10+5/10=11/10. |
+| G06R-M02-Q044 | Hitung 7/10 − 1/4. | 9/20 | KPK(10,4)=20; 14/20−5/20=9/20. |
+| G06R-M02-Q045 | Hitung 5/6 − 1/3. | 1/2 | 5/6−2/6=3/6=1/2. |
+| G06R-M02-Q046 | Hitung 2/9 + 1/6. | 7/18 | KPK(9,6)=18; 4/18+3/18=7/18. |
+| G06R-M02-Q047 | Hitung 1 − 3/8. | 5/8 | Ubah 1 menjadi 8/8; 8/8−3/8=5/8. |
+| G06R-M02-Q048 | Hitung 5/12 + 1/8. | 13/24 | KPK(12,8)=24; 10/24+3/24=13/24. |
+| G06R-M02-Q049 | Hitung 1 1/2 + 2 1/4. | 3 3/4 | 1/2=2/4; jumlah bagian bulat dan pecahan. |
+| G06R-M02-Q050 | Hitung 3 1/3 − 1 2/3. | 1 2/3 | 10/3−5/3=5/3=1 2/3. |
+| G06R-M02-Q051 | Hitung 2 3/4 + 1 5/8. | 4 3/8 | Ubah 3/4 menjadi 6/8; 3 11/8 = 4 3/8. |
+| G06R-M02-Q052 | Hitung 4 1/5 − 2 3/5. | 1 3/5 | Ubah 4 1/5 menjadi 3 6/5; kurangi 2 3/5. |
+| G06R-M02-Q053 | Hitung 2 1/6 + 1 1/3. | 3 1/2 | 1/3=2/6; 1/6+2/6=3/6=1/2; jumlah bagian bulat 3. |
+| G06R-M02-Q054 | Hitung 5 1/4 − 2 3/4. | 2 1/2 | Ubah 5 1/4 menjadi 4 5/4; hasil 2 2/4=2 1/2. |
+| G06R-M02-Q055 | Ibu memiliki 3/4 kg tepung lalu membeli 1/2 kg lagi. Berapa kg tepung sekarang? | 1 1/4 kg | 3/4+2/4=5/4=1 1/4. |
+| G06R-M02-Q056 | Pita sepanjang 2 1/2 m dipotong 3/4 m. Berapa meter tersisa? | 1 3/4 m | 10/4−3/4=7/4=1 3/4. |
+| G06R-M02-Q057 | Sebuah tangki terisi 2/5 bagian lalu ditambah 1/4 bagian kapasitas. Berapa bagian terisi? | 13/20 | 8/20+5/20=13/20. |
+| G06R-M02-Q058 | Dina berjalan 1 1/2 km pada pagi hari dan 2/3 km sore hari. Berapa total jarak? | 2 1/6 km | 3/2+2/3=9/6+4/6=13/6. |
+| G06R-M02-Q059 | Kain 4 1/4 m digunakan 1 1/2 m. Berapa meter kain tersisa? | 2 3/4 m | 17/4−6/4=11/4=2 3/4. |
+| G06R-M02-Q060 | Sebuah resep membutuhkan 3/8 kg gula. Persediaan 1/2 kg. Berapa kg gula tersisa setelah membuat satu resep? | 1/8 kg | 1/2=4/8; 4/8−3/8=1/8. |
+| G06R-M02-Q061 | Hitung 3 × 2/7. | 6/7 | Penjumlahan berulang: 2/7+2/7+2/7. |
+| G06R-M02-Q062 | Hitung 5 × 3/4. | 3 3/4 | 15/4=3 3/4. |
+| G06R-M02-Q063 | Ada 4 gelas, masing-masing berisi 2/5 liter air. Berapa liter seluruhnya? | 1 3/5 liter | 4×2/5=8/5=1 3/5. |
+| G06R-M02-Q064 | Hitung 6 × 1/3. | 2 | 6/3=2. |
+| G06R-M02-Q065 | Satu paket berisi 3/8 kg kacang. Berapa kg kacang dalam 4 paket? | 1 1/2 kg | 4×3/8=12/8=1 1/2. |
+| G06R-M02-Q066 | Hitung 2/5 ÷ 2. | 1/5 | Bagi 2/5 menjadi dua bagian sama: 2/10=1/5. |
+| G06R-M02-Q067 | Hitung 5/6 ÷ 5. | 1/6 | 5/6 dibagi lima bagian sama menjadi 1/6. |
+| G06R-M02-Q068 | Pita 3/4 m dibagi rata kepada 3 anak. Berapa meter tiap anak? | 1/4 m | 3/4÷3=3/12=1/4. |
+| G06R-M02-Q069 | Hitung 4/5 ÷ 4. | 1/5 | 4/5 dibagi empat bagian sama: 4/20=1/5. |
+| G06R-M02-Q070 | Ubah 4/10 menjadi desimal. | 0,4 | Empat persepuluhan. |
+| G06R-M02-Q071 | Ubah 0,8 menjadi pecahan sederhana. | 4/5 | 0,8=8/10=4/5. |
+| G06R-M02-Q072 | Urutkan 0,2; 0,9; 0,6 dari kecil. | 0,2; 0,6; 0,9 | Bandingkan angka persepuluhan. |
+
 ## 8. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -125,3 +174,22 @@ Saat membandingkan 0,7 dan 0,5, bandingkan persepuluhan: 7/10>5/10.
 
 ## 10. Gerbang review
 Periksa makna model perkalian/pembagian, seluruh penyebut bersama, penyederhanaan pecahan campuran, batas konversi desimal, dan validator independen. Semua sesi memerlukan review akademik sebelum rilis.
+
+
+## 11. Pemetaan kandidat item ke sesi online — 72 item unik, REVIEW REQUIRED
+
+Pemetaan berikut menggunakan satu ID bank untuk satu butir; tidak ada pengulangan item yang dihitung sebagai butir baru. Jumlah per sesi mengikuti bukti sesi pada bagian 9 (10/8/8, 8/8/6, 8/8/8).
+
+| Sesi | Item | Jumlah |
+|---|---|---:|
+| M02-C1-O1 | G06R-M02-Q001–Q002, G06R-M02-Q004, G06R-M02-Q025–Q031 | 10 |
+| M02-C1-O2 | G06R-M02-Q003, G06R-M02-Q032–Q038 | 8 |
+| M02-C1-O3 | G06R-M02-Q005, G06R-M02-Q013–Q014, G06R-M02-Q019, G06R-M02-Q022, G06R-M02-Q039–Q041 | 8 |
+| M02-C2-O1 | G06R-M02-Q006, G06R-M02-Q042–Q048 | 8 |
+| M02-C2-O2 | G06R-M02-Q007, G06R-M02-Q018, G06R-M02-Q049–Q054 | 8 |
+| M02-C2-O3 | G06R-M02-Q055–Q060 | 6 |
+| M02-C3-O1 | G06R-M02-Q008, G06R-M02-Q015, G06R-M02-Q023, G06R-M02-Q061–Q065 | 8 |
+| M02-C3-O2 | G06R-M02-Q009, G06R-M02-Q016, G06R-M02-Q020, G06R-M02-Q024, G06R-M02-Q066–Q069 | 8 |
+| M02-C3-O3 | G06R-M02-Q010–Q012, G06R-M02-Q017, G06R-M02-Q021, G06R-M02-Q070–Q072 | 8 |
+
+**Audit boundary:** alokasi di atas adalah draft penulis berdasarkan fokus sesi dan target jumlah yang tercantum pada dokumen ini. Lakukan audit konsep, tingkat kesulitan, keunikan, akurasi jawaban, dan kecocokan bukti belajar sebelum status akademik dinaikkan. Item tetap DRAFT AKADEMIK / REVIEW REQUIRED.

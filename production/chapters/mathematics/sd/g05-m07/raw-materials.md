@@ -97,6 +97,15 @@ Contoh: satu sudut pada garis lurus 65°, sudut yang bersebelahan =180°−65°=
 | G05-M07-Q031 | Durasi 15.50 sampai 16.35. | 45 menit | 10 menit ke 16.00 +35 menit. |
 | G05-M07-Q032 | Untuk menghitung kebutuhan karpet ruangan, gunakan keliling atau luas? | Luas | Karpet menutup daerah. |
 
+| G05-M07-Q033 | Dua bagian taman berbentuk persegi panjang memiliki luas 28 m² dan 16 m² tanpa tumpang tindih. Berapa luas gabungan? | 44 m² | Jumlahkan luas bagian. |
+| G05-M07-Q034 | Lapangan berbentuk persegi panjang 10 m × 5 m. Berapa luas rumput dan panjang pagar luar? | 50 m² dan 30 m | Luas 10×5; keliling 2×(10+5). |
+| G05-M07-Q035 | Kegiatan mulai pukul 14.25 dan selesai 16.00. Berapa durasinya? | 1 jam 35 menit | 35 menit ke 15.00 +60 menit. |
+| G05-M07-Q036 | Sudut x bersebelahan dengan 55° pada garis lurus. Nilai x? | 125° | 180−55. |
+| G05-M07-Q037 | Ruangan 8 m × 5 m ditutup ubin 1 m². Berapa ubin diperlukan tanpa sisa? | 40 ubin | Luas 8×5=40 m². |
+| G05-M07-Q038 | Taman 9 m × 4 m dipagari seluruh tepinya. Berapa panjang pagar? | 26 m | Keliling 2×(9+4). |
+| G05-M07-Q039 | Untuk menghitung cat yang menutup seluruh permukaan lantai, gunakan luas atau keliling? | Luas | Cat menutup daerah, bukan hanya batas. |
+| G05-M07-Q040 | Untuk memasang lis di sepanjang tepi ruangan, gunakan luas atau keliling? | Keliling | Lis mengikuti batas tepi ruangan. |
+
 ## 7. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -122,6 +131,16 @@ Contoh: satu sudut pada garis lurus 65°, sudut yang bersebelahan =180°−65°=
 | M07-C2-O2 | Online Guided Practice | Hitung luas/keliling gabungan, durasi lintas jam, dan sudut pada garis berpotongan. | Langkah dan satuan/derajat benar. |
 | M07-C2-O3 | Online Apply & Reason | Rancang ruang sederhana: gabungkan kebutuhan luas, pagar, durasi dan sudut. | Solusi terpadu dan cek kewajaran. |
 | M07-C2-MANUAL | Manual Clinic | Klinik bangun gabungan, alat ukur dan transfer sudut/waktu. | Hasil pengukuran dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M07-C1-O1 | G05-M07-Q001–Q004, G05-M07-Q011, G05-M07-Q032 | 6 |
+| M07-C1-O2 | G05-M07-Q005, G05-M07-Q012–Q013, G05-M07-Q017–Q019, G05-M07-Q028 | 7 |
+| M07-C1-O3 | G05-M07-Q025–Q026, G05-M07-Q037–Q040 | 6 |
+| M07-C2-O1 | G05-M07-Q006–Q007, G05-M07-Q020–Q021, G05-M07-Q027 | 5 |
+| M07-C2-O2 | G05-M07-Q008–Q010, G05-M07-Q014–Q016, G05-M07-Q022–Q024, G05-M07-Q029–Q031 | 12 |
+| M07-C2-O3 | G05-M07-Q033–Q036 | 4 |
 
 ## 9. Gerbang review
 Validasi satuan, rumus, dekomposisi tanpa tumpang tindih, batas luar, dan semua hasil sudut/durasi. C2-O1 harus menjadi penjelasan mikro untuk subtopik bangun gabungan, bukan sekadar drill. Review gambar harus memastikan tinggi segitiga tegak lurus alas.

@@ -38,7 +38,21 @@
     "voice:preflight": "node scripts/voice-runtime-preflight.mjs",
     "media:upload:cadas": "node scripts/upload-cadas-package-media.mjs",
     "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs",
-    "math:tka:audit": "node scripts/audit-mathematics-tka.mjs"
+    "math:tka:audit": "node scripts/audit-mathematics-tka.mjs",
+    "math:g05:m01:session-audit": "node scripts/audit-g05-m01-session-items.mjs",
+    "math:g05:m02:session-audit": "node scripts/audit-g05-m02-session-items.mjs",
+    "math:g05:m03:m04:session-audit": "node scripts/audit-g05-m03-m04-session-items.mjs",
+    "math:g05:m05:m06:session-audit": "node scripts/audit-g05-m05-m06-session-items.mjs",
+    "math:g05:m07:m09:session-audit": "node scripts/audit-g05-m07-m09-session-items.mjs",
+    "math:g06r:m01:session-audit": "node scripts/audit-g06r-m01-session-items.mjs",
+    "math:g06r:m02:session-audit": "node scripts/audit-g06r-m02-session-items.mjs",
+    "math:g06r:m03:session-audit": "node scripts/audit-g06r-m03-session-items.mjs",
+    "math:g06r:m04:session-audit": "node scripts/audit-g06r-m04-session-items.mjs",
+    "html:contract:build": "node scripts/build-student-html-contract.mjs",
+    "html:g05-m01:draft": "node scripts/build-g05-m01-student-html.mjs",
+    "html:g04:contract-parity": "node scripts/backtest-g04-contract-parity.mjs",
+    "html:g05-m01:backtest": "node scripts/backtest-g05-m01-draft-output.mjs",
+    "html:g05-m01:export-retained": "node scripts/export-g05-m01-retained-draft.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

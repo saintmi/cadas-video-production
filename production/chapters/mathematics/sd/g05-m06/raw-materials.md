@@ -71,6 +71,19 @@ Efisien ketika rasio satuan tetap. Tidak berlaku untuk tarif dengan biaya tetap,
 | G05-M06-Q015 | Harga 5 meter pada tarif sama? | Rp75.000 | 5×15.000. |
 | G05-M06-Q016 | Mengapa rasio satuan harus diperiksa tetap? | Agar skala proporsi sah | Biaya tetap/tingkat harga dapat mengubah hubungan. |
 
+| G05-M06-Q017 | Lanjutkan pola 2, 8, 32, 128, ... | 512 | Setiap suku dikali 4. |
+| G05-M06-Q018 | Lanjutkan pola 243, 81, 27, 9, ... | 3 | Setiap suku dibagi 3. |
+| G05-M06-Q019 | Pola 5, 10, 15, 20 bertambah atau dikali tetap? | Bertambah 5 | Selisih tetap; rasio tidak tetap. |
+| G05-M06-Q020 | Apakah aturan ×2 menjelaskan 3, 6, 12, 25? | Tidak | 12×2=24, bukan 25. |
+| G05-M06-Q021 | Lanjutkan pola 4, 12, 36, 108, ... | 324 | Setiap suku dikali 3. |
+| G05-M06-Q022 | Lanjutkan pola 128, 64, 32, 16, ... | 8 | Setiap suku dibagi 2. |
+| G05-M06-Q023 | 5 apel berharga Rp15.000. Harga satu apel? | Rp3.000 | 15.000÷5. |
+| G05-M06-Q024 | 7 pulpen berharga Rp21.000. Harga 1 pulpen? | Rp3.000 | 21.000÷7. |
+| G05-M06-Q025 | 2 liter minyak berharga Rp36.000. Harga 5 liter pada tarif sama? | Rp90.000 | Rp18.000 per liter×5. |
+| G05-M06-Q026 | 12 meter kain berharga Rp180.000. Harga per meter? | Rp15.000 | 180.000÷12. |
+| G05-M06-Q027 | Ongkir tetap Rp8.000 ditambah Rp2.000 per barang. Berapa biaya 4 barang? | Rp16.000 | 8.000+4×2.000. |
+| G05-M06-Q028 | Apakah biaya Q027 berbanding lurus dengan jumlah barang? | Tidak | Ada biaya tetap Rp8.000 sehingga rasio total per barang berubah. |
+
 ## 7. Miskonsepsi dan feedback
 | Error | Gejala | Hint | Feedback |
 |---|---|---|---|
@@ -86,6 +99,13 @@ Efisien ketika rasio satuan tetap. Tidak berlaku untuk tarif dengan biaya tetap,
 | M06-C1-O2 | Online | Rasio satuan dan tabel nilai. | 10 konteks unit-rate. |
 | M06-C1-O3 | Online | Proporsi langsung dan konteks nonproporsional. | 8 soal transfer dan alasan. |
 | M06-C1-MANUAL | Manual | Klinik pola dan proporsi sehari-hari. | Lembar kerja dan observasi guru. |
+
+### Pemetaan kandidat item ke sesi online — REVIEW REQUIRED
+| Sesi | Item | Jumlah kandidat |
+|---|---|---:|
+| M06-C1-O1 | G05-M06-Q001–Q003, G05-M06-Q013, G05-M06-Q017–Q022 | 10 |
+| M06-C1-O2 | G05-M06-Q004, G05-M06-Q006, G05-M06-Q014–Q015, G05-M06-Q023–Q028 | 10 |
+| M06-C1-O3 | G05-M06-Q005, G05-M06-Q007–Q012, G05-M06-Q016 | 8 |
 
 ## 9. Gerbang review
 Review batas proporsi langsung, semua harga/satuan, dan item nonproporsional. Jangan menyajikan rumus lintas-multiplikasi sebagai trik tanpa makna rasio.

@@ -10,6 +10,7 @@ export type S3Config = {
   region: string;
   accessKey: string;
   secretKey: string;
+  urlStyle?: "path" | "virtual-host";
 };
 
 export function parseObjectUri(uri: string, expectedBucket: string): string {
@@ -62,7 +63,12 @@ export class S3ObjectStorage {
   private signedRequest(method: "GET" | "PUT" | "DELETE", key: string, payloadHash: string, contentType?: string): { url: URL; headers: Record<string, string> } {
     const url = new URL(this.endpoint);
     const basePath = url.pathname.replace(/\/+$/, "");
-    url.pathname = basePath + "/" + encodedPath(this.config.bucket) + (key ? "/" + encodedPath(key) : "");
+    if (this.config.urlStyle === "virtual-host") {
+      url.hostname = this.config.bucket + "." + url.hostname;
+      url.pathname = basePath + (key ? "/" + encodedPath(key) : "");
+    } else {
+      url.pathname = basePath + "/" + encodedPath(this.config.bucket) + (key ? "/" + encodedPath(key) : "");
+    }
     const now = new Date();
     const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
     const date = amzDate.slice(0, 8);
