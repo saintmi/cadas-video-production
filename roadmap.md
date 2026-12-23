@@ -5126,3 +5126,44 @@ This is structural evidence only. It does not replace independent mathematical r
 - Charon WAVs and final lesson MP4s: not yet generated/verified in this checkpoint.
 - Synthetic Live Render E2E remains infrastructure evidence only, not lesson output.
 - PR #100 remains OPEN/unmerged. No production deployment, production DB/secrets change, YouTube publication, or human academic approval gate was performed. Owner-controlled academic decisions do not block these engineering lanes.
+
+
+## 25.32 — G05-M01 Canva decks inspected, narration pinned, media gate clarified — 23 December 2026
+
+### CI closure before source-asset commits
+- CI #2309 / `51223282462` completed successfully with **7/7 PASS** on commit `f633e8b695a01f0fa2b0a482b651379bd5126bee`.
+- All seven jobs passed: verify, API container smoke, AI authoring worker container smoke, HyperFrames container smoke, renderer container smoke, database migration smoke and player browser smoke.
+- Subsequent narration/manifest source commits are newer than the #2309 tested head. No workflow run was returned for the latest head at the time of this roadmap update; do not extend the 7/7 claim to the newer commits until exact-head CI is observed.
+
+### Canva designs generated and inspected
+- O1 new Canva deck: **Baca Kode Satu Juta**, design ID `DAHegYnHRjY`, 10 pages, 1920×1080. View: https://www.canva.com/d/PA2d_eRUQDddtYE
+- O2 new Canva deck: **Kompensasi Matematika**, design ID `DAHegZLAtJ0`, 10 pages, 1920×1080. View: https://www.canva.com/d/RhqIYaYef2vowbU
+- Both are new editable designs; the original Numeria reference decks were not overwritten.
+- O1 text inspection confirms the seven positions through jutaan and the one-million boundary. However, its number strings use comma grouping (for example `1,000,000`, `999,999`, `100,000`, `10,000`, `1,000`) instead of Indonesian dot grouping. This must be corrected before export. A read-only editing transaction was cancelled; no saved design edits were made.
+- O2 text inspection confirms the three canonical calculations:
+  - `49.800 + 2.995 = 52.795`
+  - `73.250 − 19.980 = 53.270`
+  - `39.995 + 2.350 = 42.345`
+- O2 addition checkpoint slide has a dense/ambiguous number group and needs a visual/step-label pass before export. Both decks require final page-by-page visual QA; text extraction alone is not final design approval.
+
+### Narration source and manifest pinned in Git
+- Added `production/chapters/mathematics/sd/g05-m01/narration/o1-charon.txt` (commit `0610e298d73ba64abe2dddba1eb78f6097668b5e`).
+- Added `production/chapters/mathematics/sd/g05-m01/narration/o2-charon.txt` (commit `0c15f1244cf645ff07a59d70b747e4ad9fa06e4c`).
+- Added `production/chapters/mathematics/sd/g05-m01/media-source-manifest.json` (commit `68910471628e92cbe488f39e1042f1f87e4d8e08`) to pin Canva design IDs, URLs, page counts, dimensions, narration paths, QA findings and explicit null media outputs.
+- The existing `scripts/generate-narration.mjs` was inspected. It calls CADAS Voice Studio `/api/tts`, defaults to Charon/Gemini TTS, rejects mock audio, and validates WAV/ffprobe/SHA-256 metadata. The required Voice Studio runtime URL/token/bypass credentials are not available in this connected execution context; no Charon WAV was generated. No credentials were added to Git.
+
+### Finalization disposition
+- **Completed:** source and HTML contract correction; O1/O2 scene and narration planning; two new editable Canva decks; text-level arithmetic and scope inspection; pinned narration source files; pinned media-source manifest; CI #2309 7/7 PASS on its exact head.
+- **Not complete:** Indonesian number-notation correction in O1 Canva; O2 checkpoint visual cleanup; final visual QA; Canva exports; Charon WAV generation; scene/audio timing manifest completion; preflight; real lesson MP4 renders; post-render audit; thumbnails and YouTube draft packaging.
+- Canva export/download is not exposed by the currently connected Canva actions in this execution context. Do not claim an export exists or substitute a synthetic fixture.
+- PR #100 remains **OPEN/unmerged**. Latest observed PR head at this checkpoint is `68910471628e92cbe488f39e1042f1f87e4d8e08`. No production deployment, production database/secrets change, or YouTube publication was performed.
+- Teacher/student trials and human academic approval remain outside the engineering completion gate. Owner-controlled academic decisions do not block source, visual, audio or renderer engineering work.
+
+### Next maraton tranche — parallel lanes and hard dependencies
+1. **Canva O1 correction lane:** correct all grouping separators to Indonesian dot notation; visually inspect every page and freeze the selected page map.
+2. **Canva O2 correction lane:** clarify the addition checkpoint number sequence and correction labels; visually inspect all pages and freeze the page map.
+3. **Voice lane:** provide the runtime configuration through the secure execution environment (not Git); run the two pinned narration sources through the existing Charon script in parallel; retain WAVs and manifests with verified hashes.
+4. **Manifest/preflight lane:** bind Canva page IDs, narration IDs, durations, scene IDs, subtitle text and HTML checkpoint IDs; reject missing/mismatched assets before render.
+5. **Render lane:** render O1 and O2 independently in parallel after their own preflight passes; decode and audit each MP4/audio stream; record dimensions, duration, sync, frame anomalies, hashes and audit JSON.
+6. **Packaging lane:** generate thumbnails and YouTube title/description metadata as unpublished drafts; publication remains separately gated by owner authorization.
+7. **CI/repository lane:** wait for exact-head CI on the latest source/manifest commits; only then make the final roadmap checkpoint commit and recheck its CI. Keep PR #100 open/unmerged until the owner decides otherwise.
