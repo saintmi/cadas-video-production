@@ -5167,3 +5167,29 @@ This is structural evidence only. It does not replace independent mathematical r
 5. **Render lane:** render O1 and O2 independently in parallel after their own preflight passes; decode and audit each MP4/audio stream; record dimensions, duration, sync, frame anomalies, hashes and audit JSON.
 6. **Packaging lane:** generate thumbnails and YouTube title/description metadata as unpublished drafts; publication remains separately gated by owner authorization.
 7. **CI/repository lane:** wait for exact-head CI on the latest source/manifest commits; only then make the final roadmap checkpoint commit and recheck its CI. Keep PR #100 open/unmerged until the owner decides otherwise.
+
+
+## 25.33 — G05-M01 Canva content audit found and corrected draft arithmetic/notation defects; pre-video gate defined — 23 December 2026
+
+**Canva review:** inspected the structured content and element metadata for both 10-page, 1920x1080 candidate decks. This was a content/geometry metadata audit, not a full-resolution raster inspection; Canva PNG exports were not available through the connected export actions in this session.
+
+**O1 — Baca Kode Satu Juta:**
+- Corrected the grouped-number labels on the 123 | 456 | 789 page to **Jutaan | Ribuan | Satuan**.
+- Corrected Indonesian thousands separators on the one-million boundary page to dot notation (1.000.000, 999.999, 100.000, 10.000, 1.000), including the explanatory sentence.
+- The changes remain in unsaved Canva editing transactions pending visual preview and explicit save approval.
+
+**O2 — Kompensasi Matematika:**
+- Corrected 498 + 297 from 805 to **795**, with the correct compensation 500 + 300 − 5 = 795; updated the summary and reasonableness-check slide as well.
+- Rebuilt the addition worked example as **503 + 297 = 800**: round 503 to 510; 510 + 297 = 807; subtract 7; final 800.
+- Other reviewed examples remain arithmetically consistent: 49.800 + 2.995 = 52.795; 73.250 − 19.980 = 53.270; 735 − 298 = 437; 39.995 + 2.350 = 42.345.
+- These changes remain in an unsaved Canva editing transaction pending visual preview and explicit save approval.
+
+**Delivery finding:** slides labelled “Checkpoint” currently function mainly as solved worked examples. They do not yet consistently pause before the answer and require a learner response. Rename/restructure them as worked examples or add a true pause → learner response → reveal/feedback sequence before video assembly.
+
+**Visual QA boundary:** canvas metadata reports 1920x1080, but this does not prove that embedded raster assets are native-resolution or unpixelated. Contrast ratios over image backgrounds, OCR legibility, clipping/safe margins, and visual comfort cannot be certified without full-resolution PNG exports. Do not start lesson-video rendering yet.
+
+**Audit protocol:** added [canva-prevideo-audit-protocol.md](production/chapters/mathematics/sd/g05-m01/canva-prevideo-audit-protocol.md), specifying deterministic arithmetic/notation backtests, Sharp/Pillow/OpenCV raster checks, OCR, WCAG contrast sampling, AI vision review, and student-delivery gates. Updated [media-source-manifest.json](production/chapters/mathematics/sd/g05-m01/media-source-manifest.json) to record the findings and explicit blocked status.
+
+**CI context:** prior exact-head run [#51244402279](https://github.com/saintmi/cadas-video-production/actions/runs/51244402279) completed **SUCCESS 7/7** on e26dc5968f09dff90b548dd612af042346ce84ec; it predates the audit-protocol and manifest commits and does not test Canva raster exports. Re-run CI on the latest PR head before treating these repository changes as verified.
+
+**Production boundary:** Canva drafts are not saved; no export, Charon WAV, lesson MP4, thumbnail, YouTube publication, merge, deployment, or Production change was performed.
