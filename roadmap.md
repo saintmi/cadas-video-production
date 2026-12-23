@@ -5193,3 +5193,33 @@ This is structural evidence only. It does not replace independent mathematical r
 **CI context:** prior exact-head run [#51244402279](https://github.com/saintmi/cadas-video-production/actions/runs/51244402279) completed **SUCCESS 7/7** on e26dc5968f09dff90b548dd612af042346ce84ec; it predates the audit-protocol and manifest commits and does not test Canva raster exports. Re-run CI on the latest PR head before treating these repository changes as verified.
 
 **Production boundary:** Canva drafts are not saved; no export, Charon WAV, lesson MP4, thumbnail, YouTube publication, merge, deployment, or Production change was performed.
+
+
+## 25.34 — G05-M01 Canva draft revisions completed for owner review; student checkpoints and answer reveals added — 23 December 2026
+
+**O1 — Baca Kode Satu Juta:**
+- Filled the previously blank first page with a clean cover.
+- Kept the seven place-value positions and corrected the grouping labels to **Jutaan | Ribuan | Satuan**.
+- Standardized Indonesian thousands notation (1.000.000, 999.999, 100.000, 10.000, 1.000).
+- Reworked the reading checkpoint into an active question, changed the second checkpoint to two learner tasks (digit value and comparison), and added a separate answer/explanation page.
+- Added presenter notes to pause the video before answer reveal.
+- Draft transaction currently contains 11 pages; the last saved design metadata still reports 10 until commit.
+
+**O2 — Kompensasi Matematika:**
+- Filled the previously blank first page with a clean cover.
+- Corrected 498 + 297 to 795 in the worked example, summary and reasonableness check; 800 is retained only as the estimate before correction −5.
+- Rebuilt the 503 + 297 worked example: 510 + 297 = 807; correction −7; final 800.
+- Renamed solved slides from “Checkpoint” to “Contoh Terbimbing”.
+- Added two real learner tasks (628 + 197; 842 − 398), followed by a separate answer page and presenter notes to hold the reveal until after the learner response.
+- Darkened orange accent text to #A94316 for stronger contrast on light backgrounds.
+- Draft transaction currently contains 12 pages; the last saved design metadata still reports 10 until commit.
+
+**Backtest:** all reviewed arithmetic examples were recalculated; O1 place-value grouping and Indonesian dot notation checked. Every inspected page reports 1920x1080 canvas dimensions. These are draft-content/metadata checks, not full raster proof.
+
+**Remaining visual audit:** full-resolution PNG/PDF exports are not yet available through the connected Canva export tools. Therefore pixelation/source image resolution, sampled WCAG contrast over image backgrounds, OCR legibility, overlap/clipping and AI vision review remain pending. Do not start lesson video rendering.
+
+**Canva review links:** O1 edit [Baca Kode Satu Juta](https://www.canva.com/d/gsPjDYxKTu4KcmG); O2 edit [Kompensasi Matematika](https://www.canva.com/d/5X5zsJbIX1Vw0Oo). Draft changes are held in active Canva editing transactions and have not been permanently saved; obtain owner review/approval before commit.
+
+**System documentation:** [canva-prevideo-audit-protocol.md](production/chapters/mathematics/sd/g05-m01/canva-prevideo-audit-protocol.md) and [media-source-manifest.json](production/chapters/mathematics/sd/g05-m01/media-source-manifest.json) updated to capture this gate and draft status.
+
+**Production boundary:** no Canva commit, exports, Charon WAVs, lesson MP4s, thumbnails, YouTube publication, PR merge, deployment, or Production change performed.
