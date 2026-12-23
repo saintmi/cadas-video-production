@@ -5065,3 +5065,32 @@ This is structural evidence only. It does not replace independent mathematical r
 - **CI evidence:** latest previously verified code head `baaed959ea54f687ba97db5eb5830a8b3f118dac`, run #2303 / `51069416359`, 7/7 PASS. This roadmap-only update is not an application-code change and does not claim a new CI run.
 - **PR #100 remains OPEN/unmerged.** No merge or production action is authorized by this checkpoint.
 - Next work is actual lesson asset production: map the selected lesson's Canva exports and Charon narration to a versioned scene/audio manifest; add timing, subtitle and interaction checkpoints; run media preflight and full render; verify decoded MP4/audio metrics and audit evidence. Keep content/academic disposition owner-controlled and do not turn teacher/student testing or human approval into an engineering blocker.
+
+## 25.30 — G05-M01 source correction, retained HTML draft, and staged video production plan — 23 December 2026
+
+### Source and HTML contract correction
+- Audited the G05-M01 source dossier and found that O1's student HTML contract stated coverage through 1.000.000 but listed place-value positions only through ratus ribuan. This omitted the **jutaan** position needed to represent the chapter's upper boundary.
+- Updated `raw-materials.md` with the seven-position place-value table and an explicit 1.000.000 boundary explanation (commit `3421bb43f6144efe9c15170a14993c8293887129`).
+- Updated `student-html-contract.json` to teach the jutaan position and explicitly read 1.000.000 in the O1 guided task (commit `f650e7645759d1402fa90ba9a1147867ec3bc01d`).
+- Exact-head CI #2306 / `51220249507` on `f650e764...` completed **7/7 PASS**. Its verify job passed the 32-item/session mapping audit, G05-M01 HTML draft build/hash backtest, provenance export, and retained student draft bundle. GitHub Actions retained artifact `cadas-g05-m01-student-html-draft-21daadeb1f37c61549aec924e5b7598dcf50e3ee` (9,792 bytes). This is a draft bundle, not a release package.
+
+### Canva discovery and scene/narration plan
+- Added `production/chapters/mathematics/sd/g05-m01/video-production-plan.md` in commit `09d5cbe7bb051e96aec200b5d2bdef9b147da67e`.
+- The plan stages two candidate videos: O1 **Baca Kode sampai Satu Juta** and O2 **Kompensasi: Dekatkan, Hitung, Koreksi**. O3 remains HTML-led for estimates and money transactions; no unnecessary third video was added.
+- The plan contains scene-by-scene visual beats, checkpoints, full Indonesian narration text for Charon, media identity requirements, and pre-/post-render QA criteria.
+- Canva discovery inspected Numeria designs:
+  - `Misi Gudang Numeria` (`DAHdfNKXouM`) is a candidate visual reference for O2 compensation, but its examples (199+36, 248+135, 402−178) are not the G05-M01 source examples and must be revised before final export.
+  - `Operasi Arsip Rahasia` (`DAHdfNU7f6M`) and `Arsip Rahasia Numeria` (`DAHdx2MgOTg`) cover four place-value positions/numbers through 10.000; they are not valid G05-M01 O1 media as-is because G05-M01 extends through 1.000.000 and requires the jutaan position.
+  - `Misi Besar Numeria` (`DAHdfDENvDY`) is a generic multi-step problem-solving reference, not a direct source for these videos.
+- No exact G05-M01 O1 Canva deck for values through one million was identified. No previously recorded G05-M01 Canva page mapping or Charon WAV filename/path/hash was found in project-history retrieval. The proposed chapter theme label “Misi Kasir Super” remains PROPOSED and was not promoted to an approved brand.
+
+### Charon integration and remaining media work
+- Confirmed the production code already has a Charon-capable path: `scripts/generate-narration.mjs` calls CADAS Voice Studio `/api/tts`, defaults to the configured Charon voice/Gemini TTS model, rejects mock/test-tone output, verifies WAV structure and ffprobe duration, and checks returned SHA-256 metadata.
+- Voice Studio's service endpoint and Charon default are present in `saintmi/cadas-voice-studio`; however, no G05-M01 Charon WAV or matching asset manifest is available in the repository or connected execution context. No generation was attempted without the runtime credentials and a pinned source script.
+- Actual Canva exports, Charon WAVs, scene/audio timing, final MP4s, thumbnails and post-render media QA remain outstanding. Do not substitute the earlier synthetic PNG/WAV fixture; do not claim a real lesson video is complete.
+
+### CI and current disposition
+- Exact-head CI #2307 / `51220645082` for plan commit `09d5cbe7...` completed **7/7 PASS** (verify, API container, AI worker container, HyperFrames, database migration, renderer, player browser).
+- Latest PR #100 head is `09d5cbe7bb051e96aec200b5d2bdef9b147da67e`; PR #100 remains OPEN/unmerged.
+- Technical source correction, three-session HTML draft build/backtest and video scene/narration planning are complete for this checkpoint. Real-media assembly and render QA are not complete because the exact Canva source for O1 and chapter-pinned Charon audio are still absent.
+- No production database/schema/secret changes, production deployment, YouTube publication, PR merge, or human academic approval gate was performed. Academic decisions remain owner-controlled and do not block engineering preparation.
