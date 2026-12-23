@@ -1,0 +1,13 @@
+Pernah melihat angka yang hampir sama, tetapi nilainya sangat berbeda? Perhatikan 427.305 dan 42.735. Ada satu nol yang membuat nilainya berubah. Hari ini kita akan membaca kode bilangan dengan teliti, supaya tidak salah menempatkan angka.
+
+Setiap digit memiliki nilai sesuai posisinya. Dari kanan ke kiri, urutannya adalah satuan, puluhan, ratusan, ribuan, puluh ribuan, ratus ribuan, lalu jutaan. Nilai digit satu pada setiap posisi adalah satu, sepuluh, seratus, seribu, sepuluh ribu, seratus ribu, dan satu juta. Jadi, satu juta ditulis 1.000.000.
+
+Sekarang perhatikan 427.305. Angka empat berada pada ratus ribuan, nilainya 400.000. Angka dua bernilai 20.000. Angka tujuh bernilai 7.000. Angka tiga bernilai 300. Angka nol menunjukkan tidak ada puluhan, dan angka lima bernilai lima satuan. Karena itu, 427.305 sama dengan 400.000 ditambah 20.000, ditambah 7.000, ditambah 300, ditambah 5. Bilangan ini dibaca empat ratus dua puluh tujuh ribu tiga ratus lima.
+
+Mengapa nol tidak boleh dihapus? Pada 427.305, nol menjaga posisi puluhan. Jika nol dihapus, bilangan berubah menjadi 42.735. Nilainya tidak lagi sama. Jadi, nol bukan hiasan. Nol menjaga posisi digit lain agar nilai bilangan tetap benar.
+
+Untuk membandingkan dua bilangan, mulailah dari posisi paling kiri. Bandingkan digit pada posisi yang sama. Jika sama, lanjutkan ke posisi berikutnya. Berhenti ketika menemukan digit yang berbeda. Contohnya, 427.305 lebih besar daripada 427.168. Bagian ratus ribuan, puluh ribuan, dan ribuannya sama. Pada posisi ratusan, tiga lebih besar daripada satu. Maka 427.305 lebih besar.
+
+Batas atas bab ini adalah 1.000.000, dibaca satu juta. Angka satu berada pada posisi jutaan. Enam posisi di sebelah kanannya diisi nol. Saat membaca dan menulis bilangan, perhatikan semua posisi agar tidak ada nol yang hilang.
+
+Ingat tiga langkah. Pertama, tentukan posisi setiap digit. Kedua, pertahankan nol yang menjaga posisi. Ketiga, bandingkan bilangan dari kiri ke kanan. Sekarang lanjutkan ke latihan HTML dan buktikan bahwa kamu dapat membaca, mengurai, dan membandingkan bilangan sampai satu juta.
