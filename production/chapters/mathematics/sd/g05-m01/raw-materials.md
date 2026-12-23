@@ -38,15 +38,18 @@ Pada akhir bab, siswa mampu:
 
 ### 2.1 Struktur bilangan sampai 1.000.000
 Urutan nilai tempat dari kanan ke kiri:
-- satuan;
-- puluhan;
-- ratusan;
-- ribuan;
-- puluh ribuan;
-- ratus ribuan;
-- jutaan.
 
-Untuk bilangan sampai 1.000.000, angka 1 pada posisi jutaan bernilai 1.000.000. Bilangan 1.000.000 adalah satu juta; tidak ada digit di sebelah kanannya.
+| Posisi | Nilai satu digit 1 |
+|---|---:|
+| Satuan | 1 |
+| Puluhan | 10 |
+| Ratusan | 100 |
+| Ribuan | 1.000 |
+| Puluh ribuan | 10.000 |
+| Ratus ribuan | 100.000 |
+| Jutaan | 1.000.000 |
+
+Batas atas bab adalah **1.000.000 (satu juta)**. Pada bilangan 1.000.000, digit 1 berada pada posisi jutaan; enam posisi di sebelah kanannya bernilai nol. Karena itu, posisi jutaan wajib ditampilkan pada tabel nilai tempat, walaupun bilangan lain dalam contoh memiliki paling banyak enam digit.
 
 Contoh: 427.305 dibaca *empat ratus dua puluh tujuh ribu tiga ratus lima*.
 - 4 bernilai 400.000;
