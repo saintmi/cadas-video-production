@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "chapter": "G05-M01",
-  "status": "source_pinned_media_export_pending",
+  "status": "canva_draft_revisions_pending_visual_export_and_review",
   "updated_at": "2026-12-23",
   "videos": {
     "O1": {
@@ -12,11 +12,12 @@
       "page_count": 10,
       "dimensions": "1920x1080",
       "narration_source": "production/chapters/mathematics/sd/g05-m01/narration/o1-charon.txt",
-      "qa_status": "needs_notation_correction_and_final_page_visual_review",
+      "qa_status": "content_corrections_applied_in_unsaved_canva_draft_visual_export_required",
       "findings": [
-        "All seven place-value positions are represented, including jutaan.",
-        "The current Canva deck uses comma group separators (1,000,000; 999,999; 100,000; 10,000; 1,000) and must be corrected to Indonesian dot notation before export.",
-        "The source narration uses Indonesian dot notation and is pinned separately."
+        "Canvas size is 1920x1080 across all 10 pages; this does not by itself prove embedded raster assets are not upscaled or pixelated.",
+        "Corrected page 5 grouping labels for 123 | 456 | 789 to Jutaan | Ribuan | Satuan in an unsaved Canva draft.",
+        "Corrected page 10 Indonesian thousands separators to dot notation: 1.000.000, 999.999, 100.000, 10.000, 1.000.",
+        "Visual sharpness, text/background contrast and safe-area clipping remain unverified until full-resolution page exports are available."
       ],
       "exported_asset": null,
       "audio_asset": null,
@@ -30,15 +31,21 @@
       "page_count": 10,
       "dimensions": "1920x1080",
       "narration_source": "production/chapters/mathematics/sd/g05-m01/narration/o2-charon.txt",
-      "qa_status": "arithmetic_examples_verified_checkpoint_slide_needs_visual_review",
+      "qa_status": "arithmetic_corrections_applied_in_unsaved_canva_draft_visual_export_required",
       "verified_examples": [
+        "498 + 297 = 795 (500 + 300 - 5)",
+        "503 + 297 = 800 (510 + 297 = 807; 807 - 7)",
         "49.800 + 2.995 = 52.795",
         "73.250 - 19.980 = 53.270",
+        "735 - 298 = 437",
         "39.995 + 2.350 = 42.345"
       ],
       "findings": [
-        "The three canonical worked examples match the G05-M01 source narration.",
-        "The addition checkpoint slide has a dense/ambiguous group of numbers and needs visual/step-label review before export."
+        "Corrected 498 + 297 on the worked example and summary from 805 to 795, with correction -5.",
+        "Rebuilt the addition worked example as 503 + 297; round 503 up to 510; 510 + 297 = 807; subtract 7; result 800.",
+        "Corrected the reasonableness-check result for 498 + 297 from 805 to 795.",
+        "Arithmetic edits are unsaved Canva drafts and require preview/approval before commit.",
+        "Visual sharpness, contrast, clipping and full student-delivery flow remain pending full-resolution exports and audit."
       ],
       "exported_asset": null,
       "audio_asset": null,
@@ -50,5 +57,28 @@
     "charon_wavs_generated": false,
     "final_lesson_mp4s_rendered": false,
     "synthetic_fixture_is_not_lesson_media": true
+  },
+  "audit": {
+    "gate": "BLOCKED_BEFORE_VIDEO",
+    "deterministic_backtest": {
+      "arithmetic_examples": "PASS_ON_REVIEWED_TEXT",
+      "indonesian_number_notation": "DRAFT_CORRECTED_REQUIRES_SAVE_AND_RECHECK",
+      "place_value_group_labels": "DRAFT_CORRECTED_REQUIRES_SAVE_AND_RECHECK"
+    },
+    "visual_audit": {
+      "page_exports_available": false,
+      "source_asset_resolution_verified": false,
+      "pixelation_check": "PENDING",
+      "contrast_ratio_check": "PENDING",
+      "clipping_safe_area_check": "PENDING",
+      "ocr_text_legibility": "PENDING",
+      "ai_vision_review": "PENDING"
+    },
+    "student_delivery": {
+      "instructional_sequence": "PARTIAL",
+      "true_student_checkpoints": "NEEDS_REVISION",
+      "note": "Slides labeled Checkpoint currently behave mainly as worked examples; add a genuine pause-and-answer prompt with a separate reveal/feedback state before video assembly."
+    },
+    "production_gate": "Do not export/render lesson videos until Canva draft revisions are approved, all page exports pass visual checks, deterministic content backtests pass, and AI visual/pedagogical review has no unresolved critical findings."
   }
 }
