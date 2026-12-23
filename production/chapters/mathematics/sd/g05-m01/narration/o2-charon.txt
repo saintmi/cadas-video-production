@@ -1,0 +1,13 @@
+Ada cara untuk membuat hitungan lebih mudah tanpa mengubah hasil akhirnya. Kuncinya adalah tiga langkah: dekatkan salah satu bilangan ke bilangan bulat yang mudah, hitung, lalu koreksi perubahan tadi. Mari kita coba dengan contoh yang tepat.
+
+Perhatikan 49.800 ditambah 2.995. Angka 2.995 hanya kurang lima dari 3.000. Kita dapat menambahkan lima agar menjadi 3.000. Tetapi karena kita menambahkan lima terlalu banyak, hasil akhirnya harus dikurangi lima. Perubahan dan koreksi harus sama besar.
+
+Hitung 49.800 ditambah 2.995. Ubah 2.995 menjadi 3.000 dengan menambahkan lima. Hitung 49.800 ditambah 3.000, hasilnya 52.800. Sekarang koreksi dengan mengurangi lima. Hasil tepatnya adalah 52.795. Perhatikan, hasil ini sedikit lebih kecil daripada 52.800, sesuai karena bilangan awalnya 2.995, bukan 3.000.
+
+Sekarang hitung 73.250 dikurangi 19.980. Ubah 19.980 menjadi 20.000 dengan menambahkan dua puluh. Hitung 73.250 dikurangi 20.000, hasilnya 53.250. Karena tadi kita mengurangi dua puluh terlalu banyak, tambahkan kembali dua puluh. Hasil tepatnya adalah 53.270. Untuk pengurangan ini, koreksinya justru ditambahkan.
+
+Kompensasi bukan satu-satunya cara yang benar. Metode bersusun dan penguraian nilai tempat juga dapat digunakan. Pilih strategi yang paling jelas untuk soal tersebut. Kompensasi berguna ketika salah satu bilangan dekat dengan puluhan, ratusan, ribuan, atau puluh ribuan yang bulat, dan koreksinya mudah dilakukan.
+
+Tidak semua soal cocok memakai kompensasi. Pada 38.475 ditambah 16.236, memaksakan perubahan ke bilangan bulat dapat menambah langkah. Gunakan metode nilai tempat atau metode bersusun jika lebih jelas. Sekarang coba 39.995 ditambah 2.350. Ubah 39.995 menjadi 40.000 dengan menambahkan lima. Hitung 40.000 ditambah 2.350, hasilnya 42.350. Kurangi lima sebagai koreksi. Hasil akhirnya 42.345.
+
+Ingat urutannya: dekatkan, hitung, koreksi. Saat penjumlahan, jika kamu menambah suatu bilangan agar bulat, kurangi kembali kelebihan itu. Saat pengurangan, jika bilangan yang dikurangkan dinaikkan, tambahkan kembali selisihnya. Periksa hasil dengan perkiraan atau operasi balik. Sekarang lanjutkan ke latihan HTML dan jelaskan alasan koreksimu.
