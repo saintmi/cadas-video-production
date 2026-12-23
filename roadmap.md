@@ -5040,3 +5040,28 @@ This is structural evidence only. It does not replace independent mathematical r
 - Owner manual browser E2E: **ready to run, not yet observed** because Preview SSO requires the owner's authenticated browser session. Do not report this final browser gate as passed until the owner opens the branch alias and the job/artifact appears.
 - Real lesson media and final content production remain separate from this synthetic infrastructure test: actual Charon narration, Canva exports, scene mapping, subtitles/checkpoints, real lesson MP4 QA and content review remain to be completed from the chapter's source materials.
 - PR #100 remains OPEN/unmerged. No production DB/schema/secret changes, production deployment, worker activation in Vercel, YouTube publication, or human academic approval gate was performed.
+
+## 25.29 — Owner-confirmed Live Render E2E completed through protected Preview UI — 23 December 2026
+
+### Browser-to-artifact execution evidence
+- The owner completed the protected Preview workspace flow: **Hubungkan sesi Preview → Jalankan full render E2E**. The UI displayed **succeeded**, **Validation: PASS**, and **2 object(s)** retrieved.
+- Project: `939f749f-10d2-43c9-8491-36bb0b7b513c`; video: `05c606af-6494-48ac-a526-5334b6fff346`; render job: `af0046ad-397d-4949-9900-132fd1cf892d`.
+- Read-only Neon verification on isolated project `nameless-sound-68697233`, branch `br-dark-block-bimmuvyk`, database `cadas_video`: render job is `succeeded`, attempt 1, no error; it started at `2026-12-23T01:23:39.558Z` and finished at `2026-12-23T01:23:45.737Z`.
+- The associated pre-render validation row is `pass` with zero findings (P0–P3 all zero).
+- The artifact ledger contains exactly two rows for this video/job:
+  - Audit JSON: 933 bytes, SHA-256 `8fcb38e35e90cc647d02e433051988ff22b8bf530032a410b1419f3659d6f398`; metadata `auditStatus=PASS`, zero findings, zero black/frozen frames, full decode succeeded.
+  - MP4: 50,680 bytes, 522 ms, 1920×1080, SHA-256 `d61ea294adccdf44d77c82bd528ec4bf1db4b0e1940f0ce5864f921626288955`; renderer FFmpeg, one scene, audit PASS.
+- The database records match the two object URIs and hashes displayed in the Preview UI. This closes the previous owner-browser/session-bootstrap verification gap and demonstrates the complete **Preview UI → API → isolated DB/queue → Railway worker → private object storage → artifact retrieval** path.
+
+### Runtime and safety boundary
+- Railway render worker remains live in the isolated `preview` environment, with no staged changes; latest worker deployment `68cadbaa-dc09-4650-aebe-4790d47814cf` is SUCCESS. The docs-only roadmap deployment was SKIPPED, as expected from worker watch patterns.
+- All verification above is against the isolated non-production database and private bucket. No production database, production secrets, production deployment, YouTube publication, or AI/Gemini generation was involved.
+- The PNG/WAV inputs are synthetic fixtures. The 522 ms MP4 is an engineering render proof, **not a real instructional lesson**, and does not establish pedagogy, narration quality, scene correctness, subtitles/checkpoints, or academic approval.
+
+### Updated disposition and next execution tranche
+- **Protected Preview UI-to-worker full render E2E: PASS.**
+- **Pre-render validation: PASS.**
+- **Artifact retrieval and audit ledger: PASS (2/2 artifacts).**
+- **CI evidence:** latest previously verified code head `baaed959ea54f687ba97db5eb5830a8b3f118dac`, run #2303 / `51069416359`, 7/7 PASS. This roadmap-only update is not an application-code change and does not claim a new CI run.
+- **PR #100 remains OPEN/unmerged.** No merge or production action is authorized by this checkpoint.
+- Next work is actual lesson asset production: map the selected lesson's Canva exports and Charon narration to a versioned scene/audio manifest; add timing, subtitle and interaction checkpoints; run media preflight and full render; verify decoded MP4/audio metrics and audit evidence. Keep content/academic disposition owner-controlled and do not turn teacher/student testing or human approval into an engineering blocker.
