@@ -10,8 +10,12 @@
       "objective": "Membaca dan menulis bilangan sampai 1.000.000; menentukan nilai tempat; menyusun, mengurai, membandingkan, dan mengurutkan bilangan.",
       "lessonSections": [
         {
+          "heading": "Sampai satu juta: tujuh posisi nilai tempat",
+          "body": "Tujuh posisi dari kanan ke kiri adalah satuan, puluhan, ratusan, ribuan, puluh ribuan, ratus ribuan, dan jutaan. Nilai digit 1 pada setiap posisi berturut-turut adalah 1, 10, 100, 1.000, 10.000, 100.000, dan 1.000.000. Contoh batas atas: 1.000.000 dibaca satu juta."
+        },
+        {
           "heading": "Nilai tempat dan peran nol",
-          "body": "Nilai digit ditentukan oleh posisinya. Dari kanan ke kiri: satuan, puluhan, ratusan, ribuan, puluh ribuan, dan ratus ribuan. Pada 427.305, nol menunjukkan tidak ada puluhan. Jangan menghapus nol karena posisi digit lain akan berubah."
+          "body": "Nilai digit ditentukan oleh posisinya. Dari kanan ke kiri: satuan, puluhan, ratusan, ribuan, puluh ribuan, ratus ribuan, dan jutaan. Pada 427.305, nol menunjukkan tidak ada puluhan. Batas atas bab adalah 1.000.000 (satu juta); digit 1 pada bilangan itu berada di posisi jutaan. Jangan menghapus nol karena posisi digit lain akan berubah."
         },
         {
           "heading": "Komposisi dan dekomposisi",
@@ -24,7 +28,7 @@
       ],
       "tasks": {
         "guided": {
-          "prompt": "Tuliskan 608.045 dengan kata-kata. Kemudian uraikan 735.208 berdasarkan nilai tempat dan jelaskan peran angka nol.",
+          "prompt": "Tuliskan 608.045 dengan kata-kata. Kemudian uraikan 735.208 berdasarkan nilai tempat dan jelaskan peran angka nol. Terakhir, baca 1.000.000 dengan benar.",
           "responseLabel": "Jawaban dan penjelasan"
         },
         "independent": {
