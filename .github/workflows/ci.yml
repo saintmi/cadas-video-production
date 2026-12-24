@@ -427,3 +427,45 @@ jobs:
           OTHER_PROJECT_ID=$(psql -h localhost -U postgres -d cadas_video_test -Atc "SELECT id FROM cadas_video.projects WHERE code='RLS-B'")
           API_CONTEXT_SECRET=$(printf 'ab%.0s' {1..32})
           DATABASE_URL="postgres://cadas_video_runtime:runtime-test-password@localhost:5432/cadas_video_test" API_CONTEXT_SECRET="$API_CONTEXT_SECRET" API_TEST_OTHER_PROJECT_ID="$OTHER_PROJECT_ID" node dist-server/src/server/api-db-smoke.js
+
+
+  hyperframes-s3-player-e2e:
+    runs-on: ubuntu-latest
+    needs: hyperframes-container-smoke
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install production and browser test dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm run worker:build
+          npm run player:build
+          npx playwright install --with-deps chromium
+      - name: Download immutable HyperFrames render and QA evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: hyperframes-1080p-smoke
+          path: /tmp/cadas-hyperframes-smoke
+      - name: Start isolated MinIO for the continuous artifact pipeline
+        run: |
+          docker run -d --name cadas-minio-e2e -p 9000:9000 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin-ci-password pgsty/minio:RELEASE.2026-08-04T00-00-00Z server /data
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:9000/minio/health/live >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs cadas-minio-e2e
+          exit 1
+      - name: Verify HyperFrames → QA → S3 → Student Player in Chromium
+        env:
+          HYPERFRAMES_ARTIFACT_PATH: /tmp/cadas-hyperframes-smoke/hyperframes-smoke.mp4
+          OBJECT_STORAGE_ENDPOINT: http://localhost:9000
+          OBJECT_STORAGE_BUCKET: cadas-hyperframes-player-e2e
+          OBJECT_STORAGE_REGION: us-east-1
+          OBJECT_STORAGE_ACCESS_KEY: minioadmin
+          OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
+        run: node scripts/hyperframes-s3-player-e2e.mjs
+      - name: Cleanup isolated MinIO
+        if: always()
+        run: docker rm -f cadas-minio-e2e || true
