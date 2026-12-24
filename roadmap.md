@@ -4088,3 +4088,23 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - API/database backend: PASS — migration 0015, expiring signed API actor contexts, RLS/outbox, durable worker queue and recovery all pass exact-head CI.
 - Technical Wave 2 CI: **8/8 PASS on exact head**.
 - PR #101 remains open and unmerged. `main` remains unchanged; no deployment, release publication, or production writes were performed.
+
+
+## 24.46 — Post-merge checkpoint bridge race correction and PR #102 verification (2026-12-24)
+
+### Regression audit
+- PR #101 was merged to `main` as `20b88566bf6f149ee73e6b39188e5cd7a43e3cdd`.
+- Post-merge CI run #2341 / 51595585333 completed with 7/8 jobs passing. The only failure was `hyperframes-s3-player-e2e`: the test sampled the parent message array immediately after the iframe checkpoint click, before asynchronous `postMessage` delivery completed.
+- The failure was isolated to the test assertion timing. The player click and local answer persistence had occurred; the bridge assertion needed to wait for the event.
+
+### Correction and exact-head evidence
+- PR #102: [Fix post-merge checkpoint bridge E2E timing assertion](https://github.com/saintmi/cadas-video-production/pull/102).
+- Exact head: `9e59dae940ed0356503c34d6c920c0c1f01c4f7f`.
+- The test now waits up to five seconds for `CADAS_VIDEO_CHECKPOINT_ANSWER`, then verifies the expected checkpoint ID and submitted answer. It retains the real Chromium player interaction, localStorage persistence assertion, and parent bridge event checks; no acceptance assertion was removed.
+- Exact-head CI run #2342 / 51596494129 completed **SUCCESS — 8/8 jobs PASS**, including `hyperframes-s3-player-e2e`, Chromium Player, disposable PostgreSQL/migrations/RLS, API, renderer, HyperFrames, AI worker, and full verify.
+- The end-to-end HyperFrames → QA → MinIO/S3 → Student Player acceptance passed again on the corrected test harness.
+
+### Disposition and boundaries
+- PR #102 has passed its exact-head CI and is eligible for the final pre-merge documentation check.
+- No production database, production credentials, production storage, deployment, or publication was used.
+- This entry records technical CI evidence only; it does not declare actual instructional lessons academically approved or production-released.
