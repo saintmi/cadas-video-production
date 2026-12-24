@@ -223,10 +223,21 @@ async function main() {
     await frame.locator("#submit-answer").click();
     const stored = await frame.locator("body").evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("cadas-video-progress:")).map(key => JSON.parse(localStorage.getItem(key))));
     ensure(stored.length === 1 && Boolean(stored[0].answers["checkpoint-place-value"]), "Player did not persist the checkpoint answer locally.");
+    // postMessage delivery is asynchronous across the iframe boundary. Wait for the
+    // parent to observe the answer event instead of sampling the message queue
+    // immediately after the click (which can race the browser message task).
+    await page.waitForFunction(() => window.cadasMessages.some(item =>
+      item && item.type === "CADAS_VIDEO_CHECKPOINT_ANSWER" &&
+      item.payload && item.payload.checkpointId === "checkpoint-place-value"
+    ), { timeout: 5000 });
     const messages = await page.evaluate(() => window.cadasMessages.map(item => item.type));
     ensure(messages.includes("CADAS_VIDEO_STARTED"), "Parent bridge did not receive the player start event.");
     ensure(messages.includes("CADAS_VIDEO_CHECKPOINT_REQUIRED"), "Parent bridge did not receive the checkpoint-required event.");
-    ensure(messages.includes("CADAS_VIDEO_CHECKPOINT_ANSWER"), "Parent bridge did not receive the checkpoint-answer event.");
+    const answerMessage = await page.evaluate(() => window.cadasMessages.find(item =>
+      item && item.type === "CADAS_VIDEO_CHECKPOINT_ANSWER"
+    ));
+    ensure(answerMessage?.payload?.checkpointId === "checkpoint-place-value", "Parent bridge checkpoint-answer event had an unexpected checkpoint identity.");
+    ensure(answerMessage?.payload?.answer === "Saya memahami contoh nilai tempat.", "Parent bridge checkpoint-answer event did not preserve the submitted answer.");
 
     console.log(JSON.stringify({
       status: "PASS",
