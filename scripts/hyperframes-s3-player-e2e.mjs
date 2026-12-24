@@ -206,7 +206,7 @@ async function main() {
       if (video.readyState >= 1) return resolve();
       const timer = setTimeout(() => reject(new Error("Player video metadata did not load.")), 30000);
       video.addEventListener("loadedmetadata", () => { clearTimeout(timer); resolve(); }, { once: true });
-      video.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Browser could not load the HyperFrames MP4 artifact; mediaErrorCode=" + (video.error?.code ?? "none") + "; mediaErrorMessage=" + (video.error?.message ?? "none") + "; canPlayType=" + video.canPlayType('video/mp4; codecs=avc1.640028, mp4a.40.2'))); }, { once: true });
+      video.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Browser could not load the audited Student Player WebM artifact; mediaErrorCode=" + (video.error?.code ?? "none") + "; mediaErrorMessage=" + (video.error?.message ?? "none") + "; canPlayType=" + video.canPlayType('video/webm; codecs=vp8,opus'))); }, { once: true });
       video.load();
     }));
     await frame.locator("#student-name").fill("CI Student");
@@ -232,6 +232,7 @@ async function main() {
       status: "PASS",
       pipeline: ["HyperFrames MP4", "source MP4 FFprobe/full-decode + CADAS QA", "VP8/Opus WebM delivery transcode", "delivery WebM FFprobe/full-decode + CADAS QA", "S3 SigV4 upload of source + Player artifacts + QA evidence", "S3 checksum-verified download", "student Player package with source manifest/render hashes", "Chromium checkpoint + local progress + parent bridge"],
       manifestHash,
+      sourceRenderHash,
       artifactHash,
       qaHash: qaUpload.sha256,
       playerHash: player.videoSha256,
