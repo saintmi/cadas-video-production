@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
-import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -107,16 +107,8 @@ async function main() {
     }
     ensure(wrongHashRejected, "S3 download accepted an artifact with a mismatched expected checksum.");
 
-    const player = await buildPlayerPackage({ manifest, videoPath: downloadedVideo, outputDir: packageDir, parentOrigin: "http://127.0.0.1" });
-    ensure(player.videoSha256 === artifactHash, "Player package video hash does not match the S3 artifact hash.");
-    ensure(player.checkpointCount === 1, "Player package did not preserve the manifest checkpoint.");
-    const publicLesson = JSON.parse(await readFile(path.join(packageDir, "lesson.json"), "utf8"));
-    ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
-    ensure(await hashFile(path.join(packageDir, publicLesson.videoFileName)) === artifactHash, "Player package copied a different video artifact.");
-
-    const parentHtml = `<!doctype html><meta charset="utf-8"><script>window.cadasMessages=[];window.addEventListener("message",e=>{if(e.origin===location.origin)window.cadasMessages.push(e.data)});</script><iframe id="player" src="/index.html" style="width:100%;height:900px"></iframe>`;
-    await writeFile(path.join(packageDir, "parent.html"), parentHtml);
-    const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", publicLesson.videoFileName]);
+    await mkdir(packageDir, { recursive: true });
+    const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", "lesson.mp4"]);
     server = createServer((request, response) => {
       const pathname = new URL(request.url || "/", "http://127.0.0.1").pathname;
       const name = pathname === "/" ? "parent.html" : path.basename(pathname);
@@ -131,6 +123,16 @@ async function main() {
     const address = server.address();
     ensure(address && typeof address !== "string", "Player test server failed to bind.");
     const origin = "http://127.0.0.1:" + address.port;
+
+    const player = await buildPlayerPackage({ manifest, videoPath: downloadedVideo, outputDir: packageDir, parentOrigin: origin });
+    ensure(player.videoSha256 === artifactHash, "Player package video hash does not match the S3 artifact hash.");
+    ensure(player.checkpointCount === 1, "Player package did not preserve the manifest checkpoint.");
+    const publicLesson = JSON.parse(await readFile(path.join(packageDir, "lesson.json"), "utf8"));
+    ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
+    ensure(await hashFile(path.join(packageDir, publicLesson.videoFileName)) === artifactHash, "Player package copied a different video artifact.");
+
+    const parentHtml = `<!doctype html><meta charset="utf-8"><script>window.cadasMessages=[];window.addEventListener("message",e=>{if(e.origin===location.origin)window.cadasMessages.push(e.data)});</script><iframe id="player" src="/index.html" style="width:100%;height:900px"></iframe>`;
+    await writeFile(path.join(packageDir, "parent.html"), parentHtml);
     browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
     const page = await browser.newPage();
     await page.goto(origin, { waitUntil: "load" });
