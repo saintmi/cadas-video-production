@@ -4149,3 +4149,12 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - A corrected second Canva design job has been started; final page-by-page visual/readability audit is still pending because thumbnail previews were not accessible in the review channel. No pixel-level visual PASS is claimed.
 - M05 actual audio, subtitle synchronization, M05 HTML, render, media QA and final artifact hashes remain NOT CREATED. CI's synthetic renderer/E2E proves the pipeline, not a completed M05 lesson.
 - No teacher/student pilot was used as a development blocker. No paid voice generation, deployment, production storage, production DB, upload or YouTube publication.
+
+
+### Narration candidate and G04-M06 CI confirmation — 2026-12-25
+- Added `production/chapters/mathematics/sd/g04-m05/outputs/production/NARRATION-SCRIPTS.md`: six session-specific narration candidates with visual cues, guided/independent/transfer prompts, checkpoint boundaries and audio QA requirements.
+- Scripts specify the existing CADAS Voice Studio Charon voice. No alternative voice was substituted; audio recording remains pending because Charon's configured endpoint is not available through the connected tools in this session.
+- G04-M06 updated exact head `86eb67488ea358987c77449bade4ace9843dabe4` completed CI run #2351 / 51680942734: **8/8 PASS**, including full S3→Player E2E and Playwright restore step.
+- G04-M05 exact head `f18ed2e4c97a569b345792d9ff7d2b2a3d3f953e` run #2353 / 51685371368 was queued/in progress when last checked. A later narration-script commit `db601d59b13dd407a93d57e3fc5918456c48cae6` became the current PR head; its exact-head CI has not yet been observed.
+- Corrected Canva deck generation is still asynchronous. Existing candidate `DAHeroCiceI` remains REWORK_REQUIRED due to 65/100 cells shaded on slide 12 and a vague slide 2 prompt. The unverified temporary edit was cancelled; no unintended Canva edit was saved.
+- No actual M05 audio, subtitle timestamps, integrated HTML bundle, final render, or media SHA-256 manifest exists yet. These remain explicit gates, not inferred from synthetic CI.
