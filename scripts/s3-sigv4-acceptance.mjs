@@ -24,7 +24,7 @@ function expectDenied(label, operation) {
   return operation().then(
     () => { throw new Error(label + " was unexpectedly accepted."); },
     (error) => {
-      if (!/HTTP (401|403)\\b/.test(String(error?.message))) {
+      if (!/HTTP (401|403)\b/.test(String(error?.message))) {
         throw new Error(label + " did not fail with an authorization response: " + String(error?.message));
       }
     }
@@ -61,7 +61,7 @@ async function main() {
     checks.push({ name: "stale_sigv4_timestamp_rejected", status: "PASS" });
 
     const unauthenticatedUrl = new URL(config.endpoint);
-    const basePath = unauthenticatedUrl.pathname.replace(/\\/+$/, "");
+    const basePath = unauthenticatedUrl.pathname.replace(/\/+$/, "");
     const encodedKey = validKey.split("/").map((part) =>
       encodeURIComponent(part).replace(/[!'()*]/g, (character) =>
         "%" + character.charCodeAt(0).toString(16).toUpperCase()
