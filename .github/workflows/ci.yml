@@ -406,6 +406,14 @@ jobs:
           OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
         run: |
           node dist-worker/worker/queue-e2e-smoke.js
+      - name: Verify live S3 SigV4 rejection boundaries
+        env:
+          OBJECT_STORAGE_ENDPOINT: http://localhost:9000
+          OBJECT_STORAGE_BUCKET: cadas-worker-ci
+          OBJECT_STORAGE_REGION: us-east-1
+          OBJECT_STORAGE_ACCESS_KEY: minioadmin
+          OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
+        run: node scripts/s3-sigv4-acceptance.mjs
       - name: Exercise API with PostgreSQL RLS and transactional outbox
         env:
           PGPASSWORD: postgres
