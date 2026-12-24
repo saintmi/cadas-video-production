@@ -4018,3 +4018,28 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - This makes migration 0015's expiry enforcement apply to newly issued API contexts rather than only to synthetic acceptance claims.
 - Existing API PostgreSQL smoke now exercises the new claim shape as part of the same disposable database job. The separate expiry smoke retains coverage for expired, future, legacy-without-expiry, and malformed claims.
 - Exact-head CI is required before this runtime change or migration 0015 is marked PASS.
+
+
+## 24.44 — Exact-head Wave 2 CI closure and continuous pipeline gate (2026-12-24)
+
+### Exact-head acceptance
+
+- PR #101 exact head `8bb1f7e3ac5bb651dce889b5b701b9962179c76d`, run #2326 / 51584194036, completed SUCCESS with all 7 jobs passing.
+- `database-migration-smoke` passed migration 0001–0015 fresh apply and replay, signed API context expiry/legacy compatibility, AI queue/RLS checks, MinIO-backed durable worker E2E and expired-lease recovery, live SigV4 negative acceptance, and API PostgreSQL RLS/outbox smoke.
+- API container, FFmpeg renderer container, HyperFrames renderer container, AI authoring worker container, full verify suite, and Player/G04 Chromium smoke also passed.
+- This closes B-10 on GitHub-hosted MinIO for the Authorization-header SigV4 checks exercised by the workflow. It does not assert query-string presigned URL coverage.
+
+### B-11 continuous artifact path
+
+- Added `scripts/hyperframes-s3-player-e2e.mjs` and workflow job `hyperframes-s3-player-e2e`.
+- The new job consumes the immutable MP4 and QA evidence artifact produced by `hyperframes-container-smoke`, re-runs FFprobe/full-decode and CADAS post-render QA, uploads the exact MP4 and QA evidence to disposable MinIO, downloads both with SHA-256 verification, builds the student Player from the downloaded MP4, and exercises the package in Chromium.
+- The acceptance asserts one manifest hash and one artifact hash survive S3 round-trip and Player packaging, validates mismatch rejection, checks the checkpoint answer is saved locally, and verifies the parent postMessage bridge events.
+- This job is a real continuous HyperFrames → QA → S3 → Player acceptance path. It is a CI acceptance fixture, not an academic approval or human trial gate.
+- The new job depends on `hyperframes-container-smoke`; it is expected to run as part of the same PR workflow. Its result is pending until the latest exact-head run completes.
+
+### Backend disposition
+
+- Migration 0015 and API context expiry passed on exact head #2326.
+- API, worker, RLS, durable queue, object storage, and container builds all passed the exact-head workflow.
+- No production credentials, production database, deployment, or release publication used.
+- PR #101 remains open/unmerged; `main` remains unchanged.
