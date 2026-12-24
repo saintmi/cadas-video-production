@@ -119,7 +119,7 @@ async function main() {
       const headers = { "content-type": types[name.split(".").pop()] || "application/octet-stream", "accept-ranges": "bytes" };
       const range = request.headers.range;
       if (range) {
-        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
         if (!match) { response.writeHead(416, { "content-range": "bytes */" + fileInfo.size }).end(); return; }
         const start = match[1] ? Number(match[1]) : 0;
         const end = match[2] ? Math.min(Number(match[2]), fileInfo.size - 1) : fileInfo.size - 1;
