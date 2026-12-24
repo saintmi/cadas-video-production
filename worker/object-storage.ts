@@ -18,9 +18,7 @@ export function parseObjectUri(uri: string, expectedBucket: string): string {
   let key: string;
   try { key = decodeURIComponent(match[2]); }
   catch { throw new Error("Object key encoding is invalid."); }
-  if (!key || key.split("/").some((part) => !part || part === "." || part === "..") || key.includes("\0")) {
-    throw new Error("Object key is invalid.");
-  }
+  validateObjectKey(key);
   return key;
 }
 
@@ -34,7 +32,16 @@ function signingKey(secret: string, date: string, region: string): Buffer {
   return hmac(hmac(hmac(hmac("AWS4" + secret, date), region), "s3"), "aws4_request");
 }
 function encodedPath(value: string): string {
-  return value.split("/").map((part) => encodeURIComponent(part)).join("/");
+  return value.split("/").map((part) =>
+    encodeURIComponent(part).replace(/[!'()*]/g, (character) =>
+      "%" + character.charCodeAt(0).toString(16).toUpperCase()
+    )
+  ).join("/");
+}
+function validateObjectKey(key: string): void {
+  if (!key || key.split("/").some((part) => !part || part === "." || part === "..") || key.includes("\0")) {
+    throw new Error("Object key is invalid.");
+  }
 }
 async function fileHash(filePath: string): Promise<string> {
   const hash = createHash("sha256");
@@ -49,10 +56,13 @@ async function fileHash(filePath: string): Promise<string> {
 
 export class S3ObjectStorage {
   private readonly endpoint: URL;
-  constructor(private readonly config: S3Config) {
+  constructor(private readonly config: S3Config, private readonly now: () => Date = () => new Date()) {
     this.endpoint = new URL(config.endpoint);
     if (this.endpoint.protocol !== "https:" && this.endpoint.hostname !== "localhost" && this.endpoint.hostname !== "127.0.0.1") {
       throw new Error("Object storage endpoint must use HTTPS outside localhost.");
+    }
+    if (this.endpoint.search || this.endpoint.hash || this.endpoint.username || this.endpoint.password) {
+      throw new Error("Object storage endpoint must not include query, fragment, or embedded credentials.");
     }
     if (!config.bucket || !config.region || !config.accessKey || !config.secretKey) {
       throw new Error("Object storage bucket, region and credentials are required.");
@@ -63,7 +73,7 @@ export class S3ObjectStorage {
     const url = new URL(this.endpoint);
     const basePath = url.pathname.replace(/\/+$/, "");
     url.pathname = basePath + "/" + encodedPath(this.config.bucket) + (key ? "/" + encodedPath(key) : "");
-    const now = new Date();
+    const now = this.now();
     const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
     const date = amzDate.slice(0, 8);
     const host = url.host;
@@ -88,7 +98,14 @@ export class S3ObjectStorage {
   async createBucket(): Promise<void> {
     const request = this.signedRequest("PUT", "", sha256(""));
     const response = await fetch(request.url, { method: "PUT", headers: request.headers, signal: AbortSignal.timeout(30_000) });
-    if (!response.ok && response.status !== 409 && response.status !== 400) throw new Error("Object storage bucket creation failed with HTTP " + response.status + ".");
+    if (response.status === 409) {
+      const body = await response.text();
+      if (!body.includes("<Code>BucketAlreadyOwnedByYou</Code>")) {
+        throw new Error("Object storage bucket creation failed with HTTP 409.");
+      }
+      return;
+    }
+    if (!response.ok) throw new Error("Object storage bucket creation failed with HTTP " + response.status + ".");
   }
 
   async download(uri: string, destination: string, expectedSha256: string): Promise<{ sha256: string; byteSize: number }> {
@@ -105,10 +122,8 @@ export class S3ObjectStorage {
   }
 
   uriForKey(key: string): string {
-    if (!key || key.split("/").some((part) => !part || part === "." || part === "..") || key.includes("\\0")) {
-      throw new Error("Object key is invalid.");
-    }
-    return "s3://" + this.config.bucket + "/" + key;
+    validateObjectKey(key);
+    return "s3://" + this.config.bucket + "/" + encodedPath(key);
   }
 
   async deleteObject(uri: string): Promise<void> {
@@ -143,6 +158,8 @@ export class S3ObjectStorage {
   }
 
   async uploadFile(source: string, key: string, contentType: string): Promise<{ uri: string; sha256: string; byteSize: number }> {
+    const uri = this.uriForKey(key);
+    if (!contentType.trim()) throw new Error("Artifact content type is required.");
     const info = await stat(source);
     if (!info.isFile() || info.size <= 0) throw new Error("Artifact must be a non-empty regular file.");
     const digest = await fileHash(source);
@@ -156,6 +173,6 @@ export class S3ObjectStorage {
       signal: AbortSignal.timeout(30 * 60_000)
     } as RequestInit & { duplex: "half" });
     if (!response.ok) throw new Error("Object storage PUT failed with HTTP " + response.status + ".");
-    return { uri: "s3://" + this.config.bucket + "/" + key, sha256: digest, byteSize: info.size };
+    return { uri, sha256: digest, byteSize: info.size };
   }
 }

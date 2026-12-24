@@ -265,6 +265,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_ai_authoring_budget_preflight.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0014_ai_usage_reconciliation_hold.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0015_app_context_expiry.sql
       - name: Verify schema, queue lifecycle and migration replay safety
         env:
           PGPASSWORD: postgres
@@ -316,6 +317,7 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0012_durable_ai_authoring_queue.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0013_ai_authoring_budget_preflight.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0014_ai_usage_reconciliation_hold.sql
+          psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -f db/migrations/0015_app_context_expiry.sql
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cadas_video_runtime LOGIN PASSWORD 'runtime-test-password' NOBYPASSRLS;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA cadas_video TO cadas_video_runtime; GRANT SELECT,INSERT,UPDATE ON ALL TABLES IN SCHEMA cadas_video TO cadas_video_runtime; GRANT DELETE ON cadas_video.project_members TO cadas_video_runtime; GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA cadas_video TO cadas_video_runtime; REVOKE ALL ON cadas_video.security_config FROM cadas_video_runtime;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "INSERT INTO cadas_video.security_config(singleton,api_context_secret,worker_context_secret) VALUES(true,decode(repeat('ab',32),'hex'),decode(repeat('cd',32),'hex'));"
@@ -382,6 +384,10 @@ jobs:
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SELECT set_config('app.worker_context_payload',json_build_object('audience','cadas-video-worker','workerId','worker-ci-2','expiresAt',extract(epoch FROM clock_timestamp())::bigint+60)::text,false); SELECT set_config('app.worker_context_signature',encode(public.hmac(convert_to(current_setting('app.worker_context_payload',false),'UTF8'),decode(repeat('cd',32),'hex'),'sha256'),'hex'),false); SET ROLE cadas_video_worker; INSERT INTO cadas_video.artifacts(video_id,manifest_version_id,render_job_id,kind,object_uri,sha256,mime_type,byte_size) SELECT video_id,manifest_version_id,id,'mp4','private://ci/worker.mp4',repeat('c',64),'video/mp4',1 FROM cadas_video.render_jobs WHERE idempotency_key='ci-queue-job'; RESET ROLE;"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "SELECT set_config('app.worker_context_payload',json_build_object('audience','cadas-video-worker','workerId','worker-ci-2','expiresAt',extract(epoch FROM clock_timestamp())::bigint+60)::text,false); SELECT set_config('app.worker_context_signature',encode(public.hmac(convert_to(current_setting('app.worker_context_payload',false),'UTF8'),decode(repeat('cd',32),'hex'),'sha256'),'hex'),false); SELECT cadas_video.finish_render_job(id,'worker-ci-2',true,NULL,0) FROM cadas_video.render_jobs WHERE idempotency_key='ci-queue-job';"
           psql -h localhost -U postgres -d cadas_video_test -v ON_ERROR_STOP=1 -c "DO \$do\$ BEGIN IF (SELECT count(*) FROM cadas_video.artifacts WHERE object_uri='private://ci/worker.mp4') <> 1 THEN RAISE EXCEPTION 'Signed worker artifact insert failed'; END IF; IF (SELECT count(*) FROM cadas_video.render_job_attempts WHERE status='succeeded' AND worker_id='worker-ci-2') <> 1 THEN RAISE EXCEPTION 'Worker success attempt history missing'; END IF; END \$do\$;"
+      - name: Verify signed API context expiry and legacy compatibility
+        env:
+          DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/cadas_video_test
+        run: node scripts/api-context-expiry-smoke.mjs
       - name: Exercise durable AI authoring queue, budget controls and private RLS
         env:
           DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/cadas_video_test
@@ -406,6 +412,14 @@ jobs:
           OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
         run: |
           node dist-worker/worker/queue-e2e-smoke.js
+      - name: Verify live S3 SigV4 rejection boundaries
+        env:
+          OBJECT_STORAGE_ENDPOINT: http://localhost:9000
+          OBJECT_STORAGE_BUCKET: cadas-worker-ci
+          OBJECT_STORAGE_REGION: us-east-1
+          OBJECT_STORAGE_ACCESS_KEY: minioadmin
+          OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
+        run: node scripts/s3-sigv4-acceptance.mjs
       - name: Exercise API with PostgreSQL RLS and transactional outbox
         env:
           PGPASSWORD: postgres
@@ -413,3 +427,46 @@ jobs:
           OTHER_PROJECT_ID=$(psql -h localhost -U postgres -d cadas_video_test -Atc "SELECT id FROM cadas_video.projects WHERE code='RLS-B'")
           API_CONTEXT_SECRET=$(printf 'ab%.0s' {1..32})
           DATABASE_URL="postgres://cadas_video_runtime:runtime-test-password@localhost:5432/cadas_video_test" API_CONTEXT_SECRET="$API_CONTEXT_SECRET" API_TEST_OTHER_PROJECT_ID="$OTHER_PROJECT_ID" node dist-server/src/server/api-db-smoke.js
+
+
+  hyperframes-s3-player-e2e:
+    runs-on: ubuntu-24.04
+    needs: hyperframes-container-smoke
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install production and browser test dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm run worker:build
+          npm run player:build
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npx playwright install --with-deps chromium
+      - name: Download immutable HyperFrames render and QA evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: hyperframes-1080p-smoke
+          path: /tmp/cadas-hyperframes-smoke
+      - name: Start isolated MinIO for the continuous artifact pipeline
+        run: |
+          docker run -d --name cadas-minio-e2e -p 9000:9000 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin-ci-password pgsty/minio:RELEASE.2026-08-04T00-00-00Z server /data
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:9000/minio/health/live >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs cadas-minio-e2e
+          exit 1
+      - name: Verify HyperFrames → QA → S3 → Student Player in Chromium
+        env:
+          HYPERFRAMES_ARTIFACT_PATH: /tmp/cadas-hyperframes-smoke/hyperframes-smoke.mp4
+          OBJECT_STORAGE_ENDPOINT: http://localhost:9000
+          OBJECT_STORAGE_BUCKET: cadas-hyperframes-player-e2e
+          OBJECT_STORAGE_REGION: us-east-1
+          OBJECT_STORAGE_ACCESS_KEY: minioadmin
+          OBJECT_STORAGE_SECRET_KEY: minioadmin-ci-password
+        run: node scripts/hyperframes-s3-player-e2e.mjs
+      - name: Cleanup isolated MinIO
+        if: always()
+        run: docker rm -f cadas-minio-e2e || true

@@ -3966,3 +3966,125 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.43 — Wave 2 infrastructure and backend acceptance checkpoint (2026-12-24)
+
+### Git synchronization and baseline
+
+- The reported SHA `0a1061eea58b8111f04d61c5d98190345f53998b` is already the current `main` commit in GitHub. The reported local branch name `feat/animation-factory-wave` is not present as a GitHub branch.
+- The local-only `.github/workflows/infrastructure-acceptance.yml` was not present on GitHub `main`; the existing canonical workflow is `.github/workflows/ci.yml`.
+- A dedicated integration branch `infra/wave2-sigv4-backend-acceptance` was created from the exact `main` SHA. It carries the live SigV4 negative-acceptance additions and object-storage hardening; its exact-head CI must pass before the work is accepted.
+
+### Existing GitHub-hosted infrastructure evidence
+
+- Exact `main` push run #2124 / run ID `50510255760` on SHA `0a1061eea58b8111f04d61c5d98190345f53998b` completed SUCCESS with all 7 jobs passing.
+- The existing `database-migration-smoke` job already starts the pinned S3-compatible image `pgsty/minio:RELEASE.2026-08-04T00-00-00Z`, then runs `worker/queue-e2e-smoke.ts` with disposable PostgreSQL and a restricted worker login.
+- That job also runs `src/server/api-db-smoke.ts` against PostgreSQL RLS and transactional outbox. The API container smoke, renderer container smoke, HyperFrames container smoke, player browser smoke, and verify jobs also passed on the same SHA.
+- This proves the repository's GitHub-hosted MinIO-backed worker/API integration path on that exact commit. It supersedes the conclusion that local inability to pull the older `minio/minio` image means no GitHub-hosted MinIO path exists.
+
+### Remaining acceptance boundary
+
+- The existing queue E2E proves valid signed object-storage upload/download, checksum round-trip, durable worker rendering, artifact persistence and expired worker-lease recovery. It does **not** yet prove rejection of a wrong SigV4 signing key, stale SigV4 timestamp, or unauthenticated object read.
+- A stale SigV4 timestamp test is not described as an expired presigned URL: the current storage client uses Authorization-header SigV4, not query-string presigned URLs.
+- The existing HyperFrames smoke and worker S3 E2E are separate jobs. They do not yet prove one continuous HyperFrames → QA → S3 → Player acceptance path bound to the same artifact manifest.
+- Therefore B-10 remains PARTIAL pending the three negative SigV4 checks, and B-11 remains PARTIAL pending the continuous pipeline acceptance. Neither is promoted to PASS by the existing 7/7 CI result.
+
+### Backend hardening in progress
+
+- Review of `worker/object-storage.ts` identified edge cases in RFC3986 object-key encoding, NUL validation in `uriForKey`, endpoint query/fragment/embedded-credential acceptance, and `uploadFile` validation.
+- The integration branch adds those hardenings, deterministic clock injection for stale-signature testing, focused unit tests, and a live MinIO SigV4 acceptance script wired into the existing database/worker CI job.
+- API and worker remain in the same active repository. No separate obsolete `cadas-app-backend` repository is brought into scope.
+
+### Safety and disposition
+
+- No production credentials, production database, production writes, deployment, merge, or publication are involved.
+- The new branch and PR are an integration candidate only. Exact-head CI and the resulting negative SigV4 evidence determine acceptance.
+- Current disposition: existing main CI 7/7 PASS; API/worker/MinIO integration PASS on that SHA; SigV4 negative acceptance and continuous HyperFrames-to-Player E2E remain pending.
+
+
+### API context-expiry migration synchronization correction
+
+- A GitHub repository audit found that `main` contained migrations 0001–0014 only; the reported local migration 0015 was not synchronized despite the local report claiming a 15-migration pass.
+- Added `db/migrations/0015_app_context_expiry.sql` to this integration branch. It rejects malformed or expired `expiresAt` claims while preserving the documented compatibility behavior for signed legacy claims that omit `expiresAt`.
+- Added the migration to both fresh-apply and replay sequences in `.github/workflows/ci.yml`.
+- Added `scripts/api-context-expiry-smoke.mjs` to test expired rejection, future acceptance, legacy acceptance, and malformed-claim rejection against the disposable PostgreSQL database.
+- The exact-head CI for these changes is pending. The earlier main run #2124 validated only the 14 migrations present on its tested commit; it must not be cited as proof of migration 0015.
+
+
+### API runtime context expiry binding
+
+- Updated `src/server/api.ts` so every newly signed transaction-local API actor context carries `expiresAt` as an epoch-seconds value 120 seconds in the future.
+- This makes migration 0015's expiry enforcement apply to newly issued API contexts rather than only to synthetic acceptance claims.
+- Existing API PostgreSQL smoke now exercises the new claim shape as part of the same disposable database job. The separate expiry smoke retains coverage for expired, future, legacy-without-expiry, and malformed claims.
+- Exact-head CI is required before this runtime change or migration 0015 is marked PASS.
+
+
+## 24.44 — Exact-head Wave 2 CI closure and continuous pipeline gate (2026-12-24)
+
+### Exact-head acceptance
+
+- PR #101 exact head `8bb1f7e3ac5bb651dce889b5b701b9962179c76d`, run #2326 / 51584194036, completed SUCCESS with all 7 jobs passing.
+- `database-migration-smoke` passed migration 0001–0015 fresh apply and replay, signed API context expiry/legacy compatibility, AI queue/RLS checks, MinIO-backed durable worker E2E and expired-lease recovery, live SigV4 negative acceptance, and API PostgreSQL RLS/outbox smoke.
+- API container, FFmpeg renderer container, HyperFrames renderer container, AI authoring worker container, full verify suite, and Player/G04 Chromium smoke also passed.
+- This closes B-10 on GitHub-hosted MinIO for the Authorization-header SigV4 checks exercised by the workflow. It does not assert query-string presigned URL coverage.
+
+### B-11 continuous artifact path
+
+- Added `scripts/hyperframes-s3-player-e2e.mjs` and workflow job `hyperframes-s3-player-e2e`.
+- The new job consumes the immutable MP4 and QA evidence artifact produced by `hyperframes-container-smoke`, re-runs FFprobe/full-decode and CADAS post-render QA, uploads the exact MP4 and QA evidence to disposable MinIO, downloads both with SHA-256 verification, builds the student Player from the downloaded MP4, and exercises the package in Chromium.
+- The acceptance asserts one manifest hash and one artifact hash survive S3 round-trip and Player packaging, validates mismatch rejection, checks the checkpoint answer is saved locally, and verifies the parent postMessage bridge events.
+- This job is a real continuous HyperFrames → QA → S3 → Player acceptance path. It is a CI acceptance fixture, not an academic approval or human trial gate.
+- The new job depends on `hyperframes-container-smoke`; it is expected to run as part of the same PR workflow. Its result is pending until the latest exact-head run completes.
+
+### Backend disposition
+
+- Migration 0015 and API context expiry passed on exact head #2326.
+- API, worker, RLS, durable queue, object storage, and container builds all passed the exact-head workflow.
+- No production credentials, production database, deployment, or release publication used.
+- PR #101 remains open/unmerged; `main` remains unchanged.
+
+
+## 24.45 — Wave 2 B-11 continuous pipeline acceptance PASS (2026-12-24)
+
+### Exact-head CI result
+
+- PR #101 head `0ee834bf3d1432f00b3c9e030901030574ddeaa1`.
+- Run #2339 / 51593922249 completed SUCCESS: **8/8 jobs PASS**.
+- All seven established gates passed: `verify`, `renderer-container-smoke`, `api-container-smoke`, `player-browser-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, and `hyperframes-container-smoke`.
+- The new `hyperframes-s3-player-e2e` job also passed on the same exact head.
+
+### B-11 evidence
+
+- The immutable HyperFrames MP4 artifact was consumed from the HyperFrames container job.
+- The source MP4 passed FFprobe, full decode, and CADAS post-render QA.
+- A browser-compatible VP8/Opus WebM student-delivery artifact was generated from that source and independently passed FFprobe, full decode, and CADAS post-render QA.
+- Both source MP4 and delivery WebM, plus QA evidence, were uploaded to disposable GitHub-runner MinIO using SigV4.
+- The delivery WebM and QA evidence were downloaded and checksum-verified; an intentionally incorrect expected SHA-256 was rejected.
+- The manifest hash and source-render/artifact hashes were retained in the QA envelope and Player package provenance. The Player video hash exactly matched the final S3 delivery artifact hash.
+- Chromium loaded the actual WebM Player package, exercised the checkpoint, persisted the answer locally, and verified the parent bridge events.
+- No production storage, production credentials, or production database was used. The temporary MinIO container was removed by the workflow cleanup step.
+
+### Exact artifact identities from run #2339
+
+- Manifest SHA-256: `ae1b36652ddb911af4d1ab406c76aa7e4d44b2e00bb557b847ec4607b033a2b7`
+- HyperFrames source MP4 SHA-256: `b71ccea068c27f6b87d800d2b83a876eb8432015dc1d2eff0f466dd1441acea0`
+- S3/Player WebM SHA-256: `6cf8270f7a4c5fd03b4585adff4e6145fa5a5254112f1139632c01175aa318db`
+- QA evidence SHA-256: `af5ad2c91f2d92efea40696f79b059f92653ca911bc2328b7b03314bedf2e984`
+- Player video SHA-256 equals the S3/Player WebM SHA-256; one checkpoint was exercised.
+
+### Root-cause corrections retained
+
+- Pinned the new browser acceptance job to Ubuntu 24.04 because Playwright 1.56.1 does not support the then-current Ubuntu 26.04 runner image.
+- The source HyperFrames MP4 codec was not decodable by the pinned Chromium build. Rather than weakening browser acceptance, the workflow now creates and independently audits a VP8/Opus WebM delivery derivative and tracks both source and delivery hashes.
+- The local test server now supports byte-range requests required for browser media loading.
+- Corrected newline serialization in the generated Player JSON/bootstrap files so the browser consumes valid package data.
+- Player package provenance carries source manifest hash, source-render hash, final delivery artifact URI/hash, and QA report hash.
+
+### Final disposition
+
+- B-10: PASS — live GitHub-hosted MinIO SigV4 positive and negative acceptance.
+- B-11: PASS — continuous HyperFrames → QA → S3 → Player Chromium acceptance.
+- API/database backend: PASS — migration 0015, expiring signed API actor contexts, RLS/outbox, durable worker queue and recovery all pass exact-head CI.
+- Technical Wave 2 CI: **8/8 PASS on exact head**.
+- PR #101 remains open and unmerged. `main` remains unchanged; no deployment, release publication, or production writes were performed.

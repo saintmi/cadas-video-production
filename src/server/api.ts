@@ -75,7 +75,8 @@ async function actorFor(client: PoolClient, identity: VerifiedIdentity): Promise
 }
 function signedContext(identity: VerifiedIdentity, userId: string | null, isPlatformAdmin: boolean, secret: string): { payload: string; signature: string } {
   if (!/^(?:[a-f0-9]{2}){32,}$/i.test(secret)) throw new Error("API_CONTEXT_SECRET must be at least 32 bytes encoded as hex.");
-  const payload = JSON.stringify({ issuer: identity.issuer, subject: identity.subject, userId, platformAdmin: isPlatformAdmin });
+  const expiresAt = Math.floor(Date.now() / 1000) + 120;
+  const payload = JSON.stringify({ issuer: identity.issuer, subject: identity.subject, userId, platformAdmin: isPlatformAdmin, expiresAt });
   const signature = createHmac("sha256", Buffer.from(secret, "hex")).update(payload).digest("hex");
   return { payload, signature };
 }
