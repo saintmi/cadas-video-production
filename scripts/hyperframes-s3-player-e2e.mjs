@@ -109,15 +109,30 @@ async function main() {
 
     await mkdir(packageDir, { recursive: true });
     const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", "lesson.mp4"]);
-    server = createServer((request, response) => {
+    server = createServer(async (request, response) => {
       const pathname = new URL(request.url || "/", "http://127.0.0.1").pathname;
       const name = pathname === "/" ? "parent.html" : path.basename(pathname);
       if (!allowed.has(name)) { response.writeHead(404).end(); return; }
+      const filePath = path.join(packageDir, name);
+      const fileInfo = await stat(filePath);
       const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", mp4: "video/mp4", webm: "video/webm" };
-      response.setHeader("content-type", types[name.split(".").pop()] || "application/octet-stream");
-      const stream = createReadStream(path.join(packageDir, name));
-      stream.on("error", () => { if (!response.headersSent) response.writeHead(404); response.end(); });
-      stream.pipe(response);
+      const headers = { "content-type": types[name.split(".").pop()] || "application/octet-stream", "accept-ranges": "bytes" };
+      const range = request.headers.range;
+      if (range) {
+        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        if (!match) { response.writeHead(416, { "content-range": "bytes */" + fileInfo.size }).end(); return; }
+        const start = match[1] ? Number(match[1]) : 0;
+        const end = match[2] ? Math.min(Number(match[2]), fileInfo.size - 1) : fileInfo.size - 1;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= fileInfo.size) {
+          response.writeHead(416, { "content-range": "bytes */" + fileInfo.size }).end();
+          return;
+        }
+        response.writeHead(206, { ...headers, "content-length": String(end - start + 1), "content-range": "bytes " + start + "-" + end + "/" + fileInfo.size });
+        createReadStream(filePath, { start, end }).pipe(response);
+        return;
+      }
+      response.writeHead(200, { ...headers, "content-length": String(fileInfo.size) });
+      createReadStream(filePath).pipe(response);
     });
     await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
     const address = server.address();
@@ -142,7 +157,7 @@ async function main() {
       if (video.readyState >= 1) return resolve();
       const timer = setTimeout(() => reject(new Error("Player video metadata did not load.")), 30000);
       video.addEventListener("loadedmetadata", () => { clearTimeout(timer); resolve(); }, { once: true });
-      video.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Browser could not load the HyperFrames MP4 artifact.")); }, { once: true });
+      video.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Browser could not load the HyperFrames MP4 artifact; mediaErrorCode=" + (video.error?.code ?? "none") + "; mediaErrorMessage=" + (video.error?.message ?? "none") + "; canPlayType=" + video.canPlayType('video/mp4; codecs=avc1.640028, mp4a.40.2'))); }, { once: true });
       video.load();
     }));
     await frame.locator("#student-name").fill("CI Student");
