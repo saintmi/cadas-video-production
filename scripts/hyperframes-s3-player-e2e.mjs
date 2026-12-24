@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
+import { spawn } from "node:child_process";
 import { createReadStream } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -23,6 +24,13 @@ async function hashFile(filePath) {
   });
   return hash.digest("hex");
 }
+async function run(binary, args) {
+  await new Promise((resolve, reject) => {
+    const child = spawn(binary, args, { stdio: "inherit", shell: false });
+    child.once("error", reject);
+    child.once("exit", code => code === 0 ? resolve() : reject(new Error(binary + " exited with code " + code)));
+  });
+}
 function hashJson(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
@@ -33,7 +41,7 @@ async function main() {
   ensure(info.isFile() && info.size > 0, "HyperFrames source artifact is missing or empty.");
   const work = await mkdtemp(path.join(os.tmpdir(), "cadas-hf-s3-player-"));
   const packageDir = path.join(work, "player-package");
-  const downloadedVideo = path.join(work, "roundtrip.mp4");
+  const downloadedVideo = path.join(work, "roundtrip.webm");
   const downloadedQa = path.join(work, "qa-roundtrip.json");
   const bucket = process.env.OBJECT_STORAGE_BUCKET;
   const storage = new S3ObjectStorage({
@@ -47,7 +55,7 @@ async function main() {
   let server;
   try {
     const media = await auditMediaFile(sourceVideo);
-    const qa = auditRenderedMedia({
+    const sourceQa = auditRenderedMedia({
       expectedWidth: 1920,
       expectedHeight: 1080,
       expectedDurationMs: 6000,
@@ -58,14 +66,35 @@ async function main() {
       audioPeakDbfs: media.audioPeakDbfs,
       audioSilenceRatio: media.audioSilenceRatio
     });
-    ensure(media.sha256, "Post-render audit did not produce an artifact SHA-256.");
-    ensure(qa.status === "PASS", "CADAS post-render QA failed: " + JSON.stringify(qa.findings));
+    ensure(media.sha256, "HyperFrames post-render audit did not produce an artifact SHA-256.");
+    ensure(sourceQa.status === "PASS", "HyperFrames post-render QA failed: " + JSON.stringify(sourceQa.findings));
+
+    // The source renderer emits MP4, while the student Chromium runtime requires a codec it can decode.
+    // Preserve the original MP4 and create a separately audited WebM delivery artifact for the Player.
+    const playerVideo = path.join(work, "lesson.webm");
+    await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", sourceVideo, "-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "4M", "-c:a", "libopus", "-b:a", "128k", playerVideo]);
+    const playerMedia = await auditMediaFile(playerVideo);
+    const playerQa = auditRenderedMedia({
+      expectedWidth: 1920,
+      expectedHeight: 1080,
+      expectedDurationMs: 6000,
+      probe: playerMedia.probe,
+      fullDecodeSucceeded: playerMedia.fullDecodeSucceeded,
+      blackFrameCount: playerMedia.blackFrameCount,
+      frozenFrameCount: playerMedia.frozenFrameCount,
+      audioPeakDbfs: playerMedia.audioPeakDbfs,
+      audioSilenceRatio: playerMedia.audioSilenceRatio
+    });
+    ensure(playerMedia.sha256, "Student delivery transcode did not produce an artifact SHA-256.");
+    ensure(playerQa.status === "PASS", "Student delivery WebM QA failed: " + JSON.stringify(playerQa.findings));
 
     await storage.createBucket();
-    const artifactKey = "hyperframes-player-e2e/" + (process.env.GITHUB_RUN_ID || "local") + "/lesson.mp4";
-    const uploaded = await storage.uploadFile(sourceVideo, artifactKey, "video/mp4");
-    ensure(uploaded.sha256 === media.sha256, "S3 upload checksum differs from the audited HyperFrames artifact.");
-    ensure(uploaded.byteSize === info.size, "S3 upload byte size differs from the audited HyperFrames artifact.");
+    const prefix = "hyperframes-player-e2e/" + (process.env.GITHUB_RUN_ID || "local");
+    const sourceUpload = await storage.uploadFile(sourceVideo, prefix + "/source-render.mp4", "video/mp4");
+    const playerUpload = await storage.uploadFile(playerVideo, prefix + "/lesson.webm", "video/webm");
+    ensure(sourceUpload.sha256 === media.sha256, "S3 source-render checksum differs from the audited HyperFrames artifact.");
+    ensure(playerUpload.sha256 === playerMedia.sha256, "S3 Player artifact checksum differs from the audited WebM.");
+    ensure(sourceUpload.byteSize === info.size, "S3 source-render byte size differs from the HyperFrames artifact.");
 
     const manifest = {
       schemaVersion: "1.0.0",
@@ -85,30 +114,40 @@ async function main() {
         { id: "scene-recap", title: "Penutup", learningObjective: "Mengulang inti materi.", startMs: 5000, endMs: 6000, narrationText: "Sampai jumpa.", expectedWordsPerMinute: 125, pauseMs: 0, canvaPage: 3, requiredVisualTerms: [], academicCheckIds: ["ci-check"] }
       ],
       academicChecks: [{ id: "ci-check", claim: "Fixture integrasi pipeline CI.", sourceReference: "CI integration fixture", category: "concept", decision: "verified", verificationMethod: "deterministic", evidence: "Deterministic pipeline acceptance fixture." }],
-      assets: [{ id: "rendered-video", kind: "video", uri: uploaded.uri, sha256: uploaded.sha256, durationMs: 6000, width: 1920, height: 1080 }]
+      assets: [
+        { id: "source-render-mp4", kind: "video", uri: sourceUpload.uri, sha256: sourceUpload.sha256, durationMs: 6000, width: 1920, height: 1080 },
+        { id: "student-player-webm", kind: "video", uri: playerUpload.uri, sha256: playerUpload.sha256, durationMs: 6000, width: 1920, height: 1080 }
+      ]
     };
     const manifestHash = hashJson(manifest);
-    const artifactHash = uploaded.sha256;
-    const qaEnvelope = { schemaVersion: 1, status: qa.status, manifestHash, artifactHash, artifactUri: uploaded.uri, byteSize: uploaded.byteSize, media, qa };
+    const sourceRenderHash = sourceUpload.sha256;
+    const artifactHash = playerUpload.sha256;
+    const qaEnvelope = {
+      schemaVersion: 1,
+      status: "PASS",
+      manifestHash,
+      sourceRender: { uri: sourceUpload.uri, sha256: sourceRenderHash, media, qa: sourceQa },
+      playerArtifact: { uri: playerUpload.uri, sha256: artifactHash, byteSize: playerUpload.byteSize, media: playerMedia, qa: playerQa }
+    };
     const qaBytes = Buffer.from(JSON.stringify(qaEnvelope, null, 2) + "\n");
-    const qaUpload = await storage.uploadBytes(qaBytes, "hyperframes-player-e2e/" + (process.env.GITHUB_RUN_ID || "local") + "/qa-" + manifestHash + ".json", "application/json");
+    const qaUpload = await storage.uploadBytes(qaBytes, prefix + "/qa-" + manifestHash + ".json", "application/json");
 
-    await storage.download(uploaded.uri, downloadedVideo, artifactHash);
+    await storage.download(playerUpload.uri, downloadedVideo, artifactHash);
     await storage.download(qaUpload.uri, downloadedQa, qaUpload.sha256);
-    ensure(await hashFile(downloadedVideo) === artifactHash, "Downloaded S3 artifact does not match the manifest artifact hash.");
+    ensure(await hashFile(downloadedVideo) === artifactHash, "Downloaded Player artifact does not match the manifest artifact hash.");
     const roundTripQa = JSON.parse(await readFile(downloadedQa, "utf8"));
-    ensure(roundTripQa.manifestHash === manifestHash && roundTripQa.artifactHash === artifactHash, "QA evidence lost manifest/artifact identity during S3 round-trip.");
+    ensure(roundTripQa.manifestHash === manifestHash && roundTripQa.playerArtifact.sha256 === artifactHash && roundTripQa.sourceRender.sha256 === sourceRenderHash, "QA evidence lost source-render, manifest, or Player-artifact identity during S3 round-trip.");
 
     let wrongHashRejected = false;
     try {
-      await storage.download(uploaded.uri, path.join(work, "must-not-exist.mp4"), "0".repeat(64));
+      await storage.download(playerUpload.uri, path.join(work, "must-not-exist.webm"), "0".repeat(64));
     } catch (error) {
       wrongHashRejected = String(error?.message || error).includes("checksum mismatch");
     }
     ensure(wrongHashRejected, "S3 download accepted an artifact with a mismatched expected checksum.");
 
     await mkdir(packageDir, { recursive: true });
-    const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", "lesson.mp4"]);
+    const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", "lesson.mp4", "lesson.webm"]);
     server = createServer(async (request, response) => {
       const pathname = new URL(request.url || "/", "http://127.0.0.1").pathname;
       const name = pathname === "/" ? "parent.html" : path.basename(pathname);
@@ -144,11 +183,13 @@ async function main() {
     ensure(player.checkpointCount === 1, "Player package did not preserve the manifest checkpoint.");
     const publicLesson = JSON.parse(await readFile(path.join(packageDir, "lesson.json"), "utf8"));
     publicLesson.sourceManifestHash = manifestHash;
-    publicLesson.sourceArtifactUri = uploaded.uri;
+    publicLesson.sourceArtifactUri = playerUpload.uri;
+    publicLesson.sourceRenderSha256 = sourceRenderHash;
     publicLesson.qaReportSha256 = qaUpload.sha256;
     await writeFile(path.join(packageDir, "lesson.json"), JSON.stringify(publicLesson, null, 2) + "\\n");
     const playerConfig = JSON.parse(await readFile(path.join(packageDir, "player-config.json"), "utf8"));
     await writeFile(path.join(packageDir, "player-data.js"), "window.CADAS_LESSON = " + JSON.stringify(publicLesson) + ";\\nwindow.CADAS_PLAYER_CONFIG = " + JSON.stringify(playerConfig) + ";\\n");
+    ensure(publicLesson.sourceRenderSha256 === sourceRenderHash, "Player package lost the original HyperFrames render hash.");
     ensure(publicLesson.sourceManifestHash === manifestHash, "Player package lost the source manifest identity.");
     ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
     ensure(publicLesson.qaReportSha256 === qaUpload.sha256, "Player package lost the exact QA evidence hash.");
@@ -189,7 +230,7 @@ async function main() {
 
     console.log(JSON.stringify({
       status: "PASS",
-      pipeline: ["HyperFrames MP4", "FFprobe/full-decode + CADAS post-render QA", "S3 SigV4 upload", "S3 checksum-verified download", "student Player package", "Chromium checkpoint + local progress + parent bridge"],
+      pipeline: ["HyperFrames MP4", "source MP4 FFprobe/full-decode + CADAS QA", "VP8/Opus WebM delivery transcode", "delivery WebM FFprobe/full-decode + CADAS QA", "S3 SigV4 upload of source + Player artifacts + QA evidence", "S3 checksum-verified download", "student Player package with source manifest/render hashes", "Chromium checkpoint + local progress + parent bridge"],
       manifestHash,
       artifactHash,
       qaHash: qaUpload.sha256,
