@@ -4108,3 +4108,34 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - PR #102 has passed its exact-head CI and is eligible for the final pre-merge documentation check.
 - No production database, production credentials, production storage, deployment, or publication was used.
 - This entry records technical CI evidence only; it does not declare actual instructional lessons academically approved or production-released.
+
+
+## 24.48 — G04-M05 / G04-M06 session-map production rebuild (2026-12-25)
+
+### Source and session authority
+- Academic mapping remains pinned to `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`.
+- The maintained student-safe session map is the single session-level authority. H01–H03 are topic clusters, not final session counts.
+- G04-M05 allocation: 2 cycles, 6 online sessions, 2 manual clinics; six separately addressable online video segments.
+- G04-M06 allocation: 1 cycle, 3 online sessions, 1 manual clinic; three separately addressable online video segments.
+
+### G04-M05 rebuild
+- PR #105: [Rebuild G04-M05 package from canonical session map](https://github.com/saintmi/cadas-video-production/pull/105), head `53e4f32c142da3529990e31c7323263de2e4dec2`.
+- Replaced the historical HOLD/superseded package with a candidate matrix for all six online sessions, matching the canonical guided HTML IDs, independent prompts and transfer prompts.
+- Removed the out-of-scope student-facing `2/3 > 3/5` comparison. Keep it teacher-side only as a warning that numerator-only comparison is invalid for different denominators.
+- Preserve the concrete tenths/hundredths boundary for decimal/percent. `NO_VALID_SHORTCUT` remains the student-instruction decision.
+- Existing Canva M05 candidates were inspected for text content: one contains an unnecessary cross-multiplication checkpoint; another includes unlike-denominator addition/subtraction and unrelated HTML-authoring material. Neither is accepted as a production source.
+- A new editable 12-page Canva draft generation was requested from the rebuilt session outline; the design job is asynchronous. Its output must be inspected before any visual gate is marked PASS.
+- Actual WAV, subtitle, integrated HTML and final MP4/WebM are not yet present in the rebuilt package. Audio, synchronization, render, final manifest and artifact-hash gates remain blocked until those assets exist.
+
+### G04-M06 rebuild
+- PR #106: [Rebuild G04-M06 package from canonical session map](https://github.com/saintmi/cadas-video-production/pull/106), head `e5ae2c5324981dc960fcb9ed6a701a111871c9a6`.
+- Replaced the historical two-video HOLD/superseded outline with three session-specific online video/HTML handoffs for length, mass, and concrete area/volume.
+- Rechecked canonical independent and transfer tasks: 4 m → cm; 250 cm → m + cm; 3 kg 250 g → g; 1,250 g vs 1 kg 200 g; 12 square tiles; and 3×5 vs 2×8 unit cubes.
+- Preserve actual measurement data and tool resolution for estimates; do not invent a universal tolerance.
+- `NO_VALID_SHORTCUT` remains the student-instruction decision.
+
+### QA and release boundary
+- The M05 and M06 PRs are documentation/candidate-specification changes only; they do not claim that actual media assets have passed QA.
+- Automated technical candidate work must continue without teacher/student trials as development blockers. Academic/release approval remains a distinct decision.
+- No production database, paid voice generation, production storage, deployment, remote upload, or YouTube publication was used or authorized.
+- Run exact-head CI for PR #105 and #106, then continue with actual page export inspection, narration/audio, subtitle sync, integrated HTML checkpoint E2E, MP4/WebM full-decode QA, immutable manifest and SHA-256 evidence.
