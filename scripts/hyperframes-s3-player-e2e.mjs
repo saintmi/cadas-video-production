@@ -186,9 +186,9 @@ async function main() {
     publicLesson.sourceArtifactUri = playerUpload.uri;
     publicLesson.sourceRenderSha256 = sourceRenderHash;
     publicLesson.qaReportSha256 = qaUpload.sha256;
-    await writeFile(path.join(packageDir, "lesson.json"), JSON.stringify(publicLesson, null, 2) + "\\n");
+    await writeFile(path.join(packageDir, "lesson.json"), JSON.stringify(publicLesson, null, 2) + "\n");
     const playerConfig = JSON.parse(await readFile(path.join(packageDir, "player-config.json"), "utf8"));
-    await writeFile(path.join(packageDir, "player-data.js"), "window.CADAS_LESSON = " + JSON.stringify(publicLesson) + ";\\nwindow.CADAS_PLAYER_CONFIG = " + JSON.stringify(playerConfig) + ";\\n");
+    await writeFile(path.join(packageDir, "player-data.js"), "window.CADAS_LESSON = " + JSON.stringify(publicLesson) + ";\nwindow.CADAS_PLAYER_CONFIG = " + JSON.stringify(playerConfig) + ";\n");
     ensure(publicLesson.sourceRenderSha256 === sourceRenderHash, "Player package lost the original HyperFrames render hash.");
     ensure(publicLesson.sourceManifestHash === manifestHash, "Player package lost the source manifest identity.");
     ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
