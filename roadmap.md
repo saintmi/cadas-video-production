@@ -4010,3 +4010,11 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Added the migration to both fresh-apply and replay sequences in `.github/workflows/ci.yml`.
 - Added `scripts/api-context-expiry-smoke.mjs` to test expired rejection, future acceptance, legacy acceptance, and malformed-claim rejection against the disposable PostgreSQL database.
 - The exact-head CI for these changes is pending. The earlier main run #2124 validated only the 14 migrations present on its tested commit; it must not be cited as proof of migration 0015.
+
+
+### API runtime context expiry binding
+
+- Updated `src/server/api.ts` so every newly signed transaction-local API actor context carries `expiresAt` as an epoch-seconds value 120 seconds in the future.
+- This makes migration 0015's expiry enforcement apply to newly issued API contexts rather than only to synthetic acceptance claims.
+- Existing API PostgreSQL smoke now exercises the new claim shape as part of the same disposable database job. The separate expiry smoke retains coverage for expired, future, legacy-without-expiry, and malformed claims.
+- Exact-head CI is required before this runtime change or migration 0015 is marked PASS.
