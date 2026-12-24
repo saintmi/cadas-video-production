@@ -3966,3 +3966,38 @@ ACTIVE — local technical pilot.
 NOT YET VERIFIED — completion of the actual G04-M05 instructional video and its full evidence package.
 
 A synthetic smoke MP4, Docker image, or successful renderer invocation must not be reported as a completed lesson video. No production release or publication approval is implied by this section.
+
+
+## 24.43 — Wave 2 infrastructure and backend acceptance checkpoint (2026-12-24)
+
+### Git synchronization and baseline
+
+- The reported SHA `0a1061eea58b8111f04d61c5d98190345f53998b` is already the current `main` commit in GitHub. The reported local branch name `feat/animation-factory-wave` is not present as a GitHub branch.
+- The local-only `.github/workflows/infrastructure-acceptance.yml` was not present on GitHub `main`; the existing canonical workflow is `.github/workflows/ci.yml`.
+- A dedicated integration branch `infra/wave2-sigv4-backend-acceptance` was created from the exact `main` SHA. It carries the live SigV4 negative-acceptance additions and object-storage hardening; its exact-head CI must pass before the work is accepted.
+
+### Existing GitHub-hosted infrastructure evidence
+
+- Exact `main` push run #2124 / run ID `50510255760` on SHA `0a1061eea58b8111f04d61c5d98190345f53998b` completed SUCCESS with all 7 jobs passing.
+- The existing `database-migration-smoke` job already starts the pinned S3-compatible image `pgsty/minio:RELEASE.2026-08-04T00-00-00Z`, then runs `worker/queue-e2e-smoke.ts` with disposable PostgreSQL and a restricted worker login.
+- That job also runs `src/server/api-db-smoke.ts` against PostgreSQL RLS and transactional outbox. The API container smoke, renderer container smoke, HyperFrames container smoke, player browser smoke, and verify jobs also passed on the same SHA.
+- This proves the repository's GitHub-hosted MinIO-backed worker/API integration path on that exact commit. It supersedes the conclusion that local inability to pull the older `minio/minio` image means no GitHub-hosted MinIO path exists.
+
+### Remaining acceptance boundary
+
+- The existing queue E2E proves valid signed object-storage upload/download, checksum round-trip, durable worker rendering, artifact persistence and expired worker-lease recovery. It does **not** yet prove rejection of a wrong SigV4 signing key, stale SigV4 timestamp, or unauthenticated object read.
+- A stale SigV4 timestamp test is not described as an expired presigned URL: the current storage client uses Authorization-header SigV4, not query-string presigned URLs.
+- The existing HyperFrames smoke and worker S3 E2E are separate jobs. They do not yet prove one continuous HyperFrames → QA → S3 → Player acceptance path bound to the same artifact manifest.
+- Therefore B-10 remains PARTIAL pending the three negative SigV4 checks, and B-11 remains PARTIAL pending the continuous pipeline acceptance. Neither is promoted to PASS by the existing 7/7 CI result.
+
+### Backend hardening in progress
+
+- Review of `worker/object-storage.ts` identified edge cases in RFC3986 object-key encoding, NUL validation in `uriForKey`, endpoint query/fragment/embedded-credential acceptance, and `uploadFile` validation.
+- The integration branch adds those hardenings, deterministic clock injection for stale-signature testing, focused unit tests, and a live MinIO SigV4 acceptance script wired into the existing database/worker CI job.
+- API and worker remain in the same active repository. No separate obsolete `cadas-app-backend` repository is brought into scope.
+
+### Safety and disposition
+
+- No production credentials, production database, production writes, deployment, merge, or publication are involved.
+- The new branch and PR are an integration candidate only. Exact-head CI and the resulting negative SigV4 evidence determine acceptance.
+- Current disposition: existing main CI 7/7 PASS; API/worker/MinIO integration PASS on that SHA; SigV4 negative acceptance and continuous HyperFrames-to-Player E2E remain pending.
