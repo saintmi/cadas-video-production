@@ -4043,3 +4043,48 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - API, worker, RLS, durable queue, object storage, and container builds all passed the exact-head workflow.
 - No production credentials, production database, deployment, or release publication used.
 - PR #101 remains open/unmerged; `main` remains unchanged.
+
+
+## 24.45 — Wave 2 B-11 continuous pipeline acceptance PASS (2026-12-24)
+
+### Exact-head CI result
+
+- PR #101 head `0ee834bf3d1432f00b3c9e030901030574ddeaa1`.
+- Run #2339 / 51593922249 completed SUCCESS: **8/8 jobs PASS**.
+- All seven established gates passed: `verify`, `renderer-container-smoke`, `api-container-smoke`, `player-browser-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, and `hyperframes-container-smoke`.
+- The new `hyperframes-s3-player-e2e` job also passed on the same exact head.
+
+### B-11 evidence
+
+- The immutable HyperFrames MP4 artifact was consumed from the HyperFrames container job.
+- The source MP4 passed FFprobe, full decode, and CADAS post-render QA.
+- A browser-compatible VP8/Opus WebM student-delivery artifact was generated from that source and independently passed FFprobe, full decode, and CADAS post-render QA.
+- Both source MP4 and delivery WebM, plus QA evidence, were uploaded to disposable GitHub-runner MinIO using SigV4.
+- The delivery WebM and QA evidence were downloaded and checksum-verified; an intentionally incorrect expected SHA-256 was rejected.
+- The manifest hash and source-render/artifact hashes were retained in the QA envelope and Player package provenance. The Player video hash exactly matched the final S3 delivery artifact hash.
+- Chromium loaded the actual WebM Player package, exercised the checkpoint, persisted the answer locally, and verified the parent bridge events.
+- No production storage, production credentials, or production database was used. The temporary MinIO container was removed by the workflow cleanup step.
+
+### Exact artifact identities from run #2339
+
+- Manifest SHA-256: `ae1b36652ddb911af4d1ab406c76aa7e4d44b2e00bb557b847ec4607b033a2b7`
+- HyperFrames source MP4 SHA-256: `b71ccea068c27f6b87d800d2b83a876eb8432015dc1d2eff0f466dd1441acea0`
+- S3/Player WebM SHA-256: `6cf8270f7a4c5fd03b4585adff4e6145fa5a5254112f1139632c01175aa318db`
+- QA evidence SHA-256: `af5ad2c91f2d92efea40696f79b059f92653ca911bc2328b7b03314bedf2e984`
+- Player video SHA-256 equals the S3/Player WebM SHA-256; one checkpoint was exercised.
+
+### Root-cause corrections retained
+
+- Pinned the new browser acceptance job to Ubuntu 24.04 because Playwright 1.56.1 does not support the then-current Ubuntu 26.04 runner image.
+- The source HyperFrames MP4 codec was not decodable by the pinned Chromium build. Rather than weakening browser acceptance, the workflow now creates and independently audits a VP8/Opus WebM delivery derivative and tracks both source and delivery hashes.
+- The local test server now supports byte-range requests required for browser media loading.
+- Corrected newline serialization in the generated Player JSON/bootstrap files so the browser consumes valid package data.
+- Player package provenance carries source manifest hash, source-render hash, final delivery artifact URI/hash, and QA report hash.
+
+### Final disposition
+
+- B-10: PASS — live GitHub-hosted MinIO SigV4 positive and negative acceptance.
+- B-11: PASS — continuous HyperFrames → QA → S3 → Player Chromium acceptance.
+- API/database backend: PASS — migration 0015, expiring signed API actor contexts, RLS/outbox, durable worker queue and recovery all pass exact-head CI.
+- Technical Wave 2 CI: **8/8 PASS on exact head**.
+- PR #101 remains open and unmerged. `main` remains unchanged; no deployment, release publication, or production writes were performed.
