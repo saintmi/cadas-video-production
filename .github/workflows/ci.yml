@@ -430,7 +430,7 @@ jobs:
 
 
   hyperframes-s3-player-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: hyperframes-container-smoke
     steps:
       - uses: actions/checkout@v4
