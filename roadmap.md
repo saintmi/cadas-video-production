@@ -4139,3 +4139,13 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Automated technical candidate work must continue without teacher/student trials as development blockers. Academic/release approval remains a distinct decision.
 - No production database, paid voice generation, production storage, deployment, remote upload, or YouTube publication was used or authorized.
 - Run exact-head CI for PR #105 and #106, then continue with actual page export inspection, narration/audio, subtitle sync, integrated HTML checkpoint E2E, MP4/WebM full-decode QA, immutable manifest and SHA-256 evidence.
+
+
+### CI completion and Canva candidate QA update — 2026-12-25
+- PR #105 exact-head run #2350 / 51680825005: **8/8 PASS** (verify, API, renderer, HyperFrames, browser player, AI worker, disposable database/RLS, full S3→Player E2E).
+- PR #106 exact-head run #2349 / 51680747025: **8/8 PASS** on updated head `86eb67488ea358987c77449bade4ace9843dabe4`; M06 videoCount metadata and thematic plan reconciled to 3 session segments.
+- Both E2E jobs completed the explicit “Restore Playwright Chromium browser cache” step and the browser E2E. Check exact cache-hit logs separately before asserting warm cache restored; step completion alone is not a cache-hit proof.
+- M05 Canva candidate `DAHeroCiceI` was structurally audited. Slides 1, 3–11 are content-aligned at the text/model level. Slide 2 needs an explicit canonical 5-of-6 prompt. Slide 12 incorrectly shades 65/100 (six full rows plus five extra cells) instead of 60/100. Temporary edit was cancelled; no accidental edit was saved.
+- A corrected second Canva design job has been started; final page-by-page visual/readability audit is still pending because thumbnail previews were not accessible in the review channel. No pixel-level visual PASS is claimed.
+- M05 actual audio, subtitle synchronization, M05 HTML, render, media QA and final artifact hashes remain NOT CREATED. CI's synthetic renderer/E2E proves the pipeline, not a completed M05 lesson.
+- No teacher/student pilot was used as a development blocker. No paid voice generation, deployment, production storage, production DB, upload or YouTube publication.
