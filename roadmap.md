@@ -4108,3 +4108,42 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - PR #102 has passed its exact-head CI and is eligible for the final pre-merge documentation check.
 - No production database, production credentials, production storage, deployment, or publication was used.
 - This entry records technical CI evidence only; it does not declare actual instructional lessons academically approved or production-released.
+
+
+
+## 24.47 — PR #103 post-merge CI, cache warm-up audit, and production-readiness boundary (2026-12-25)
+
+### Mainline integration and exact-head verification
+- PR #103, "Speed up HyperFrames S3 Player E2E dependency setup", was squash-merged after owner authorization.
+- Main merge commit: `631ff73631243af5713a2363c83578af2704b4b6`.
+- Post-merge CI run #2346 / run ID `51676622992` completed SUCCESS with **8/8 jobs PASS** on that exact main SHA.
+- The eight passing jobs were `verify`, `player-browser-smoke`, `renderer-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, `hyperframes-container-smoke`, `api-container-smoke`, and `hyperframes-s3-player-e2e`.
+- The continuous E2E report returned `status: PASS`; it exercised source MP4 FFprobe/full-decode and CADAS QA, VP8/Opus WebM delivery transcode and independent QA, S3 SigV4 upload/download with checksum verification, Student Player package provenance, and Chromium checkpoint/local-progress/parent-bridge behavior.
+- Temporary MinIO was removed by the job cleanup. No production database, credentials, storage, deployment, or publication was used.
+
+### CI cache warm-up evidence and next performance gate
+- npm cache restored successfully (about 46 MB).
+- The first post-merge Playwright cache lookup was a cold miss, as expected for a new cache key. Chromium, headless shell and Playwright FFmpeg were installed; the job then saved the Playwright cache successfully with key `playwright-Linux-9f48d9ad5782166e5021c67247a9d3ed9f5d618b6032218e1e37a83ab2b04ba5-1.56.1` (279,642,726 bytes, about 267 MiB).
+- This run proves cache creation, not yet a warm Playwright restore or a measured speedup. The next exact-main CI run must show `Cache restored successfully` for that Playwright key. Record cold/warm job durations from the same job and runner class before claiming a quantified improvement.
+- The E2E job still performs `apt-get update` / FFmpeg installation and pulls the disposable MinIO image. These remain potential setup-time contributors; do not remove or weaken them without an equivalent reproducible environment and full E2E proof.
+- Maintenance warnings observed: several Actions v4 references report Node.js 20 deprecation (forced to Node.js 24 by the runner); npm also reports deprecated ESLint and transitive `punycode` / `url.parse` usage. These warnings did not fail CI but require a compatibility/dependency review before changing action majors or dependency versions.
+
+### Production-readiness audit — technical pipeline vs actual lesson
+- Technical pipeline status: **PASS** for the exact main commit above. This is not evidence that an actual instructional lesson video has been produced or released.
+- G04-M05 dossier README currently records: mapping `SOURCE_PINNED`; material `NEEDS_SOURCE_AUDIT`; method `NEEDS_DISCOVERY`; theme `PROPOSED`; video/session `NEEDS_CHAPTER_DESIGN`; HTML/media `NOT_STARTED`.
+- G04-M05 `outputs/production/` currently contains the production-package outline only. No chapter `qa/` directory or final lesson media/evidence package was present in the inspected main tree.
+- The CI HyperFrames MP4 is a synthetic smoke fixture. It validates the renderer and transport pipeline, not the real G04-M05 lesson, approved Canva page mapping, Charon narration, transcript/subtitle synchronization, instructional checkpoints, or final student delivery.
+- Therefore actual G04-M05 lesson production remains **NOT READY / NOT VERIFIED**. The next technical production slice is to finish source-claim audit and method discovery, complete the chapter learning design/storyboard, bind visual assets and narration to immutable source IDs/hashes, then run the pre-render and post-render QA contract against the actual lesson candidate.
+- Candidate generation and safe technical handoff must not be blocked by teacher/student trials or human academic sign-off during development. Any separate owner-controlled publication/release decision remains distinct from technical candidate completion; no publication is implied here.
+
+### Governance/documentation drift found
+- `docs/operations/BLOCKER-REGISTER.md` still identifies 2026-12-17 and an obsolete main SHA / six-job CI snapshot at its header. Its current-status header must be refreshed against current main before it is used as an operational dashboard.
+- `docs/operations/OPERATIONS-HANDOFF.md` also contains dated 2026-12-12/14 production and deployment statements. Verify live Vercel/Voice Studio/YouTube status before relying on those statements.
+- `production/standards/VIDEO-FACTORY-QA.md` remains the canonical QA contract. Keep automated candidate QA, technical integrity, optional owner review, and publication authorization as separate states; never treat synthetic fixtures or CI PASS as real lesson approval.
+
+### Next execution order
+1. Run the next main CI and confirm the Playwright cache is restored from the key created by #2346; record warm-run timings and compare only like-for-like jobs.
+2. Review and update the blocker-register current-status header so it points to current main and CI #2346, while preserving older dated entries as historical evidence.
+3. Audit G04-M05 source claims, raw materials, methods, thematic concept and storyboard against the pinned source and curriculum mapping.
+4. Produce an immutable real-lesson candidate package and run the complete pre-render/post-render audit, including actual narration/audio, page/scene mapping, subtitles, checkpoints, media integrity, manifest and hashes.
+5. Keep production database migration, paid AI generation, external storage provisioning, deployment, remote upload and YouTube publication separately gated; none is authorized by this CI result.

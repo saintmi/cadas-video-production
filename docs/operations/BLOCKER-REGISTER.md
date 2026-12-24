@@ -1,3 +1,13 @@
+# Current status addendum — 2026-12-25
+
+**Current main:** `631ff73631243af5713a2363c83578af2704b4b6` (PR #103 merged).
+**Latest post-merge CI:** [#2346 / 51676622992 — SUCCESS, 8/8 jobs](https://github.com/saintmi/cadas-video-production/actions/runs/51676622992). This validates the current technical CI gates on the exact main commit, including disposable PostgreSQL/RLS, MinIO/SigV4, renderer, HyperFrames, API, AI worker, browser player, and continuous HyperFrames → QA → S3 → Student Player E2E.
+**Cache follow-up:** npm cache restored; Playwright cache was created and saved (279,642,726 bytes) during the first post-merge run. Warm Playwright restore and comparative timing remain pending a subsequent run.
+**Production boundary:** technical CI PASS does not mean an actual instructional lesson is ready or released. G04-M05 remains at source-audit/method-discovery/design stage in its dossier; the synthetic HyperFrames smoke is not a real lesson. No production database, paid AI generation, production storage, deployment, remote media upload, or YouTube publication is authorized by this CI evidence.
+**Known documentation drift:** the dated historical entries below are retained as audit history; use this addendum and the linked current roadmap/CI for current technical status. This header is the current snapshot, not a rewrite of historical evidence.
+
+---
+
 # CADAS Video — Blocker Register and Release Audit
 
 **Last reviewed:** 2026-12-17 22:00 +08:00  
