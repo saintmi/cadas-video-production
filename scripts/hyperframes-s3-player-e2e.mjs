@@ -1,0 +1,185 @@
+import { createHash } from "node:crypto";
+import { createServer } from "node:http";
+import { createReadStream } from "node:fs";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { chromium } from "playwright";
+import { S3ObjectStorage } from "../dist-worker/worker/object-storage.js";
+import { auditMediaFile } from "../dist-worker/worker/audit.js";
+import { auditRenderedMedia } from "../dist-worker/src/domain/post-render-audit.js";
+import { buildPlayerPackage } from "../dist-player/src/player/build.js";
+
+function ensure(condition, message) {
+  if (!condition) throw new Error(message);
+}
+async function hashFile(filePath) {
+  const hash = createHash("sha256");
+  await new Promise((resolve, reject) => {
+    const stream = createReadStream(filePath);
+    stream.on("data", chunk => hash.update(chunk));
+    stream.once("error", reject);
+    stream.once("end", resolve);
+  });
+  return hash.digest("hex");
+}
+function hashJson(value) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+async function main() {
+  const sourceVideo = process.env.HYPERFRAMES_ARTIFACT_PATH || "/tmp/cadas-hyperframes-smoke/hyperframes-smoke.mp4";
+  const info = await stat(sourceVideo);
+  ensure(info.isFile() && info.size > 0, "HyperFrames source artifact is missing or empty.");
+  const work = await mkdtemp(path.join(os.tmpdir(), "cadas-hf-s3-player-"));
+  const packageDir = path.join(work, "player-package");
+  const downloadedVideo = path.join(work, "roundtrip.mp4");
+  const downloadedQa = path.join(work, "qa-roundtrip.json");
+  const bucket = process.env.OBJECT_STORAGE_BUCKET;
+  const storage = new S3ObjectStorage({
+    endpoint: process.env.OBJECT_STORAGE_ENDPOINT,
+    bucket,
+    region: process.env.OBJECT_STORAGE_REGION || "us-east-1",
+    accessKey: process.env.OBJECT_STORAGE_ACCESS_KEY,
+    secretKey: process.env.OBJECT_STORAGE_SECRET_KEY
+  });
+  let browser;
+  let server;
+  try {
+    const media = await auditMediaFile(sourceVideo);
+    const qa = auditRenderedMedia({
+      expectedWidth: 1920,
+      expectedHeight: 1080,
+      expectedDurationMs: 6000,
+      probe: media.probe,
+      fullDecodeSucceeded: media.fullDecodeSucceeded,
+      blackFrameCount: media.blackFrameCount,
+      frozenFrameCount: media.frozenFrameCount,
+      audioPeakDbfs: media.audioPeakDbfs,
+      audioSilenceRatio: media.audioSilenceRatio
+    });
+    ensure(media.sha256, "Post-render audit did not produce an artifact SHA-256.");
+    ensure(qa.status === "PASS", "CADAS post-render QA failed: " + JSON.stringify(qa.findings));
+
+    await storage.createBucket();
+    const artifactKey = "hyperframes-player-e2e/" + (process.env.GITHUB_RUN_ID || "local") + "/lesson.mp4";
+    const uploaded = await storage.uploadFile(sourceVideo, artifactKey, "video/mp4");
+    ensure(uploaded.sha256 === media.sha256, "S3 upload checksum differs from the audited HyperFrames artifact.");
+    ensure(uploaded.byteSize === info.size, "S3 upload byte size differs from the audited HyperFrames artifact.");
+
+    const manifest = {
+      schemaVersion: "1.0.0",
+      projectId: "CADAS-HYPERFRAMES-E2E",
+      videoId: "CADAS-HYPERFRAMES-S3-PLAYER-E2E",
+      title: "CADAS HyperFrames to Student Player E2E",
+      learnerLevel: "SD Kelas 4",
+      aspectRatio: "16:9",
+      width: 1920,
+      height: 1080,
+      sourceRevision: process.env.GITHUB_SHA || "local",
+      scriptRevision: "hyperframes-s3-player-e2e-v1",
+      targetDurationMs: 6000,
+      scenes: [
+        { id: "scene-title", title: "Pembuka", learningObjective: "Mengenali materi.", startMs: 0, endMs: 2000, narrationText: "Belajar bersama CADAS.", expectedWordsPerMinute: 125, pauseMs: 0, canvaPage: 1, requiredVisualTerms: [], academicCheckIds: ["ci-check"] },
+        { id: "scene-place-value", title: "Nilai tempat", learningObjective: "Memahami nilai tempat.", startMs: 2000, endMs: 5000, narrationText: "Mari memahami nilai tempat.", expectedWordsPerMinute: 125, pauseMs: 0, canvaPage: 2, requiredVisualTerms: [], academicCheckIds: ["ci-check"], checkpoint: { id: "checkpoint-place-value", prompt: "Apa yang kamu pelajari dari contoh ini?", atMs: 3000, maxResponseChars: 300, answerMustRemainHidden: true, forbiddenAnswerTerms: [] } },
+        { id: "scene-recap", title: "Penutup", learningObjective: "Mengulang inti materi.", startMs: 5000, endMs: 6000, narrationText: "Sampai jumpa.", expectedWordsPerMinute: 125, pauseMs: 0, canvaPage: 3, requiredVisualTerms: [], academicCheckIds: ["ci-check"] }
+      ],
+      academicChecks: [{ id: "ci-check", claim: "Fixture integrasi pipeline CI.", sourceReference: "CI integration fixture", category: "concept", decision: "verified", verificationMethod: "deterministic", evidence: "Deterministic pipeline acceptance fixture." }],
+      assets: [{ id: "rendered-video", kind: "video", uri: uploaded.uri, sha256: uploaded.sha256, durationMs: 6000, width: 1920, height: 1080 }]
+    };
+    const manifestHash = hashJson(manifest);
+    const artifactHash = uploaded.sha256;
+    const qaEnvelope = { schemaVersion: 1, status: qa.status, manifestHash, artifactHash, artifactUri: uploaded.uri, byteSize: uploaded.byteSize, media, qa };
+    const qaBytes = Buffer.from(JSON.stringify(qaEnvelope, null, 2) + "\n");
+    const qaUpload = await storage.uploadBytes(qaBytes, "hyperframes-player-e2e/" + (process.env.GITHUB_RUN_ID || "local") + "/qa-" + manifestHash + ".json", "application/json");
+
+    await storage.download(uploaded.uri, downloadedVideo, artifactHash);
+    await storage.download(qaUpload.uri, downloadedQa, qaUpload.sha256);
+    ensure(await hashFile(downloadedVideo) === artifactHash, "Downloaded S3 artifact does not match the manifest artifact hash.");
+    const roundTripQa = JSON.parse(await readFile(downloadedQa, "utf8"));
+    ensure(roundTripQa.manifestHash === manifestHash && roundTripQa.artifactHash === artifactHash, "QA evidence lost manifest/artifact identity during S3 round-trip.");
+
+    let wrongHashRejected = false;
+    try {
+      await storage.download(uploaded.uri, path.join(work, "must-not-exist.mp4"), "0".repeat(64));
+    } catch (error) {
+      wrongHashRejected = String(error?.message || error).includes("checksum mismatch");
+    }
+    ensure(wrongHashRejected, "S3 download accepted an artifact with a mismatched expected checksum.");
+
+    const player = await buildPlayerPackage({ manifest, videoPath: downloadedVideo, outputDir: packageDir, parentOrigin: "http://127.0.0.1" });
+    ensure(player.videoSha256 === artifactHash, "Player package video hash does not match the S3 artifact hash.");
+    ensure(player.checkpointCount === 1, "Player package did not preserve the manifest checkpoint.");
+    const publicLesson = JSON.parse(await readFile(path.join(packageDir, "lesson.json"), "utf8"));
+    ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
+    ensure(await hashFile(path.join(packageDir, publicLesson.videoFileName)) === artifactHash, "Player package copied a different video artifact.");
+
+    const parentHtml = `<!doctype html><meta charset="utf-8"><script>window.cadasMessages=[];window.addEventListener("message",e=>{if(e.origin===location.origin)window.cadasMessages.push(e.data)});</script><iframe id="player" src="/index.html" style="width:100%;height:900px"></iframe>`;
+    await writeFile(path.join(packageDir, "parent.html"), parentHtml);
+    const allowed = new Set(["parent.html", "index.html", "player.js", "player-data.js", "player.css", "lesson.json", "player-config.json", publicLesson.videoFileName]);
+    server = createServer((request, response) => {
+      const pathname = new URL(request.url || "/", "http://127.0.0.1").pathname;
+      const name = pathname === "/" ? "parent.html" : path.basename(pathname);
+      if (!allowed.has(name)) { response.writeHead(404).end(); return; }
+      const types = { html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", mp4: "video/mp4", webm: "video/webm" };
+      response.setHeader("content-type", types[name.split(".").pop()] || "application/octet-stream");
+      const stream = createReadStream(path.join(packageDir, name));
+      stream.on("error", () => { if (!response.headersSent) response.writeHead(404); response.end(); });
+      stream.pipe(response);
+    });
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    const address = server.address();
+    ensure(address && typeof address !== "string", "Player test server failed to bind.");
+    const origin = "http://127.0.0.1:" + address.port;
+    browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+    const page = await browser.newPage();
+    await page.goto(origin, { waitUntil: "load" });
+    const frame = page.frameLocator("#player");
+    await frame.locator("#lesson-title").waitFor({ state: "visible" });
+    await frame.locator("#lesson-video").evaluate(video => new Promise((resolve, reject) => {
+      if (video.readyState >= 1) return resolve();
+      const timer = setTimeout(() => reject(new Error("Player video metadata did not load.")), 30000);
+      video.addEventListener("loadedmetadata", () => { clearTimeout(timer); resolve(); }, { once: true });
+      video.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Browser could not load the HyperFrames MP4 artifact.")); }, { once: true });
+      video.load();
+    }));
+    await frame.locator("#student-name").fill("CI Student");
+    await frame.locator("#student-class").fill("4A");
+    await frame.locator("#start-button").click();
+    await frame.locator("#player-panel").waitFor({ state: "visible" });
+    await frame.locator("#lesson-video").evaluate(video => {
+      video.pause();
+      video.currentTime = 3.2;
+      video.dispatchEvent(new Event("timeupdate"));
+    });
+    await frame.locator("#checkpoint-panel").waitFor({ state: "visible" });
+    await frame.locator("#checkpoint-answer").fill("Saya memahami contoh nilai tempat.");
+    await frame.locator("#submit-answer").click();
+    const stored = await frame.locator("body").evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("cadas-video-progress:")).map(key => JSON.parse(localStorage.getItem(key))));
+    ensure(stored.length === 1 && Boolean(stored[0].answers["checkpoint-place-value"]), "Player did not persist the checkpoint answer locally.");
+    const messages = await page.evaluate(() => window.cadasMessages.map(item => item.type));
+    ensure(messages.includes("CADAS_VIDEO_STARTED"), "Parent bridge did not receive the player start event.");
+    ensure(messages.includes("CADAS_VIDEO_CHECKPOINT_REQUIRED"), "Parent bridge did not receive the checkpoint-required event.");
+    ensure(messages.includes("CADAS_VIDEO_CHECKPOINT_ANSWER"), "Parent bridge did not receive the checkpoint-answer event.");
+
+    console.log(JSON.stringify({
+      status: "PASS",
+      pipeline: ["HyperFrames MP4", "FFprobe/full-decode + CADAS post-render QA", "S3 SigV4 upload", "S3 checksum-verified download", "student Player package", "Chromium checkpoint + local progress + parent bridge"],
+      manifestHash,
+      artifactHash,
+      qaHash: qaUpload.sha256,
+      playerHash: player.videoSha256,
+      checkpointCount: player.checkpointCount,
+      browserMessages: messages
+    }, null, 2));
+  } finally {
+    if (browser) await browser.close();
+    if (server) await new Promise(resolve => server.close(resolve));
+    await rm(work, { recursive: true, force: true });
+  }
+}
+
+main().catch(error => {
+  console.error(JSON.stringify({ status: "FAIL", error: String(error?.stack || error) }));
+  process.exitCode = 1;
+});
