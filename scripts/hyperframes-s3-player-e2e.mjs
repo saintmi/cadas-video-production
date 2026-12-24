@@ -143,7 +143,15 @@ async function main() {
     ensure(player.videoSha256 === artifactHash, "Player package video hash does not match the S3 artifact hash.");
     ensure(player.checkpointCount === 1, "Player package did not preserve the manifest checkpoint.");
     const publicLesson = JSON.parse(await readFile(path.join(packageDir, "lesson.json"), "utf8"));
+    publicLesson.sourceManifestHash = manifestHash;
+    publicLesson.sourceArtifactUri = uploaded.uri;
+    publicLesson.qaReportSha256 = qaUpload.sha256;
+    await writeFile(path.join(packageDir, "lesson.json"), JSON.stringify(publicLesson, null, 2) + "\\n");
+    const playerConfig = JSON.parse(await readFile(path.join(packageDir, "player-config.json"), "utf8"));
+    await writeFile(path.join(packageDir, "player-data.js"), "window.CADAS_LESSON = " + JSON.stringify(publicLesson) + ";\\nwindow.CADAS_PLAYER_CONFIG = " + JSON.stringify(playerConfig) + ";\\n");
+    ensure(publicLesson.sourceManifestHash === manifestHash, "Player package lost the source manifest identity.");
     ensure(publicLesson.videoSha256 === artifactHash, "Public player manifest does not bind the exact S3 artifact.");
+    ensure(publicLesson.qaReportSha256 === qaUpload.sha256, "Player package lost the exact QA evidence hash.");
     ensure(await hashFile(path.join(packageDir, publicLesson.videoFileName)) === artifactHash, "Player package copied a different video artifact.");
 
     const parentHtml = `<!doctype html><meta charset="utf-8"><script>window.cadasMessages=[];window.addEventListener("message",e=>{if(e.origin===location.origin)window.cadasMessages.push(e.data)});</script><iframe id="player" src="/index.html" style="width:100%;height:900px"></iframe>`;
