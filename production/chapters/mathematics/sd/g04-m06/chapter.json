@@ -25,7 +25,7 @@
     "thematicConcept": "thematic-concept.md"
   },
   "designDecisions": {
-    "videoCount": "PROPOSED_2",
+    "videoCount": "PROPOSED_3",
     "onlineSessionCount": "ALLOCATED_3",
     "manualSessionCount": "ALLOCATED_1",
     "sessionCycleCount": 1,
