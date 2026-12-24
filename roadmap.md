@@ -4001,3 +4001,12 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - No production credentials, production database, production writes, deployment, merge, or publication are involved.
 - The new branch and PR are an integration candidate only. Exact-head CI and the resulting negative SigV4 evidence determine acceptance.
 - Current disposition: existing main CI 7/7 PASS; API/worker/MinIO integration PASS on that SHA; SigV4 negative acceptance and continuous HyperFrames-to-Player E2E remain pending.
+
+
+### API context-expiry migration synchronization correction
+
+- A GitHub repository audit found that `main` contained migrations 0001–0014 only; the reported local migration 0015 was not synchronized despite the local report claiming a 15-migration pass.
+- Added `db/migrations/0015_app_context_expiry.sql` to this integration branch. It rejects malformed or expired `expiresAt` claims while preserving the documented compatibility behavior for signed legacy claims that omit `expiresAt`.
+- Added the migration to both fresh-apply and replay sequences in `.github/workflows/ci.yml`.
+- Added `scripts/api-context-expiry-smoke.mjs` to test expired rejection, future acceptance, legacy acceptance, and malformed-claim rejection against the disposable PostgreSQL database.
+- The exact-head CI for these changes is pending. The earlier main run #2124 validated only the 14 migrations present on its tested commit; it must not be cited as proof of migration 0015.
