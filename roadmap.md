@@ -4186,3 +4186,141 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Concept images created during planning are reference candidates only, not approved lesson assets; mathematical correctness must be independently reviewed.
 - Next gate: inventory the existing eight-style registry and lesson/content schemas, then define and validate the canonical external-generator production-package contract.
 - Use `main` as the authoritative branch and require exact-SHA CI evidence for implementation changes. No production release or provider spending is authorized by this roadmap entry.
+
+
+## 15. Kota Numeria — visual direction from owner reference (2026-12-26)
+
+### Product decision
+
+- Adopt the supplied **CADAS Kota Numeria Wordless Teaser** as a preferred visual reference for child-facing adventure storytelling.
+- Core visual language: colorful 2D pixel-art side-scrolling adventure, explorable fantasy environments, memorable friendly mascot/companion characters, environmental puzzles, landmarks, and mostly wordless visual storytelling.
+- Treat this as a visual direction/reference, not as authorization to replace the existing eight-style system or to assume it is already one of the eight registered styles.
+- Audit the existing eight style IDs and definitions first. The current repository inventory surfaced a reusable theme library but did not yet expose a single authoritative eight-style registry. Locate the canonical source before mapping Numeria to a slot. Do not rename, remove, collapse, or silently add style IDs.
+- Keep the two school-explanation styles intact: 2D Educational Explainer and 3D Educational Explainer. Numeria can provide the narrative/game-world wrapper, characters, locations, missions, and metaphors; exact formulas, labels, graphs, worked steps, and instructional captions remain deterministic overlays.
+- The learning objective and academic sequence remain authoritative. Adventure visuals must not obscure the explanation, create misleading mathematical metaphors, or reduce readability.
+
+### Numeria implementation workstream
+
+1. Inspect the existing theme library, creative style registry, prompt templates, reference assets, and all eight style definitions.
+2. Produce a Numeria World Bible: world map/regions, visual rules, palette, lighting, environment motifs, camera rules, and prohibited visual defects.
+3. Produce a Character Bible: mascot/companion identity, proportions, expressions, animation states, turnaround/reference sheet, and continuity constraints.
+4. Define reusable environment/object reference briefs and per-scene asset bindings with provenance, hashes, and versioning.
+5. Define a provider-neutral adventure storyboard contract: mission, learning objective, scene beat, interaction metaphor, narration, visual prompt, negative prompt, deterministic overlays, and learner checkpoint.
+6. Pilot one short mathematics lesson using the Numeria wrapper while preserving a clean instructional layer. Validate both 2D and 3D school-explanation modes without assuming one is universally better.
+7. Compare external AI video providers using the same canonical package; assess character consistency, motion, prompt adherence, rights, availability, and effective cost per accepted minute.
+8. Run existing media, academic, accessibility, and Student Player QA before any student delivery.
+
+### Current status / evidence
+
+- Owner-provided teaser is the visual reference; no binary teaser or extracted frames are committed to the repository by this roadmap update.
+- Numeria style mapping to the eight-style registry is pending inventory and owner confirmation.
+- Character/world bible, provider tests, and final reference assets are not yet complete.
+- No provider generation spend or production release is authorized by this entry.
+- Continue using `main` as the authoritative integration branch; exact-SHA CI evidence is required for code changes.
+
+
+### Registry inventory follow-up — 2026-12-26
+
+- Audited recursive repository trees on `main` for `cadas-video-production`, `cadas-cara-cerdas`, and `The-Forgotten-Forest-Grade-9`, and inspected the video-production creative theme library and production README.
+- No authoritative eight-style visual registry was located in those repository inventories. The existing `src/creative/theme-library.mjs` is a reusable theme catalog, not the eight-style registry.
+- Recorded scope, evidence limits, and the required source-recovery gate in [Eight-Style Registry Inventory Audit](production/theme-library/eight-style-registry-inventory-audit.md).
+- **Gate remains HOLD:** do not infer the eight style names/IDs, do not add Numeria as style nine, and do not map it to a style slot until the owner-approved canonical source (design document, Canva deck, prompt registry, or configuration export) is recovered.
+- GitHub code search is not indexed for these repositories; zero search hits are not treated as proof of absence. The audit conclusion is limited to recursive path inventories and directly inspected source files.
+- Exact-SHA CI run #2364 passed 8/8 on `9eeb6c21b0314b6f6a28d7caef7ebaee1956d9cc`. This validates the tested code/media pipeline only; it does not close the style-registry or visual-asset gates.
+
+
+### Canva source recovery and character continuity — 2026-12-26
+
+- Located the original Kota Numeria teaser Canva source via the previously recorded shortlink; resolved design ID: `DAHc6B9rq0M`. It is a one-page 1344×768 custom design, but the text reader reports unsupported page content and exposes no underlying video frames. Frame-level character verification remains open.
+- Read the available Numeria Canva lesson family: Studio Desain Numeria, Studio Rasa Numeria, Operasi Arsip Rahasia, Misi Besar Numeria, Festival Pola Numeria, Pabrik Paket Numeria, Ekspedisi Kota Presisi, Misi Gudang Numeria, and Detektif Data Numeria. These are lesson decks, not the eight-style visual registry; their eight-page counts are not evidence of eight visual styles.
+- Preserved the established character names **KURI** and **DIGI** in the Character Bible. Their species, appearance, role mapping, and fox/robot assignment remain unverified; do not infer them.
+- Updated [Eight-Style Registry Inventory Audit](production/theme-library/eight-style-registry-inventory-audit.md) with Canva evidence and the remaining source gates.
+- Continue the registry audit using the owner-approved original eight-style source. Keep Numeria as a candidate theme, not a ninth style. No character master art or provider spend until source frames and rights are verifiable.
+
+
+### Branch alignment and exact-SHA validation — 2026-12-26
+
+- The PR branch was one commit behind `main`; the intervening main commit contained G09R-M02 pilot storyboard/QA/package updates in separate paths.
+- Integrated current `main` into `feat/numeria-world-bible-roadmap` with a non-force merge commit. No file-path overlap occurred between the main commit and the Numeria PR changes; the branch is now ahead of `main` and not behind.
+- Branch alignment commit: `18e0869f720cc1379100462c195431f8577ccff7`.
+- Existing CI #2366 is still finishing the final HyperFrames → S3 → Player E2E job on its tested head. It is not treated as validation for the later merge commit.
+- Re-trigger exact-head CI after this roadmap commit; merge remains prohibited until the latest PR head has a complete green run and GitHub confirms mergeability.
+
+## 24.48 — Unified visual storytelling and production-engineering references (2026-12-27)
+
+### Reference audit
+
+Two owner-supplied references were reviewed as complementary design inputs:
+
+1. **Universal Anime Cinematic Universe V2.0** — a creative/storytelling framework emphasizing character and world identity locks, prop continuity, story and shot direction, reference-frame continuity, independently understandable shot prompts, and layered quality checks.
+2. **BigWiz 3D Story Studio 3.1** — a production-engineering toolkit with a local CLI/workflow, character and location reference management, storyboard/timeline conventions, media ingestion, production status checks, preflight, media screening, audio finishing, and delivery-oriented outputs.
+
+The BigWiz archive received static integrity checks: 17 Python files passed syntax compilation and 16 JSON files parsed successfully. These checks establish only static syntax/JSON validity; they do not establish complete runtime execution, provider connectivity, production reliability, or CADAS integration.
+
+### What CADAS may reuse
+
+- From the cinematic framework: canonical character/world bibles, identity and continuity locks, prop/location continuity, shot intent, reference-frame planning, standalone per-shot prompt construction, and layered visual/story QA.
+- From BigWiz: explicit character/location reference inventories, storyboard-to-timeline discipline, missing-asset/status detection, preflight checks, media integrity screening, audio QA/mastering concepts, provenance, and delivery checklists.
+- Keep these as reusable patterns and contracts. Do not copy assumptions that conflict with CADAS's instructional purpose, existing schemas, style registry, cost controls, or release policy.
+
+### Non-adoption constraints
+
+- BigWiz 3.1 is a **3D-oriented story-production toolkit**, not evidence of a universal 2D/3D style registry. Its 24 entries in `resources/styles.json` are BigWiz-specific 3D-oriented presets; they must not be imported as CADAS styles or used to replace the established eight-style system.
+- Do not impose BigWiz's human-plus-companion character-pair formula on every CADAS lesson. Character composition must follow the lesson's learning objective and the approved story brief.
+- Do not hard-code generic engagement rules (hook intervals, beat frequency, shot length, catchphrase, or fixed shot counts) as universal acceptance rules. Treat them as optional creative heuristics and test them against age, subject, lesson duration, cognitive load, and instructional purpose.
+- A cinematic prompt, reference image, or generated frame is not an authority for formulas, labels, answer keys, mathematical notation, or academic facts. Those remain sourced from canonical learning content and deterministic validation.
+- Fixed clip duration and shot-count guidance are planning defaults only. Actual duration and shot boundaries must follow narration, concept pacing, checkpoint placement, accessibility, and the learning objective.
+- Provider-specific or paid-generation execution remains subject to documented access, rights, budget limits, and explicit owner authorization. Static inspection of the toolkit does not authorize provider calls or spend.
+
+### CADAS target architecture — combined design
+
+1. **Creative Intelligence** — lesson intent, story concept, world bible, narrative mode, and creative direction.
+2. **Identity & World Engine** — canonical character/location/prop references, identity locks, continuity ledger, existing eight-style registry, and separate theme/world layers.
+3. **Storyboard & Prompt Compiler** — pedagogical scene purpose, shot plan, narration/dialogue, reference bindings, continuity notes, captions, timing targets, and provider-neutral prompts.
+4. **Media Production Engine** — provider adapters and/or manual provider workflow, deterministic 2D/3D instructional graphics, audio, media ingestion, normalization, and provenance.
+5. **Automated Audit & Backtest** — independent visual quality, readability/contrast, identity and scene continuity, narration/audio, duration, academic correctness, formula/label integrity, learning-objective alignment, and technical/media checks.
+6. **Renderer, Packaging & Delivery** — final video/HTML integration, manifests and hashes, subtitles, thumbnails and metadata, Student Player compatibility, and delivery evidence.
+
+The intended flow is:
+
+`Learning Brief + Canonical Academic Content` → `Creative/Instructional Direction` → `Style + World/Identity Selection` → `Storyboard + Narration + References` → `Provider-Neutral Production Package` → `Media Generation/Ingestion` → `Automated Audit + Backtest` → `Render/Package/Student Delivery`.
+
+### Narrative and instructional modes
+
+- Add **Cinematic Story Mode** as a narrative/production mode for story-led scenes. It is not a ninth visual style.
+- Add **Wordless Educational Mode** for visual storytelling with minimal or no narration/text where the concept can be communicated accurately through action, composition, and interaction. It must still include explicit learning objectives and independent academic validation.
+- Preserve **2D Educational Explainer** and **3D Educational Explainer** as dedicated instructional styles within the existing eight-style system.
+- Keep **Kota Numeria** as a theme/world layer, not a visual style or an additional registry entry.
+- Character names KURI and DIGI remain preserved. Their species, roles, and visual-feature mappings remain unverified until supported by authoritative source frames or owner-approved character references; do not infer or invent those attributes.
+
+### Automated audit and acceptance gates
+
+Each production candidate must produce machine-readable evidence with explicit PASS/FAIL/HOLD outcomes for:
+
+- **Visual integrity:** image sharpness/resolution, artifacts, composition, unwanted crops, frame consistency, and identity drift.
+- **Readability and visual comfort:** text size, contrast, legibility, safe placement, pacing, and avoidance of text over visually distorted/perspective surfaces.
+- **Continuity:** character, costume, prop, location, scene order, and reference-asset consistency.
+- **Academic integrity:** source traceability, terminology, formula/equation/label correctness, answer-key consistency, prerequisite coverage, and grade/learning-objective alignment.
+- **Narration and audio:** script-to-scene alignment, transcript/caption consistency, duration, clipping, silence, loudness, and intelligibility.
+- **Technical delivery:** media decode, duration/aspect ratio, manifest uniqueness and hashes, asset provenance, package completeness, Student Player compatibility, and browser E2E.
+
+A checklist alone is insufficient: every automated gate must identify its tested artifact/version, result, failure reason, and evidence location. A generated MP4 or a syntactically valid prompt is never sufficient for PASS. Human/teacher review may occur after the technical candidate is complete, but it must not become a development or technical-finalization blocker.
+
+### Execution sequence
+
+- **U1 — Reference and registry reconciliation:** locate the authoritative CADAS eight-style source and map its exact identifiers/definitions. Audit repository schemas and current style-selection code. Do not invent missing mappings or modify the eight entries while the source remains unresolved.
+- **U2 — Canonical creative contracts:** define versioned character/world/prop identity references, continuity ledger, narrative mode, scene intent, shot schema, and provider-neutral prompt contract.
+- **U3 — Educational production contract:** bind each scene to lesson objective, canonical academic source, narration/dialogue, visual explanation, checkpoint intent, duration target, captions, and reference assets.
+- **U4 — Audit/backtest contract:** define deterministic fixtures and machine-readable PASS/FAIL/HOLD reports for visual, readability, continuity, academic, audio, and delivery checks.
+- **U5 — Minimal vertical-slice pilot:** use one bounded lesson/scene sequence to test the contracts end-to-end with deterministic or already-authorized assets first; do not spend provider credits without explicit approval.
+- **U6 — Provider-neutral production integration:** adapt an economical provider or manual workflow only after verifying supported access, rights, terms, regional availability, output constraints, and cost. Keep fallback paths and do not couple canonical content to a vendor.
+- **U7 — Delivery acceptance:** run the complete pre-render, post-render, manifest/provenance, and Student Player E2E checks on the exact candidate artifact; record exact hashes and CI evidence.
+- **U8 — Scale only on evidence:** compare quality and effective cost per accepted learning minute. Do not scale based only on advertised style counts, free quotas, or successful file generation.
+
+### Current status and next gate
+
+- Reference review is complete at the document/archive inspection level. BigWiz static checks passed as stated above; runtime/provider integration has not been demonstrated.
+- The authoritative CADAS eight-style registry source is still **NOT LOCATED**. Style mapping remains HOLD; no style IDs or definitions are inferred from BigWiz's presets.
+- The combined six-layer architecture and the two narrative modes are roadmap design decisions, not claims that these components are already implemented.
+- Next gate: locate and reconcile the authoritative eight-style registry, then audit the current repository's style selection, creative/storyboard contracts, media adapters, and QA/backtest coverage against U1–U4.
+- This entry does not authorize a paid provider call, production release, deployment, publication, or merge of PR #110. Continue to require exact-SHA CI evidence for implementation changes.
