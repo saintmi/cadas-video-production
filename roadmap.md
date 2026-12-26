@@ -4489,3 +4489,8 @@ Added `src/creative/storyboard-contract.mjs`, declaration, and tests. It retains
 The new contract modules and deterministic regression tests are implemented. CI for the exact commit is the required technical PASS gate. Synthetic tests do not certify KURI/DIGI artwork, a real Numeria sequence, or a student-ready lesson. Those remain HOLD until the owner teaser frames and an actual lesson package are inspectable. No paid provider calls, generation, publishing, deployment, production DB writes, or style registry migration occurred.
 
 **ABSOLUTE RULE: NEVER CREATE A NEW BRANCH.** All changes are committed directly to existing `main`; no PR or branch is created. If direct write is blocked, stop and report.
+
+
+### U3/U4 CI hardening note — 2026-12-27
+
+The first implementation CI runs exposed strict TypeScript issues in the new test fixtures (implicit helper parameter types, fixture literal widening, and optional array access). These were corrected without weakening runtime contracts: storyboard helper parameters are explicitly typed, test fixture boundaries are explicitly narrowed, and optional identity access is guarded. The final code head for this correction is `054fe78980e8a1b3bb4904a182ef3536a97be5fc`; the next full CI run must validate that exact tree before U3/U4 can be called technical PASS.
