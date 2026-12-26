@@ -4227,3 +4227,12 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - **Gate remains HOLD:** do not infer the eight style names/IDs, do not add Numeria as style nine, and do not map it to a style slot until the owner-approved canonical source (design document, Canva deck, prompt registry, or configuration export) is recovered.
 - GitHub code search is not indexed for these repositories; zero search hits are not treated as proof of absence. The audit conclusion is limited to recursive path inventories and directly inspected source files.
 - Exact-SHA CI run #2364 passed 8/8 on `9eeb6c21b0314b6f6a28d7caef7ebaee1956d9cc`. This validates the tested code/media pipeline only; it does not close the style-registry or visual-asset gates.
+
+
+### Canva source recovery and character continuity — 2026-12-26
+
+- Located the original Kota Numeria teaser Canva source via the previously recorded shortlink; resolved design ID: `DAHc6B9rq0M`. It is a one-page 1344×768 custom design, but the text reader reports unsupported page content and exposes no underlying video frames. Frame-level character verification remains open.
+- Read the available Numeria Canva lesson family: Studio Desain Numeria, Studio Rasa Numeria, Operasi Arsip Rahasia, Misi Besar Numeria, Festival Pola Numeria, Pabrik Paket Numeria, Ekspedisi Kota Presisi, Misi Gudang Numeria, and Detektif Data Numeria. These are lesson decks, not the eight-style visual registry; their eight-page counts are not evidence of eight visual styles.
+- Preserved the established character names **KURI** and **DIGI** in the Character Bible. Their species, appearance, role mapping, and fox/robot assignment remain unverified; do not infer them.
+- Updated [Eight-Style Registry Inventory Audit](production/theme-library/eight-style-registry-inventory-audit.md) with Canva evidence and the remaining source gates.
+- Continue the registry audit using the owner-approved original eight-style source. Keep Numeria as a candidate theme, not a ninth style. No character master art or provider spend until source frames and rights are verifiable.
