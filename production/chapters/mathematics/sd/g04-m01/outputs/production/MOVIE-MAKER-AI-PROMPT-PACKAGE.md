@@ -1,0 +1,344 @@
+# G04-M01 — Movie Maker AI Production Prompt Package
+
+**Package ID:** `G04-M01-MOVIE-MAKER-AI`  
+**Revision:** 0.1.0 — production-preparation candidate  
+**Status:** `PREPARED_WITH_SOURCE_ALIGNMENT_HOLD`  
+**Chapter:** Matematika Reguler · Kelas 4 SD · Fase B  
+**Academic title:** Bilangan cacah sampai 10.000  
+**Student mission title:** Operasi Arsip Rahasia: Buka Kode Kota Numeria  
+**Prepared from:** current G04-M01 dossier and shared G04 session contracts on `main`  
+**Source dossier:** `raw-materials.md`, `references.md`, `thematic-concept.md`  
+**Session authority:** `../g04-shared/G04-SESSION-ARCHITECTURE.md` and `G04-SESSION-STUDENT-DELIVERY-MAP.md`
+
+> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. Resolve the explicit source-alignment holds in section 3 before generating final narration/video.
+
+---
+
+## 1. Source and academic lock
+
+### 1.1 Scope that must remain fixed
+
+G04-M01 covers only:
+
+1. Read and write whole numbers through 10,000, including internal and trailing zeroes.
+2. Determine digit value from place: ones, tens, hundreds, thousands, and the ten-thousands place for exactly 10,000.
+3. Compare and order numbers using place value from left to right.
+4. Compose and decompose numbers; accept mathematically equivalent decompositions when the task does not demand standard expanded form.
+5. Estimate quantities and judge reasonableness in context.
+
+**Out of scope:** addition, subtraction, multiplication, division, factors, and multiples as core M01 learning objectives. These belong to later G04 dossiers. Do not import content from the older broad Bab 1 A–I plan into this M01 package.
+
+### 1.2 Official source anchors
+
+- *Matematika untuk SD/MI Kelas IV*, Hobri dkk., Pusat Perbukuan, 2022, Bab 1 A–D, printed pages 4–27. Official PDF: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf
+- *Panduan Mata Pelajaran Matematika Fase A–F*, BSKAP/Kemendikdasmen, 2025, Fase B CP printed page 13; essential-material elaboration printed page 58 onward. Official PDF: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
+- CADAS mapping provenance is pinned in chapter references to `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The current production dossier/session map remains the active production authority.
+
+The textbook page crosswalk is verified at section-heading level; individual CADAS items, keys, hints, feedback, and every generated scene still require item-level audit. Do not claim full academic approval.
+
+### 1.3 Mathematical invariants
+
+- For 0–9,999, show four place columns: Ribuan, Ratusan, Puluhan, Satuan.
+- For exactly 10,000, visibly introduce a fifth column at the left: Puluh Ribuan. Show all five contributions:
+  `10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1`.
+- Never call 10,000 a four-digit number. Never render a leading zero in the ten-thousands column for four-digit examples.
+- Read 7.003 as “tujuh ribu tiga”; the two zeroes remain written as place holders but are not spoken as “nol nol”.
+- A digit's value is determined by its place. For 2.150, the 5 is in the tens place and has value 50.
+- Compare from the greatest place to the right; stop at the first different place. Do not teach comparison from the units digit.
+- Accept equivalent decomposition if the total value is preserved, e.g. 4.052 = 4.000 + 50 + 2 and 4.052 = 4.000 + 40 + 12 when the prompt permits a non-standard decomposition.
+- Nearest-hundred rounding in O3 is a CADAS-authored contextual estimation application, not a separate formal mastery competency attributed to the textbook. Midpoint cases remain excluded from scored mastery until a school convention/rubric is approved.
+- The approved method status is `NO_VALID_SHORTCUT` / `STANDARD_ROUTINE`; do not invent or market a “trik cepat”.
+
+---
+
+## 2. Creative direction and visual lock
+
+### 2.1 Layered direction
+
+- **World/theme:** `cadas-kota-numeria` (candidate theme).
+- **Visual language reference:** colorful 2D pixel-art side-scrolling adventure, derived from the owner-selected Numeria teaser direction. This is a visual reference, not a new registered CADAS style ID.
+- **Instructional mode:** `EXPLICIT_2D_EXPLAINER` for all exact mathematics and diagrams.
+- **Narrative mode:** short mission-based visual storytelling with voice-over. The story motivates the task; it never replaces explicit teaching.
+- **Legacy preset:** `adventure-quest` remains `UNMAPPED`. Do not resolve it to a guessed style or apply a fallback.
+- **Format:** horizontal 16:9, 1920×1080 master composition; keep all important content inside a generous mobile-safe central area. This is the chapter's slide-plan format, not a universal CADAS video default.
+- **Motion:** side-on camera for world travel; stable locked camera for number/place-value demonstrations. Use slow, purposeful movement and calm transitions.
+- **Palette:** bright, warm, optimistic; light backgrounds for teaching; navy/dark ink for text overlays; CADAS brand colors only as accents. Never put important equations on tilted paper, photographic textures, or perspective surfaces.
+- **World footage:** predominantly wordless. AI-generated footage must not contain legible text, digits, equations, symbols, labels, logos, subtitles, pseudo-writing, or UI.
+
+### 2.2 Character identity gate — do not bypass
+
+The chapter thematic draft refers to Nara as an archive guide. The shared Numeria character bible records KURI and DIGI as established character-name anchors, but their species, exact appearance, and roles have not been verified from the source teaser. The teaser frames have not yet been inspected.
+
+Therefore, for this prompt package:
+- Do not depict or invent Nara, KURI, DIGI, a fox, a robot, or any other character design.
+- Use an off-screen narrator/voice-over and animate only environments, packages, number cards, shelves, scanners, gates, and machines.
+- Do not create character turnaround sheets until the original Numeria teaser is available and inspected.
+- Once verified character reference sheets exist, they may be added as immutable references; do not redesign them per shot.
+
+### 2.3 Global visual prompt — append to every image/video prompt
+
+“Original CADAS Kota Numeria world, colorful 2D pixel-art side-scrolling adventure environment, crisp deliberate pixel clusters, consistent pixel scale, readable silhouettes, controlled jewel-tone palette, bright optimistic daylight, warm magical highlights, layered parallax depth, clear traversable ground plane, charming fantasy architecture, polished original indie adventure-game art direction. Horizontal 16:9 composition. One clear focal point. Leave a clean uncluttered overlay-safe region for later typeset Indonesian mathematics. Educational clarity takes priority over decoration. No characters unless approved reference images are explicitly supplied.”
+
+### 2.4 Global negative prompt
+
+“photorealistic, 3D render, anime character, invented mascot, fox, robot, human face, character redesign, inconsistent pixel scale, blurry pixels, muddy anti-aliasing, random style shift, extreme perspective, tilted board, camera shake, excessive parallax, flashing, strobing, rapid zoom, clutter over focal point, dark horror atmosphere, dystopia, violence, malformed geometry, floating objects, duplicate objects, illegible text, pseudo-writing, random letters, random digits, incorrect equations, incorrect number of place-value columns, logos, watermark, subtitles, captions, UI, labels, interface, generated typography.”
+
+---
+
+## 3. Pre-generation source alignment holds
+
+Resolve these before submitting final video jobs. Do not silently “fix” them inside the Movie Maker prompt.
+
+| ID | Finding | Required correction / decision | Priority |
+|---|---|---|---|
+| SRC-01 | O1 narration metadata calls 7.003 the D01 task, but the raw-materials draft lists D01 as 6.004. The canonical student delivery map sets O1 independent practice to 6.080 and transfer to 8.006. | Correct O1 metadata and verify all O1 guided/independent/transfer IDs against the delivery map. Keep 7.003 as a video worked example, not a student-task ID. | P1 |
+| SRC-02 | O2 raw/theme/session map requires explicit five-place treatment of 10.000, including a transfer prompt; current O2 storyboard/slide plan/narration focus on 2.150 and four-place examples and do not clearly teach the 10.000 five-place model. | Add a source-aligned O2 segment with spoken explanation and deterministic five-column visual; update storyboard, narration, TTS text, slide plan and hashes together. | P1 |
+| SRC-03 | The thematic concept names Nara, while the Numeria character bible has not approved Nara or verified KURI/DIGI appearance/roles. | Keep characters off-screen in this package until source teaser inspection and identity reconciliation. Use narrator voice-over only. | P1 visual |
+| SRC-04 | The old `outputs/production/PRODUCTION-PACKAGE.md` is a historical HOLD package and predates the canonical O1/O2/O3 mapping. | Do not use it as the prompt source. This file is the new derived prompt handoff, still subordinate to canonical sources. | P1 |
+| SRC-05 | Charon audio is pending secure Voice Studio credentials; no measured final audio, synchronized captions, or final MP4 exists. | Generate/ingest real audio first; re-time scenes from measured audio. Keep audio and video status pending until real artifacts are inspected. | P1 |
+| SRC-06 | Numeria reference teaser pixels have not been inspected; no approved character master sheet exists. | Generate environment/prop reference images only for now. No character reference image is eligible for approval. | P1 visual |
+
+**Generation decision:** environment/prop reference images may be prepared as candidates. Final video generation remains on hold until SRC-01 through SRC-04 are reconciled; voice/render production additionally requires SRC-05. No YouTube publication is authorized.
+
+---
+
+## 4. Canonical video series and scene prompts
+
+Create three separate session videos and embed each in its matching HTML session. The target durations below are planning values; actual clip and scene durations must be retimed to measured narration.
+
+### 4.1 O1 — V-G04-M01-C1-O1
+**Title:** Kode yang Salah Rak  
+**Target:** 6:00  
+**Objective:** read/write numbers through 10,000 and understand zero as a place holder.  
+**Canonical video worked examples:** 3.286 and 7.003.  
+**Do not expose:** O1 independent prompt 6.080, transfer 8.006, or their answers.
+
+| Beat | Target | Visual and camera direction | Exact overlay to add later |
+|---|---:|---|---|
+| O1-01 World reveal | 0:00–0:25 | Wide side-scroll reveal of the bright Numeria archive tower, a winding route, stacks of sealed parcels, and a closed archive entrance. Slow camera drift only. | Title: “Kode yang Salah Rak”; subtitle “Matematika · Kelas 4”. |
+| O1-02 Mission briefing | 0:25–0:50 | Cut to a clean archive control room. Three parcel slots wait empty; a scanner light wakes. Keep the camera static. | “Baca kode · Temukan posisi digit · Jaga nol”. |
+| O1-03 Place-value shelves | 0:50–1:10 | Four large, flat, front-facing shelves appear in a row. A fifth shelf slides in only when the boundary example 10.000 is introduced. | Labels: Ribuan, Ratusan, Puluhan, Satuan; then Puluh Ribuan for 10.000 only. |
+| O1-04 Build 3.286 | 1:10–1:40 | Four number tiles move into the four aligned shelves from left to right. Camera locked; each movement deliberate. | 3.286; digit/place labels; no AI-rendered text. |
+| O1-05 Read 3.286 | 1:40–2:00 | Four value blocks (3.000, 200, 80, 6) align into one parcel. | “tiga ribu dua ratus delapan puluh enam”. |
+| O1-06 Zero placeholders | 2:00–2:45 | 7.003 enters the four shelves. Zero tiles remain visibly in hundreds and tens positions. Do not remove or collapse them. | 7.003 = “tujuh ribu tiga”; outline the two zero positions. |
+| O1-07 Similar-looking codes | 2:45–3:20 | Show three side-by-side code cards with different lengths/value bars. Use no decorative numeric signage in the environment. | 703 · 7.300 · 7.003; add accurate deterministic value bars. |
+| O1-08 Write from spoken name | 3:20–4:00 | Four empty shelves fill as place values are named; blank hundreds place is visibly filled with a zero tile. | “seribu dua puluh lima” → 1.025. |
+| O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the next code construction and a second code with an empty ones slot. | 8.070; 6.570; use exact narration/slide-plan labels after source alignment. |
+| O1-10 Video prediction | 4:30–5:25 | Scanner shows a new code; freeze the scene and hold a quiet writing area. Resume to reveal explanation only after the video pause. | Before pause: “Jeda: tulis cara membaca 9.005”. After pause: “sembilan ribu lima”. |
+| O1-11 Mission handoff | 5:25–6:00 | A simple badge-shaped light turns on; the archive door opens toward the next room. No character is shown. | “Lencana Pembaca Kode” · “Lanjutkan ke sesi latihan”. |
+
+### 4.2 O2 — V-G04-M01-C1-O2
+**Title:** Nilai di Balik Digit  
+**Target:** 5:00  
+**Objective:** determine digit value and compose/decompose numbers using place value.  
+**Canonical worked example:** 2.150.  
+**Do not expose:** guided/independent task 4.052 / 2.083, transfer 5.040, or their answers in the video.
+
+| Beat | Target | Visual and camera direction | Exact overlay to add later |
+|---|---:|---|---|
+| O2-01 Retrieval | 0:00–0:40 | Return to the same archive scanner from O1. One known code appears; a calm light sweep confirms continuity. | 7.003 = “tujuh ribu tiga”; title “Nilai di Balik Digit”. |
+| O2-02 Mystery code | 0:40–1:10 | 2.150 enters the four front-facing shelves. | 2.150. |
+| O2-03 Value cards | 1:10–1:40 | Each digit releases a separate value card from its shelf; cards stay aligned with place labels. | 2.150 = 2.000 + 100 + 50 + 0. |
+| O2-04 One digit, three values | 1:40–2:10 | Three flat panels show digit 5 in tens, hundreds, and ones positions. Avoid perspective and avoid implying the digit itself changes identity. | “puluhan = 50” · “ratusan = 500” · “satuan = 5”. |
+| O2-05 Decompose | 2:10–2:35 | 6.849 enters a machine; four value cards exit in order. | 6.849 = 6.000 + 800 + 40 + 9. |
+| O2-06 Digit vs value | 2:35–2:55 | Two flat comparison panels: raw digit tokens versus place-value cards. | “kartu nilai menyimpan nilai tempat”; show the arithmetic only as validated in the canonical slide plan. |
+| O2-07 Compose | 2:55–3:20 | Value cards 7.000, 300, and 4 enter shelves; the empty tens position receives a zero tile. | 7.000 + 300 + 4. |
+| O2-08 Rebuild code | 3:20–3:50 | The four shelves assemble into one code; zero tens remains visible. | 7.304. |
+| O2-09 Five-place boundary — REQUIRED SOURCE REVISION | 3:50–4:35 | Expand the four-place shelf into five places. A single 1 tile sits in Puluh Ribuan; four zero tiles occupy Ribuan, Ratusan, Puluhan, Satuan. Hold static long enough to inspect each column. | `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`. Narration must explicitly explain all five positions after SRC-02 is resolved. |
+| O2-10 Mission handoff | 4:35–5:00 | The five-place shelf folds back into the archive map; a new door lights up. | “Lencana Ahli Posisi” · “Lanjutkan ke sesi latihan”. |
+
+### 4.3 O3 — V-G04-M01-C1-O3
+**Title:** Gerbang Duel Kode: Banding, Urut, Perkirakan  
+**Target:** 6:00  
+**Objective:** compare/order numbers and justify contextual estimates.  
+**Canonical worked examples:** 4.582 vs 4.528; 7.406 vs 7.409; ordering fixture; 4.860 estimate.  
+**Do not expose:** independent set 2.604 / 2.640 / 2.046 or transfer 3.480.
+
+| Beat | Target | Visual and camera direction | Exact overlay to add later |
+|---|---:|---|---|
+| O3-01 Locked gate | 0:00–0:40 | Two parcel lanes meet a closed gate. The gate is a mission obstacle, not a weighing/guessing metaphor. | “Misi 3: Gerbang Duel Kode” · “Banding · Urut · Perkirakan”. |
+| O3-02 Align codes | 0:40–1:10 | Two four-digit cards align over identical four-place shelves. | 4.582 and 4.528. |
+| O3-03 First differing place | 1:10–1:55 | Highlight thousands, then hundreds, then stop at tens. Do not animate the ones column after the decisive difference. | 4.582 > 4.528; “berhenti di posisi pertama yang berbeda”. |
+| O3-04 Check the edge case | 1:55–2:55 | New pair remains equal through tens; camera/overlay focus moves to ones. | 7.406 < 7.409; “jika sama sampai puluhan, periksa satuan”. |
+| O3-05 Group by thousands | 2:55–3:20 | Four cards are grouped into two lanes by the thousands place. | 4.905 · 3.590 · 4.509 · 3.950. |
+| O3-06 Sort in order | 3:20–3:55 | Cards move into ascending order. Use clear left-to-right movement; no card overlaps. | 3.590 < 3.950 < 4.509 < 4.905. |
+| O3-07 Estimate context | 3:55–4:25 | A warehouse loading bay shows a parcel count board area; the count itself is a deterministic overlay. | 4.860 paket; “perkiraan ke ratusan terdekat”. |
+| O3-08 Compare distances | 4:25–4:55 | Flat number line with only the two adjacent hundreds as rounding candidates; distance bars are proportional and clearly labelled. | 4.800, 4.860, 4.900; distances 60 and 40; 4.860 → 4.900. Label “estimasi kontekstual CADAS”. |
+| O3-09 Video prediction | 4:55–5:35 | Scanner presents a fresh pair; hold for learner reasoning, then resume to reveal the comparison. | Before pause: “Jeda: mana lebih besar, 5.308 atau 5.380?” After pause: 5.308 < 5.380. |
+| O3-10 Gate opens | 5:35–6:00 | Gate opens to a bright new route; badge lights appear without a character celebration. | “Gerbang terbuka” · “Lanjutkan ke sesi latihan”. |
+
+---
+
+## 5. Reference-image prompt set
+
+Generate each reference as a separate image. Use the global visual prompt and negative prompt above. Images are candidates until inspected and registered with provenance, rights, and SHA-256. Do not put exact mathematics inside these images.
+
+### REF-G04M01-ENV-01 — Numeria archive tower panorama
+
+“Wide 16:9 side-scrolling pixel-art panorama of an original cheerful fantasy town archive in CADAS Kota Numeria. A tall welcoming archive tower is the distant focal point, connected by a winding stone path, a small bridge, bright river, lush hills, warm rooftops, and a few abstract number-inspired architectural ornaments with no readable numerals. Strong foreground/midground/background separation, clear route, optimistic daylight, polished pixel clusters, consistent pixel scale. Leave the central lower third uncluttered for later title/mission overlays. No people or characters.”
+
+### REF-G04M01-ENV-02 — Archive control room
+
+“Interior of a bright, child-friendly fantasy archive control room in the same Numeria pixel-art world. Front-facing control desk, parcel intake counter, soft scanner light, clean shelves, warm wood and stone, a few jewel-tone accents, generous flat wall area for later deterministic teaching overlays. Stable side-on/orthographic composition, no extreme perspective, no people, no characters, no text, no digits, no pseudo-writing.”
+
+### REF-G04M01-ENV-03 — Four-place-value shelf prop
+
+“A clean reusable pixel-art teaching prop: exactly four large adjacent front-facing vertical compartments of equal width, with empty neutral panels and clear spacing. The object is a simple archive sorting shelf, not a generated UI. Orthographic straight-on view, high readability, consistent pixel scale, clean empty background, room around each compartment for later overlay labels. Do not write labels or numbers; do not add a fifth compartment in this asset.”
+
+### REF-G04M01-ENV-04 — Five-place-value boundary shelf
+
+“A companion pixel-art archive shelf prop with exactly five adjacent front-facing compartments of equal width. Same dimensions, materials, perspective and palette as the four-compartment reference, but with one additional compartment on the far left. The extra compartment is structurally obvious and visually consistent. No digits, no labels, no symbols, no text. This asset is reserved for the exact 10.000 boundary explanation.”
+
+### REF-G04M01-PROP-05 — Parcel scanner
+
+“Original pixel-art parcel scanner prop for the Numeria archive: compact horizontal scanning gate with a clear conveyor path, one bright scanning beam, simple mechanical details, readable silhouette, warm friendly lighting, side-on orthographic camera, isolated against a plain neutral background. No display text, no numbers, no UI, no logo, no pseudo-writing.”
+
+### REF-G04M01-PROP-06 — Decomposition and composition machine
+
+“Original pixel-art archive machine that can visually separate one parcel into several simple geometric value blocks and reassemble them. Show a clear input opening, four output trays, and a visible mechanical path connecting them. Keep the design symmetrical, readable, child-friendly and mechanically plausible. No printed digits, no mathematical symbols, no text, no labels, no pseudo-writing.”
+
+### REF-G04M01-ENV-07 — Comparison gate
+
+“Side-on pixel-art fantasy archive gate with two parallel parcel lanes and a central closed gate. The two lanes are equal in width and height; the gate is a neutral mission obstacle. Clear construction, stable geometry, bright welcoming daylight, strong focal hierarchy. Do not use scales, balance pans, winner/loser characters, or visual cues that distort numerical comparison. No text or symbols.”
+
+### REF-G04M01-ENV-08 — Quiet number-line learning platform
+
+“Minimal bright pixel-art learning platform inside the Numeria archive, with a broad perfectly horizontal empty stone surface and a calm uncluttered background. Designed to host a deterministic number line overlay later. Straight-on camera, no perspective distortion, no decorative marks that could be mistaken for ticks, no digits, no labels, no text, no characters.”
+
+### REF-G04M01-ENV-09 — Warehouse parcel bay
+
+“Bright, friendly pixel-art warehouse loading bay in Numeria, with orderly parcel stacks, clear floor plane, a simple loading dock and open negative space for a later exact quantity board overlay. No readable markings, no numbers, no labels, no logos, no characters. Avoid overcrowding; parcel groups should be countable if needed, but no specific count is implied by this background asset.”
+
+### REF-G04M01-ENV-10 — Archive mission reward corridor
+
+“Bright pixel-art corridor leading from the archive sorting room toward a newly opened gate and a sunlit route beyond. A few abstract badge-shaped light fixtures can glow softly but contain no icons, letters or numerals. Optimistic sense of progress, no character, no text, no pseudo-writing, stable side-on camera.”
+
+### Character references — intentionally not generated yet
+
+Do not submit character-sheet prompts until the source teaser is inspected. Once supplied and inspected, create one neutral-background sheet per verified character using the observed identity only: front, side, back, three-quarter, neutral, curious, thinking, listening, pointing, and celebrating poses. Preserve observed silhouette, proportions, palette, costume, accessories and pixel scale. Never infer a fox/robot identity or assign KURI/DIGI roles from memory alone.
+
+---
+
+## 6. Movie Maker AI prompt templates
+
+### 6.1 Environment/reference image generation template
+
+“Create a clean master reference image for asset [ASSET_ID]. Match the attached approved Numeria environment/prop references exactly. [Describe only the environment or prop from section 5.] Keep the camera [side-on / straight-on orthographic], horizontal 16:9, consistent pixel scale, crisp pixel clusters, and a simple readable silhouette. Reserve [named region] for deterministic overlays. This is a background/reference asset, not a finished educational slide. Do not create characters, readable text, digits, equations, labels, symbols, captions, logos, UI, or pseudo-writing. Preserve visual continuity with all attached approved reference assets.”
+
+### 6.2 Video clip generation template
+
+“Generate one [CLIP_ID] clip for the CADAS G04-M01 Numeria lesson. Use the attached approved environment and prop reference images as strict visual identity references. Original 2D pixel-art side-scrolling adventure, horizontal 16:9, 1920×1080 target, consistent pixel scale and palette. Location: [LOCATION]. Story action: [ONE OBSERVABLE ACTION]. Pedagogical purpose: [ONE PURPOSE]. Camera: [SHOT SIZE, SIDE-ON/LOCKED CAMERA, MOVEMENT]. Motion: [ONE OR TWO DELIBERATE MOVEMENTS]. Composition: [FOCAL POINT, FOREGROUND, BACKGROUND, OVERLAY-SAFE REGION]. Continuity: enter with [START STATE] and end with [END STATE], preserving screen direction and object positions. Leave exact educational information to be added as deterministic overlays. Wordless footage; no generated text, numbers, formulas, labels, subtitles, logos, UI, or pseudo-writing. Do not invent characters. No camera shake, flashing, strobing, rapid zoom, or excessive particles.”
+
+### 6.3 Per-clip output rules
+
+- Generate short modular clips (normally 4–8 seconds per shot) and assemble to the canonical 6/5/6-minute session timeline. Do not force the entire lesson into one AI-generated take.
+- Use the storyboard's full scene order. Clip duration is provisional until measured audio exists.
+- Request opening and closing reference frames for each clip when the provider supports them. Bind each clip to the same environment/prop reference asset IDs.
+- Keep screen direction, shelf geometry, parcel positions, lighting, and pixel scale continuous across adjacent clips.
+- Generate no mathematical overlays in footage. Typeset every number, place-value label, equation, comparison sign, distance, and Indonesian caption in post-production/HTML.
+- If a generated clip changes the shelf count, shows a wrong number of columns, creates pseudo-text, or drifts from the approved world, reject it and regenerate from the same references.
+- Do not use a generated scene to invent an academic example or to replace the canonical script.
+
+---
+
+## 7. Integrated HTML experience blueprint
+
+### 7.1 Output shape
+
+One chapter-level student HTML player at:
+
+`production/chapters/mathematics/sd/g04-m01/outputs/student-html/index.html`
+
+It must expose three separately addressable online sessions. Do not create three disconnected chapter products. Manual Teacher Clinic is not part of student HTML.
+
+Each session contains: objective and prerequisite reminder → concise concept explanation → its matching embedded video → guided HTML task → independent prompt → transfer prompt → staged hints → explanatory feedback → reflection/progress save.
+
+The lesson must remain understandable if the video cannot play; the HTML must retain the essential concept explanation and accessible transcript. Missing video must be visible as a missing asset in QA, not silently marked complete.
+
+### 7.2 Session-by-session student experience
+
+| Session | HTML ID | Guided / independent / transfer contract | Evidence |
+|---|---|---|---|
+| O1 | H-G04-M01-C1-O1 | Guided task on reading a zero-containing number; independent: “Tuliskan cara membaca 6.080.” Transfer: archive records 8.006 documents; write it in words and explain why both zeroes must remain; compare 8.006 with 806. | Correct number reading, zero position, explanation. |
+| O2 | H-G04-M01-C1-O2 | Guided: identify the place and value of digit 5 in 4.052, then decompose 10.000 using five named positions. Independent: determine the value of digit 8 in 2.083. Transfer: decompose 5.040 by place value, then decompose 10.000 with five positions. | Digit value, decomposition, explicit fifth place. |
+| O3 | H-G04-M01-C1-O3 | Guided practice on contextual estimation using the canonical 3.860 scaffold; independent: order 2.604, 2.640, 2.046 from least; transfer: estimate 3.480 to nearest hundred and explain distances. This rounding task is contextual CADAS enrichment, not a mastery gate. | Ordering with place-value reasoning and estimate rationale. |
+
+**Privacy:** never place teacher answer keys, scoring rubrics, hidden solution payloads, or private clinic notes in student HTML, video captions, video metadata, or public manifests. Video worked examples may reveal their own worked-example answers after the narrated explanation; they must not reveal the separate HTML independent/transfer answers before submission.
+
+### 7.3 Interaction and accessibility
+
+- Responsive on phone, tablet and desktop; support touch, mouse and keyboard.
+- Visible focus, semantic headings, readable text, high contrast, no color-only instruction, and reduced-motion alternatives.
+- Do not use a timer during initial concept learning.
+- Use hint ladder: H1 concept cue; H2 next-step cue; H3 partial scaffold. Do not jump directly to the answer.
+- Provide explanatory feedback that explains place-value reasoning, not just “correct/incorrect”.
+- Save and resume progress per learner/session under the existing player contract. Reset only the active learner's selected session.
+- Keep academic evidence separate from game reward/progress. A badge or game score is not proof of mastery.
+- Use only the established parent messaging/player integration contract; do not invent event names, API routes or payloads.
+- Include the verified YouTube embed and watch link only after an actual upload record exists. Until then, use the approved local media slot and show pending/missing media honestly.
+
+### 7.4 Video-to-HTML continuity
+
+- O1 video teaches 3.286 and 7.003; HTML uses distinct guided/independent/transfer tasks from the canonical map.
+- O2 video teaches 2.150 and the five-place boundary 10.000 after SRC-02 is fixed; HTML uses different guided/independent/transfer prompts.
+- O3 video teaches 4.582 vs 4.528, the comparison edge case, ordering example, and 4.860 contextual estimate; HTML uses the separate 3.860 guided scaffold, independent set, and 3.480 transfer.
+- No video scene may reveal a future HTML response or teacher-only key.
+
+---
+
+## 8. Delivery, asset manifest and QA
+
+### 8.1 Required asset manifest fields
+
+For every reference image, generated clip, narration segment, caption, final MP4 and thumbnail, record:
+
+- Stable asset ID and asset type.
+- Source package revision and source document hashes.
+- Prompt text and prompt revision.
+- Provider, model, settings, generation job ID, seed if available, and generation timestamp.
+- Reference asset IDs and hashes.
+- Rights/usage evidence and provenance.
+- Original file SHA-256, dimensions, duration/frame rate where applicable.
+- Scene/session bindings and opening/closing reference-frame IDs.
+- QA report, findings, disposition, and reviewer evidence where required.
+
+A prompt existing in this document is not proof that an image or video asset exists.
+
+### 8.2 Required production gates
+
+1. **Source consistency:** raw materials, references, thematic concept, session architecture, delivery map, narration, storyboard and HTML IDs agree.
+2. **Academic checks:** recompute every displayed number/equation; verify place-value columns and number-reading; verify comparison/order; preserve estimation guardrail.
+3. **Prompt checks:** no invented character identity, no generated text/math, no visual style drift, no forbidden scope expansion.
+4. **Reference image QA:** crisp pixel clusters, correct composition, no pseudo-text, no accidental numerals, no watermarks, consistent dimensions and overlay-safe space.
+5. **Narration/audio QA:** actual Charon audio, exact script revision, pronunciation, natural Indonesian pacing, complete segment coverage, measured duration, no clipping or duplicated words.
+6. **Video QA:** full decode, exact dimensions/frame rate, scene coverage/order, continuity, no frozen/black frames, no unintended text, no answer leakage.
+7. **Cross-modal QA:** narration, captions, overlays and scene timing agree; checkpoint pauses and answer reveals occur in the correct order.
+8. **HTML/browser QA:** all three sessions reachable, video fallback honest, checkpoint interaction, hints/feedback, save/resume, keyboard/touch, responsive and reduced-motion tests.
+9. **Package integrity:** immutable manifest, source revision, asset hashes, QA findings, and reproducible output package.
+
+A synthetic MP4, green CI, prompt package, or successful provider render is not proof that the real G04-M01 lesson video is accepted. Do not publish to YouTube until the separate authorization and actual-media gates pass.
+
+### 8.3 Current known production status
+
+- Three session storyboards and narration scripts exist.
+- Three TTS text files exist; real Charon WAV is pending secure Voice Studio credentials.
+- Canva-ready slide plans exist; no final G04-M01 Canva deck has been verified.
+- O1 has a HyperFrames scene-plan candidate, but it is not a final render manifest.
+- No final lesson MP4/audio/caption set or verified YouTube upload is available.
+- Raw materials remain draft academic; external academic audit and renewed owner approval are pending.
+- Workload values are estimates, not a measured Grade-4 learner pilot.
+
+---
+
+## 9. Recommended execution order
+
+1. Resolve SRC-01 and SRC-02 in canonical narration/storyboard/slide-plan/TTS sources; refresh affected manifests/hashes and rerun the G04-M01 narration and session-map backtests.
+2. Inspect the owner-provided Numeria teaser frames. Reconcile Nara with KURI/DIGI identity records before any character image is generated.
+3. Generate the ten environment/prop reference candidates in section 5; inspect them at 1080p and mobile-preview scale; record provenance and hashes.
+4. Generate O1/O2/O3 modular clips from the corrected storyboards using the same approved environment/prop references.
+5. Generate/ingest real Charon narration; measure audio; retime scene clips; create synchronized captions/transcript.
+6. Assemble each video with deterministic mathematical overlays and branding; run pre-render and post-render QA on the actual MP4 bytes.
+7. Build the chapter-level HTML, embed the three matching videos, run session/player/browser/accessibility/backtest checks, and verify that teacher-only material is absent.
+8. Package manifests, source hashes, output hashes and QA reports. Keep status HOLD if any required source, academic, media or privacy gate is unresolved.
+
+**Branch rule:** all repository work remains directly on the existing `main` branch. Never create a new branch or PR for this work.
