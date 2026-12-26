@@ -4515,3 +4515,29 @@ U3 and U4 are now **IMPLEMENTED / TECHNICAL PASS** at contract, deterministic va
 Acceptance run: https://github.com/saintmi/cadas-video-production/actions/runs/52011344063
 
 Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work remains on the existing `main`; no branch or PR was created.
+
+## 24.43 — G04-M01 video, HTML and Movie Maker AI handoff (2026-12-27)
+
+**Status:** source alignment corrections applied on `main`; Movie Maker AI prompt package prepared; actual media generation, character approval, and final lesson release remain pending.
+
+### Completed source alignment
+- Corrected the O1 narration metadata: guided HTML task D01 is **6.004**. The video worked example **7.003** remains a separate teaching example; independent practice remains 6.080 and transfer remains 8.006.
+- Strengthened O1's 10.000 boundary explanation and deterministic overlay. The visual now requires all five columns and the exact decomposition: `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`.
+- Updated O2 narration and TTS to reinforce the five named place-value positions and the exact 10.000 decomposition, while retaining the canonical 2.150, 6.849, 7.304 and 4.062 examples and the 5-minute session allocation.
+- Updated O1/O2 storyboards and slide plans to match the narration and five-column overlays. O1/O2 narration text and TTS text were synchronized; production manifests were refreshed with SHA-256 hashes and a reference to the common prompt package.
+- Reconciled the legacy Nara guide reference against the Numeria Character Bible: M01 production uses an off-screen narrator and no visible character design. KURI/DIGI identity, appearance and roles remain unverified until the owner-provided teaser frames can be inspected.
+
+### Production handoff
+- Added [G04-M01 Movie Maker AI Prompt Package](production/chapters/mathematics/sd/g04-m01/outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md), revision 0.2.0.
+- Package includes O1/O2/O3 scene prompts and camera/motion direction; ten environment/prop reference-image prompts; shared positive/negative visual prompts; modular clip-generation rules; integrated student HTML blueprint; video-to-HTML task separation; asset manifest and QA gates.
+- O1/O2/O3 remain three separate videos embedded in one chapter-level HTML experience. Manual Teacher Clinic remains outside student HTML.
+- Existing legacy CADAS style IDs remain unchanged. Numeria remains a candidate world/theme, not a new style ID. `adventure-quest` remains `UNMAPPED`.
+
+### Remaining release gates
+- Generate and inspect the ten environment/prop reference candidates; no reference image is claimed generated or approved by this entry.
+- Inspect the original Numeria teaser frames before generating any character sheets. No character identity may be inferred.
+- Real Charon WAV remains pending secure Voice Studio credentials; final scene timings must follow measured audio.
+- Build and browser-test the actual integrated student HTML and actual O1/O2/O3 MP4s. The prompt package/CI do not prove real lesson media exists.
+- Academic item-level review, visual/readability/pedagogical/delivery QA, and any publication authorization remain separate gates. No YouTube publication is authorized by this entry.
+
+**Repository rule:** all changes were made directly on the existing `main` branch. No new branch or PR was created.
