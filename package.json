@@ -40,7 +40,8 @@
     "math:content-audit": "node scripts/audit-mathematics-content-readiness.mjs",
     "math:tka:audit": "node scripts/audit-mathematics-tka.mjs",
     "pilot:g09r-m02:audit": "node scripts/audit-production-package.mjs",
-    "pilot:g09r-m02:html": "node scripts/build-g09r-m02-student-preview.mjs"
+    "pilot:g09r-m02:html": "node scripts/build-g09r-m02-student-preview.mjs",
+    "pilot:g09r-m02:thumbnail": "node scripts/render-g09r-m02-thumbnail.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
