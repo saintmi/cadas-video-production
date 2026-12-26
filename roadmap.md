@@ -4530,6 +4530,9 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 ### Production handoff
 - Added [G04-M01 Movie Maker AI Prompt Package](production/chapters/mathematics/sd/g04-m01/outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md), revision 0.2.0.
 - Package includes O1/O2/O3 scene prompts and camera/motion direction; ten environment/prop reference-image prompts; shared positive/negative visual prompts; modular clip-generation rules; integrated student HTML blueprint; video-to-HTML task separation; asset manifest and QA gates.
+- Strengthened `scripts/backtest-g04-m01-narration.mjs` to require the O1 D01 mapping (6.004) and the exact five-place 10.000 formula in both O1/O2 storyboards and slide plans, plus the spoken O2 five-place explanation.
+- Text-only Canva cross-check completed for [Arsip Rahasia Numeria](https://www.canva.com/d/OW75ISmULnnmjjF), design ID `DAHdx2MgOTg` (11 pages, 1920×1080). It confirms the archive-code premise and several M01 examples. Its text contains “estimasi untuk memeriksa kewajiban”; final student-facing assets must use **kewajaran**. The available page thumbnails could not be inspected, so no visual acceptance is claimed.
+- All three O1/O2/O3 production manifests now reference the shared Movie Maker AI prompt package and carry refreshed package SHA-256 metadata.
 - O1/O2/O3 remain three separate videos embedded in one chapter-level HTML experience. Manual Teacher Clinic remains outside student HTML.
 - Existing legacy CADAS style IDs remain unchanged. Numeria remains a candidate world/theme, not a new style ID. `adventure-quest` remains `UNMAPPED`.
 
