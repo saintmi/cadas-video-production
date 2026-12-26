@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O2",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
+  "sourceCommitAtAudit": "522ab7de19440879c197369982aa769633c81e08",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -26,7 +26,7 @@
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "8c7ae956c49366e2abf61db12ac0d8d0f5224aa19f63f795f0839211c86bab54"
+      "sha256": "7aa7da28e2a6685f6b842b79a11fb11b5f2deddfb93b73f745fa7142a99943f5"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -40,23 +40,23 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "bfa1c198b477b0332862be5ee74c578ccf70bc6839db432bdb18aeecb553bc1c",
-      "bytes": 8075
+      "sha256": "a1434c7aa481f2eed3ef1e4a60247463b5f0d5cf329265fdff7ff810260162e7",
+      "bytes": 8252
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "c0ae1effd56c96c3bb428a2b7a4fa618b398fc34051cea763328efa91bc6aac2",
-      "bytes": 4459
+      "sha256": "6141bac0dcb37af6d4ac51c65641a18a0a3162dc10ccd9851953fee312a59745",
+      "bytes": 4564
     },
     "storyboard": {
       "path": "storyboard.md",
-      "sha256": "e3c307d70bc0c1760ad570a2696d757bccf4fe78c8d9372ef3dba734fa4a965a",
-      "bytes": 2211
+      "sha256": "dfb673f1a0da26aa68f397591a660cbd05ae94d6d7525aee592e96c0909a4c59",
+      "bytes": 2407
     },
     "slidePlanCanva": {
       "path": "slide-plan-canva.md",
-      "sha256": "d172ca6459f6b84c2e30f507ea1993b36759886328f35a8343d8f9f4a6472249",
-      "bytes": 2039
+      "sha256": "e1dce884f1e03925bffa20e393c88d4ef1e1bc4c43188ccd689f7812dd5c2d5d",
+      "bytes": 2173
     },
     "youtubeThumbnail": {
       "path": "youtube-package/youtube-thumbnail.png",
@@ -97,6 +97,11 @@
       "path": "youtube-package/youtube-package-report.json",
       "sha256": "3a1a2bfaf1be419543ae15caf5b2a615050554b24a482b0165df33129876ea22",
       "bytes": 1091
+    },
+    "movieMakerAiPromptPackage": {
+      "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
+      "sha256": "6f8183c2b0225ba524a591fd369a00e197137b930f1a54e29291b5cbc7d1ec9a",
+      "bytes": 34972
     }
   },
   "qa": {
