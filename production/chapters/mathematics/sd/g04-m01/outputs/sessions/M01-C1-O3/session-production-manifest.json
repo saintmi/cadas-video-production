@@ -26,7 +26,7 @@
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "4ececee9ebf7b113c7f067aa828fdb779de6f274f8a662b2f4361edb8d68b981"
+      "sha256": "da43112464e267e3bab0d79d31684b1bf369dfba73bf5a2af412511d4235108c"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -100,7 +100,7 @@
     },
     "movieMakerAiPromptPackage": {
       "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
-      "sha256": "5e8f3b6bbcb80f9f18dae58aecf50547210ef72084eb9aafd3338d8ad44a0421",
+      "sha256": "337f9b50637970355ed663896e0b40171c248885efd708df0c2cbb3c514c37d0",
       "bytes": 34972
     }
   },
