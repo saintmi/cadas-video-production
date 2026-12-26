@@ -13,6 +13,7 @@ describe("G09R-M02 YouTube candidate assets", () => {
     expect(thumbnail).toContain('width="1280" height="720"');
     expect(thumbnail).toContain("assets/branding/cadas-logo.png");
     expect(thumbnail).toContain("lescadas.net");
+    expect(thumbnail).toContain('fill="#1e2b3a" stroke="none">BELAJAR SAMBIL MENJELAJAH');
   });
 
   it("keeps all math typography on flat, front-facing panels", () => {
