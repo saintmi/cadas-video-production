@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Misi Jembatan Numeria — Aljabar Kelas 9</title>
+  <desc id="desc">Kota fantasi pixel-art, jembatan, peti bahan, dan panel datar berisi ekspresi aljabar dan persamaan linear.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8e8"/>
+      <stop offset="1" stop-color="#eaf5d8"/>
+    </linearGradient>
+    <pattern id="pixels" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="none"/>
+      <rect x="0" y="0" width="2" height="2" fill="#ffffff" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#pixels)"/>
+  <circle cx="1090" cy="118" r="64" fill="#f5d27b"/>
+  <g shape-rendering="crispEdges">
+    <rect x="720" y="190" width="180" height="260" fill="#879bd0"/>
+    <rect x="744" y="224" width="34" height="34" fill="#e8f5f4"/>
+    <rect x="818" y="224" width="34" height="34" fill="#e8f5f4"/>
+    <rect x="930" y="135" width="210" height="315" fill="#e3a477"/>
+    <rect x="960" y="178" width="38" height="38" fill="#fff0d5"/>
+    <rect x="1070" y="178" width="38" height="38" fill="#fff0d5"/>
+    <rect x="1145" y="235" width="105" height="215" fill="#9bb77c"/>
+    <rect x="1170" y="270" width="28" height="28" fill="#f5f0d4"/>
+    <rect x="0" y="450" width="1280" height="270" fill="#55aeb7"/>
+    <rect x="0" y="432" width="1280" height="28" fill="#4c806e"/>
+    <rect x="610" y="395" width="580" height="38" fill="#9b7654"/>
+    <rect x="665" y="433" width="30" height="82" fill="#9b7654"/>
+    <rect x="1090" y="433" width="30" height="82" fill="#9b7654"/>
+    <rect x="660" y="375" width="480" height="20" fill="#d5ad70"/>
+    <rect x="835" y="360" width="96" height="35" fill="#e5b15c"/>
+    <rect x="850" y="344" width="66" height="16" fill="#a97845"/>
+    <rect x="1025" y="370" width="82" height="60" fill="#d7a15b"/>
+    <rect x="1037" y="356" width="58" height="14" fill="#a8733d"/>
+    <rect x="760" y="460" width="50" height="50" fill="#e5b15c"/>
+    <rect x="820" y="460" width="50" height="50" fill="#e5b15c"/>
+    <rect x="880" y="460" width="50" height="50" fill="#e5b15c"/>
+  </g>
+  <rect x="54" y="62" width="580" height="596" rx="28" fill="#ffffff" stroke="#d7e4e8" stroke-width="4"/>
+  <rect x="84" y="95" width="270" height="54" rx="14" fill="#e8f5f2"/>
+  <text x="219" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#168b83">ALJABAR SMP KELAS 9</text>
+  <text x="88" y="225" font-family="Arial, sans-serif" font-size="54" font-weight="800" fill="#1e2b3a">MISI JEMBATAN</text>
+  <text x="88" y="291" font-family="Arial, sans-serif" font-size="68" font-weight="900" fill="#3159d9">NUMERIA</text>
+  <text x="90" y="345" font-family="Arial, sans-serif" font-size="26" font-weight="600" fill="#506174">Ekspresi Aljabar &amp; PLSV</text>
+  <rect x="86" y="390" width="510" height="112" rx="18" fill="#f0faf7" stroke="#b8d8d3" stroke-width="3"/>
+  <text x="341" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#1e2b3a">20.000 + 5.000x</text>
+  <text x="341" y="477" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#168b83">= 40.000</text>
+  <image x="90" y="535" width="138" height="70" href="../../../../../../../assets/branding/cadas-logo.png" xlink:href="../../../../../../../assets/branding/cadas-logo.png" preserveAspectRatio="xMidYMid meet"/>
+  <text x="585" y="602" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#3159d9">lescadas.net</text>
+  <text x="930" y="625" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" stroke="#356e73" stroke-width="1">BELAJAR SAMBIL MENJELAJAH</text>
+</svg>
