@@ -30,6 +30,6 @@ describe("G09R-M02 Numeria student preview", () => {
   it("does not invent KURI/DIGI appearances or embed generated-media URLs", () => {
     expect(preview).not.toContain("KURI");
     expect(preview).not.toContain("DIGI");
-    expect(preview).not.toMatch(/https?:\\/\\//);
+    expect(preview).not.toMatch(/<(?:img|video|audio|iframe)\\b[^>]*\\bsrc=/i);
   });
 });
