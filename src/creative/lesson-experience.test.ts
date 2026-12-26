@@ -29,7 +29,7 @@ describe("thematic lesson experience", () => {
       learningObjectives: ["Mengidentifikasi variabel dan koefisien"],
       creativeDirection: {
         visualLanguageRef: {
-          id: "numeria-2d-pixel-adventure",
+          refId: "numeria-2d-pixel-adventure",
           sourceRef: "Canva:DAHc6B9rq0M",
           status: "candidate"
         },
