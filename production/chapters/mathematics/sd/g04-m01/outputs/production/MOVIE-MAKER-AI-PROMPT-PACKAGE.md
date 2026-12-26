@@ -318,7 +318,7 @@ A prompt existing in this document is not proof that an image or video asset exi
 8. **HTML/browser QA:** all three sessions reachable, video fallback honest, checkpoint interaction, hints/feedback, save/resume, keyboard/touch, responsive and reduced-motion tests.
 9. **Package integrity:** immutable manifest, source revision, asset hashes, QA findings, and reproducible output package.
 
-A synthetic MP4, green CI, prompt package, or successful provider render is not proof that the real G04-M01 lesson video is accepted. Do not publish to YouTube until the separate authorization and actual-media gates pass.
+A synthetic MP4, green CI, prompt package, or successful provider render is not proof that the real G04-M01 lesson video is accepted. Teacher/academic review is scheduled after complete assets and internal QA are ready; it must not block asset generation or internal QA. Do not publish to YouTube until the separate authorization and actual-media gates pass.
 
 ### 8.3 Current known production status
 
@@ -327,7 +327,7 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 - Canva-ready slide plans exist. The Canva candidate deck `Arsip Rahasia Numeria` was text-inspected only; its wording “kewajiban” must be corrected to “kewajaran” in final student-facing assets. Its visual design remains unverified because the available page previews could not be inspected.
 - O1 has a HyperFrames scene-plan candidate, but it is not a final render manifest.
 - No final lesson MP4/audio/caption set or verified YouTube upload is available.
-- Raw materials remain draft academic; external academic audit and renewed owner approval are pending.
+- Raw materials remain draft academic; external academic/teacher review and owner review are pending as post-production review/release steps. They do not block generation or internal QA.
 - Workload values are estimates, not a measured Grade-4 learner pilot.
 
 ---
@@ -341,6 +341,6 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 5. Generate/ingest real Charon narration; measure audio; retime scene clips; create synchronized captions/transcript.
 6. Assemble each video with deterministic mathematical overlays and branding; run pre-render and post-render QA on the actual MP4 bytes.
 7. Build the chapter-level HTML, embed the three matching videos, run session/player/browser/accessibility/backtest checks, and verify that teacher-only material is absent.
-8. Package manifests, source hashes, output hashes and QA reports. Keep status HOLD if any required source, academic, media or privacy gate is unresolved.
+8. Package manifests, source hashes, output hashes and QA reports. Keep student-release/publication status HOLD if an academic, privacy or authorization gate is unresolved; continue production and internal QA without waiting for teacher approval.
 
 **Branch rule:** all repository work remains directly on the existing `main` branch. Never create a new branch or PR for this work.
