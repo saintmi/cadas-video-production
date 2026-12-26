@@ -6,7 +6,7 @@ import {
 
 const numeriaDirection = {
   visualLanguageRef: {
-    id: "numeria-2d-pixel-adventure",
+    refId: "numeria-2d-pixel-adventure",
     sourceRef: "Canva:DAHc6B9rq0M",
     status: "candidate"
   },
@@ -20,7 +20,7 @@ describe("layered creative direction contract", () => {
   it("keeps visual language, narrative, instruction and world as separate axes", () => {
     const result = buildCreativeDirection(numeriaDirection);
 
-    expect(result.visualLanguageRef.id).toBe("numeria-2d-pixel-adventure");
+    expect(result.visualLanguageRef.refId).toBe("numeria-2d-pixel-adventure");
     expect(result.narrativeMode).toBe("WORDLESS_VISUAL_STORY");
     expect(result.instructionalMode).toBe("EXPLICIT_2D_EXPLAINER");
     expect(result.worldThemeId).toBe("cadas-kota-numeria");
@@ -28,6 +28,8 @@ describe("layered creative direction contract", () => {
       id: "adventure-quest",
       status: "UNMAPPED",
       visualStyleId: null,
+      mappingVersion: null,
+      mappingSourceRef: null,
       fallbackApplied: false
     });
   });
@@ -51,7 +53,9 @@ describe("layered creative direction contract", () => {
       legacyPresetMappings: {
         "adventure-quest": {
           status: "MAPPED",
-          visualStyleId: "style-verified-001"
+          visualStyleId: "style-verified-001",
+          version: "1.0.0",
+          sourceRef: "test-fixture:approved-style-map"
         }
       }
     });
@@ -59,6 +63,7 @@ describe("layered creative direction contract", () => {
     expect(result.visualStyleId).toBe("style-verified-001");
     expect(result.legacyPreset.status).toBe("MAPPED");
     expect(result.legacyPreset.fallbackApplied).toBe(false);
+    expect(result.legacyPreset.mappingVersion).toBe("1.0.0");
   });
 
   it("rejects a world/theme ID that does not exist", () => {
