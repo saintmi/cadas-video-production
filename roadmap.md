@@ -4541,6 +4541,6 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 - Inspect the original Numeria teaser frames before generating any character sheets. No character identity may be inferred.
 - Real Charon WAV remains pending secure Voice Studio credentials; final scene timings must follow measured audio.
 - Build and browser-test the actual integrated student HTML and actual O1/O2/O3 MP4s. The prompt package/CI do not prove real lesson media exists.
-- Academic item-level review, visual/readability/pedagogical/delivery QA, and any publication authorization remain separate gates. No YouTube publication is authorized by this entry.
+- Academic/teacher/owner review is a post-production review step after assets and internal QA are ready; it must not block generation or internal QA. Student release and YouTube publication remain gated by actual-media QA, privacy and authorization. No YouTube publication is authorized by this entry.
 
 **Repository rule:** all changes were made directly on the existing `main` branch. No new branch or PR was created.
