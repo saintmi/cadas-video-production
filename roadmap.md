@@ -4217,3 +4217,13 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Character/world bible, provider tests, and final reference assets are not yet complete.
 - No provider generation spend or production release is authorized by this entry.
 - Continue using `main` as the authoritative integration branch; exact-SHA CI evidence is required for code changes.
+
+
+### Registry inventory follow-up — 2026-12-26
+
+- Audited recursive repository trees on `main` for `cadas-video-production`, `cadas-cara-cerdas`, and `The-Forgotten-Forest-Grade-9`, and inspected the video-production creative theme library and production README.
+- No authoritative eight-style visual registry was located in those repository inventories. The existing `src/creative/theme-library.mjs` is a reusable theme catalog, not the eight-style registry.
+- Recorded scope, evidence limits, and the required source-recovery gate in [Eight-Style Registry Inventory Audit](production/theme-library/eight-style-registry-inventory-audit.md).
+- **Gate remains HOLD:** do not infer the eight style names/IDs, do not add Numeria as style nine, and do not map it to a style slot until the owner-approved canonical source (design document, Canva deck, prompt registry, or configuration export) is recovered.
+- GitHub code search is not indexed for these repositories; zero search hits are not treated as proof of absence. The audit conclusion is limited to recursive path inventories and directly inspected source files.
+- Exact-SHA CI run #2364 passed 8/8 on `9eeb6c21b0314b6f6a28d7caef7ebaee1956d9cc`. This validates the tested code/media pipeline only; it does not close the style-registry or visual-asset gates.
