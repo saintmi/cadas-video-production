@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O3",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "f0987f1f7313b894de7c95ac7102446f9e30dd1e",
+  "sourceCommitAtAudit": "522ab7de19440879c197369982aa769633c81e08",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -26,7 +26,7 @@
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "8c7ae956c49366e2abf61db12ac0d8d0f5224aa19f63f795f0839211c86bab54"
+      "sha256": "4ececee9ebf7b113c7f067aa828fdb779de6f274f8a662b2f4361edb8d68b981"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -97,6 +97,11 @@
       "path": "youtube-package/youtube-package-report.json",
       "sha256": "47dafda7d1077091d2767c6ff003958fd8e117be231dcb1e6508036dc135145b",
       "bytes": 1091
+    },
+    "movieMakerAiPromptPackage": {
+      "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
+      "sha256": "5e8f3b6bbcb80f9f18dae58aecf50547210ef72084eb9aafd3338d8ad44a0421",
+      "bytes": 34972
     }
   },
   "qa": {
