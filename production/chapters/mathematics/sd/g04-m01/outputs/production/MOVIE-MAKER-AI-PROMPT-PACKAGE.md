@@ -33,6 +33,7 @@ G04-M01 covers only:
 - *Matematika untuk SD/MI Kelas IV*, Hobri dkk., Pusat Perbukuan, 2022, Bab 1 A–D, printed pages 4–27. Official PDF: https://repositori.kemendikdasmen.go.id/35863/1/Matematika-BS-KLS-IV.pdf
 - *Panduan Mata Pelajaran Matematika Fase A–F*, BSKAP/Kemendikdasmen, 2025, Fase B CP printed page 13; essential-material elaboration printed page 58 onward. Official PDF: https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf
 - CADAS mapping provenance is pinned in chapter references to `saintmi/cadas-cara-cerdas@cfd5aedd94476c491748a7e391342fe54757540e`. The current production dossier/session map remains the active production authority.
+- Canva text cross-check (candidate, not visual approval): [Arsip Rahasia Numeria](https://www.canva.com/d/OW75ISmULnnmjjF), design ID `DAHdx2MgOTg`, 11 pages at 1920×1080. Its text confirms the archive-code premise and several M01 examples (3.286, 7.003, 2.150, 4.052, 4.582 vs 4.528, 4.860). The text-only extraction contains the wording “estimasi untuk memeriksa kewajiban”; use **kewajaran** in final student-facing material. It mentions 10.000 but does not supply the required five-place contribution model; the five-column formula in this package follows the raw-materials authority. Page thumbnails were returned only as inaccessible remote URLs, so this cross-check does not constitute visual inspection or Canva visual acceptance.
 
 The textbook page crosswalk is verified at section-heading level; individual CADAS items, keys, hints, feedback, and every generated scene still require item-level audit. Do not claim full academic approval.
 
@@ -323,7 +324,7 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 
 - Three session storyboards and narration scripts exist.
 - Three TTS text files exist; real Charon WAV is pending secure Voice Studio credentials.
-- Canva-ready slide plans exist; no final G04-M01 Canva deck has been verified.
+- Canva-ready slide plans exist. The Canva candidate deck `Arsip Rahasia Numeria` was text-inspected only; its wording “kewajiban” must be corrected to “kewajaran” in final student-facing assets. Its visual design remains unverified because the available page previews could not be inspected.
 - O1 has a HyperFrames scene-plan candidate, but it is not a final render manifest.
 - No final lesson MP4/audio/caption set or verified YouTube upload is available.
 - Raw materials remain draft academic; external academic audit and renewed owner approval are pending.
