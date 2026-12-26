@@ -4338,6 +4338,7 @@ A checklist alone is insufficient: every automated gate must identify its tested
 - Re-opened UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0.docx from the user's Library. It defines 15 optional anime styles, so it is not the eight-style CADAS registry and is not imported.
 - Canva keyword searches surfaced lesson decks and Numeria content, but no source with the exact eight CADAS style IDs/definitions was verified.
 - Preserve the existing eight-style system; keep 2D Educational Explainer and 3D Educational Explainer as instructional modes within that system; do not invent names, order, or style mapping.
+- A prior owner discussion considered 2D Pixel Adventure Educational only as a possible special education style if consistent with the existing eight; it is not added as a ninth style or registry entry.
 - Acceptance: recover owner-approved source and reconcile exact ID/name, intended use, medium, motion/composition rules, prompt source and examples.
 
 ### P2 — Creative production contract
@@ -4363,6 +4364,6 @@ A checklist alone is insufficient: every automated gate must identify its tested
 
 ### Execution gate
 
-- P2/P3 code, P4 package and standalone HTML preview are pending exact-head CI validation on the follow-up PR.
+- P2/P3 code, P4 package, standalone HTML preview generator, thumbnail SVG and YouTube metadata are pending exact-head CI validation on the follow-up PR.
 - Expected technical candidate build may PASS while delivery evidence remains HOLD. Do not label the pilot production-ready, published, or student-release-ready until measured media and player evidence are attached.
 - No paid provider spend, deployment, publication or PR merge is authorized by this roadmap update.
