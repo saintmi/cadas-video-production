@@ -220,6 +220,22 @@ for (const session of sessions) {
   if (slidePlan && (slidePlan.match(/^\| \d+ \|/gm) || []).length !== session.requiredStoryboardSlides) {
     failures.push(`${session.id}: slide plan rows (${(slidePlan.match(/^\| \d+ \|/gm) || []).length}) do not match required ${session.requiredStoryboardSlides}`);
   }
+
+  // 7. Five-place boundary: both O1 introduction and O2 reinforcement must
+  //    show the exact five named positions and deterministic decomposition.
+  if (session.id === "M01-C1-O1" || session.id === "M01-C1-O2") {
+    const formula = "1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1";
+    if (!storyboard.includes(formula)) failures.push(`${session.id}: five-place 10.000 formula missing from storyboard`);
+    if (!slidePlan.includes(formula)) failures.push(`${session.id}: five-place 10.000 formula missing from slide plan`);
+    if (!normalizedTts.includes("puluh ribuan") || !normalizedTts.includes("lima posisi")) {
+      failures.push(`${session.id}: spoken explanation does not name all five-place boundary concepts`);
+    }
+  }
+  if (session.id === "M01-C1-O1") {
+    if (!script.includes("G04-M01-D01 (6.004)") || script.includes("G04-M01-D01 (7.003)")) {
+      failures.push("M01-C1-O1: guided D01 metadata must be 6.004; 7.003 is a video worked example");
+    }
+  }
 }
 
 // Cross-session: each session must be a distinct canonical video ID and no chapter-total drift.
