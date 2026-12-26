@@ -4,18 +4,18 @@
 **Sumber terkunci:** `raw-materials.md`, `thematic-concept.md`, `g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` (hash tercatat pada `session-production-manifest.json`)
 **Tujuan sesi (delivery map):** Membaca/menulis bilangan sampai 10.000 dan memahami nol sebagai penjaga posisi.
 **Video worked example kanonis (V-G04-M01-C1-O1):** baca 3.286 dan 7.003 dengan tabel empat nilai tempat.
-**Tugas HTML terkait:** H-G04-M01-C1-O1 → G04-M01-D01 (7.003); latihan mandiri 6.080; transfer 8.006.
+**Tugas HTML terkait:** H-G04-M01-C1-O1 → G04-M01-D01 (6.004); latihan mandiri 6.080; transfer 8.006.
 **Durasi target:** 6 menit (delivery map O1). Kecepatan acuan narasi ±145 kata/menit.
 **Cara Cepat CADAS:** NO_VALID_SHORTCUT — membaca dari nilai tempat terbesar adalah prosedur standar, bukan trik.
 **Voice:** Charon · CADAS Voice Studio · `gemini-3.8-flash-lite-tts`. Audio nyata: PENDING kredensial (`CADAS_AUDIO_BASE_URL`, `CADAS_AUDIO_TOKEN`).
 **Batas privasi:** naskah TIDAK menyebut 6.080, 8.006, atau kunci latihan mandiri/transfer. Angka hanya dari contoh kerja kanonis raw materials.
 
 ## Segmen 1 — Hook dan briefing misi (Slide 1–2 · target 0:00–0:50)
-**Visual:** menara arsip Kota Numeria terang; ribuan paket kode; Nara menyapa; tiga butir misi tampil sebagai teks.
+**Visual:** menara arsip Kota Numeria terang; ribuan paket kode; briefing oleh narator off-screen; tiga butir misi tampil sebagai teks.
 **Teks layar:** "Kode yang Salah Rak" · "Misi Codebreaker: baca kode, jaga nol".
 
 > Perhatikan menara arsip di Kota Numeria. Ribuan paket kode menunggu untuk masuk ke rak yang benar. Hari ini, satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?
-> Selamat datang, Codebreaker junior. Aku Nara, penjaga arsip kota Numeria. Misi kita hari ini ada tiga. Pertama, membaca dan menulis bilangan cacah sampai sepuluh ribu. Kedua, menemukan posisi setiap digit pada rak nilai tempat. Ketiga, menjaga nol tetap berada di posisinya. Bilangan sampai sembilan ribu sembilan ratus sembilan puluh sembilan memakai empat posisi. Tepat sepuluh ribu memakai satu posisi tambahan, yaitu puluh ribuan.
+> Selamat datang, Codebreaker junior. Aku akan memandumu dalam misi arsip Numeria. Misi kita hari ini ada tiga. Pertama, membaca dan menulis bilangan cacah sampai sepuluh ribu. Kedua, menemukan posisi setiap digit pada rak nilai tempat. Ketiga, menjaga nol tetap berada di posisinya. Bilangan sampai sembilan ribu sembilan ratus sembilan puluh sembilan memakai empat posisi. Tepat sepuluh ribu memakai satu posisi tambahan, yaitu puluh ribuan. Satu digit satu berada di posisi itu, sedangkan nol pada ribuan, ratusan, puluhan, dan satuan masing-masing bernilai nol.
 > Nol bukan hiasan; dia penjaga posisi. Sebelum mulai, pastikan kamu sudah lancar membaca bilangan sampai seribu. Kalau sudah siap, tekan jeda dan tarik napas. Kita mulai misi pertama: Kode yang Salah Rak.
 
 ## Segmen 2 — Rak nilai tempat dan membaca 3.286 (Slide 3–5 · target 0:50–2:00)
@@ -40,9 +40,9 @@
 **Visual:** mesin penulis; rak empat tingkat diisi digit saat nama bilangan disebut; nol penjaga dipasang otomatis dengan efek sorot.
 **Teks layar:** "seribu dua puluh lima" → 1.025 · "delapan ribu tujuh puluh" → 8.070 · "enam ribu lima ratus tujuh puluh" → 6.570.
 
-> Sekarang misi kebalikan: menulis kode dari namanya. Nara menyebut: seribu dua puluh lima. Cara menulisnya, mulai dari rak terbesar. Seribu berarti rak ribuan berisi satu. Dua puluh lima berarti dua di rak puluhan dan lima di rak satuan. Rak ratusan tidak disebut, jadi rak itu kosong. Pasang nol penjaga di ratusan. Hasilnya: seribu dua puluh lima.
+> Sekarang misi kebalikan: menulis kode dari namanya. Dengarkan nama bilangan berikut: seribu dua puluh lima. Cara menulisnya, mulai dari rak terbesar. Seribu berarti rak ribuan berisi satu. Dua puluh lima berarti dua di rak puluhan dan lima di rak satuan. Rak ratusan tidak disebut, jadi rak itu kosong. Pasang nol penjaga di ratusan. Hasilnya: seribu dua puluh lima.
 > Contoh berikutnya: delapan ribu tujuh puluh. Delapan di rak ribuan. Tujuh puluh berarti tujuh di rak puluhan. Rak ratusan kosong dan rak satuan kosong. Pasang dua nol penjaga. Hasilnya: delapan ribu tujuh puluh.
-> Satu contoh lagi, kali ini nol ada di satuan. Nara menyebut: enam ribu lima ratus tujuh puluh. Enam di rak ribuan. Lima di rak ratusan. Tujuh puluh berarti tujuh di rak puluhan. Rak satuan kosong, jadi pasang nol penjaga di satuan. Hasilnya: enam ribu lima ratus tujuh puluh.
+> Satu contoh lagi, kali ini nol ada di satuan. Dengarkan nama bilangan berikut: enam ribu lima ratus tujuh puluh. Enam di rak ribuan. Lima di rak ratusan. Tujuh puluh berarti tujuh di rak puluhan. Rak satuan kosong, jadi pasang nol penjaga di satuan. Hasilnya: enam ribu lima ratus tujuh puluh.
 > Sekarang kamu sudah melihat tiga posisi nol yang berbeda: nol di ratusan, dua nol di ratusan dan satuan, dan nol di satuan. Semuanya bekerja dengan aturan yang sama: menjaga posisi digit lain tetap benar.
 > Kalau nol ratusan hilang, kodenya berubah menjadi delapan ribu tujuh ratus. Kalau nol satuan hilang, nilainya berubah lagi. Karena itu, saat menulis dari nama bilangan, selalu susun empat rak dahulu, isi digit yang disebut, lalu kunci posisi kosong dengan nol.
 
