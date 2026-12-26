@@ -12,7 +12,7 @@
 | 5 | Mesin bongkar | 6.849 → kartu 6.000 / 800 / 40 / 9 | 6.849 = 6.000 + 800 + 40 + 9 | Anak panah masuk-keluar mesin |
 | 6 | Kartu nilai ≠ digit | Kontras: kartu digit "6-8-4-9" (total 27) vs kartu nilai (total 6.849) | "kartu nilai menyimpan nilai tempat" | Perbandingan dua kolom berlabel |
 | 7 | Merakit | Kartu 7.000 / 300 / 4 masuk rak; rak puluhan kosong menyala | 7.000 + 300 + 4 | Nol penjaga diberi sorot outline |
-| 8 | Kode jadi | Kode 7.304 terbentuk; cek nilai total | 7.304 | Kalimat "nilai total sama" tampil |
+| 8 | Kode jadi dan batas 10.000 | Kode 7.304 terbentuk; kemudian tampilkan lima kolom untuk 10.000 | 7.304; 10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1 | Lima label posisi terbaca; formula ditata datar dan tidak diperkecil |
 | 9 | Scanner jeda & penutup | Jeda prediksi nilai digit 6 pada 4.062; jawaban; lencana Ahli Posisi; pintu latihan | "Jeda: berapa nilai digit 6 pada 4.062?" → 60 · "Lencana Ahli Posisi" | Jeda dikendalikan pemutar (rekomendasi ≥40s); jawaban muncul saat narasi dilanjutkan |
 
 **Checkpoint visual:** slide 9 = jeda prediksi (4.062, digit 6 → 60 setelah jeda). Slide tanpa 4.052 / 2.083 / 5.040 / 8.206.
