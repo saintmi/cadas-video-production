@@ -62,10 +62,12 @@ describe("layered creative direction contract", () => {
       }
     });
 
+    const legacyPreset = result.legacyPreset;
+    expect(legacyPreset).not.toBeNull();
     expect(result.visualStyleId).toBe("style-verified-001");
-    expect(result.legacyPreset.status).toBe("MAPPED");
-    expect(result.legacyPreset.fallbackApplied).toBe(false);
-    expect(result.legacyPreset.mappingVersion).toBe("1.0.0");
+    expect(legacyPreset!.status).toBe("MAPPED");
+    expect(legacyPreset!.fallbackApplied).toBe(false);
+    expect(legacyPreset!.mappingVersion).toBe("1.0.0");
   });
 
   it("rejects a world/theme ID that does not exist", () => {
