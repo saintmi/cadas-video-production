@@ -3,7 +3,7 @@
 **Sesi:** M01-C1-O2 (Online O2 — Guided Practice) · **Bab:** G04-M01 Bilangan cacah sampai 10.000
 **Sumber terkunci:** `raw-materials.md`, `thematic-concept.md`, `g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md` (hash tercatat pada `session-production-manifest.json`)
 **Tujuan sesi (delivery map):** Menentukan nilai digit serta komposisi/dekomposisi bilangan.
-**Video worked example kanonis (V-G04-M01-C1-O2):** nilai digit pada 2.150 dan uraikan berdasarkan nilai tempat.
+**Video worked example kanonis (V-G04-M01-C1-O2):** nilai digit pada 2.150, dekomposisi 6.849, komposisi 7.304, serta penguatan batas 10.000 pada tabel lima posisi.
 **Tugas HTML terkait:** H-G04-M01-C1-O2 → G04-M01-D02 (nilai digit 5 pada 4.052); latihan mandiri 2.083; transfer 5.040.
 **Durasi target:** 5 menit (delivery map O2). Kecepatan acuan narasi ±145 kata/menit.
 **Cara Cepat CADAS:** NO_VALID_SHORTCUT — nilai digit ditentukan dengan menunjuk rak tempat digit berdiri (prosedur standar).
@@ -11,7 +11,7 @@
 **Batas privasi:** naskah TIDAK menyebut 4.052, 2.083, 5.040, 8.206, atau kunci latihan mandiri/transfer. Retrieval pembuka memakai 7.003 yang sudah diajarkan pada O1.
 
 ## Segmen 1 — Retrieval singkat dan pembuka misi (Slide 1 · target 0:00–0:40)
-**Visual:** gerbang arsip Numeria; lencana Pembaca Kode menyala; Nara mengajak; pemanasan scanner dengan kode 7.003.
+**Visual:** gerbang arsip Numeria; lencana Pembaca Kode menyala; narator off-screen membuka misi; pemanasan scanner dengan kode 7.003.
 **Teks layar:** "Misi 2: Nilai di Balik Digit" · retrieval 7.003.
 
 > Selamat datang kembali di menara arsip Numeria, Codebreaker. Sebelum misi baru, mari kita pemanasan cepat. Baca kode ini dengan suara lantang: tujuh, nol, nol, tiga. Kalau kamu membacanya tujuh ribu tiga dan melewati dua nol tanpa menyebutnya, kamu sudah siap.
@@ -24,8 +24,7 @@
 > Paket misteri muncul: dua, satu, lima, nol. Susun ke empat rak. Dua di rak ribuan. Satu di rak ratusan. Lima di rak puluhan. Nol di rak satuan. Sekarang tanyakan pada setiap digit: berapa nilaimu?
 > Digit dua berdiri di rak ribuan, nilainya dua ribu. Digit satu di rak ratusan, seratus. Digit lima di rak puluhan, lima puluh. Digit nol di satuan, nilainya nol. Jadi bilangan dua ribu seratus lima puluh sama dengan dua ribu ditambah seratus ditambah lima puluh ditambah nol.
 > Perhatikan digit lima tadi. Angkanya lima, tetapi nilainya lima puluh. Nilai digit ditentukan oleh rak tempat dia berdiri, bukan oleh angkanya saja. Kalau digit lima pindah ke rak ratusan, nilainya menjadi lima ratus. Kalau pindah ke rak satuan, nilainya hanya lima. Satu digit, tiga kemungkinan nilai. Itulah kekuatan nilai tempat.
-> Sekarang kita latih bersama dengan cepat. Sebutkan nilai digit satu pada kode tadi. Betul, seratus, karena dia berdiri di rak ratusan. Sebutkan nilai digit dua. Dua ribu, karena dia di rak ribuan. Kalau kamu bisa menjawab tanpa melihat rak, bayangkan rak itu di kepalamu; itulah tanda kamu mulai menguasai nilai tempat.
-
+> Sekarang kita latih bersama dengan cepat. Sebutkan nilai digit satu pada kode tadi. Betul, seratus, karena dia berdiri di rak ratusan. Sebutkan nilai digit dua. Dua ribu, karena dia di rak ribuan. 
 ## Segmen 3 — Dekomposisi 6.849 dengan mesin bongkar-pasang (Slide 5–6 · target 2:10–2:55)
 **Visual:** mesin bongkar-pasang; kode 6.849 masuk, keluar empat kartu nilai; kartu diberi label nilai tempat, bukan angka digit.
 **Teks layar:** 6.849 = 6.000 + 800 + 40 + 9.
@@ -33,15 +32,16 @@
 > Sekarang kita pakai mesin bongkar-pasang milik gudang. Masukkan bilangan enam ribu delapan ratus empat puluh sembilan. Mesin menguraikannya menjadi empat kartu: enam ribu, delapan ratus, empat puluh, dan sembilan.
 > Itulah bentuk uraian kode tersebut: enam ribu ditambah delapan ratus ditambah empat puluh ditambah sembilan. Coba periksa dengan cara menulis: enam di rak ribuan, delapan di rak ratusan, empat di rak puluhan, sembilan di rak satuan. Hasilnya sama persis dengan kode awal.
 > Kalau mesin disalahgunakan dan kartunya ditulis memakai angka digit saja, enam, delapan, empat, sembilan, nilai totalnya hanya dua puluh tujuh. Tidak mungkin sama dengan enam ribu delapan ratus empat puluh sembilan. Di sinilah kita melihat bedanya: kartu nilai menyimpan nilai tempat, bukan angka digit.
-> Uraian ini membantu kita melihat bobot setiap posisi. Posisi ribuan menyumbang nilai paling besar, satuan paling kecil. Saat kamu menguraikan bilangan, tulis nilai setiap posisi, bukan angka digitnya. Empat di rak puluhan ditulis empat puluh, bukan empat.
+> Saat kamu menguraikan bilangan, tulis nilai setiap posisi, bukan angka digitnya. Empat di rak puluhan ditulis empat puluh, bukan empat.
 
 ## Segmen 4 — Komposisi: merakit 7.304 dari kartu nilai (Slide 7–8 · target 2:55–3:50)
 **Visual:** tiga kartu nilai (7.000, 300, 4) masuk mesin; rak puluhan kosong menyala; kode 7.304 terbentuk.
 **Teks layar:** 7.000 + 300 + 4 → 7.304 · "nol puluhan menjaga posisi".
 
-> Mesin juga bisa merakit. Nara menyodorkan tiga kartu nilai: tujuh ribu, tiga ratus, dan empat. Gabungkan dari rak terbesar. Tujuh ribu masuk ke rak ribuan. Tiga ratus ke rak ratusan. Empat ke rak satuan.
+> Mesin juga bisa merakit. Tiga kartu nilai muncul: tujuh ribu, tiga ratus, dan empat. Gabungkan dari rak terbesar. Tujuh ribu masuk ke rak ribuan. Tiga ratus ke rak ratusan. Empat ke rak satuan.
 > Rak puluhan kosong, jadi pasang nol penjaga. Kode yang terbentuk: tujuh ribu tiga ratus empat. Perhatikan, nol puluhan wajib muncul supaya kartu empat tetap berdiri di rak satuan. Tanpa nol itu, kode berubah menjadi tujuh ribu tiga ratus empat puluh, dan nilainya melenceng jauh.
 > Ini kebalikan dari menguraikan: dari kartu nilai kembali menjadi satu kode. Menguraikan dan merakit selalu menjaga nilai total sama, karena kita hanya memindahkan nilai antar rak, bukan mengubahnya. Kalau nilai total berubah, ada kartu yang salah rak.
+> Untuk bilangan batas sepuluh ribu, kita memakai lima posisi: puluh ribuan, ribuan, ratusan, puluhan, dan satuan. Isi satu pada puluh ribuan dan nol pada empat posisi berikutnya. Jadi, nilainya adalah satu kali sepuluh ribu, ditambah nol kali seribu, nol kali seratus, nol kali sepuluh, dan nol kali satu. Setiap posisi tetap terlihat, meskipun nilainya nol.
 
 ## Segmen 5 — Jeda prediksi: nilai digit 6 pada 4.062 (Slide 9 · target 3:50–4:35)
 **Visual:** scanner menampilkan 4.062; layar jeda prediksi; setelah jeda, digit 6 disorot di rak puluhan dengan kartu nilai 60.
