@@ -22,6 +22,29 @@ describe("thematic lesson experience", () => {
     expect(result.learningDesignRules.join(" ")).toContain("matematika tetap menjadi pusat");
   });
 
+  it("accepts layered creative direction without conflating world and style", () => {
+    const chapter = thematicChapterCatalog["G07-M04"];
+    const result = buildLessonExperience({
+      ...chapter,
+      learningObjectives: ["Mengidentifikasi variabel dan koefisien"],
+      creativeDirection: {
+        visualLanguageRef: {
+          id: "numeria-2d-pixel-adventure",
+          sourceRef: "Canva:DAHc6B9rq0M",
+          status: "candidate"
+        },
+        narrativeMode: "WORDLESS_VISUAL_STORY",
+        instructionalMode: "EXPLICIT_2D_EXPLAINER",
+        worldThemeId: "cadas-kota-numeria",
+        legacyPresetId: "adventure-quest"
+      }
+    });
+    expect(result.creativeDirection.worldThemeId).toBe("cadas-kota-numeria");
+    expect(result.creativeDirection.narrativeMode).toBe("WORDLESS_VISUAL_STORY");
+    expect(result.creativeDirection.instructionalMode).toBe("EXPLICIT_2D_EXPLAINER");
+    expect(result.creativeDirection.legacyPreset.status).toBe("UNMAPPED");
+  });
+
   it("rejects vague or incomplete story briefs", () => {
     expect(() => buildLessonExperience({
       chapterCode: "G07-M04", thematicTitle: "Seru", academicSubtitle: "Aljabar",
