@@ -31,7 +31,7 @@
   },
   "output": {
     "aspectRatio": "16:9",
-    "targetDurationSeconds": 127,
+    "targetDurationSeconds": 128,
     "resolution": "1920x1080 preferred; provider output may be lower and must be probed",
     "frameRate": 25,
     "language": "id-ID",
@@ -158,27 +158,6 @@
         "Lakukan operasi yang sama pada kedua ruas"
       ],
       "referenceAssetIds": [
-        "REF-BALANCE-OBJECT-01"
-      ],
-      "deterministicOverlayRequired": true
-    },
-    {
-      "sceneId": "S06-RECAP",
-      "order": 6,
-      "purpose": "Merangkum hubungan konteks, ekspresi, dan kesetaraan.",
-      "durationSeconds": 17,
-      "narration": "Ingat tiga langkahnya: tentukan arti variabel, susun ekspresi dari informasi soal, lalu gunakan sifat aljabar dengan menjaga kesetaraan kedua ruas. Setelah ini, coba susun model biaya dari kasus yang berbeda.",
-      "visualPrompt": "Return to the miniature city project environment and the same project manager character. Show three simple visual stations connected in order: unknown quantity blocks, grouped cost icons, balanced scale. Bright polished 2D educational explainer, calm ending.",
-      "negativePrompt": "No generated text, digits, formulas, labels, logos, watermarks, or inconsistent character appearance.",
-      "cameraMotion": "Smooth lateral move across the three stations, finish on manager inviting learner to continue.",
-      "transition": "Fade to CADAS learning checkpoint frame.",
-      "onScreenText": [
-        "Variabel → Ekspresi → Persamaan",
-        "Lanjutkan ke latihan interaktif"
-      ],
-      "referenceAssetIds": [
-        "REF-CITY-PROJECT-01",
-        "REF-CHAR-MANAGER-01",
         "REF-BALANCE-OBJECT-01"
       ],
       "deterministicOverlayRequired": true
