@@ -4494,3 +4494,8 @@ The new contract modules and deterministic regression tests are implemented. CI 
 ### U3/U4 CI hardening note — 2026-12-27
 
 The first implementation CI runs exposed strict TypeScript issues in the new test fixtures (implicit helper parameter types, fixture literal widening, and optional array access). These were corrected without weakening runtime contracts: storyboard helper parameters are explicitly typed, test fixture boundaries are explicitly narrowed, and optional identity access is guarded. The final code head for this correction is `054fe78980e8a1b3bb4904a182ef3536a97be5fc`; the next full CI run must validate that exact tree before U3/U4 can be called technical PASS.
+
+
+### U3/U4 test and lint evidence — 2026-12-27
+
+On CI #52011136196, strict TypeScript typecheck passed and all 213 unit tests across 36 files passed, including the new U3/U4 contract tests. Lint then identified five `no-explicit-any` violations in the new test fixtures. The fixtures have now been changed to explicit `IdentityRecord`, `ReferenceAsset`, `IdentityManifest`, and `StoryboardShot` types; unsafe deletion of a required frame is replaced by an invalid manifest reference. Full CI must be rerun on the resulting main head before declaring technical PASS.
