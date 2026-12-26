@@ -38,8 +38,9 @@ A 1280×720 SVG thumbnail candidate and unpublished YouTube title/description/ta
 
 ## Current expected state
 
-- Build contract: expected PASS after CI runs the new tests.
-- Student HTML preview: reproducible source output; Chromium E2E pending exact-head CI.
+- Build contract: PASS — exact-head PR #111 CI run 51994334210, 8/8 checks successful; Vitest 36/36 files and 209/209 tests passed.
+- Student HTML preview: reproducibly generated from the package; G09R-M02 Chromium smoke PASS for scene navigation, checkpoint concealment, feedback, explanation reveal, local persistence and reset.
+- Delivery evidence: HOLD for the media and registry items listed above; no actual lesson audio/video/captions or final video-integrated Player package is claimed.
 - Delivery evidence: HOLD because reference prompts have no committed binaries/hashes; real audio, rendered MP4, captions and Player E2E evidence do not yet exist.
 - Thumbnail/metadata: candidate SVG and metadata are present; PNG conversion and publication remain NOT RUN.
 - Canonical style registry reconciliation: HOLD; preserve the existing eight-style system without guessed names or mappings.
