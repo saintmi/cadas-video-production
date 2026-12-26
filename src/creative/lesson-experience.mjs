@@ -1,3 +1,5 @@
+import { buildCreativeDirection } from "./creative-direction-contract.mjs";
+
 const requiredText = (value, name, min = 3, max = 240) => {
   if (typeof value !== "string" || value.trim().length < min || value.trim().length > max) {
     throw new Error(`creativeBrief.${name} must be ${min}–${max} characters.`);
@@ -23,10 +25,14 @@ export function buildLessonExperience(input) {
       learningObjectives.some((item) => typeof item !== "string" || item.trim().length < 3 || item.trim().length > 200)) {
     throw new Error("learningObjectives must contain 1–8 clear objectives.");
   }
+  const creativeDirection = input.creativeDirection == null
+    ? null
+    : buildCreativeDirection(input.creativeDirection);
   const experience = {
     schemaVersion: "1.0.0",
     chapterCode,
     reusableThemeId: input.reusableThemeId ?? null,
+    ...(creativeDirection ? { creativeDirection } : {}),
     thematicTitleStatus: input.thematicTitleStatus ?? "PROPOSED",
     thematicTitle,
     academicSubtitle,
