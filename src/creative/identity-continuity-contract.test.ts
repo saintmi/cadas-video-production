@@ -7,7 +7,7 @@ const assets: any[] = [
 ];
 const kuri: any = { id:"kuri",entityType:"character",canonicalName:"KURI",version:1,status:"candidate",referenceAssetIds:["kuri-ref"],invariants:["Keep KURI identifier; do not infer appearance."],attributes:{appearanceStatus:"unverified"} };
 describe("identity continuity contract", () => {
- it("keeps KURI as an unverified name anchor", () => { const x=buildIdentityManifest({referenceAssets:assets,identities:[kuri]}); expect(x.identities[0].status).toBe("candidate"); expect(x.identities[0].attributes.appearanceStatus).toBe("unverified"); });
+ it("keeps KURI as an unverified name anchor", () => { const x=buildIdentityManifest({referenceAssets:assets,identities:[kuri]}); expect(x.identities[0].status).toBe("candidate"); expect(x.identities[0]?.attributes?.appearanceStatus).toBe("unverified"); });
  it("rejects unresolved asset and invalid hash", () => { expect(()=>buildIdentityManifest({referenceAssets:assets,identities:[{...kuri,referenceAssetIds:["missing"]}]})).toThrow(/unknown asset/); expect(()=>buildIdentityManifest({referenceAssets:[{...assets[0],sha256:"bad"}],identities:[kuri]})).toThrow(/SHA-256/); });
  it("requires approver, UTC timestamp and evidence for owner approval", () => { expect(()=>buildIdentityManifest({referenceAssets:assets,identities:[{...kuri,status:"owner_approved",approvedBy:"owner",approvedAt:"2026-12-27T00:00:00Z"}]})).not.toThrow(); expect(()=>buildIdentityManifest({referenceAssets:assets,identities:[{...kuri,status:"owner_approved"}]})).toThrow(/approvedBy/); });
  it("rejects invalid immutable predecessor chains", () => { expect(()=>buildIdentityManifest({referenceAssets:assets,identities:[kuri,{...kuri,id:"kuri-v2",version:2,predecessorId:"missing"}]})).toThrow(/predecessor/); });
