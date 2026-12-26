@@ -26,7 +26,7 @@
     },
     "thematic-concept": {
       "path": "production/chapters/mathematics/sd/g04-m01/thematic-concept.md",
-      "sha256": "7aa7da28e2a6685f6b842b79a11fb11b5f2deddfb93b73f745fa7142a99943f5"
+      "sha256": "ac5b7538eb67ad31c007bbe6f32cfb4e84e73592ba240a64a19f46137a54c911"
     },
     "session-delivery-map": {
       "path": "production/chapters/mathematics/sd/g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md",
@@ -40,22 +40,22 @@
   "artifacts": {
     "narrationScript": {
       "path": "narration-script.md",
-      "sha256": "a1434c7aa481f2eed3ef1e4a60247463b5f0d5cf329265fdff7ff810260162e7",
+      "sha256": "bb474e0d41c13958de426143008a76b7a844bcbec15d4d6ea7d8eeaa27641e97",
       "bytes": 8252
     },
     "narrationTtsText": {
       "path": "narration-tts.txt",
-      "sha256": "6141bac0dcb37af6d4ac51c65641a18a0a3162dc10ccd9851953fee312a59745",
+      "sha256": "861e6dc161d3f7651477d6aebb36585b6b668be65cf4cab1ce16357b2e470a5c",
       "bytes": 4564
     },
     "storyboard": {
       "path": "storyboard.md",
-      "sha256": "dfb673f1a0da26aa68f397591a660cbd05ae94d6d7525aee592e96c0909a4c59",
+      "sha256": "5954359a555d65a42b4dad45206a3eb662162104a725a43ed4a8ebdbede5a070",
       "bytes": 2407
     },
     "slidePlanCanva": {
       "path": "slide-plan-canva.md",
-      "sha256": "e1dce884f1e03925bffa20e393c88d4ef1e1bc4c43188ccd689f7812dd5c2d5d",
+      "sha256": "a1596c4936d0aeb6ae860c9ff3c04590a6609ca9c7348dca953468a23028b033",
       "bytes": 2173
     },
     "youtubeThumbnail": {
@@ -100,7 +100,7 @@
     },
     "movieMakerAiPromptPackage": {
       "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
-      "sha256": "6f8183c2b0225ba524a591fd369a00e197137b930f1a54e29291b5cbc7d1ec9a",
+      "sha256": "8ce582ad2211a9b04b5f142a2903181e66316e218bb25bb9f16c9f0b6caa5512",
       "bytes": 34972
     }
   },
