@@ -4342,6 +4342,71 @@ A checklist alone is insufficient: every automated gate must identify its tested
 - This entry does not authorize a paid provider call, production release, deployment, publication, or merge of PR #110. Continue to require exact-SHA CI evidence for implementation changes.
 
 
+
+## 24.49 — Re-evaluasi arah visual CADAS dan audit kontrak kreatif (2026-12-27)
+
+### Koreksi keputusan desain
+
+Bagian 24.48 sebelumnya terlalu cepat membingkai delapan style CADAS eksisting sebagai sistem final yang wajib dipertahankan. Koreksi ini membatalkan asumsi finalitas tersebut. Delapan style yang pernah digunakan tetap merupakan baseline legacy yang harus diinventarisasi, bukan keputusan bahwa seluruhnya harus dipertahankan, dipetakan, digabung, atau diganti. Belum ada bukti sumber kanonis yang cukup untuk menetapkan nasib masing-masing style.
+
+Tidak ada perubahan style ID, nama, default visual, atau preset produksi yang disahkan oleh catatan ini. Registry final tetap HOLD sampai seluruh sumber visual owner dipulihkan dan dibandingkan.
+
+### Tiga referensi yang harus direkonsiliasi
+
+1. CADAS Kota Numeria Wordless Teaser adalah preferensi visual eksplisit owner untuk pengalaman petualangan anak: 2D pixel-art side-scrolling, dunia eksploratif, environmental storytelling, dan konsep belajar yang menjadi alat menyelesaikan misi. Implementasi pada src/creative/theme-library.mjs mencatat cadas-kota-numeria sebagai owner_selected_candidate, tetapi belum membuktikan seluruh detail final dunia/karakter.
+2. UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0 adalah framework visual/storytelling terpisah dengan default Cinematic Storybook Anime dan 15 opsi style dalam dokumennya. Opsi-opsi tersebut merupakan kandidat referensi untuk evaluasi CADAS, bukan keputusan otomatis bahwa semuanya harus menjadi style CADAS atau menggantikan registry legacy.
+3. BigWiz 3D Story Studio v3.1 adalah referensi pipeline produksi 3D: identity/reference management, storyboard/timeline, media ingestion, preflight, screening, audio finishing, dan delivery. Dua puluh empat preset BigWiz tidak menjadi katalog style CADAS. Nilai utamanya adalah praktik produksi, validasi, dan delivery yang dapat diadaptasi secara selektif.
+
+Ketiganya tidak harus dipaksa menjadi satu katalog datar. Evaluasi harus membedakan bahasa visual per produksi, identitas karakter/dunia, metode bercerita, metode menjelaskan pelajaran, dan workflow media.
+
+### Temuan kode pada main — 2026-12-27
+
+Audit read-only terhadap src/creative/ dan theme-library menemukan:
+
+- Belum ada kontrak/registry kanonis delapan visual style pada path yang diperiksa; hasil ini tidak membuktikan bahwa sumber owner tidak ada di luar repository.
+- src/creative/theme-library.mjs berisi cadas-kota-numeria (owner_selected_candidate) dan mission-lab-investigation (reusable_reference). Keduanya adalah theme/world/narrative references, bukan bukti daftar style visual final.
+- src/creative/lesson-experience.mjs membangun experience dengan reusableThemeId, thematic brief, visual motifs, objectives, dan engagement arc; kontraknya belum memiliki field terpisah yang tervalidasi untuk visualStyleId, narrativeMode, dan instructionalMode.
+- src/creative/thematic-chapters.mjs masih menggunakan visualPreset adventure-quest pada G07-M04 dan G04-M01, sementara reusableThemeId-nya mission-lab-investigation. Ini menunjukkan preset visual dan tema hidup sebagai konsep berbeda tetapi belum direpresentasikan dengan kontrak/lifecycle yang jelas.
+- Test lesson-experience.test.ts memeriksa thematic brief dan engagement arc; theme-library.test.ts memeriksa Numeria sebagai theme candidate, bukan style. Belum ada test untuk validasi silang style–narrative–instructional–world, kompatibilitas style/preset, atau migrasi preset legacy.
+- production/theme-library/eight-style-registry-inventory-audit.md menyatakan sumber delapan style belum ditemukan dalam audit path repository. Canva teaser DAHc6B9rq0M telah ditemukan, tetapi isi/frame video belum dapat diperiksa melalui text reader. Nama KURI dan DIGI dipertahankan; species, role, dan visual mapping tetap belum terverifikasi.
+
+### CADAS Visual Direction Architecture — arsitektur evaluasi
+
+Gunakan layer independen yang terhubung melalui creative-production contract, bukan menggabungkan semuanya sebagai label style:
+
+1. Visual Language / Rendering Style: bahasa gambar dan medium, misalnya pixel-art 2D, cinematic storybook anime, atau visual 3D. Ini kandidat pilihan per produksi, bukan daftar final yang sudah disahkan.
+2. Identity & World Bible: karakter, lokasi, objek, prop, palet, bentuk, konsistensi, reference frames, dan batas canon. Kota Numeria berada pada layer world/theme; KURI dan DIGI hanya memakai atribut yang dapat diverifikasi dari sumber owner.
+3. Narrative Mode: cara menyampaikan cerita, misalnya cinematic story atau wordless visual storytelling. Mode ini dapat dipakai lintas visual language bila sesuai.
+4. Instructional Mode: cara menjelaskan tujuan belajar, misalnya deterministic educational explainer 2D/3D atau visual demonstration. Storytelling tidak boleh menggantikan penjelasan eksplisit yang dibutuhkan siswa.
+5. Storyboard & Direction: shot intent, komposisi, kamera, gerak, staging, ritme, dialog/narasi, checkpoint, transisi, serta batas cognitive load.
+6. Production Workflow & Media Pipeline: reference ingestion, asset inventory, timeline, preflight, screening, audio finishing, render, package, provenance, rights, dan delivery evidence. Adaptasi prinsip BigWiz tanpa mengimpor preset/asumsi produk BigWiz.
+7. Learning & Quality Constraints: sumber akademik kanonis, formula/label deterministic overlays, readability/contrast, visual comfort, continuity, accessibility, academic integrity, dan Student Player acceptance.
+
+### Evaluasi dan peta migrasi — belum merupakan keputusan style final
+
+- Legacy eight-style system: inventarisasi nama/ID/definisi/pemakaiannya dari sumber asli owner; ukur duplikasi, overlap, konflik, dan gap. Beri status retain/revise/merge/retire hanya setelah bukti dibandingkan. Jangan membuat nama/ID pengganti.
+- Universal Anime V2.0: petakan default Cinematic Storybook Anime dan 15 opsi ke kebutuhan CADAS. Tentukan mana yang relevan sebagai visual language, mana yang hanya variasi mood/genre, dan mana yang tidak cocok untuk bahan instruksional. Jangan mengimpor 15 opsi mentah.
+- Kota Numeria: evaluasi sebagai world/identity package dengan preferred 2D pixel-art adventure language. Pertahankan wordless storytelling sebagai narrative mode, bukan asumsi bahwa semua pembelajaran harus tanpa teks/narasi. Sediakan area bersih untuk materi matematika deterministik.
+- BigWiz 3D: petakan fitur workflow yang berguna ke pipeline CADAS (reference management, storyboard/timeline, preflight, media screening, audio finishing, delivery); tolak ketergantungan pada katalog preset BigWiz.
+- Migration sequence: (a) recover owner sources; (b) snapshot legacy IDs dan consumers; (c) build cross-reference matrix; (d) owner direction reconciliation; (e) define versioned layered contract; (f) introduce compatibility mapping for legacy presets; (g) migrate one bounded test fixture; (h) run regression/backtest and verify no unrecognized preset silently falls back; (i) only then decide registry migration/deprecation.
+- Sampai tahap (e) disahkan, legacy consumers tetap berjalan tanpa perubahan destruktif. Jangan diam-diam mengubah adventure-quest, menetapkan anime sebagai default baru, atau mengganti Numeria ke style ID tebakan.
+
+### Gate dan pekerjaan berikutnya
+
+U1 status: PARTIAL — repository contract audit completed; owner-source reconciliation remains OPEN. Read-only audit telah mengidentifikasi struktur kode dan gap kontrak. U1 belum PASS karena sumber visual kanonis owner belum seluruhnya pulih, teaser belum diperiksa frame-by-frame, dan daftar delapan style belum dapat dibandingkan dengan 15 opsi Anime V2.0.
+
+Urutan lanjutan:
+1. Re-open dokumen UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0 dan arsip/reference BigWiz 3D Story Studio v3.1 untuk membuat matriks atribut yang bersumber langsung, bukan berdasarkan ingatan ringkas.
+2. Recover file sumber asli delapan style CADAS dari dokumen/Canva/prompt/config owner; jangan mengandalkan hasil pencarian repository yang belum lengkap.
+3. Ambil frame dari Kota Numeria teaser dan verifikasi visual identity, karakter, gerak, world motifs, dan pola wordless storytelling.
+4. Selesaikan cross-reference matrix dan daftar keputusan yang memerlukan arahan owner. Pertahankan yang sudah eksplisit: Numeria adalah referensi pilihan owner; Universal Anime dan BigWiz adalah referensi untuk dievaluasi; tidak satu pun otomatis menggantikan seluruh sistem CADAS.
+5. Setelah rekonsiliasi, buat spesifikasi contract dan migration plan yang dapat diuji. Implementasi registry/prompt/storyboard/pipeline tetap ditahan sampai keputusan final tersebut punya sumber dan acceptance criteria.
+
+Tidak ada materi G09R-M02 baru yang dibuat oleh audit ini. Tidak ada paid provider call, remote publishing, deployment, production write, style-ID mutation, atau perubahan kode runtime yang dilakukan.
+
+### Repository workflow — mandatory
+
+DILARANG MEMBUAT BRANCH BARU DENGAN ALASAN APA PUN. Semua perubahan berikutnya harus dilakukan langsung di branch main yang sudah ada. Jangan membuat branch/PR untuk audit, eksperimen, implementasi, CI, atau workaround. Jika direct write ke main gagal, berhenti dan laporkan blocker.
 ### Mandatory repository workflow guardrail — no branch creation
 
 **ABSOLUTE RULE: DO NOT CREATE NEW BRANCHES, FOR ANY REASON.** All work must be committed directly to the existing canonical `main` branch unless the owner explicitly names a different branch that already exists. No feature/PR/hotfix/test/temporary/disposable/backup branches. If a direct write is blocked, stop and report the blocker; never create a branch or PR as a workaround. This rule applies to code, documentation, CI fixes, experiments, audits, and release work, and overrides generic branch-per-change conventions.
