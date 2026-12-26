@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { buildIdentityManifest, validateContinuityLedger } from "./identity-continuity-contract.mjs";
-const assets: any[] = [
+import type { IdentityRecord, ReferenceAsset } from "./identity-continuity-contract.mjs";
+const assets: ReferenceAsset[] = [
  { id:"kuri-ref",uri:"https://assets.example/kuri.png",sha256:"a".repeat(64),provenance:"owner-source:teaser-frame-01",rightsStatus:"owned" },
  { id:"frame-a",uri:"https://assets.example/a.png",sha256:"b".repeat(64),provenance:"fixture",rightsStatus:"owned" },
  { id:"frame-b",uri:"https://assets.example/b.png",sha256:"c".repeat(64),provenance:"fixture",rightsStatus:"owned" }
 ];
-const kuri: any = { id:"kuri",entityType:"character",canonicalName:"KURI",version:1,status:"candidate",referenceAssetIds:["kuri-ref"],invariants:["Keep KURI identifier; do not infer appearance."],attributes:{appearanceStatus:"unverified"} };
+const kuri: IdentityRecord = { id:"kuri",entityType:"character",canonicalName:"KURI",version:1,status:"candidate",referenceAssetIds:["kuri-ref"],invariants:["Keep KURI identifier; do not infer appearance."],attributes:{appearanceStatus:"unverified"} };
 describe("identity continuity contract", () => {
  it("keeps KURI as an unverified name anchor", () => { const x=buildIdentityManifest({referenceAssets:assets,identities:[kuri]}); expect(x.identities[0].status).toBe("candidate"); expect(x.identities[0]?.attributes?.appearanceStatus).toBe("unverified"); });
  it("rejects unresolved asset and invalid hash", () => { expect(()=>buildIdentityManifest({referenceAssets:assets,identities:[{...kuri,referenceAssetIds:["missing"]}]})).toThrow(/unknown asset/); expect(()=>buildIdentityManifest({referenceAssets:[{...assets[0],sha256:"bad"}],identities:[kuri]})).toThrow(/SHA-256/); });
