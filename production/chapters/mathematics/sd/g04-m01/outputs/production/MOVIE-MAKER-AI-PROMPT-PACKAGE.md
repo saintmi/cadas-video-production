@@ -10,7 +10,7 @@
 **Source dossier:** `raw-materials.md`, `references.md`, `thematic-concept.md`  
 **Session authority:** `../g04-shared/G04-SESSION-ARCHITECTURE.md` and `G04-SESSION-STUDENT-DELIVERY-MAP.md`
 
-> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. Resolve the explicit source-alignment holds in section 3 before generating final narration/video.
+> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. The source-alignment corrections are recorded in section 3; clear the remaining audio, reference-asset, and media-QA gates before final rendering.
 
 ---
 
@@ -86,7 +86,7 @@ For this G04-M01 package:
 
 ---
 
-## 3. Pre-generation source alignment holds
+## 3. Source alignment register and remaining production gates
 
 Resolve these before submitting final video jobs. Do not silently “fix” them inside the Movie Maker prompt.
 
