@@ -4407,6 +4407,62 @@ Tidak ada materi G09R-M02 baru yang dibuat oleh audit ini. Tidak ada paid provid
 ### Repository workflow — mandatory
 
 DILARANG MEMBUAT BRANCH BARU DENGAN ALASAN APA PUN. Semua perubahan berikutnya harus dilakukan langsung di branch main yang sudah ada. Jangan membuat branch/PR untuk audit, eksperimen, implementasi, CI, atau workaround. Jika direct write ke main gagal, berhenti dan laporkan blocker.
+
+## 24.50 — Implementasi kontrak arah kreatif berlapis dan rekonsiliasi sumber (2026-12-27)
+
+### Ringkasan eksekusi paralel
+
+U1 dilanjutkan dengan enam jalur kerja paralel: pemulihan referensi, audit visual taxonomy, audit identitas/continuity, audit storyboard dan learning constraints, desain workflow 3D, serta implementasi kontrak kreatif yang kompatibel dengan sistem lama.
+
+### Hasil sumber dan keputusan
+
+- **Universal Anime V2.0:** dokumen asli berhasil dipulihkan dan dibaca penuh (43 halaman). Master Visual Style Bible menetapkan Cinematic Storybook Anime sebagai default dokumen tersebut dan memuat 15 opsi. Matriks pada dossier 24.49 mengklasifikasikan opsi-opsi itu berdasarkan rendering language, treatment, mood/genre, motion direction, world/setting, audience direction, atau custom extension; 15 opsi tidak diimpor mentah sebagai 15 style CADAS.
+- **Kota Numeria:** desain Canva `DAHc6B9rq0M` terkonfirmasi sebagai satu halaman custom berukuran 1344×768 dengan ekstraksi teks kosong. Page thumbnail metadata tersedia, tetapi sumber frame/video belum dapat diperiksa secara visual dari tool yang tersedia. Arah 2D pixel-art adventure tetap menjadi kandidat utama karena merupakan preferensi owner yang eksplisit; identitas visual final KURI/DIGI belum dapat disahkan.
+- **BigWiz 3D Story Studio v3.1:** pencarian ulang Library dan Canva tidak menemukan sumber asli yang dapat dibaca. Workflow reference management, storyboard/timeline, media ingestion, preflight, screening, audio finishing, dan delivery tetap dicatat sebagai ringkasan sementara, bukan hasil audit dokumen penuh. Daftar 24 preset tidak diimpor.
+- **Delapan style CADAS:** sumber kanonis masih belum ditemukan. Delapan style lama diperlakukan sebagai legacy baseline yang belum direkonsiliasi, bukan sistem final. Tidak ada nama atau ID yang direka, diubah, atau dihapus.
+
+### Arsitektur visual yang direkomendasikan
+
+Pertahankan tujuh layer independen: (1) visual language/rendering style; (2) character & world identity; (3) narrative mode; (4) instructional mode; (5) storyboard & direction; (6) production workflow/media pipeline; (7) learning & quality constraints. Untuk produksi Numeria, rekomendasi kandidat adalah world/theme Kota Numeria + visual language 2D pixel-art adventure + wordless visual storytelling bila sesuai + explicit 2D explainer untuk pengajaran konsep. Cinematic Storybook Anime menjadi kandidat alternatif untuk story-led production, bukan pengganti otomatis Numeria. 3D digunakan bila kedalaman/spatial manipulation benar-benar membantu tujuan belajar; BigWiz hanya sumber praktik workflow setelah dokumen asli tersedia.
+
+### Implementasi kode di main
+
+- Menambahkan `src/creative/creative-direction-contract.mjs` dan `.d.mts` sebagai kontrak berlapis versioned `1.0.0`.
+- Menambahkan `src/creative/creative-direction-contract.test.ts` dengan tujuh test kontrak.
+- Mengintegrasikan `creativeDirection` secara optional/additive pada `buildLessonExperience` dan deklarasi/test terkait. Pemanggil lama tanpa field baru mempertahankan bentuk output lama.
+- Kontrak memisahkan `visualLanguageRef.refId`, `visualStyleId`, `narrativeMode`, `instructionalMode`, `worldThemeId`, dan `legacyPreset`.
+- Resolusi legacy preset memerlukan mapping eksplisit berversi dan bersumber. Preset tak dikenal seperti `adventure-quest` menghasilkan `UNMAPPED`, `fallbackApplied=false`; tidak ada fallback diam-diam.
+- Tidak mengubah registry style, tidak mengubah preset lama, tidak menetapkan anime sebagai default global, tidak mengubah chapter mapping, dan tidak menghasilkan materi pelajaran baru.
+
+### Test dan CI
+
+- Local Node smoke check: 11 assertion untuk kontrak kreatif berlapis PASS; 4 assertion untuk integrasi lesson experience dan backward compatibility PASS. Ini adalah smoke check terfokus, bukan pengganti full CI.
+- CI terbaru untuk kode saat roadmap ini ditulis: run `52006928678`, commit `a571d91e43d42beafbc4fab3b01800450134c7ca`, status QUEUED. Typecheck, Vitest, lint, build, dan semua workflow belum dinyatakan PASS sebelum hasil aktual tersedia.
+- CI `52006216136` pada commit dokumentasi `154524cfd98ae9940973e8fc436a1c131f90735b` selesai sukses (8 jobs), tetapi terjadi sebelum perubahan kode kreatif dan tidak dihitung sebagai validasi kode baru.
+
+### Status gate
+
+| Gate | Status | Catatan |
+|---|---|---|
+| U1 — Recover and reconcile sources | PARTIAL | Anime source PASS; BigWiz and legacy eight-style source still missing; Numeria frames not visually inspected |
+| U2 — Layered creative contract | IMPLEMENTED / CI PENDING | Optional additive contract and tests committed on main |
+| U3 — Identity/continuity schema | DESIGN SPECIFIED / NOT IMPLEMENTED | Character bible exists; exact KURI/DIGI canon awaits source frames |
+| U4 — Storyboard integration | PARTIAL | Existing Numeria contract is rich; cross-layer integration and shot-level validation still need implementation |
+| U5 — BigWiz workflow adaptation | BLOCKED ON SOURCE | Do not claim full source audit until v3.1 original is recovered |
+| U6 — Registry migration | HOLD | Requires canonical eight-style source and passing CI |
+
+### Langkah paralel berikutnya
+
+1. Recover original BigWiz v3.1 file and owner-approved eight-style source; search beyond the currently indexed Library/Canva surfaces if necessary.
+2. Obtain an inspectable export of the Numeria teaser video/frames; verify KURI/DIGI appearance, role, motion, palette, environment and composition from source evidence.
+3. Extend identity contracts for character/location/prop references, versioned states, continuity ledger, provenance and rights; keep identity fields unapproved until source evidence exists.
+4. Extend storyboard validation to enforce scene objective ↔ learner reasoning ↔ explicit instructional segment ↔ deterministic overlay ↔ checkpoint ↔ timeline/actual audio alignment.
+5. Add regression fixtures proving legacy callers and existing presets remain unchanged, and that unmapped presets fail closed.
+6. Wait for the latest main CI result; if any job fails, inspect its exact logs, correct the failure directly on main, and rerun through the available repository workflow. Do not create a branch or PR.
+
+### Guardrails
+
+**DILARANG MEMBUAT BRANCH BARU DENGAN ALASAN APA PUN.** All work remains directly on the existing `main`. No PRs or new branches. No paid generation, external video generation, YouTube publishing, deployment, production writes, or style-registry replacement without separate authorization.
 ### Mandatory repository workflow guardrail — no branch creation
 
 **ABSOLUTE RULE: DO NOT CREATE NEW BRANCHES, FOR ANY REASON.** All work must be committed directly to the existing canonical `main` branch unless the owner explicitly names a different branch that already exists. No feature/PR/hotfix/test/temporary/disposable/backup branches. If a direct write is blocked, stop and report the blocker; never create a branch or PR as a workaround. This rule applies to code, documentation, CI fixes, experiments, audits, and release work, and overrides generic branch-per-change conventions.

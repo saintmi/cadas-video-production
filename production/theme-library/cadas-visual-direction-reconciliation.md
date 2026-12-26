@@ -161,3 +161,14 @@ Use 3D only where depth, spatial manipulation, or process visualization material
 - **W6 — Automated QA:** add contract tests for cross-layer consistency, unknown preset fail-closed behavior, accessibility/readability and academic overlay integrity.
 
 All work continues directly on the existing `main` branch. Never create a new branch or PR as a workaround.
+
+
+### 2026-12-27 implementation and test evidence
+
+- Added `src/creative/creative-direction-contract.mjs` and its declaration file. The contract separates a visual-language reference, optional resolvable visual-style ID, narrative mode, instructional mode, world/theme ID, and legacy preset mapping.
+- Added seven focused contract tests covering axis separation, unknown world rejection, unknown style rejection, invalid modes, explicit mapping, and fail-closed unmapped preset behavior.
+- Integrated the new contract as an optional additive field in `buildLessonExperience`; legacy callers without `creativeDirection` retain the prior output shape.
+- Legacy `adventure-quest` remains UNMAPPED. No fallback style is applied, no old preset is changed, and no visual style ID is invented in production data.
+- Local Node smoke checks passed: 11 assertions for the direction contract and 4 assertions for lesson-experience integration/backward compatibility. These are focused smoke checks, not a substitute for repository CI.
+- GitHub Actions CI is queued for the latest code commit `a571d91e43d42beafbc4fab3b01800450134c7ca` (run `52006928678` at the time of this update). Typecheck, Vitest, lint, build and full CI remain pending until that run completes.
+- The earlier docs-only CI run `52006216136` completed successfully across 8 jobs, but it predates the creative-direction implementation and is not counted as code verification.
