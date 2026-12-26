@@ -92,14 +92,14 @@ Resolve these before submitting final video jobs. Do not silently “fix” them
 
 | ID | Finding | Required correction / decision | Priority |
 |---|---|---|---|
-| SRC-01 | O1 narration metadata calls 7.003 the D01 task, but the raw-materials draft lists D01 as 6.004. The canonical student delivery map sets O1 independent practice to 6.080 and transfer to 8.006. | Correct O1 metadata and verify all O1 guided/independent/transfer IDs against the delivery map. Keep 7.003 as a video worked example, not a student-task ID. | P1 |
-| SRC-02 | O2 raw/theme/session map requires explicit five-place treatment of 10.000, including a transfer prompt; current O2 storyboard/slide plan/narration focus on 2.150 and four-place examples and do not clearly teach the 10.000 five-place model. | Add a source-aligned O2 segment with spoken explanation and deterministic five-column visual; update storyboard, narration, TTS text, slide plan and hashes together. | P1 |
-| SRC-03 | The thematic concept names Nara, while the Numeria character bible has not approved Nara or verified KURI/DIGI appearance/roles. | Keep characters off-screen in this package until source teaser inspection and identity reconciliation. Use narrator voice-over only. | P1 visual |
+| SRC-01 | O1 narration metadata previously misidentified guided task D01 as 7.003; raw materials and delivery map define D01 as 6.004. | RESOLVED: O1 metadata now points to guided task 6.004; 7.003 remains a separate video worked example; independent 6.080 and transfer 8.006 remain unchanged. | CLOSED |
+| SRC-02 | O2 thematic concept and canonical session map require explicit five-place treatment of 10.000; the earlier O2 narration/storyboard omitted it. | RESOLVED: O2 narration, TTS, storyboard and slide plan now include all five named positions and the exact five-contribution decomposition; HTML retains separate guided/transfer application. | CLOSED |
+| SRC-03 | Thematic draft's Nara guide name is not reconciled with the KURI/DIGI Character Bible; teaser appearance and roles remain unverified. | RESOLVED FOR THIS PACKAGE: O1–O3 use an off-screen narrator and no character imagery. Character-sheet generation remains blocked until teaser inspection. | CLOSED FOR CHARACTER-FREE M01 |
 | SRC-04 | The old `outputs/production/PRODUCTION-PACKAGE.md` is a historical HOLD package and predates the canonical O1/O2/O3 mapping. | Do not use it as the prompt source. This file is the new derived prompt handoff, still subordinate to canonical sources. | P1 |
 | SRC-05 | Charon audio is pending secure Voice Studio credentials; no measured final audio, synchronized captions, or final MP4 exists. | Generate/ingest real audio first; re-time scenes from measured audio. Keep audio and video status pending until real artifacts are inspected. | P1 |
 | SRC-06 | Numeria reference teaser pixels have not been inspected; no approved character master sheet exists. | Generate environment/prop reference images only for now. No character reference image is eligible for approval. | P1 visual |
 
-**Generation decision:** environment/prop reference images may be prepared as candidates. Final video generation remains on hold until SRC-01 through SRC-04 are reconciled; voice/render production additionally requires SRC-05. No YouTube publication is authorized.
+**Generation decision:** environment/prop reference images may be generated as unapproved candidates from this package. Video prompt handoff is source-aligned after the closed corrections above, but final render remains pending real Charon audio, measured timing, media QA and actual asset review. Character imagery remains blocked until teaser inspection. No YouTube publication is authorized.
 
 ---
 
