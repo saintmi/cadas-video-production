@@ -15,7 +15,7 @@ export const INSTRUCTIONAL_MODES: readonly [
 export type CreativeDirection = {
   schemaVersion: "1.0.0";
   visualLanguageRef: {
-    id: string;
+    refId: string;
     sourceRef: string;
     status: "candidate" | "owner_approved" | "legacy_unverified";
   };
@@ -27,13 +27,15 @@ export type CreativeDirection = {
     id: string;
     status: "MAPPED" | "UNMAPPED";
     visualStyleId: string | null;
+    mappingVersion: string | null;
+    mappingSourceRef: string | null;
     fallbackApplied: false;
   } | null;
 };
 
 export function resolveLegacyPreset(
   presetId: string,
-  mappingRegistry?: Record<string, { status: string; visualStyleId?: string }>
+  mappingRegistry?: Record<string, { status: string; visualStyleId?: string; version?: string; sourceRef?: string }>
 ): {
   id: string;
   status: "MAPPED" | "UNMAPPED";
@@ -46,6 +48,6 @@ export function buildCreativeDirection(
   options?: {
     themeIds?: string[];
     styleRegistry?: Record<string, unknown>;
-    legacyPresetMappings?: Record<string, { status: string; visualStyleId?: string }>;
+    legacyPresetMappings?: Record<string, { status: string; visualStyleId?: string; version?: string; sourceRef?: string }>;
   }
 ): CreativeDirection;
