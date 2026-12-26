@@ -1,3 +1,19 @@
+# 🚫 ABSOLUTE REPOSITORY WORKFLOW RULE — NO NEW BRANCHES
+
+> **NON-NEGOTIABLE OWNER INSTRUCTION: NEVER CREATE A NEW GIT BRANCH.**
+>
+> - **All repository work MUST be performed directly on the existing canonical `main` branch** (or another already-existing branch only when the owner explicitly names it).
+> - **NEVER create a branch for a PR, feature, fix, CI retry, experiment, audit, documentation update, release preparation, or workaround.**
+> - **Do not create temporary, disposable, backup, feature, hotfix, release, test, or "safe" branches.** There are no exceptions based on convenience, risk reduction, branch protection, CI requirements, or tool limitations.
+> - If a direct write to the designated existing branch is blocked, **stop and report the exact blocker**. Do not create a branch or PR as an automatic fallback. Ask the owner for a different authorized path.
+> - Before every GitHub write, verify the target is the already-existing designated branch. Never call a branch-creation operation.
+> - This instruction overrides any generic workflow convention that recommends branch-per-change or pull-request branches.
+> - Do not disable, bypass, or weaken repository security controls to work around this rule. The owner may independently change repository settings.
+>
+> **MANDATORY: This policy applies to every contributor, agent, automation, and future work item in this repository.**
+
+---
+
 ## 24.20 PR #44 — session-focused HTML for all G04 chapters (2026-12-17)
 
 **PR #44:** [Focus all G04 student lessons by session objective](https://github.com/saintmi/cadas-video-production/pull/44), merged to `main` as `94149416047850b29ceba75d5ac1902251833b84`.
@@ -4324,3 +4340,8 @@ A checklist alone is insufficient: every automated gate must identify its tested
 - The combined six-layer architecture and the two narrative modes are roadmap design decisions, not claims that these components are already implemented.
 - Next gate: locate and reconcile the authoritative eight-style registry, then audit the current repository's style selection, creative/storyboard contracts, media adapters, and QA/backtest coverage against U1–U4.
 - This entry does not authorize a paid provider call, production release, deployment, publication, or merge of PR #110. Continue to require exact-SHA CI evidence for implementation changes.
+
+
+### Mandatory repository workflow guardrail — no branch creation
+
+**ABSOLUTE RULE: DO NOT CREATE NEW BRANCHES, FOR ANY REASON.** All work must be committed directly to the existing canonical `main` branch unless the owner explicitly names a different branch that already exists. No feature/PR/hotfix/test/temporary/disposable/backup branches. If a direct write is blocked, stop and report the blocker; never create a branch or PR as a workaround. This rule applies to code, documentation, CI fixes, experiments, audits, and release work, and overrides generic branch-per-change conventions.
