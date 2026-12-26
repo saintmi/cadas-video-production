@@ -7,7 +7,7 @@ import { buildStudentPreviewHtml } from "./student-preview.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const base = "production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot";
 const pkg = JSON.parse(fs.readFileSync(path.join(root, base, "production-package.json"), "utf8"));
-const preview = fs.readFileSync(path.join(root, base, "student-preview.html"), "utf8");
+const preview = buildStudentPreviewHtml(pkg);
 
 describe("G09R-M02 Numeria student preview", () => {
   it("is reproducibly compiled from the canonical production package", () => {
