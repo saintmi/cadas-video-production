@@ -18,7 +18,7 @@ describe("G09R-M02 YouTube candidate assets", () => {
   it("keeps all math typography on flat, front-facing panels", () => {
     expect(thumbnail).toContain("20.000 + 5.000x");
     expect(thumbnail).toContain("= 40.000");
-    expect(thumbnail).not.toMatch(/rotate\\(|skewX\\(|skewY\\(/);
+    expect(thumbnail).not.toMatch(/rotate\(|skewX\(|skewY\(/);
   });
 
   it("does not claim that media has been rendered or published", () => {
