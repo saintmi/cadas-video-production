@@ -1,38 +1,63 @@
-# G09R-M02 — Storyboard & Narration
+# G09R-M02 — Numeria Pilot Storyboard & Narration
 
-**Package:** `production-package.json`  
-**Style:** `2d_educational_explainer`  
+**Package:** production-package.json  
+**World/theme:** cadas-kota-numeria (world layer, not a ninth style)  
+**Instructional mode:** 2D Educational Explainer  
+**Narrative mode:** Cinematic Story Mode  
 **Target runtime:** 128 seconds  
-**Status:** candidate production brief; source dossier remains CONTENT DRAFT, not student-release material.
+**Status:** bounded technical candidate; the source dossier remains CONTENT DRAFT and no media/provider run is authorized by this package.
 
-| Order | Scene | Time | Instructional purpose | Narration (id-ID) |
+## Learning scope
+
+This micro-lesson teaches:
+1. variable meaning in a simple context;
+2. a fixed-cost plus per-unit-cost expression;
+3. distributive equivalence across every term;
+4. a one-variable linear equation using equal operations on both sides.
+
+It does not claim to complete the G09R-M02 chapter or teach inequalities/SPLDV. The example uses illustrative project costs, not a real tariff.
+
+## Scene sequence
+
+| # | Scene / beat | Time | Instructional purpose | Narration summary |
 |---:|---|---:|---|---|
-| 1 | Hook | 12s | Context and question | Sebuah proyek kota memiliki biaya tetap dan biaya untuk setiap unit pekerjaan. Bagaimana kita menuliskan total biayanya dengan tepat? |
-| 2 | Variable | 16s | Variable meaning | Misalkan x menyatakan banyak unit pekerjaan. Jika setiap unit membutuhkan biaya yang sama, biaya per unit dikalikan dengan x. Huruf x mewakili nilai yang belum kita tentukan. |
-| 3 | Expression | 20s | Model fixed + variable cost | Jika biaya tetap proyek adalah dua puluh ribu rupiah dan biaya setiap unit lima ribu rupiah, total biaya dapat dimodelkan sebagai dua puluh ribu ditambah lima ribu kali x. Ini adalah ekspresi aljabar. |
-| 4 | Distributive | 22s | Equivalent expression | Jika ada tiga paket pekerjaan yang masing-masing memuat biaya tetap dan biaya per unit, seluruh isi kurung dikalikan tiga. Tiga kali dua puluh ribu ditambah tiga kali lima ribu x menjadi enam puluh ribu ditambah lima belas ribu x. |
-| 5 | Equality | 18s | Same operation on both sides | Persamaan menyatakan bahwa ruas kiri dan ruas kanan bernilai sama. Saat kita melakukan operasi untuk mencari x, operasi yang sama harus diterapkan pada kedua ruas agar kesetaraannya tetap terjaga. |
-| 6 | Solve PLSV | 24s | Worked solution and check | Sekarang kita selesaikan persamaan empat x ditambah tiga sama dengan sembilan belas. Kurangi tiga pada kedua ruas sehingga empat x sama dengan enam belas. Kemudian bagi kedua ruas dengan empat. Kita memperoleh x sama dengan empat. Periksa kembali: empat kali empat ditambah tiga sama dengan sembilan belas, jadi hasilnya benar. |
-| 7 | Recap | 16s | Retrieval and transfer | Ringkasnya, tentukan variabel, susun ekspresi dari informasi, sederhanakan dengan sifat distributif bila diperlukan, lalu selesaikan persamaan dengan operasi yang sama pada kedua ruas. Sekarang, coba kerjakan satu masalah biaya yang baru. |
+| 1 | S01-HOOK · Hook | 12s | Establish a bridge-repair problem in Kota Numeria. | Fixed cost plus cost per work unit; how can total cost be represented? |
+| 2 | S02-VARIABLE · Exploration | 16s | Define x as the number of work units. | x represents an unknown quantity of identical work units. |
+| 3 | S03-EXPRESSION · Concept | 20s | Build a fixed-plus-variable expression. | 20.000 + 5.000x. |
+| 4 | S04-DISTRIBUTIVE · Demonstration | 22s | Apply factor 3 to every term. | 3(20.000 + 5.000x) = 60.000 + 15.000x. |
+| 5 | S05-EQUALITY · Concept | 18s | Match the cost expression to a 40.000 budget. | 20.000 + 5.000x = 40.000. |
+| 6 | S06-SOLVE-PLSV · Demonstration | 24s | Solve and substitution-check the equation. | 5.000x = 20.000; x = 4; total = 40.000. |
+| 7 | S07-RECAP · Checkpoint | 16s | Transfer the cost model to six work units. | Learner solves a new case in the interactive exercise; no answer is revealed in the video. |
 
-## Exact overlays (render deterministically)
+## Exact deterministic overlays
 
-1. Scene 2: `x = banyak unit pekerjaan`
-2. Scene 3: `Biaya tetap + biaya per unit × x`; `20.000 + 5.000x`
-3. Scene 4: `3(20.000 + 5.000x) = 60.000 + 15.000x`
-4. Scene 5: `Lakukan operasi yang sama pada kedua ruas`
-5. Scene 6, sequentially:
-   - `4x + 3 = 19`
-   - `4x = 16`
-   - `x = 4`
-   - `Cek: 4(4) + 3 = 19`
-6. Scene 7: `Variabel → Ekspresi → Sederhanakan → Selesaikan`; `Lanjutkan ke latihan interaktif`
+1. Scene 1: Misi: perbaiki Jembatan Numeria
+2. Scene 2: x = banyak unit pekerjaan
+3. Scene 3: Biaya tetap + biaya per unit × x; 20.000 + 5.000x
+4. Scene 4: 3(20.000 + 5.000x) = 60.000 + 15.000x
+5. Scene 5: 20.000 + 5.000x = 40.000
+6. Scene 6, sequentially:
+   - 5.000x = 20.000
+   - x = 4
+   - Cek: 20.000 + 5.000(4) = 40.000
+7. Scene 7: Tantangan: hitung biaya untuk 6 unit pekerjaan
 
-## Production notes
+## Story/world and identity constraints
 
-- Durations are target scene durations, not measured final audio durations. Regenerate timing after TTS/audio generation and align actual narration.
-- Keep the camera stable during algebra transformations. Avoid rapid zooms, tilted paper, perspective text, or placing formulas on photographed/tilted surfaces.
-- Do not let the generator draw text or mathematical notation. Overlay text, equations, captions, and labels deterministically.
-- Scene 4 must show the factor applying to every term, not only the first term.
-- Scene 6 must animate the same operation on both sides and visibly verify the result.
-- The generated video is only background/character/object motion. Add narration, exact text, captions, and equation animations in the deterministic composition stage.
+- Numeria is the world/theme layer. The instructional mode remains 2D Educational Explainer; this does not create a ninth style.
+- Use bright 2D pixel-art side-scrolling environments for world transitions.
+- During mathematical explanation, use a clean, flat, front-facing instructional panel with crisp deterministic overlays. Do not place formulas on tilted paper, perspective boards, photos, or busy textures.
+- No characters are depicted in this pilot. KURI and DIGI remain unassigned to species, silhouette, costume, palette, or role until source frames verify them.
+- Generated footage must not contain text, digits, equations, labels, pseudo-text, logos, or watermarks.
+- Scene durations are targets. Actual audio and scene timing must be measured after authorized TTS/rendering.
+- The checkpoint answer must remain outside the video, narration, captions, and pre-response student payload.
+
+## Deterministic arithmetic
+
+- Distributive check: 3 × 20.000 = 60.000 and 3 × 5.000 = 15.000.
+- Equation: 20.000 + 5.000x = 40.000.
+- Subtract 20.000 from both sides: 5.000x = 20.000.
+- Divide both sides by 5.000: x = 4.
+- Substitution: 20.000 + 5.000(4) = 40.000.
+
+The contract test and audit CLI independently assert these values.
