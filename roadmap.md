@@ -4475,3 +4475,17 @@ CI green does not close the design-source blockers: BigWiz original source and t
 ### Mandatory repository workflow guardrail — no branch creation
 
 **ABSOLUTE RULE: DO NOT CREATE NEW BRANCHES, FOR ANY REASON.** All work must be committed directly to the existing canonical `main` branch unless the owner explicitly names a different branch that already exists. No feature/PR/hotfix/test/temporary/disposable/backup branches. If a direct write is blocked, stop and report the blocker; never create a branch or PR as a workaround. This rule applies to code, documentation, CI fixes, experiments, audits, and release work, and overrides generic branch-per-change conventions.
+
+
+## 24.51 — U3 Identity & Continuity Engine + U4 Storyboard Compiler (2026-12-27)
+
+### U3 implementation
+Added `src/creative/identity-continuity-contract.mjs`, declaration, and tests. The versioned runtime contract covers character/environment/prop identities, immutable version lineage, evidence-backed reference assets (URI, SHA-256, provenance, rights), invariants, owner-approval metadata, and a scene/shot continuity ledger with identity resolution, start/end frame handoff, and temporal continuity checks. KURI and DIGI remain name anchors only; species, role, silhouette, wardrobe, palette, and appearance are intentionally unverified until source frames are inspected.
+
+### U4 implementation
+Added `src/creative/storyboard-contract.mjs`, declaration, and tests. It retains the established Numeria scene learning/story fields and adds shot-level timing, camera, composition, action, positive/negative prompts, start/end frame references, identity locks, continuity, and audio. Validation checks scene/shot ordering, timing continuity, duration agreement, learning objective, academic concept, learner reasoning, deterministic overlays, checkpoint answer concealment, identity/reference resolution, frame SHA-256, and measured-vs-expected audio duration. It compiles a standalone provider-neutral JSON prompt for each shot. No universal 9:16, 10-second, or fixed shot-count assumption is imposed.
+
+### Acceptance boundary
+The new contract modules and deterministic regression tests are implemented. CI for the exact commit is the required technical PASS gate. Synthetic tests do not certify KURI/DIGI artwork, a real Numeria sequence, or a student-ready lesson. Those remain HOLD until the owner teaser frames and an actual lesson package are inspectable. No paid provider calls, generation, publishing, deployment, production DB writes, or style registry migration occurred.
+
+**ABSOLUTE RULE: NEVER CREATE A NEW BRANCH.** All changes are committed directly to existing `main`; no PR or branch is created. If direct write is blocked, stop and report.
