@@ -50,7 +50,8 @@ describe("CADAS creative production contract", () => {
 
   it("rejects answer leakage into a learner checkpoint", () => {
     const broken = structuredClone(fixture);
-    const checkpointScene = broken.scenes.find((scene) => scene.checkpoint);
+    const checkpointScene = broken.scenes.find((scene: { checkpoint?: Record<string, unknown> }) => Boolean(scene.checkpoint));
+    if (!checkpointScene?.checkpoint) throw new Error("checkpoint fixture missing");
     checkpointScene.checkpoint.expectedAnswer = "50.000";
     expect(validateProductionPackageContract(broken).join(" ")).toContain("must not embed an answer");
   });
