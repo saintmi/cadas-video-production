@@ -4236,3 +4236,12 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Preserved the established character names **KURI** and **DIGI** in the Character Bible. Their species, appearance, role mapping, and fox/robot assignment remain unverified; do not infer them.
 - Updated [Eight-Style Registry Inventory Audit](production/theme-library/eight-style-registry-inventory-audit.md) with Canva evidence and the remaining source gates.
 - Continue the registry audit using the owner-approved original eight-style source. Keep Numeria as a candidate theme, not a ninth style. No character master art or provider spend until source frames and rights are verifiable.
+
+
+### Branch alignment and exact-SHA validation — 2026-12-26
+
+- The PR branch was one commit behind `main`; the intervening main commit contained G09R-M02 pilot storyboard/QA/package updates in separate paths.
+- Integrated current `main` into `feat/numeria-world-bible-roadmap` with a non-force merge commit. No file-path overlap occurred between the main commit and the Numeria PR changes; the branch is now ahead of `main` and not behind.
+- Branch alignment commit: `18e0869f720cc1379100462c195431f8577ccff7`.
+- Existing CI #2366 is still finishing the final HyperFrames → S3 → Player E2E job on its tested head. It is not treated as validation for the later merge commit.
+- Re-trigger exact-head CI after this roadmap commit; merge remains prohibited until the latest PR head has a complete green run and GitHub confirms mergeability.
