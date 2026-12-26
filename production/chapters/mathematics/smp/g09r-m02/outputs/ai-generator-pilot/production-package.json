@@ -8,18 +8,20 @@
     "subject": "Matematika",
     "grade": "SMP kelas 9",
     "language": "id-ID",
-    "title": "Dari Cerita Proyek ke Persamaan Linear",
+    "title": "Ekspresi Aljabar dan Persamaan Linear Satu Variabel",
     "sourceRevision": "cfd5aedd94476c491748a7e391342fe54757540e8; dossier raw-materials.md draft",
-    "academicStatus": "CONTENT_DRAFT_NOT_APPROVED — pilot schema only; not for student release",
+    "academicStatus": "CONTENT DRAFT — pilot technical package only; aligned to G09R-M02 scope, not approved for student release",
     "learningObjectives": [
-      "Menyusun ekspresi aljabar dari situasi biaya sederhana.",
-      "Menyederhanakan ekspresi ekuivalen dengan sifat distributif dan penggabungan suku sejenis.",
-      "Memahami persamaan linear sebagai dua ruas yang tetap setara."
+      "Menentukan arti variabel pada konteks sederhana.",
+      "Menyusun ekspresi aljabar dari biaya tetap dan biaya per unit.",
+      "Menggunakan sifat distributif untuk memperoleh ekspresi ekuivalen.",
+      "Menyelesaikan persamaan linear satu variabel dengan operasi setara pada kedua ruas."
     ],
     "prerequisites": [
       "Operasi bilangan bulat",
       "Operasi invers dasar",
-      "Makna variabel"
+      "Makna variabel",
+      "Suku sejenis dan sifat distributif"
     ]
   },
   "style": {
@@ -29,7 +31,7 @@
   },
   "output": {
     "aspectRatio": "16:9",
-    "targetDurationSeconds": 105,
+    "targetDurationSeconds": 127,
     "resolution": "1920x1080 preferred; provider output may be lower and must be probed",
     "frameRate": 25,
     "language": "id-ID",
@@ -57,6 +59,13 @@
       "description": "Timbangan dua sisi sederhana sebagai metafora kesetaraan, tanpa angka dan label.",
       "provenance": "Prompt brief only; image not generated yet.",
       "usage": "Visual metaphor for equation equality; scene 5."
+    },
+    {
+      "assetId": "REF-ALGEBRA-BLOCKS-01",
+      "kind": "object_sheet",
+      "description": "Modular blocks for fixed and repeated per-unit cost representation.",
+      "provenance": "Prompt brief in AI-REFERENCE-IMAGE-BRIEFS.md; generated concept reference is not yet committed as a binary asset.",
+      "usage": "Scenes 2, 3, 4 and 6."
     }
   ],
   "scenes": [
@@ -165,6 +174,49 @@
       "transition": "Fade to CADAS learning checkpoint frame.",
       "onScreenText": [
         "Variabel → Ekspresi → Persamaan",
+        "Lanjutkan ke latihan interaktif"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01",
+        "REF-CHAR-MANAGER-01",
+        "REF-BALANCE-OBJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S06-SOLVE-PLSV",
+      "order": 6,
+      "purpose": "Memodelkan dan menyelesaikan PLSV secara runtut dengan operasi setara pada kedua ruas.",
+      "durationSeconds": 24,
+      "narration": "Sekarang kita selesaikan persamaan empat x ditambah tiga sama dengan sembilan belas. Kurangi tiga pada kedua ruas sehingga empat x sama dengan enam belas. Kemudian bagi kedua ruas dengan empat. Kita memperoleh x sama dengan empat. Periksa kembali: empat kali empat ditambah tiga sama dengan sembilan belas, jadi hasilnya benar.",
+      "visualPrompt": "Flat 2D educational explainer. A clean horizontal equation workspace with two balanced panels representing left and right sides. Animate removing three matching units from both sides, then partitioning both sides into four equal groups. Keep all numeric and algebraic notation areas blank for deterministic overlay. End with a visual substitution check using four equal blocks and three extra units balancing nineteen units.",
+      "negativePrompt": "Never generate equations, numbers, letters, symbols, or text. Do not remove a term from only one side. Do not divide only one side. No tilted or perspective text panels.",
+      "cameraMotion": "Locked front view, synchronized transformation on both sides, slow emphasis on final balance.",
+      "transition": "Equation line resolves into a checked solution card.",
+      "onScreenText": [
+        "4x + 3 = 19",
+        "4x = 16",
+        "x = 4",
+        "Cek: 4(4) + 3 = 19"
+      ],
+      "referenceAssetIds": [
+        "REF-BALANCE-OBJECT-01",
+        "REF-ALGEBRA-BLOCKS-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S07-RECAP",
+      "order": 7,
+      "purpose": "Merangkum konsep dan mengarahkan siswa ke latihan transfer.",
+      "durationSeconds": 16,
+      "narration": "Ringkasnya, tentukan variabel, susun ekspresi dari informasi, sederhanakan dengan sifat distributif bila diperlukan, lalu selesaikan persamaan dengan operasi yang sama pada kedua ruas. Sekarang, coba kerjakan satu masalah biaya yang baru.",
+      "visualPrompt": "Return to the miniature city project environment and the same presenter character. Show three visual stations in sequence: unknown quantity blocks, grouped cost components, balanced equation scale. Bright polished 2D educational explainer, calm inviting ending, uncluttered.",
+      "negativePrompt": "No generated text, digits, formulas, labels, logos, watermarks, inconsistent character appearance, or extra limbs.",
+      "cameraMotion": "Smooth lateral movement across three stations, ending on a friendly presenter looking toward the learner.",
+      "transition": "Fade to a clean interactive practice checkpoint.",
+      "onScreenText": [
+        "Variabel → Ekspresi → Sederhanakan → Selesaikan",
         "Lanjutkan ke latihan interaktif"
       ],
       "referenceAssetIds": [
