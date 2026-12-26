@@ -59,6 +59,8 @@ export function resolveLegacyPreset(presetId, mappingRegistry = {}) {
       id,
       status: "UNMAPPED",
       visualStyleId: null,
+      mappingVersion: null,
+      mappingSourceRef: null,
       fallbackApplied: false
     };
   }
