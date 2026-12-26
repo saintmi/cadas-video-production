@@ -38,10 +38,10 @@ A 1280×720 SVG thumbnail candidate and unpublished YouTube title/description/ta
 
 ## Current expected state
 
-- Build contract: PASS — exact-head PR #111 CI run 51994334210, 8/8 checks successful; Vitest 36/36 files and 209/209 tests passed.
-- Student HTML preview: reproducibly generated from the package; G09R-M02 Chromium smoke PASS for scene navigation, checkpoint concealment, feedback, explanation reveal, local persistence and reset.
+- Build contract: PASS — exact-head PR #111 CI run #2395 (51994856552), commit 864539fb097127a0da0469d36ea7c0041d1e587c, 8/8 checks successful; Vitest 36/36 files and 209/209 tests passed.
+- Student HTML preview: reproducibly generated from the package; G09R-M02 Chromium smoke PASS for scene navigation, checkpoint concealment, feedback, explanation reveal, local persistence and reset. Playwright Chromium cache restoration also PASS. A CI artifact step is being added to retain the candidate preview and its source/metadata together.
 - Delivery evidence: HOLD for the media and registry items listed above; no actual lesson audio/video/captions or final video-integrated Player package is claimed.
-- Delivery evidence: HOLD because reference prompts have no committed binaries/hashes; real audio, rendered MP4, captions and Player E2E evidence do not yet exist.
+- Delivery evidence: HOLD because reference prompts have no committed binaries/hashes; real lesson audio, rendered G09R-M02 MP4 and synchronized captions do not yet exist. The separate HyperFrames→QA→S3→Student Player E2E passed with a synthetic MP4 fixture (6.016s) and one checkpoint; this validates the pipeline, not the lesson media.
 - Thumbnail/metadata: candidate SVG and metadata are present; PNG conversion and publication remain NOT RUN.
 - Canonical style registry reconciliation: HOLD; preserve the existing eight-style system without guessed names or mappings.
 - Provider execution: NOT RUN; no provider spend.
