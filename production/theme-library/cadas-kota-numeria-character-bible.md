@@ -6,6 +6,15 @@
 
 Use one primary learner-companion hero and one secondary guide/robot companion. The supplied teaser establishes a friendly adventure tone; exact character species, names, silhouettes, clothing, and color assignments must be derived from the actual source video before finalizing reference sheets. Do not invent that the draft descriptions below are already the teaser's canonical characters.
 
+## Established character-name references
+
+The existing CADAS Numeria production history uses the names **KURI** and **DIGI**. Preserve these names as established identifiers; do not replace them with generic newly invented character names.
+
+- **KURI:** established character name. Species, visual appearance, narrative role, and relation to DIGI are not yet verified from the source teaser.
+- **DIGI:** established character name. An earlier Numeria storyboard used DIGI as the explorer entering Numeria, carrying code `3.286`, interacting with four place-value houses, and opening a gate. Treat those beats as prior story material to cross-check, not as proof of final visual identity or role assignment.
+
+No source currently confirms which character, if either, is a fox or robot. Do not assign species, silhouette, costume, palette, or role by inference.
+
 ## Character roles
 
 - **Hero / explorer:** models curiosity, asks the learner-facing question, explores the world, and demonstrates actions. The hero must not solve every puzzle without learner reasoning.
@@ -35,8 +44,8 @@ Generate one character sheet at a time against a plain background. Inspect anato
 
 ## Open decisions
 
-- Canonical character names and species.
-- Whether the fox/robot interpretation matches the supplied teaser exactly.
-- Canonical costume, accessory, palette and companion relationship.
-- Sprite scale and animation frame standard.
+- Confirm KURI and DIGI's species, visual appearance, narrative roles, and relationship from the teaser.
+- Confirm whether either character matches the fox/robot interpretation; neither mapping is currently established.
+- Confirm canonical costume, accessory, palette, silhouette and proportions.
+- Confirm sprite scale and animation frame standard.
 These must be settled from the actual video reference, not guessed from a generic prompt.
