@@ -4,7 +4,7 @@
 
 ## Character system
 
-Use one primary learner-companion hero and one secondary guide/robot companion. The supplied teaser establishes a friendly adventure tone; exact character species, names, silhouettes, clothing, and color assignments must be derived from the actual source video before finalizing reference sheets. Do not invent that the draft descriptions below are already the teaser's canonical characters.
+Use the two established characters KURI and DIGI as the character-name anchors, with one explorer role and one companion/guide role only after checking the teaser. Do not assume either character is a fox, robot, animal, machine, or any other species/type. Exact roles, species, silhouettes, clothing, and color assignments must be derived from the actual source video before finalizing reference sheets.
 
 ## Established character-name references
 
