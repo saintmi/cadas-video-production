@@ -4359,10 +4359,10 @@ A checklist alone is insufficient: every automated gate must identify its tested
 - Consistent example: 20.000 + 5.000x = 40.000, hence x = 4; substitution verifies 40.000 = 40.000.
 - Story scenes use 2D pixel-art Numeria environments, then switch to flat front-facing instructional panels for equations. No text or formulas are generated inside footage.
 - A transfer checkpoint asks about six work units; the answer is not embedded in the student-facing checkpoint prompt.
-- Reference-image prompts are documented, but binary assets, audio, captions, MP4 and Student Player E2E evidence remain absent. No paid provider call was made.
+- Reference-image prompts are documented, but binary assets, measured audio, captions, MP4 and final video-integrated Player evidence remain absent. A package-driven standalone HTML preview with local progress and a concealed checkpoint is now included; Chromium E2E is added to the browser smoke. No paid provider call was made.
 
 ### Execution gate
 
-- P2/P3 code and P4 package changes are pending exact-head CI validation on the follow-up PR.
+- P2/P3 code, P4 package and standalone HTML preview are pending exact-head CI validation on the follow-up PR.
 - Expected technical candidate build may PASS while delivery evidence remains HOLD. Do not label the pilot production-ready, published, or student-release-ready until measured media and player evidence are attached.
 - No paid provider spend, deployment, publication or PR merge is authorized by this roadmap update.
