@@ -39,6 +39,8 @@ describe("layered creative direction contract", () => {
       id: "adventure-quest",
       status: "UNMAPPED",
       visualStyleId: null,
+      mappingVersion: null,
+      mappingSourceRef: null,
       fallbackApplied: false
     });
   });
@@ -96,6 +98,6 @@ describe("layered creative direction contract", () => {
     expect(() => buildCreativeDirection({
       ...numeriaDirection,
       legacyPresetStatus: "MAPPED"
-    })).toThrow(/mapping must resolve explicitly/);
+    })).toThrow(/status conflicts with the supplied mapping/);
   });
 });
