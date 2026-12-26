@@ -118,7 +118,7 @@ Create three separate session videos and embed each in its matching HTML session
 |---|---:|---|---|
 | O1-01 World reveal | 0:00–0:25 | Wide side-scroll reveal of the bright Numeria archive tower, a winding route, stacks of sealed parcels, and a closed archive entrance. Slow camera drift only. | Title: “Kode yang Salah Rak”; subtitle “Matematika · Kelas 4”. |
 | O1-02 Mission briefing | 0:25–0:50 | Cut to a clean archive control room. Three parcel slots wait empty; a scanner light wakes. Keep the camera static. | “Baca kode · Temukan posisi digit · Jaga nol”. |
-| O1-03 Place-value shelves | 0:50–1:10 | Four large, flat, front-facing shelves appear in a row. A fifth shelf slides in only when the boundary example 10.000 is introduced. | Labels: Ribuan, Ratusan, Puluhan, Satuan; then Puluh Ribuan for 10.000 only. |
+| O1-03 Place-value shelves | 0:50–1:10 | Four large, flat, front-facing shelves appear for 0–9.999; a fifth shelf appears for 10.000. Hold the five-column model long enough to inspect each contribution. | Labels: Puluh Ribuan, Ribuan, Ratusan, Puluhan, Satuan; overlay `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`. |
 | O1-04 Build 3.286 | 1:10–1:40 | Four number tiles move into the four aligned shelves from left to right. Camera locked; each movement deliberate. | 3.286; digit/place labels; no AI-rendered text. |
 | O1-05 Read 3.286 | 1:40–2:00 | Four value blocks (3.000, 200, 80, 6) align into one parcel. | “tiga ribu dua ratus delapan puluh enam”. |
 | O1-06 Zero placeholders | 2:00–2:45 | 7.003 enters the four shelves. Zero tiles remain visibly in hundreds and tens positions. Do not remove or collapse them. | 7.003 = “tujuh ribu tiga”; outline the two zero positions. |
@@ -144,8 +144,8 @@ Create three separate session videos and embed each in its matching HTML session
 | O2-05 Decompose | 2:10–2:35 | 6.849 enters a machine; four value cards exit in order. | 6.849 = 6.000 + 800 + 40 + 9. |
 | O2-06 Digit vs value | 2:35–2:55 | Two flat comparison panels: raw digit tokens versus place-value cards. | “kartu nilai menyimpan nilai tempat”; show the arithmetic only as validated in the canonical slide plan. |
 | O2-07 Compose | 2:55–3:20 | Value cards 7.000, 300, and 4 enter shelves; the empty tens position receives a zero tile. | 7.000 + 300 + 4. |
-| O2-08 Rebuild code | 3:20–3:50 | The four shelves assemble into one code; zero tens remains visible. | 7.304. |
-| O2-09 Five-place boundary — REQUIRED SOURCE REVISION | 3:50–4:35 | Expand the four-place shelf into five places. A single 1 tile sits in Puluh Ribuan; four zero tiles occupy Ribuan, Ratusan, Puluhan, Satuan. Hold static long enough to inspect each column. | `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`. Narration must explicitly explain all five positions after SRC-02 is resolved. |
+| O2-08 Rebuild code and five-place boundary | 3:20–3:50 | The four shelves assemble into 7.304; then the scene expands to five columns for the exact 10.000 boundary. Keep every column front-facing and readable. | 7.304; then `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1` with labels Puluh Ribuan, Ribuan, Ratusan, Puluhan, Satuan. |
+| O2-09 Video prediction | 3:50–4:35 | Scanner presents 4.062; freeze for learner reasoning, then resume to reveal digit 6 in the tens column. | Before pause: “Jeda: berapa nilai digit 6 pada 4.062?” After pause: “di puluhan = 60”. |
 | O2-10 Mission handoff | 4:35–5:00 | The five-place shelf folds back into the archive map; a new door lights up. | “Lencana Ahli Posisi” · “Lanjutkan ke sesi latihan”. |
 
 ### 4.3 O3 — V-G04-M01-C1-O3
@@ -281,7 +281,7 @@ The lesson must remain understandable if the video cannot play; the HTML must re
 ### 7.4 Video-to-HTML continuity
 
 - O1 video teaches 3.286 and 7.003; HTML uses distinct guided/independent/transfer tasks from the canonical map.
-- O2 video teaches 2.150 and the five-place boundary 10.000 after SRC-02 is fixed; HTML uses different guided/independent/transfer prompts.
+- O2 video teaches 2.150, 6.849, 7.304 and explicitly reinforces the five-place boundary 10.000; HTML applies it in separate guided/transfer tasks without revealing independent-task answers.
 - O3 video teaches 4.582 vs 4.528, the comparison edge case, ordering example, and 4.860 contextual estimate; HTML uses the separate 3.860 guided scaffold, independent set, and 3.480 transfer.
 - No video scene may reveal a future HTML response or teacher-only key.
 
