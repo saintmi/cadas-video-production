@@ -1,4 +1,5 @@
 export type LessonExperience = {
+  creativeDirection?: import("./creative-direction-contract.mjs").CreativeDirection;
   schemaVersion: "1.0.0";
   chapterCode: string;
   reusableThemeId?: string | null;
