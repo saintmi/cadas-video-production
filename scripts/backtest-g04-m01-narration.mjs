@@ -227,8 +227,12 @@ for (const session of sessions) {
     const formula = "1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1";
     if (!storyboard.includes(formula)) failures.push(`${session.id}: five-place 10.000 formula missing from storyboard`);
     if (!slidePlan.includes(formula)) failures.push(`${session.id}: five-place 10.000 formula missing from slide plan`);
-    if (!normalizedTts.includes("puluh ribuan") || !normalizedTts.includes("lima posisi")) {
-      failures.push(`${session.id}: spoken explanation does not name all five-place boundary concepts`);
+    const requiredPlaceNames = ["puluh ribuan", "ribuan", "ratusan", "puluhan", "satuan"];
+    if (requiredPlaceNames.some((name) => !normalizedTts.includes(name))) {
+      failures.push(`${session.id}: spoken explanation does not name all five place-value columns`);
+    }
+    if (session.id === "M01-C1-O2" && !normalizedTts.includes("lima posisi")) {
+      failures.push("M01-C1-O2: spoken reinforcement must explicitly say there are five positions");
     }
   }
   if (session.id === "M01-C1-O1") {
