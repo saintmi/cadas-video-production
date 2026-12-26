@@ -4364,6 +4364,6 @@ A checklist alone is insufficient: every automated gate must identify its tested
 
 ### Execution gate
 
-- P2/P3 code, P4 package, standalone HTML preview generator, thumbnail SVG and YouTube metadata are pending exact-head CI validation on the follow-up PR.
-- Expected technical candidate build may PASS while delivery evidence remains HOLD. Do not label the pilot production-ready, published, or student-release-ready until measured media and player evidence are attached.
-- No paid provider spend, deployment, publication or PR merge is authorized by this roadmap update.
+- P2/P3 code, P4 package, standalone HTML preview generator, thumbnail SVG and YouTube metadata passed exact-head CI on PR #111 at commit 20d33b2066ecca53346bbc35c3084a9fa20d8a8a: 8/8 checks PASS (run 51994334210); Vitest 36/36 files and 209/209 tests PASS; G09R-M02 Chromium preview smoke PASS.
+- Deterministic audit result: Build PASS; Delivery Evidence HOLD. Holds are canonical eight-style source unresolved, prompt-only references without committed URI/SHA-256, no measured audio, no rendered MP4, no caption/audio synchronization evidence, and no final video-integrated Student Player package E2E. The separate HTML preview Chromium smoke passed, but does not substitute for the final media-integrated Player.
+- PR #111 remains OPEN and UNMERGED; no approval to merge this follow-up PR has been inferred from the earlier approval to merge PR #110. No paid provider spend, deployment, publication or student release is authorized by this roadmap update.
