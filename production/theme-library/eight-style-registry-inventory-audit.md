@@ -59,3 +59,16 @@ Prior CADAS Numeria production history uses the names **KURI** and **DIGI**. The
 ## Additional gate
 
 The eight-style registry remains **NOT LOCATED**. The original teaser is located but not visually inspected frame-by-frame. Do not finalize character masters or assign a style slot until the source video frames can be reviewed and the actual eight-style source is recovered.
+
+
+## Additional source reconciliation — 2026-12-27
+
+The Library source UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0.docx was re-opened and inspected. Its master visual-style section presents a **15-entry optional anime-style menu** (and a later selection step also lists 15 entries). This is a universal anime/story-production reference, not evidence for CADAS's owner-established eight-style registry. It is therefore classified as a useful creative workflow reference only and is **not imported** into CADAS's eight-style catalog.
+
+The document's style list is preserved as source content in that file; it must not be truncated to eight, re-numbered as CADAS styles, or used to infer missing CADAS style IDs. The exact CADAS eight-style source remains **NOT LOCATED — HOLD**.
+
+## Prior owner discussion boundary — 2026-12-27
+
+A prior discussion considered “2D Pixel Adventure Educational” only as a possible special education style **if it is consistent with the existing eight**. It was not approved as a replacement or a ninth style, and no exact canonical style IDs/names/definitions were enumerated in that discussion. Therefore it remains a conditional candidate only and is not added to the registry. The Numeria pilot uses the established 2D Educational Explainer instructional mode with a pixel-art world layer, not a newly registered style.
+
+KURI and DIGI are retained as names only. Their species, silhouettes, costumes, palettes and story roles are not assigned until authoritative reference frames are available.

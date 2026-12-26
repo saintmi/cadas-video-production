@@ -4323,4 +4323,50 @@ A checklist alone is insufficient: every automated gate must identify its tested
 - The authoritative CADAS eight-style registry source is still **NOT LOCATED**. Style mapping remains HOLD; no style IDs or definitions are inferred from BigWiz's presets.
 - The combined six-layer architecture and the two narrative modes are roadmap design decisions, not claims that these components are already implemented.
 - Next gate: locate and reconcile the authoritative eight-style registry, then audit the current repository's style selection, creative/storyboard contracts, media adapters, and QA/backtest coverage against U1–U4.
-- This entry does not authorize a paid provider call, production release, deployment, publication, or merge of PR #110. Continue to require exact-SHA CI evidence for implementation changes.
+- PR #110 was subsequently approved by the owner and squash-merged to main as 917e0f3b7eb2c3b5c798ad009247f27006a33b48; exact-head PR CI was 8/8 PASS. This entry does not authorize paid provider calls, production deployment, publication, or student release. Continue to require exact-SHA CI evidence for implementation changes.
+
+
+---
+
+## 24.49 — P1–P4 execution after PR #110 merge (2026-12-27)
+
+**Baseline merge:** PR #110 (feat: add CADAS Kota Numeria visual theme and production bible) squash-merged to main as 917e0f3b7eb2c3b5c798ad009247f27006a33b48. Exact PR head b325c9643e0d29612f996b8c7525351cea27afad had 8/8 CI checks successful before merge. Post-merge main CI is tracked separately and must be rechecked before any follow-up merge.
+
+### P1 — Canonical eight-style reconciliation
+
+- **Status: HOLD — authoritative source still not located.**
+- Re-opened UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0.docx from the user's Library. It defines 15 optional anime styles, so it is not the eight-style CADAS registry and is not imported.
+- Canva keyword searches surfaced lesson decks and Numeria content, but no source with the exact eight CADAS style IDs/definitions was verified.
+- Preserve the existing eight-style system; keep 2D Educational Explainer and 3D Educational Explainer as instructional modes within that system; do not invent names, order, or style mapping.
+- A prior owner discussion considered 2D Pixel Adventure Educational only as a possible special education style if consistent with the existing eight; it is not added as a ninth style or registry entry.
+- Acceptance: recover owner-approved source and reconcile exact ID/name, intended use, medium, motion/composition rules, prompt source and examples.
+
+### P2 — Creative production contract
+
+- Added src/creative/production-contract.mjs and tests for scene identity/order, mission beat, learning-objective traceability, asset references, deterministic overlays, continuity notes, QA assertions, duration and checkpoint answer concealment.
+- Added optional scene-contract fields to schemas/external-ai-production-package.schema.json.
+- Kota Numeria remains a world layer. No KURI/DIGI visual depiction is used until the teaser frames verify their identities.
+
+### P3 — Deterministic audit/backtest
+
+- Added scripts/audit-production-package.mjs and npm run pilot:g09r-m02:audit.
+- Audit separates deterministic Build PASS/FAIL from media Delivery PASS/HOLD. Missing provider/media artifacts do not invalidate a structurally correct candidate build.
+- The G09R-M02 fixture checks distributive arithmetic, the PLSV solution and substitution, scene duration, scene order, objective traceability, reference IDs and checkpoint answer leakage.
+- Human/teacher/student approval is not a technical development gate; academic disposition remains surfaced through the CADAS app workflow.
+
+### P4 — G09R-M02 bounded vertical slice
+
+- Reworked the candidate package into a Kota Numeria bridge-repair micro-lesson using fixed cost + per-unit cost, distributive equivalence and PLSV.
+- Consistent example: 20.000 + 5.000x = 40.000, hence x = 4; substitution verifies 40.000 = 40.000.
+- Story scenes use 2D pixel-art Numeria environments, then switch to flat front-facing instructional panels for equations. No text or formulas are generated inside footage.
+- A transfer checkpoint asks about six work units; the answer is not embedded in the student-facing checkpoint prompt.
+- Reference-image prompts are documented, but no G09R-M02 reference binaries, measured narration/audio, lesson MP4, synchronized captions or final media-integrated lesson Player artifact exists. The package-driven standalone HTML preview with local progress and a concealed checkpoint passes Chromium smoke. A 1280×720 PNG thumbnail candidate is generated from SVG and included in the retained candidate artifact. No paid provider call was made.
+
+### Execution gate
+
+- P2/P3 code and the P4 candidate package passed exact-head CI on PR #111 at commit 7f573b6eb23f6938acd241a24f50521e15a4b6f1: 8/8 checks PASS (Actions run #2402 / 51996197067). All eight jobs completed successfully: verify, API container, player browser, HyperFrames container, AI authoring worker, database migration, renderer container, and HyperFrames→QA→S3→Student Player E2E. Vitest 36/36 files and 209/209 tests PASS; G09R-M02 Chromium preview smoke PASS; Playwright Chromium cache restored successfully.
+- Added a reproducible Chromium thumbnail renderer. G09R-M02 thumbnail PNG generated and validated at 1280×720; CADAS logo reference resolves. The tagline color was changed to dark ink on the teal field after contrast inspection; deterministic tests now enforce the contrast-safe style. Student preview HTML, production package, QA report, SVG+PNG thumbnail, YouTube metadata and CADAS logo are retained together in CI artifact `cadas-g09r-m02-numeria-candidate-43bac216cfc4ecd5e763e31e1f6a91bed3e44fc6` (artifact ID 17930941547; 30-day retention).
+- HyperFrames synthetic 1080p smoke artifact: MP4 6.016s; machine QA PASS with zero findings; brand proof PNG retained. The S3/Player E2E verified HyperFrames MP4, S3 SigV4 upload of source + Player artifacts + QA evidence, checksum-verified download, player hash, one checkpoint and expected browser messages. This proves pipeline integration using a synthetic fixture; it is NOT the G09R-M02 lesson render.
+- Separate workflow artifacts named `cadas-youtube-sample` and `cadas-g04-m01-animated-visual-qa` belong to G07-M04 and G04-M01 respectively; they are not evidence for the G09R-M02 package.
+- Deterministic audit result: Build PASS; Delivery Evidence HOLD. Holds are canonical eight-style source unresolved, prompt-only references without committed URI/SHA-256, no measured audio, no rendered MP4, no caption/audio synchronization evidence, and no final video-integrated Student Player package E2E. The separate HTML preview Chromium smoke passed, but does not substitute for the final media-integrated Player.
+- PR #111 remains OPEN and UNMERGED; no approval to merge this follow-up PR has been inferred from the earlier approval to merge PR #110. No paid provider spend, deployment, publication or student release is authorized by this roadmap update.

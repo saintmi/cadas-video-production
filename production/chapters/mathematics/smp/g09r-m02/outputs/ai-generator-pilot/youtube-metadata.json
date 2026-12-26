@@ -1,0 +1,35 @@
+{
+  "status": "CANDIDATE_NOT_PUBLISHED",
+  "title": "Misi Jembatan Numeria | Ekspresi Aljabar & PLSV Kelas 9",
+  "description": "Jelajahi Kota Numeria sambil belajar memodelkan biaya tetap dan biaya per unit. Kita susun ekspresi 20.000 + 5.000x, gunakan sifat distributif, lalu selesaikan persamaan 20.000 + 5.000x = 40.000 hingga memperoleh x = 4 dan memeriksa hasilnya. Di akhir, tantang dirimu menghitung biaya untuk enam unit pekerjaan. Materi belajar CADAS: https://lescadas.net. Catatan: paket ini masih kandidat produksi; audio, video final, dan subtitle tersinkron belum diterbitkan.",
+  "language": "id",
+  "category": "Education",
+  "tags": [
+    "CADAS",
+    "Matematika SMP",
+    "Matematika Kelas 9",
+    "Aljabar",
+    "Variabel",
+    "Ekspresi Aljabar",
+    "Persamaan Linear Satu Variabel",
+    "PLSV",
+    "Sifat Distributif",
+    "Kota Numeria"
+  ],
+  "thumbnail": {
+    "source": "thumbnail.svg",
+    "dimensions": {
+      "width": 1280,
+      "height": 720
+    },
+    "status": "CANDIDATE_SVG_NOT_RENDERED_PNG",
+    "brandLogo": "assets/branding/cadas-logo.png",
+    "website": "https://lescadas.net"
+  },
+  "media": {
+    "audio": "NOT_GENERATED",
+    "video": "NOT_RENDERED",
+    "captions": "NOT_GENERATED",
+    "publication": "NOT_PUBLISHED"
+  }
+}

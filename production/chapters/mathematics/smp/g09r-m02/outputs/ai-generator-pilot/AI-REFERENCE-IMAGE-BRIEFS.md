@@ -1,62 +1,34 @@
-# AI Reference Image Briefs — G09R-M02 Pilot
+# G09R-M02 — Numeria Reference-Image Briefs
 
-**Status:** PROMPT BRIEFS ONLY — image files have not yet been generated or approved.  
-**Package:** `outputs/ai-generator-pilot/production-package.json`  
-**Use:** Upload the resulting reference images to an external generator as visual guidance. Do not use these images as sources for exact mathematical content.
+**Status:** prompt briefs only. No image/video provider request has been submitted and no binary reference asset is committed.  
+**World/theme:** cadas-kota-numeria.  
+**Instructional mode:** 2D Educational Explainer.
 
-## Global visual bible
+All prompts are standalone. Use 16:9 composition, clean 2D pixel-art rendering, stable silhouettes and consistent palette. Do not generate text, letters, numbers, equations, labels, logos, watermarks or pseudo-text. Do not depict KURI or DIGI until their source-video identities are verified.
 
-- Subject: a modern miniature city improvement project used as a context for algebra.
-- Look: polished educational animation, optimistic, clear, contemporary, suitable for SMP learners.
-- Palette: deep teal, sky blue, warm yellow accents, soft neutral backgrounds; maintain high contrast.
-- Composition: landscape 16:9, strong silhouette, uncluttered, generous negative space.
-- Character continuity: one friendly project manager character, consistent face, hairstyle, clothing, proportions and accessories across all scenes.
-- Object continuity: identical modular building blocks and project-site visual language.
-- Text policy: no text, letters, numbers, symbols, logos, watermarks, signage or pseudo-writing in generated images. All Indonesian text and mathematical notation are added later as deterministic overlays.
-- Avoid: photorealistic uncanny faces, clutter, excessive gradients, extreme perspective, tilted paper, tiny details, low contrast, visual noise.
+## REF-NUMERIA-CITY-01 — City environment
 
-## Reference A — Environment and character keyframe
+A bright, original fantasy learning city named Kota Numeria, viewed in a readable side-scrolling 2D pixel-art composition. Include a clear bridge crossing a canal, a repair site, supply crates and a continuous playable path. Layered parallax may add depth, but keep the bridge and path legible. Warm daylight, inviting colors, crisp pixel clusters, no characters, no signage, no text, no symbols, no digits.
 
-**Asset ID:** `REF-CITY-PROJECT-01` + `REF-CHAR-MANAGER-01`  
-**Prompt:**
+## REF-NUMERIA-BRIDGE-01 — Bridge prop
 
-> Create a polished 2D educational animation reference sheet in a wide 16:9 layout. Show a friendly modern miniature city improvement project: a few clean geometric buildings, a small road, modular construction blocks and a simple planning board with completely blank surfaces. Include one consistent young adult project manager character in a teal jacket and warm yellow accent, standing in a confident welcoming pose. Show the character full body and a small set of consistent expression/pose variations in a separate clean panel. Bright soft daylight, flat vector shapes, subtle dimensional shading, crisp edges, restrained teal/blue/yellow palette, high readability, generous empty space. No text, no letters, no numbers, no symbols, no logos, no watermark, no pseudo-text.
+A standalone 2D pixel-art bridge and gate prop for the Kota Numeria environment. Clear side view, stable geometry, consistent material and color palette, readable span and support structure. Plain uncluttered background. No characters, writing, labels, numbers, logos or watermarks.
 
-**Continuity use:** establish the environment and character identity. Reuse the same image reference for scenes 1, 2 and 6.
+## REF-NUMERIA-COST-BLOCKS-01 — Fixed and variable cost objects
 
-## Reference B — Algebra building-block objects
+A standalone object sheet of modular supply crates and a distinct fixed-cost block group. Repeated unit crates must be identical in size, shape and color. The fixed-cost group must be visually distinguishable without relying on text or numbers. Orthographic/front-facing layout, crisp edges, consistent pixel scale, plain background. No letters, digits, formulas, currency symbols or labels.
 
-**Asset ID:** `REF-ALGEBRA-BLOCKS-01`  
-**Prompt:**
+## REF-NUMERIA-BALANCE-GATE-01 — Equality object
 
-> Create a clean 2D educational visual asset sheet of modular project-cost objects: one fixed-cost container represented by a single solid geometric block, and repeated per-unit blocks represented by identical small building modules. Show one group and three identical groups with clear spacing. Front-facing orthographic view, flat vector illustration, consistent scale, high contrast, clean edges, simple shadows, teal/blue with warm yellow highlights. Every surface must be blank. No text, letters, numbers, currency signs, mathematical symbols, labels, logos, watermark or pseudo-writing.
+A symmetrical gate mechanism inspired by a two-pan balance, designed as a reusable object in the Kota Numeria world. Both sides align at equilibrium. Flat side view, stable geometry, clear negative space, crisp pixel-art edges. No text, numbers, symbols, labels or characters.
 
-**Continuity use:** scene 2 introduces the unknown count; scene 3 separates fixed cost from per-unit cost; scene 4 duplicates every component of a grouped expression.
+## Ingestion requirements
 
-## Reference C — Equality balance
+Before any provider submission:
+- generate only after explicit provider/AI-limit authorization;
+- inspect every asset for malformed geometry, pseudo-text, inconsistent pixel scale and unwanted artifacts;
+- select individual assets, not a collage used as a single reference;
+- record prompt revision, model/provider, generation date, rights/usage evidence and SHA-256;
+- commit or upload the binary to immutable asset storage and populate the exact URI/hash in production-package.json.
 
-**Asset ID:** `REF-BALANCE-OBJECT-01`  
-**Prompt:**
-
-> Create a polished minimal 2D educational illustration of a perfectly balanced two-pan scale. The beam is horizontal, both pans are at exactly equal height, the center pivot is stable, and both pans are empty. Front-facing symmetrical view, clean geometric construction, flat vector style, soft neutral background, dark teal outline and restrained blue/yellow accents. The balance must look physically coherent and immediately communicate equality. No text, letters, numbers, equations, symbols, logos or watermark.
-
-**Continuity use:** scene 5. Do not add generated equation text to the pans.
-
-## Optional 3D Educational Explainer reference
-
-**Asset ID:** `REF-3D-BALANCE-OBJECT-01`  
-**Use only if a separate 3D variant is tested.** It is not part of the current 2D package revision.
-
-**Prompt:**
-
-> Create a high-quality 3D educational explainer reference render of a simple perfectly balanced two-pan scale on a clean studio background. Use a clear orthographic three-quarter camera, realistic but friendly material finish, soft studio lighting, teal and warm yellow accents, large simple shapes and crisp silhouette. The beam is horizontal and both empty pans are at exactly the same height. No text, letters, numbers, equations, labels, logos or watermark. Keep the object centered with ample negative space for later overlays.
-
-## Generation and acceptance checklist
-
-- [ ] Generate each reference at 16:9 or a high-resolution landscape ratio.
-- [ ] Save the original output and record provider/model, prompt revision, date, and source job ID.
-- [ ] Compute SHA-256 after download and bind the hash to the package manifest.
-- [ ] Check that no accidental text, malformed geometry, watermark, or rights restriction is present.
-- [ ] Confirm the character and object designs are reusable and consistent.
-- [ ] Bind approved images to stable asset IDs; do not silently replace a referenced image.
-- [ ] Regenerate package revision and re-run QA whenever a reference image changes.
+Until those steps pass, each reference remains a prompt-only candidate and delivery evidence remains HOLD.

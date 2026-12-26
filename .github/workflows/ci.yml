@@ -128,6 +128,22 @@ jobs:
           apt-get update && apt-get install -y ffmpeg
       - name: Exercise checkpoint player in Chromium
         run: npm run player:browser-smoke
+      - name: Render and validate G09R-M02 YouTube thumbnail PNG
+        run: npm run pilot:g09r-m02:thumbnail
+      - name: Retain G09R-M02 Numeria candidate package
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadas-g09r-m02-numeria-candidate-${{ github.sha }}
+          path: |
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/student-preview.html
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/production-package.json
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/ACADEMIC-AND-PRODUCTION-QA.md
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/thumbnail.svg
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/thumbnail.png
+            production/chapters/mathematics/smp/g09r-m02/outputs/ai-generator-pilot/youtube-metadata.json
+            assets/branding/cadas-logo.png
+          if-no-files-found: error
+          retention-days: 30
       - name: Exercise integrated G04 student HTML in Chromium
         run: node scripts/g04-html-browser-smoke.mjs
       - name: Retain G04-M01 animated scene visual QA

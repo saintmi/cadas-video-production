@@ -1,45 +1,57 @@
-# G09R-M02 AI Generator Pilot — QA Gate
+# G09R-M02 Numeria Pilot — Automated QA & Backtest
 
-**Status:** NOT RUN / CANDIDATE ONLY  
-**Source status:** `raw-materials.md` = CONTENT DRAFT.  
-**Release:** prohibited until source content and package are approved under the repository's academic/release process.
+**Package:** production-package.json  
+**Technical status:** candidate package contract is implemented; run deterministic checks with npm run pilot:g09r-m02:audit.  
+**Academic status:** source dossier remains CONTENT DRAFT. This is a bounded micro-lesson, not a full G09R-M02 chapter completion claim.  
+**Provider/media status:** no paid provider request, TTS generation, image generation or video render is authorized by this package.
 
-## Scope alignment
+## Scope and boundaries
 
-The canonical G09R-M02 mapping covers equivalent expressions, PLSV, linear inequalities, SPLDV, modeling, and solution interpretation. This 128-second pilot is deliberately a micro-lesson covering variable meaning, a cost expression, distributive equivalence, equality, and one PLSV worked solution. It does not claim to teach the full chapter or cover inequalities/SPLDV.
+The pinned G09R-M02 mapping includes equivalent expressions, PLSV, linear inequalities, SPLDV, modeling and solution interpretation. This pilot covers only variable meaning, a fixed-plus-variable cost expression, distributive equivalence and one PLSV. It does not claim to teach inequalities or SPLDV.
 
-## Deterministic arithmetic checks
+Kota Numeria is a world/theme layer, not a ninth visual style. The 2D Educational Explainer instructional mode is retained. The canonical eight-style registry source remains unresolved, so no registry mapping is invented. No character appears in this pilot; KURI/DIGI identity mapping remains unverified.
 
-- Fixed cost + variable cost: `20.000 + 5.000x` — illustrative scenario, not a real tariff.
-- Distributive: `3(20.000 + 5.000x) = 60.000 + 15.000x` — both terms multiplied by 3.
-- PLSV: `4x + 3 = 19`; subtract 3 from both sides → `4x = 16`; divide both sides by 4 → `x = 4`.
-- Substitution: `4(4) + 3 = 19` → `19 = 19`.
+## Deterministic checks
 
-## Required pre-submission checks
+- Fixed-plus-variable model: 20.000 + 5.000x.
+- Distributive property: 3(20.000 + 5.000x) = 60.000 + 15.000x.
+- Budget equation: 20.000 + 5.000x = 40.000.
+- Subtract fixed cost from both sides: 5.000x = 20.000.
+- Divide both sides by 5.000: x = 4.
+- Substitution: 20.000 + 5.000(4) = 40.000.
 
-- [ ] Validate JSON against `schemas/external-ai-production-package.schema.json`.
-- [ ] Assert unique scene IDs and contiguous scene order starting at 1.
-- [ ] Assert total scene duration equals `output.targetDurationSeconds` (128 seconds).
-- [ ] Assert all referenced asset IDs exist in the reference asset manifest.
-- [ ] Assert every scene has narration, prompt, negative prompt, and pedagogical purpose.
-- [ ] Validate exact equation strings and arithmetic independently.
-- [ ] Confirm no answer to a future student checkpoint is revealed in the video.
-- [ ] Confirm overlay text is authored separately and not generated inside footage.
-- [ ] Confirm actual audio duration and subtitle timings after TTS; planned duration is not evidence of synchronization.
+The arithmetic is checked in src/creative/production-contract.mjs; contract tests cover scene order, duration, objective traceability, reference IDs, deterministic overlays and checkpoint answer leakage.
 
-## Reference-image status
+## Machine-readable status model
 
-Two concept reference images were generated in the authoring conversation. They are visual candidates only and are not yet committed as binary assets in this repository. Before ingestion:
-- inspect each for malformed anatomy/geometry, unwanted pseudo-text, watermark, and composition defects;
-- choose and crop individual panels where needed; avoid using a collage as a single per-scene reference;
-- record source generation metadata, prompt revision, date, asset owner, rights/usage evidence, and SHA-256;
-- upload the actual files to immutable asset storage and bind their real URI/hash in the package;
-- replace placeholder provenance text only after those steps.
+- **Build status PASS/FAIL:** deterministic contract, scene sequencing, duration sum, reference-ID integrity and arithmetic/overlay assertions. FAIL is reserved for deterministic defects.
+- **Delivery evidence PASS/HOLD:** real reference binaries/URIs/hashes, measured narration/audio, rendered MP4, caption synchronization and Student Player browser E2E.
+- A HOLD in delivery evidence does not prevent creation of a technical candidate. Academic/teacher/student disposition is surfaced through the CADAS app workflow and is not introduced as a development or production-build blocker.
 
-## External provider comparison
+## Student HTML preview
 
-No provider was submitted a generation request in this pilot. Google Flow, Google Vids, VidoGrid, and alternatives remain candidates pending current API/UI workflow, commercial-use rights, privacy, regional availability, cost, and output-capability verification.
+A package-driven standalone HTML preview is generated by npm run pilot:g09r-m02:html. It contains seven scenes, deterministic vector illustrations, exact text overlays, keyboard/previous-next navigation, local progress persistence and a transfer checkpoint. The answer remains concealed in the learner interface until submission; the explanation is revealed only after the learner submits and opens the explanation control. This is presentation-level concealment, not a secure assessment boundary: the offline HTML includes client-side answer logic, so a technically capable learner can inspect the source. Use authenticated server-side evaluation for tamper-resistant grading.
 
-## Result
+The Chromium smoke verifies scene navigation, checkpoint concealment, answer feedback, post-submission explanation, local persistence and reset. This is an interactive HTML prototype only; it is not yet the final video-integrated Student Player package.
 
-No PASS is declared. This document is the required checklist for subsequent schema, academic, image, provider, media, accessibility, and Student Player tests.
+A 1280×720 SVG thumbnail candidate and unpublished YouTube title/description/tag metadata are also included. The SVG uses the repository CADAS logo and lescadas.net, keeps the equation on a flat panel and contains no character depiction. It remains an SVG candidate, not a rendered PNG or published upload.
+
+## Current expected state
+
+- Build contract: PASS — exact-head PR #111 CI run #2402 (51996197067), commit 7f573b6eb23f6938acd241a24f50521e15a4b6f1, 8/8 checks successful; Vitest 36/36 files and 209/209 tests passed. Thumbnail render/validation and candidate-artifact retention passed.
+- Student HTML preview: reproducibly generated from the package; G09R-M02 Chromium smoke PASS for scene navigation, checkpoint concealment, feedback, explanation reveal, local persistence and reset. Playwright Chromium cache restoration also PASS. The generated preview and its source/metadata are retained in the 30-day CI candidate artifact (ID 17930995972).
+- Delivery evidence: HOLD for the media and registry items listed above; no actual lesson audio/video/captions or final video-integrated Player package is claimed. The offline checkpoint is suitable as a learning preview, not secure graded assessment.
+- Delivery evidence: HOLD because reference prompts have no committed binaries/hashes; real lesson audio, rendered G09R-M02 MP4 and synchronized captions do not yet exist. The separate HyperFrames→QA→S3→Student Player E2E passed with a synthetic MP4 fixture (6.016s) and one checkpoint; this validates the pipeline, not the lesson media.
+- Thumbnail/metadata: SVG and 1280×720 PNG candidate generated and validated; CADAS logo path resolves; tagline contrast improved to dark ink on teal and covered by a regression assertion; metadata is prepared but not published. Candidate bundle is retained as CI artifact ID 17930941547 for 30 days.
+- Canonical style registry reconciliation: HOLD; preserve the existing eight-style system without guessed names or mappings.
+- Provider execution: NOT RUN; no provider spend.
+
+## Next technical steps
+
+1. Recover and reconcile the canonical eight-style source.
+2. Generate/inspect and register the four reference assets only after provider authorization.
+3. Run measured narration/audio, captions and render preflight.
+4. Build the interactive HTML checkpoint from the same canonical scene/package data.
+5. Run Player browser E2E and attach immutable hashes/evidence.
+
+A created MP4 or green software CI is not evidence of a completed, synchronized, student-ready lesson.

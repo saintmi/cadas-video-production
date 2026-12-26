@@ -8,9 +8,9 @@
     "subject": "Matematika",
     "grade": "SMP kelas 9",
     "language": "id-ID",
-    "title": "Ekspresi Aljabar dan Persamaan Linear Satu Variabel",
-    "sourceRevision": "cfd5aedd94476c491748a7e391342fe54757540e8; dossier raw-materials.md draft",
-    "academicStatus": "CONTENT DRAFT — pilot technical package only; aligned to G09R-M02 scope, not approved for student release",
+    "title": "Misi Jembatan Numeria: Ekspresi dan Persamaan Linear",
+    "sourceRevision": "cfd5aedd94476c491748a7e391342fe54757540e; G09R-M02 draft dossier; micro-lesson scope only",
+    "academicStatus": "CONTENT DRAFT — bounded technical pilot aligned to the pinned G09R-M02 mapping; not a claim of full-chapter completion or student-release approval",
     "learningObjectives": [
       "Menentukan arti variabel pada konteks sederhana.",
       "Menyusun ekspresi aljabar dari biaya tetap dan biaya per unit.",
@@ -27,7 +27,7 @@
   "style": {
     "id": "2d_educational_explainer",
     "rationale": "Video 1 menekankan transformasi simbolik, suku sejenis, dan kesetaraan dua ruas; seluruh notasi matematika harus ditambahkan sebagai overlay deterministik.",
-    "fallbackStyleId": "3d_educational_explainer"
+    "registryResolution": "HOLD_CANONICAL_SOURCE_MISSING"
   },
   "output": {
     "aspectRatio": "16:9",
@@ -40,170 +40,292 @@
   },
   "referenceAssets": [
     {
-      "assetId": "REF-CITY-PROJECT-01",
+      "assetId": "REF-NUMERIA-CITY-01",
       "kind": "image",
-      "description": "Ilustrasi kota mini modern sebagai konteks proyek; tanpa angka, teks, logo, atau rumus.",
-      "provenance": "Prompt brief in references/AI-REFERENCE-IMAGE-BRIEFS.md; image not generated yet.",
-      "usage": "Establish environment and color palette for opening and closing scenes."
+      "description": "Kota Numeria 2D pixel-art side-scrolling city environment with a visible bridge and readable travel path; no characters, words, letters, numbers, logos or equations.",
+      "provenance": "Prompt brief only; no generated binary asset is committed.",
+      "usage": "Opening and closing world shots."
     },
     {
-      "assetId": "REF-CHAR-MANAGER-01",
-      "kind": "character_sheet",
-      "description": "Satu karakter manajer proyek remaja/dewasa muda bergaya animasi edukasi, tampilan konsisten.",
-      "provenance": "Prompt brief only; image not generated yet.",
-      "usage": "Character continuity across scenes 1, 2 and 6."
-    },
-    {
-      "assetId": "REF-BALANCE-OBJECT-01",
+      "assetId": "REF-NUMERIA-BRIDGE-01",
       "kind": "object_sheet",
-      "description": "Timbangan dua sisi sederhana sebagai metafora kesetaraan, tanpa angka dan label.",
-      "provenance": "Prompt brief only; image not generated yet.",
-      "usage": "Visual metaphor for equation equality; scene 5."
+      "description": "A consistent fantasy-city bridge and gate prop with clean silhouette, stable proportions and a clear path across the scene; no text or numerals.",
+      "provenance": "Prompt brief only; no generated binary asset is committed.",
+      "usage": "Mission context and story transitions."
     },
     {
-      "assetId": "REF-ALGEBRA-BLOCKS-01",
+      "assetId": "REF-NUMERIA-COST-BLOCKS-01",
       "kind": "object_sheet",
-      "description": "Modular blocks for fixed and repeated per-unit cost representation.",
-      "provenance": "Prompt brief in AI-REFERENCE-IMAGE-BRIEFS.md; generated concept reference is not yet committed as a binary asset.",
-      "usage": "Scenes 2, 3, 4 and 6."
+      "description": "Modular fixed-cost block and repeated per-unit blocks with distinct simple shapes; no letters, numerals, labels or embedded equations.",
+      "provenance": "Prompt brief only; no generated binary asset is committed.",
+      "usage": "Variable, expression and distributive scenes."
+    },
+    {
+      "assetId": "REF-NUMERIA-BALANCE-GATE-01",
+      "kind": "object_sheet",
+      "description": "A symmetrical balance gate mechanism used as a visual metaphor for equality; both sides remain aligned when balanced; no labels or numbers.",
+      "provenance": "Prompt brief only; no generated binary asset is committed.",
+      "usage": "Equality and PLSV scenes."
     }
   ],
   "scenes": [
     {
       "sceneId": "S01-HOOK",
       "order": 1,
-      "purpose": "Membangun konteks masalah dan rasa ingin tahu.",
+      "purpose": "Membangun masalah cerita yang membutuhkan model biaya.",
       "durationSeconds": 12,
-      "narration": "Sebuah proyek kota memiliki biaya tetap dan biaya untuk setiap unit pekerjaan. Bagaimana kita menuliskan total biayanya dengan tepat?",
-      "visualPrompt": "Cinematic but friendly educational animation of a miniature modern city project site, a consistent project manager character reviewing blank planning cards, clean 2D vector motion graphics, warm daylight, uncluttered composition, no readable text or numbers.",
-      "negativePrompt": "No generated words, letters, equations, digits, logos, watermarks, extra fingers, distorted faces, rapid camera shake, dark horror mood.",
-      "cameraMotion": "Slow push-in toward the manager and project board.",
-      "transition": "Soft graphic wipe.",
+      "narration": "Di Kota Numeria, sebuah jembatan penghubung perlu diperbaiki. Proyek ini memiliki biaya tetap dan biaya untuk setiap unit pekerjaan. Bagaimana kita menuliskan total biayanya?",
+      "visualPrompt": "Bright 2D pixel-art side-scrolling fantasy city of Numeria, a clear bridge crossing a canal, a small repair site and modular supply crates. Establish a readable path and warm adventurous atmosphere. No people or characters are shown. Leave clean negative space for later overlays.",
+      "negativePrompt": "No generated words, letters, digits, equations, labels, logos, watermarks, character silhouettes, distorted geometry, tilted text surfaces, flashing, rapid camera shake or dark horror mood.",
+      "cameraMotion": "Gentle side-scroll reveal, then settle on the bridge.",
+      "transition": "Pixel-art parallax wipe.",
       "onScreenText": [
-        "Misi: memahami model biaya proyek"
+        "Misi: perbaiki Jembatan Numeria"
       ],
       "referenceAssetIds": [
-        "REF-CITY-PROJECT-01",
-        "REF-CHAR-MANAGER-01"
+        "REF-NUMERIA-CITY-01",
+        "REF-NUMERIA-BRIDGE-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "HOOK",
+      "learningObjective": "Menentukan arti variabel pada konteks sederhana.",
+      "academicConcept": "Variabel sebagai banyak unit pekerjaan yang belum ditentukan.",
+      "storyAction": "Jembatan penghubung di Kota Numeria perlu diperbaiki; kebutuhan bahan dan biaya proyek belum diketahui.",
+      "learnerReasoning": "Menyadari bahwa jumlah unit pekerjaan dapat berubah dan perlu diwakili oleh variabel.",
+      "deterministicOverlays": [
+        "Misi: perbaiki Jembatan Numeria"
+      ],
+      "continuityNotes": [
+        "Use the same city palette and bridge silhouette throughout the pilot.",
+        "Do not depict KURI or DIGI; their visual identity and role mapping remain unverified."
+      ],
+      "qaAssertions": [
+        "Bridge and repair context are visually clear.",
+        "No pseudo-text or pseudo-numerals appear in generated footage."
+      ]
     },
     {
       "sceneId": "S02-VARIABLE",
       "order": 2,
-      "purpose": "Memperkenalkan variabel sebagai banyak unit yang belum diketahui.",
+      "purpose": "Memperkenalkan variabel sebagai jumlah unit pekerjaan.",
       "durationSeconds": 16,
       "narration": "Misalkan x menyatakan banyak unit pekerjaan. Jika setiap unit membutuhkan biaya yang sama, biaya per unit dikalikan dengan x. Huruf x mewakili nilai yang belum kita tentukan.",
-      "visualPrompt": "Flat 2D educational explainer. Show identical building blocks being added one by one into a neat row; a blank variable token visually represents an unknown count. Use clear motion, restrained palette, ample negative space for later overlays.",
-      "negativePrompt": "Do not generate letters, numbers, labels, mathematical notation, or pseudo-text. No clutter or perspective distortion.",
-      "cameraMotion": "Locked frontal view with smooth count-up object animation.",
-      "transition": "Match cut from blocks to a clean equation canvas.",
+      "visualPrompt": "A neat row of identical pixel-art supply crates beside the Numeria bridge. Add crates one at a time, then leave a blank token-shaped space to represent an unknown count. Keep the composition uncluttered and the motion slow enough to follow. Do not draw a letter or number.",
+      "negativePrompt": "No generated letters, digits, labels, formulas, pseudo-text, signs or watermarks. No clutter, perspective distortion or fast motion.",
+      "cameraMotion": "Locked side view with a short, controlled pan.",
+      "transition": "Soft pixel dissolve.",
       "onScreenText": [
         "x = banyak unit pekerjaan"
       ],
       "referenceAssetIds": [
-        "REF-CITY-PROJECT-01"
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "EXPLORATION",
+      "learningObjective": "Menentukan arti variabel pada konteks sederhana.",
+      "academicConcept": "Variabel x mewakili banyak unit pekerjaan.",
+      "storyAction": "Kotak bahan yang identik ditambahkan satu per satu di dekat jembatan; satu token kosong menandai jumlah yang belum diketahui.",
+      "learnerReasoning": "Menghubungkan jumlah unit yang berubah dengan simbol variabel.",
+      "deterministicOverlays": [
+        "x = banyak unit pekerjaan"
+      ],
+      "continuityNotes": [
+        "Crate shape, scale and palette remain identical across scenes.",
+        "The unknown is represented by a blank token; the x label is added only as deterministic overlay."
+      ],
+      "qaAssertions": [
+        "The visual distinguishes a variable quantity from a fixed amount.",
+        "The generated image contains no readable or pseudo-readable text."
+      ]
     },
     {
       "sceneId": "S03-EXPRESSION",
       "order": 3,
-      "purpose": "Menghubungkan biaya tetap dan biaya per unit dengan ekspresi.",
+      "purpose": "Menyusun ekspresi dari biaya tetap dan biaya per unit.",
       "durationSeconds": 20,
       "narration": "Jika biaya tetap proyek adalah dua puluh ribu rupiah dan biaya setiap unit lima ribu rupiah, total biaya dapat dimodelkan sebagai dua puluh ribu ditambah lima ribu kali x. Ini adalah ekspresi aljabar.",
-      "visualPrompt": "Minimal 2D motion graphic: two visual groups, one fixed project-cost container and a repeated per-unit block group. Leave large clean spaces for exact mathematical overlays; no text inside generated imagery.",
-      "negativePrompt": "No text, digits, currency symbols, formulas, labels, or fabricated signage.",
-      "cameraMotion": "Pan gently from fixed-cost object to repeated-unit blocks, then settle on centered empty equation area.",
-      "transition": "Elements align into a clean flat composition.",
+      "visualPrompt": "Transition from Numeria pixel-art border motifs into a clean, flat 2D instructional panel. Show one fixed-cost block group and a separate repeated-unit crate group. Use aligned shapes and generous empty space for crisp vector equations added later. No characters.",
+      "negativePrompt": "Never generate text, letters, numbers, currency symbols, formulas, labels or pseudo-text. No tilted paper, perspective boards, photographed surfaces or busy textures behind the equation area.",
+      "cameraMotion": "Static instructional framing; only the blocks move.",
+      "transition": "Clean panel slide-in.",
       "onScreenText": [
         "Biaya tetap + biaya per unit × x",
         "20.000 + 5.000x"
       ],
       "referenceAssetIds": [
-        "REF-CITY-PROJECT-01"
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "CONCEPT",
+      "learningObjective": "Menyusun ekspresi aljabar dari biaya tetap dan biaya per unit.",
+      "academicConcept": "Ekspresi biaya total = biaya tetap + biaya per unit × jumlah unit.",
+      "storyAction": "Satu kelompok biaya tetap diletakkan terpisah dari kelompok peti yang berulang; keduanya disusun pada bidang instruksional datar.",
+      "learnerReasoning": "Membedakan komponen tetap dan komponen yang bergantung pada x.",
+      "deterministicOverlays": [
+        "Biaya tetap + biaya per unit × x",
+        "20.000 + 5.000x"
+      ],
+      "continuityNotes": [
+        "Instructional panel is flat and front-facing, with a restrained Numeria frame motif.",
+        "All text and notation are deterministic overlays."
+      ],
+      "qaAssertions": [
+        "Fixed and variable components are visually distinct.",
+        "Equation overlay is not baked into generated footage."
+      ]
     },
     {
       "sceneId": "S04-DISTRIBUTIVE",
       "order": 4,
-      "purpose": "Menjelaskan distributif dan penggabungan suku sejenis.",
+      "purpose": "Memperlihatkan sifat distributif pada seluruh isi kurung.",
       "durationSeconds": 22,
       "narration": "Jika ada tiga paket pekerjaan yang masing-masing memuat biaya tetap dan biaya per unit, seluruh isi kurung dikalikan tiga. Tiga kali dua puluh ribu ditambah tiga kali lima ribu x menjadi enam puluh ribu ditambah lima belas ribu x.",
-      "visualPrompt": "Precise flat 2D educational animation using three identical grouped cards; each card contains abstract fixed-cost and repeated-unit icons. The groups duplicate and align to show multiplication across every term. Keep typography areas blank for deterministic overlays.",
-      "negativePrompt": "Never draw equations, numbers, letters, or text. Do not multiply only one icon group; all grouped components must visibly duplicate three times.",
-      "cameraMotion": "Top-down stable view; animate all three groups expanding in sync.",
-      "transition": "Clean algebraic transform wipe.",
+      "visualPrompt": "Flat 2D instructional animation with three identical grouped sets. Each set visibly contains one fixed-cost block and the repeated-unit block group. Duplicate every component across all three sets. Use aligned front-facing shapes and a clean blank overlay area.",
+      "negativePrompt": "Never generate text, letters, digits, equations or pseudo-text. Do not multiply or duplicate only one term; every component in the group must be repeated three times.",
+      "cameraMotion": "Static camera; animate the three groups appearing in sequence.",
+      "transition": "Aligned group expansion.",
       "onScreenText": [
-        "3(20.000 + 5.000x)",
-        "= 60.000 + 15.000x"
+        "3(20.000 + 5.000x) = 60.000 + 15.000x"
       ],
       "referenceAssetIds": [
-        "REF-CITY-PROJECT-01"
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "DEMONSTRATION",
+      "learningObjective": "Menggunakan sifat distributif untuk memperoleh ekspresi ekuivalen.",
+      "academicConcept": "Faktor 3 mengalikan biaya tetap dan biaya variabel.",
+      "storyAction": "Tiga paket pekerjaan identik ditampilkan; setiap paket memuat biaya tetap dan kelompok unit, lalu seluruh komponennya diduplikasi tiga kali.",
+      "learnerReasoning": "Memeriksa bahwa faktor luar kurung berlaku pada setiap suku.",
+      "deterministicOverlays": [
+        "3(20.000 + 5.000x) = 60.000 + 15.000x"
+      ],
+      "continuityNotes": [
+        "Use the same block shapes and colors as the expression scene.",
+        "The distributive visual must show both terms repeated three times."
+      ],
+      "qaAssertions": [
+        "Fixed-cost term is multiplied by 3.",
+        "Variable-cost term is multiplied by 3.",
+        "Exact overlay is checked by deterministic arithmetic tests."
+      ]
     },
     {
       "sceneId": "S05-EQUALITY",
       "order": 5,
-      "purpose": "Memvisualisasikan persamaan sebagai kesetaraan dua ruas.",
+      "purpose": "Menghubungkan model biaya dengan persamaan dan batas anggaran.",
       "durationSeconds": 18,
-      "narration": "Persamaan menyatakan bahwa ruas kiri dan ruas kanan bernilai sama. Saat kita melakukan operasi untuk mencari x, operasi yang sama harus diterapkan pada kedua ruas agar kesetaraannya tetap terjaga.",
-      "visualPrompt": "Simple balanced two-pan scale, flat 2D educational style, symmetrical composition, gentle movement, clean white background and clear negative space. No labels, numbers, text, or equations.",
-      "negativePrompt": "No tilted scale, no unequal pans when balanced, no text, no numbers, no equation symbols, no excessive decorative details.",
-      "cameraMotion": "Static centered shot; slight natural settling motion then hold balanced.",
-      "transition": "Scale line transforms into two parallel equation rows.",
+      "narration": "Anggap anggaran proyek empat puluh ribu rupiah. Kita mencari jumlah unit ketika total biaya sama dengan anggaran. Persamaan menyatakan bahwa ruas kiri dan ruas kanan bernilai sama.",
+      "visualPrompt": "A symmetrical balance gate in a clean flat 2D instructional composition. One side represents the fixed and variable cost model; the other side represents a fixed budget block. Keep the two sides level and leave a blank front-facing area for a deterministic equation overlay.",
+      "negativePrompt": "No text, digits, equations, labels, pseudo-text, tilted surfaces, perspective typography, unequal sides when balanced or excessive decorative details.",
+      "cameraMotion": "Slow symmetrical push-in, then hold.",
+      "transition": "Balanced gate alignment.",
       "onScreenText": [
-        "Lakukan operasi yang sama pada kedua ruas"
+        "20.000 + 5.000x = 40.000"
       ],
       "referenceAssetIds": [
-        "REF-BALANCE-OBJECT-01"
+        "REF-NUMERIA-BALANCE-GATE-01",
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "CONCEPT",
+      "learningObjective": "Menyelesaikan persamaan linear satu variabel dengan operasi setara pada kedua ruas.",
+      "academicConcept": "Persamaan menyatakan dua ekspresi bernilai sama; operasi setara menjaga kesamaan.",
+      "storyAction": "Gerbang keseimbangan Numeria menyala ketika model biaya dan batas anggaran ditempatkan pada dua sisi yang setara.",
+      "learnerReasoning": "Memahami bahwa total biaya disamakan dengan anggaran 40.000 rupiah untuk menentukan x.",
+      "deterministicOverlays": [
+        "20.000 + 5.000x = 40.000"
+      ],
+      "continuityNotes": [
+        "The gate remains symmetrical whenever the two expressions are equal.",
+        "Use a flat, front-facing equation area."
+      ],
+      "qaAssertions": [
+        "The visual metaphor represents equality, not weight guessing.",
+        "Equation overlay remains sharp, level and unobstructed."
+      ]
     },
     {
       "sceneId": "S06-SOLVE-PLSV",
       "order": 6,
-      "purpose": "Memodelkan dan menyelesaikan PLSV secara runtut dengan operasi setara pada kedua ruas.",
+      "purpose": "Menyelesaikan PLSV dan memeriksa hasilnya.",
       "durationSeconds": 24,
-      "narration": "Sekarang kita selesaikan persamaan empat x ditambah tiga sama dengan sembilan belas. Kurangi tiga pada kedua ruas sehingga empat x sama dengan enam belas. Kemudian bagi kedua ruas dengan empat. Kita memperoleh x sama dengan empat. Periksa kembali: empat kali empat ditambah tiga sama dengan sembilan belas, jadi hasilnya benar.",
-      "visualPrompt": "Flat 2D educational explainer. A clean horizontal equation workspace with two balanced panels representing left and right sides. Animate removing three matching units from both sides, then partitioning both sides into four equal groups. Keep all numeric and algebraic notation areas blank for deterministic overlay. End with a visual substitution check using four equal blocks and three extra units balancing nineteen units.",
-      "negativePrompt": "Never generate equations, numbers, letters, symbols, or text. Do not remove a term from only one side. Do not divide only one side. No tilted or perspective text panels.",
-      "cameraMotion": "Locked front view, synchronized transformation on both sides, slow emphasis on final balance.",
-      "transition": "Equation line resolves into a checked solution card.",
+      "narration": "Kurangi dua puluh ribu dari kedua ruas sehingga lima ribu x sama dengan dua puluh ribu. Kemudian bagi kedua ruas dengan lima ribu. Kita memperoleh x sama dengan empat. Periksa kembali: dua puluh ribu ditambah lima ribu kali empat sama dengan empat puluh ribu, jadi hasilnya benar.",
+      "visualPrompt": "A clean flat 2D instructional board with two equal panels representing the left and right sides of an equation. Animate removing the same fixed-cost block from both sides, then partitioning both sides into five-thousand-unit groups. Finish with a balanced verification state. No written notation is generated.",
+      "negativePrompt": "Never generate letters, numbers, equations, labels or pseudo-text. Never alter only one side. No perspective text, tilted paper, clutter, flicker or camera shake.",
+      "cameraMotion": "Locked front-facing instructional view; synchronized left/right movement.",
+      "transition": "Stepwise wipe between equation states.",
       "onScreenText": [
-        "4x + 3 = 19",
-        "4x = 16",
+        "5.000x = 20.000",
         "x = 4",
-        "Cek: 4(4) + 3 = 19"
+        "Cek: 20.000 + 5.000(4) = 40.000"
       ],
       "referenceAssetIds": [
-        "REF-BALANCE-OBJECT-01",
-        "REF-ALGEBRA-BLOCKS-01"
+        "REF-NUMERIA-BALANCE-GATE-01",
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "DEMONSTRATION",
+      "learningObjective": "Menyelesaikan persamaan linear satu variabel dengan operasi setara pada kedua ruas.",
+      "academicConcept": "Operasi invers yang sama diterapkan pada kedua ruas persamaan.",
+      "storyAction": "Dua sisi gerbang berubah bersamaan: kurangi biaya tetap dari kedua sisi, lalu bagi kedua sisi dengan biaya per unit.",
+      "learnerReasoning": "Menentukan x dengan operasi setara dan memeriksa hasil melalui substitusi.",
+      "deterministicOverlays": [
+        "5.000x = 20.000",
+        "x = 4",
+        "Cek: 20.000 + 5.000(4) = 40.000"
+      ],
+      "continuityNotes": [
+        "Every operation is applied to both sides at the same time.",
+        "Do not show the final result before the corresponding narration/overlay step."
+      ],
+      "qaAssertions": [
+        "Subtracting 20.000 from both sides yields 5.000x = 20.000.",
+        "Dividing both sides by 5.000 yields x = 4.",
+        "Substitution yields 40.000 = 40.000."
+      ]
     },
     {
       "sceneId": "S07-RECAP",
       "order": 7,
-      "purpose": "Merangkum konsep dan mengarahkan siswa ke latihan transfer.",
+      "purpose": "Meminta siswa mentransfer model biaya ke jumlah unit yang berbeda.",
       "durationSeconds": 16,
-      "narration": "Ringkasnya, tentukan variabel, susun ekspresi dari informasi, sederhanakan dengan sifat distributif bila diperlukan, lalu selesaikan persamaan dengan operasi yang sama pada kedua ruas. Sekarang, coba kerjakan satu masalah biaya yang baru.",
-      "visualPrompt": "Return to the miniature city project environment and the same presenter character. Show three visual stations in sequence: unknown quantity blocks, grouped cost components, balanced equation scale. Bright polished 2D educational explainer, calm inviting ending, uncluttered.",
-      "negativePrompt": "No generated text, digits, formulas, labels, logos, watermarks, inconsistent character appearance, or extra limbs.",
-      "cameraMotion": "Smooth lateral movement across three stations, ending on a friendly presenter looking toward the learner.",
-      "transition": "Fade to a clean interactive practice checkpoint.",
+      "narration": "Sekarang giliranmu. Jika proyek membutuhkan enam unit pekerjaan, tulis model biayanya dan hitung total biaya. Kerjakan dahulu pada latihan interaktif sebelum membuka penjelasan.",
+      "visualPrompt": "Return to the bright Numeria pixel-art bridge environment. Show six identical supply crates near the repair site and a clear empty space for the learner checkpoint overlay. No characters or answers are shown.",
+      "negativePrompt": "No generated text, digits, equations, labels, pseudo-text, answer reveal, character silhouettes, watermarks or visual clutter.",
+      "cameraMotion": "Slow side-scroll to the six crates, then freeze on a stable frame.",
+      "transition": "Pixel-art scene return, then freeze.",
       "onScreenText": [
-        "Variabel → Ekspresi → Sederhanakan → Selesaikan",
-        "Lanjutkan ke latihan interaktif"
+        "Tantangan: hitung biaya untuk 6 unit pekerjaan"
       ],
       "referenceAssetIds": [
-        "REF-CITY-PROJECT-01",
-        "REF-CHAR-MANAGER-01",
-        "REF-BALANCE-OBJECT-01"
+        "REF-NUMERIA-CITY-01",
+        "REF-NUMERIA-BRIDGE-01",
+        "REF-NUMERIA-COST-BLOCKS-01"
       ],
-      "deterministicOverlayRequired": true
+      "deterministicOverlayRequired": true,
+      "missionBeat": "CHECKPOINT",
+      "learningObjective": "Menyusun ekspresi aljabar dari biaya tetap dan biaya per unit.",
+      "academicConcept": "Substitusi nilai x ke ekspresi biaya total.",
+      "storyAction": "Jembatan Numeria kembali terlihat siap diperbaiki; enam peti muncul sebagai konteks tantangan baru tanpa menampilkan hasil hitung.",
+      "learnerReasoning": "Menyusun ekspresi biaya dan menghitung nilai untuk enam unit secara mandiri.",
+      "deterministicOverlays": [
+        "Tantangan: hitung biaya untuk 6 unit pekerjaan"
+      ],
+      "continuityNotes": [
+        "Keep the same bridge, crate design and city palette.",
+        "Do not depict KURI or DIGI until the source teaser frames verify their identities."
+      ],
+      "qaAssertions": [
+        "Checkpoint prompt is visible only as a deterministic overlay.",
+        "No answer or worked solution is revealed before learner submission."
+      ],
+      "checkpoint": {
+        "question": "Jika proyek membutuhkan enam unit pekerjaan, berapa total biaya proyek?",
+        "responseType": "numeric",
+        "pauseUntilSubmission": true,
+        "revealAfterSubmission": true,
+        "feedbackPolicy": "Berikan petunjuk model biaya terlebih dahulu; tampilkan penjelasan lengkap hanya setelah siswa mengirim jawaban."
+      }
     }
   ],
   "providerHints": {
@@ -225,5 +347,11 @@
     "accessibility",
     "rights_provenance",
     "student_player_e2e"
-  ]
+  ],
+  "theme": {
+    "id": "cadas-kota-numeria",
+    "role": "world_layer_not_style",
+    "status": "owner_selected_candidate"
+  },
+  "narrativeMode": "CINEMATIC_STORY_MODE"
 }
