@@ -1,8 +1,8 @@
 # G04-M01 — Movie Maker AI Production Prompt Package
 
 **Package ID:** `G04-M01-MOVIE-MAKER-AI`  
-**Revision:** 0.1.0 — production-preparation candidate  
-**Status:** `PREPARED_WITH_SOURCE_ALIGNMENT_HOLD`  
+**Revision:** 0.2.0 — source-aligned production-preparation candidate  
+**Status:** `PROMPT_PACKAGE_PREPARED; MEDIA_AND_CHARACTER_GATES_PENDING`  
 **Chapter:** Matematika Reguler · Kelas 4 SD · Fase B  
 **Academic title:** Bilangan cacah sampai 10.000  
 **Student mission title:** Operasi Arsip Rahasia: Buka Kode Kota Numeria  
@@ -67,13 +67,14 @@ The textbook page crosswalk is verified at section-heading level; individual CAD
 
 ### 2.2 Character identity gate — do not bypass
 
-The chapter thematic draft refers to Nara as an archive guide. The shared Numeria character bible records KURI and DIGI as established character-name anchors, but their species, exact appearance, and roles have not been verified from the source teaser. The teaser frames have not yet been inspected.
+The thematic concept contains a legacy Nara guide reference, while the Character Bible preserves KURI and DIGI as established name anchors. The actual teaser has not yet been inspected, so character identity, appearance and roles remain unverified.
 
-Therefore, for this prompt package:
-- Do not depict or invent Nara, KURI, DIGI, a fox, a robot, or any other character design.
-- Use an off-screen narrator/voice-over and animate only environments, packages, number cards, shelves, scanners, gates, and machines.
+For this G04-M01 package:
+- Use an off-screen instructional narrator, not a named or visually embodied character.
+- Do not depict Nara, KURI, DIGI, a fox, a robot, or any other character design.
+- Animate only environments, packages, number cards, shelves, scanners, gates and machines.
 - Do not create character turnaround sheets until the original Numeria teaser is available and inspected.
-- Once verified character reference sheets exist, they may be added as immutable references; do not redesign them per shot.
+- Once verified character reference sheets exist, add them as immutable references; do not redesign them per shot.
 
 ### 2.3 Global visual prompt — append to every image/video prompt
 
