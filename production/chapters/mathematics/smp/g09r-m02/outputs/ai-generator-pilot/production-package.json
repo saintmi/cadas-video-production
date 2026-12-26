@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "CADAS-MATH-G09R-M02-VIDEO01",
+  "revision": 1,
+  "status": "candidate",
+  "lesson": {
+    "code": "G09R-M02",
+    "subject": "Matematika",
+    "grade": "SMP kelas 9",
+    "language": "id-ID",
+    "title": "Dari Cerita Proyek ke Persamaan Linear",
+    "sourceRevision": "cfd5aedd94476c491748a7e391342fe54757540e8; dossier raw-materials.md draft",
+    "academicStatus": "CONTENT_DRAFT_NOT_APPROVED — pilot schema only; not for student release",
+    "learningObjectives": [
+      "Menyusun ekspresi aljabar dari situasi biaya sederhana.",
+      "Menyederhanakan ekspresi ekuivalen dengan sifat distributif dan penggabungan suku sejenis.",
+      "Memahami persamaan linear sebagai dua ruas yang tetap setara."
+    ],
+    "prerequisites": [
+      "Operasi bilangan bulat",
+      "Operasi invers dasar",
+      "Makna variabel"
+    ]
+  },
+  "style": {
+    "id": "2d_educational_explainer",
+    "rationale": "Video 1 menekankan transformasi simbolik, suku sejenis, dan kesetaraan dua ruas; seluruh notasi matematika harus ditambahkan sebagai overlay deterministik.",
+    "fallbackStyleId": "3d_educational_explainer"
+  },
+  "output": {
+    "aspectRatio": "16:9",
+    "targetDurationSeconds": 105,
+    "resolution": "1920x1080 preferred; provider output may be lower and must be probed",
+    "frameRate": 25,
+    "language": "id-ID",
+    "captionsRequired": true,
+    "audioRequired": true
+  },
+  "referenceAssets": [
+    {
+      "assetId": "REF-CITY-PROJECT-01",
+      "kind": "image",
+      "description": "Ilustrasi kota mini modern sebagai konteks proyek; tanpa angka, teks, logo, atau rumus.",
+      "provenance": "Prompt brief in references/AI-REFERENCE-IMAGE-BRIEFS.md; image not generated yet.",
+      "usage": "Establish environment and color palette for opening and closing scenes."
+    },
+    {
+      "assetId": "REF-CHAR-MANAGER-01",
+      "kind": "character_sheet",
+      "description": "Satu karakter manajer proyek remaja/dewasa muda bergaya animasi edukasi, tampilan konsisten.",
+      "provenance": "Prompt brief only; image not generated yet.",
+      "usage": "Character continuity across scenes 1, 2 and 6."
+    },
+    {
+      "assetId": "REF-BALANCE-OBJECT-01",
+      "kind": "object_sheet",
+      "description": "Timbangan dua sisi sederhana sebagai metafora kesetaraan, tanpa angka dan label.",
+      "provenance": "Prompt brief only; image not generated yet.",
+      "usage": "Visual metaphor for equation equality; scene 5."
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "S01-HOOK",
+      "order": 1,
+      "purpose": "Membangun konteks masalah dan rasa ingin tahu.",
+      "durationSeconds": 12,
+      "narration": "Sebuah proyek kota memiliki biaya tetap dan biaya untuk setiap unit pekerjaan. Bagaimana kita menuliskan total biayanya dengan tepat?",
+      "visualPrompt": "Cinematic but friendly educational animation of a miniature modern city project site, a consistent project manager character reviewing blank planning cards, clean 2D vector motion graphics, warm daylight, uncluttered composition, no readable text or numbers.",
+      "negativePrompt": "No generated words, letters, equations, digits, logos, watermarks, extra fingers, distorted faces, rapid camera shake, dark horror mood.",
+      "cameraMotion": "Slow push-in toward the manager and project board.",
+      "transition": "Soft graphic wipe.",
+      "onScreenText": [
+        "Misi: memahami model biaya proyek"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01",
+        "REF-CHAR-MANAGER-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S02-VARIABLE",
+      "order": 2,
+      "purpose": "Memperkenalkan variabel sebagai banyak unit yang belum diketahui.",
+      "durationSeconds": 16,
+      "narration": "Misalkan x menyatakan banyak unit pekerjaan. Jika setiap unit membutuhkan biaya yang sama, biaya per unit dikalikan dengan x. Huruf x mewakili nilai yang belum kita tentukan.",
+      "visualPrompt": "Flat 2D educational explainer. Show identical building blocks being added one by one into a neat row; a blank variable token visually represents an unknown count. Use clear motion, restrained palette, ample negative space for later overlays.",
+      "negativePrompt": "Do not generate letters, numbers, labels, mathematical notation, or pseudo-text. No clutter or perspective distortion.",
+      "cameraMotion": "Locked frontal view with smooth count-up object animation.",
+      "transition": "Match cut from blocks to a clean equation canvas.",
+      "onScreenText": [
+        "x = banyak unit pekerjaan"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S03-EXPRESSION",
+      "order": 3,
+      "purpose": "Menghubungkan biaya tetap dan biaya per unit dengan ekspresi.",
+      "durationSeconds": 20,
+      "narration": "Jika biaya tetap proyek adalah dua puluh ribu rupiah dan biaya setiap unit lima ribu rupiah, total biaya dapat dimodelkan sebagai dua puluh ribu ditambah lima ribu kali x. Ini adalah ekspresi aljabar.",
+      "visualPrompt": "Minimal 2D motion graphic: two visual groups, one fixed project-cost container and a repeated per-unit block group. Leave large clean spaces for exact mathematical overlays; no text inside generated imagery.",
+      "negativePrompt": "No text, digits, currency symbols, formulas, labels, or fabricated signage.",
+      "cameraMotion": "Pan gently from fixed-cost object to repeated-unit blocks, then settle on centered empty equation area.",
+      "transition": "Elements align into a clean flat composition.",
+      "onScreenText": [
+        "Biaya tetap + biaya per unit × x",
+        "20.000 + 5.000x"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S04-DISTRIBUTIVE",
+      "order": 4,
+      "purpose": "Menjelaskan distributif dan penggabungan suku sejenis.",
+      "durationSeconds": 22,
+      "narration": "Jika ada tiga paket pekerjaan yang masing-masing memuat biaya tetap dan biaya per unit, seluruh isi kurung dikalikan tiga. Tiga kali dua puluh ribu ditambah tiga kali lima ribu x menjadi enam puluh ribu ditambah lima belas ribu x.",
+      "visualPrompt": "Precise flat 2D educational animation using three identical grouped cards; each card contains abstract fixed-cost and repeated-unit icons. The groups duplicate and align to show multiplication across every term. Keep typography areas blank for deterministic overlays.",
+      "negativePrompt": "Never draw equations, numbers, letters, or text. Do not multiply only one icon group; all grouped components must visibly duplicate three times.",
+      "cameraMotion": "Top-down stable view; animate all three groups expanding in sync.",
+      "transition": "Clean algebraic transform wipe.",
+      "onScreenText": [
+        "3(20.000 + 5.000x)",
+        "= 60.000 + 15.000x"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S05-EQUALITY",
+      "order": 5,
+      "purpose": "Memvisualisasikan persamaan sebagai kesetaraan dua ruas.",
+      "durationSeconds": 18,
+      "narration": "Persamaan menyatakan bahwa ruas kiri dan ruas kanan bernilai sama. Saat kita melakukan operasi untuk mencari x, operasi yang sama harus diterapkan pada kedua ruas agar kesetaraannya tetap terjaga.",
+      "visualPrompt": "Simple balanced two-pan scale, flat 2D educational style, symmetrical composition, gentle movement, clean white background and clear negative space. No labels, numbers, text, or equations.",
+      "negativePrompt": "No tilted scale, no unequal pans when balanced, no text, no numbers, no equation symbols, no excessive decorative details.",
+      "cameraMotion": "Static centered shot; slight natural settling motion then hold balanced.",
+      "transition": "Scale line transforms into two parallel equation rows.",
+      "onScreenText": [
+        "Lakukan operasi yang sama pada kedua ruas"
+      ],
+      "referenceAssetIds": [
+        "REF-BALANCE-OBJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    },
+    {
+      "sceneId": "S06-RECAP",
+      "order": 6,
+      "purpose": "Merangkum hubungan konteks, ekspresi, dan kesetaraan.",
+      "durationSeconds": 17,
+      "narration": "Ingat tiga langkahnya: tentukan arti variabel, susun ekspresi dari informasi soal, lalu gunakan sifat aljabar dengan menjaga kesetaraan kedua ruas. Setelah ini, coba susun model biaya dari kasus yang berbeda.",
+      "visualPrompt": "Return to the miniature city project environment and the same project manager character. Show three simple visual stations connected in order: unknown quantity blocks, grouped cost icons, balanced scale. Bright polished 2D educational explainer, calm ending.",
+      "negativePrompt": "No generated text, digits, formulas, labels, logos, watermarks, or inconsistent character appearance.",
+      "cameraMotion": "Smooth lateral move across the three stations, finish on manager inviting learner to continue.",
+      "transition": "Fade to CADAS learning checkpoint frame.",
+      "onScreenText": [
+        "Variabel → Ekspresi → Persamaan",
+        "Lanjutkan ke latihan interaktif"
+      ],
+      "referenceAssetIds": [
+        "REF-CITY-PROJECT-01",
+        "REF-CHAR-MANAGER-01",
+        "REF-BALANCE-OBJECT-01"
+      ],
+      "deterministicOverlayRequired": true
+    }
+  ],
+  "providerHints": {
+    "strategy": "Generate environment/character/object motion only. Add all Indonesian narration, equations, numerals, labels and captions in deterministic post-production.",
+    "candidates": [
+      "Google Flow",
+      "Google Vids",
+      "VidoGrid"
+    ],
+    "apiStatus": "Not verified; manual prompt/image upload workflow only until API and terms are checked."
+  },
+  "qualityGates": [
+    "media_integrity",
+    "scene_coverage",
+    "narration_alignment",
+    "academic_overlay_accuracy",
+    "visual_continuity",
+    "caption_sync",
+    "accessibility",
+    "rights_provenance",
+    "student_player_e2e"
+  ]
+}
