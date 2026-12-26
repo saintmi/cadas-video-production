@@ -127,21 +127,23 @@ export function auditG09R02Arithmetic(pkg) {
     "Cek: 20.000 + 5.000(4) = 40.000"
   ];
   const missing = required.filter((formula) => !overlays.includes(formula));
+  const calculateScenario = (fixedCost, unitCost, packageCount, budget, units) => ({
+    distributiveFixedCost: fixedCost * packageCount,
+    distributiveUnitCost: unitCost * packageCount,
+    solvedUnits: (budget - fixedCost) / unitCost,
+    substitutionTotal: fixedCost + unitCost * units,
+    expectedTotal: budget
+  });
+  const arithmetic = calculateScenario(20_000, 5_000, 3, 40_000, 4);
   const arithmeticPass =
-    3 * 20_000 === 60_000 &&
-    3 * 5_000 === 15_000 &&
-    (40_000 - 20_000) / 5_000 === 4 &&
-    20_000 + 5_000 * 4 === 40_000;
+    arithmetic.distributiveFixedCost === 60_000 &&
+    arithmetic.distributiveUnitCost === 15_000 &&
+    arithmetic.solvedUnits === 4 &&
+    arithmetic.substitutionTotal === arithmetic.expectedTotal;
   return {
     status: missing.length === 0 && arithmeticPass ? "PASS" : "FAIL",
     missingOverlays: missing,
-    arithmetic: {
-      distributiveFixedCost: 3 * 20_000,
-      distributiveUnitCost: 3 * 5_000,
-      solvedUnits: (40_000 - 20_000) / 5_000,
-      substitutionTotal: 20_000 + 5_000 * 4,
-      expectedTotal: 40_000
-    }
+    arithmetic
   };
 }
 
