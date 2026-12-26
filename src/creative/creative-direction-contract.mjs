@@ -45,12 +45,16 @@ export function resolveLegacyPreset(presetId, mappingRegistry = {}) {
       id,
       status: "UNMAPPED",
       visualStyleId: null,
+      mappingVersion: null,
+      mappingSourceRef: null,
       fallbackApplied: false
     };
   }
 
   if (mapping.status !== "MAPPED" || typeof mapping.visualStyleId !== "string" ||
-      mapping.visualStyleId.trim().length === 0) {
+      mapping.visualStyleId.trim().length === 0 || typeof mapping.version !== "string" ||
+      mapping.version.trim().length === 0 || typeof mapping.sourceRef !== "string" ||
+      mapping.sourceRef.trim().length === 0) {
     return {
       id,
       status: "UNMAPPED",
@@ -63,6 +67,8 @@ export function resolveLegacyPreset(presetId, mappingRegistry = {}) {
     id,
     status: "MAPPED",
     visualStyleId: mapping.visualStyleId,
+    mappingVersion: mapping.version,
+    mappingSourceRef: mapping.sourceRef,
     fallbackApplied: false
   };
 }
@@ -78,7 +84,7 @@ export function buildCreativeDirection(input, options = {}) {
     throw new Error("creativeDirection.visualLanguageRef must be an object.");
   }
 
-  const visualLanguageId = requiredText(visualLanguageRef.id, "visualLanguageRef.id", 120);
+  const visualLanguageId = requiredText(visualLanguageRef.refId, "visualLanguageRef.refId", 120);
   const visualLanguageSource = requiredText(
     visualLanguageRef.sourceRef,
     "visualLanguageRef.sourceRef",
@@ -115,9 +121,15 @@ export function buildCreativeDirection(input, options = {}) {
   let legacyPreset = null;
   if (legacyPresetId !== null) {
     legacyPreset = resolveLegacyPreset(legacyPresetId, options.legacyPresetMappings ?? {});
-    if (input.legacyPresetStatus === "MAPPED" &&
-        (legacyPreset.status !== "MAPPED" || legacyPreset.visualStyleId !== visualStyleId)) {
+    if (input.legacyPresetStatus !== undefined &&
+        !["MAPPED", "UNMAPPED"].includes(input.legacyPresetStatus)) {
+      throw new Error("creativeDirection.legacyPresetStatus must be MAPPED or UNMAPPED.");
+    }
+    if (legacyPreset.status === "MAPPED" && legacyPreset.visualStyleId !== visualStyleId) {
       throw new Error("creativeDirection legacy preset mapping must resolve explicitly to visualStyleId.");
+    }
+    if (input.legacyPresetStatus === "MAPPED" && legacyPreset.status !== "MAPPED") {
+      throw new Error("creativeDirection legacy preset status conflicts with the supplied mapping.");
     }
     if (input.legacyPresetStatus === "UNMAPPED" && legacyPreset.status !== "UNMAPPED") {
       throw new Error("creativeDirection legacy preset status conflicts with the supplied mapping.");
@@ -127,7 +139,7 @@ export function buildCreativeDirection(input, options = {}) {
   return {
     schemaVersion: CREATIVE_DIRECTION_SCHEMA_VERSION,
     visualLanguageRef: {
-      id: visualLanguageId,
+      refId: visualLanguageId,
       sourceRef: visualLanguageSource,
       status: visualLanguageStatus
     },
