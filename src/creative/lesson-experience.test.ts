@@ -39,10 +39,14 @@ describe("thematic lesson experience", () => {
         legacyPresetId: "adventure-quest"
       }
     });
-    expect(result.creativeDirection.worldThemeId).toBe("cadas-kota-numeria");
-    expect(result.creativeDirection.narrativeMode).toBe("WORDLESS_VISUAL_STORY");
-    expect(result.creativeDirection.instructionalMode).toBe("EXPLICIT_2D_EXPLAINER");
-    expect(result.creativeDirection.legacyPreset.status).toBe("UNMAPPED");
+    const creativeDirection = result.creativeDirection;
+    expect(creativeDirection).toBeDefined();
+    const legacyPreset = creativeDirection!.legacyPreset;
+    expect(legacyPreset).not.toBeNull();
+    expect(creativeDirection!.worldThemeId).toBe("cadas-kota-numeria");
+    expect(creativeDirection!.narrativeMode).toBe("WORDLESS_VISUAL_STORY");
+    expect(creativeDirection!.instructionalMode).toBe("EXPLICIT_2D_EXPLAINER");
+    expect(legacyPreset!.status).toBe("UNMAPPED");
   });
 
   it("rejects vague or incomplete story briefs", () => {
