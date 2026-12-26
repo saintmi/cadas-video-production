@@ -40,6 +40,8 @@ export function resolveLegacyPreset(
   id: string;
   status: "MAPPED" | "UNMAPPED";
   visualStyleId: string | null;
+  mappingVersion: string | null;
+  mappingSourceRef: string | null;
   fallbackApplied: false;
 };
 
