@@ -4499,3 +4499,8 @@ The first implementation CI runs exposed strict TypeScript issues in the new tes
 ### U3/U4 test and lint evidence — 2026-12-27
 
 On CI #52011136196, strict TypeScript typecheck passed and all 213 unit tests across 36 files passed, including the new U3/U4 contract tests. Lint then identified five `no-explicit-any` violations in the new test fixtures. The fixtures have now been changed to explicit `IdentityRecord`, `ReferenceAsset`, `IdentityManifest`, and `StoryboardShot` types; unsafe deletion of a required frame is replaced by an invalid manifest reference. Full CI must be rerun on the resulting main head before declaring technical PASS.
+
+
+### U3/U4 final fixture typing correction — 2026-12-27
+
+The next strict typecheck identified two additional fixture-only issues: the storyboard builder requires a non-optional storyboardId, and the optional checkpoint object must be reconstructed before changing its answer-visibility flag. Both are now corrected with explicit typed values; no runtime validation has been relaxed. CI must validate the updated main head.
