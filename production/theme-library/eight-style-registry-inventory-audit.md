@@ -59,3 +59,10 @@ Prior CADAS Numeria production history uses the names **KURI** and **DIGI**. The
 ## Additional gate
 
 The eight-style registry remains **NOT LOCATED**. The original teaser is located but not visually inspected frame-by-frame. Do not finalize character masters or assign a style slot until the source video frames can be reviewed and the actual eight-style source is recovered.
+
+
+## Additional source reconciliation — 2026-12-27
+
+The Library source UNIVERSAL ANIME CINEMATIC UNIVERSE V2.0.docx was re-opened and inspected. Its master visual-style section presents a **15-entry optional anime-style menu** (and a later selection step also lists 15 entries). This is a universal anime/story-production reference, not evidence for CADAS's owner-established eight-style registry. It is therefore classified as a useful creative workflow reference only and is **not imported** into CADAS's eight-style catalog.
+
+The document's style list is preserved as source content in that file; it must not be truncated to eight, re-numbered as CADAS styles, or used to infer missing CADAS style IDs. The exact CADAS eight-style source remains **NOT LOCATED — HOLD**.
