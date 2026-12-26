@@ -4108,3 +4108,81 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - PR #102 has passed its exact-head CI and is eligible for the final pre-merge documentation check.
 - No production database, production credentials, production storage, deployment, or publication was used.
 - This entry records technical CI evidence only; it does not declare actual instructional lessons academically approved or production-released.
+
+
+## 24.47 — Product direction: learning-content maturity and external AI video generation (2026-12-26)
+
+### Strategic decision
+
+- Re-center `cadas-video-production` on learning-content preparation, instructional design, production orchestration, and post-generation quality assurance.
+- Treat external AI video generators as replaceable production providers. The repository is not required to build or operate a proprietary cinematic/video-generation engine when an external provider is more economical and meets quality requirements.
+- Preserve existing production pipeline capabilities that remain valuable: content validation, manifests, asset provenance, post-render QA, delivery packaging, Student Player compatibility, and end-to-end acceptance.
+- This is a scope clarification for `cadas-video-production`; it does not change the separate responsibilities of Lumivara ERP.
+
+### Core responsibilities
+
+1. **Learning-content maturity**
+   - Curriculum alignment, learning objectives, concept explanations, formulas, worked examples, practice questions, answer keys, and explanations.
+   - Storyboard, scene sequence, shot intent, visual instructions, narration, dialogue, captions, and timing.
+   - Automated academic/content consistency checks: terminology, formula correctness, answer-key consistency, prerequisite coverage, grade appropriateness, and alignment between narration, visuals, and learning objectives.
+   - Maintain traceability from curriculum/competency → lesson content → storyboard/scene → narration → generated asset → QA report → student delivery.
+
+2. **Eight visual styles**
+   - Retain the existing eight-style visual system and its established identifiers/definitions; do not silently rename, remove, or collapse existing styles.
+   - Designate two styles specifically for school-subject explanation:
+     - **2D Educational Explainer** — precise diagrams, typography, equations, step-by-step transformations, flat illustrations, and motion graphics.
+     - **3D Educational Explainer** — spatial concepts, geometry, physical/scientific processes, object relationships, and explorable visual demonstrations.
+   - These two are dedicated instructional styles within the eight-style system, not a replacement for the other six.
+   - Select style by pedagogical suitability, not novelty. 2D is preferred when exact text, equations, graphs, or sequential reasoning dominate; 3D is preferred when depth, spatial relationships, physical structure, or motion in space materially improves understanding.
+   - Preserve readability, visual comfort, contrast, legibility, mathematical precision, and consistent visual identity. Render critical text, formulas, labels, and graph axes deterministically rather than trusting generative video text rendering.
+
+3. **External AI video providers**
+   - Initial evaluation candidates: Google Flow, Google Vids, VidoGrid, and other economical providers that pass the same acceptance checks.
+   - Provider list is an evaluation shortlist, not a commitment, endorsement, or hard dependency. Pricing, free quotas, commercial-use rights, data handling, API availability, regional access, output limits, and terms must be verified at evaluation time.
+   - Use a provider-agnostic adapter/production-package contract so providers can be swapped without changing curriculum content or the canonical storyboard.
+   - Do not automate account creation, quota circumvention, or use methods that violate provider terms. Use approved accounts, documented API access, and explicit cost limits.
+
+4. **Repository production responsibilities**
+   - Generate portable production packages: learning brief, objectives, canonical script, scene-by-scene storyboard, narration/dialogue, visual prompts, negative prompts, reference images, aspect ratio, duration targets, continuity notes, subtitles/captions, and metadata.
+   - Manage prompt versions, source/reference asset provenance, provider/model/settings metadata, generation job IDs, output hashes, and license/usage evidence.
+   - Ingest provider outputs and run technical and instructional QA before packaging for the Student Player.
+   - A successfully generated MP4 is never sufficient evidence of acceptance. Preserve pre-render/source checks, post-render decode/audio/duration/scene checks, content-to-scene alignment, asset hash/manifest checks, and Player E2E acceptance.
+   - Keep internal renderers only where they serve deterministic instructional graphics, HTML/interactive lessons, compositing, packaging, transcoding, or QA. Do not expand them into a proprietary movie generator by default.
+
+### Target architecture
+
+`Curriculum & Learning Content` → `Instructional/Academic Validator` → `Visual Style Director (8 styles; 2 dedicated school explainers)` → `Canonical Storyboard + Narration + Reference Assets` → `Provider-Agnostic Production Package` → `External AI Video Provider` → `Asset Ingestion + Provenance` → `Automated Technical/Instructional QA` → `CADAS Student Player / Delivery`.
+
+- Canonical learning content and storyboard remain provider-independent.
+- Each provider adapter translates the same canonical package into provider-specific prompts, settings, and job requests, then normalizes returned assets and metadata.
+- Provider failure, quota exhaustion, or price changes must allow retry or provider substitution without rewriting the lesson.
+
+### Implementation sequence and gates
+
+- **D1 — Roadmap and contract:** inventory the existing eight-style registry, content schemas, manifests, render/QA responsibilities, and provider integrations before implementation changes.
+- **D2 — Production package schema:** define versioned machine-readable fields for lesson identity, curriculum mapping, learning objectives, style ID, scene order/duration, narration/dialogue, visual prompt, negative prompt, reference asset IDs/hashes, captions, audio requirements, and output constraints. Add schema validation and fixtures.
+- **D3 — Reference-asset workflow:** define image/reference asset generation and curation, stable asset IDs, aspect ratios, continuity rules, provenance, hashes, and per-scene bindings. Reference images guide composition, characters, and objects; they are not authoritative sources for mathematical text or formulas.
+- **D4 — Pilot lesson:** prepare one complete SMP Grade 9 mathematics lesson package with scene order, narration, dialogue where appropriate, visual prompts, and reference images. Use the same canonical package across candidate providers.
+- **D5 — Provider adapters:** implement the first provider integration only after confirming supported API/workflow, account terms, commercial rights, cost, and secure credential handling. Manual export/import remains valid where no stable API exists.
+- **D6 — Comparative pilot:** evaluate at least two viable providers against the same scenes: prompt adherence, continuity, motion, quality, audio, reliability, turnaround, effective cost per accepted minute, rights, and operational friction.
+- **D7 — QA and delivery:** ingest results, validate media integrity and scene/narration alignment, run existing QA and Player acceptance, and reject outputs that fail.
+- **D8 — Scale decision:** select providers by evidence and cost per accepted learning minute; retain a fallback and deterministic 2D/3D/HTML path for content generative video cannot render accurately.
+
+### Acceptance criteria
+
+- Existing eight visual style identifiers remain available; two school-explanation styles are explicitly specified and selectable.
+- Production package is complete, schema-valid, versioned, and provider-independent.
+- Every scene has an ordered identifier, pedagogical purpose, duration target, narration/dialogue, visual prompt, and required reference assets or an explicit no-reference reason.
+- Critical text, equations, numeric labels, graphs, and diagrams are checked independently of generated footage.
+- The same lesson can be submitted to multiple providers without rewriting canonical content.
+- Generated assets have source/provider/model/settings metadata, content hashes, and usage-rights evidence.
+- Technical and instructional QA is completed before Student Player delivery; MP4 existence alone never yields PASS.
+- Provider choice is based on measured accepted-output quality and total cost, not advertised free quota alone.
+
+### Current status and evidence boundary
+
+- This entry records approved product direction and execution sequence; it does **not** claim provider adapters, all eight style audits, package schema, pilot lesson, or comparative tests are already implemented.
+- Existing HyperFrames → QA → S3 → Student Player CI acceptance remains valid for its tested internal-renderer path. It is not evidence that an external provider integration has passed.
+- Concept images created during planning are reference candidates only, not approved lesson assets; mathematical correctness must be independently reviewed.
+- Next gate: inventory the existing eight-style registry and lesson/content schemas, then define and validate the canonical external-generator production-package contract.
+- Use `main` as the authoritative branch and require exact-SHA CI evidence for implementation changes. No production release or provider spending is authorized by this roadmap entry.
