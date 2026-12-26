@@ -60,3 +60,7 @@ Cara Cepat CADAS wajib dianalisis, dibuktikan benar, dan terbukti lebih efisien 
 
 ## HyperFrames template candidate for O1
 The structured visual scene candidate is [hyperframes-scene-plan.json](outputs/sessions/M01-C1-O1/hyperframes-scene-plan.json). It maps the existing O1 storyboard into 11 reusable template scenes (title, story, place-value, decomposition, comparison, checkpoint and recap). It is CANDIDATE_HOLD only: it is not a production manifest, has no real Charon audio, and does not override the academic/source-alignment gates above.
+
+## Movie Maker AI production handoff
+
+- [Movie Maker AI Prompt Package](outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md) — derived production candidate containing O1/O2/O3 scene prompts, environment/prop reference-image prompts, global visual lock, HTML experience blueprint, and explicit source-alignment holds. It does not supersede the canonical raw materials, references, thematic concept, or session delivery map.
