@@ -4186,3 +4186,34 @@ A synthetic smoke MP4, Docker image, or successful renderer invocation must not 
 - Concept images created during planning are reference candidates only, not approved lesson assets; mathematical correctness must be independently reviewed.
 - Next gate: inventory the existing eight-style registry and lesson/content schemas, then define and validate the canonical external-generator production-package contract.
 - Use `main` as the authoritative branch and require exact-SHA CI evidence for implementation changes. No production release or provider spending is authorized by this roadmap entry.
+
+
+## 15. Kota Numeria — visual direction from owner reference (2026-12-26)
+
+### Product decision
+
+- Adopt the supplied **CADAS Kota Numeria Wordless Teaser** as a preferred visual reference for child-facing adventure storytelling.
+- Core visual language: colorful 2D pixel-art side-scrolling adventure, explorable fantasy environments, memorable friendly mascot/companion characters, environmental puzzles, landmarks, and mostly wordless visual storytelling.
+- Treat this as a visual direction/reference, not as authorization to replace the existing eight-style system or to assume it is already one of the eight registered styles.
+- Audit the existing eight style IDs and definitions first. The current repository inventory surfaced a reusable theme library but did not yet expose a single authoritative eight-style registry. Locate the canonical source before mapping Numeria to a slot. Do not rename, remove, collapse, or silently add style IDs.
+- Keep the two school-explanation styles intact: 2D Educational Explainer and 3D Educational Explainer. Numeria can provide the narrative/game-world wrapper, characters, locations, missions, and metaphors; exact formulas, labels, graphs, worked steps, and instructional captions remain deterministic overlays.
+- The learning objective and academic sequence remain authoritative. Adventure visuals must not obscure the explanation, create misleading mathematical metaphors, or reduce readability.
+
+### Numeria implementation workstream
+
+1. Inspect the existing theme library, creative style registry, prompt templates, reference assets, and all eight style definitions.
+2. Produce a Numeria World Bible: world map/regions, visual rules, palette, lighting, environment motifs, camera rules, and prohibited visual defects.
+3. Produce a Character Bible: mascot/companion identity, proportions, expressions, animation states, turnaround/reference sheet, and continuity constraints.
+4. Define reusable environment/object reference briefs and per-scene asset bindings with provenance, hashes, and versioning.
+5. Define a provider-neutral adventure storyboard contract: mission, learning objective, scene beat, interaction metaphor, narration, visual prompt, negative prompt, deterministic overlays, and learner checkpoint.
+6. Pilot one short mathematics lesson using the Numeria wrapper while preserving a clean instructional layer. Validate both 2D and 3D school-explanation modes without assuming one is universally better.
+7. Compare external AI video providers using the same canonical package; assess character consistency, motion, prompt adherence, rights, availability, and effective cost per accepted minute.
+8. Run existing media, academic, accessibility, and Student Player QA before any student delivery.
+
+### Current status / evidence
+
+- Owner-provided teaser is the visual reference; no binary teaser or extracted frames are committed to the repository by this roadmap update.
+- Numeria style mapping to the eight-style registry is pending inventory and owner confirmation.
+- Character/world bible, provider tests, and final reference assets are not yet complete.
+- No provider generation spend or production release is authorized by this entry.
+- Continue using `main` as the authoritative integration branch; exact-SHA CI evidence is required for code changes.
