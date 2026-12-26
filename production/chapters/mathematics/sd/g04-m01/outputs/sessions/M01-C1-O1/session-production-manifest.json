@@ -7,7 +7,7 @@
   "canonicalHtmlId": "H-G04-M01-C1-O1",
   "batch": "G04-M01 BATCH-1 (naskah, storyboard, slide plan, metadata editorial, thumbnail)",
   "status": "PRODUCTION_PREPARED_NOT_PUBLISHED",
-  "sourceCommitAtAudit": "7754a0ce83f5ff4bfc0d130b3957d34a5cb72c45",
+  "sourceCommitAtAudit": "0ca0fcb71726994c56d72a41d2204fb3750460ae",
   "generator": {
     "narration": "manual authored + scripts/backtest-g04-m01-narration.mjs",
     "youtubePackage": "scripts/youtube-package.mjs"
@@ -100,8 +100,8 @@
     },
     "movieMakerAiPromptPackage": {
       "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
-      "sha256": "506d7e50f1c6dd8170249a9ef08dcb347e6445ee3c799f7b702f41220740f9b9",
-      "bytes": 35040
+      "sha256": "1d76583fc467ba48ebc2a558c8e72dc2177bf1b6cbf1872d5f63e9ab39b5d48c",
+      "bytes": 36006
     }
   },
   "qa": {
