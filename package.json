@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty",
-    "test": "vitest run",
+    "test": "node scripts/audit-production-package.mjs && vitest run",
     "lint": "eslint .",
     "worker:build": "tsc -p tsconfig.worker.json",
     "test:ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run worker:build",
