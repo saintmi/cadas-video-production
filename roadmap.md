@@ -4504,3 +4504,14 @@ On CI #52011136196, strict TypeScript typecheck passed and all 213 unit tests ac
 ### U3/U4 final fixture typing correction — 2026-12-27
 
 The next strict typecheck identified two additional fixture-only issues: the storyboard builder requires a non-optional storyboardId, and the optional checkpoint object must be reconstructed before changing its answer-visibility flag. Both are now corrected with explicit typed values; no runtime validation has been relaxed. CI must validate the updated main head.
+
+
+### Final U3/U4 acceptance — 2026-12-27
+
+Full GitHub Actions run **#52011344063 — SUCCESS, 8/8 jobs** on the exact pre-record commit `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. Verified jobs: verify (strict TypeScript, all unit/contract tests, lint, production build, worker build, chapter/delivery backtests), Player Chromium smoke, API container smoke, renderer container smoke, AI authoring worker smoke, PostgreSQL migration/RLS/queue/S3 smoke, HyperFrames synthetic MP4 + QA, and the chained **HyperFrames → QA → S3 → Student Player in Chromium E2E**. The Playwright Chromium cache restore succeeded. No failed jobs remain on this acceptance run.
+
+U3 and U4 are now **IMPLEMENTED / TECHNICAL PASS** at contract, deterministic validation, test, build, and synthetic E2E level. Visual-source acceptance remains separate: KURI/DIGI appearance and roles are not owner-approved because the teaser frames have not yet been supplied in inspectable form. The code correctly preserves them as unverified identity anchors and refuses to infer their appearance. This is not a Numeria lesson release or a claim of real-world visual continuity across generated lesson footage.
+
+Acceptance run: https://github.com/saintmi/cadas-video-production/actions/runs/52011344063
+
+Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work remains on the existing `main`; no branch or PR was created.
