@@ -137,7 +137,7 @@ Use 3D only where depth, spatial manipulation, or process visualization material
 | Recover BigWiz source | BLOCKED — original source not found in accessible Library/Canva | Original v3.1 file or exact owner-provided source |
 | Recover eight-style source | BLOCKED — canonical source not found | Owner-approved original source with exact IDs/names |
 | Inspect Numeria teaser frames | PARTIAL — design/page metadata found; frame pixels not inspected | Source video/frame export and character/environment reference evidence |
-| Layered contract | Implemented as additive optional contract; CI pending | Typecheck, lint, unit tests and regression CI pass |
+| Layered contract | IMPLEMENTED; CI PASS | Full CI #52007190141 passed on main commit `98b4b1ae8c25cb195b3c43cc1b40873bbc3c6598` |
 | Registry migration | NOT STARTED by design | Owner source reconciliation and migration matrix pass |
 
 ## 8. Guardrails
@@ -172,3 +172,21 @@ All work continues directly on the existing `main` branch. Never create a new br
 - Local Node smoke checks passed: 11 assertions for the direction contract and 4 assertions for lesson-experience integration/backward compatibility. These are focused smoke checks, not a substitute for repository CI.
 - GitHub Actions CI is queued for the latest code commit `a571d91e43d42beafbc4fab3b01800450134c7ca` (run `52006928678` at the time of this update). Typecheck, Vitest, lint, build and full CI remain pending until that run completes.
 - The earlier docs-only CI run `52006216136` completed successfully across 8 jobs, but it predates the creative-direction implementation and is not counted as code verification.
+
+### Additional source-specific production rules recovered from Anime V2.0
+
+- Its default video format is vertical 9:16 at 1080×1920 with exactly 10 seconds per planned clip; 16:9 horizontal 1920×1080 is an optional long-form format. These are Anime framework defaults, not CADAS-wide defaults. CADAS aspect ratio and clip duration must continue to follow lesson, player, and distribution requirements.
+- The document asks for approximately 2–4 motivated cinematic shots per 10-second clip, while explicitly allowing fewer cuts when a continuous performance needs them. Camera continuity includes screen direction, eye lines, spatial geography, and motivated movement.
+- Its default storytelling method is dialogue plus visual action; narration/voice-over is omitted unless requested. It specifies short dialogue lines and natural pacing, with recurring character voice identity and audio continuity.
+- For CADAS, adapt the shot planning, continuity, voice identity and audio timing disciplines. Do not copy its fixed clip duration, social-video framing, genre assumptions, or dialogue-first rule into a wordless educational teaser. The CADAS learning objective and learner action determine pacing and mode.
+
+### Final full CI evidence — main
+
+- The first strict TypeScript runs exposed nullable/optional result assertions in the new tests. Those assertions were narrowed explicitly; no runtime fallback or style mapping was weakened to make CI pass.
+- Latest code commit: `98b4b1ae8c25cb195b3c43cc1b40873bbc3c6598`.
+- GitHub Actions run: **#52007190141 — SUCCESS**, all 8 jobs completed successfully: `verify`, `player-browser-smoke`, `renderer-container-smoke`, `hyperframes-container-smoke`, `api-container-smoke`, `ai-authoring-worker-container-smoke`, `database-migration-smoke`, and `hyperframes-s3-player-e2e`.
+- `verify` passed TypeScript typecheck, unit/contract tests, lint, production build, renderer-worker compilation, G04 HTML batch/idempotency/session delivery checks, content-readiness audit, and YouTube metadata/thumbnail packaging checks.
+- Chromium checkpoint and integrated student HTML browser smoke passed. The Playwright Chromium cache restore step completed successfully.
+- HyperFrames rendered and audited a synthetic MP4 successfully. The chained HyperFrames → QA → WebM delivery transcode → S3 SigV4 upload/download → student Player → Chromium checkpoint E2E also reported PASS.
+- E2E evidence: manifest SHA-256 `80d22632b2a534e1e478a4cd68784c91585bd1eaaa0370b99d335cc73996ca3d`; source render `6c5ba79a85645bdc9bbcb05c4ae92975565300f2657d666b50a05da8ed7546b0`; delivery artifact/player `401431189137363f1ab34ef6a3f11fa6482d9b128c0a101b743f3a13a5cfaee7`; QA `79130e0ff5dce2f14c4cdca17387b3fca94128c88b2c0e5d8f1dfaaae35ede7a`; one checkpoint verified. This is a synthetic pipeline acceptance artifact, not an actual Numeria lesson release.
+- No paid provider was invoked, no production database or remote media was written, and no video was published. CI PASS proves repository/pipeline gates for this commit; it does not close missing visual-source or owner-identity gates.

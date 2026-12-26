@@ -4437,7 +4437,7 @@ Pertahankan tujuh layer independen: (1) visual language/rendering style; (2) cha
 ### Test dan CI
 
 - Local Node smoke check: 11 assertion untuk kontrak kreatif berlapis PASS; 4 assertion untuk integrasi lesson experience dan backward compatibility PASS. Ini adalah smoke check terfokus, bukan pengganti full CI.
-- CI terbaru untuk kode saat roadmap ini ditulis: run `52006928678`, commit `a571d91e43d42beafbc4fab3b01800450134c7ca`, status QUEUED. Typecheck, Vitest, lint, build, dan semua workflow belum dinyatakan PASS sebelum hasil aktual tersedia.
+- TypeScript strict-check sempat menemukan nullability issues pada test assertions; semuanya diperbaiki dengan explicit narrowing pada test, tanpa mengubah runtime behavior. Latest code commit `98b4b1ae8c25cb195b3c43cc1b40873bbc3c6598` kemudian lulus full CI **#52007190141 SUCCESS (8/8 jobs)**.
 - CI `52006216136` pada commit dokumentasi `154524cfd98ae9940973e8fc436a1c131f90735b` selesai sukses (8 jobs), tetapi terjadi sebelum perubahan kode kreatif dan tidak dihitung sebagai validasi kode baru.
 
 ### Status gate
@@ -4445,7 +4445,7 @@ Pertahankan tujuh layer independen: (1) visual language/rendering style; (2) cha
 | Gate | Status | Catatan |
 |---|---|---|
 | U1 — Recover and reconcile sources | PARTIAL | Anime source PASS; BigWiz and legacy eight-style source still missing; Numeria frames not visually inspected |
-| U2 — Layered creative contract | IMPLEMENTED / CI PENDING | Optional additive contract and tests committed on main |
+| U2 — Layered creative contract | IMPLEMENTED / CI PASS | Optional additive contract and tests; full CI #52007190141 8/8 PASS on main commit 98b4b1a |
 | U3 — Identity/continuity schema | DESIGN SPECIFIED / NOT IMPLEMENTED | Character bible exists; exact KURI/DIGI canon awaits source frames |
 | U4 — Storyboard integration | PARTIAL | Existing Numeria contract is rich; cross-layer integration and shot-level validation still need implementation |
 | U5 — BigWiz workflow adaptation | BLOCKED ON SOURCE | Do not claim full source audit until v3.1 original is recovered |
@@ -4463,6 +4463,15 @@ Pertahankan tujuh layer independen: (1) visual language/rendering style; (2) cha
 ### Guardrails
 
 **DILARANG MEMBUAT BRANCH BARU DENGAN ALASAN APA PUN.** All work remains directly on the existing `main`. No PRs or new branches. No paid generation, external video generation, YouTube publishing, deployment, production writes, or style-registry replacement without separate authorization.
+
+### Final CI confirmation — 2026-12-27
+
+Full GitHub Actions run **#52007190141** completed **SUCCESS (8/8 jobs)** on main code commit `98b4b1ae8c25cb195b3c43cc1b40873bbc3c6598`. This includes verify (typecheck, unit/contract tests, lint, build and delivery backtests), Chromium player smoke, renderer container, HyperFrames synthetic MP4, API container, AI authoring worker, PostgreSQL migrations/RLS/durable queue/S3 smoke, and the chained HyperFrames → QA → S3 → Student Player Chromium E2E. The Playwright Chromium cache restore succeeded.
+
+The strict TypeScript errors found in earlier intermediate commits were nullable/optional assertions in tests; those were corrected and the latest full run is green. The E2E synthetic evidence records manifest hash `80d22632b2a534e1e478a4cd68784c91585bd1eaaa0370b99d335cc73996ca3d`, source MP4 hash `6c5ba79a85645bdc9bbcb05c4ae92975565300f2657d666b50a05da8ed7546b0`, artifact/player hash `401431189137363f1ab34ef6a3f11fa6482d9b128c0a101b743f3a13a5cfaee7`, QA hash `79130e0ff5dce2f14c4cdca17387b3fca94128c88b2c0e5d8f1dfaaae35ede7a`, and one checkpoint. These are synthetic pipeline acceptance results, not a Numeria lesson release.
+
+CI green does not close the design-source blockers: BigWiz original source and the canonical legacy eight-style source are still missing; Numeria teaser frames have not been visually inspected. Do not promote candidate identities or migrate the registry until those evidence gates close.
+
 ### Mandatory repository workflow guardrail — no branch creation
 
 **ABSOLUTE RULE: DO NOT CREATE NEW BRANCHES, FOR ANY REASON.** All work must be committed directly to the existing canonical `main` branch unless the owner explicitly names a different branch that already exists. No feature/PR/hotfix/test/temporary/disposable/backup branches. If a direct write is blocked, stop and report the blocker; never create a branch or PR as a workaround. This rule applies to code, documentation, CI fixes, experiments, audits, and release work, and overrides generic branch-per-change conventions.
