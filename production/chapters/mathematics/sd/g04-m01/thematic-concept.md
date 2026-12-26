@@ -10,7 +10,7 @@
 
 ## 2. Tokoh, konflik dan progres
 - Peran siswa: Codebreaker junior.
-- Pemandu: Nara, penjaga arsip yang memberi petunjuk singkat, bukan memberikan jawaban.
+- Pemandu visual: belum disahkan. Naskah draft lama menyebut Nara, tetapi Character Bible mengunci KURI/DIGI sebagai nama karakter yang harus diverifikasi dari teaser. Untuk produksi M01 saat ini gunakan narator off-screen tanpa desain karakter.
 - Konflik: label kode salah posisi menyebabkan paket salah masuk rak.
 - Progres: dapatkan empat lencana—Pembaca Kode, Ahli Posisi, Pengurut Arsip, Perakit Bilangan.
 - Reward bersifat kosmetik/progres permainan; tidak menjadi bukti mastery akademik.
@@ -33,7 +33,7 @@ Alokasi kanonik M01 adalah 1 siklus: 3 sesi online (O1/O2/O3) + 1 Teacher Clinic
 1. Hook: “Satu digit salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?”
 2. Briefing: tujuan dan prasyarat membaca bilangan sampai 1.000.
 3. Explain: empat posisi angka untuk bilangan sampai 9.999; posisi kelima, puluh ribuan, digunakan pada batas 10.000.
-4. Demonstrasi: Nara mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. Visual harus menampilkan digit, nama posisi, nilai tempat, dan jumlah kontribusi; jangan hanya menampilkan empat nol setelah angka 10.000.
+4. Demonstrasi: sistem arsip mengurai kode ke tabel nilai tempat. Bilangan 0–9.999 memakai sampai empat posisi; tepat 10.000 ditampilkan pada tabel lima posisi (puluh ribuan, ribuan, ratusan, puluhan, satuan) dengan kontribusi 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1. Visual harus menampilkan digit, nama posisi, nilai tempat, dan jumlah kontribusi; jangan hanya menampilkan empat nol setelah angka 10.000.
 5. Checkpoint: siswa membaca bilangan baru yang memuat nol.
 6. Guided practice: siswa memindahkan digit ke rak yang tepat.
 7. Independent practice: membandingkan dan mengurutkan kode.
@@ -120,9 +120,9 @@ Timer tidak digunakan pada pengenalan awal; baru ditawarkan setelah akurasi stab
 
 
 
-## Numeria continuity bridge — Nara
+## Numeria continuity bridge — pending character verification
 
-Nara is introduced as the penjaga arsip angka and is also the recurring city guide for the wider G04 Numeria universe. In later chapters she may deliver a short mission dispatch or receive a report, but she does not replace the local chapter specialist and does not introduce new mathematics. M01 remains the archive/code mission; the later chapters are separate districts in the same city.
+An earlier thematic draft used the name Nara for an archive guide. The current Character Bible preserves KURI and DIGI as established character-name anchors, but the teaser must be inspected before confirming species, appearance, roles, or relationships. Do not use Nara, KURI, or DIGI as visible characters in G04-M01 until that identity reconciliation is complete. This production package therefore uses an off-screen narrator and character-free environment/prop imagery. M01 remains the archive/code mission; later chapters may use verified recurring characters without changing their approved identities.
 
 
 ## Session delivery reference
