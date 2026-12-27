@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "planVersion": "0.3.0",
+  "chapter": "G04-M01",
+  "policy": {
+    "maxGeneratedClipSeconds": 10,
+    "targetGeneratedClipSeconds": 10,
+    "noClipMayExceedSeconds": true,
+    "aiVideoMustNotRenderTextOrMath": true,
+    "deterministicMathOverlayRequired": true,
+    "nonAiDefault": "DETERMINISTIC_MOTION_GRAPHICS_AND_HTML",
+    "generatedClipsAreCandidatesUntilPostRenderQa": true
+  },
+  "chapterTotals": {
+    "plannedRuntimeSeconds": 1020,
+    "maximumIfAllAiSeconds": 1020,
+    "plannedAiGenerations": 15,
+    "plannedAiSeconds": 150,
+    "plannedAiRuntimePercent": 14.7059,
+    "nonAiRuntimeSeconds": 870,
+    "nonAiRuntimePercent": 85.2941,
+    "note": "Planning allocation only; all remaining timeline uses deterministic motion graphics, approved still/keyframe compositions, and HTML."
+  },
+  "anchorImages": [
+    {
+      "id": "REF-G04M01-ANCHOR-O1",
+      "purpose": "O1 Numeria archive tower/exterior anchor",
+      "status": "NOT_GENERATED"
+    },
+    {
+      "id": "REF-G04M01-ANCHOR-O2",
+      "purpose": "O2 archive scanner/control-room anchor",
+      "status": "NOT_GENERATED"
+    },
+    {
+      "id": "REF-G04M01-ANCHOR-O3",
+      "purpose": "O3 locked-gate/parcel-lane anchor",
+      "status": "NOT_GENERATED"
+    }
+  ],
+  "frameCaptureContract": {
+    "requiredPerGeneratedClip": [
+      "end_frame_capture",
+      "pre_end_frame_capture",
+      "continuity_reference"
+    ],
+    "endFrameCapture": "Save last clean non-transition frame near clip end; if literal final frame is blurred/faded, select last clean frame and record timestamp.",
+    "preEndFrameCapture": "Save a clean frame approximately one second before selected end frame.",
+    "nextClipStart": "Use accepted clean end frame only when same scene/action continues; otherwise use approved scene anchor plus prior clip as secondary reference.",
+    "rejectConditions": [
+      "blurred or black end frame",
+      "visible text or malformed pseudo-text",
+      "changed room/gate geometry",
+      "pixel-scale/style drift",
+      "object duplication/disappearance",
+      "camera jump inconsistent with storyboard"
+    ],
+    "provenance": "Record asset ID, provider/model, prompt revision, generation timestamp, source anchors, frame timestamps, and SHA-256."
+  },
+  "sessions": {
+    "M01-C1-O1": {
+      "plannedRuntimeSeconds": 360,
+      "plannedAiGenerations": 6,
+      "plannedAiSeconds": 60,
+      "nonAiRuntimeSeconds": 300,
+      "defaultNonAiVisualMode": "DETERMINISTIC_MOTION_GRAPHICS_AND_HTML",
+      "aiClips": [
+        {
+          "clip_id": "O1-AI-001",
+          "startSeconds": 0,
+          "endSeconds": 10,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-ANCHOR-O1",
+          "continuity_reference": "INITIAL",
+          "end_frame_capture": "O1-AI-001.end.clean",
+          "pre_end_frame_capture": "O1-AI-001.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Establishing shot exterior archive tower; slow lateral drift; no text/digits."
+        },
+        {
+          "clip_id": "O1-AI-002",
+          "startSeconds": 10,
+          "endSeconds": 20,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O1-AI-001.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O1-AI-002.end.clean",
+          "pre_end_frame_capture": "O1-AI-002.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue camera drift toward archive entrance; preserve architecture, lighting and pixel scale."
+        },
+        {
+          "clip_id": "O1-AI-003",
+          "startSeconds": 120,
+          "endSeconds": 130,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-03",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-PROP-SCANNER",
+          "continuity_reference": "SCENE_ANCHOR",
+          "end_frame_capture": "O1-AI-003.end.clean",
+          "pre_end_frame_capture": "O1-AI-003.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Archive scanner wakes and blank parcel enters scanning bay; no readable code."
+        },
+        {
+          "clip_id": "O1-AI-004",
+          "startSeconds": 240,
+          "endSeconds": 250,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-05",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-ENV-02",
+          "continuity_reference": "SCENE_ANCHOR",
+          "end_frame_capture": "O1-AI-004.end.clean",
+          "pre_end_frame_capture": "O1-AI-004.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Parcel conveyor and archive shelf mechanisms move calmly; keep overlay-safe area."
+        },
+        {
+          "clip_id": "O1-AI-005",
+          "startSeconds": 325,
+          "endSeconds": 335,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-06",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-ENV-02",
+          "continuity_reference": "SCENE_ANCHOR",
+          "end_frame_capture": "O1-AI-005.end.clean",
+          "pre_end_frame_capture": "O1-AI-005.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Abstract archive badge light activates near control-room door; no emblem or letters."
+        },
+        {
+          "clip_id": "O1-AI-006",
+          "startSeconds": 335,
+          "endSeconds": 345,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O1-SCENE-06",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O1-AI-005.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O1-AI-006.end.clean",
+          "pre_end_frame_capture": "O1-AI-006.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue badge activation as archive door opens toward bright route."
+        }
+      ]
+    },
+    "M01-C1-O2": {
+      "plannedRuntimeSeconds": 300,
+      "plannedAiGenerations": 5,
+      "plannedAiSeconds": 50,
+      "nonAiRuntimeSeconds": 250,
+      "defaultNonAiVisualMode": "DETERMINISTIC_MOTION_GRAPHICS_AND_HTML",
+      "aiClips": [
+        {
+          "clip_id": "O2-AI-001",
+          "startSeconds": 0,
+          "endSeconds": 10,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O2-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O1-AI-006.end.clean + REF-G04M01-ANCHOR-O2",
+          "continuity_reference": "CROSS_SESSION_CHAIN",
+          "end_frame_capture": "O2-AI-001.end.clean",
+          "pre_end_frame_capture": "O2-AI-001.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Return to same archive scanner/control room from O1; gentle light sweep."
+        },
+        {
+          "clip_id": "O2-AI-002",
+          "startSeconds": 10,
+          "endSeconds": 20,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O2-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O2-AI-001.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O2-AI-002.end.clean",
+          "pre_end_frame_capture": "O2-AI-002.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue scanner light sweep and slow camera push; preserve exact room and lighting."
+        },
+        {
+          "clip_id": "O2-AI-003",
+          "startSeconds": 130,
+          "endSeconds": 140,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O2-SCENE-03",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-PROP-PLACE-VALUE-MACHINE",
+          "continuity_reference": "SCENE_ANCHOR",
+          "end_frame_capture": "O2-AI-003.end.clean",
+          "pre_end_frame_capture": "O2-AI-003.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Mechanical decomposition device separates blank value tiles into four trays; no text/numerals."
+        },
+        {
+          "clip_id": "O2-AI-004",
+          "startSeconds": 275,
+          "endSeconds": 285,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O2-SCENE-05",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-ENV-02",
+          "continuity_reference": "SCENE_ANCHOR",
+          "end_frame_capture": "O2-AI-004.end.clean",
+          "pre_end_frame_capture": "O2-AI-004.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Abstract achievement light activates; uncluttered environment only."
+        },
+        {
+          "clip_id": "O2-AI-005",
+          "startSeconds": 285,
+          "endSeconds": 295,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O2-SCENE-05",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O2-AI-004.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O2-AI-005.end.clean",
+          "pre_end_frame_capture": "O2-AI-005.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue achievement light as door opens into next archive corridor."
+        }
+      ]
+    },
+    "M01-C1-O3": {
+      "plannedRuntimeSeconds": 360,
+      "plannedAiGenerations": 4,
+      "plannedAiSeconds": 40,
+      "nonAiRuntimeSeconds": 320,
+      "defaultNonAiVisualMode": "DETERMINISTIC_MOTION_GRAPHICS_AND_HTML",
+      "aiClips": [
+        {
+          "clip_id": "O3-AI-001",
+          "startSeconds": 0,
+          "endSeconds": 10,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O3-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "REF-G04M01-ANCHOR-O3",
+          "continuity_reference": "INITIAL",
+          "end_frame_capture": "O3-AI-001.end.clean",
+          "pre_end_frame_capture": "O3-AI-001.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Establish locked archive gate with two empty parcel lanes; bright Numeria environment."
+        },
+        {
+          "clip_id": "O3-AI-002",
+          "startSeconds": 10,
+          "endSeconds": 20,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O3-SCENE-01",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O3-AI-001.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O3-AI-002.end.clean",
+          "pre_end_frame_capture": "O3-AI-002.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue same gate shot; two lanes receive softly glowing blank parcel silhouettes."
+        },
+        {
+          "clip_id": "O3-AI-003",
+          "startSeconds": 335,
+          "endSeconds": 345,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O3-SCENE-06",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O3-AI-001.end.clean",
+          "continuity_reference": "SCENE_REVISIT_ANCHOR",
+          "end_frame_capture": "O3-AI-003.end.clean",
+          "pre_end_frame_capture": "O3-AI-003.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Archive gate unlocks and begins opening to a bright route; preserve gate geometry."
+        },
+        {
+          "clip_id": "O3-AI-004",
+          "startSeconds": 345,
+          "endSeconds": 355,
+          "generationDurationSeconds": 10,
+          "usedDurationSeconds": 10,
+          "scene_id": "M01-C1-O3-SCENE-06",
+          "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
+          "start_reference": "O3-AI-003.end.clean",
+          "continuity_reference": "CHAIN",
+          "end_frame_capture": "O3-AI-004.end.clean",
+          "pre_end_frame_capture": "O3-AI-004.pre-end.clean",
+          "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
+          "prompt": "Continue gate opening into calm wide route reveal; preserve exact continuity."
+        }
+      ]
+    }
+  }
+}
