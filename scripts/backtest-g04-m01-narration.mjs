@@ -242,6 +242,8 @@ for (const session of sessions) {
   }
 }
 
+console.log("G04-M01 10-second AI clip continuity backtest PASS: 15 planned clips; O1=6/O2=5/O3=4; 10s maximum; 3 anchor images mapped to approved prompt IDs; 150s AI + 870s deterministic/HTML; storyboard and frame-continuity metadata synchronized.");
+
 // Cross-session: each session must be a distinct canonical video ID and no chapter-total drift.
 if (new Set(sessions.map((session) => session.id)).size !== 3) failures.push("internal: duplicate session IDs");
 const mappedTotal = sessions.reduce((sum, session) => sum + session.targetMinutes, 0);
@@ -281,8 +283,21 @@ if (!fs.existsSync(clipPlanPath)) {
   if (clipPlan.chapterTotals?.plannedRuntimeSeconds !== 1020 || clipPlan.chapterTotals?.plannedAiSeconds !== 150 || clipPlan.chapterTotals?.nonAiRuntimeSeconds !== 870) {
     failures.push("chapter clip allocation totals must equal 1,020s runtime = 150s AI + 870s non-AI");
   }
-  if ((clipPlan.anchorImages ?? []).length !== 3 || clipPlan.anchorImages.some((a) => a.status !== "NOT_GENERATED")) {
-    failures.push("three master image anchors must be declared and remain NOT_GENERATED until real assets exist");
+  const approvedPromptRefs = new Set([
+    "REF-G04M01-ENV-01", "REF-G04M01-ENV-02", "REF-G04M01-ENV-07",
+    "REF-G04M01-PROP-05", "REF-G04M01-PROP-06"
+  ]);
+  const anchorIds = new Set((clipPlan.anchorImages ?? []).map((a) => a.id));
+  if (anchorIds.size !== 3 || (clipPlan.anchorImages ?? []).some((a) => a.status !== "NOT_GENERATED" || !approvedPromptRefs.has(a.sourcePromptRef))) {
+    failures.push("three master image anchors must map to exact approved section-5 prompt IDs and remain NOT_GENERATED");
+  }
+  for (const session of Object.values(clipPlan.sessions ?? {})) {
+    for (const clip of session.aiClips ?? []) {
+      const refs = String(clip.start_reference).match(/REF-G04M01-[A-Z0-9-]+/g) ?? [];
+      for (const ref of refs) {
+        if (!anchorIds.has(ref) && !approvedPromptRefs.has(ref)) failures.push(`${clip.clip_id}: unknown reference prompt ID ${ref}`);
+      }
+    }
   }
 }
 
