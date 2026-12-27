@@ -21,3 +21,16 @@
 - Angka layar: 7.003 (retrieval), 2.150 (worked example kanonis), 6.849, 7.304, 10.000 (batas lima posisi), 4.062 — semua dari raw materials.
 - Angka tugas HTML D02 (4.052), latihan mandiri (2.083), transfer (5.040), dan butir draft 8.206 TIDAK tampil.
 - Slide 9 dipakai bersama segmen 5–6 (scanner → penutup).
+
+
+## AI clip cut list — 10-second generation standard (v0.3.0)
+
+| Clip ID | Timeline | Visual mode | Start reference / continuity |
+|---|---|---|---|
+| O2-AI-001 | 0:00–0:10 | AI environment video: return to archive scanner | O1-AI-006.end.clean + REF-G04M01-ANCHOR-O2 |
+| O2-AI-002 | 0:10–0:20 | AI environment video: continue scanner light sweep | O2-AI-001.end.clean |
+| O2-AI-003 | 2:10–2:20 | AI environment video: blank value tiles move into trays | REF-G04M01-PROP-PLACE-VALUE-MACHINE |
+| O2-AI-004 | 4:35–4:45 | AI environment video: abstract achievement light | REF-G04M01-ENV-02 |
+| O2-AI-005 | 4:45–4:55 | AI environment video: continue as door opens | O2-AI-004.end.clean |
+
+All other O2 intervals use deterministic motion graphics, still/keyframe compositions, or HTML. Digit/value cards, decomposition, composition, the exact five-place 10.000 formula, and pause/reveal are deterministic. Capture clean end and pre-end frames for every accepted AI clip.

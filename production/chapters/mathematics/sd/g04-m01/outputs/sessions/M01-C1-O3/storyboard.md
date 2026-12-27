@@ -21,3 +21,15 @@
 - Angka layar: 4.582/4.528 (worked example kanonis), 7.406/7.409 (non-contoh kanonis), 4.905/3.590/4.509/3.950 (fixture regresi kanonis), 4.860→4.900 dengan jarak ke 4.800 = 60 dan ke 4.900 = 40 (worked example kanonis), 5.308/5.380 (contoh kerja tambahan kanonis).
 - Angka tugas siswa TIDAK tampil: 3.905, 3.509 (T01), 2.604, 2.640, 2.046 (mandiri), 3.480 (transfer).
 - Guardrail estimasi tampil di slide 8: label "estimasi kontekstual CADAS — konvensi titik tengah mengikuti kesepakatan guru".
+
+
+## AI clip cut list — 10-second generation standard (v0.3.0)
+
+| Clip ID | Timeline | Visual mode | Start reference / continuity |
+|---|---|---|---|
+| O3-AI-001 | 0:00–0:10 | AI environment video: locked gate establishing | REF-G04M01-ANCHOR-O3 |
+| O3-AI-002 | 0:10–0:20 | AI environment video: continue gate/parcel-lane shot | O3-AI-001.end.clean |
+| O3-AI-003 | 5:35–5:45 | AI environment video: gate begins opening | O3-AI-001.end.clean as scene revisit anchor |
+| O3-AI-004 | 5:45–5:55 | AI environment video: continue into bright route reveal | O3-AI-003.end.clean |
+
+All other O3 intervals use deterministic motion graphics, still/keyframe compositions, or HTML. Comparisons, ordering, the 4.860 number line and proportional distance bars, and pause/reveal are deterministic. Capture clean end and pre-end frames for every accepted AI clip.

@@ -22,3 +22,17 @@
 - Rentang waktu kontigu dari 0:00 dan totalnya 6:00 sesuai alokasi kanonis O1.
 - Semua angka layar berasal dari raw materials Bagian 2A + contoh kerja tambahan; tidak ada angka tugas mandiri (6.080) atau transfer (8.006).
 - Aksesibilitas: semua teks penting tampil sebagai teks (bukan audio saja); jeda prediksi memberi waktu tulis; reduced-motion menampilkan transisi statis.
+
+
+## AI clip cut list — 10-second generation standard (v0.3.0)
+
+| Clip ID | Timeline | Visual mode | Start reference / continuity |
+|---|---|---|---|
+| O1-AI-001 | 0:00–0:10 | AI environment video: archive tower establishing | REF-G04M01-ANCHOR-O1 |
+| O1-AI-002 | 0:10–0:20 | AI environment video: continue camera drift to entrance | O1-AI-001.end.clean |
+| O1-AI-003 | 2:00–2:10 | AI environment video: scanner wakes; blank parcel only | REF-G04M01-PROP-SCANNER |
+| O1-AI-004 | 4:00–4:10 | AI environment video: parcel conveyor/shelf mechanism | REF-G04M01-ENV-02 |
+| O1-AI-005 | 5:25–5:35 | AI environment video: abstract badge light activates | REF-G04M01-ENV-02 |
+| O1-AI-006 | 5:35–5:45 | AI environment video: door opens; continue prior action | O1-AI-005.end.clean |
+
+All other O1 intervals use deterministic motion graphics, still/keyframe compositions, or HTML. The number/place-value shelves, all number overlays, the five-place 10.000 formula, and pause/reveal are never AI-generated. Capture clean end and pre-end frames for every accepted AI clip.
