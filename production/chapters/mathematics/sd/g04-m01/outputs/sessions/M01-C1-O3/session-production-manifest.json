@@ -122,5 +122,16 @@
     "Independent academic review + owner approval bound to source hashes (G04-003, Q10/Q11)",
     "Workload validation (delivery map minutes are planning estimates)"
   ],
-  "generatedAt": "2026-12-16T10:52:17.804Z"
+  "generatedAt": "2026-12-16T10:52:17.804Z",
+  "clipGeneration": {
+    "planPath": "../../production/G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json",
+    "continuityAddendumPath": "../../production/MOVIE-MAKER-AI-CONTINUITY-ADDENDUM-v0.3.0.md",
+    "maxGeneratedClipSeconds": 10,
+    "plannedAiGenerations": 4,
+    "plannedAiFootageSeconds": 40,
+    "nonAiRuntimeSeconds": 320,
+    "visualAllocation": "AI storytelling/environment only; deterministic motion graphics and HTML for all mathematical content",
+    "status": "PLAN_ONLY_MEDIA_NOT_GENERATED",
+    "introducedFromCommit": "6c279515ededdb8813aa7ba23953c3d426abd77f"
+  }
 }
