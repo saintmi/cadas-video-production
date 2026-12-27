@@ -143,5 +143,9 @@
     "visualAllocation": "AI storytelling/environment only; deterministic motion graphics and HTML for all mathematical content",
     "status": "PLAN_ONLY_MEDIA_NOT_GENERATED",
     "introducedFromCommit": "6c279515ededdb8813aa7ba23953c3d426abd77f"
-  }
+  },
+  "movieMakerAiExecutionPromptPack": "production/chapters/mathematics/sd/g04-m01/outputs/production/MOVIE-MAKER-AI-EXECUTION-PROMPTS-v0.4.0.md",
+  "clipGenerationPlanVersion": "0.3.1",
+  "executionPromptStatus": "COPY_PASTE_READY",
+  "actualMediaStatus": "NOT_GENERATED"
 }
