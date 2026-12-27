@@ -100,13 +100,13 @@
     },
     "movieMakerAiPromptPackage": {
       "path": "../../production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md",
-      "sha256": "8d0bc7c70a0a3fb086a474250d101bd9de0c66f2aba6a7721a3f6ed84f31ed79",
-      "bytes": 37584
+      "sha256": "aad6f497b67a12eff146fd9c6e832131047aa487ad8279a95447e0ab3efa8cf2",
+      "bytes": 37644
     },
     "clipGenerationPlan": {
       "path": "../../production/G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json",
-      "sha256": "f0fa267108fde71a2424a6d0ce076eabf6cd5cc91cd99ecd316c05952197f0dd",
-      "bytes": 14099
+      "sha256": "50db26241164480fbd678dc422524df633f5878e25e87800702324b0c8f8f9fc",
+      "bytes": 14215
     },
     "continuityAddendum": {
       "path": "../../production/MOVIE-MAKER-AI-CONTINUITY-ADDENDUM-v0.3.0.md",
