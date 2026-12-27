@@ -247,6 +247,45 @@ if (new Set(sessions.map((session) => session.id)).size !== 3) failures.push("in
 const mappedTotal = sessions.reduce((sum, session) => sum + session.targetMinutes, 0);
 if (mappedTotal !== 17) failures.push(`internal: M01 planned video minutes total ${mappedTotal} does not equal canonical 17`);
 
+/* G04-M01 Movie Maker AI clip continuity backtest (v0.3.0). */
+const clipPlanPath = path.resolve("production/chapters/mathematics/sd/g04-m01/outputs/production/G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json");
+if (!fs.existsSync(clipPlanPath)) {
+  failures.push("missing G04-M01 10-second clip generation plan");
+} else {
+  const clipPlan = JSON.parse(fs.readFileSync(clipPlanPath, "utf8"));
+  if (clipPlan.policy?.maxGeneratedClipSeconds !== 10 || clipPlan.policy?.noClipMayExceedSeconds !== true) {
+    failures.push("clip plan must enforce a hard 10-second maximum");
+  }
+  const expected = { "M01-C1-O1": 6, "M01-C1-O2": 5, "M01-C1-O3": 4 };
+  const allClips = Object.values(clipPlan.sessions ?? {}).flatMap((session) => session.aiClips ?? []);
+  if (allClips.length !== 15) failures.push(`clip plan expected 15 AI generations, found ${allClips.length}`);
+  for (const [id, count] of Object.entries(expected)) {
+    const session = clipPlan.sessions?.[id];
+    if (!session) { failures.push(`clip plan missing ${id}`); continue; }
+    if (session.plannedAiGenerations !== count || session.aiClips.length !== count) failures.push(`${id}: incorrect planned AI clip count`);
+    const runtime = id.endsWith("O2") ? 300 : 360;
+    if (session.plannedRuntimeSeconds !== runtime) failures.push(`${id}: runtime mismatch in clip plan`);
+    if (session.defaultNonAiVisualMode !== "DETERMINISTIC_MOTION_GRAPHICS_AND_HTML") failures.push(`${id}: non-AI visual path must be deterministic motion graphics/HTML`);
+    const intervals = [...session.aiClips].sort((a,b)=>a.startSeconds-b.startSeconds);
+    const board = fs.readFileSync(path.join(sessionDir,id,"storyboard.md"),"utf8");
+    for (const clip of intervals) {
+      if (clip.generationDurationSeconds > 10 || clip.usedDurationSeconds > 10 || clip.endSeconds-clip.startSeconds > 10) failures.push(`${id}/${clip.clip_id}: clip exceeds 10 seconds`);
+      if (clip.endSeconds-clip.startSeconds !== clip.usedDurationSeconds) failures.push(`${id}/${clip.clip_id}: used duration/time range mismatch`);
+      if (clip.startSeconds < 0 || clip.endSeconds > runtime) failures.push(`${id}/${clip.clip_id}: clip falls outside session timeline`);
+      if (!clip.start_reference || !clip.end_frame_capture || !clip.pre_end_frame_capture || !clip.continuity_reference) failures.push(`${id}/${clip.clip_id}: missing frame continuity metadata`);
+      if (!board.includes(clip.clip_id)) failures.push(`${id}: storyboard missing ${clip.clip_id}`);
+    }
+    for (let i=1;i<intervals.length;i++) if (intervals[i].startSeconds < intervals[i-1].endSeconds) failures.push(`${id}: AI clip intervals overlap`);
+    if (session.nonAiRuntimeSeconds !== runtime-count*10) failures.push(`${id}: non-AI runtime allocation mismatch`);
+  }
+  if (clipPlan.chapterTotals?.plannedRuntimeSeconds !== 1020 || clipPlan.chapterTotals?.plannedAiSeconds !== 150 || clipPlan.chapterTotals?.nonAiRuntimeSeconds !== 870) {
+    failures.push("chapter clip allocation totals must equal 1,020s runtime = 150s AI + 870s non-AI");
+  }
+  if ((clipPlan.anchorImages ?? []).length !== 3 || clipPlan.anchorImages.some((a) => a.status !== "NOT_GENERATED")) {
+    failures.push("three master image anchors must be declared and remain NOT_GENERATED until real assets exist");
+  }
+}
+
 if (failures.length) {
   console.error("G04-M01 narration batch backtest FAILED:");
   for (const failure of failures) console.error("- " + failure);

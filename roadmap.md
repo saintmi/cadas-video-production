@@ -4545,3 +4545,29 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 - Academic/teacher/owner review is a post-production review step after assets and internal QA are ready; it must not block generation or internal QA. Student release and YouTube publication remain gated by actual-media QA, privacy and authorization. No YouTube publication is authorized by this entry.
 
 **Repository rule:** all changes were made directly on the existing `main` branch. No new branch or PR was created.
+
+
+## 24.44 — G04-M01 10-second AI clip continuity and mixed-media allocation (2026-12-27)
+
+### Decision locked
+- Maximum generated AI-video clip duration is **10 seconds**.
+- Do not generate every ten-second interval with AI. Use AI only for story/environment movement, scene establishing, transitions, and mission payoff. All math, labels, numbers, equations, place-value tables, comparison animations, number lines, and learner interactions use deterministic motion graphics or HTML.
+- O1/O2/O3 remain 6/5/6 minutes (1,020 seconds total). The maximum theoretical all-AI count would be 102 ten-second generations, but the planning allocation is **15**: O1=6, O2=5, O3=4. This is 150 seconds of AI footage (14.7%) and 870 seconds of deterministic/HTML visuals (85.3%).
+
+### New production artifacts
+- `production/chapters/mathematics/sd/g04-m01/outputs/production/G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json`: machine-readable per-session clip IDs, exact timeline ranges, prompt intent, start references, continuity references, end/pre-end frame capture IDs, and allocation totals.
+- `production/chapters/mathematics/sd/g04-m01/outputs/production/MOVIE-MAKER-AI-CONTINUITY-ADDENDUM-v0.3.0.md`: 10-second generation contract, three master image anchors, chained screenshot workflow, reusable positive/negative prompt, math motion-graphic rules, and QA gates.
+- Updated O1/O2/O3 storyboards with the same AI clip IDs and explicit deterministic visual treatment for all remaining intervals.
+- Updated O1/O2/O3 production manifests with per-session generation counts, non-AI runtime, plan/addendum references, and `PLAN_ONLY_MEDIA_NOT_GENERATED` status.
+- Strengthened `scripts/backtest-g04-m01-narration.mjs` to validate the 10-second maximum, clip counts, timeline bounds, non-overlap, continuity capture metadata, storyboard ID synchronization, three ungenerated anchor images, and the 150s/870s chapter allocation.
+
+### Frame continuity protocol
+- Capture a clean end frame and a clean pre-end frame for each generated clip; record frame timestamps, asset ID, source clip, provider/model, prompt revision, and SHA-256.
+- Chain from the prior clean end frame only when the next shot continues the same scene/action. For scene changes, re-anchor to the relevant master image. Never propagate a blurred, malformed, or visually drifting frame.
+- AI footage must contain no generated text, numbers, equations, symbols, logos, captions, or UI. Add all instructional overlays deterministically after generation.
+
+### Status and gates
+- The three master image anchors and 15 planned clips remain **NOT_GENERATED**; this commit updates production design and validation only.
+- Real generated assets still require per-clip and sequence continuity QA, measured Charon audio timing, final MP4 render QA, and actual student HTML integration.
+- Teacher/academic review remains post-production and must not block asset generation or internal QA. Publication remains separately gated.
+- All changes are committed directly to existing `main`; no branch or PR created.
