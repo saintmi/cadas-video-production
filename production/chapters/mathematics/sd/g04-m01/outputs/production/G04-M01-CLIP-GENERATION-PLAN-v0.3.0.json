@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "planVersion": "0.3.0",
+  "planVersion": "0.4.0",
   "chapter": "G04-M01",
   "policy": {
     "maxGeneratedClipSeconds": 10,
@@ -81,7 +81,19 @@
           "end_frame_capture": "O1-AI-001.end.clean",
           "pre_end_frame_capture": "O1-AI-001.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Establishing shot exterior archive tower; slow lateral drift; no text/digits."
+          "prompt": "Establishing shot exterior archive tower; slow lateral drift; no text/digits.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Reveal the Numeria archive tower from a wide exterior view. A calm morning glow travels across the stone-and-pixel architecture; tiny environmental lights awaken one by one. Keep the tower silhouette and entrance readable, with no characters.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O1-AI-002",
@@ -96,7 +108,19 @@
           "end_frame_capture": "O1-AI-002.end.clean",
           "pre_end_frame_capture": "O1-AI-002.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue camera drift toward archive entrance; preserve architecture, lighting and pixel scale."
+          "prompt": "Continue camera drift toward archive entrance; preserve architecture, lighting and pixel scale.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue toward the same archive entrance from the supplied end frame. Move the camera slowly forward and slightly laterally; a few small architectural lights guide the eye toward the doorway. Preserve the exact tower geometry and camera travel direction.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         },
         {
           "clip_id": "O1-AI-003",
@@ -111,7 +135,19 @@
           "end_frame_capture": "O1-AI-003.end.clean",
           "pre_end_frame_capture": "O1-AI-003.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Archive scanner wakes and blank parcel enters scanning bay; no readable code."
+          "prompt": "Archive scanner wakes and blank parcel enters scanning bay; no readable code.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Show the archive parcel scanner waking from standby. A single plain, unmarked parcel glides gently into the scanning bay; a soft scanning light passes over it once. Keep the scanner design identical to the supplied prop reference; no codes, labels or digits.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O1-AI-004",
@@ -126,7 +162,19 @@
           "end_frame_capture": "O1-AI-004.end.clean",
           "pre_end_frame_capture": "O1-AI-004.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Parcel conveyor and archive shelf mechanisms move calmly; keep overlay-safe area."
+          "prompt": "Parcel conveyor and archive shelf mechanisms move calmly; keep overlay-safe area.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Inside the established archive control room, show a quiet conveyor and mechanical shelf system beginning a smooth, synchronized movement. Use one slow lateral camera drift; leave a broad uncluttered central area for later educational overlays.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O1-AI-005",
@@ -141,7 +189,19 @@
           "end_frame_capture": "O1-AI-005.end.clean",
           "pre_end_frame_capture": "O1-AI-005.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Abstract archive badge light activates near control-room door; no emblem or letters."
+          "prompt": "Abstract archive badge light activates near control-room door; no emblem or letters.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: In the same control room, a small abstract light on the archive access panel gradually illuminates to signal progress. The panel remains blank and unbranded; camera nearly locked, with only subtle ambient motion.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O1-AI-006",
@@ -156,7 +216,19 @@
           "end_frame_capture": "O1-AI-006.end.clean",
           "pre_end_frame_capture": "O1-AI-006.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue badge activation as archive door opens toward bright route."
+          "prompt": "Continue badge activation as archive door opens toward bright route.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue from the accepted prior end frame. The abstract access light remains illuminated as the archive door slowly opens, revealing a bright, inviting corridor beyond. Preserve door proportions, hinge side, lighting direction and camera axis.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         }
       ]
     },
@@ -180,7 +252,19 @@
           "end_frame_capture": "O2-AI-001.end.clean",
           "pre_end_frame_capture": "O2-AI-001.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Return to same archive scanner/control room from O1; gentle light sweep."
+          "prompt": "Return to same archive scanner/control room from O1; gentle light sweep.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Re-enter the exact scanner/control-room environment, using the O1 final clean frame as the continuity source and the O2 anchor as the scene identity reference. A gentle light sweep travels across the scanner housing; do not redesign or relocate equipment.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the O1 final accepted clean frame and the O2 master anchor. The O1 frame preserves continuity; the O2 anchor defines the control-room identity. If the two conflict, preserve the approved anchor's room geometry while matching the O1 transition lighting."
         },
         {
           "clip_id": "O2-AI-002",
@@ -195,7 +279,19 @@
           "end_frame_capture": "O2-AI-002.end.clean",
           "pre_end_frame_capture": "O2-AI-002.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue scanner light sweep and slow camera push; preserve exact room and lighting."
+          "prompt": "Continue scanner light sweep and slow camera push; preserve exact room and lighting.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue the same light sweep from the exact supplied end frame. Make a very slow camera push toward the scanner while the conveyor remains calm and stable. Preserve all room geometry, prop positions, palette and lighting.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         },
         {
           "clip_id": "O2-AI-003",
@@ -210,7 +306,19 @@
           "end_frame_capture": "O2-AI-003.end.clean",
           "pre_end_frame_capture": "O2-AI-003.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Mechanical decomposition device separates blank value tiles into four trays; no text/numerals."
+          "prompt": "Mechanical decomposition device separates blank value tiles into four trays; no text/numerals.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Show the referenced mechanical decomposition device operating: one plain, unmarked block is guided by a central mechanism and separates into four distinct empty trays. The action is slow, clear and physically coherent; no tiles with writing, symbols or numerals.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O2-AI-004",
@@ -225,7 +333,19 @@
           "end_frame_capture": "O2-AI-004.end.clean",
           "pre_end_frame_capture": "O2-AI-004.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Abstract achievement light activates; uncluttered environment only."
+          "prompt": "Abstract achievement light activates; uncluttered environment only.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Return to the archive control room. A soft achievement glow activates around a blank architectural feature, suggesting a completed step without showing a badge, emblem, text or interface. Keep the room uncluttered and camera steady.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O2-AI-005",
@@ -240,7 +360,19 @@
           "end_frame_capture": "O2-AI-005.end.clean",
           "pre_end_frame_capture": "O2-AI-005.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue achievement light as door opens into next archive corridor."
+          "prompt": "Continue achievement light as door opens into next archive corridor.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue from the exact prior end frame as the same doorway opens into the next archive corridor. Maintain the existing door geometry and light direction; finish with a stable wide composition that can bridge into the next session.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         }
       ]
     },
@@ -264,7 +396,19 @@
           "end_frame_capture": "O3-AI-001.end.clean",
           "pre_end_frame_capture": "O3-AI-001.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Establish locked archive gate with two empty parcel lanes; bright Numeria environment."
+          "prompt": "Establish locked archive gate with two empty parcel lanes; bright Numeria environment.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Establish the locked archive gate and its two empty parcel lanes using the O3 master anchor. Show the gate centered and both lanes clearly visible in a bright, welcoming Numeria environment. Subtle ambient lights only; no characters.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact approved image reference named by start_reference as the primary visual reference. Do not introduce new set elements."
         },
         {
           "clip_id": "O3-AI-002",
@@ -279,7 +423,19 @@
           "end_frame_capture": "O3-AI-002.end.clean",
           "pre_end_frame_capture": "O3-AI-002.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue same gate shot; two lanes receive softly glowing blank parcel silhouettes."
+          "prompt": "Continue same gate shot; two lanes receive softly glowing blank parcel silhouettes.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue the same gate shot from the exact accepted end frame. Two softly glowing, completely blank parcel silhouettes enter their respective lanes and settle gently. Keep the two-lane layout, gate proportions and camera position unchanged.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         },
         {
           "clip_id": "O3-AI-003",
@@ -294,7 +450,19 @@
           "end_frame_capture": "O3-AI-003.end.clean",
           "pre_end_frame_capture": "O3-AI-003.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Archive gate unlocks and begins opening to a bright route; preserve gate geometry."
+          "prompt": "Archive gate unlocks and begins opening to a bright route; preserve gate geometry.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Revisit the same locked gate using the O3 anchor to preserve its exact geometry. The gate mechanism unlocks and begins to open slowly; warm light appears through the opening. No new architecture or objects.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the O3 master anchor as primary scene identity reference. Do not invent a new gate or layout."
         },
         {
           "clip_id": "O3-AI-004",
@@ -309,9 +477,24 @@
           "end_frame_capture": "O3-AI-004.end.clean",
           "pre_end_frame_capture": "O3-AI-004.pre-end.clean",
           "narration_segment": "Use canonical narration time range; add audio in post, never generate speech/subtitles.",
-          "prompt": "Continue gate opening into calm wide route reveal; preserve exact continuity."
+          "prompt": "Continue gate opening into calm wide route reveal; preserve exact continuity.",
+          "positive_prompt": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions.\nSHOT ACTION: Continue from the exact prior end frame as the gate completes its opening into a calm, bright route reveal. Use a slow, restrained camera ease only; preserve the two lanes in the foreground and settle on a clean final frame.",
+          "negative_prompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+          "output_spec": {
+            "duration_seconds": 10,
+            "aspect_ratio": "16:9",
+            "style": "2D pixel art",
+            "audio": "none",
+            "text_rendering": "forbidden",
+            "characters": "forbidden",
+            "end_frame": "clean stable frame"
+          },
+          "reference_instructions": "Attach the exact accepted clean end frame named by start_reference as the primary image/video reference. Do not reset the scene. Preserve camera direction and all visible object positions."
         }
       ]
     }
-  }
+  },
+  "executionPromptStatus": "COPY_PASTE_READY",
+  "commonNegativePrompt": "No text, letters, numerals, equations, mathematical symbols, pseudo-writing, labels, signage, captions, subtitles, UI, logos, watermarks, readable codes, characters, faces, mascots, foxes, robots, extra props, duplicated or disappearing objects, redesigned architecture, changed room/gate geometry, pixel-scale drift, palette shift, lighting-direction reversal, camera jump, camera shake, rapid zoom, blur, flicker, strobing, perspective distortion, tilted boards, photorealism, 3D render, anime, horror, violence, speech or music.",
+  "commonGenerationInstruction": "Generate exactly one 10-second 16:9 2D pixel-art environment-only video shot in the established CADAS Kota Numeria visual world. Match the supplied reference image/frame precisely: preserve pixel scale, pixel density, architecture, prop geometry, palette, lighting direction, camera height, perspective, ground plane and object count. Use only the single action described below; motion must be slow, readable and physically coherent. Keep a broad clean overlay-safe region. No characters. End on a sharp, stable, clean composition suitable for frame extraction. Do not add fades, title cards or transitions."
 }
