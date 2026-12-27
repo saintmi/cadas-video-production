@@ -4594,3 +4594,15 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 - All math, text, digits, formulas, labels, narration, captions and UI are post-produced deterministically.
 
 **Repository rule:** direct commits to existing `main` only. No new branches or PRs.
+
+
+## 24.46 — G04-M01 simplified one-box copy-paste prompt format (2026-12-27)
+
+**Status:** complete.
+- Added `G04-M01-PROMPT-SIAP-COPY-PASTE-v0.5.0.md` as the operator-facing primary document. Each of three anchor images and each of 15 video clips now has exactly one self-contained prompt block to copy and paste. Visual instructions, scene action, camera direction, reference attachment guidance, output constraints, and all exclusions are combined in each block.
+- Removed separate positive/negative prompt fields from the machine-readable plan; each clip now carries `copy_paste_prompt` and `prompt_format=ONE_COMPLETE_COPY_PASTE_PROMPT` (plan version 0.3.2).
+- Updated O1/O2/O3 session manifests to use the simplified operator document.
+- Prior detailed v0.4.0 file remains as historical reference; use v0.5.0 as the current easy-to-use document.
+- Actual anchor images and real video clips remain NOT_GENERATED. Media generation and visual QA are still required.
+
+**Repository rule:** direct commits to existing `main`; no new branch or PR.
