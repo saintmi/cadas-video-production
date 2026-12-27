@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "planVersion": "0.4.0",
+  "planVersion": "0.3.1",
   "chapter": "G04-M01",
   "policy": {
     "maxGeneratedClipSeconds": 10,
