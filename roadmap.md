@@ -4571,3 +4571,26 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 - Real generated assets still require per-clip and sequence continuity QA, measured Charon audio timing, final MP4 render QA, and actual student HTML integration.
 - Teacher/academic review remains post-production and must not block asset generation or internal QA. Publication remains separately gated.
 - All changes are committed directly to existing `main`; no branch or PR created.
+
+
+## 24.45 — G04-M01 copy-paste AI execution prompts (2026-12-27)
+
+**Status:** prompt preparation complete; real image/video generation remains NOT_GENERATED.
+
+### Completed
+- Expanded all 15 planned AI clips into individual positive prompts, negative prompts, explicit reference attachment instructions, output specifications, and continuity handling.
+- Consolidated three environment-only master anchor image prompts: O1 archive tower, O2 scanner/control room, O3 locked gate/two parcel lanes.
+- Added operator runbook for generation order, screenshot extraction, provenance, regeneration on failure, and post-production narration/overlay handling.
+- Updated machine-readable clip plan to version 0.3.1 with copy-paste-ready prompt fields; updated all three session manifests to reference the execution prompt pack.
+- The prompt pack does not authorize character generation. No KURI/DIGI/Nara identities are inferred; no characters are included.
+- No AI anchor images or real lesson clips are claimed as generated or accepted. Actual media QA remains mandatory.
+
+### CI evidence
+- GitHub Actions run #2485 (`52037187733`) completed **8/8 jobs SUCCESS**, including verify, database migration, API, player browser, AI authoring worker, renderer, HyperFrames container smoke, and HyperFrames → QA → S3 → Student Player E2E. This validates the committed software/pipeline and synthetic test media, not actual G04-M01 lesson footage.
+
+### Execution limits
+- Generate 3 anchors first, then 15 clips in dependency order; never chain from a rejected frame.
+- Each AI clip is exactly 10 seconds maximum. Total AI footage remains 150 seconds; the remaining 870 seconds use deterministic motion graphics/HTML.
+- All math, text, digits, formulas, labels, narration, captions and UI are post-produced deterministically.
+
+**Repository rule:** direct commits to existing `main` only. No new branches or PRs.
