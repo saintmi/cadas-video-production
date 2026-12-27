@@ -30,7 +30,7 @@
 |---|---|---|---|
 | O1-AI-001 | 0:00–0:10 | AI environment video: archive tower establishing | REF-G04M01-ANCHOR-O1 |
 | O1-AI-002 | 0:10–0:20 | AI environment video: continue camera drift to entrance | O1-AI-001.end.clean |
-| O1-AI-003 | 2:00–2:10 | AI environment video: scanner wakes; blank parcel only | REF-G04M01-PROP-SCANNER |
+| O1-AI-003 | 2:00–2:10 | AI environment video: scanner wakes; blank parcel only | REF-G04M01-PROP-05 |
 | O1-AI-004 | 4:00–4:10 | AI environment video: parcel conveyor/shelf mechanism | REF-G04M01-ENV-02 |
 | O1-AI-005 | 5:25–5:35 | AI environment video: abstract badge light activates | REF-G04M01-ENV-02 |
 | O1-AI-006 | 5:35–5:45 | AI environment video: door opens; continue prior action | O1-AI-005.end.clean |

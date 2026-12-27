@@ -29,7 +29,7 @@
 |---|---|---|---|
 | O2-AI-001 | 0:00–0:10 | AI environment video: return to archive scanner | O1-AI-006.end.clean + REF-G04M01-ANCHOR-O2 |
 | O2-AI-002 | 0:10–0:20 | AI environment video: continue scanner light sweep | O2-AI-001.end.clean |
-| O2-AI-003 | 2:10–2:20 | AI environment video: blank value tiles move into trays | REF-G04M01-PROP-PLACE-VALUE-MACHINE |
+| O2-AI-003 | 2:10–2:20 | AI environment video: blank value tiles move into trays | REF-G04M01-PROP-06 |
 | O2-AI-004 | 4:35–4:45 | AI environment video: abstract achievement light | REF-G04M01-ENV-02 |
 | O2-AI-005 | 4:45–4:55 | AI environment video: continue as door opens | O2-AI-004.end.clean |
 
