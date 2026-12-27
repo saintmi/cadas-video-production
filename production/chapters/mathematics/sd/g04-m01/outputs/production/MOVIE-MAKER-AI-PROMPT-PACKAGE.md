@@ -233,7 +233,7 @@ Do not submit character-sheet prompts until the source teaser is inspected. Once
 
 ### 6.3 Per-clip output rules
 
-- Generate short modular clips (normally 4–8 seconds per shot) and assemble to the canonical 6/5/6-minute session timeline. Do not force the entire lesson into one AI-generated take.
+- Generate modular clips with a hard maximum of 10 seconds per shot; this v0.3 cut plan allocates 10 seconds per listed clip and assemble to the canonical 6/5/6-minute session timeline. Do not force the entire lesson into one AI-generated take.
 - Use the storyboard's full scene order. Clip duration is provisional until measured audio exists.
 - Request opening and closing reference frames for each clip when the provider supports them. Bind each clip to the same environment/prop reference asset IDs.
 - Keep screen direction, shelf geometry, parcel positions, lighting, and pixel scale continuous across adjacent clips.

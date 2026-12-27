@@ -25,16 +25,19 @@
     {
       "id": "REF-G04M01-ANCHOR-O1",
       "purpose": "O1 Numeria archive tower/exterior anchor",
+      "sourcePromptRef": "REF-G04M01-ENV-01",
       "status": "NOT_GENERATED"
     },
     {
       "id": "REF-G04M01-ANCHOR-O2",
       "purpose": "O2 archive scanner/control-room anchor",
+      "sourcePromptRef": "REF-G04M01-ENV-02",
       "status": "NOT_GENERATED"
     },
     {
       "id": "REF-G04M01-ANCHOR-O3",
       "purpose": "O3 locked-gate/parcel-lane anchor",
+      "sourcePromptRef": "REF-G04M01-ENV-07",
       "status": "NOT_GENERATED"
     }
   ],
@@ -103,7 +106,7 @@
           "usedDurationSeconds": 10,
           "scene_id": "M01-C1-O1-SCENE-03",
           "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
-          "start_reference": "REF-G04M01-PROP-SCANNER",
+          "start_reference": "REF-G04M01-PROP-05",
           "continuity_reference": "SCENE_ANCHOR",
           "end_frame_capture": "O1-AI-003.end.clean",
           "pre_end_frame_capture": "O1-AI-003.pre-end.clean",
@@ -202,7 +205,7 @@
           "usedDurationSeconds": 10,
           "scene_id": "M01-C1-O2-SCENE-03",
           "visualMode": "AI_VIDEO_STORY_ENVIRONMENT",
-          "start_reference": "REF-G04M01-PROP-PLACE-VALUE-MACHINE",
+          "start_reference": "REF-G04M01-PROP-06",
           "continuity_reference": "SCENE_ANCHOR",
           "end_frame_capture": "O2-AI-003.end.clean",
           "pre_end_frame_capture": "O2-AI-003.pre-end.clean",
