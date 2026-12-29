@@ -4,7 +4,7 @@
 
 **Companion operational prompt:** `MOVIE-MAKER-AI-PROMPT-PACKAGE.md` (untuk G04-M01). Prompt spesifik produksi berikutnya tetap berada dalam satu dokumen prompt produksi masing-masing; standar audit ini digunakan ulang dan diperbarui lintas produksi.
 
-**Status awal:** ACTIVE — baseline v1.0.0  
+**Status:** ACTIVE — baseline v1.1.0; audit prompt G04-M01 revisi 2026-12-29  
 **Prinsip:** audit prompt dan hasil render; jangan menambah dokumen audit/ledger/addendum/manifest terpisah.
 
 ---
@@ -110,6 +110,13 @@ Pemeriksaan otomatis boleh berjalan paralel (validasi teks/angka, OCR, pemeriksa
 | AUD-G04-04 | Kumpulan paket/objek dekoratif dapat memberi kesan jumlah yang tidak dimaksud. | Tegaskan objek dekoratif tidak mewakili jumlah; angka pasti hanya di overlay. | RULE ACTIVE |
 | AUD-G04-05 | Klaim audit prompt/storyboard bisa disalahartikan sebagai validasi hasil video. | Prompt QA dan Render QA terpisah; jangan PASS sebelum memeriksa render aktual. | RULE ACTIVE |
 | AUD-G04-06 | Instruksi review dua orang dapat menjadi human gate yang tidak diinginkan. | Gunakan dua jalur QA teknis; tidak mensyaratkan persetujuan guru/siswa. | RULE ACTIVE |
+| AUD-G04-07 | Prompt O1-09 sebelumnya menandai 8.070 dan 6.570 sebagai belum terverifikasi, padahal keduanya tercantum dalam naskah narasi dan slide plan O1. | Gunakan angka dan kalimat persis dari narasi: 8.070 dan 6.570; perlihatkan pola nol masing-masing dengan benar. | FIXED IN PROMPT v0.4.0; source checked |
+| AUD-G04-08 | O2-06 hanya berkata “tampilkan aritmetika sesuai slide kanonis”, sehingga prompt tidak mandiri dan tidak siap salin. | Cantumkan perbandingan eksplisit 6+8+4+9=27 versus 6.000+800+40+9=6.849. | FIXED IN PROMPT v0.4.0; source checked |
+| AUD-G04-09 | O3-07 menampilkan 4.860 paket tetapi tumpukan paket dapat terbaca sebagai representasi jumlah yang tidak tepat. | Tegaskan paket hanya dekorasi non-countable; kuantitas 4.860 hanya pada overlay deterministik. | FIXED IN PROMPT v0.4.0 |
+| AUD-G04-10 | O3-08 sebelumnya melarang garis bilangan proporsional, bertentangan dengan naskah/slide plan yang meminta garis bilangan 4.800–5.000 dan jarak 60/40. | Gunakan garis bilangan berskala proporsional: jarak 60 harus 1,5× jarak 40; 4.860 berada 60% dari 4.800 ke 4.900. | FIXED IN PROMPT v0.4.0; arithmetic checked |
+| AUD-G04-11 | Template video dan QA masih merujuk Sync Ledger terpisah, meski kebijakan dua dokumen melarangnya. | Semua rujukan diarahkan ke scene-level sync record di prompt utama. | FIXED IN PROMPT v0.4.0 |
+| AUD-G04-12 | Prompt masih merujuk continuity addendum dan clip-plan JSON yang sudah dihapus; nomor bagian juga berulang/tidak urut. | Konsolidasikan aturan klip/continuity di prompt utama dan hapus rujukan file yang tidak ada. | FIXED IN PROMPT v0.4.0 |
+| AUD-G04-13 | Status prompt menyebut source-aligned meski ada mismatch detail scene; metadata tidak membedakan prompt QA dan render QA. | Status diubah menjadi PROMPT_QA_REVISED; RENDER_QA_NOT_TESTED. | FIXED IN PROMPT v0.4.0 |
 
 ## 11. Template entri revisi berikutnya
 
@@ -127,3 +134,23 @@ Tambahkan baris baru hanya jika ditemukan pola cacat atau peningkatan yang dapat
 - Setiap revisi dokumen prompt harus memicu audit ulang terhadap prompt terkait dan pemeriksaan render aktual jika aset sudah ada.
 - Jangan menghapus aturan lama yang mencegah cacat berulang; tandai superseded jika aturan berubah.
 - Semua pekerjaan dilakukan pada branch `main`; jangan membuat branch baru.
+
+## 13. Hasil audit prompt G04-M01 — 2026-12-29
+
+**Cakupan:** dokumen prompt utama, naskah narasi O1/O2/O3, slide plan O1/O2/O3, dan sumber raw-materials/thematic-concept. Audit ini memeriksa keselarasan teks dan spesifikasi prompt. Tidak ada render gambar/video atau audio final yang diperiksa pada audit ini.
+
+| Area | Hasil | Catatan |
+|---|---|---|
+| Scope akademik M01 | PASS (source text) | Tetap pada baca/tulis, nilai tempat, banding/urut, komposisi/dekomposisi, estimasi/kewajaran; operasi hitung tidak dijadikan kompetensi inti. |
+| O1-09 angka 8.070 dan 6.570 | PASS setelah revisi | Keduanya terkonfirmasi di naskah dan slide plan; instruksi visual diperjelas. |
+| O2-06 digit vs nilai tempat | PASS setelah revisi | Prompt kini memuat angka, operasi, dan hasil persis, bukan rujukan kabur ke slide plan. |
+| O3-07 jumlah paket | PASS setelah revisi prompt | Tumpukan paket ditetapkan sebagai dekorasi non-countable; jumlah tepat hanya overlay. Render masih harus diperiksa. |
+| O3-08 garis bilangan dan jarak | PASS secara matematis setelah revisi | 60 dan 40; segmen 60 harus 1,5× segmen 40. Render geometri belum diuji. |
+| Sinkronisasi narasi dan scene | PARTIAL | Konten scene cocok dengan sumber yang diperiksa, tetapi timecode masih target storyboard; audio Charon nyata belum tersedia untuk pengukuran durasi final. |
+| Prompt copy-paste | PARTIAL | Template umum lengkap, tetapi masih perlu menurunkan satu prompt final per klip dengan referensi aset yang benar-benar tersedia. |
+| Continuity dan referensi | BLOCKED | Referensi Numeria/karakter belum diverifikasi melalui inspeksi visual; jangan generate karakter. |
+| Render QA | NOT TESTED | Belum ada render aktual yang dapat diperiksa. |
+
+**Status keseluruhan:** `PROMPT_QA_REVISED — RENDER_QA_NOT_TESTED`. Dokumen prompt belum boleh diberi label final/production accepted sampai prompt per klip lengkap, audio terukur, dan hasil render aktual lulus pemeriksaan visual serta sinkronisasi.
+
+**Perubahan prompt:** O1-09, O2-06, O3-07, O3-08; template sinkronisasi klip; rujukan Sync Ledger; aturan continuity; status dan struktur heading. Tidak ada dokumen ketiga yang dibuat.
