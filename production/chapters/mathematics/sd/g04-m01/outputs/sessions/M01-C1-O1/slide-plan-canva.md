@@ -1,7 +1,7 @@
 # SLIDE PLAN (Canva-ready) — M01-C1-O1 "Kode yang Salah Rak"
 
 **Peran dokumen:** spesifikasi desain slide untuk produksi deck sesuai thematic concept Bagian 7 (art direction). Deck Canva dibuat dari spesifikasi ini; karena akses edit Canva tidak tersedia di jalur otomatis ini, deck dapat dibuat di Canva oleh desainer ATAU dirender deterministik via toolchain SVG/HTML yang diizinkan roadmap (Canva bersifat opsional — GOV-005/PROV-001). Jika Canva dipilih, terapkan peka-kanva checks (dimensi, mapping, provenance) pada VIDEO-FACTORY-QA.
-**Format kanvas:** 1920×1080 (render 16:9) · **Palet:** latar terang #F5F8FF; panel putih #FFFFFF; teks utama #0B2C58; aksen kuning #FFD43B; aksen biru #124A82 (keluarga preset resmi "adventure-quest"). **Tipografi:** sans-serif tebal (Poppins/Inter); judul ≥64pt; teks layar ≥40pt; kontras AA.
+**Format kanvas:** 1920×1080 (render 16:9) · **Palet:** latar terang #F5F8FF; panel putih #FFFFFF; teks utama #0B2C58; aksen kuning #FFD43B; aksen biru #124A82 (palet proyek M01; bukan deklarasi style ID). **Tipografi:** sans-serif tebal (Poppins/Inter); judul ≥64pt; teks layar ≥40pt; kontras AA.
 **Logo CADAS:** dari `assets/branding/cadas-logo.png` (repo), pojok kanan-atas, tanpa distorsi, area aman ≥40px; jika file tidak tersedia, jangan menggambar ulang logo. **Reduced-motion:** setiap animasi punya versi statis.
 
 | # | Slide | Elemen visual | Teks layar | Catatan aksesibilitas |
