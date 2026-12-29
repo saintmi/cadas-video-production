@@ -1,6 +1,6 @@
 # G04-M01 — Cross-check aset audio “Operasi Arsip Rahasia”
 
-**Status:** `AUDIO_FILE_RECEIVED`; `TRANSCRIPT_QA_PARTIAL`; `ACADEMIC_CONTENT_CHECK_PARTIAL_PASS`; `AUDIO_LISTENING_QA_NOT_COMPLETED`; `MEDIA_RELEASE_NOT_APPROVED`.
+**Status:** `USER_MP3_RECEIVED`; `MP3_REPO_UPLOAD_PENDING`; `TRANSCRIPT_QA_PARTIAL`; `ACADEMIC_CONTENT_CHECK_PARTIAL_PASS`; `AUDIO_LISTENING_QA_NOT_COMPLETED`; `MEDIA_RELEASE_NOT_APPROVED`.
 
 ## Berkas yang diterima
 
@@ -38,10 +38,10 @@ Semua contoh matematis yang terlihat pada transkrip berada dalam ruang lingkup b
 
 ## Keputusan aset
 
-- MP3 diterima sebagai **master audio kandidat yang diserahkan pengguna**, belum dinyatakan final/release-approved.
+- MP3 diterima sebagai **master audio kandidat yang diserahkan pengguna**, tetapi binary MP3 belum berhasil ditransfer ke GitHub pada commit ini; status penyimpanan repo tetap PENDING. Audio belum dinyatakan final/release-approved.
 - SRT disimpan sebagai transkrip otomatis mentah untuk referensi QA; jangan gunakan langsung sebagai subtitle publik tanpa koreksi.
-- PDF disimpan sebagai transkrip pendamping referensi.
-- File audio utama harus disimpan tanpa re-encode agar checksum/master tetap utuh. Metadata, durasi, dan checksum harus dicatat setelah file tersedia di repo.
+- PDF pendamping diterima di ZIP, tetapi belum disimpan di repo.
+- File audio utama harus disimpan tanpa re-encode agar checksum/master tetap utuh. Metadata dan durasi telah dibaca dari file unggahan; checksum belum dicatat pada dokumen ini dan file MP3 masih harus diunggah ke repo.
 - Listening QA tetap `NOT_COMPLETED`; jangan menandai render/audio QA PASS.
 
 ## Rujukan pengendali
