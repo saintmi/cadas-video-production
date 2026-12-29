@@ -4,7 +4,7 @@
 
 **Companion operational prompt:** `MOVIE-MAKER-AI-PROMPT-PACKAGE.md` (untuk G04-M01). Prompt spesifik produksi berikutnya tetap berada dalam satu dokumen prompt produksi masing-masing; standar audit ini digunakan ulang dan diperbarui lintas produksi.
 
-**Status:** ACTIVE — baseline v1.2.0; G04-M01 fresh-slide prompt hardening 2026-12-29  
+**Status:** ACTIVE — baseline v1.3.0; G04-M01 standalone scene/reference prompt hardening 2026-12-29  
 **Prinsip:** audit prompt dan hasil render; jangan menambah dokumen audit/ledger/addendum/manifest terpisah.
 
 ---
@@ -184,3 +184,29 @@ These are measurable gates, not subjective suggestions.
 | Coverage | All slides and complete audio tail accounted for | Missing slide, narration span or audio tail = BLOCKED |
 
 **Important limitation:** OCR/vision can detect candidate defects but cannot certify meaning by itself. Mathematical truth is checked deterministically; semantic agreement is checked against the narration and source; final timing is checked against the actual audio waveform/listening or validated forced alignment. Prompt-text QA never equals rendered-slide QA.
+
+## 16. Prompt-package audit update — 2026-12-29 (revision 0.7.0)
+
+**Scope:** `MOVIE-MAKER-AI-PROMPT-PACKAGE.md` for G04-M01 only. The source-level checks found two corrections and one execution-readiness gap. This update records the reusable rules and the exact state of verification.
+
+| ID | Finding | Required rule / correction | Status |
+|---|---|---|---|
+| AUD-G04-21 | O1 scene O1-03 taught the five-place 10.000 boundary even though canonical session allocation places the five-position model in O2. | O1 uses four positions only for 0–9.999. Teach the five-position 10.000 boundary in O2 only. | FIXED IN PROMPT v0.7.0; source map checked |
+| AUD-G04-22 | O3-05/O3-06 used 4.905, 3.590, 4.509 and 3.950 from a regression fixture as if they were approved teaching examples. | Do not promote regression fixtures into teaching examples. O3 prompts now use only the source-backed comparison pairs 4.582/4.528 and 7.406/7.398; do not imply a four-number sorting exercise. | FIXED IN PROMPT v0.7.0; source raw-materials checked |
+| AUD-G04-23 | Generic video and reference templates still required the operator to combine global style, negative prompt, scene action and technical details manually. | Every reference image and scene beat must have one standalone fenced prompt block containing style, action, camera, output, exclusions, exact overlay handoff and reference dependency. | PROMPT BLOCKS ADDED IN v0.7.0 |
+| AUD-G04-24 | Storyboard beat windows are much longer than the provider's 10-second generation ceiling and could be mistaken for AI clip durations. | Generate short modular clips; storyboard windows are edit/narration windows. Fill remaining time with deterministic graphics or clean holds; never claim sync before measured audio. | RULE ACTIVE IN PROMPT v0.7.0 |
+| AUD-G04-25 | Prompt text could be mistaken for approved reference assets or successful render evidence. | Separate `PROMPT_COMPLETE`, `REFERENCE_ASSET_NOT_YET_GENERATED_OR_APPROVED`, `AUDIO_SYNC_BLOCKED` and `RENDER_QA_NOT_TESTED`. | RULE ACTIVE IN PROMPT v0.7.0 |
+
+### Updated G04-M01 audit result
+
+| Area | Result | Evidence / limitation |
+|---|---|---|
+| Academic scope O1/O2 | PASS (source-text alignment) | O1 now uses four positions; O2 retains the five-position 10.000 boundary. |
+| O3 example provenance | PASS (source-text alignment) | The regression-only four-number fixture is removed from the scene prompts. Two existing source-backed comparison pairs remain. |
+| Standalone reference prompts | PROMPT COMPLETE | Ten independent prompts are present; the actual reference images have not yet been generated or visually approved. |
+| Standalone scene prompts | PROMPT COMPLETE | Each storyboard beat has one independent 8-second clip prompt. This is not a complete 17-minute rendered video; edit holds/graphics and measured narration remain required. |
+| Reference continuity | BLOCKED | No actual approved reference image files have been attached/inspected yet. |
+| Narration/audio synchronization | BLOCKED | Exact approved narration and measured audio timecodes are still required. |
+| Render QA | NOT TESTED | No actual generated reference image or scene clip was inspected in this audit. |
+
+**Overall status:** `PROMPT_TEXT_QA_REVISED — REFERENCE_ASSETS_NOT_GENERATED — AUDIO_SYNC_BLOCKED — RENDER_QA_NOT_TESTED`. Do not label G04-M01 production-ready or media-accepted yet.
