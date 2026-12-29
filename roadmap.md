@@ -4671,3 +4671,34 @@ This decision supersedes any conflicting wording in existing prompt documents th
 - Do not start Canva generation before the prompt audit is complete and accepted.
 - No teacher/student human gate during development; internal automated QA and owner review remain distinct.
 - Do not claim a prompt audit is complete for files absent from the current main tree.
+
+
+## 24.53 — G04-M01 prompt hardening and fresh-slide revision 0.6.0 (2026-12-29)
+
+**Owner instruction executed:** audit and revise the prompts now. Work was committed directly to `main`; no branch was created, and no Canva/PDF was edited or generated.
+
+### Files revised
+- `outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md` — revision 0.6.0; removed operational instructions to repair the old 18-slide deck; explicitly makes combined PDF/audio historical and non-authoritative; establishes fresh-slide prompt assembly, deterministic text/math overlays, strict measured-audio synchronization, layout limits, and per-slide acceptance.
+- `outputs/production/PROMPT-AUDIT-STANDARD.md` — baseline v1.2.0; added measurable pass/fail thresholds for exact strings, arithmetic, narration mapping, timing, semantics, layout, generated text, continuity and audio coverage.
+- O1/O2/O3 `slide-plan-canva.md` — added standalone session-specific generation contract; all three are separate canonical sequences; no importing combined-candidate content; no generated text/math; exact string/math verification; safe margins, typography and contrast constraints; final-audio timecode remains blocked until measured.
+- O3 slide plan's old PDF correction table was replaced with a non-authoritative historical note.
+
+### Audit and risk controls
+- **P0 contradiction removed:** no instruction remains in active prompt files to edit/fix the old 18-slide deck.
+- **P0 source ambiguity resolved:** production output is three separate O1/O2/O3 session sequences, consistent with the canonical chapter contract; combined PDF/audio is not the source.
+- **P0 exact math/text:** all instructional text, numerals, equations, number lines and symbols must be deterministic editable overlays, never image-model typography.
+- **P0 cross-modal sync:** every slide requires exact narration sentence mapping and measured audio in/out points. Missing final audio/timecodes = BLOCKED, not guessed.
+- **P1 layout:** 1920×1080, 16:9, 5% safe inset, title ≥64pt, required body ≥40pt, AA contrast; overflow must be recomposed/split, not shrunk.
+- **P1 acceptance:** explicit deterministic checks plus semantic visual review. OCR/vision is assistive, not mathematical proof.
+
+### Verification boundary
+The five prompt/standard files were fetched again from `main` after writes to confirm the updated blobs. This verifies repository text only. No Canva generation, rendered slide inspection, final audio measurement, OCR on actual generated slides, or audiovisual render QA was performed. Therefore prompt revision is committed, but actual slide accuracy and narration timing remain **NOT TESTED/BLOCKED** until fresh outputs and final audio are available. Do not claim production acceptance.
+
+### Commits
+- Prompt package: `20b7cc6058adb656355d02acd19c77f89d962b2d`
+- Audit standard: `f25e8b3b4db641c1be58760148ba3512861d4802`
+- O1 slide plan: `72c5e2b02ca8559a6d746d7dc0a1873ad88fb0a5`
+- O2 slide plan: `d8073bd51f46690f5fa03d1def73bf8fdcc21a3f`
+- O3 slide plan: `084d9911a74737661b8d3715cbd6cab16bc3ac79`
+
+**Next execution gate:** run prompt/source validation and deterministic math/string checks against all O1/O2/O3 slide rows; then produce fresh slide outputs and compare them against measured final narration. No old deck/PDF repair.
