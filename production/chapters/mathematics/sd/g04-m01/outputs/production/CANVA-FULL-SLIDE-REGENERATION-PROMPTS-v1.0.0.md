@@ -1,0 +1,471 @@
+# CADAS G04-M01 — Canva Full-Slide Regeneration Prompt System
+
+**Version:** 1.0.0  
+**Status:** PROMPT PACKAGE — READY FOR CONTROLLED GENERATION; NOT A CLAIM OF GENERATED/APPROVED SLIDES  
+**Target:** 18 full-slide images, 16:9, one complete slide image per prompt  
+**Repository:** `saintmi/cadas-video-production`  
+**Branch policy:** commit directly to existing `main`; never create a branch  
+**Canonical sources:** `raw-materials.md`, `references.md`, `thematic-concept.md`, `outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md`
+
+---
+
+## 0. Critical use contract
+
+This package is for **static full-slide image regeneration in Canva**, not AI-video footage.
+
+- Create exactly 18 separate image-generation jobs. One prompt = one slide = one output image.
+- Use `LANDSCAPE_16_9` for every job.
+- Do not generate a collage, contact sheet, multi-slide canvas, mockup, presentation screenshot, or composite.
+- Do not place the same full-page source image in every prompt. These prompts are standalone and text-only as requested. Use the single master visual system below consistently across all 18 generations.
+- These prompts are derived from canonical G04-M01 source documents, not from a verified extraction of every original slide's exact wording. Before rendering, compare each slide-specific content block with the original 18-page deck / presenter notes. Do not invent or silently substitute unlisted wording.
+- The prompts do not grant permission to invent unverified mascot identities. The canonical thematic concept and movie-maker package explicitly state that KURI/DIGI names exist as anchors but their visible identity, species, design, and roles are not verified from the teaser. **Therefore this prompt pack prohibits visible mascots/characters.** Use environment, archive props, parcels, number cards, shelves and machines only. Character art can be added only after the Character Bible/teaser reconciliation is formally completed and a later prompt revision is approved.
+- Generate educational text and mathematics directly in the requested image because Canva's test demonstrated useful text/number rendering, but all output must pass the exact-content check in section 3. If any digit, operator, decimal separator, Indonesian spelling, or label is wrong, reject and regenerate that slide.
+- Academic source status remains draft pending item-level academic review. This prompt pack must not upgrade academic approval or release status.
+
+## 1. Master visual prompt — prepend verbatim to EVERY slide prompt
+
+Copy this complete block before the slide-specific prompt. Do not shorten or paraphrase it between pages.
+
+```text
+MASTER VISUAL LOCK — CADAS KOTA NUMERIA / G04-M01
+
+Create one finished, polished, child-friendly Grade 4 Indonesian mathematics presentation slide in a coherent original fantasy archive world called CADAS Kota Numeria. The whole 18-slide sequence must look like one art-directed presentation made by one design team: consistent world architecture, materials, palette, lighting language, ornament vocabulary, rendering technique, grid, typography system, and level of detail.
+
+WORLD DESIGN:
+A welcoming magical archive-city: elegant stone-and-warm-wood archive halls, tall arched windows, shelving, archive counters, parcel intake/scanner devices, sorting shelves, quiet courtyards, gates, bridges, a distant fantasy town skyline, subtle celestial/number-inspired ornament, lanterns, plants and carefully placed parcels. Make the world imaginative but educationally calm, safe and optimistic. Environments must be spatially coherent, with stable architecture and believable object scale. Use the same established visual vocabulary from slide to slide; vary the location only when the slide-specific brief asks for it.
+
+STYLE:
+Premium 2D storybook adventure-game illustration with crisp controlled shapes, polished painterly detail, clean silhouettes and a restrained pixel-art influence in selected decorative details. Keep one consistent rendering approach across the entire deck. Do not switch between photorealism, 3D render, anime portrait, flat corporate vector art, comic-book line art, or unrelated art styles. The result should look like a coherent illustrated educational adventure, not a random collection of AI images.
+
+PALETTE AND LIGHT:
+A consistent CADAS/Numeria palette: deep archive navy and rich blue, teal/turquoise architectural accents, warm golden/brass details, warm ivory teaching panels, subtle amber lantern light, restrained coral/orange accents, and bright readable neutral space. Use warm optimistic lighting. Keep backgrounds moderately bright and luminous, not dark horror or dystopian. Ensure sufficient local contrast behind all text. Use gold/teal as accents, not as substitutes for semantic labels.
+
+LAYOUT SYSTEM:
+Widescreen 16:9 full-slide composition. Keep a consistent safe margin of approximately 5% on every edge. Reserve a clean, quiet, high-contrast teaching area for title, text, tables, and equations. Use front-facing, flat, orthographic presentation panels for all mathematics. No tilted cards, no perspective-distorted boards, no text placed on floors, photographs, busy textures, curved surfaces, or angled paper. Maintain strong typographic hierarchy: one clear title, one primary content area, short supporting instruction. Use consistent corner radii, line weights, gold/teal trim, panel spacing, and alignment. Keep adequate negative space. Do not crowd the slide.
+
+TYPOGRAPHY:
+Use clear, bold, highly legible Indonesian presentation typography. Use one consistent geometric sans-serif family style throughout the deck: bold/extra-bold for titles and headings; regular/medium for instructions; bold for digits and mathematical symbols. Use dark navy text on warm ivory/light panels or white text only on sufficiently dark navy backgrounds. Keep all words horizontal, correctly spelled, fully visible and large enough to read on a classroom projector. Use correct Indonesian punctuation and decimal-thousands separator (period). Avoid tiny footnotes, decorative lettering, script fonts, distorted glyphs, overly condensed text, and text overlapping artwork.
+
+MATHEMATICS DISPLAY:
+Treat every digit, place-value column, mathematical symbol, decimal separator and label as exact instructional content. Typeset math on flat front-facing panels with aligned baselines and clear spacing. Never use decorative approximations. Do not invent extra numbers or symbols. Use the exact content supplied in the slide-specific brief and nothing else. If there is not enough room, simplify decoration—not the mathematics or wording. Use labels as well as color; never rely on color alone to communicate a mathematical distinction.
+
+CHARACTER SAFETY:
+Do not show any mascot, fox, robot, child, human figure, animal, guide or silhouette character. The source Character Bible/teaser identity is not yet verified for this prompt revision. Build narrative appeal with architecture, glowing archive devices, parcels, light trails and object interactions only. Do not invent a new character, costume, face, species, name or role.
+
+CONTINUITY:
+Use the same visual design language on every slide: same blue/teal/gold/ivory family, same architecture vocabulary, same panel styling, same title hierarchy, same border treatment, same lighting logic, same detail density and same educational clarity. Do not repeat an identical background on all pages; maintain world consistency while allowing appropriate scene variation. Do not add new unrelated environments.
+
+OUTPUT:
+One complete standalone 16:9 slide image, edge-to-edge, cleanly composed and ready to place as a single slide. Not a collage, not a pair of slides, not a contact sheet, not a presentation mockup, not a screenshot in a frame. No watermark, no logo invention, no random text, no pseudo-writing, no extra captions, no accidental number-like decoration.
+```
+
+## 2. Global negative prompt — append verbatim to EVERY slide prompt
+
+```text
+NEGATIVE CONSTRAINTS:
+No invented characters, no fox, no robot, no human, no animal, no mascot, no face, no hands, no character silhouette. No photorealism, no 3D render, no unrelated anime style, no style changes across slides, no dark horror mood, no dystopian machinery, no violent imagery. No tilted paper, no angled blackboard, no perspective-distorted mathematical panel, no text on busy imagery, no tiny text, no cropped text, no misspellings, no pseudo-writing, no random letters, no random digits, no decorative numerals, no duplicated text, no incorrect decimal separator, no changed mathematical operator, no arithmetic error, no incorrect place-value column count, no extra column, no missing column, no incorrect number of zeros, no false labels, no answer-key leakage beyond the exact worked example requested. No watermark, no fake brand mark, no invented institution seal, no clutter, no excessive glow behind text, no illegible low contrast, no object collision, no overlapping cards, no inconsistent typography, no unrelated scene, no collage, no multiple slides in one image, no mockup frame, no device screenshot.
+```
+
+## 3. Exact-content QA rule (mandatory)
+
+Before accepting an image, compare it character-by-character against its exact content manifest below.
+
+Reject if any of these happen:
+- A digit is changed, missing, duplicated or reordered.
+- A period used as thousands separator becomes a comma or is omitted.
+- `<`, `>`, `=`, `×`, `+`, or any operator is incorrect.
+- A place-value column is missing, duplicated or in the wrong order.
+- A five-place `10.000` model is shown as four places.
+- A number is described as four-digit when it is exactly 10.000.
+- Indonesian spelling, capitalization, punctuation or sentence wording changes.
+- The model inserts a solution to a student challenge that must remain unanswered.
+- It invents a new example, label, title, badge or fact not listed in the slide brief.
+
+Do not infer correctness from visual appearance. Independently calculate/check every shown equation and number. If text is wrong, reject; do not patch through element-by-element editing. Regenerate the entire slide with a more explicit exact-text instruction.
+
+## 4. Eighteen slide-specific prompts
+
+For each slide, submit the following prompt as the slide-specific block after the Master Visual Lock and before the Global Negative Prompt. Use a separate Canva generation job for each. Replace nothing in the exact quoted strings.
+
+### SLIDE 01 — Mission title / opening
+
+**Purpose:** establish the G04-M01 learning mission and the Numeria archive setting.  
+**Exact content manifest:**
+- Main title: `OPERASI ARSIP RAHASIA`
+- Subtitle: `BUKA KODE KOTA NUMERIA`
+- Subject line: `Matematika • Kelas 4 SD`
+- Learning scope: `Bilangan cacah sampai 10.000`
+
+**Slide-specific prompt:**
+```text
+Create the opening/title slide for the lesson mission. Show a wide establishing view of the welcoming Kota Numeria archive tower and its connected archive-city environment, with a clear path leading toward a grand arched entrance. Make it inviting, mysterious in a gentle child-friendly way, and visually memorable. Keep the central title region uncluttered with a large warm-ivory or deep-navy title panel and elegant teal/gold trim. Typeset exactly:
+“OPERASI ARSIP RAHASIA”
+“BUKA KODE KOTA NUMERIA”
+“Matematika • Kelas 4 SD”
+“Bilangan cacah sampai 10.000”
+Do not add any other text. No characters.
+```
+
+### SLIDE 02 — Mission problem / hook
+
+**Purpose:** explain why accurate reading and placement of number codes matters.  
+**Exact content manifest:**
+- Hook: `Satu digit salah tempat bisa mengirim paket ke rak yang keliru.`
+- Question: `Bisakah kamu menemukan kode yang benar?`
+
+**Slide-specific prompt:**
+```text
+Create a mission-hook slide inside the same archive world. Show several sealed parcels approaching clearly separated archive shelves; one blank parcel is visibly misrouted toward the wrong shelf while the correct route is illuminated. This is a visual metaphor only; do not add numbers or labels to the parcels or environment. Include a clean, high-contrast text panel with these exact Indonesian sentences:
+“Satu digit salah tempat bisa mengirim paket ke rak yang keliru.”
+“Bisakah kamu menemukan kode yang benar?”
+Make the cause-and-effect understandable without a character. Do not add a third sentence or invented labels.
+```
+
+### SLIDE 03 — Learning objectives / mission briefing
+
+**Purpose:** preview the learning actions without adding out-of-scope arithmetic.  
+**Exact content manifest:**
+- Title: `MISI KITA`
+- Lines:
+  - `Membaca dan menulis bilangan`
+  - `Menentukan nilai tempat digit`
+  - `Membandingkan dan mengurutkan bilangan`
+  - `Menyusun dan mengurai bilangan`
+  - `Memperkirakan dan memeriksa kewajaran`
+
+**Slide-specific prompt:**
+```text
+Create a clear mission-briefing slide in a calm archive control room. Use five aligned task cards or five rows with simple non-character icons: reading a code, locating a digit, comparing two codes, assembling/decomposing number blocks, and estimating a quantity. Typeset exactly:
+“MISI KITA”
+“Membaca dan menulis bilangan”
+“Menentukan nilai tempat digit”
+“Membandingkan dan mengurutkan bilangan”
+“Menyusun dan mengurai bilangan”
+“Memperkirakan dan memeriksa kewajaran”
+Keep every line legible. Do not add addition, subtraction, multiplication, division, factors or multiples as learning objectives.
+```
+
+### SLIDE 04 — Four place positions
+
+**Purpose:** introduce four positions for 0–9.999.  
+**Exact content manifest:**
+- Title: `EMPAT POSISI BILANGAN`
+- Column headings in order: `RIBUAN | RATUSAN | PULUHAN | SATUAN`
+- Caption: `Bilangan sampai 9.999 menggunakan paling banyak empat posisi.`
+
+**Slide-specific prompt:**
+```text
+Create a flat, front-facing place-value teaching panel with exactly four equal columns in this exact left-to-right order:
+“RIBUAN”
+“RATUSAN”
+“PULUHAN”
+“SATUAN”
+Title: “EMPAT POSISI BILANGAN”.
+Caption: “Bilangan sampai 9.999 menggunakan paling banyak empat posisi.”
+Show empty digit slots only; do not add a fifth column and do not place any decorative digits in the slots. Make the four columns visually distinct through labels and borders, not color alone.
+```
+
+### SLIDE 05 — Read 3.286
+
+**Purpose:** worked example of reading a four-digit whole number.  
+**Exact content manifest:**
+- Title: `BACA KODE 3.286`
+- Number: `3.286`
+- Place values: `3.000 | 200 | 80 | 6`
+- Reading: `tiga ribu dua ratus delapan puluh enam`
+
+**Slide-specific prompt:**
+```text
+Create one worked-example slide with a large exact number “3.286” and a flat four-column place-value breakdown in order Ribuan, Ratusan, Puluhan, Satuan. Show the corresponding contributions exactly: “3.000”, “200”, “80”, “6”. Beneath the diagram, typeset the exact reading:
+“tiga ribu dua ratus delapan puluh enam”
+Do not add other numbers, do not change the order, and do not show a fifth place. Keep the number and its four contributions clearly aligned.
+```
+
+### SLIDE 06 — Zero as a placeholder: 7.003
+
+**Purpose:** demonstrate internal zeroes preserving place.  
+**Exact content manifest:**
+- Title: `NOL MENJAGA POSISI`
+- Number: `7.003`
+- Column digits: `7 | 0 | 0 | 3`
+- Reading: `tujuh ribu tiga`
+- Explanation: `Dua angka nol menjaga posisi ratusan dan puluhan.`
+
+**Slide-specific prompt:**
+```text
+Create a worked-example slide with exactly four columns Ribuan, Ratusan, Puluhan, Satuan containing the exact digits “7”, “0”, “0”, “3” from left to right. Show the whole number “7.003”. Typeset exactly:
+“NOL MENJAGA POSISI”
+“tujuh ribu tiga”
+“Dua angka nol menjaga posisi ratusan dan puluhan.”
+Visually outline the two zero columns to show that the zeroes are written but not spoken. Do not pronounce/write “nol nol” in the reading line. Do not add another example.
+```
+
+### SLIDE 07 — Similar codes / zero position matters
+
+**Purpose:** distinguish 703, 7.300 and 7.003; teach that digit count and place matter.  
+**Exact content manifest:**
+- Title: `POSISI DIGIT MENGUBAH NILAI`
+- Codes: `703 | 7.300 | 7.003`
+
+**Slide-specific prompt:**
+```text
+Create three equally sized, separate flat comparison cards, each showing one exact code:
+“703”
+“7.300”
+“7.003”
+Title: “POSISI DIGIT MENGUBAH NILAI”.
+Use aligned place-value/value bars to make the different magnitudes clear, but do not add new numbers or unsupported verbal claims. Ensure that the three numbers are not visually merged, truncated or rewritten. Keep all three cards in a single row or clean three-card grid. No extra numeric labels.
+```
+
+### SLIDE 08 — Write from number name: 1.025
+
+**Purpose:** turn a spoken number name into its written digit positions.  
+**Exact content manifest:**
+- Title: `TULIS DARI NAMA BILANGAN`
+- Phrase: `seribu dua puluh lima`
+- Number: `1.025`
+- Digits: `1 | 0 | 2 | 5`
+
+**Slide-specific prompt:**
+```text
+Create a clear step-by-step writing slide. Show the exact number name:
+“seribu dua puluh lima”
+Then show four place columns in order Ribuan, Ratusan, Puluhan, Satuan filled with digits “1”, “0”, “2”, “5”, forming the exact written number:
+“1.025”
+Title: “TULIS DARI NAMA BILANGAN”.
+Emphasize that the empty hundreds value is written as zero. Do not add an alternative spelling or another number.
+```
+
+### SLIDE 09 — Read 6.004
+
+**Purpose:** read a number with two internal zeroes.  
+**Exact content manifest:**
+- Title: `BACA KODE 6.004`
+- Number: `6.004`
+- Digits: `6 | 0 | 0 | 4`
+- Reading: `enam ribu empat`
+
+**Slide-specific prompt:**
+```text
+Create one worked-example slide showing the exact number “6.004” in four place-value columns Ribuan, Ratusan, Puluhan, Satuan with digits “6”, “0”, “0”, “4”. Typeset the exact reading “enam ribu empat”. The two zeroes remain clearly visible in the written code and must not be spoken in the reading. Title: “BACA KODE 6.004”. Do not add other examples.
+```
+
+### SLIDE 10 — Place value and digit value: 2.150
+
+**Purpose:** identify the place and value of digit 5.  
+**Exact content manifest:**
+- Title: `NILAI DIGIT BERGANTUNG PADA POSISI`
+- Number: `2.150`
+- Digits: `2 | 1 | 5 | 0`
+- Decomposition: `2.000 + 100 + 50 + 0`
+- Key statement: `Angka 5 berada pada posisi puluhan, sehingga nilainya 50.`
+
+**Slide-specific prompt:**
+```text
+Create a precise place-value teaching slide for the number “2.150”. Show exactly four columns in order Ribuan, Ratusan, Puluhan, Satuan with digits “2”, “1”, “5”, “0”. Show its exact decomposition:
+“2.000 + 100 + 50 + 0”
+Visually emphasize the digit 5 in the PULUHAN column and connect it to the value 50. Typeset exactly:
+“NILAI DIGIT BERGANTUNG PADA POSISI”
+“Angka 5 berada pada posisi puluhan, sehingga nilainya 50.”
+Do not show “5” as 5 or 500 in this example. No extra arithmetic.
+```
+
+### SLIDE 11 — Same digit, different value
+
+**Purpose:** show how digit 5 changes value with position.  
+**Exact content manifest:**
+- Title: `SATU DIGIT, NILAI BERBEDA`
+- Labels: `SATUAN = 5 | PULUHAN = 50 | RATUSAN = 500`
+
+**Slide-specific prompt:**
+```text
+Create three parallel, flat and front-facing panels showing the digit 5 in three different place positions. Typeset exactly:
+“SATUAN = 5”
+“PULUHAN = 50”
+“RATUSAN = 500”
+Title: “SATU DIGIT, NILAI BERBEDA”.
+Make the position labels explicit and ensure each value is connected to its correct position. Do not add thousands or ten-thousands examples. No extra numbers.
+```
+
+### SLIDE 12 — Decompose 6.849
+
+**Purpose:** standard expanded form by place value.  
+**Exact content manifest:**
+- Title: `BONGKAR KODE 6.849`
+- Equation: `6.849 = 6.000 + 800 + 40 + 9`
+- Column digits: `6 | 8 | 4 | 9`
+
+**Slide-specific prompt:**
+```text
+Create a composition/decomposition machine slide. A single neutral archive code panel shows “6.849”. Below it, four aligned flat value cards show the exact expansion:
+“6.849 = 6.000 + 800 + 40 + 9”
+Place the contributions in left-to-right order of thousands, hundreds, tens, ones. Title: “BONGKAR KODE 6.849”. Keep the equation perfectly horizontal and readable. Do not add other arithmetic or rearrange terms.
+```
+
+### SLIDE 13 — Compare 4.582 and 4.528 (corrected)
+
+**Purpose:** compare from left to right and stop at the first differing place.  
+**Exact content manifest:**
+- Title: `TANTANGAN MEMBANDINGKAN`
+- Comparison: `4.582 > 4.528`
+- Ribuan: `4 = 4`
+- Ratusan: `5 = 5`
+- Puluhan: `8 > 2`
+- Sentence: `Berhenti pada posisi pertama yang berbeda.`
+
+**Slide-specific prompt:**
+```text
+Create a clear comparison teaching slide with the exact comparison “4.582 > 4.528”. Show exactly three place-value comparison columns in this order:
+“RIBUAN: 4 = 4”
+“RATUSAN: 5 = 5”
+“PULUHAN: 8 > 2”
+Highlight the first differing place, PULUHAN, as the decisive comparison. Typeset exactly:
+“TANTANGAN MEMBANDINGKAN”
+“Berhenti pada posisi pertama yang berbeda.”
+Do not show a SATUAN column. Do not show “2 < 8”. Do not compare the units digits after the tens digits differ. Do not add any other comparison.
+```
+
+### SLIDE 14 — Decompose 4.052
+
+**Purpose:** show standard decomposition and allow equivalent decompositions only when appropriate.  
+**Exact content manifest:**
+- Title: `URAIKAN MENURUT NILAI TEMPAT`
+- Number: `4.052`
+- Standard form: `4.000 + 50 + 2`
+- Optional equivalent form: `4.000 + 40 + 12`
+
+**Slide-specific prompt:**
+```text
+Create a clean decomposition slide for “4.052”. Show four place positions and the standard decomposition exactly:
+“4.052 = 4.000 + 50 + 2”
+Add a smaller secondary panel labelled exactly “Bentuk ekuivalen” containing:
+“4.052 = 4.000 + 40 + 12”
+Make clear that the second expression is equivalent because its total value is unchanged; do not imply that 40 + 12 is the standard place-value expansion. Title: “URAIKAN MENURUT NILAI TEMPAT”. No other decompositions.
+```
+
+### SLIDE 15 — Estimate 4.860 to nearest hundred
+
+**Purpose:** contextual estimation using the two adjacent hundreds and their distances.  
+**Exact content manifest:**
+- Title: `ESTIMASI DAN KEWAJARAN`
+- Starting quantity: `4.860`
+- Adjacent hundreds: `4.800 | 4.900`
+- Distances: `60 | 40`
+- Result: `4.860 → 4.900`
+- Label: `Estimasi kontekstual CADAS`
+
+**Slide-specific prompt:**
+```text
+Create a flat, exactly proportional number-line teaching slide showing the quantity “4.860” between its two adjacent hundreds “4.800” and “4.900”. Place 4.860 closer to 4.900. Show the exact distances:
+“4.860 − 4.800 = 60”
+“4.900 − 4.860 = 40”
+Conclude exactly:
+“4.860 → 4.900”
+Title: “ESTIMASI DAN KEWAJARAN”
+Add the exact context label “Estimasi kontekstual CADAS”. Use only these two adjacent hundreds as rounding candidates. Do not show 5.000 as an alternative nearest hundred. Do not call this a separate formal mastery competency or a quotation from the textbook.
+```
+
+### SLIDE 16 — Student thinking challenge; no answer reveal
+
+**Purpose:** prompt reasoning about first differing place without revealing solution.  
+**Exact content manifest:**
+- Title: `UJI KETELITIAN`
+- Question: `Mengapa 4.582 lebih besar daripada 4.528?`
+- Instruction: `Temukan posisi pertama yang berbeda.`
+
+**Slide-specific prompt:**
+```text
+Create a student thinking-challenge slide in the moonlit archive hall, using the same world, palette, architecture vocabulary and panel design as the other slides, but with calm reduced visual detail to focus attention. Show an elegant glowing question-mark symbol as the single visual focus. Typeset exactly:
+“UJI KETELITIAN”
+“Mengapa 4.582 lebih besar daripada 4.528?”
+“Temukan posisi pertama yang berbeda.”
+Do not show the answer. Do not show “8 > 2”, the place-value solution, a completed comparison table, or any hint that gives the answer away. Do not add another question.
+```
+
+### SLIDE 17 — Ordering multiple codes
+
+**Purpose:** order a set of four numbers from least to greatest using place-value reasoning.  
+**Exact content manifest:**
+- Title: `URUTKAN KODE ARSIP`
+- Unordered set: `4.905 | 3.590 | 4.509 | 3.950`
+- Ascending order: `3.590 < 3.950 < 4.509 < 4.905`
+
+**Slide-specific prompt:**
+```text
+Create a four-code sorting slide. First show the four separate unordered code cards exactly:
+“4.905”
+“3.590”
+“4.509”
+“3.950”
+Then show the ascending sequence exactly:
+“3.590 < 3.950 < 4.509 < 4.905”
+Title: “URUTKAN KODE ARSIP”.
+Use clear left-to-right ordering lanes; no card overlap. Ensure the two 3-thousand codes appear before the two 4-thousand codes, and within each group the hundreds/tens/ones order is exact. Do not change any digit or inequality sign.
+```
+
+### SLIDE 18 — Mission recap / closing
+
+**Purpose:** recap the core method and close the archive mission without claiming mastery from game reward.  
+**Exact content manifest:**
+- Title: `ARSIP KOTA NUMERIA TERSUSUN!`
+- Recap lines:
+  - `Baca bilangan dengan memperhatikan posisi digit.`
+  - `Nol menjaga posisi.`
+  - `Nilai digit ditentukan oleh nilai tempatnya.`
+  - `Bandingkan dari kiri dan berhenti pada posisi pertama yang berbeda.`
+  - `Uraikan bilangan berdasarkan nilai tempat.`
+- Closing: `Misi berikutnya: terus berlatih dan jelaskan alasanmu.`
+
+**Slide-specific prompt:**
+```text
+Create a warm mission-closing slide showing the archive shelves orderly, the archive gate open, and a bright route continuing deeper into Numeria. Use a calm celebration through lighting and environment only; no character or medal that could imply academic mastery. Typeset exactly:
+“ARSIP KOTA NUMERIA TERSUSUN!”
+“Baca bilangan dengan memperhatikan posisi digit.”
+“Nol menjaga posisi.”
+“Nilai digit ditentukan oleh nilai tempatnya.”
+“Bandingkan dari kiri dan berhenti pada posisi pertama yang berbeda.”
+“Uraikan bilangan berdasarkan nilai tempat.”
+“Misi berikutnya: terus berlatih dan jelaskan alasanmu.”
+Do not add a score, mastery badge, unsupported achievement claim or extra learning outcome.
+```
+
+---
+
+## 5. Operator-ready full prompt assembly template
+
+For each Canva image-generation job, submit this complete order as one single prompt string:
+
+1. Master Visual Lock (section 1, verbatim)
+2. Slide-specific prompt for the target page (section 4, verbatim)
+3. Global Negative Prompt (section 2, verbatim)
+
+Do not split positive and negative instructions into separate Canva calls. Do not omit the exact text manifest. Keep each page as an independent generation request with the same master prompt.
+
+## 6. Quality-control record — fill for every slide
+
+| Field | Required value |
+|---|---|
+| Slide ID | S01–S18 |
+| Prompt version | 1.0.0 + slide prompt revision |
+| Aspect ratio | 16:9 |
+| Canva job ID | Exact returned job ID |
+| Canva media ID | Exact returned media ID |
+| Exact text audit | PASS/FAIL with mismatches |
+| Arithmetic audit | PASS/FAIL with recomputation |
+| Layout/readability | PASS/FAIL |
+| Shared art-direction consistency | PASS/FAIL |
+| Character gate | PASS only if no unapproved character appears |
+| Final disposition | ACCEPT / REGENERATE / HOLD |
+| Reviewer note | Specific observation |
+
+No slide is accepted because its image looks attractive. It must pass exact text and independent arithmetic checks.
+
+## 7. Known content mapping caveat
+
+The 18 slide prompts above constitute a **new derived 18-slide sequence from the current G04-M01 canonical materials**. They are not represented as a verbatim extraction of the original 18-page Canva/PDF deck, because the canonical slide-by-slide source plan and presenter notes were not available as text in the repository during preparation. Before generation, reconcile this sequence against the actual PDF's 18 page contents and speaker notes. In particular:
+- verify that slides 1–12 and 14–15 and 17–18 match the original lesson's narrative and exact examples;
+- slide 13 intentionally corrects the comparison focus;
+- slide 16 intentionally remains an unanswered student reasoning prompt;
+- do not replace original slide text with newly invented wording without an explicit content reconciliation.
+
+**Current result:** prompt package written. No Canva images have been generated or accepted by this document itself.
