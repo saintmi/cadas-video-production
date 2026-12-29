@@ -1,7 +1,7 @@
 # CADAS G04-M01 — Canva Full-Slide Regeneration Prompt System
 
-**Version:** 1.0.0  
-**Status:** VISUAL-FIRST PROMPT PACKAGE — OWNER-DIRECTED; GENERATE AND EVALUATE VISUAL OUTPUTS FIRST  
+**Version:** 1.1.0  
+**Status:** VISUAL-FIRST PROMPT PACKAGE — AUDITED REVISION 1.1.0; OWNER VISUAL REVIEW IS FINAL  
 **Target:** 18 full-slide images, 16:9, one complete slide image per prompt  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** commit directly to existing `main`; never create a branch  
@@ -18,8 +18,8 @@ This package is for **static full-slide image regeneration in Canva**, not AI-vi
 - Do not generate a collage, contact sheet, multi-slide canvas, mockup, presentation screenshot, or composite.
 - Do not place the same full-page source image in every prompt. These prompts are standalone and text-only as requested. Use the single master visual system below consistently across all 18 generations.
 - These prompts are derived from canonical G04-M01 source documents, not from a verified extraction of every original slide's exact wording. Before rendering, compare each slide-specific content block with the original 18-page deck / presenter notes. Do not invent or silently substitute unlisted wording.
-- **VISUAL-FIRST OWNER OVERRIDE:** the project owner has approved the visual identity from the actual visual output. Ignore the text-based identity-verification blocker for this iteration. Use the established Kota Numeria mascot/character designs visible in the approved visual direction (including the blue fox and robot where appropriate to the scene). Preserve their recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale consistently across all 18 slides. Do not invent replacement mascots, redesign the approved characters, or omit recurring characters merely because a text dossier is incomplete. The visual result is evaluated by the owner; documentary identity verification is not a prerequisite.
-- Generate educational text and mathematics directly in the requested image because Canva's test demonstrated useful text/number rendering, but all output must pass the exact-content check in section 3. If any digit, operator, decimal separator, Indonesian spelling, or label is wrong, reject and regenerate that slide.
+- **VISUAL-FIRST OWNER OVERRIDE:** the project owner has approved the visual identity from the actual visual output. Ignore the text-based identity-verification blocker for this iteration. Use the established Kota Numeria mascot/character designs visible in the approved visual direction (including the blue fox and robot when a slide brief calls for them). Preserve recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale whenever a character appears. Characters are NOT mandatory on every slide: an explicit “no characters” instruction in a slide brief is intentional art direction, not a continuity failure. Do not invent replacement mascots or redesign approved characters. The visual result is evaluated by the owner; documentary identity verification is not a prerequisite.
+- Generate educational text and mathematics directly in the requested image because Canva's test demonstrated useful text/number rendering, but all output must pass the exact-content check in section 3. Each slide prompt must include its complete exact-text lock from its manifest. If any digit, operator, thousands separator, Indonesian spelling, or label is wrong, reject and regenerate that slide.
 - Academic source status remains draft pending item-level academic review. This prompt pack must not upgrade academic approval or release status.
 
 ## 1. Master visual prompt — prepend verbatim to EVERY slide prompt
@@ -50,7 +50,7 @@ MATHEMATICS DISPLAY:
 Treat every digit, place-value column, mathematical symbol, decimal separator and label as exact instructional content. Typeset math on flat front-facing panels with aligned baselines and clear spacing. Never use decorative approximations. Do not invent extra numbers or symbols. Use the exact content supplied in the slide-specific brief and nothing else. If there is not enough room, simplify decoration—not the mathematics or wording. Use labels as well as color; never rely on color alone to communicate a mathematical distinction.
 
 CHARACTER CONTINUITY — OWNER-APPROVED VISUAL IDENTITY:
-Use the already established Kota Numeria mascot/character designs from the approved visual direction. The blue fox and robot may appear when appropriate to the scene. Keep their recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale consistent throughout the deck. Reuse the same character designs; do not invent replacement characters, change species, redesign costumes, alter face geometry, or create unrelated extra characters. Do not block generation pending text-based Character Bible verification. Owner visual review is the acceptance authority for this iteration.
+Use the already established Kota Numeria mascot/character designs from the approved visual direction whenever the slide-specific brief requests a character. The blue fox and robot are not compulsory on every page. If a slide says “No characters” or explicitly requests a character-free scene, follow that instruction. Whenever a character appears, keep its recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale consistent. Do not invent replacement characters, change species, redesign costumes, alter face geometry, or create unrelated extra characters. Do not block generation pending text-based Character Bible verification. Owner visual review is the acceptance authority for this iteration.
 
 CONTINUITY:
 Use the same visual design language on every slide: same blue/teal/gold/ivory family, same architecture vocabulary, same panel styling, same title hierarchy, same border treatment, same lighting logic, same detail density and same educational clarity. Do not repeat an identical background on all pages; maintain world consistency while allowing appropriate scene variation. Do not add new unrelated environments.
@@ -176,7 +176,7 @@ Show empty digit slots only; do not add a fifth column and do not place any deco
 
 **Slide-specific prompt:**
 ```text
-Create one worked-example slide with a large exact number “3.286” and a flat four-column place-value breakdown in order Ribuan, Ratusan, Puluhan, Satuan. Show the corresponding contributions exactly: “3.000”, “200”, “80”, “6”. Beneath the diagram, typeset the exact reading:
+Create one worked-example slide. Place the title “BACA KODE 3.286” prominently at the top. Show a large exact number “3.286” and a flat four-column place-value breakdown in order Ribuan, Ratusan, Puluhan, Satuan. Show the corresponding contributions exactly: “3.000”, “200”, “80”, “6”. Beneath the diagram, typeset the exact reading:
 “tiga ribu dua ratus delapan puluh enam”
 Do not add other numbers, do not change the order, and do not show a fifth place. Keep the number and its four contributions clearly aligned.
 ```
@@ -206,15 +206,16 @@ Visually outline the two zero columns to show that the zeroes are written but no
 **Exact content manifest:**
 - Title: `POSISI DIGIT MENGUBAH NILAI`
 - Codes: `703 | 7.300 | 7.003`
+- Comparison-table column headings: `RIBUAN | RATUSAN | PULUHAN | SATUAN`
+- Digit positions: `703` = blank | `7` | `0` | `3`; `7.300` = `7` | `3` | `0` | `0`; `7.003` = `7` | `0` | `0` | `3`
 
 **Slide-specific prompt:**
 ```text
-Create three equally sized, separate flat comparison cards, each showing one exact code:
-“703”
-“7.300”
-“7.003”
-Title: “POSISI DIGIT MENGUBAH NILAI”.
-Use aligned place-value/value bars to make the different magnitudes clear, but do not add new numbers or unsupported verbal claims. Ensure that the three numbers are not visually merged, truncated or rewritten. Keep all three cards in a single row or clean three-card grid. No extra numeric labels.
+Create one flat, front-facing comparison table with exactly three rows and four place-value columns. Title: “POSISI DIGIT MENGUBAH NILAI”. Column headings, left to right: “RIBUAN”, “RATUSAN”, “PULUHAN”, “SATUAN”. Row labels and cells must be:
+“703” | blank | “7” | “0” | “3”
+“7.300” | “7” | “3” | “0” | “0”
+“7.003” | “7” | “0” | “0” | “3”
+The thousands cell for 703 must remain visibly empty; do not insert a leading zero into the written number 703. Keep every digit in its own aligned cell. Do not use proportional bars, blocks, or unlabelled visual quantities. Do not add a conclusion, extra numbers, or extra labels.
 ```
 
 ### SLIDE 08 — Write from number name: 1.025
@@ -331,14 +332,15 @@ Do not show a SATUAN column. Do not show “2 < 8”. Do not compare the units d
 **Exact content manifest:**
 - Title: `URAIKAN MENURUT NILAI TEMPAT`
 - Number: `4.052`
-- Standard form: `4.000 + 50 + 2`
-- Optional equivalent form: `4.000 + 40 + 12`
+- Standard form: `4.052 = 4.000 + 50 + 2`
+- Equivalent form label: `Bentuk ekuivalen`
+- Equivalent form: `4.052 = 4.000 + 40 + 12`
 
 **Slide-specific prompt:**
 ```text
 Create a clean decomposition slide for “4.052”. Show four place positions and the standard decomposition exactly:
 “4.052 = 4.000 + 50 + 2”
-Add a smaller secondary panel labelled exactly “Bentuk ekuivalen” containing:
+Show the main expression in a panel labelled exactly “Bentuk standar”. Add a separate secondary panel labelled exactly “Bentuk ekuivalen” containing:
 “4.052 = 4.000 + 40 + 12”
 Make clear that the second expression is equivalent because its total value is unchanged; do not imply that 40 + 12 is the standard place-value expansion. Title: “URAIKAN MENURUT NILAI TEMPAT”. No other decompositions.
 ```
@@ -350,16 +352,16 @@ Make clear that the second expression is equivalent because its total value is u
 - Title: `ESTIMASI DAN KEWAJARAN`
 - Starting quantity: `4.860`
 - Adjacent hundreds: `4.800 | 4.900`
-- Distances: `60 | 40`
+- Distance equations: `4.860 − 4.800 = 60 | 4.900 − 4.860 = 40`
 - Result: `4.860 → 4.900`
 - Label: `Estimasi kontekstual CADAS`
 
 **Slide-specific prompt:**
 ```text
-Create a flat, exactly proportional number-line teaching slide showing the quantity “4.860” between its two adjacent hundreds “4.800” and “4.900”. Place 4.860 closer to 4.900. Show the exact distances:
+Create a clear estimation teaching slide using three aligned number cards in increasing order: “4.800”, “4.860”, “4.900”. Do NOT use a geometrically scaled or proportional number line. Use two separate, equally styled distance annotations below the cards to show the exact equations:
 “4.860 − 4.800 = 60”
 “4.900 − 4.860 = 40”
-Conclude exactly:
+Make the shorter distance annotation correspond to 40 and the longer one to 60, but do not imply a precise graphical scale. Conclude exactly:
 “4.860 → 4.900”
 Title: “ESTIMASI DAN KEWAJARAN”
 Add the exact context label “Estimasi kontekstual CADAS”. Use only these two adjacent hundreds as rounding candidates. Do not show 5.000 as an alternative nearest hundred. Do not call this a separate formal mastery competency or a quotation from the textbook.
@@ -433,13 +435,25 @@ Do not add a score, mastery badge, unsupported achievement claim or extra learni
 
 ## 5. Operator-ready full prompt assembly template
 
-For each Canva image-generation job, submit this complete order as one single prompt string:
+For EVERY slide, submit ONE single prompt string in this exact order:
 
-1. Master Visual Lock (section 1, verbatim)
-2. Slide-specific prompt for the target page (section 4, verbatim)
-3. Global Negative Prompt (section 2, verbatim)
+1. Master Visual Lock (section 1, verbatim).
+2. **Exact-content lock:** copy every bullet from that slide's Exact content manifest and convert it into a plain-text block headed `EXACT TEXT — REPRODUCE VERBATIM; DO NOT OMIT OR REPHRASE`. For tables, preserve row/column relationships exactly. A blank cell must remain blank.
+3. Slide-specific prompt (section 4, verbatim).
+4. Global Negative Prompt (section 2, verbatim).
 
-Do not split positive and negative instructions into separate Canva calls. Do not omit the exact text manifest. Keep each page as an independent generation request with the same master prompt.
+The exact-content lock is mandatory prompt content, not merely a QA reference. Keep all four parts together in the same Canva request. Do not split positive and negative instructions into separate Canva calls. Each page is an independent generation request with the same master prompt. Do not add text to the slide unless it appears in that slide's manifest or is explicitly required as a structural label in its slide-specific prompt. If the manifest and slide-specific prompt conflict, the manifest is authoritative and the prompt must be corrected before generation.
+
+### 5.1 Layout and legibility lock — apply to all 18 prompts
+
+Append this block after the slide-specific prompt and before the Global Negative Prompt:
+
+```text
+LEGIBILITY AND LAYOUT LOCK:
+At 1920×1080 presentation size, keep all essential text inside the 5% safe margin. Use a consistent title zone at the top. Title text should be visually dominant; body text must remain comfortably readable on a classroom projector and should not be reduced to fit. As a visual target, use title lettering around 5–7% of slide height and body lettering around 3–4% of slide height; never create tiny footnotes. Use no more than two text hierarchy levels beyond the title unless the slide brief explicitly requires a table. Align all columns and baselines. If content is dense, reduce decorative artwork and simplify the background; do not shrink, omit, paraphrase, or rearrange required text. Keep one clear focal teaching area and at most one supporting illustration. Do not place text over characters or busy scenery.
+```
+
+This block is a visual target, not a guarantee of exact pixel typography from image generation. Final acceptance still requires visual inspection at full slide size.
 
 ## 6. Quality-control record — fill for every slide
 
@@ -454,14 +468,14 @@ Do not split positive and negative instructions into separate Canva calls. Do no
 | Arithmetic audit | PASS/FAIL with recomputation |
 | Layout/readability | PASS/FAIL |
 | Shared art-direction consistency | PASS/FAIL |
-| Character gate | PASS only if no unapproved character appears |
+| Character gate | PASS if character presence/absence follows the slide brief and any appearing character matches the approved visual identity |
 | Final disposition | ACCEPT / REGENERATE / HOLD |
 | Reviewer note | Specific observation |
 
-No slide is accepted because its image looks attractive. It must pass exact text and independent arithmetic checks.
+No slide is accepted because its image looks attractive. It must pass exact text and independent arithmetic checks. Also verify that all required text is readable at presentation size, that the character presence/absence follows the specific scene brief, and that no diagram implies a mathematical relationship contradicted by its labels.
 
 ## 7. Content reconciliation note
 
 The prompt sequence is a visual-first production draft based on the available G04-M01 content sources and the known 18-slide lesson structure. Do not let documentary gaps block visual generation. Generate the full set so the owner can judge the actual visual continuity, character consistency, composition and slide quality. During visual review, correct any mismatch between a generated slide and the intended page content. Preserve the explicitly defined mathematical content for slides 13 and 16. If the source deck or presenter notes are available during the visual-finalization pass, use them to refine exact wording and slide-specific details; do not delay the first full visual pass for that paperwork.
 
-**Current result:** prompt package written and revised under the project owner's visual-first direction. This document itself does not claim that Canva images have been generated or accepted.
+**Current result:** audited prompt package v1.1.0 revised under the project owner's visual-first direction. This document itself does not claim that Canva images have been generated or accepted.
