@@ -1,0 +1,755 @@
+1
+00:00:00,420 --> 00:00:02,320
+(Transcribed by TurboScribe. Go Unlimited to remove this message.) Halo para Code Breaker Junior, langsung saja.
+
+2
+00:00:02,660 --> 00:00:04,480
+Kita punya keadaan darurat pagi ini di kota
+
+3
+00:00:04,480 --> 00:00:04,960
+Numeria.
+
+4
+00:00:05,480 --> 00:00:08,240
+Menara Arsip yang menyimpan ribuan paket pengetahuan penting
+
+5
+00:00:08,240 --> 00:00:10,660
+tiba-tiba terkunci rapat gara-gara beberapa kode
+
+6
+00:00:10,660 --> 00:00:11,500
+pengiriman tertukar.
+
+7
+00:00:12,060 --> 00:00:14,060
+Nah, misi kita dalam penjelasan kali ini bukan
+
+8
+00:00:14,060 --> 00:00:15,239
+cuma tebak-tebakan angka ya.
+
+9
+00:00:15,620 --> 00:00:17,500
+Kita harus benar-benar bisa membaca setiap kode
+
+10
+00:00:17,500 --> 00:00:21,020
+dengan tepat, memahami aturan main matematikanya, dan mengurutkannya
+
+11
+00:00:21,020 --> 00:00:22,660
+supaya gerbang utama bisa terbuka lagi.
+
+12
+00:00:23,180 --> 00:00:23,680
+Sudah siap?
+
+13
+00:00:24,320 --> 00:00:26,620
+Siapkan mata detektif kalian dan mari kita mulai.
+
+14
+00:00:27,340 --> 00:00:30,260
+Coba bayangkan ini, satu saja angka atau digit
+
+15
+00:00:30,260 --> 00:00:33,420
+bergeser dari posisinya, sebuah paket yang super berharga
+
+16
+00:00:33,420 --> 00:00:35,360
+bisa langsung nyasar ke rak yang salah total.
+
+17
+00:00:35,940 --> 00:00:38,540
+Di kota Numeria, posisi adalah segalanya.
+
+18
+00:00:39,040 --> 00:00:40,600
+Kita jelas tidak mau paket-paket penting ini
+
+19
+00:00:40,600 --> 00:00:41,120
+hilang, kan?
+
+20
+00:00:41,580 --> 00:00:44,160
+Makanya di misi ini, kita bakal belajar cara
+
+21
+00:00:44,160 --> 00:00:47,180
+mengenali sistem posisi angka yang benar, supaya tiap
+
+22
+00:00:47,180 --> 00:00:48,780
+paket mendarat mulus di tempat asalnya.
+
+23
+00:00:49,700 --> 00:00:53,000
+Oke, kita mulai tahap pertama misi kita, misi
+
+24
+00:00:53,000 --> 00:00:54,180
+Arsip kota Numeria.
+
+25
+00:00:54,180 --> 00:00:56,540
+Mari kita melangkah masuk ke ruang pemindai kode.
+
+26
+00:00:57,400 --> 00:01:01,400
+Untuk setiap kode bilangan sampai 9.999, kita
+
+27
+00:01:01,400 --> 00:01:03,099
+menggunakan hingga 4 posisi rak.
+
+28
+00:01:03,480 --> 00:01:06,640
+Mari kita baca kode ini, 3, 2, 8,
+
+29
+00:01:06,940 --> 00:01:07,160
+6.
+
+30
+00:01:07,740 --> 00:01:09,900
+Angka 3 duduk manis di rak ribuan, 2
+
+31
+00:01:09,900 --> 00:01:12,360
+di ratusan, 8 di puluhan, dan 6 di
+
+32
+00:01:12,360 --> 00:01:12,700
+satuan.
+
+33
+00:01:13,220 --> 00:01:15,340
+Jadi kode ini kita baca dengan lantang sebagai
+
+34
+00:01:15,340 --> 00:01:18,580
+3.286. Rapi banget, kan?
+
+35
+00:01:18,940 --> 00:01:21,000
+Setiap angka punya tempatnya sendiri yang menentukan nilai
+
+36
+00:01:21,000 --> 00:01:21,420
+aslinya.
+
+37
+00:01:21,420 --> 00:01:23,960
+Tapi gimana kalau ada rak yang osong?
+
+38
+00:01:24,300 --> 00:01:28,240
+Nah, ambil contoh kode 7.003. Kita membacanya
+
+39
+00:01:28,240 --> 00:01:31,220
+7.003. Di sini nih, angka 0 jadi
+
+40
+00:01:31,220 --> 00:01:32,920
+pahlawan tanpa tanda jasa.
+
+41
+00:01:33,380 --> 00:01:35,940
+0 bertugas menjaga posisi ratusan dan puluhan dengan
+
+42
+00:01:35,940 --> 00:01:36,440
+sangat berani.
+
+43
+00:01:36,920 --> 00:01:38,320
+Coba saja kalian hilangkan 0 tersebut.
+
+44
+00:01:38,620 --> 00:01:41,800
+Kodenya bakal langsung runtuh jadi 73 atau 703.
+
+45
+00:01:42,280 --> 00:01:44,520
+Kalau itu terjadi, paketnya meluncur ke tempat yang
+
+46
+00:01:44,520 --> 00:01:44,800
+salah.
+
+47
+00:01:45,400 --> 00:01:47,560
+Jadi ingat ya, 0 itu memang tidak diucapkan
+
+48
+00:01:47,560 --> 00:01:50,360
+saat kita membaca, tapi mutlak harus ditulis untuk
+
+49
+00:01:50,360 --> 00:01:52,220
+menjaga angka lainnya tidak bergeser.
+
+50
+00:01:53,080 --> 00:01:54,840
+Posisi dan nilai tempat.
+
+51
+00:01:55,100 --> 00:01:56,740
+Di sini kita akan lihat apa yang terjadi
+
+52
+00:01:56,740 --> 00:01:57,840
+kalau kodenya membesar.
+
+53
+00:01:58,820 --> 00:02:01,020
+Sistem 4 rak kita memang bekerja sempurna untuk
+
+54
+00:02:01,020 --> 00:02:01,380
+ribuan.
+
+55
+00:02:01,820 --> 00:02:04,260
+Tapi coba pikirkan, apa yang terjadi ketika kita
+
+56
+00:02:04,260 --> 00:02:05,900
+mencapai batas maksimal dari sistem ini?
+
+57
+00:02:06,340 --> 00:02:09,000
+Ketika kita menyentuh angka yang sangat masif, yaitu
+
+58
+00:02:09,000 --> 00:02:11,760
+tepat 10.000, 4 rak skener kita tiba
+
+59
+00:02:11,760 --> 00:02:13,700
+-tiba sudah tidak cukup lagi untuk menampung kodenya.
+
+60
+00:02:14,700 --> 00:02:17,640
+Nah, ini menunjukkan betapa berilihannya sistem kita beradaptasi.
+
+61
+00:02:17,640 --> 00:02:20,340
+Untuk angka 10.000, kita butuh rak posisi
+
+62
+00:02:20,340 --> 00:02:22,720
+kelima yang benar-benar baru, yaitu puluhribuan.
+
+63
+00:02:23,220 --> 00:02:25,880
+Angka 1 bertengger di takta puluhribuan, dan dia
+
+64
+00:02:25,880 --> 00:02:27,880
+dijaga ketat oleh 4 angka 0 yang mengisi
+
+65
+00:02:27,880 --> 00:02:30,720
+sisa rak ribuan, ratusan, puluhan, dan satuan.
+
+66
+00:02:31,200 --> 00:02:33,460
+Tanpa kelima posisi ini, 10.000 tidak akan
+
+67
+00:02:33,460 --> 00:02:34,740
+pernah bisa terbaca dengan benar.
+
+68
+00:02:35,540 --> 00:02:37,760
+Sekarang, saya ingin kalian berhenti sejenak.
+
+69
+00:02:38,160 --> 00:02:39,840
+Berfikirlah layaknya detektif handal.
+
+70
+00:02:40,440 --> 00:02:43,280
+Bagaimana sih kalian membaca kode 6004?
+
+71
+00:02:43,800 --> 00:02:45,780
+Dan yang paling penting, kenapa kedua angka 0
+
+72
+00:02:45,780 --> 00:02:46,580
+itu ada di sana?
+
+73
+00:02:47,460 --> 00:02:48,680
+Yup, tepat sekali.
+
+74
+00:02:49,120 --> 00:02:51,020
+Kodenya dibaca 6004.
+
+75
+00:02:51,560 --> 00:02:54,020
+Alasannya, karena dua 0 di tengah itu dengan
+
+76
+00:02:54,020 --> 00:02:56,980
+gagah berani menjaga rak ratusan dan puluhan, memastikan
+
+77
+00:02:56,980 --> 00:02:59,300
+angka 6 tetap aman di posisi ribuan, dan
+
+78
+00:02:59,300 --> 00:03:00,980
+angka 4 tetap di posisi satuan.
+
+79
+00:03:01,580 --> 00:03:03,160
+Tanpa 0, semuanya berantakan.
+
+80
+00:03:03,820 --> 00:03:04,280
+Kerja bagus.
+
+81
+00:03:04,720 --> 00:03:06,380
+Skener pertama berhasil kita lewati.
+
+82
+00:03:07,360 --> 00:03:09,420
+Mengurai kode arsip rahasia.
+
+83
+00:03:09,960 --> 00:03:11,780
+Mari kita beranjak ke ruang bongkar pasang.
+
+84
+00:03:12,440 --> 00:03:13,460
+Hati-hati.
+
+85
+00:03:13,780 --> 00:03:15,980
+Ada jebakan yang paling sering bikin codebreaker pemula
+
+86
+00:03:15,980 --> 00:03:19,140
+tersandung, yaitu menyamakan lambang digit dengan nilai digit.
+
+87
+00:03:19,600 --> 00:03:21,560
+Contohnya di angka 2150.
+
+88
+00:03:22,080 --> 00:03:23,120
+Fokus pada digit 5.
+
+89
+00:03:23,720 --> 00:03:26,320
+Digit 5 itu ya cuma lambang, tapi karena
+
+90
+00:03:26,320 --> 00:03:28,600
+dia duduk dengan nyaman di rak puluhan, nilainya
+
+91
+00:03:28,600 --> 00:03:31,040
+bukanlah 5, melainkan tepat 50.
+
+92
+00:03:31,700 --> 00:03:34,100
+Aturan emasnya, posisi menentukan nilai.
+
+93
+00:03:34,460 --> 00:03:35,140
+Jangan sampai lupa ya.
+
+94
+00:03:36,220 --> 00:03:40,040
+Biar lebih terbayang, kita bisa membedah kode 4052
+
+95
+00:03:40,040 --> 00:03:41,240
+ke dalam bentuk standarnya.
+
+96
+00:03:41,740 --> 00:03:43,160
+Kita bongkar kontribusi tiap raknya.
+
+97
+00:03:43,800 --> 00:03:47,280
+4000 dari rak ribuan, ditambah 0 dari rak
+
+98
+00:03:47,280 --> 00:03:50,500
+ratusan yang kebetulan kosong, ditambah 50 dari rak
+
+99
+00:03:50,500 --> 00:03:53,000
+puluhan, lalu ditambah 2 dari satuan.
+
+100
+00:03:53,660 --> 00:03:56,440
+Masing-masing angka memberikan kontribusinya sendiri untuk membentuk
+
+101
+00:03:56,440 --> 00:03:57,380
+total keseluruhan.
+
+102
+00:03:57,820 --> 00:03:58,660
+Seperti menyusun puzzle.
+
+103
+00:03:59,600 --> 00:04:00,260
+Dan tau tidak?
+
+104
+00:04:00,640 --> 00:04:01,600
+Ada trik keren di sini.
+
+105
+00:04:02,020 --> 00:04:04,200
+Selama jumlah totalnya tetap sama, kita bahkan bisa
+
+106
+00:04:04,200 --> 00:04:06,600
+menggunakan bentuk ekivalen atau nilai yang setara untuk
+
+107
+00:04:06,600 --> 00:04:07,860
+membangun kode yang persis sama.
+
+108
+00:04:08,420 --> 00:04:08,840
+Coba lihat.
+
+109
+00:04:09,280 --> 00:04:11,220
+4000, tambah 50, tambah 2.
+
+110
+00:04:11,700 --> 00:04:14,140
+Itu nilainya sama persis loh, dengan 4000, tambah
+
+111
+00:04:14,140 --> 00:04:15,220
+40, tambah 12.
+
+112
+00:04:15,720 --> 00:04:18,060
+Ini trik yang luar biasa membantu ketika kita
+
+113
+00:04:18,060 --> 00:04:20,579
+perlu mengatur ulang paket-paket, membuktikan kalau ada
+
+114
+00:04:20,579 --> 00:04:22,200
+banyak jalan untuk menyusun nilai yang sama.
+
+115
+00:04:23,700 --> 00:04:25,480
+Membandingkan dan mengurutkan kode.
+
+116
+00:04:26,080 --> 00:04:28,220
+Wah, kita sudah sampai di depan gerbang bos.
+
+117
+00:04:29,000 --> 00:04:31,560
+Gerbang bos ini cuma bisa terbuka kalau kita
+
+118
+00:04:31,560 --> 00:04:33,300
+bisa mengurutkan paket yang sedang antre.
+
+119
+00:04:33,300 --> 00:04:35,140
+Ada dua kode yang sedang berduel.
+
+120
+00:04:36,540 --> 00:04:39,240
+4582 dan 4528.
+
+121
+00:04:40,120 --> 00:04:42,780
+Protokol ketat kita adalah selalu periksa rak dari
+
+122
+00:04:42,780 --> 00:04:45,460
+posisi paling kiri ke kanan dan berhenti seketika
+
+123
+00:04:45,460 --> 00:04:46,480
+saat menemukan perbedaan.
+
+124
+00:04:47,100 --> 00:04:48,400
+Langkah 1, cek ribuan.
+
+125
+00:04:48,820 --> 00:04:49,320
+Sama-sama 4.
+
+126
+00:04:49,780 --> 00:04:51,100
+Langkah 2, cek ratusan.
+
+127
+00:04:51,520 --> 00:04:52,060
+Sama-sama 5.
+
+128
+00:04:52,580 --> 00:04:53,980
+Langkah 3, cek puluhan.
+
+129
+00:04:54,520 --> 00:04:55,340
+Nah, ketemu.
+
+130
+00:04:55,740 --> 00:04:56,780
+Di sini kita langsung berhenti.
+
+131
+00:04:57,820 --> 00:04:59,960
+Karena angka 8 di rak puluhan jelas-jelas
+
+132
+00:04:59,960 --> 00:05:02,460
+mengalahkan angka 2 di rak puluhan, kita sudah
+
+133
+00:05:02,460 --> 00:05:03,180
+punya pemenangnya.
+
+134
+00:05:03,640 --> 00:05:07,180
+Ini jadi bukti telak bahwa 4582 itu lebih
+
+135
+00:05:07,180 --> 00:05:09,040
+besar dari 4528.
+
+136
+00:05:09,760 --> 00:05:11,680
+Kita tidak perlu lagi repot-repot melirik angka
+
+137
+00:05:11,680 --> 00:05:12,080
+satuannya.
+
+138
+00:05:12,640 --> 00:05:15,360
+Begitu ketemu perbedaan pertama dari kiri, duel selesai.
+
+139
+00:05:16,140 --> 00:05:17,820
+Tantangan gerbang dan perkiraan.
+
+140
+00:05:18,220 --> 00:05:20,700
+Saatnya melakukan cek keamanan inventaris akhir.
+
+141
+00:05:21,680 --> 00:05:22,720
+Gerbangnya mulai terbuka.
+
+142
+00:05:23,240 --> 00:05:26,120
+Tapi sistem keamanan minta satu cek inventaris terakhir
+
+143
+00:05:26,120 --> 00:05:26,780
+pakai estimasi.
+
+144
+00:05:27,260 --> 00:05:29,100
+Ingat, estimasi itu bukan asal tebak ya.
+
+145
+00:05:29,320 --> 00:05:30,560
+Kita mengukur jarak kewajarannya.
+
+146
+00:05:30,560 --> 00:05:34,980
+Katakanlah kita punya 4860 paket dan harus membulatkannya
+
+147
+00:05:34,980 --> 00:05:35,880
+ke ratusan terdekat.
+
+148
+00:05:36,360 --> 00:05:38,380
+Kita pakai 2 titik patokan atau jangkar.
+
+149
+00:05:38,960 --> 00:05:40,980
+4800 dan 4900.
+
+150
+00:05:41,560 --> 00:05:45,780
+Jarak dari 4860 ke 4800 adalah 60 langkah
+
+151
+00:05:45,780 --> 00:05:46,100
+mundur.
+
+152
+00:05:46,520 --> 00:05:49,460
+Sedangkan jarak ke 4900 cuma 40 langkah maju.
+
+153
+00:05:50,340 --> 00:05:50,940
+Jelas kan?
+
+154
+00:05:51,320 --> 00:05:54,520
+Karena jarak ke 4900 cuma 40 langkah dibanding
+
+155
+00:05:54,520 --> 00:05:55,320
+60 langkah.
+
+156
+00:05:55,900 --> 00:05:58,140
+Estimasi atau perkiraan yang paling masuk akal, ya
+
+157
+00:05:58,140 --> 00:05:59,000
+4900.
+
+158
+00:05:59,000 --> 00:06:02,200
+Estimasi ini mungkin bukan nilai pasti, tapi sangat
+
+159
+00:06:02,200 --> 00:06:04,900
+membantu memberikan gambaran besaran yang logis dan akurat.
+
+160
+00:06:05,820 --> 00:06:08,420
+Nah, ini tantangan post-pemeriksaan terakhir buat kalian
+
+161
+00:06:08,420 --> 00:06:09,500
+sebelum misi kita selesai.
+
+162
+00:06:09,960 --> 00:06:12,900
+Di gudang ada 3860 paket.
+
+163
+00:06:13,220 --> 00:06:15,700
+Coba tebak, dua ratusan berurutan apa yang mengapit
+
+164
+00:06:15,700 --> 00:06:16,120
+angka ini?
+
+165
+00:06:16,480 --> 00:06:18,380
+Dan angka ini lebih condong atau lebih dekat
+
+166
+00:06:18,380 --> 00:06:19,020
+ke ratusan yang mana?
+
+167
+00:06:19,820 --> 00:06:21,180
+Kalian pasti sudah dapat jawabannya.
+
+168
+00:06:21,820 --> 00:06:25,100
+Angka 3860 itu berada persis di antara patokan
+
+169
+00:06:25,100 --> 00:06:27,100
+3800 dan 3900.
+
+170
+00:06:27,100 --> 00:06:31,800
+Jarak ke 3800 adalah 60, sementara ke 3900
+
+171
+00:06:31,800 --> 00:06:32,440
+cuma 40.
+
+172
+00:06:33,100 --> 00:06:36,000
+Karena jarak ke 3900 jauh lebih pendek, maka
+
+173
+00:06:36,000 --> 00:06:37,320
+itulah hasil estimasi final kita.
+
+174
+00:06:37,740 --> 00:06:38,160
+Keren banget.
+
+175
+00:06:39,480 --> 00:06:40,120
+Berhasil!
+
+176
+00:06:40,560 --> 00:06:42,960
+Gerbang R-Ship sekarang terbuka lebar dan kota
+
+177
+00:06:42,960 --> 00:06:45,580
+Numeria kembali aman berkat analisis matematika kalian.
+
+178
+00:06:46,140 --> 00:06:48,860
+Kalian sudah sukses membaca angka, menemukan nilai digit
+
+179
+00:06:48,860 --> 00:06:52,320
+yang tersembunyi, membongkar kode sampai mengurutkannya dengan sempurna.
+
+180
+00:06:52,740 --> 00:06:55,060
+Tapi sebelum kita lock off, ingat satu hal
+
+181
+00:06:55,060 --> 00:06:55,600
+ini baik-baik.
+
+182
+00:06:55,600 --> 00:06:58,820
+Seorang codebreaker yang hebat tidak hanya menyebut jawaban,
+
+183
+00:06:59,180 --> 00:07:00,480
+ia menjelaskan alasannya.
+
+184
+00:07:01,060 --> 00:07:03,180
+Besok-besok, kalau kalian ketemu angka yang super
+
+185
+00:07:03,180 --> 00:07:05,800
+besar, apakah kalian cuma akan menebak-nebak atau
+
+186
+00:07:05,800 --> 00:07:08,220
+kalian akan membuktikannya pakai logika posisi seperti hari
+
+187
+00:07:08,220 --> 00:07:08,420
+ini?
+
+188
+00:07:09,020 --> 00:07:11,560
+Teruslah berlatih dan sampai jumpa di misi penjelasan
+
+189
+00:07:11,560 --> 00:07:12,000
+selanjutnya.
