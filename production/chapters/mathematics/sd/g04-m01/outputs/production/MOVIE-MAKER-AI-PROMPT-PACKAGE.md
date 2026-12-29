@@ -1,8 +1,8 @@
 # G04-M01 — Movie Maker AI Production Prompt Package
 
 **Package ID:** `G04-M01-MOVIE-MAKER-AI`  
-**Revision:** 0.3.0 — source-aligned production-preparation candidate with 10-second continuity workflow  
-**Status:** `PROMPT_PACKAGE_PREPARED; MEDIA_AND_CHARACTER_GATES_PENDING`  
+**Revision:** 0.4.0 — consolidated prompt with source-verified scene corrections and integrated sync checks  
+**Status:** `PROMPT_QA_REVISED; RENDER_QA_NOT_TESTED; MEDIA_AND_CHARACTER_GATES_PENDING`  
 **Chapter:** Matematika Reguler · Kelas 4 SD · Fase B  
 **Academic title:** Bilangan cacah sampai 10.000  
 **Student mission title:** Operasi Arsip Rahasia: Buka Kode Kota Numeria  
@@ -120,7 +120,7 @@ Do not create a separate ledger, spreadsheet, manifest, addendum, or audit file 
 
 Run two independent checks as production tests: (A) script/source-to-prompt validation, including arithmetic and exact string/value comparison; (B) rendered-frame/video inspection against the same scene requirements, using OCR/vision checks where useful and deterministic checks for exact numbers/overlays. These are QA processes, not teacher/student approval gates. The project owner retains final academic and visual authority; do not block internal iteration on teacher/student sign-off.
 
-### 2.4 Global negative prompt
+### 2.6 Global negative prompt
 
 “photorealistic, 3D render, anime character, invented mascot, fox, robot, human face, character redesign, inconsistent pixel scale, blurry pixels, muddy anti-aliasing, random style shift, extreme perspective, tilted board, camera shake, excessive parallax, flashing, strobing, rapid zoom, clutter over focal point, dark horror atmosphere, dystopia, violence, malformed geometry, floating objects, duplicate objects, illegible text, pseudo-writing, random letters, random digits, incorrect equations, incorrect number of place-value columns, logos, watermark, subtitles, captions, UI, labels, interface, generated typography.”
 
@@ -164,7 +164,7 @@ Create three separate session videos and embed each in its matching HTML session
 | O1-06 Zero placeholders | 2:00–2:45 | 7.003 enters the four shelves. Zero tiles remain visibly in hundreds and tens positions. Do not remove or collapse them. | 7.003 = “tujuh ribu tiga”; outline the two zero positions. |
 | O1-07 Similar-looking codes | 2:45–3:20 | Show three side-by-side flat place-value comparison rows/cards. Show exact digits in aligned columns; do not use unlabelled or approximate value bars. Use no decorative numeric signage in the environment. | 703 · 7.300 · 7.003; add an exact deterministic place-value table matching the listed digits and blank cell. |
 | O1-08 Write from spoken name | 3:20–4:00 | Four empty shelves fill as place values are named; blank hundreds place is visibly filled with a zero tile. | “seribu dua puluh lima” → 1.025. |
-| O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the next code construction and a second code with an empty ones slot. | 8.070; 6.570; do not show these values until the exact narration and canonical slide source are verified; otherwise omit the numeric overlay and keep this as neutral environment footage. |
+| O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the three exact codes as clean, flat, front-facing place-value cards. For 8.070, keep zero visible in hundreds and ones; for 6.570, keep zero visible in ones. Do not imply the same zero pattern for both. | “delapan ribu tujuh puluh” → 8.070; “enam ribu lima ratus tujuh puluh” → 6.570. Deterministic overlays only. |
 | O1-10 Video prediction | 4:30–5:25 | Scanner shows a new code; freeze the scene and hold a quiet writing area. Resume to reveal explanation only after the video pause. | Before pause: “Jeda: tulis cara membaca 9.005”. After pause: “sembilan ribu lima”. |
 | O1-11 Mission handoff | 5:25–6:00 | A simple badge-shaped light turns on; the archive door opens toward the next room. No character is shown. | “Lencana Pembaca Kode” · “Lanjutkan ke sesi latihan”. |
 
@@ -182,7 +182,7 @@ Create three separate session videos and embed each in its matching HTML session
 | O2-03 Value cards | 1:10–1:40 | Each digit releases a separate value card from its shelf; cards stay aligned with place labels. | 2.150 = 2.000 + 100 + 50 + 0. |
 | O2-04 One digit, three values | 1:40–2:10 | Three flat panels show digit 5 in tens, hundreds, and ones positions. Avoid perspective and avoid implying the digit itself changes identity. | “puluhan = 50” · “ratusan = 500” · “satuan = 5”. |
 | O2-05 Decompose | 2:10–2:35 | 6.849 enters a machine; four value cards exit in order. | 6.849 = 6.000 + 800 + 40 + 9. |
-| O2-06 Digit vs value | 2:35–2:55 | Two flat comparison panels: raw digit tokens versus place-value cards. | “kartu nilai menyimpan nilai tempat”; show the arithmetic only as validated in the canonical slide plan. |
+| O2-06 Digit vs value | 2:35–2:55 | Two flat, clearly titled panels. Left: digit tokens 6, 8, 4, 9 with a small total 27. Right: place-value cards 6.000, 800, 40, 9 with total 6.849. Make clear that adding the face digits is not the number's value. | “kartu digit: 6 + 8 + 4 + 9 = 27” versus “nilai tempat: 6.000 + 800 + 40 + 9 = 6.849”. No other arithmetic. |
 | O2-07 Compose | 2:55–3:20 | Value cards 7.000, 300, and 4 enter shelves; the empty tens position receives a zero tile. | 7.000 + 300 + 4. |
 | O2-08 Rebuild code and five-place boundary | 3:20–3:50 | The four shelves assemble into 7.304; then the scene expands to five columns for the exact 10.000 boundary. Keep every column front-facing and readable. | 7.304; then `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1` with labels Puluh Ribuan, Ribuan, Ratusan, Puluhan, Satuan. |
 | O2-09 Video prediction | 3:50–4:35 | Scanner presents 4.062; freeze for learner reasoning, then resume to reveal digit 6 in the tens column. | Before pause: “Jeda: berapa nilai digit 6 pada 4.062?” After pause: “di puluhan = 60”. |
@@ -203,8 +203,8 @@ Create three separate session videos and embed each in its matching HTML session
 | O3-04 Check the edge case | 1:55–2:55 | New pair remains equal through tens; camera/overlay focus moves to ones. | 7.406 < 7.409; “jika sama sampai puluhan, periksa satuan”. |
 | O3-05 Group by thousands | 2:55–3:20 | Four cards are grouped into two lanes by the thousands place. | 4.905 · 3.590 · 4.509 · 3.950. |
 | O3-06 Sort in order | 3:20–3:55 | Cards move into ascending order. Use clear left-to-right movement; no card overlaps. | 3.590 < 3.950 < 4.509 < 4.905. |
-| O3-07 Estimate context | 3:55–4:25 | A warehouse loading bay shows a parcel count board area; the count itself is a deterministic overlay. | 4.860 paket; “perkiraan ke ratusan terdekat”. |
-| O3-08 Compare distances | 4:25–4:55 | Three aligned number cards for 4.800, 4.860 and 4.900; two separate, clearly labelled distance annotations. Do not use a geometrically scaled number line or proportional distance bars. | 4.860 − 4.800 = 60; 4.900 − 4.860 = 40; 4.860 → 4.900. Label “estimasi kontekstual CADAS”. |
+| O3-07 Estimate context | 3:55–4:25 | A warehouse loading bay with atmospheric parcel stacks that are explicitly decorative and do not represent 4.860 individually. No countable grouping or visible parcel quantity. Put the exact recorded quantity only on a deterministic overlay board. | “Gudang mencatat 4.860 paket”; “perkiraan ke ratusan terdekat”. The parcel illustration must not imply an exact count. |
+| O3-08 Compare distances | 4:25–4:55 | Use a perfectly horizontal deterministic number line from 4.800 to 5.000. Place ticks at 4.800, 4.860, 4.900 and 5.000. The 4.860 point must be 60% of the way from 4.800 to 4.900: the 4.800→4.860 segment is 1.5 times the 4.860→4.900 segment (60 units versus 40 units). Use mathematically proportional geometry; do not space the three values equally. Label both distances directly. | 4.860 − 4.800 = 60; 4.900 − 4.860 = 40; 4.860 → 4.900. Label “estimasi kontekstual CADAS”. All ticks, points and labels are deterministic graphics, not AI-generated. |
 | O3-09 Video prediction | 4:55–5:35 | Scanner presents a fresh pair; hold for learner reasoning, then resume to reveal the comparison. | Before pause: “Jeda: mana lebih besar, 5.308 atau 5.380?” After pause: 5.308 < 5.380. |
 | O3-10 Gate opens | 5:35–6:00 | Gate opens to a bright new route; badge lights appear without a character celebration. | “Gerbang terbuka” · “Lanjutkan ke sesi latihan”. |
 
@@ -268,7 +268,7 @@ Do not submit character-sheet prompts until the source teaser is inspected. Once
 
 ### 6.2 Video clip generation template
 
-“Generate one [CLIP_ID] clip for the CADAS G04-M01 Numeria lesson. Use the attached approved environment and prop reference images as strict visual identity references. Original 2D pixel-art side-scrolling adventure, horizontal 16:9, 1920×1080 target, consistent pixel scale and palette. Location: [LOCATION]. Story action: [ONE OBSERVABLE ACTION]. Pedagogical purpose: [ONE PURPOSE]. Camera: [SHOT SIZE, SIDE-ON/LOCKED CAMERA, MOVEMENT]. Motion: [ONE OR TWO DELIBERATE MOVEMENTS]. Composition: [FOCAL POINT, FOREGROUND, BACKGROUND, OVERLAY-SAFE REGION]. Continuity: enter with [START STATE] and end with [END STATE], preserving screen direction and object positions. **NARRATION–VISUAL CONSISTENCY:** follow the approved Narration–Visual Sync Ledger for this exact clip. Every depicted object, count, fraction/partition, unit, place-value position, quantity, comparison, and state change must match the exact narration phrase at its timestamp. Do not improvise or approximate instructional content. If the clip cannot guarantee the exact mathematical visual, show only a neutral environment/prop action and leave all instructional meaning to deterministic overlays/motion graphics. Leave exact educational information to be added as deterministic overlays. Wordless footage; no generated text, numbers, formulas, labels, subtitles, logos, UI, or pseudo-writing. Do not invent characters. No camera shake, flashing, strobing, rapid zoom, or excessive particles.”
+“Generate one [CLIP_ID] clip for the CADAS G04-M01 Numeria lesson. Use the attached approved environment and prop reference images as strict visual identity references. Original 2D pixel-art side-scrolling adventure, horizontal 16:9, 1920×1080 target, consistent pixel scale and palette. Location: [LOCATION]. Story action: [ONE OBSERVABLE ACTION]. Pedagogical purpose: [ONE PURPOSE]. Camera: [SHOT SIZE, SIDE-ON/LOCKED CAMERA, MOVEMENT]. Motion: [ONE OR TWO DELIBERATE MOVEMENTS]. Composition: [FOCAL POINT, FOREGROUND, BACKGROUND, OVERLAY-SAFE REGION]. Continuity: enter with [START STATE] and end with [END STATE], preserving screen direction and object positions. **NARRATION–VISUAL CONSISTENCY:** follow the exact scene record and narration segment specified in this prompt package for this clip. Every depicted object, count, fraction/partition, unit, place-value position, quantity, comparison, and state change must match the exact narration phrase at its timestamp. Do not improvise or approximate instructional content. If the clip cannot guarantee the exact mathematical visual, show only a neutral environment/prop action and leave all instructional meaning to deterministic overlays/motion graphics. Leave exact educational information to be added as deterministic overlays. Wordless footage; no generated text, numbers, formulas, labels, subtitles, logos, UI, or pseudo-writing. Do not invent characters. No camera shake, flashing, strobing, rapid zoom, or excessive particles.”
 
 ### 6.3 Per-clip output rules
 
@@ -353,13 +353,13 @@ A prompt existing in this document is not proof that an image or video asset exi
 4. **Reference image QA:** crisp pixel clusters, correct composition, no pseudo-text, no accidental numerals, no watermarks, consistent dimensions and overlay-safe space.
 5. **Narration/audio QA:** actual Charon audio, exact script revision, pronunciation, natural Indonesian pacing, complete segment coverage, measured duration, no clipping or duplicated words.
 6. **Video QA:** full decode, exact dimensions/frame rate, scene coverage/order, continuity, no frozen/black frames, no unintended text, no answer leakage.
-7. **Cross-modal QA:** complete the Narration–Visual Sync Ledger for every scene. Check every spoken number/quantity/fraction/unit against the actual frames, partitions, object counts, overlays, and state changes at the exact narration timestamps. Confirm captions and overlays match narration, and checkpoint pauses/answer reveals occur in the correct order. Any mismatch (for example, spoken 1/4 but shown 1/2) is an automatic FAIL.
+7. **Cross-modal QA:** complete the scene-level sync record embedded beside each scene in this prompt package. Check every spoken number/quantity/fraction/unit against the actual frames, partitions, object counts, overlays, and state changes at the exact narration timestamps. Confirm captions and overlays match narration, and checkpoint pauses/answer reveals occur in the correct order. Any mismatch (for example, spoken 1/4 but shown 1/2) is an automatic FAIL.
 8. **HTML/browser QA:** all three sessions reachable, video fallback honest, checkpoint interaction, hints/feedback, save/resume, keyboard/touch, responsive and reduced-motion tests.
 9. **Package integrity:** immutable manifest, source revision, asset hashes, QA findings, and reproducible output package.
 
-A synthetic MP4, green CI, prompt package, or successful provider render is not proof that the real G04-M01 lesson video is accepted. Teacher/academic review is scheduled after complete assets and internal QA are ready; it must not block asset generation or internal QA. Do not publish to YouTube until the separate authorization and actual-media gates pass.
+A synthetic MP4, green CI, prompt package, or successful provider render is not proof that the real G04-M01 lesson video is accepted. Owner academic/visual review is scheduled after complete assets and internal QA are ready; it must not block asset generation or internal QA. Teacher/student approval is not a development gate. Do not publish to YouTube until the separate authorization and actual-media gates pass.
 
-### 8.3 Current known production status
+#### 8.3 Current known production status
 
 - Three session storyboards and narration scripts exist.
 - Three TTS text files exist; real Charon WAV is pending secure Voice Studio credentials.
@@ -385,20 +385,15 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 **Branch rule:** all repository work remains directly on the existing `main` branch. Never create a new branch or PR for this work.
 
 
-## 8. 10-second AI clip generation and continuity (revision 0.3.0)
+## 8. Integrated clip-generation and continuity rules
 
-The production standard is **10 seconds maximum per AI-video generation**. Do not generate every 10-second interval with AI. Use the dedicated continuity addendum and machine-readable clip plan:
+- Maximum AI-generated video duration: 10 seconds per generated clip. This is a provider-generation constraint, not a requirement to generate every scene with AI.
+- Break each session video into short observable actions. The exact clip boundaries and prompts must be specified in the relevant scene rows in section 4; do not rely on a separate clip-plan file.
+- Capture clean opening/closing reference frames when supported. Chain clips only when action, screen direction, geometry, lighting and object positions remain continuous. Re-anchor at every scene/location change.
+- Never propagate a defective frame into the next clip. Reject and regenerate a clip with geometry drift, wrong shelf/compartment count, pseudo-text, accidental numerals or inconsistent props.
+- All exact mathematics, text, numerals, equations, labels, captions and learner interactions are deterministic overlays/HTML, never generated by the video model.
+- The exact narration sentence and timestamp must be taken from the canonical session narration script after real audio is measured. Until then, keep timing marked provisional; do not invent final timestamps.
 
-- [Continuity addendum v0.3.0](./MOVIE-MAKER-AI-CONTINUITY-ADDENDUM-v0.3.0.md)
-- [Machine-readable clip plan v0.3.0](./G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json)
-- Planned AI clips: O1 6, O2 5, O3 4 (**15 total**, 150 seconds of AI footage).
-- Remaining 870 seconds use deterministic motion graphics, still/keyframe compositions, and HTML interactions. The theoretical all-AI maximum is 102 ten-second clips; that is explicitly **not** the production plan.
-- Every accepted generated clip captures a clean end frame and a pre-end frame. Chain only when scene/action continuity is valid; re-anchor at scene changes. Never propagate a defective frame.
-- All math, text, numerals, equations, labels, captions, and learner interactions are deterministic overlays/HTML, never generated by the video model.
-
-The clip plan is a planning artifact only. The three anchor images and 15 video clips remain NOT_GENERATED until real provider outputs are inspected and accepted.
-
-
-## 7.1 Single-document rule
+## 9. Single-document rule
 
 This file is the sole production prompt document for G04-M01. All scene prompts, image prompts, video prompts, copy-paste-ready instructions, continuity requirements, overlay rules, and scene-level narration/visual synchronization records must live here. Do not create separate Canva prompt packs, execution-prompt packs, continuity addenda, clip-plan JSON files, or sync ledgers. When a prompt is revised, update this file and the single companion document `PROMPT-AUDIT-STANDARD.md` only.
