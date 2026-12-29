@@ -24,10 +24,14 @@
   },
   "targetDurationMs": 360000,
   "audio": {
-    "provider": "CADAS Voice Studio",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
     "voice": "Charon",
-    "status": "PENDING",
-    "note": "Generate real WAV from the approved narration revision; measure duration and alignment before final render."
+    "status": "GENERATED_VERIFIED",
+    "durationSeconds": 415.47,
+    "sha256": "0a9fbe1d82ab5a221824a0f82786f0288fa46b689d44149c95a2d45ada6fa1eb",
+    "timingStatus": "BLOCKED_EXACT_SCENE_ALIGNMENT_REQUIRED",
+    "note": "Audio Charon nyata tercatat pada narration-charon.asset.json. Durasi terukur 415.47 detik. Waktu storyboard 0–360 detik adalah target awal dan bukan timecode audio aktual. Jangan render final atau mengklaim sinkron sampai batas setiap adegan dicocokkan dengan audio aktual."
   },
   "scenePlan": [
     {
@@ -58,12 +62,11 @@
       "storyBeat": "DISCOVER",
       "visualTemplate": {
         "kind": "story",
-        "speaker": "Nara",
+        "speaker": "Narator off-screen",
         "dialogue": "Satu digit yang salah tempat bisa mengirim ribuan paket ke rak yang keliru. Bisakah kamu menemukan kode yang benar?",
         "context": "Misi: baca kode · kenali posisi digit · jaga nol."
       },
       "requiredVisualTerms": [
-        "Nara",
         "baca kode",
         "posisi digit",
         "jaga nol"
@@ -107,7 +110,7 @@
             "value": "0"
           }
         ],
-        "note": "Bilangan sampai 9.999 memakai empat posisi kanan; 10.000 memakai posisi Puluh Ribuan."
+        "note": "Bilangan sampai 9.999 memakai empat posisi kanan. Untuk 10.000 tampilkan lima kolom bernama dan kontribusi lengkap: 10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1."
       },
       "requiredVisualTerms": [
         "10.000",
@@ -115,7 +118,12 @@
         "Ribuan",
         "Ratusan",
         "Puluhan",
-        "Satuan"
+        "Satuan",
+        "1 × 10.000",
+        "0 × 1.000",
+        "0 × 100",
+        "0 × 10",
+        "0 × 1"
       ]
     },
     {
@@ -375,11 +383,11 @@
   ],
   "openGates": [
     "Complete academic review and approval for the exact locked source hashes.",
-    "Generate Charon WAV, attach per-scene audio segments, and measure actual duration/alignment.",
     "Validate checkpoint pause behavior and ensure answer remains hidden until the learner responds.",
     "Render the candidate with HyperFrames and complete visual QA on representative frames.",
     "Run full G04 batch QA and application-side trial before any release.",
-    "Define the interactive pause and post-response answer-reveal timing separately; do not place the answer in the pre-response visual/narration window."
+    "Define the interactive pause and post-response answer-reveal timing separately; do not place the answer in the pre-response visual/narration window.",
+    "Resolve 55.47-second variance between the 360-second session target and 415.47-second narration before final render; either shorten/re-record the narration to the approved duration or formally revise the session duration and map exact scene boundaries."
   ],
-  "policy": "This is a renderer candidate plan, not an approved production manifest. It must not be published or promoted to academic PASS."
+  "policy": "This is a renderer candidate plan, not an approved production manifest. It must not be published or promoted to academic PASS. Exact narration-to-scene boundary alignment is BLOCKED; target-time proportional scaling is not final synchronization."
 }
