@@ -154,3 +154,14 @@ Tambahkan baris baru hanya jika ditemukan pola cacat atau peningkatan yang dapat
 **Status keseluruhan:** `PROMPT_QA_REVISED — RENDER_QA_NOT_TESTED`. Dokumen prompt belum boleh diberi label final/production accepted sampai prompt per klip lengkap, audio terukur, dan hasil render aktual lulus pemeriksaan visual serta sinkronisasi.
 
 **Perubahan prompt:** O1-09, O2-06, O3-07, O3-08; template sinkronisasi klip; rujukan Sync Ledger; aturan continuity; status dan struktur heading. Tidak ada dokumen ketiga yang dibuat.
+## 14. Combined audio and slide-deck audit learning — 2026-12-29
+
+| ID | Defect / risk | Required reusable prevention | Status |
+|---|---|---|---|
+| AUD-G04-14 | Automatic SRT can be mistaken for verified captions; cue coverage may end before the audio tail. | Keep ASR transcript labelled automatic until listened/forced-aligned; check boilerplate, spelling, thousands notation, cue boundaries, monotonic timing, and final audio tail. | RULE ACTIVE; received SRT NOT FINAL |
+| AUD-G04-15 | A combined video/audio candidate can be mistaken for the canonical three-session O1/O2/O3 assets. | Explicitly distinguish combined media candidate from canonical per-session media; never divide durations or infer slide timing by equal/proportional scaling. | RULE ACTIVE |
+| AUD-G04-16 | A comparison slide continues comparing lower place after first differing place already determines result. | Stop visual compare sequence at first differing position; do not show later columns as additional evidence. | FIX REQUIRED ON PDF SLIDE 13 |
+| AUD-G04-17 | Five-digit boundary appears as five digits but omits explicit digit×place contributions. | For 10.000, show five named columns and all five contributions exactly. | FIX REQUIRED ON PDF SLIDE 12 |
+| AUD-G04-18 | Unverified character/mascot appears in an environment-first candidate deck. | Remove characters until Character Bible reference and owner visual identity are verified. | FIX REQUIRED ON PDF SLIDES 1 AND 16 |
+| AUD-G04-19 | Slide introduces an unspoken number-order sequence or app-function claim into a narrated deck. | Every numeric example must have approved source and audio/overlay mapping; story closure must not imply unverified product functionality. | FIX REQUIRED ON PDF SLIDES 14 AND 17 |
+| AUD-G04-20 | Canva PDF has polished visuals but the editable Canva project/animations/export source have not been inspected. | Distinguish PDF visual inspection from editable design inspection; do not claim Canva project accepted until editable source and final export are checked. | RULE ACTIVE |
