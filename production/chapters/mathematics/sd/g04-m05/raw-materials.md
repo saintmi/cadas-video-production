@@ -138,3 +138,72 @@ Setiap adegan: soal → prompt pikir singkat → demonstrasi langsung → alasan
 ## Session delivery reference
 
 The full per-session prerequisites, video-to-guided-HTML handoff, independent practice item, transfer task, three-stage hints, explanatory feedback, estimated workload, teacher follow-up and evidence are governed by the [canonical G04 session delivery map](../g04-shared/G04-SESSION-STUDENT-DELIVERY-MAP.md). Keep every video and guided HTML ID synchronized with that map.
+
+---
+## 9. Pilot latihan terpandu video — item, jawaban, dan feedback
+
+Dua latihan berikut adalah item video-terpandu untuk pilot. Keduanya memakai kompetensi yang sudah ada di bagian 1–6. Ini bukan tambahan sesi dan bukan klaim academic lock.
+
+### G04-M05-GV-A — short-response pause
+**Tujuan:** menulis pecahan dari bagian yang dipilih pada keseluruhan yang dibagi sama besar.
+
+**Stimulus:** satu pita utuh dibagi menjadi 8 bagian sama panjang; 5 bagian diberi arsiran/pola.
+
+**Prompt siswa:** “Ada delapan bagian yang sama besar. Lima bagian dipilih untuk hiasan. Berapa pecahan bagian yang dipilih?”
+
+**Jawaban:** 5/8.
+
+**Penjelasan video setelah jeda 3 detik:**
+1. Hitung semua bagian sama besar: ada 8, jadi penyebut 8.
+2. Hitung bagian yang dipilih: ada 5, jadi pembilang 5.
+3. Tulis pecahan 5/8 dan baca “lima per delapan”.
+4. Tegaskan: penyebut bukan jumlah bagian yang diarsir; penyebut adalah jumlah seluruh bagian sama besar.
+
+**Respons HTML:**
+- response_type: fraction_text
+- accepted_answers: 5/8
+- feedback_correct: “Benar. Lima bagian dipilih dari delapan bagian sama besar, jadi 5/8.”
+- feedback_incorrect: “Periksa dua hitungan: semua bagian sama besar untuk penyebut, bagian yang dipilih untuk pembilang.”
+- hint 1: “Hitung seluruh bagian pada pita.”
+- hint 2: “Hitung bagian yang diberi arsiran.”
+- hint 3: “Tulis bagian diarsir di atas dan seluruh bagian di bawah.”
+- Kesalahan yang didiagnosis: 8/5 (urutan terbalik), 5/6 (salah hitung keseluruhan), 5/8 tanpa memastikan bagian sama besar.
+
+### G04-M05-GV-B — full guidance
+**Tujuan:** memahami pecahan senilai dengan keseluruhan sama dan partisi sama besar.
+
+**Stimulus:** dua pita dengan panjang keseluruhan sama. Pita A dibagi 4 bagian sama dan 2 bagian diarsir. Pita B dibagi 8 bagian sama dan 4 bagian diarsir. Ujung arsiran kedua pita harus tepat sejajar.
+
+**Urutan bimbingan video:**
+1. **Periksa keseluruhan.** Tanyakan “Apakah dua pita memiliki panjang keseluruhan yang sama?” Jeda 3 detik. Jawaban: ya. Jelaskan bahwa model harus mewakili keseluruhan yang sama agar panjang arsiran dapat dibandingkan.
+2. **Periksa partisi.** Tanyakan “Apakah bagian di setiap pita sama besar?” Jeda 3 detik. Jawaban: ya, masing-masing pita dibagi menjadi bagian sama besar; ukuran satu bagian pada pita A dan B berbeda, tetapi setiap partisi di dalam pitanya sendiri setara.
+3. **Hitung arsiran.** Pita A menunjukkan 2 dari 4 bagian (2/4); pita B menunjukkan 4 dari 8 bagian (4/8).
+4. **Bandingkan panjang arsiran.** Tumpuk/selaraskan visual; kedua arsiran menutupi setengah panjang pita.
+5. **Simpulkan.** 2/4 = 4/8 = 1/2. Nilai sama karena panjang bagian yang diarsir sama pada keseluruhan yang sama.
+6. **Cek pemahaman.** Jangan menyimpulkan hanya karena angka terlihat berlipat dua; tunjukkan bukti panjang arsiran.
+
+**Checkpoint HTML 1:** pilih syarat model yang harus dipastikan sebelum membandingkan arsiran.
+- accepted: kedua keseluruhan sama panjang.
+- distractors: jumlah potongan harus sama; warna pita harus sama.
+- feedback: “Panjang keseluruhan harus sama agar bagian yang diarsir mewakili ukuran yang sebanding.”
+
+**Checkpoint HTML 2:** pilih pasangan simbol dan alasan yang benar.
+- accepted: 2/4 = 4/8 karena kedua arsiran menutupi setengah panjang keseluruhan yang sama.
+- distractors: 2/4 < 4/8 karena 4 lebih besar dari 2; 2/4 > 4/8 karena bagian B lebih banyak potongan.
+- feedback: “Jumlah potongan berbeda, tetapi panjang keseluruhan yang diarsir sama. Karena itu nilainya setara.”
+
+**Hint bertingkat:**
+- CP01: lihat panjang total pita → bandingkan ujung kiri/kanan → pilih kedua keseluruhan sama panjang.
+- CP02: lihat ujung arsiran → hitung 2/4 dan 4/8 → pilih kesetaraan dengan bukti visual.
+
+**Remediasi:** jika siswa memilih berdasarkan angka pembilang/penyebut saja, tampilkan kembali dua pita tanpa simbol; minta siswa menelusuri panjang arsiran dengan garis bantu, lalu munculkan simbol setelah bukti visual terlihat.
+
+### Kriteria kelulusan konten latihan
+- Semua strip/pita mempunyai keseluruhan yang ditetapkan jelas dan partisi sama besar.
+- Tidak ada penggunaan algoritma operasi atau penyamaan penyebut.
+- Video mengungkap penjelasan setelah jeda; HTML menangkap respons sebelum penjelasan.
+- Feedback menyebut alasan matematis, bukan hanya “benar/salah”.
+- Item HTML tidak dianggap selesai sampai diuji pada player: pause, input, feedback, hint, remediasi, resume, progress persistence, dan keyboard/touch.
+- Semua angka, prompt, jawaban, dan timestamp diverifikasi terhadap hasil render dan manifest sebelum status produksi PASS.
+
+**Status:** CONTENT_SPECIFIED; item-level automated validation and player integration pending.

@@ -214,6 +214,76 @@ A pure TypeScript HyperFrames composition builder now exists at src/integrations
 - This code is not production activation. The candidate image still needs CI build/render evidence, and no production worker environment has been changed.
 
 
+
+## 12. Deterministic math renderer — Remotion evaluation and CADAS adoption boundary (2026-12-19)
+
+### Decision
+Remotion is approved as a **candidate renderer for deterministic, data-driven mathematics scenes**, subject to a bounded M05 parity pilot. It does **not** replace HyperFrames as the master compositor, the existing durable render queue, the FFmpeg legacy path, CADAS Voice Studio/Charon, or the current approval/state machine at this stage.
+
+The system keeps one renderer-neutral scene manifest and a renderer adapter boundary:
+- Remotion candidate: reusable React compositions for exact text, numbers, equations, fraction strips/grids, step reveals, and frame-indexed cue events.
+- HyperFrames: current primary master timeline/compositor for character/story, Canva exports, mixed scenes, audio, captions, transitions, branding, and final assembly.
+- Chalkboard/Manim: optional specialist for mathematical motion where its output demonstrates a concrete advantage and passes timing/provider parity.
+- FFmpeg: existing legacy renderer, media normalization, probe, and post-render audit path.
+
+No second queue, new database, standalone production application, or new deployment is introduced. A Remotion adapter must plug into the existing immutable manifest → validation → durable render job → private artifacts → post-render audit lifecycle.
+
+### Why evaluate Remotion
+Remotion documents React-based compositions, parameterized rendering through props and schema validation, data-driven duration/metadata, frame-accurate video, audio control, agent skills, and local/server-side rendering. This is a strong match for repeatable instructional visuals where mathematical values are explicit data rather than painted into generated imagery.
+
+Official references:
+- https://www.remotion.dev/docs/agents/skills
+- https://www.remotion.dev/docs/parameterized-rendering
+- https://www.remotion.dev/docs/video-and-audio
+- https://www.remotion.dev/docs/compare-ssr
+
+Install official agent guidance with `npx remotion skills add` in the isolated candidate project (or `npx skills add remotion-dev/skills` when Remotion is not yet installed). Do not treat third-party skills as authoritative over official Remotion documentation or CADAS contracts.
+
+### Reliability and correctness boundaries
+Programmatic rendering removes diffusion-frame instability from authored text and numeric geometry, but it does not prove academic correctness. CADAS must enforce:
+1. Typed/Zod schemas for video script, numeric operands, labels, units, fraction numerator/denominator, visual-partition counts, cue IDs, fps and timing.
+2. Academic assertions derived from the chapter raw-materials source: e.g. M05 1/2 = 2/4 = 4/8, same whole and equal partitions; never emit unlike-denominator algorithms, cross multiplication, or restricted teacher-only examples into student output.
+3. Deterministic SVG/React diagrams with explicit partition and shaded-cell counts; labels are rendered as text from the same canonical data.
+4. Render-neutral cue manifest generated from measured audio/forced alignment, not guessed from script character counts.
+5. Pre-render validation, renderer project check, still-frame snapshots at cue boundaries, text/geometry assertions, output probe, audio-duration/caption sync checks, and independent academic review.
+6. Provenance binding every preview/approval to source hash, manifest hash, renderer package/container digest, font hashes, audio hash, and output hash. Any material change invalidates prior approval.
+
+A screenshot baseline is a regression detector, not mathematical proof. Text DOM/React props matching a string manifest is also not enough: assert the generated SVG/scene geometry and rendered pixel bounds for clipping/overlap. Avoid OCR as the primary text correctness test.
+
+### Pilot acceptance gate — G04 M05 only
+The first pilot uses existing M05 session IDs and does not add sessions:
+- M05-C1-O1: whole and equal partitions, 3/4.
+- M05-C1-O2: compare 5/8 and 3/8 on identical strips, with a pause and explanation.
+- M05-C1-O3: visual equivalence 1/2 = 2/4 = 4/8, with at least two HTML handoff checkpoints as the existing contract requires.
+Do not use the currently unverified Canva deck as the numeric source. Use the pinned raw-materials and delivery map. Keep the existing 2/4 vs 3/6 Q06 as a separate academically reviewed model only if the same-whole/equal-partition conditions are visibly encoded.
+
+The pilot passes only when all are true:
+- Source script/data validated against pinned M05 source and student-safe allowlist/denylist.
+- Same frozen Charon narration and cue sidecar are used for Remotion and current HyperFrames/FFmpeg comparison where practical.
+- Remotion composition renders a preview and full MP4 in the isolated candidate worker.
+- At least 10 representative frames/cues are visually inspected, including first/last frame, every checkpoint pause, all fraction labels, and transition boundaries.
+- Geometry assertions prove 8 equal partitions and 5 shaded partitions for 5/8; matching equal-length wholes and equal shaded lengths for equivalence.
+- Exact displayed strings, cue times, output fps/dimensions/duration, audio codec/sample rate/loudness/clipping, subtitle sync and file integrity pass.
+- Worker cancellation, timeout, idempotency, lease heartbeat/retry and output cleanup are proven using the existing queue without impacting the legacy renderer.
+- HyperFrames final master composition successfully imports/assembles the Remotion scene segment and all existing post-render audit requirements still pass.
+- Comparative report records render time, memory, artifact size, visual review findings, runtime image size, deployment burden and maintenance cost.
+
+Failure of any P0/P1 or inability to reproduce the render keeps Remotion in candidate status. No production activation based on a successful local render alone.
+
+### Licensing and infrastructure gate
+Before commercial/automated rollout, determine the legal entity/headcount and licensing eligibility with Remotion. Current official FAQ says Free License is available to individuals, organizations with up to three people, non-profits, or evaluation not yet used commercially; some educational institutions and public-interest bodies need written permission. Company License Automators is listed at $0.01 per successful render with $100/month minimum for organizations that do not qualify for Free License. This is a legal/business check, not an assumed free tier. Source: https://www.remotion.dev/docs/license/faq and https://www.remotion.dev/docs/terms.
+
+Rendering infrastructure is self-hosted. Evaluate the existing container worker first. Lambda/Cloud Run are optional scaling paths, not initial prerequisites. Do not introduce AWS resources or ongoing paid rendering until cost and operational acceptance are approved.
+
+### Rollout rule
+- Phase 0: isolated M05 proof-of-concept branch and test fixtures only.
+- Phase 1: adapter parity pilot behind the existing renderer interface and same queue.
+- Phase 2: promote only the math_visual scene types that pass acceptance; keep HyperFrames master composition unchanged.
+- Phase 3: evaluate reuse across M01-M09 only after pilot acceptance and a documented template coverage review.
+
+Canva remains the visual-asset authoring source where useful. Remotion is a code-first renderer for precise motion and numerics; it is not a reason to regenerate Canva illustrations or to abandon Canva's editable source library.
+
+
 ### 11.8 Canva export and G04 pilot source discovery (2026-12-17)
 
 - Direct Canva Connect export is now implemented as a candidate import step: PNG page export job, status polling, immediate download, PNG signature/size checks, SHA-256, and content-addressed private S3 upload. The API export download URLs are temporary and are never stored as canonical asset URIs.
