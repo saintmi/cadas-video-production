@@ -1,8 +1,8 @@
 # G04-M01 — Movie Maker AI Production Prompt Package
 
 **Package ID:** `G04-M01-MOVIE-MAKER-AI`  
-**Revision:** 0.4.0 — consolidated prompt with source-verified scene corrections and integrated sync checks  
-**Status:** `PROMPT_QA_REVISED; RENDER_QA_NOT_TESTED; MEDIA_AND_CHARACTER_GATES_PENDING`  
+**Revision:** 0.5.0 — received-audio alignment and 18-slide Canva candidate audit integrated  
+**Status:** `PROMPT_QA_REVISED; COMBINED_DECK_AUDIT_PARTIAL_PASS_WITH_P0_FIXES_REQUIRED; SRT_NOT_FINAL; RENDER_QA_NOT_TESTED; MEDIA_RELEASE_NOT_APPROVED`  
 **Chapter:** Matematika Reguler · Kelas 4 SD · Fase B  
 **Academic title:** Bilangan cacah sampai 10.000  
 **Student mission title:** Operasi Arsip Rahasia: Buka Kode Kota Numeria  
@@ -10,7 +10,7 @@
 **Source dossier:** `raw-materials.md`, `references.md`, `thematic-concept.md`  
 **Session authority:** `../g04-shared/G04-SESSION-ARCHITECTURE.md` and `G04-SESSION-STUDENT-DELIVERY-MAP.md`
 
-> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. The source-alignment corrections are recorded in section 3; clear the remaining audio, reference-asset, and media-QA gates before final rendering.
+> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. The source-alignment corrections are recorded in section 3; the combined NotebookLM audio is now present as a candidate asset; its automatic SRT is not final. Apply the mandatory 18-slide deck fixes and complete caption/listening/render QA before release.
 
 ---
 
@@ -370,6 +370,32 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 - Workload values are estimates, not a measured Grade-4 learner pilot.
 
 ---
+
+## 8.4 Owner-provided combined media candidate — received and cross-checked (2026-12-29)
+
+**This combined candidate is distinct from the canonical O1/O2/O3 three-video product contract.** The owner-provided `Operasi_Arsip_Rahasia_audio.mp3` runs 07:15.749; its automatic TurboScribe SRT has 189 cues ending at 07:12.000. The audio covers reading/place value, decomposition, comparison and contextual estimation in one continuous piece. Do not split it into three separate canonical session videos by guessed time proportions. Do not retitle it as Charon audio; its current lineage is NotebookLM movie/audio candidate.
+
+**Caption disposition:** `AUTOMATIC_TRANSCRIPT_ONLY — NOT FINAL CAPTIONS`. Remove TurboScribe branding, repair clear recognition/transcription artefacts only after listening to the relevant span, normalize Indonesian thousands separators, check cue boundaries and timing, and verify the final spoken phrase through the audio tail (the MP3 continues beyond the last SRT cue). Do not silently replace the words actually spoken with canonical script wording.
+
+**Audio/content sync guardrails:** the spoken narration places O1-like and O2/O3-like concepts in one combined sequence. The five-place 10.000 explanation is conceptually correct but lacks the full digit×place contribution model; add deterministic five-column overlay. The examples 4.582 vs 4.528, 4.860, and 3.860 are in scope, but slide transitions must follow the measured speech, not the planned O1/O2/O3 minute targets.
+
+## 8.5 Combined 18-slide PDF/Canva candidate — mandatory visual corrections
+
+The supplied PDF `Misi Kode Kota Numeria.pdf` is a separate 18-slide combined candidate, not a rendered copy of the three canonical session slide plans. It is visually inspected; exact editable Canva project elements/animation/source remain unverified.
+
+| Slide | Audit finding | Mandatory prompt/design correction |
+|---:|---|---|
+| 1 | Two child figures and a pet/mascot appear; the approved G04-M01 prompt currently forbids characters until visual identity references are verified. | Remove figures/mascot; preserve the bright Numeria environment only. |
+| 3 | English “Archive Tower” heading conflicts with the Indonesian slide language. | Change to “Menara Arsip” or “Masuk ke Menara Arsip”. |
+| 12 | Five digit columns are shown, but not each digit×place contribution. | Add `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`, aligned to the five named columns. |
+| 13 | The slide shows `2 < 8` at units after `8 > 2` at tens. This contradicts the rule to stop at the first differing place. | Delete the units comparison; emphasize only thousands `4=4`, hundreds `5=5`, tens `8>2`; stop marker at tens. |
+| 14 | The sequence `3.286 < 4.052 < 4.528 < 4.582 < 6.004` is mathematically ordered, but that five-number sequence is not narrated in the combined audio transcript. | Retain only as an explicitly separate silent worked graphic with approved source provenance, or add a matching narration before it is shown. Do not cover another spoken topic with this answer reveal. |
+| 15 | `3.860` is 60 from `3.800` and 40 from `3.900`; geometry/result are correct. | Retain; label this an “estimasi kontekstual CADAS”. |
+| 16 | Generic challenge wording plus unverified fox-like mascot. | Remove mascot; replace generic instruction with `Mengapa 4.582 lebih besar daripada 4.528?` and `Temukan posisi pertama yang berbeda.`; hide answer until after learner pause. |
+| 17 | “Dua jalur paket siap digunakan!” can imply an application feature or operational claim not established by the slide evidence. | Replace with narrative-only archive success; no product-function or release claim. |
+| 18 | Chapter summary is broadly aligned. | Retain, but use neutral recap language and do not imply mastery certification or release. |
+
+**Global combined-deck constraints:** use Indonesian consistently; keep exact math as editable deterministic overlays, not AI-generated text; retain high-contrast flat foreground cards; keep text clear of detailed backgrounds; provide mobile-preview legibility; remove all unverified characters; avoid introducing numbers not present in the audio/source unless clearly identified as a separate non-assessed teaching example.
 
 ## 9. Recommended execution order
 
