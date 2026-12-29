@@ -37,17 +37,64 @@ Before final captions:
 - Check the five-place 10.000 model: the audio says the fifth position and four zeroes but does not narrate the explicit digit×place contributions. Supply the exact deterministic overlay from `raw-materials.md`.
 
 
-## Standalone slide-generation contract — mandatory for this session
+## Prompt siap salin per slide — O1
 
-The slide row above is the exact content specification. This document is the complete session-specific visual contract; do not require the operator to look up another session plan to render a slide. For every slide, combine its row with the following constraints in one copy-paste prompt block.
+Setiap blok di bawah berdiri sendiri dan dapat langsung disalin ke Canva. Teks, angka, tabel dan rumus diminta sebagai elemen native editable; ilustrasi latar tidak boleh menghasilkan tulisan. Jangan menggabungkan dua blok menjadi satu prompt.
 
-- Create a brand-new 1920×1080, 16:9 slide. Do not edit, trace, patch, or use any previous PDF, screenshot, or Canva page as the starting canvas.
-- Render background art only. Do not generate readable text, numbers, equations, symbols, labels, logos, captions, UI or pseudo-writing. Add all exact text/math afterward as editable deterministic overlays.
-- Preserve every exact string in the slide row, including Indonesian wording, thousands separators, zeros, operators and inequality signs. Verify strings character-for-character and recompute every mathematical statement independently.
-- Use flat, frontal instructional panels; one focal point; no perspective distortion of math. Keep essential content inside a 5% safe inset. Title ≥64pt; required body text ≥40pt; WCAG AA contrast. If content does not fit, split/recompose—never shrink required text.
-- Use the O1 palette/type/logo contract: #F5F8FF background, #FFFFFF panels, #0B2C58 primary text, #FFD43B yellow accent, #124A82 blue accent; bold Poppins/Inter; CADAS logo only from the verified repository asset, undistorted with ≥40px clear space. If unavailable, omit and flag BRAND_ASSET_BLOCKED.
-- No characters/mascots for G04-M01. Keep the approved environment-only 2D pixel-art Numeria language; stable pixel scale, clean silhouettes, uncluttered overlay region.
-- Include the exact narration sentence mapping and measured audio timecode in the prompt record. If final audio/timecode is not available, mark BLOCKED—FINAL AUDIO REQUIRED; do not invent timestamps or claim synchronization.
-- A slide passes only when its exact text/math, visual semantics, layout, source alignment and measured narration timing all pass. A prompt or storyboard alone is NOT render acceptance.
+### SLIDE 01 — Judul misi
+```text
+Buat SATU slide Canva baru yang sepenuhnya editable, 1920×1080, rasio 16:9, untuk pembuka pelajaran Matematika Kelas 4 SD bertema Kota Numeria. Visual utama: menara arsip fantasi yang cerah, megah tetapi ramah anak, dengan paket-paket kode kosong tersusun rapi dan beberapa paket melayang sebagai aksen; gaya ilustrasi 2D pixel-art side-scrolling adventure, pixel cluster tajam dan konsisten, perspektif samping, palet cerah. Tidak boleh ada manusia, anak, hewan, maskot, rubah, robot, atau karakter apa pun. Komposisi: menara di sisi kanan-tengah, ruang kosong bersih di kiri untuk teks. Gunakan latar #F5F8FF, panel putih, teks utama #0B2C58, aksen #FFD43B dan #124A82. Tambahkan judul editable persis “Kode yang Salah Rak” dan subjudul editable persis “Matematika · Kelas 4”. Judul Poppins/Inter Bold minimal 64 pt, subjudul minimal 40 pt, kontras AA, seluruh teks dalam safe area 5% dari tepi. Gunakan logo CADAS hanya bila file logo asli disertakan sebagai asset; jangan menggambar ulang logo. Tidak ada teks, angka, simbol, logo, pseudo-writing, watermark, atau UI di dalam ilustrasi background. Jangan tambahkan teks lain. Hasil harus terlihat sebagai slide pembuka pendidikan premium, bersih, terang dan mudah dibaca dari layar ponsel.
+```
 
-**Session lock:** O1 is a separate canonical session sequence. Do not import examples, answers, narration, or slides from another session or the combined audio/PDF candidate.
+### SLIDE 02 — Briefing misi
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Tema visual Kota Numeria dalam gaya 2D pixel-art side-scrolling adventure yang cerah, rapi, pixel cluster konsisten. Tampilkan ruang kontrol arsip tanpa karakter: tiga slot paket kosong berjajar, scanner sederhana menyala, panel misi datar menghadap depan. Tidak boleh ada manusia, anak, hewan, maskot, rubah, robot, atau karakter. Gunakan tiga kartu misi sejajar, hierarki jelas, maksimal tiga kelompok informasi. Masukkan teks editable persis: judul “Misi Hari Ini”; kartu 1 “1. Baca kode”; kartu 2 “2. Posisi digit”; kartu 3 “3. Jaga nol”. Jangan menambahkan instruksi lain atau angka selain nomor kartu tersebut. Latar #F5F8FF, panel #FFFFFF, teks #0B2C58, aksen #FFD43B dan #124A82. Font Poppins/Inter Bold, judul minimal 64 pt, teks kartu minimal 40 pt, kontras AA, safe inset 5%. Semua tulisan harus native editable Canva text, bukan bagian dari gambar AI. Tidak ada pseudo-text atau angka dekoratif di background. Desain lapang, flat, mudah dibaca, satu pesan per kartu.
+```
+
+### SLIDE 03 — Rak nilai tempat dan batas 10.000
+```text
+Buat SATU slide Canva pendidikan yang sepenuhnya editable, 1920×1080, 16:9. Visualkan empat rak nilai tempat sejajar untuk bilangan 0 sampai 9.999, lalu tampilkan satu rak tambahan di sebelah kiri khusus saat contoh 10.000 muncul. Gunakan diagram datar frontal tanpa perspektif miring. Kolom wajib dari kiri ke kanan: “Puluh Ribuan”, “Ribuan”, “Ratusan”, “Puluhan”, “Satuan”. Pada baris 10.000, digit wajib tepat: 1 | 0 | 0 | 0 | 0. Beri highlight pada kolom Puluh Ribuan dan jelaskan bahwa bilangan sampai 9.999 hanya memakai empat posisi kanan. Tampilkan rumus editable persis satu baris: “10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1”. Jangan menghilangkan perkalian atau satu pun angka nol. Jangan tampilkan 10.000 sebagai bilangan empat digit dan jangan membuat kolom kelima berisi nol di depan contoh empat digit. Gaya 2D pixel-art Numeria hanya sebagai bingkai dekoratif ringan; diagram matematika harus bersih, datar, dan lebih dominan daripada dekorasi. Latar #F5F8FF, panel putih, teks #0B2C58, aksen #FFD43B/#124A82; judul minimal 64 pt, label/rumus minimal 40 pt; bila rumus tidak muat, gunakan dua baris tanpa mengecilkan font. Safe inset 5%, kontras AA. Semua teks/angka native editable Canva, bukan hasil gambar AI. Tidak ada karakter, logo rekaan, pseudo-writing, angka acak, atau ornamen yang menyerupai kolom tambahan.
+```
+
+### SLIDE 04 — Menyusun kode 3.286
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Tampilkan empat rak nilai tempat sejajar dan empat kartu digit yang masuk ke rak dari kiri ke kanan. Nilai yang harus terlihat tepat adalah “3.286”; susunan digit per kolom: Ribuan = 3, Ratusan = 2, Puluhan = 8, Satuan = 6. Gunakan empat kolom saja; jangan tampilkan Puluh Ribuan untuk 3.286 dan jangan menambah nol di depan. Beri sorotan satu per satu pada digit 3, 2, 8, 6, tetapi posisi akhir harus selalu tetap sejajar. Tambahkan label editable “Ribuan”, “Ratusan”, “Puluhan”, “Satuan” dan angka besar “3.286”. Gaya 2D pixel-art side-scrolling adventure Kota Numeria hanya pada rak/lingkungan; panel matematika flat frontal, tanpa perspektif atau kemiringan. Warna: latar #F5F8FF, panel #FFFFFF, teks #0B2C58, aksen #FFD43B dan #124A82. Teks native editable Canva, Poppins/Inter Bold, angka minimal 56 pt, label minimal 40 pt, safe inset 5%, kontras AA. Tidak ada karakter, gambar teks AI, angka tambahan, watermark, UI atau pseudo-writing. Jangan tampilkan hasil dekomposisi di slide ini.
+```
+
+### SLIDE 05 — Membaca 3.286
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Fokus pada penjelasan nilai setiap digit untuk bilangan “3.286”. Tampilkan empat kartu nilai dalam satu baris sejajar dari kiri ke kanan dengan teks editable persis “3.000”, “200”, “80”, “6”, lalu panah visual sederhana menggabungkan empat kartu menjadi satu kartu hasil “3.286”. Tampilkan kalimat baca editable persis “tiga ribu dua ratus delapan puluh enam”. Pastikan urutannya ribuan, ratusan, puluhan, satuan dan jumlahnya tepat 3.000 + 200 + 80 + 6 = 3.286. Jangan menampilkan operasi atau contoh lain. Gaya 2D pixel-art Numeria menjadi aksen latar saja; kartu matematika putih bersih, flat frontal, tidak miring. Latar #F5F8FF, panel #FFFFFF, teks #0B2C58, aksen #FFD43B/#124A82. Font Poppins/Inter Bold, angka dan kalimat wajib minimal 40 pt, judul minimal 64 pt, safe inset 5%, kontras AA. Semua tulisan dan angka native editable Canva dan harus sama persis dengan string di atas. Tidak ada AI-generated lettering, pseudo-text, karakter, watermark, atau angka dekoratif.
+```
+
+### SLIDE 06 — Nol menjaga posisi pada 7.003
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Tampilkan empat kolom nilai tempat untuk angka “7.003”: Ribuan = 7; Ratusan = 0; Puluhan = 0; Satuan = 3. Angka utama wajib persis “7.003” dan cara bacanya wajib persis “tujuh ribu tiga”. Sorot dua digit nol pada kolom Ratusan dan Puluhan dengan outline yang jelas, bukan warna saja. Jangan mengucapkan atau menulis “tujuh ribu nol nol tiga” sebagai cara baca benar. Tampilkan keterangan editable “Nol menjaga posisi” dan “Dua nol tetap ditulis, tetapi tidak diucapkan.” Diagram datar frontal; empat kolom sejajar dan nol tidak boleh hilang, bergeser, atau tertukar. Gaya 2D pixel-art Kota Numeria hanya sebagai bingkai lingkungan yang ringan, tanpa karakter. Palet #F5F8FF, #FFFFFF, #0B2C58, #FFD43B, #124A82. Poppins/Inter Bold; judul minimal 64 pt dan isi minimal 40 pt; safe inset 5%, kontras AA. Semua teks/angka native editable Canva. Tidak ada tulisan dari gambar AI, karakter, angka acak, watermark, atau dekorasi yang dapat disalahartikan sebagai jumlah.
+```
+
+### SLIDE 07 — Tiga kode yang mirip
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Buat tiga tabel nilai tempat frontal yang sejajar, masing-masing dengan kolom Ribuan, Ratusan, Puluhan, Satuan. Baris pertama untuk “703”: kolom Ribuan harus kosong (jangan tulis nol di depan), lalu 7 | 0 | 3 pada Ratusan, Puluhan, Satuan. Baris kedua untuk “7.300”: 7 | 3 | 0 | 0. Baris ketiga untuk “7.003”: 7 | 0 | 0 | 3. Angka utama pada setiap baris harus persis “703”, “7.300”, “7.003”. Label penjelas persis “tujuh ratus tiga”, “tujuh ribu tiga ratus”, “tujuh ribu tiga”. Tambahkan kalimat “Angka mirip, nilai berbeda” dan “Nol menjaga posisi”. Tabel harus membuktikan posisi digit, bukan menggunakan panjang bar dekoratif yang dapat menyiratkan skala keliru. Semua kolom sejajar; jangan menambahkan contoh lain. Gaya 2D pixel-art Numeria hanya sebagai aksen latar. Palet #F5F8FF, panel putih, teks #0B2C58, aksen #FFD43B/#124A82; judul minimal 64 pt, isi minimal 40 pt, safe inset 5%, kontras AA. Seluruh angka, label dan tabel native editable Canva. Tidak ada karakter, generated text, pseudo-writing, watermark, atau tanda numerik tambahan.
+```
+
+### SLIDE 08 — Menulis 1.025 dari nama bilangan
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Peragakan proses menulis nama bilangan “seribu dua puluh lima” menjadi “1.025”. Tampilkan empat kolom frontal sejajar: Ribuan = 1, Ratusan = 0, Puluhan = 2, Satuan = 5. Urutan visual: rak kosong → digit yang disebut terisi → posisi Ratusan yang tidak disebut diisi nol → hasil akhir 1.025. Tampilkan teks editable persis “seribu dua puluh lima” dan “1.025”; tambahkan keterangan “Nol menjaga posisi ratusan”. Pastikan nilai 1.025 sama dengan 1.000 + 20 + 5. Jangan menampilkan angka atau hasil lain. Gaya 2D pixel-art Kota Numeria hanya di latar ringan, diagram flat frontal dan fokus utama. Latar #F5F8FF, panel #FFFFFF, teks #0B2C58, aksen #FFD43B/#124A82. Poppins/Inter Bold, judul minimal 64 pt, isi minimal 40 pt, safe inset 5%, kontras AA. Semua teks/angka native editable Canva, tidak boleh dibuat sebagai huruf di gambar AI. Tanpa karakter, pseudo-text, watermark, angka tambahan, atau perspektif miring.
+```
+
+### SLIDE 09 — Tiga pola posisi nol
+```text
+Buat SATU slide Canva baru yang editable, 1920×1080, 16:9. Sajikan tiga kartu nilai tempat frontal sejajar untuk membandingkan pola nol. Kartu 1: angka “1.025”, susunan Ribuan 1 | Ratusan 0 | Puluhan 2 | Satuan 5, keterangan “Nol pada ratusan”. Kartu 2: angka “8.070”, susunan Ribuan 8 | Ratusan 0 | Puluhan 7 | Satuan 0, keterangan “Nol pada ratusan dan satuan”. Kartu 3: angka “6.570”, susunan Ribuan 6 | Ratusan 5 | Puluhan 7 | Satuan 0, keterangan “Nol pada satuan”. Tampilkan nama bilangan editable persis: “seribu dua puluh lima”, “delapan ribu tujuh puluh”, “enam ribu lima ratus tujuh puluh”. Sorot posisi nol dengan outline dan label kata, bukan warna saja. Jangan menyamakan pola nol 8.070 dan 6.570; angka pada setiap kolom wajib benar persis. Judul “Nol menjaga posisi yang berbeda”. Gaya 2D pixel-art Numeria hanya aksen. Palet #F5F8FF, #FFFFFF, #0B2C58, #FFD43B, #124A82; judul minimal 64 pt, isi minimal 40 pt, safe inset 5%, kontras AA. Semua teks dan tabel native editable Canva. Tidak ada karakter, generated lettering, pseudo-writing, angka dekoratif, watermark, atau penjelasan tambahan yang tidak diminta.
+```
+
+### SLIDE 10 — Checkpoint, jawaban, dan penutup misi (tiga tahap terkontrol)
+```text
+Buat SATU slide Canva animasi yang editable, 1920×1080, 16:9, dengan tiga tahap tampilan yang dikendalikan oleh timeline video/pemutar, bukan animasi otomatis yang membocorkan jawaban.
+
+TAHAP A — sebelum jeda: tampilkan scanner dan angka besar “9.005”. Teks instruksi persis “Jeda: tulis cara membaca 9.005”. Jangan tampilkan jawaban, jangan tampilkan petunjuk yang membocorkan jawaban, dan tahan tampilan sampai siswa selesai menulis.
+
+TAHAP B — setelah siswa melanjutkan video: tampilkan cara baca persis “sembilan ribu lima”. Sorot kolom Ribuan = 9, Ratusan = 0, Puluhan = 0, Satuan = 5. Tambahkan teks “Dua nol di tengah tidak diucapkan, tetapi wajib ditulis.”
+
+TAHAP C — penutup: ubah tampilan menjadi gerbang arsip yang terbuka dan lencana cahaya tanpa karakter. Tampilkan teks persis “Lencana Pembaca Kode” dan “Lanjutkan ke sesi latihan”. Tidak boleh ada klaim bahwa siswa telah menguasai seluruh kompetensi atau bahwa fitur aplikasi sudah terbuka.
+
+Gunakan gaya 2D pixel-art side-scrolling adventure Kota Numeria yang cerah, tetapi panel angka/teks tetap datar, frontal, bersih. Tidak ada karakter, anak, hewan, maskot, rubah, robot atau narator visual. Palet #F5F8FF, panel putih, teks #0B2C58, aksen #FFD43B/#124A82. Semua angka dan teks adalah native editable Canva text, bukan raster atau AI-generated lettering. Pastikan tahap A tidak menampilkan jawaban sebelum checkpoint berakhir. Poppins/Inter Bold; judul minimal 64 pt, teks instruksi/jawaban minimal 40 pt, safe inset 5%, kontras AA. Jangan menambahkan angka, logo rekaan, pseudo-writing, watermark, UI, atau elemen lain.
+```
