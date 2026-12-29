@@ -1,8 +1,8 @@
 # G04-M01 — Movie Maker AI Production Prompt Package
 
 **Package ID:** `G04-M01-MOVIE-MAKER-AI`  
-**Revision:** 0.5.0 — received-audio alignment and 18-slide Canva candidate audit integrated  
-**Status:** `PROMPT_QA_REVISED; COMBINED_DECK_AUDIT_PARTIAL_PASS_WITH_P0_FIXES_REQUIRED; SRT_NOT_FINAL; RENDER_QA_NOT_TESTED; MEDIA_RELEASE_NOT_APPROVED`  
+**Revision:** 0.6.0 — prompt hardening for fresh slide generation and cross-modal QA  
+**Status:** `PROMPT_REVISION_0.6.0; PROMPT_TEXT_QA_PENDING_EXECUTION; AUDIO_SYNC_BLOCKED_UNTIL_FINAL_AUDIO; RENDER_QA_NOT_TESTED; MEDIA_RELEASE_NOT_APPROVED`  
 **Chapter:** Matematika Reguler · Kelas 4 SD · Fase B  
 **Academic title:** Bilangan cacah sampai 10.000  
 **Student mission title:** Operasi Arsip Rahasia: Buka Kode Kota Numeria  
@@ -10,7 +10,7 @@
 **Source dossier:** `raw-materials.md`, `references.md`, `thematic-concept.md`  
 **Session authority:** `../g04-shared/G04-SESSION-ARCHITECTURE.md` and `G04-SESSION-STUDENT-DELIVERY-MAP.md`
 
-> This is a derived production handoff, not a replacement for the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. The source-alignment corrections are recorded in section 3; the combined NotebookLM audio is now present as a candidate asset; its automatic SRT is not final. Apply the mandatory 18-slide deck fixes and complete caption/listening/render QA before release.
+ > This is a derived production handoff, subordinate to the three canonical chapter documents. It is not academic approval, visual approval, a final render manifest, or authorization to publish. Generate fresh slide assets from the canonical O1/O2/O3 plans only. The combined NotebookLM audio/PDF candidate is a separate, non-authoritative reference and must never be used as a slide-generation source. Automatic SRT is not final. No old deck/PDF editing or repair is part of this workflow.
 
 ---
 
@@ -379,23 +379,9 @@ A synthetic MP4, green CI, prompt package, or successful provider render is not 
 
 **Audio/content sync guardrails:** the spoken narration places O1-like and O2/O3-like concepts in one combined sequence. The five-place 10.000 explanation is conceptually correct but lacks the full digit×place contribution model; add deterministic five-column overlay. The examples 4.582 vs 4.528, 4.860, and 3.860 are in scope, but slide transitions must follow the measured speech, not the planned O1/O2/O3 minute targets.
 
-## 8.5 Combined 18-slide PDF/Canva candidate — mandatory visual corrections
+## 8.5 Historical combined candidate — non-authoritative, no editing
 
-The supplied PDF `Misi Kode Kota Numeria.pdf` is a separate 18-slide combined candidate, not a rendered copy of the three canonical session slide plans. It is visually inspected; exact editable Canva project elements/animation/source remain unverified.
-
-| Slide | Audit finding | Mandatory prompt/design correction |
-|---:|---|---|
-| 1 | Two child figures and a pet/mascot appear; the approved G04-M01 prompt currently forbids characters until visual identity references are verified. | Remove figures/mascot; preserve the bright Numeria environment only. |
-| 3 | English “Archive Tower” heading conflicts with the Indonesian slide language. | Change to “Menara Arsip” or “Masuk ke Menara Arsip”. |
-| 12 | Five digit columns are shown, but not each digit×place contribution. | Add `10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1`, aligned to the five named columns. |
-| 13 | The slide shows `2 < 8` at units after `8 > 2` at tens. This contradicts the rule to stop at the first differing place. | Delete the units comparison; emphasize only thousands `4=4`, hundreds `5=5`, tens `8>2`; stop marker at tens. |
-| 14 | The sequence `3.286 < 4.052 < 4.528 < 4.582 < 6.004` is mathematically ordered, but that five-number sequence is not narrated in the combined audio transcript. | Retain only as an explicitly separate silent worked graphic with approved source provenance, or add a matching narration before it is shown. Do not cover another spoken topic with this answer reveal. |
-| 15 | `3.860` is 60 from `3.800` and 40 from `3.900`; geometry/result are correct. | Retain; label this an “estimasi kontekstual CADAS”. |
-| 16 | Generic challenge wording plus unverified fox-like mascot. | Remove mascot; replace generic instruction with `Mengapa 4.582 lebih besar daripada 4.528?` and `Temukan posisi pertama yang berbeda.`; hide answer until after learner pause. |
-| 17 | “Dua jalur paket siap digunakan!” can imply an application feature or operational claim not established by the slide evidence. | Replace with narrative-only archive success; no product-function or release claim. |
-| 18 | Chapter summary is broadly aligned. | Retain, but use neutral recap language and do not imply mastery certification or release. |
-
-**Global combined-deck constraints:** use Indonesian consistently; keep exact math as editable deterministic overlays, not AI-generated text; retain high-contrast flat foreground cards; keep text clear of detailed backgrounds; provide mobile-preview legibility; remove all unverified characters; avoid introducing numbers not present in the audio/source unless clearly identified as a separate non-assessed teaching example.
+The supplied combined PDF/audio are retained only as historical context. They are not a source deck, not a prompt input, and not an artifact to patch. Do not apply slide-by-slide corrections to them. All new slides must be generated from the canonical O1/O2/O3 slide plans and verified narration/source mapping. The canonical product is three separate session slide/video sequences embedded in one chapter-level HTML experience; do not merge their content or derive timing from the combined candidate.
 
 ## 9. Recommended execution order
 
@@ -423,3 +409,38 @@ The supplied PDF `Misi Kode Kota Numeria.pdf` is a separate 18-slide combined ca
 ## 11. Single-document rule
 
 This file is the sole production prompt document for G04-M01. All scene prompts, image prompts, video prompts, copy-paste-ready instructions, continuity requirements, overlay rules, and scene-level narration/visual synchronization records must live here. Do not create separate Canva prompt packs, execution-prompt packs, continuity addenda, clip-plan JSON files, or sync ledgers. When a prompt is revised, update this file and the single companion document `PROMPT-AUDIT-STANDARD.md` only.
+
+
+## 12. Fresh-slide generation contract — revision 0.6.0
+
+This section is mandatory for every O1/O2/O3 slide generation. The slide-plan row is the content authority; this contract supplies the complete execution constraints. Each slide must be generated as a new slide, never by editing an old PDF/image/deck.
+
+### One-slide prompt assembly
+For each slide, the operator must submit one complete prompt containing: session/slide ID; exact title and all exact on-screen text; exact numbers/formulas; visual subject and action; composition and element hierarchy; camera/perspective; palette/type/logo/safe-area rules; output format; negative constraints; narration mapping; and slide-specific acceptance checks. Do not rely on a separate global prompt being remembered or appended. If the final combined block is not present, mark NOT READY.
+
+### Deterministic text and mathematics
+- Generate background illustration without text, digits, equations, logos, labels, UI or pseudo-writing.
+- Add all Indonesian text, numerals, mathematical symbols, place-value columns, number lines, arrows, labels and equations as editable deterministic overlays after image generation.
+- Never ask an image model to render exact text or arithmetic. Never accept OCR alone as proof of mathematical correctness.
+- Use Indonesian thousands separator dot exactly as specified. Preserve every zero and digit position.
+- Verify arithmetic independently with a deterministic calculation; compare the source string and rendered overlay string character-for-character.
+- For 10.000, show five named columns and exactly: 10.000 = 1 × 10.000 + 0 × 1.000 + 0 × 100 + 0 × 10 + 0 × 1.
+- For comparison, stop at the first differing place. Do not highlight or compare lower places after the result is decided.
+- Number lines must be geometrically proportional; for O3 4.860, position 4.860 is 60% from 4.800 to 4.900; distance to 4.800 is 60 and to 4.900 is 40.
+
+### Layout and legibility hard limits
+- Canvas 1920×1080, 16:9. Keep all essential content within a 5% inset safe margin on all edges.
+- Use one clear focal area and no more than three information groups per slide. Keep math panels flat/front-facing, never tilted or perspective-distorted.
+- Title minimum 64 pt; body/teaching text minimum 40 pt; footnotes are not permitted for required learning content. If exact content does not fit, split the slide rather than shrink below the minimum.
+- Maintain WCAG AA contrast for text; never encode meaning by color alone. Align columns and decimal/thousands separators vertically.
+- Keep the CADAS logo undistorted with at least 40 px clear space; if the supplied logo asset is unavailable, omit it and mark BRAND_ASSET_BLOCKED rather than inventing one.
+
+### Narration and timing contract
+- Bind every slide to the exact approved narration sentence(s), not a broad topic label.
+- Maintain a per-slide sync record in this package: narration text, measured audio in/out time, visual state at speech onset, state-change time, and hold/end time.
+- Provisional storyboard targets are planning estimates only. Until final audio exists and is measured, set timing to BLOCKED—FINAL AUDIO REQUIRED; never claim synchronized.
+- At speech onset, the matching visual must already be visible. Keep it visible through the complete spoken claim and a reading hold. Do not reveal an answer before the narration/checkpoint permits it.
+- The final slide timing must be monotonic, non-overlapping, and cover the actual audio tail. ASR/SRT is not authoritative until checked against audio.
+
+### Per-slide acceptance
+PASS only if all apply: exact text and number strings match the approved source; independent arithmetic passes; semantic illustration matches the claim; no unsupported example appears; layout and safe areas pass; all text is legible at full-size and mobile preview; no prohibited generated text/characters/logos appear; narration timing is measured and aligned. A single P0 mismatch is FAIL. Missing final audio or render means BLOCKED/NOT TESTED, never PASS.
