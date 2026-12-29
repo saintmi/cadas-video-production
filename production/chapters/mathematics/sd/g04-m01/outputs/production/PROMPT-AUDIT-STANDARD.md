@@ -4,7 +4,7 @@
 
 **Companion operational prompt:** `MOVIE-MAKER-AI-PROMPT-PACKAGE.md` (untuk G04-M01). Prompt spesifik produksi berikutnya tetap berada dalam satu dokumen prompt produksi masing-masing; standar audit ini digunakan ulang dan diperbarui lintas produksi.
 
-**Status:** ACTIVE — baseline v1.1.0; audit prompt G04-M01 revisi 2026-12-29  
+**Status:** ACTIVE — baseline v1.2.0; G04-M01 fresh-slide prompt hardening 2026-12-29  
 **Prinsip:** audit prompt dan hasil render; jangan menambah dokumen audit/ledger/addendum/manifest terpisah.
 
 ---
@@ -165,3 +165,22 @@ Tambahkan baris baru hanya jika ditemukan pola cacat atau peningkatan yang dapat
 | AUD-G04-18 | Unverified character/mascot appears in an environment-first candidate deck. | Remove characters until Character Bible reference and owner visual identity are verified. | FIX REQUIRED ON PDF SLIDES 1 AND 16 |
 | AUD-G04-19 | Slide introduces an unspoken number-order sequence or app-function claim into a narrated deck. | Every numeric example must have approved source and audio/overlay mapping; story closure must not imply unverified product functionality. | FIX REQUIRED ON PDF SLIDES 14 AND 17 |
 | AUD-G04-20 | Canva PDF has polished visuals but the editable Canva project/animations/export source have not been inspected. | Distinguish PDF visual inspection from editable design inspection; do not claim Canva project accepted until editable source and final export are checked. | RULE ACTIVE |
+
+
+## 15. Hard acceptance thresholds — slide generation and audiovisual sync
+
+These are measurable gates, not subjective suggestions.
+
+| Check | PASS threshold | FAIL/BLOCKED condition |
+|---|---|---|
+| Exact on-screen strings | 100% character-level match for every required numeral, formula, label and Indonesian phrase | Any digit, zero, separator, symbol, spelling or wording mismatch = FAIL |
+| Mathematical claims | 100% independently recomputed and equal to source | Any wrong value, place, comparison, ordering or geometry = FAIL |
+| Narration mapping | Every slide has exact approved sentence mapping | Topic-only mapping or unapproved narration = BLOCKED |
+| Timing | Measured final-audio in/out points; visual present by speech onset; held through full claim | Planned time only, ASR-only timing, or missing audio = BLOCKED |
+| Visual semantics | Every depicted relationship agrees with spoken claim and overlay | Misleading object count, place-value, geometry or comparison = FAIL |
+| Layout | 1920×1080, 16:9, 5% safe inset, minimum 64pt title/40pt required body | Clipping, overlap, unreadable or undersized required text = FAIL |
+| Generated text | Zero AI-generated instructional text/digits/equations/logos | Any pseudo-text or malformed generated lettering in instructional layer = FAIL |
+| Continuity | All shared visual anchors match approved references | Unverified character/prop/style drift = FAIL or BLOCKED |
+| Coverage | All slides and complete audio tail accounted for | Missing slide, narration span or audio tail = BLOCKED |
+
+**Important limitation:** OCR/vision can detect candidate defects but cannot certify meaning by itself. Mathematical truth is checked deterministically; semantic agreement is checked against the narration and source; final timing is checked against the actual audio waveform/listening or validated forced alignment. Prompt-text QA never equals rendered-slide QA.
