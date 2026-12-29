@@ -2,7 +2,7 @@
 
 **Peran dokumen:** spesifikasi desain slide untuk produksi deck sesuai thematic concept Bagian 7 (art direction). Deck Canva dibuat dari spesifikasi ini; karena akses edit Canva tidak tersedia di jalur otomatis ini, deck dapat dibuat di Canva oleh desainer ATAU dirender deterministik via toolchain SVG/HTML yang diizinkan roadmap (Canva bersifat opsional — GOV-005/PROV-001). Jika Canva dipilih, terapkan peka-kanva checks (dimensi, mapping, provenance) pada VIDEO-FACTORY-QA.
 **Format kanvas:** 1920×1080 (render 16:9) · **Palet:** latar terang #F5F8FF; panel putih #FFFFFF; teks utama #0B2C58; aksen kuning #FFD43B; aksen biru #124A82 (keluarga preset resmi "adventure-quest"). **Tipografi:** sans-serif tebal (Poppins/Inter); judul ≥64pt; teks layar ≥40pt; kontras AA.
-**Logo CADAS:** dari `assets/branding/cadas-logo.png` (repo), pojok kanan-atas, tanpa distorsi, area aman ≥40px. **Reduced-motion:** setiap animasi punya versi statis.
+**Logo CADAS:** dari `assets/branding/cadas-logo.png` (repo), pojok kanan-atas, tanpa distorsi, area aman ≥40px; jika file tidak tersedia, jangan menggambar ulang logo. **Reduced-motion:** setiap animasi punya versi statis.
 
 | # | Slide | Elemen visual | Teks layar | Catatan aksesibilitas |
 |---|---|---|---|---|
@@ -35,3 +35,19 @@ Before final captions:
 - Do not silently rewrite the spoken wording to match the canonical script. A caption must represent the audio actually heard; academic corrections belong in a separately authored overlay/narration revision.
 - Validate each cue against audio by listening or forced alignment, then inspect video timing. A cue ending at 07:12 does not prove that the final speech ends there; the audio master continues to 07:15.749.
 - Check the five-place 10.000 model: the audio says the fifth position and four zeroes but does not narrate the explicit digit×place contributions. Supply the exact deterministic overlay from `raw-materials.md`.
+
+
+## Standalone slide-generation contract — mandatory for this session
+
+The slide row above is the exact content specification. This document is the complete session-specific visual contract; do not require the operator to look up another session plan to render a slide. For every slide, combine its row with the following constraints in one copy-paste prompt block.
+
+- Create a brand-new 1920×1080, 16:9 slide. Do not edit, trace, patch, or use any previous PDF, screenshot, or Canva page as the starting canvas.
+- Render background art only. Do not generate readable text, numbers, equations, symbols, labels, logos, captions, UI or pseudo-writing. Add all exact text/math afterward as editable deterministic overlays.
+- Preserve every exact string in the slide row, including Indonesian wording, thousands separators, zeros, operators and inequality signs. Verify strings character-for-character and recompute every mathematical statement independently.
+- Use flat, frontal instructional panels; one focal point; no perspective distortion of math. Keep essential content inside a 5% safe inset. Title ≥64pt; required body text ≥40pt; WCAG AA contrast. If content does not fit, split/recompose—never shrink required text.
+- Use the O1 palette/type/logo contract: #F5F8FF background, #FFFFFF panels, #0B2C58 primary text, #FFD43B yellow accent, #124A82 blue accent; bold Poppins/Inter; CADAS logo only from the verified repository asset, undistorted with ≥40px clear space. If unavailable, omit and flag BRAND_ASSET_BLOCKED.
+- No characters/mascots for G04-M01. Keep the approved environment-only 2D pixel-art Numeria language; stable pixel scale, clean silhouettes, uncluttered overlay region.
+- Include the exact narration sentence mapping and measured audio timecode in the prompt record. If final audio/timecode is not available, mark BLOCKED—FINAL AUDIO REQUIRED; do not invent timestamps or claim synchronization.
+- A slide passes only when its exact text/math, visual semantics, layout, source alignment and measured narration timing all pass. A prompt or storyboard alone is NOT render acceptance.
+
+**Session lock:** O1 is a separate canonical session sequence. Do not import examples, answers, narration, or slides from another session or the combined audio/PDF candidate.
