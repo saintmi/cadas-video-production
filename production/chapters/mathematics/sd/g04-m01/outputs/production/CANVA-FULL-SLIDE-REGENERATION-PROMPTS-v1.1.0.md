@@ -83,6 +83,19 @@ Reject if any of these happen:
 
 Do not infer correctness from visual appearance. Independently calculate/check every shown equation and number. If text is wrong, reject; do not patch through element-by-element editing. Regenerate the entire slide with a more explicit exact-text instruction.
 
+### 3.1 Text–visual semantic consistency lock
+
+The visible illustration must teach the same fact as the exact text, not merely decorate it. For every slide, compare every sentence/number in the manifest with the depicted objects, quantities, partitions, positions, labels, arrows, size cues, and before/after states.
+
+- If a fraction is stated, the whole must be divided into exactly the denominator's number of equal parts, and exactly the numerator's parts must be selected. Example: “1/4 semangka” requires four equal parts with exactly one quarter highlighted; a half-watermelon image is a FAIL.
+- If a count is stated, show exactly that count when the objects are intended to represent it. Avoid cropped, hidden, duplicated, or decorative objects that change the apparent count.
+- If a number is shown with place-value blocks/columns, every digit and zero must occupy the correct place and the blocks must represent the same total value.
+- Units, measurement tools, comparisons, order, arrows, color highlights, and object-size cues must agree with the text and equations. Color is never the only carrier of meaning.
+- For an instructional visual that cannot be rendered accurately, remove the potentially misleading illustration and use a clean, neutral background with the exact flat text/table/equation instead. Never accept an approximate mathematical picture.
+- This deck is about whole numbers; the watermelon fraction example defines the QA rule only and must not be inserted as new G04-M01 lesson content.
+
+A slide fails if its words are correct but its illustration contradicts them. Visual inspection must check semantic agreement, not only spelling and typography.
+
 ## 4. Eighteen slide-specific prompts
 
 For each slide, submit the following prompt as the slide-specific block after the Master Visual Lock and before the Global Negative Prompt. Use a separate Canva generation job for each. Replace nothing in the exact quoted strings.
@@ -440,9 +453,10 @@ For EVERY slide, submit ONE single prompt string in this exact order:
 1. Master Visual Lock (section 1, verbatim).
 2. **Exact-content lock:** copy every bullet from that slide's Exact content manifest and convert it into a plain-text block headed `EXACT TEXT — REPRODUCE VERBATIM; DO NOT OMIT OR REPHRASE`. For tables, preserve row/column relationships exactly. A blank cell must remain blank.
 3. Slide-specific prompt (section 4, verbatim).
-4. Global Negative Prompt (section 2, verbatim).
+4. Layout and Legibility Lock (section 5.1, verbatim).
+5. Global Negative Prompt (section 2, verbatim).
 
-The exact-content lock is mandatory prompt content, not merely a QA reference. Keep all four parts together in the same Canva request. Do not split positive and negative instructions into separate Canva calls. Each page is an independent generation request with the same master prompt. Do not add text to the slide unless it appears in that slide's manifest or is explicitly required as a structural label in its slide-specific prompt. If the manifest and slide-specific prompt conflict, the manifest is authoritative and the prompt must be corrected before generation.
+The exact-content lock is mandatory prompt content, not merely a QA reference. Keep all five parts together in the same Canva request. Do not split positive and negative instructions into separate Canva calls. Each page is an independent generation request with the same master prompt. Do not add text to the slide unless it appears in that slide's manifest or is explicitly required as a structural label in its slide-specific prompt. If the manifest and slide-specific prompt conflict, the manifest is authoritative and the prompt must be corrected before generation.
 
 ### 5.1 Layout and legibility lock — apply to all 18 prompts
 
