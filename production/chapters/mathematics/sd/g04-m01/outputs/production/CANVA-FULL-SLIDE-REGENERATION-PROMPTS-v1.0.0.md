@@ -1,7 +1,7 @@
 # CADAS G04-M01 — Canva Full-Slide Regeneration Prompt System
 
 **Version:** 1.0.0  
-**Status:** PROMPT PACKAGE — READY FOR CONTROLLED GENERATION; NOT A CLAIM OF GENERATED/APPROVED SLIDES  
+**Status:** VISUAL-FIRST PROMPT PACKAGE — OWNER-DIRECTED; GENERATE AND EVALUATE VISUAL OUTPUTS FIRST  
 **Target:** 18 full-slide images, 16:9, one complete slide image per prompt  
 **Repository:** `saintmi/cadas-video-production`  
 **Branch policy:** commit directly to existing `main`; never create a branch  
@@ -18,7 +18,7 @@ This package is for **static full-slide image regeneration in Canva**, not AI-vi
 - Do not generate a collage, contact sheet, multi-slide canvas, mockup, presentation screenshot, or composite.
 - Do not place the same full-page source image in every prompt. These prompts are standalone and text-only as requested. Use the single master visual system below consistently across all 18 generations.
 - These prompts are derived from canonical G04-M01 source documents, not from a verified extraction of every original slide's exact wording. Before rendering, compare each slide-specific content block with the original 18-page deck / presenter notes. Do not invent or silently substitute unlisted wording.
-- The prompts do not grant permission to invent unverified mascot identities. The canonical thematic concept and movie-maker package explicitly state that KURI/DIGI names exist as anchors but their visible identity, species, design, and roles are not verified from the teaser. **Therefore this prompt pack prohibits visible mascots/characters.** Use environment, archive props, parcels, number cards, shelves and machines only. Character art can be added only after the Character Bible/teaser reconciliation is formally completed and a later prompt revision is approved.
+- **VISUAL-FIRST OWNER OVERRIDE:** the project owner has approved the visual identity from the actual visual output. Ignore the text-based identity-verification blocker for this iteration. Use the established Kota Numeria mascot/character designs visible in the approved visual direction (including the blue fox and robot where appropriate to the scene). Preserve their recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale consistently across all 18 slides. Do not invent replacement mascots, redesign the approved characters, or omit recurring characters merely because a text dossier is incomplete. The visual result is evaluated by the owner; documentary identity verification is not a prerequisite.
 - Generate educational text and mathematics directly in the requested image because Canva's test demonstrated useful text/number rendering, but all output must pass the exact-content check in section 3. If any digit, operator, decimal separator, Indonesian spelling, or label is wrong, reject and regenerate that slide.
 - Academic source status remains draft pending item-level academic review. This prompt pack must not upgrade academic approval or release status.
 
@@ -49,8 +49,8 @@ Use clear, bold, highly legible Indonesian presentation typography. Use one cons
 MATHEMATICS DISPLAY:
 Treat every digit, place-value column, mathematical symbol, decimal separator and label as exact instructional content. Typeset math on flat front-facing panels with aligned baselines and clear spacing. Never use decorative approximations. Do not invent extra numbers or symbols. Use the exact content supplied in the slide-specific brief and nothing else. If there is not enough room, simplify decoration—not the mathematics or wording. Use labels as well as color; never rely on color alone to communicate a mathematical distinction.
 
-CHARACTER SAFETY:
-Do not show any mascot, fox, robot, child, human figure, animal, guide or silhouette character. The source Character Bible/teaser identity is not yet verified for this prompt revision. Build narrative appeal with architecture, glowing archive devices, parcels, light trails and object interactions only. Do not invent a new character, costume, face, species, name or role.
+CHARACTER CONTINUITY — OWNER-APPROVED VISUAL IDENTITY:
+Use the already established Kota Numeria mascot/character designs from the approved visual direction. The blue fox and robot may appear when appropriate to the scene. Keep their recognizable face, silhouette, species, proportions, colors, costume/accessories, expression language and relative scale consistent throughout the deck. Reuse the same character designs; do not invent replacement characters, change species, redesign costumes, alter face geometry, or create unrelated extra characters. Do not block generation pending text-based Character Bible verification. Owner visual review is the acceptance authority for this iteration.
 
 CONTINUITY:
 Use the same visual design language on every slide: same blue/teal/gold/ivory family, same architecture vocabulary, same panel styling, same title hierarchy, same border treatment, same lighting logic, same detail density and same educational clarity. Do not repeat an identical background on all pages; maintain world consistency while allowing appropriate scene variation. Do not add new unrelated environments.
@@ -63,7 +63,7 @@ One complete standalone 16:9 slide image, edge-to-edge, cleanly composed and rea
 
 ```text
 NEGATIVE CONSTRAINTS:
-No invented characters, no fox, no robot, no human, no animal, no mascot, no face, no hands, no character silhouette. No photorealism, no 3D render, no unrelated anime style, no style changes across slides, no dark horror mood, no dystopian machinery, no violent imagery. No tilted paper, no angled blackboard, no perspective-distorted mathematical panel, no text on busy imagery, no tiny text, no cropped text, no misspellings, no pseudo-writing, no random letters, no random digits, no decorative numerals, no duplicated text, no incorrect decimal separator, no changed mathematical operator, no arithmetic error, no incorrect place-value column count, no extra column, no missing column, no incorrect number of zeros, no false labels, no answer-key leakage beyond the exact worked example requested. No watermark, no fake brand mark, no invented institution seal, no clutter, no excessive glow behind text, no illegible low contrast, no object collision, no overlapping cards, no inconsistent typography, no unrelated scene, no collage, no multiple slides in one image, no mockup frame, no device screenshot.
+No invented replacement characters, no unrelated extra characters, no altered species, no redesigned mascot, no changed face geometry, no inconsistent costume, no character redesign between slides. No photorealism, no 3D render, no unrelated anime style, no style changes across slides, no dark horror mood, no dystopian machinery, no violent imagery. No tilted paper, no angled blackboard, no perspective-distorted mathematical panel, no text on busy imagery, no tiny text, no cropped text, no misspellings, no pseudo-writing, no random letters, no random digits, no decorative numerals, no duplicated text, no incorrect decimal separator, no changed mathematical operator, no arithmetic error, no incorrect place-value column count, no extra column, no missing column, no incorrect number of zeros, no false labels, no answer-key leakage beyond the exact worked example requested. No watermark, no fake brand mark, no invented institution seal, no clutter, no excessive glow behind text, no illegible low contrast, no object collision, no overlapping cards, no inconsistent typography, no unrelated scene, no collage, no multiple slides in one image, no mockup frame, no device screenshot.
 ```
 
 ## 3. Exact-content QA rule (mandatory)
@@ -460,12 +460,8 @@ Do not split positive and negative instructions into separate Canva calls. Do no
 
 No slide is accepted because its image looks attractive. It must pass exact text and independent arithmetic checks.
 
-## 7. Known content mapping caveat
+## 7. Content reconciliation note
 
-The 18 slide prompts above constitute a **new derived 18-slide sequence from the current G04-M01 canonical materials**. They are not represented as a verbatim extraction of the original 18-page Canva/PDF deck, because the canonical slide-by-slide source plan and presenter notes were not available as text in the repository during preparation. Before generation, reconcile this sequence against the actual PDF's 18 page contents and speaker notes. In particular:
-- verify that slides 1–12 and 14–15 and 17–18 match the original lesson's narrative and exact examples;
-- slide 13 intentionally corrects the comparison focus;
-- slide 16 intentionally remains an unanswered student reasoning prompt;
-- do not replace original slide text with newly invented wording without an explicit content reconciliation.
+The prompt sequence is a visual-first production draft based on the available G04-M01 content sources and the known 18-slide lesson structure. Do not let documentary gaps block visual generation. Generate the full set so the owner can judge the actual visual continuity, character consistency, composition and slide quality. During visual review, correct any mismatch between a generated slide and the intended page content. Preserve the explicitly defined mathematical content for slides 13 and 16. If the source deck or presenter notes are available during the visual-finalization pass, use them to refine exact wording and slide-specific details; do not delay the first full visual pass for that paperwork.
 
-**Current result:** prompt package written. No Canva images have been generated or accepted by this document itself.
+**Current result:** prompt package written and revised under the project owner's visual-first direction. This document itself does not claim that Canva images have been generated or accepted.
