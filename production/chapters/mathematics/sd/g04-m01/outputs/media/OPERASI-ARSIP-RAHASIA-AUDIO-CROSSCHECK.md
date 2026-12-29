@@ -1,12 +1,12 @@
 # G04-M01 — Cross-check aset audio “Operasi Arsip Rahasia”
 
-**Status:** `USER_MP3_RECEIVED`; `MP3_REPO_UPLOAD_PENDING`; `TRANSCRIPT_QA_PARTIAL`; `ACADEMIC_CONTENT_CHECK_PARTIAL_PASS`; `AUDIO_LISTENING_QA_NOT_COMPLETED`; `MEDIA_RELEASE_NOT_APPROVED`.
+**Status:** `MP3_PRESENT_IN_REPO`; `TRANSCRIPT_QA_PARTIAL`; `ACADEMIC_CONTENT_CHECK_PARTIAL_PASS`; `AUDIO_LISTENING_QA_NOT_COMPLETED`; `SRT_NOT_FINAL`; `MEDIA_RELEASE_NOT_APPROVED`.
 
 ## Berkas yang diterima
 
 | Aset | Metadata / status |
 |---|---|
-| `Operasi_Arsip_Rahasia_audio(1).mp3` | MP3, MPEG Layer III, mono, 44.1 kHz, durasi 07:15.722, ukuran 10,458,728 byte |
+| `Operasi_Arsip_Rahasia_audio.mp3` | Terverifikasi ada di repository `main`; MP3, MPEG Layer III, mono, 44.1 kHz, 192 kb/s, durasi 07:15.749, ukuran 10,458,728 byte. SHA-256 dari unggahan pemilik: `00d2eee4e0118a078cd900d652b0a9b7ba2901b52b9ae03b5e2afd3e9c155070`. |
 | `Operasi Arsip Rahasia audio.zip` | Arsip pendamping berisi `Operasi Arsip Rahasia audio.srt` dan `Operasi Arsip Rahasia audio.pdf` |
 | `Operasi Arsip Rahasia audio.srt` | Transkrip TurboScribe; bukan naskah kanonik atau transkrip yang telah diverifikasi kata demi kata |
 | `Operasi Arsip Rahasia audio.pdf` | Lima halaman transkrip ringkas bertimestamp; sumber yang sama dengan SRT, bukan verifikasi independen |
@@ -33,19 +33,19 @@ Semua contoh matematis yang terlihat pada transkrip berada dalam ruang lingkup b
 2. Transkrip menyisipkan banner TurboScribe pada awal/akhir. Hapus baris layanan tersebut dari subtitle publik.
 3. Angka pada SRT umumnya ditulis tanpa pemisah ribuan (3286, 10000, 4860). Subtitle final harus mengikuti notasi Indonesia yang konsisten: 3.286, 10.000, 4.860, dan seterusnya, sepanjang tidak mengubah apa yang diucapkan.
 4. Audio menjelaskan ide lima posisi untuk 10.000, tetapi tidak menyebut nilai kontribusi tiap kolom. Gunakan graphic overlay lima kolom dari sumber kanonik; jangan meminta generative video model menulis angka/rumus.
-5. Belum ada pemeriksaan sinkronisasi waveform/phoneme-to-caption, kualitas suara, clipping/noise, jeda checkpoint, atau pemeriksaan frame video. Durasi MP3 hampir sama dengan durasi proyek video yang dirujuk, tetapi kesamaan durasi bukan bukti bahwa audio sudah sinkron dengan video.
-6. Transkrip dan PDF tidak membuktikan identitas pembicara, asal generator, hak penggunaan, atau status publikasi.
+5. MP3 berdurasi 07:15.749; video `Operasi_Arsip_Rahasia.mp4` berdurasi 07:15.722 (selisih sekitar 27 ms). Kecocokan durasi ini bukan bukti bahwa semua slide sinkron dengan ucapan. Belum ada forced alignment/per-cue listening QA, pemeriksaan clipping/noise subjektif, jeda checkpoint, atau audit waveform-to-caption selesai.
+6. Transkrip dan PDF tidak membuktikan identitas pembicara, asal generator, hak penggunaan, atau status publikasi. SRT memiliki 189 cue dan cue terakhir berakhir di 07:12.000, sementara audio berlangsung sampai 07:15.749; periksa tail 3.749 detik tersebut secara khusus.
 
 ## Keputusan aset
 
-- MP3 diterima sebagai **master audio kandidat yang diserahkan pengguna**, tetapi binary MP3 belum berhasil ditransfer ke GitHub pada commit ini; status penyimpanan repo tetap PENDING. Audio belum dinyatakan final/release-approved.
-- SRT disimpan sebagai transkrip otomatis mentah untuk referensi QA; jangan gunakan langsung sebagai subtitle publik tanpa koreksi.
+- MP3 asli sekarang **terverifikasi tersimpan di repository** pada `outputs/media/Operasi_Arsip_Rahasia_audio.mp3`. SHA-256 dihitung dari file unggahan lokal yang identik ukurannya dengan aset repo (lihat metadata di atas); GitHub contents API memastikan file ada, tetapi tidak menyediakan pembacaan byte MP3 untuk verifikasi hash remote. Audio tetap kandidat, belum final/release-approved.
+- SRT disimpan sebagai transkrip otomatis mentah untuk referensi QA; 189 cue berakhir pada 07:12.000, sebelum audio berhenti pada 07:15.749. Jangan gunakan langsung sebagai subtitle publik tanpa koreksi dan pemeriksaan akhir audio.
 - PDF pendamping diterima di ZIP, tetapi belum disimpan di repo.
-- File audio utama harus disimpan tanpa re-encode agar checksum/master tetap utuh. Metadata dan durasi telah dibaca dari file unggahan; checksum belum dicatat pada dokumen ini dan file MP3 masih harus diunggah ke repo.
+- MP3 disimpan sebagai file asli tanpa re-encode oleh pemilik. SHA-256 mencatat source upload lokal; lakukan hash unduhan kembali bila verifikasi byte remote diperlukan.
 - Listening QA tetap `NOT_COMPLETED`; jangan menandai render/audio QA PASS.
 
 ## Rujukan pengendali
 
 - `raw-materials.md` — kompetensi, contoh, notasi, model 10.000, perbandingan, dekomposisi, dan batas estimasi.
-- `README.md` — status media final saat ini belum tersedia sampai aset nyata terdaftar dan QA-nya lengkap.
+- `README.md` — status MP3 kandidat sudah ada di repo; status media final tetap tertahan oleh listening/caption/render QA.
 - `outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md` — sinkronisasi semantik narasi-visual dan overlay matematika deterministik.
