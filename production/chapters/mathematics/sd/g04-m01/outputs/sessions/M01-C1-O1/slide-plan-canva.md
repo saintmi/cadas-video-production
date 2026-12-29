@@ -18,3 +18,20 @@
 | 10 | Scanner jeda & penutup | Layar jeda prediksi 9.005; setelah jeda jawaban; lencana; pintu latihan | "Jeda: tulis cara membaca 9.005" → "sembilan ribu lima" · "Lencana Pembaca Kode" | Jeda dikendalikan pemutar (rekomendasi ≥45s); jawaban muncul saat narasi dilanjutkan, tanpa jeda tertanam di timeline |
 
 **Checkpoint visual:** slide 10 = jeda prediksi (jawaban 9.005 dibacakan narator setelah jeda, sesuai naskah Segmen 5). Slide tanpa angka tugas mandiri/transfer. Slide 3 wajib memperlihatkan bahwa 10.000 memakai posisi puluh ribuan, sedangkan 3.286 memakai empat posisi di bawahnya.
+
+## Audio/SRT synchronization review — received master (2026-12-29)
+
+**Audio input:** `outputs/media/Operasi_Arsip_Rahasia_audio.mp3` (owner-uploaded master; MPEG Layer III, mono, 44.1 kHz, 192 kb/s; duration 435.748571 s / 07:15.749).  
+**Companion SRT:** `outputs/media/operasi-arsip-rahasia-audio.transcript-automatic.srt` (TurboScribe automatic transcript, 189 cues; last cue ends 07:12.000).  
+**SRT disposition:** `AUTOMATIC_TRANSCRIPT_ONLY — NOT FINAL CAPTIONS`.
+
+The 18-slide PDF `Misi Kode Kota Numeria.pdf` reviewed by the owner is a separate, combined presentation candidate. It is not the canonical O1 slide plan; do not derive an exact O1 6:00 timing by proportionally scaling the 07:15.749 combined audio. The received audio moves from O1-style reading/place-value into O2-style decomposition (2.150, 4.052) and O3-style comparison/estimation (4.582 vs 4.528, 4.860, 3.860). Preserve this as a separate combined-video candidate unless the owner explicitly makes it the canonical merged video.
+
+Before final captions:
+- Remove TurboScribe branding/boilerplate from subtitle cues.
+- Correct clear spelling/segmentation errors only after listening to the exact audio span; examples flagged in automatic transcript include “osong”, “berilihannya”, “takta”, “puluhribuan”, “lock off”, and split compounds/phrases.
+- Keep timestamps monotonic and non-overlapping; split/merge cues at natural speech boundaries, not mid-phrase or mid-number.
+- Apply Indonesian thousands separators consistently in subtitle text: 3.286, 7.003, 10.000, 6.004, 2.150, 4.052, 4.582, 4.528, 4.860, 3.860.
+- Do not silently rewrite the spoken wording to match the canonical script. A caption must represent the audio actually heard; academic corrections belong in a separately authored overlay/narration revision.
+- Validate each cue against audio by listening or forced alignment, then inspect video timing. A cue ending at 07:12 does not prove that the final speech ends there; the audio master continues to 07:15.749.
+- Check the five-place 10.000 model: the audio says the fifth position and four zeroes but does not narrate the explicit digit×place contributions. Supply the exact deterministic overlay from `raw-materials.md`.
