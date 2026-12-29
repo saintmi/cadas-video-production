@@ -81,6 +81,35 @@ For this G04-M01 package:
 
 “Original CADAS Kota Numeria world, colorful 2D pixel-art side-scrolling adventure environment, crisp deliberate pixel clusters, consistent pixel scale, readable silhouettes, controlled jewel-tone palette, bright optimistic daylight, warm magical highlights, layered parallax depth, clear traversable ground plane, charming fantasy architecture, polished original indie adventure-game art direction. Horizontal 16:9 composition. One clear focal point. Leave a clean uncluttered overlay-safe region for later typeset Indonesian mathematics. Educational clarity takes priority over decoration. No characters unless approved reference images are explicitly supplied.”
 
+### 2.5 Narration–visual numerical consistency lock — mandatory for every scene
+
+**The spoken narration is the semantic source of truth for what the learner must see.** Every number, quantity, fraction, unit, object count, shape subdivision, place-value position, comparison, operation, direction, and change over time mentioned in narration must match the visual state shown at that exact moment. A scene is defective if the voice-over says one thing while the image, animation, overlay, prop, or action depicts another—even when each element looks plausible in isolation.
+
+Before generating or assembling any scene, create a **Narration–Visual Sync Ledger** with one row per narrated claim and these fields:
+- Session, scene/clip ID, and exact narration sentence or time-coded phrase.
+- Semantic claim: exact value, quantity, fraction, unit, object identity, and mathematical relationship.
+- Required visual state at narration start, during the claim, and at narration end.
+- Exact deterministic overlay/caption, if any.
+- Required object count and geometry (including partitions, shaded portions, grouped objects, and visible zeros/place-value columns).
+- Transition/action that changes the state, with the precise point at which it changes.
+- Independent verification result and reviewer disposition.
+
+**Hard matching rules:**
+1. **Fractions and parts of a whole:** the denominator must match the number of equal parts in the depicted whole; the numerator must match the number of selected/shaded parts. If narration says “seperempat semangka” / “1/4 semangka”, show one whole watermelon divided into four equal parts and exactly one quarter selected. Never show half a watermelon, two of four parts, unequal partitions, or a merely approximate wedge. The same rule applies to pizza, cake, chocolate, lengths, sets, and area models.
+2. **Counts and quantities:** if narration says N objects, the visible count must be exactly N whenever the scene purports to illustrate that count. Do not let occlusion, duplication, cropping, perspective, or decorative objects alter the apparent count. If exact counting is not pedagogically relevant, use a neutral background that does not imply a conflicting count.
+3. **Numerals and place value:** spoken number, written numeral, digit cards, place-value columns, zero placeholders, expanded form, and any object groups must represent the same value. Preserve Indonesian thousands separators and exact zero positions. Never show four columns for 10.000; show five.
+4. **Units and scale:** units spoken must match labels and depicted measuring tools/objects. Do not mix cm/m, gram/kg, minutes/hours, or other units, and do not use misleading scale or perspective.
+5. **Comparisons and ordering:** left/right placement, size cues, arrows, inequality signs, highlights, and narration must all agree. Do not imply that a larger-looking object represents a smaller value or continue comparing later places after the first differing place decides the result.
+6. **Operations and changes:** the before-state, action, and after-state must reconcile arithmetically. Objects must not appear/disappear or split/merge in a way that contradicts the narrated operation.
+7. **Timing:** show the matching visual before or as the claim is spoken; hold it long enough to inspect; do not show a later answer or a different example under the current narration. A transition must not switch the visual to the next value prematurely.
+8. **No visual improvisation:** AI-generated footage is environment/prop motion only. Exact quantities, fractions, number models, labels, equations, and instructional diagrams must be deterministic overlays or authored motion graphics. Never ask a video model to invent a mathematically meaningful depiction.
+9. **No unsupported mismatch tolerance:** if exact matching cannot be guaranteed, use a neutral wordless background and deterministic graphic overlay, or hold the scene for correction. Do not accept “close enough”.
+10. **Independent dual audit:** one reviewer checks the narration/script against the ledger; another checks the actual rendered frames against the same ledger. Recompute mathematical claims independently. A prompt or storyboard passing does not mean the rendered media passes.
+
+**Example defect test:** narration “1/4 semangka” + visual “1/2 semangka” = automatic FAIL and full scene correction, even if the narration, soundtrack, and image are individually high quality.
+
+Do not add fraction examples to G04-M01 unless they exist in its canonical curriculum/source scope. The watermelon example defines the cross-modal QA rule; it is not an instruction to expand this chapter.
+
 ### 2.4 Global negative prompt
 
 “photorealistic, 3D render, anime character, invented mascot, fox, robot, human face, character redesign, inconsistent pixel scale, blurry pixels, muddy anti-aliasing, random style shift, extreme perspective, tilted board, camera shake, excessive parallax, flashing, strobing, rapid zoom, clutter over focal point, dark horror atmosphere, dystopia, violence, malformed geometry, floating objects, duplicate objects, illegible text, pseudo-writing, random letters, random digits, incorrect equations, incorrect number of place-value columns, logos, watermark, subtitles, captions, UI, labels, interface, generated typography.”
@@ -123,7 +152,7 @@ Create three separate session videos and embed each in its matching HTML session
 | O1-04 Build 3.286 | 1:10–1:40 | Four number tiles move into the four aligned shelves from left to right. Camera locked; each movement deliberate. | 3.286; digit/place labels; no AI-rendered text. |
 | O1-05 Read 3.286 | 1:40–2:00 | Four value blocks (3.000, 200, 80, 6) align into one parcel. | “tiga ribu dua ratus delapan puluh enam”. |
 | O1-06 Zero placeholders | 2:00–2:45 | 7.003 enters the four shelves. Zero tiles remain visibly in hundreds and tens positions. Do not remove or collapse them. | 7.003 = “tujuh ribu tiga”; outline the two zero positions. |
-| O1-07 Similar-looking codes | 2:45–3:20 | Show three side-by-side code cards with different lengths/value bars. Use no decorative numeric signage in the environment. | 703 · 7.300 · 7.003; add accurate deterministic value bars. |
+| O1-07 Similar-looking codes | 2:45–3:20 | Show three side-by-side flat place-value comparison rows/cards. Show exact digits in aligned columns; do not use unlabelled or approximate value bars. Use no decorative numeric signage in the environment. | 703 · 7.300 · 7.003; add an exact deterministic place-value table matching the listed digits and blank cell. |
 | O1-08 Write from spoken name | 3:20–4:00 | Four empty shelves fill as place values are named; blank hundreds place is visibly filled with a zero tile. | “seribu dua puluh lima” → 1.025. |
 | O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the next code construction and a second code with an empty ones slot. | 8.070; 6.570; use exact narration/slide-plan labels after source alignment. |
 | O1-10 Video prediction | 4:30–5:25 | Scanner shows a new code; freeze the scene and hold a quiet writing area. Resume to reveal explanation only after the video pause. | Before pause: “Jeda: tulis cara membaca 9.005”. After pause: “sembilan ribu lima”. |
@@ -165,7 +194,7 @@ Create three separate session videos and embed each in its matching HTML session
 | O3-05 Group by thousands | 2:55–3:20 | Four cards are grouped into two lanes by the thousands place. | 4.905 · 3.590 · 4.509 · 3.950. |
 | O3-06 Sort in order | 3:20–3:55 | Cards move into ascending order. Use clear left-to-right movement; no card overlaps. | 3.590 < 3.950 < 4.509 < 4.905. |
 | O3-07 Estimate context | 3:55–4:25 | A warehouse loading bay shows a parcel count board area; the count itself is a deterministic overlay. | 4.860 paket; “perkiraan ke ratusan terdekat”. |
-| O3-08 Compare distances | 4:25–4:55 | Flat number line with only the two adjacent hundreds as rounding candidates; distance bars are proportional and clearly labelled. | 4.800, 4.860, 4.900; distances 60 and 40; 4.860 → 4.900. Label “estimasi kontekstual CADAS”. |
+| O3-08 Compare distances | 4:25–4:55 | Three aligned number cards for 4.800, 4.860 and 4.900; two separate, clearly labelled distance annotations. Do not use a geometrically scaled number line or proportional distance bars. | 4.860 − 4.800 = 60; 4.900 − 4.860 = 40; 4.860 → 4.900. Label “estimasi kontekstual CADAS”. |
 | O3-09 Video prediction | 4:55–5:35 | Scanner presents a fresh pair; hold for learner reasoning, then resume to reveal the comparison. | Before pause: “Jeda: mana lebih besar, 5.308 atau 5.380?” After pause: 5.308 < 5.380. |
 | O3-10 Gate opens | 5:35–6:00 | Gate opens to a bright new route; badge lights appear without a character celebration. | “Gerbang terbuka” · “Lanjutkan ke sesi latihan”. |
 
@@ -229,7 +258,7 @@ Do not submit character-sheet prompts until the source teaser is inspected. Once
 
 ### 6.2 Video clip generation template
 
-“Generate one [CLIP_ID] clip for the CADAS G04-M01 Numeria lesson. Use the attached approved environment and prop reference images as strict visual identity references. Original 2D pixel-art side-scrolling adventure, horizontal 16:9, 1920×1080 target, consistent pixel scale and palette. Location: [LOCATION]. Story action: [ONE OBSERVABLE ACTION]. Pedagogical purpose: [ONE PURPOSE]. Camera: [SHOT SIZE, SIDE-ON/LOCKED CAMERA, MOVEMENT]. Motion: [ONE OR TWO DELIBERATE MOVEMENTS]. Composition: [FOCAL POINT, FOREGROUND, BACKGROUND, OVERLAY-SAFE REGION]. Continuity: enter with [START STATE] and end with [END STATE], preserving screen direction and object positions. Leave exact educational information to be added as deterministic overlays. Wordless footage; no generated text, numbers, formulas, labels, subtitles, logos, UI, or pseudo-writing. Do not invent characters. No camera shake, flashing, strobing, rapid zoom, or excessive particles.”
+“Generate one [CLIP_ID] clip for the CADAS G04-M01 Numeria lesson. Use the attached approved environment and prop reference images as strict visual identity references. Original 2D pixel-art side-scrolling adventure, horizontal 16:9, 1920×1080 target, consistent pixel scale and palette. Location: [LOCATION]. Story action: [ONE OBSERVABLE ACTION]. Pedagogical purpose: [ONE PURPOSE]. Camera: [SHOT SIZE, SIDE-ON/LOCKED CAMERA, MOVEMENT]. Motion: [ONE OR TWO DELIBERATE MOVEMENTS]. Composition: [FOCAL POINT, FOREGROUND, BACKGROUND, OVERLAY-SAFE REGION]. Continuity: enter with [START STATE] and end with [END STATE], preserving screen direction and object positions. **NARRATION–VISUAL CONSISTENCY:** follow the approved Narration–Visual Sync Ledger for this exact clip. Every depicted object, count, fraction/partition, unit, place-value position, quantity, comparison, and state change must match the exact narration phrase at its timestamp. Do not improvise or approximate instructional content. If the clip cannot guarantee the exact mathematical visual, show only a neutral environment/prop action and leave all instructional meaning to deterministic overlays/motion graphics. Leave exact educational information to be added as deterministic overlays. Wordless footage; no generated text, numbers, formulas, labels, subtitles, logos, UI, or pseudo-writing. Do not invent characters. No camera shake, flashing, strobing, rapid zoom, or excessive particles.”
 
 ### 6.3 Per-clip output rules
 
@@ -314,7 +343,7 @@ A prompt existing in this document is not proof that an image or video asset exi
 4. **Reference image QA:** crisp pixel clusters, correct composition, no pseudo-text, no accidental numerals, no watermarks, consistent dimensions and overlay-safe space.
 5. **Narration/audio QA:** actual Charon audio, exact script revision, pronunciation, natural Indonesian pacing, complete segment coverage, measured duration, no clipping or duplicated words.
 6. **Video QA:** full decode, exact dimensions/frame rate, scene coverage/order, continuity, no frozen/black frames, no unintended text, no answer leakage.
-7. **Cross-modal QA:** narration, captions, overlays and scene timing agree; checkpoint pauses and answer reveals occur in the correct order.
+7. **Cross-modal QA:** complete the Narration–Visual Sync Ledger for every scene. Check every spoken number/quantity/fraction/unit against the actual frames, partitions, object counts, overlays, and state changes at the exact narration timestamps. Confirm captions and overlays match narration, and checkpoint pauses/answer reveals occur in the correct order. Any mismatch (for example, spoken 1/4 but shown 1/2) is an automatic FAIL.
 8. **HTML/browser QA:** all three sessions reachable, video fallback honest, checkpoint interaction, hints/feedback, save/resume, keyboard/touch, responsive and reduced-motion tests.
 9. **Package integrity:** immutable manifest, source revision, asset hashes, QA findings, and reproducible output package.
 
