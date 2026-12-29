@@ -85,14 +85,14 @@ For this G04-M01 package:
 
 **The spoken narration is the semantic source of truth for what the learner must see.** Every number, quantity, fraction, unit, object count, shape subdivision, place-value position, comparison, operation, direction, and change over time mentioned in narration must match the visual state shown at that exact moment. A scene is defective if the voice-over says one thing while the image, animation, overlay, prop, or action depicts another—even when each element looks plausible in isolation.
 
-Before generating or assembling any scene, create a **Narration–Visual Sync Ledger** with one row per narrated claim and these fields:
+Before generating or assembling any scene, record the following fields **inside this prompt package beside the relevant scene** (do not create a separate ledger file):
 - Session, scene/clip ID, and exact narration sentence or time-coded phrase.
 - Semantic claim: exact value, quantity, fraction, unit, object identity, and mathematical relationship.
 - Required visual state at narration start, during the claim, and at narration end.
 - Exact deterministic overlay/caption, if any.
 - Required object count and geometry (including partitions, shaded portions, grouped objects, and visible zeros/place-value columns).
 - Transition/action that changes the state, with the precise point at which it changes.
-- Independent verification result and reviewer disposition.
+- Verification result (automated/source check and rendered-frame check).
 
 **Hard matching rules:**
 1. **Fractions and parts of a whole:** the denominator must match the number of equal parts in the depicted whole; the numerator must match the number of selected/shaded parts. If narration says “seperempat semangka” / “1/4 semangka”, show one whole watermelon divided into four equal parts and exactly one quarter selected. Never show half a watermelon, two of four parts, unequal partitions, or a merely approximate wedge. The same rule applies to pizza, cake, chocolate, lengths, sets, and area models.
@@ -104,11 +104,21 @@ Before generating or assembling any scene, create a **Narration–Visual Sync Le
 7. **Timing:** show the matching visual before or as the claim is spoken; hold it long enough to inspect; do not show a later answer or a different example under the current narration. A transition must not switch the visual to the next value prematurely.
 8. **No visual improvisation:** AI-generated footage is environment/prop motion only. Exact quantities, fractions, number models, labels, equations, and instructional diagrams must be deterministic overlays or authored motion graphics. Never ask a video model to invent a mathematically meaningful depiction.
 9. **No unsupported mismatch tolerance:** if exact matching cannot be guaranteed, use a neutral wordless background and deterministic graphic overlay, or hold the scene for correction. Do not accept “close enough”.
-10. **Independent dual audit:** one reviewer checks the narration/script against the ledger; another checks the actual rendered frames against the same ledger. Recompute mathematical claims independently. A prompt or storyboard passing does not mean the rendered media passes.
+10. **Independent dual QA:** run a source/script-to-prompt check and a separate rendered-frame/video check against the scene record in this same document. Recompute mathematical claims independently. These are production QA checks, not teacher/student approval gates. A prompt or storyboard passing does not mean the rendered media passes.
 
 **Example defect test:** narration “1/4 semangka” + visual “1/2 semangka” = automatic FAIL and full scene correction, even if the narration, soundtrack, and image are individually high quality.
 
 Do not add fraction examples to G04-M01 unless they exist in its canonical curriculum/source scope. The watermelon example defines the cross-modal QA rule; it is not an instruction to expand this chapter.
+
+
+
+### 2.5.1 Scene-level sync record — keep it inside this prompt package
+
+Do not create a separate ledger, spreadsheet, manifest, addendum, or audit file for narration-to-visual synchronization. For every scene in this document, maintain the following compact record directly beside its scene prompt (or in the scene table): exact narration phrase/timecode; exact value/quantity/unit; required visual state; overlay text; state-change moment; verification result. If the exact narration/audio timing is not yet available, mark it `BLOCKED—SOURCE/TIMING REQUIRED`; never invent a sentence or timestamp. The prompt package itself is the only operational source for these records.
+
+### 2.5.2 Review model — no teacher/student development gate
+
+Run two independent checks as production tests: (A) script/source-to-prompt validation, including arithmetic and exact string/value comparison; (B) rendered-frame/video inspection against the same scene requirements, using OCR/vision checks where useful and deterministic checks for exact numbers/overlays. These are QA processes, not teacher/student approval gates. The project owner retains final academic and visual authority; do not block internal iteration on teacher/student sign-off.
 
 ### 2.4 Global negative prompt
 
@@ -154,7 +164,7 @@ Create three separate session videos and embed each in its matching HTML session
 | O1-06 Zero placeholders | 2:00–2:45 | 7.003 enters the four shelves. Zero tiles remain visibly in hundreds and tens positions. Do not remove or collapse them. | 7.003 = “tujuh ribu tiga”; outline the two zero positions. |
 | O1-07 Similar-looking codes | 2:45–3:20 | Show three side-by-side flat place-value comparison rows/cards. Show exact digits in aligned columns; do not use unlabelled or approximate value bars. Use no decorative numeric signage in the environment. | 703 · 7.300 · 7.003; add an exact deterministic place-value table matching the listed digits and blank cell. |
 | O1-08 Write from spoken name | 3:20–4:00 | Four empty shelves fill as place values are named; blank hundreds place is visibly filled with a zero tile. | “seribu dua puluh lima” → 1.025. |
-| O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the next code construction and a second code with an empty ones slot. | 8.070; 6.570; use exact narration/slide-plan labels after source alignment. |
+| O1-09 Preserve internal/trailing zero | 4:00–4:30 | Show the next code construction and a second code with an empty ones slot. | 8.070; 6.570; do not show these values until the exact narration and canonical slide source are verified; otherwise omit the numeric overlay and keep this as neutral environment footage. |
 | O1-10 Video prediction | 4:30–5:25 | Scanner shows a new code; freeze the scene and hold a quiet writing area. Resume to reveal explanation only after the video pause. | Before pause: “Jeda: tulis cara membaca 9.005”. After pause: “sembilan ribu lima”. |
 | O1-11 Mission handoff | 5:25–6:00 | A simple badge-shaped light turns on; the archive door opens toward the next room. No character is shown. | “Lencana Pembaca Kode” · “Lanjutkan ke sesi latihan”. |
 
@@ -387,3 +397,8 @@ The production standard is **10 seconds maximum per AI-video generation**. Do no
 - All math, text, numerals, equations, labels, captions, and learner interactions are deterministic overlays/HTML, never generated by the video model.
 
 The clip plan is a planning artifact only. The three anchor images and 15 video clips remain NOT_GENERATED until real provider outputs are inspected and accepted.
+
+
+## 7.1 Single-document rule
+
+This file is the sole production prompt document for G04-M01. All scene prompts, image prompts, video prompts, copy-paste-ready instructions, continuity requirements, overlay rules, and scene-level narration/visual synchronization records must live here. Do not create separate Canva prompt packs, execution-prompt packs, continuity addenda, clip-plan JSON files, or sync ledgers. When a prompt is revised, update this file and the single companion document `PROMPT-AUDIT-STANDARD.md` only.
