@@ -4606,3 +4606,68 @@ Repository head tested: `02b168092e1adff86a01a7fd4c1a289bd4a434aa`. All work rem
 - Actual anchor images and real video clips remain NOT_GENERATED. Media generation and visual QA are still required.
 
 **Repository rule:** direct commits to existing `main`; no new branch or PR.
+
+
+---
+
+## 24.52 — G04-M01 prompt audit and owner decision: regenerate full Canva deck (2026-12-29)
+
+### Owner decision — mandatory and controlling
+
+**The Canva deck must be regenerated in full from scratch using audited prompts. Do not revise, patch, edit, or cosmetically repair the previous Canva output/PDF.** The old Canva/PDF is a discarded candidate and may be consulted only as historical evidence; it is not the base for the new deck. The active task is **AUDIT THE EXISTING PROMPTS**. Do not skip directly to rewriting prompts or editing Canva. First complete and record the audit; only after the owner reviews/accepts the findings may prompt revisions and full regeneration proceed.
+
+This decision supersedes any conflicting wording in existing prompt documents that says to apply fixes to the existing 18-slide deck, remove/replace elements in that deck, or approve its export after corrections. The roadmap is the controlling owner decision. No Canva/PDF edits are authorized by this entry.
+
+### Audit scope actually inspected on main
+
+- `outputs/production/MOVIE-MAKER-AI-PROMPT-PACKAGE.md` — blob `81d7e3df1f61cc84985cf061001f051560f4afa5`
+- `outputs/production/PROMPT-AUDIT-STANDARD.md` — blob `8f144f338e2279f707ad61263c185a6687be9a77`
+- O1 slide plan — blob `4935871c2b9c279f2307c073ffe46a79ec9ae4d3`
+- O2 slide plan — blob `d887804de1b3c80cc4bd24b2783f431fad156c49`
+- O3 slide plan — blob `b35ec27f56874745a363814fc2c721fbd5951d5a`
+- O1/O2/O3 storyboards were also inspected for prompt/source consistency.
+
+**Important scope correction:** the currently active tree does not contain the previously named `CANVA-FULL-SLIDE-REGENERATION-PROMPTS-v1.1.0.md`, `MOVIE-MAKER-AI-CONTINUITY-ADDENDUM-v0.3.0.md`, or `G04-M01-CLIP-GENERATION-PLAN-v0.3.0.json`. The active prompt authority is the Movie Maker AI Prompt Package plus the three session slide plans/storyboards. Do not claim those absent files were audited in the current pass. The old audit findings concerning them are assessed below against the current active files.
+
+### Prompt audit findings — disposition
+
+| ID | Priority | Finding | Current evidence / disposition |
+|---|---|---|---|
+| AUD-01 | P0 | O3-08 distance geometry and Continuity Addendum conflict. | **CLOSED IN ACTIVE PROMPT TEXT; stale-file cleanup/history note required.** Active Movie Maker prompt O3-08 specifies a proportional number line and 60:40 geometry (segment 60 is 1.5× segment 40); O3 slide plan specifies the same. The named Continuity Addendum is absent from current main tree, so it cannot currently override the active prompt. Preserve one rule only in future prompt revision; do not resurrect the absent addendum. |
+| AUD-02 | P0 | O1-09 examples 8.070 and 6.570 lacked explicit narration/source binding. | **CLOSED IN ACTIVE PROMPT TEXT.** Active prompt explicitly maps 8.070 to “delapan ribu tujuh puluh” and 6.570 to “enam ribu lima ratus tujuh puluh”, with distinct zero positions. O1 slide plan also contains both examples. |
+| AUD-03 | P0 | O2-06 relied on “validated canonical slide plan” without explicit arithmetic. | **CLOSED IN ACTIVE PROMPT TEXT.** Active prompt spells out 6+8+4+9=27 versus 6.000+800+40+9=6.849. O2 plan independently specifies the 10.000 five-place decomposition. |
+| AUD-04 | P0 | Machine-readable clip plan used generic narration segments rather than exact sentence/timestamp binding. | **NOT CURRENTLY APPLICABLE TO ACTIVE TREE / VERIFY AT NEXT PROMPT REVISION.** The previously named JSON clip plan is absent. Active prompt requires exact narration phrase/timecode in an embedded scene record and says to mark BLOCKED rather than invent timing. However, active scene rows still use target times, not measured final audio timestamps. Therefore final sync remains BLOCKED until measured audio and exact sentence boundaries are available. |
+| AUD-05 | P1 | Canva QA version metadata referred to v1.0.0 while prompt was v1.1.0. | **NOT VERIFIED / LEGACY ARTIFACT ABSENT.** The named Canva Full-Slide Prompt v1.1.0 file is absent from current tree. Current O1/O2/O3 slide plans do not provide evidence that this version mismatch remains. Do not carry forward as a current defect without locating the legacy QA record. |
+| AUD-06 | P1 | Dual audit requested two reviewers without specifying automated verification mechanism. | **PARTIALLY CLOSED.** Active prompt and audit standard specify source/script-to-prompt validation, deterministic arithmetic/string checks, OCR/vision-assisted rendered-frame checks, and independent recomputation. They do not define a concrete executable test matrix, ownership/output record, or pass/fail thresholds for every check. Add those details only after audit acceptance; no teacher/student approval gate is permitted. |
+
+### Additional prompt defects found in the current active documents
+
+| ID | Priority | Finding | Required audit disposition |
+|---|---|---|---|
+| AUD-07 | P0 | The active Movie Maker prompt still frames the 18-slide PDF as a deck to be corrected: opening note says to “apply mandatory 18-slide deck fixes”; section 8.5 lists slide-by-slide edit instructions; O3 slide plan labels them “Mandatory corrections before Canva export is approved”. This contradicts the owner decision to regenerate the entire Canva deck from scratch. | **OPEN — direct prompt-policy contradiction.** In the next approved prompt revision, remove all edit-the-old-deck instructions. Recast the PDF only as a non-authoritative historical reference; write a complete fresh-deck generation brief from canonical O1/O2/O3 source plans. |
+| AUD-08 | P0 | The active prompt package mixes two different deliverables: canonical three-session O1/O2/O3 video/slide production and the combined 18-slide NotebookLM/PDF candidate. It correctly says they are distinct in places, but the 18-slide audit section and combined-audio material remain embedded in the same production handoff and can be mistaken for Canva regeneration source content. | **OPEN — source-of-truth ambiguity.** The new Canva deck prompts must explicitly derive from the three canonical session plans and approved source/narration, not from the combined 18-slide candidate or its unverified SRT. State whether regeneration means three session decks or one combined deck before writing the generation prompts; do not infer. |
+| AUD-09 | P1 | Canva slide plans are specifications, not complete standalone copy-paste prompts. They refer to shared palette/typography/logo in O1 and to thematic-concept sections; several rows provide content and visual intent but omit exact layout geometry, typography scale, safe-area coordinates, element hierarchy, and a complete per-slide negative constraint. | **OPEN — prompt completeness gap.** Audit every slide row for self-contained generation instructions. A prompt must be copy-paste complete without asking Canva AI to infer a referenced document. |
+| AUD-10 | P1 | Active scene timing uses planned target ranges, while exact narration phrase/timecode is required elsewhere. The prompt itself admits final timing must be measured after real audio. | **OPEN / BLOCKED BY FINAL AUDIO.** Keep provisional timing clearly marked; do not label narration-to-slide synchronization final until actual approved audio is measured and each scene is bound to exact speech. |
+| AUD-11 | P1 | QA criteria are described conceptually but not consistently converted into per-slide acceptance checks for semantic illustration/text agreement, layout, legibility, mathematical overlay, and generated-art exclusions. | **OPEN.** The audit must map each slide prompt to testable acceptance conditions and deterministic checks where possible; semantic image meaning must be checked, not only OCR/spelling/arithmetic. |
+| AUD-12 | P1 | Current prompt package has broad instructions to append global visual/negative prompts, while the audit standard requires each scene/image/clip prompt to be one complete copy-paste block. | **PARTIAL / FORMAT CONTRADICTION.** The package's global prompt is an append instruction, not itself a complete standalone prompt. Audit the final per-asset prompt construction and ensure the operator receives one complete block with all constraints included. |
+
+### Current audit conclusion
+
+**The existing prompt set is NOT READY to drive Canva full regeneration.** Some prior P0 content issues (O1-09, O2-06, proportional O3-08 geometry) are corrected in active text. The decisive remaining P0 issue is the contradiction between the owner's full-regeneration decision and prompt sections that instruct correction of the old 18-slide deck. The second P0 issue is ambiguity between the canonical three-session materials and the combined 18-slide candidate. P1 gaps remain around self-contained per-slide prompt completeness, final audio timing, and executable QA acceptance criteria.
+
+### Required next sequence — audit first, no Canva editing
+
+1. Complete a slide-by-slide audit of O1, O2, and O3 prompts against canonical source, narration, storyboard, and the mathematical invariants. Record every finding in this roadmap; do not alter the Canva output.
+2. Confirm the intended regeneration package structure (three canonical session decks or one combined deck) from existing owner decisions/source architecture; do not guess.
+3. Present the audit findings and status. Do not rewrite prompt text until the owner authorizes the next phase.
+4. After authorization, revise the prompt package only, preserving the two-document policy (production prompt + reusable audit standard), then audit the revised prompt package again.
+5. Only after prompt audit passes, generate a completely new Canva deck from scratch. Inspect the new editable Canva source and exported deliverables; the previous PDF is not the base.
+6. Run actual render/media QA after generation. Prompt QA is not render QA; neither is owner/academic release approval.
+
+### Guardrails
+
+- **Never create a new branch.** Direct work on existing `main` only.
+- Do not revise or repair the old Canva deck/PDF.
+- Do not start Canva generation before the prompt audit is complete and accepted.
+- No teacher/student human gate during development; internal automated QA and owner review remain distinct.
+- Do not claim a prompt audit is complete for files absent from the current main tree.
