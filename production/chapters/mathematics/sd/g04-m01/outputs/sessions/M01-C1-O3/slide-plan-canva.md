@@ -18,29 +18,22 @@
 
 **Checkpoint visual:** slide 9 = jeda prediksi (5.308 vs 5.380). Slide tanpa 3.905 / 3.509 / 2.604 / 2.640 / 2.046 / 3.480.
 
-## Canva deck audit — 18-slide combined candidate (2026-12-29)
+## Historical combined PDF note — non-authoritative
 
-**Visual source inspected:** `Misi Kode Kota Numeria.pdf`, 18 pages, 16:9 slide deck. This is not an edit of the Canva source; only the supplied PDF export was reviewed. The active repository contains three separate session slide plans (O1/O2/O3); the PDF is a combined candidate and must not silently replace those plans.
+The combined 18-slide PDF is not a source for this O3 slide plan and is not to be edited, repaired, or used as a generation base. The O3 slides above are generated fresh from this canonical session specification. Any PDF observations are historical context only; they do not create slide-edit instructions.
 
-### Mandatory corrections before Canva export is approved
 
-| PDF slide | Finding | Required correction |
-|---:|---|---|
-| 1 | Two child characters and animal mascot visible; no Character Bible reference is recorded for this specific deck. | Remove all characters/mascots; use only the environment and props until identity references are verified and explicitly unlocked. |
-| 3 | English title “Archive Tower” is mixed with Indonesian instructional copy. | Use Indonesian naming consistently: “Menara Arsip” or “Masuk ke Menara Arsip”. |
-| 12 | Five place-value columns correctly show 1 0 0 0 0, but no explicit place-value contributions are displayed. | Add the deterministic five-term decomposition: 10.000 = 1×10.000 + 0×1.000 + 0×100 + 0×10 + 0×1, with labels for all five columns. |
-| 13 | Shows 4=4, 5=5, 8>2, then also 2<8 in the units column. | Remove the units comparison entirely; it contradicts the instruction to stop at the first differing position. Highlight tens as the decisive first differing place. |
-| 14 | Shows the ascending order 3.286 < 4.052 < 4.528 < 4.582 < 6.004, but this exact sequence is not in the combined audio transcript segment. | Treat as a separate slide example only when supported by an approved source/narration; otherwise remove or add matching narration without disclosing assessment keys. |
-| 15 | 3.860 line compares 3.800 and 3.900; distances 60/40 and result 3.900 are correct. | Keep. Label it “estimasi kontekstual CADAS”; do not state that rounding to hundreds is a formal standalone CP mastery target. |
-| 16 | Displays “Uji Ketelitian” as a generic instruction and includes an unverified fox-like mascot. | Remove mascot; replace vague instruction with one known comparison challenge, without displaying the answer before the pause: “Mengapa 4.582 lebih besar daripada 4.528? Temukan posisi pertama yang berbeda.” |
-| 17 | “Dua jalur paket siap digunakan!” implies an operational unlock/feature beyond the actual learning evidence. | Use a story-only success visual; do not make a claim about app functionality or release state. |
-| 18 | Summary is broadly aligned to the chapter topics. | Retain, but avoid claiming mastery/release; make summary wording age-appropriate and consistent with the audio. |
+## Standalone slide-generation contract — mandatory for this session
 
-### Cross-slide design/production guardrails
+The slide row above is the exact content specification. This document is the complete session-specific visual contract; do not require the operator to look up another session plan to render a slide. For every slide, combine its row with the following constraints in one copy-paste prompt block.
 
-- Retain bright, warm Numeria environment art, but exact math remains deterministic editable overlay, never AI-generated lettering.
-- Remove characters from all slides in this deck until approved Character Bible references are attached.
-- Maintain one Indonesian language register and Indonesian number notation.
-- Ensure no critical text lies over high-detail backgrounds; keep contrast, margins and font size legible at 1920×1080 and mobile preview.
-- Avoid introducing new examples that are absent from the audio/source for this combined deck.
-- A slide-plan text QA is not Canva project inspection: actual editable Canva elements, animations, fonts, safe areas, export settings and final PDF must be checked after edits.
+- Create a brand-new 1920×1080, 16:9 slide. Do not edit, trace, patch, or use any previous PDF, screenshot, or Canva page as the starting canvas.
+- Render background art only. Do not generate readable text, numbers, equations, symbols, labels, logos, captions, UI or pseudo-writing. Add all exact text/math afterward as editable deterministic overlays.
+- Preserve every exact string in the slide row, including Indonesian wording, thousands separators, zeros, operators and inequality signs. Verify strings character-for-character and recompute every mathematical statement independently.
+- Use flat, frontal instructional panels; one focal point; no perspective distortion of math. Keep essential content inside a 5% safe inset. Title ≥64pt; required body text ≥40pt; WCAG AA contrast. If content does not fit, split/recompose—never shrink required text.
+- Use the O1 palette/type/logo contract: #F5F8FF background, #FFFFFF panels, #0B2C58 primary text, #FFD43B yellow accent, #124A82 blue accent; bold Poppins/Inter; CADAS logo only from the verified repository asset, undistorted with ≥40px clear space. If unavailable, omit and flag BRAND_ASSET_BLOCKED.
+- No characters/mascots for G04-M01. Keep the approved environment-only 2D pixel-art Numeria language; stable pixel scale, clean silhouettes, uncluttered overlay region.
+- Include the exact narration sentence mapping and measured audio timecode in the prompt record. If final audio/timecode is not available, mark BLOCKED—FINAL AUDIO REQUIRED; do not invent timestamps or claim synchronization.
+- A slide passes only when its exact text/math, visual semantics, layout, source alignment and measured narration timing all pass. A prompt or storyboard alone is NOT render acceptance.
+
+**Session lock:** O3 is a separate canonical session sequence. Do not import examples, answers, narration, or slides from another session or the combined audio/PDF candidate.
